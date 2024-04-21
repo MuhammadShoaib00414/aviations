@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Console;
+
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Carbon\Carbon;
+
+class Kernel extends ConsoleKernel
+{
+    /**
+     * Define the application's command schedule.
+     *
+     * @param  \Illuminate\Console\Scheduling\Schedule  $schedule
+     * @return void
+     */
+    protected function schedule(Schedule $schedule)
+    {
+        // $schedule->command('inspire')->hourly();
+
+        $today      = Carbon::today();
+        $schedule->command('app:flight-sequences '.$today->copy()->subDays(3)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->toDateString())->everyMinute();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyFiveMinutes();
+
+        $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
+        $schedule->command('app:update-missing-data')->everyMinute();
+        $schedule->command('app:update-missing-two-sector-data '.date('Y-m-d'))->everyMinute();
+        $schedule->command('app:adjust-flight-timings')->everyMinute();
+        $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
+    }
+
+    /**
+     * Register the commands for the application.
+     *
+     * @return void
+     */
+    protected function commands()
+    {
+        $this->load(__DIR__.'/Commands');
+
+        require base_path('routes/console.php');
+    }
+}

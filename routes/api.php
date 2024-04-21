@@ -1,0 +1,59 @@
+<?php
+
+use App\Http\Controllers\Admin\TurnAroundController;
+use App\Http\Controllers\Api\FlightWatchController;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| is assigned the "api" middleware group. Enjoy building your API!
+|
+*/
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
+});
+
+Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
+Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
+Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
+Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
+Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
+Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
+Route::post('/flight-watch/add_aircraft_type', [FlightWatchController::class, 'add_aircraft_type'])->name('add_aircraft_type');
+Route::post('/flight-watch/add_aircraft_reg', [FlightWatchController::class, 'add_aircraft_reg'])->name('add_aircraft_reg');
+Route::post('/flight-watch/add_flight_no', [FlightWatchController::class, 'add_flight_no'])->name('add_flight_no');
+Route::post('/flight-watch/update_flight', [FlightWatchController::class, 'update_flight'])->name('update_flight');
+Route::post('/flight-watch/update_flight_note', [FlightWatchController::class, 'update_flight_note'])->name('flight-watch.update_flight_note');
+Route::post('/flight-watch/cancel_flight', [FlightWatchController::class, 'cancel_flight'])->name('flight-watch.cancel_flight');
+Route::post('/flight-watch/cancel_multiple_flights', [FlightWatchController::class, 'cancel_multiple_flights'])->name('flight-watch.cancel_multiple_flights');
+Route::post('/flight-watch/remove_flight', [FlightWatchController::class, 'remove_flight'])->name('flight-watch.remove_flight');
+Route::post('/flight-watch/remove_multiple_flights', [FlightWatchController::class, 'remove_multiple_flights'])->name('flight-watch.remove_multiple_flights');
+Route::post('/flight-watch/restore_flight', [FlightWatchController::class, 'restore_flight'])->name('flight-watch.restore_flight');
+Route::post('/flight-watch/restore_multiple_flights', [FlightWatchController::class, 'restore_multiple_flights'])->name('flight-watch.restore_multiple_flights');
+Route::post('/flight-watch/get-mvt', [FlightWatchController::class, 'getMvt']);
+Route::post('/flight-watch/get-tab-msg', [FlightWatchController::class, 'getTabMessage']);
+
+Route::get('/flight-watch/ajax-get-flight/{id}', function () {
+   return  '';
+});
+
+Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFlight'])->name('flight-watch.addFlight');
+Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
+Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');
+Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');
+
+Route::post('/manual-entry', [FlightWatchController::class, 'manual_entry'])->name('manual_entry');
+/*
+ * ======================
+ * Turn Around Controller
+ * ======================
+ * */
+Route::get('/turn-around/ajax-get-range', [TurnAroundController::class, 'getTurnAroundData']);

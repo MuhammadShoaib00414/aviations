@@ -1,0 +1,294 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Carbon\Carbon;
+use App\Models\Admin\Sla;
+use App\Models\Admin\AirlineSlaService;
+use Illuminate\Http\Request;
+use App\Models\Admin\Service;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\DB;
+
+class SlaController extends Controller
+{
+
+    public function show(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        $airlineId = $request->input('airline_id');
+        $airportId = $request->input('airport_id');
+
+        if ($request->ajax()) {
+            $query = AirlineSlaService::query();
+
+            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
+                $subquery->where('airline_id', $airlineId);
+                if ($airportId && $airportId != 'all_airports') {
+                    $subquery->where('airport_id', $airportId);
+                }
+            });
+
+            $data = $query->get();
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->editColumn('include_all_stations', function ($row) {
+                    return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
+                })
+                ->editColumn('tur_duration', function ($row) {
+                    $startDate = $row->turn_report_time ? Carbon::parse($row->turn_report_time) : null;
+                    $endDate = $row->turn_release_time ? Carbon::parse($row->turn_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+                ->editColumn('arr_duration', function ($row) {
+                    $startDate = $row->arr_report_time ? Carbon::parse($row->arr_report_time) : null;
+                    $endDate = $row->arr_release_time ? Carbon::parse($row->arr_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+                ->editColumn('dep_duration', function ($row) {
+                    $startDate = $row->dep_report_time ? Carbon::parse($row->dep_report_time) : null;
+                    $endDate = $row->dep_release_time ? Carbon::parse($row->dep_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+                ->addColumn('actions', function ($row) {
+                    return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
+                        '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
+                })
+                ->rawColumns(['actions'])
+                ->make(true);
+        }
+
+        return view('pages.apps.airlines.partials.airline.list', [
+            'airlineId' => $airlineId,
+        ]);
+    }
+    public function Add(Request $request)
+    {
+        DB::beginTransaction();
+    
+        try {
+            $validatedData = $request->validate([
+                'airport_id' => 'required',
+                'airline_id' => 'required',
+                'service_ids' => 'required|array',
+                'effective_from' => 'required|date',
+                'effective_to' => 'required|date',
+            ]);
+    
+            foreach ($validatedData['service_ids'] as $serviceId) {
+                $sla = Sla::create([
+                    'airport_id' => $validatedData['airport_id'],
+                    'airline_id' => $validatedData['airline_id'],
+                    'service_id' => $serviceId,
+                ]);
+                $sla->save();
+    
+                $servicedata = Service::find($serviceId);
+    
+                AirlineSlaService::create([
+                    'airline_sla_id' => $sla->id,
+                    'effective_from' => $servicedata->effective_from ?? $validatedData['effective_from'],
+                    'effective_to' => $servicedata->effective_to ?? $validatedData['effective_to'],
+                    'name' => $servicedata->name,
+                    'abbr' => $servicedata->abbr,
+                    'enabled' => $servicedata->enabled,
+                    'include_all_stations' => $servicedata->include_all_stations,
+                    'turnaround_service' => $servicedata->turnaround_service,
+                    'turn_staff_req' => $servicedata->turn_staff_req,
+                    'turn_staff_min' => $servicedata->turn_staff_min,
+                    'turn_report_time' => $servicedata->turn_report_time,
+                    'turn_report_time_check' => $servicedata->turn_report_time_check,
+                    'turn_release_time' => $servicedata->turn_release_time,
+                    'turn_release_time_check' => $servicedata->turn_release_time_check,
+                    'departure_service' => $servicedata->departure_service,
+                    'dep_staff_req' => $servicedata->dep_staff_req,
+                    'dep_staff_min' => $servicedata->dep_staff_min,
+                    'dep_report_time' => $servicedata->dep_report_time,
+                    'dep_report_time_check' => $servicedata->dep_report_time_check,
+                    'dep_release_time' => $servicedata->dep_release_time,
+                    'dep_release_time_check' => $servicedata->dep_release_time_check,
+                    'arrival_service' => $servicedata->arrival_service,
+                    'arr_staff_req' => $servicedata->arr_staff_req,
+                    'arr_staff_min' => $servicedata->arr_staff_min,
+                    'arr_report_time' => $servicedata->arr_report_time,
+                    'arr_report_time_check' => $servicedata->arr_report_time_check,
+                    'arr_release_time' => $servicedata->arr_release_time,
+                    'arr_release_time_check' => $servicedata->arr_release_time_check,
+    
+                ]);
+            }
+    
+            DB::commit();
+    
+            return response()->json(['message' => 'SLA and associated services added successfully']);
+        } catch (\Exception $e) {
+            DB::rollback();
+            return response()->json(['error' => 'Failed to add SLA and associated services. Error: ' . $e->getMessage()], 500);
+        }
+    }
+    
+
+
+    public function delete(Request $request, $id)
+    {
+        $airlineSlaService = AirlineSlaService::find($id);
+
+        if (!$airlineSlaService) {
+            return response()->json(['message' => 'AirlineSlaService not found'], 404);
+        }
+
+        $sla = Sla::find($airlineSlaService->airline_sla_id);
+
+        if (!$sla) {
+            return response()->json(['message' => 'SLA not found'], 404);
+        }
+
+        try {
+            $airlineSlaService->delete();
+
+            if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
+                $sla->delete();
+            }
+
+            return response()->json(['message' => 'AirlineSlaService deleted successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['message' => 'Failed to delete AirlineSlaService', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    public function fetch(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        $id = $request->input('id');
+        $slaService = AirlineSlaService::where('id', $id)->first();
+
+
+        return response()->json($slaService);
+    }
+    
+    public function getServices(Request $request)
+    {
+        $airlineId = $request->input('airline_id');
+        $airportId = $request->input('airport_id');
+
+        $slas = Sla::where('airline_id', $airlineId)
+            ->where('airport_id', $airportId)
+            ->with('services') 
+            ->get();
+
+        if ($slas->isEmpty()) {
+            $allServices = Service::select('id', 'name')->get();
+            return response()->json(['allServices' => $allServices]);
+        }
+
+        $assignedServicesDetails = $slas->pluck('services')->flatten();
+
+        
+        $unassignedServices = Service::whereNotIn('id', $assignedServicesDetails->pluck('id'))
+            ->select('id', 'name')
+            ->get();
+
+        return response()->json(['assignedServices' => $assignedServicesDetails, 'unassignedServices' => $unassignedServices]);
+    }
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'nullable',
+            'abbr' => 'nullable',
+            'position' => 'nullable',
+            'enabled' => 'nullable',
+            'effective_from' => 'nullable',
+            'effective_to' => 'nullable',
+            'include_all_stations' => 'nullable',
+            'turnaround_service' => 'nullable',
+            'turn_staff_req' => 'nullable',
+            'turn_staff_min' => 'nullable',
+            'turn_report_time' => 'nullable',
+            'turn_release_time' => 'nullable',
+            'departure_service' => 'nullable',
+            'dep_staff_req' => 'nullable',
+            'dep_staff_min' => 'nullable',
+            'dep_report_time' => 'nullable',
+            'dep_release_time' => 'nullable',
+            'arrival_service' => 'nullable',
+            'arr_staff_req' => 'nullable',
+            'arr_staff_min' => 'nullable',
+            'arr_report_time' => 'nullable',
+            'arr_release_time' => 'nullable',
+            'turn_report_time_check' => 'nullable|boolean',
+            'turn_release_time_check' => 'nullable|boolean',
+            'dep_report_time_check' => 'nullable|boolean',
+            'dep_release_time_check' => 'nullable|boolean',
+            'arr_report_time_check' => 'nullable|boolean',
+            'arr_release_time_check' => 'nullable|boolean',
+        ]);
+
+
+        $airlineSlaService = AirlineSlaService::find($id);
+        $isTurnaroundServiceNo = $request->input('turnaround_service') === '0';
+        $isDepartureServiceNo = $request->input('departure_service') === '0';
+        $isArrivalServiceNo = $request->input('arrival_service') === '0';
+
+        $airlineSlaService->update([
+            'name' => $request->input('name'),
+            'abbr' => $request->input('abbr'),
+            'position' => $request->input('position'),
+            'enabled' => $request->input('enabled'),
+            'effective_from' => $request->input('effective_from'),
+            'effective_to' => $request->input('effective_to'),
+            'include_all_stations' => $request->input('include_all_stations'),
+
+            'turnaround_service' => $request->input('turnaround_service'),
+            'turn_staff_req' => $isTurnaroundServiceNo ? null : $request->input('turn_staff_req'),
+            'turn_staff_min' => $isTurnaroundServiceNo ? null : $request->input('turn_staff_min'),
+            'turn_report_time' => $isTurnaroundServiceNo ? null : $request->input('turn_report_time'),
+            'turn_report_time_check' => $isTurnaroundServiceNo ? null : $request->input('turn_report_time_check'),
+            'turn_release_time' => $isTurnaroundServiceNo ? null : $request->input('turn_release_time'),
+            'turn_release_time_check' => $isTurnaroundServiceNo ? null : $request->input('turn_release_time_check'),
+
+            'departure_service' => $request->input('departure_service'),
+            'dep_staff_req' => $isDepartureServiceNo ? null : $request->input('dep_staff_req'),
+            'dep_staff_min' => $isDepartureServiceNo ? null : $request->input('dep_staff_min'),
+            'dep_report_time' => $isDepartureServiceNo ? null : $request->input('dep_report_time'),
+            'dep_report_time_check' => $isDepartureServiceNo ? null : $request->input('dep_report_time_check'),
+            'dep_release_time' => $isDepartureServiceNo ? null : $request->input('dep_release_time'),
+            'dep_release_time_check' => $isDepartureServiceNo ? null : $request->input('dep_release_time_check'),
+
+            'arrival_service' => $request->input('arrival_service'),
+            'arr_staff_req' => $isArrivalServiceNo ? null : $request->input('arr_staff_req'),
+            'arr_staff_min' => $isArrivalServiceNo ? null : $request->input('arr_staff_min'),
+            'arr_report_time' => $isArrivalServiceNo ? null : $request->input('arr_report_time'),
+            'arr_report_time_check' => $isArrivalServiceNo ? null : $request->input('arr_report_time_check'),
+            'arr_release_time' => $isArrivalServiceNo ? null : $request->input('arr_release_time'),
+            'arr_release_time_check' => $isArrivalServiceNo ? null : $request->input('arr_release_time_check'),
+        ]);
+
+
+        return response()->json([
+            'message' => 'Airline SLA service updated successfully',
+            'status' => 'success',
+        ]);
+    }
+}

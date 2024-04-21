@@ -1,0 +1,362 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Admin\Airport;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\Delay;
+use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+use function Laravel\Prompts\select;
+
+class AirportController extends Controller
+{
+    public function index(Request $request) {
+
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Airport::query()
+            ->orderBy('staff_locations', 'ASC');
+
+            if ($request->has('filter_status')) {
+                $instance->whereStatus($request->get('filter_status'));
+            }else {
+                $instance->whereStatus('Active');
+            }
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+                ->editColumn('iata_code', function ($row){
+                    return $row->iata_code ?: '--';
+                })
+                ->editColumn('icao_code', function ($row){
+                    return $row->icao_code ?: '--';
+                })
+                ->editColumn('city', function ($row){
+                    return $row->city ?: '--';
+                })
+                ->editColumn('city', function ($row){
+                    return $row->city ?: '--';
+                })
+                ->editColumn('timezone', function ($row){
+                    $timezone = "--";
+                    if($row->timezone) {
+                        $timezone = "UTC " . decimalToTime($row->timezone);
+                    }
+                    return $timezone;
+                })
+                ->addColumn('country', function ($row){
+                    return $row?->country?->name ?: '--';
+                })
+                ->addColumn('handling_airports',function($row) {
+                    return '<div class="text-center">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                    <span class="d-none">x</span>
+                                </i>
+                            </div>';
+                })
+                ->addColumn('staff_locations',function($row) {
+
+                    if($row->staff_locations == 'Active') {
+                        return '<div class="text-center">
+                                <i class="fa-solid fa-check" style="color: #00ff00;"> </i>
+                            </div>';
+                    }else{
+                    return '<div class="text-center">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                    <span class="d-none">x</span>
+                                </i>
+                            </div>';
+                    }
+                })
+                ->addColumn('flight_watch',function($row) {
+                    if($row->flight_watch == 1) {
+
+                    }else{
+                        return '<div class="text-center">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                    <span class="d-none">x</span>
+                                </i>
+                            </div>';
+                    }
+                })
+                ->addColumn('email_fordwarding',function($row) {
+                    return '<div class="text-center">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                    <span class="d-none">x</span>
+                                </i>
+                            </div>';
+                })
+                ->addColumn('actions', function ($row) {
+                    if($row->status == "Active") {
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-danger btn-disable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
+                                <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
+                            </div>';
+                    }else{
+                        return '<div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="btn btn-info btn-enable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
+                                <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
+                                <button type="button" class="btn btn-warning btn-sm p-2">Edit</button>
+
+                            </div>';
+                    }
+                })
+               ->filterColumn('country', function($query, $keyword) {
+                    $query->whereHas("country",function ($q) use ($keyword){
+                        $q->where("name", $keyword);
+                    });
+                })
+                ->rawColumns(['handling_airports', 'staff_locations','flight_watch','email_fordwarding','actions'])
+                ->make();
+        }
+
+        $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
+
+        return view('pages.apps.airport.index' , compact('airports'));
+    }
+
+    public function store(Request $request,Airport $airport){
+        dd($request->all());
+    }
+
+    public function sla(Request $request,$id){
+
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+        return view('pages.apps.airport.partials.airport_detail',['id' => $id]);
+    }
+    public function aircraft(Request $request,$id) {
+        
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+    
+        if ($request->ajax()) {
+            $instance = Aircraft::query()
+            ->where('airport_id',$id)
+          
+            ->orderBy('id', 'desc');
+
+            // if ($request->has('filter_status')) {
+            //     $instance->whereActive($request->get('filter_status'));
+            // }else {
+            //     $instance->whereActive('Y');
+            // }
+
+            return DataTables::of($instance)
+            ->addIndexColumn()
+
+            // ->addColumn('picture', function ($row){
+            //     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+            //     return '<div class="btn-group btn-group-sm" role="group">
+            //                  <img src="' . $image_path . '" alt="' . $row->name . '" width="100" height="25"/>
+            //             </div>';
+            // })
+            ->editColumn('name', function ($row){
+                return $row->name ?: '--';
+            })
+            ->editColumn('icao', function ($row){
+                return $row->icao_code ?: '--';
+            })
+            ->editColumn('iata', function ($row){
+                return $row->iata_code ?: '--';
+            })
+            ->editColumn('sub_fleet', function ($row){
+                return '--';
+            })
+            ->editColumn('num_aircraft', function ($row){
+                return '--';
+            })
+            ->editColumn('airline_name', function ($row){
+                return $row->airline->name  ?: '--';
+            })
+            ->editColumn('airline_iata', function ($row){
+                return  $row->airline->iata  ?: '--';
+            })
+            ->editColumn('airline_icao', function ($row){
+                return  $row->airline->icao ?: '--';
+            })
+
+            ->editColumn('fleet_type', function ($row){
+                return '--';
+            })
+
+            ->editColumn('config_f', function ($row){
+                return '--';
+            })
+
+            ->editColumn('config_c', function ($row){
+                return $row->config_c ? : '--';
+            })
+
+            ->editColumn('config_w', function ($row){
+                return $row->config_w ? : '--';
+            })
+
+            ->editColumn('config_y', function ($row){
+                return $row->config_y ? : '--';
+            })
+            ->editColumn('flexi_config', function ($row){
+                return $row->flexi_config ? : '--';
+            })
+
+            ->editColumn('min_fcm', function ($row){
+                return $row->min_fcm ? : '--';
+            })
+
+            ->editColumn('poi_fcm', function ($row){
+                return  '--';
+            })
+            ->editColumn('min_ccm', function ($row){
+                return $row->min_ccm ? : '--';
+              
+            })
+
+            ->editColumn('poi_ccm', function ($row){
+                return  '--';
+            })
+            ->addColumn('actions', function ($row) {
+                return '<td>
+                <div class="btn-group btn-group-sx" role="group"
+                    aria-label="Basic example" style="padding: 0px;">
+                    <button type="button" class="editBtn"
+                        style="width: 148%;">Edit</button>
+
+
+                    <button type="button" class="deleteBtn">Delete</button>
+                </div>
+            </td>';
+                
+            })
+
+            // ->filterColumn('country', function($query, $keyword) {
+            //     $query->whereHas("country",function ($q) use ($keyword){
+            //         $q->where("name", $keyword);
+            //     });
+            // })
+            ->rawColumns(['id','actions'])
+            ->make();
+        }
+        
+    }
+    
+
+    // public function deleycode(Request $request) {
+
+    //     addJavascriptFile('assets/js/custom/lodash.min.js');
+    //     addJavascriptFile('assets/js/custom/crud.js');
+
+    //     if ($request->ajax()) {
+    //         $instance = Delay::query()
+    //         ->orderBy('id', 'ASC');
+
+        
+            
+    //         return DataTables::of($instance)
+    //             ->addIndexColumn()
+    //             ->editColumn('delay_id', function ($row){
+    //                 return $row->delay_id ?: '--';
+    //             })
+    //             ->editColumn('position', function ($row){
+    //                 return $row->position ?: '--';
+    //             })
+    //             ->editColumn('city', function ($row){
+    //                 return $row->city ?: '--';
+    //             })
+    //             ->editColumn('city', function ($row){
+    //                 return $row->city ?: '--';
+    //             })
+    //             ->editColumn('timezone', function ($row){
+    //                 $timezone = "--";
+    //                 if($row->timezone) {
+    //                     $timezone = "UTC " . decimalToTime($row->timezone);
+    //                 }
+    //                 return $timezone;
+    //             })
+    //             ->addColumn('country', function ($row){
+    //                 return $row?->country?->name ?: '--';
+    //             })
+    //             ->addColumn('handling_airports',function($row) {
+    //                 return '<div class="text-center">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                                 <span class="d-none">x</span>
+    //                             </i>
+    //                         </div>';
+    //             })
+    //             ->addColumn('staff_locations',function($row) {
+
+    //                 if($row->staff_locations == 'Active') {
+    //                     return '<div class="text-center">
+    //                             <i class="fa-solid fa-check" style="color: #00ff00;"> </i>
+    //                         </div>';
+    //                 }else{
+    //                 return '<div class="text-center">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                                 <span class="d-none">x</span>
+    //                             </i>
+    //                         </div>';
+    //                 }
+    //             })
+    //             ->addColumn('flight_watch',function($row) {
+    //                 if($row->flight_watch == 1) {
+
+    //                 }else{
+    //                     return '<div class="text-center">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                                 <span class="d-none">x</span>
+    //                             </i>
+    //                         </div>';
+    //                 }
+    //             })
+    //             ->addColumn('email_fordwarding',function($row) {
+    //                 return '<div class="text-center">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                                 <span class="d-none">x</span>
+    //                             </i>
+    //                         </div>';
+    //             })
+    //             ->addColumn('actions', function ($row) {
+    //                 if($row->status == "Active") {
+    //                     return '<div class="btn-group btn-group-sm" role="group">
+    //                             <button type="button" class="btn btn-danger btn-disable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
+    //                             <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
+    //                             <a href="'.route('admin.airport-sla.index', ['id' => $row->id]).'" class="btn btn-warning btn-sm p-2" >Edit</a>
+
+    //                         </div>';
+    //                 }else{
+    //                     return '<div class="btn-group btn-group-sm" role="group">
+    //                             <button type="button" class="btn btn-info btn-enable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
+    //                             <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
+    //                             <button type="button" class="btn btn-warning btn-sm p-2">Edit</button>
+
+    //                         </div>';
+    //                 }
+    //             })
+    //            ->filterColumn('country', function($query, $keyword) {
+    //                 $query->whereHas("country",function ($q) use ($keyword){
+    //                     $q->where("name", $keyword);
+    //                 });
+    //             })
+    //             ->rawColumns(['id'])
+    //             ->make();
+    //     }
+
+        
+    // }
+    public function update_airport_status($status, Airport $airport) {
+        try {
+            $message = "Airport Disabled Successfully!";
+            $airport->status = trim($status);
+            $airport->save();
+            if ($status == "Active") {
+                $message = "Airport Enabled Successfully!";
+            }
+            return response()->json(['status'=>'success','message'=>$message]);
+        }catch (\Exception $exception) {
+            return response()->json(['message' => 'An Error Occurred! Please try again.']);
+        }
+    }
+
+}

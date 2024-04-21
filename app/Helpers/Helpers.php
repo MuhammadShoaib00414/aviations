@@ -1,0 +1,2840 @@
+<?php
+
+use App\libraries\LDMMessageParser;
+use App\libraries\MVTMessageParser;
+use App\libraries\PRLMessageParser;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\Flight;
+use App\Models\Admin\IMAPMsgs;
+use App\Models\Admin\Messages;
+use App\Models\AircraftRegistrationPrefix;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Log;
+use App\Models\Admin\FlightDelays;
+use Illuminate\Support\Facades\DB;
+use App\Models\FlightSectorLdm;
+use Illuminate\Support\Str;
+use App\Models\Admin\FlightSequences;
+use GuzzleHttp\Client;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
+use Symfony\Component\DomCrawler\Crawler;
+use App\libraries\PNLMessageParser;
+use App\Models\Admin\FlightNumber;
+use App\Models\Admin\MessagesLog;
+
+if (!function_exists('theme')) {
+    function theme()
+    {
+        return app(App\Core\Theme::class);
+    }
+}
+
+
+if (!function_exists('getName')) {
+    /**
+     * Get product name
+     *
+     * @return void
+     */
+    function getName()
+    {
+        return config('settings.KT_THEME');
+    }
+}
+
+
+if (!function_exists('addHtmlAttribute')) {
+    /**
+     * Add HTML attributes by scope
+     *
+     * @param $scope
+     * @param $name
+     * @param $value
+     *
+     * @return void
+     */
+    function addHtmlAttribute($scope, $name, $value)
+    {
+        theme()->addHtmlAttribute($scope, $name, $value);
+    }
+}
+
+
+if (!function_exists('addHtmlAttributes')) {
+    /**
+     * Add multiple HTML attributes by scope
+     *
+     * @param $scope
+     * @param $attributes
+     *
+     * @return void
+     */
+    function addHtmlAttributes($scope, $attributes)
+    {
+        theme()->addHtmlAttributes($scope, $attributes);
+    }
+}
+
+
+if (!function_exists('addHtmlClass')) {
+    /**
+     * Add HTML class by scope
+     *
+     * @param $scope
+     * @param $value
+     *
+     * @return void
+     */
+    function addHtmlClass($scope, $value)
+    {
+        theme()->addHtmlClass($scope, $value);
+    }
+}
+
+
+if (!function_exists('printHtmlAttributes')) {
+    /**
+     * Print HTML attributes for the HTML template
+     *
+     * @param $scope
+     *
+     * @return string
+     */
+    function printHtmlAttributes($scope)
+    {
+        return theme()->printHtmlAttributes($scope);
+    }
+}
+
+
+if (!function_exists('printHtmlClasses')) {
+    /**
+     * Print HTML classes for the HTML template
+     *
+     * @param $scope
+     * @param $full
+     *
+     * @return string
+     */
+    function printHtmlClasses($scope, $full = true)
+    {
+        return theme()->printHtmlClasses($scope, $full);
+    }
+}
+
+
+if (!function_exists('getSvgIcon')) {
+    /**
+     * Get SVG icon content
+     *
+     * @param $path
+     * @param $classNames
+     * @param $folder
+     *
+     * @return string
+     */
+    function getSvgIcon($path, $classNames = 'svg-icon', $folder = 'assets/media/icons/')
+    {
+        return theme()->getSvgIcon($path, $classNames, $folder);
+    }
+}
+
+
+if (!function_exists('setModeSwitch')) {
+    /**
+     * Set dark mode enabled status
+     *
+     * @param $flag
+     *
+     * @return void
+     */
+    function setModeSwitch($flag)
+    {
+        theme()->setModeSwitch($flag);
+    }
+}
+
+
+if (!function_exists('isModeSwitchEnabled')) {
+    /**
+     * Check dark mode status
+     *
+     * @return void
+     */
+    function isModeSwitchEnabled()
+    {
+        return theme()->isModeSwitchEnabled();
+    }
+}
+
+
+if (!function_exists('setModeDefault')) {
+    /**
+     * Set the mode to dark or light
+     *
+     * @param $mode
+     *
+     * @return void
+     */
+    function setModeDefault($mode)
+    {
+        theme()->setModeDefault($mode);
+    }
+}
+
+
+if (!function_exists('getModeDefault')) {
+    /**
+     * Get current mode
+     *
+     * @return void
+     */
+    function getModeDefault()
+    {
+        return theme()->getModeDefault();
+    }
+}
+
+
+if (!function_exists('setDirection')) {
+    /**
+     * Set style direction
+     *
+     * @param $direction
+     *
+     * @return void
+     */
+    function setDirection($direction)
+    {
+        theme()->setDirection($direction);
+    }
+}
+
+
+if (!function_exists('getDirection')) {
+    /**
+     * Get style direction
+     *
+     * @return void
+     */
+    function getDirection()
+    {
+        return theme()->getDirection();
+    }
+}
+
+
+if (!function_exists('isRtlDirection')) {
+    /**
+     * Check if style direction is RTL
+     *
+     * @return void
+     */
+    function isRtlDirection()
+    {
+        return theme()->isRtlDirection();
+    }
+}
+
+
+if (!function_exists('extendCssFilename')) {
+    /**
+     * Extend CSS file name with RTL or dark mode
+     *
+     * @param $path
+     *
+     * @return void
+     */
+    function extendCssFilename($path)
+    {
+        return theme()->extendCssFilename($path);
+    }
+}
+
+
+if (!function_exists('includeFavicon')) {
+    /**
+     * Include favicon from settings
+     *
+     * @return string
+     */
+    function includeFavicon()
+    {
+        return theme()->includeFavicon();
+    }
+}
+
+
+if (!function_exists('includeFonts')) {
+    /**
+     * Include the fonts from settings
+     *
+     * @return string
+     */
+    function includeFonts()
+    {
+        return theme()->includeFonts();
+    }
+}
+
+
+if (!function_exists('getGlobalAssets')) {
+    /**
+     * Get the global assets
+     *
+     * @param $type
+     *
+     * @return array
+     */
+    function getGlobalAssets($type = 'js')
+    {
+        return theme()->getGlobalAssets($type);
+    }
+}
+
+
+if (!function_exists('addVendors')) {
+    /**
+     * Add multiple vendors to the page by name. Refer to settings KT_THEME_VENDORS
+     *
+     * @param $vendors
+     *
+     * @return void
+     */
+    function addVendors($vendors)
+    {
+        theme()->addVendors($vendors);
+    }
+}
+
+
+if (!function_exists('addVendor')) {
+    /**
+     * Add single vendor to the page by name. Refer to settings KT_THEME_VENDORS
+     *
+     * @param $vendor
+     *
+     * @return void
+     */
+    function addVendor($vendor)
+    {
+        theme()->addVendor($vendor);
+    }
+}
+
+
+if (!function_exists('addJavascriptFile')) {
+    /**
+     * Add custom javascript file to the page
+     *
+     * @param $file
+     *
+     * @return void
+     */
+    function addJavascriptFile($file)
+    {
+        theme()->addJavascriptFile($file);
+    }
+}
+
+
+if (!function_exists('addCssFile')) {
+    /**
+     * Add custom CSS file to the page
+     *
+     * @param $file
+     *
+     * @return void
+     */
+    function addCssFile($file)
+    {
+        theme()->addCssFile($file);
+    }
+}
+
+
+if (!function_exists('getVendors')) {
+    /**
+     * Get vendor files from settings. Refer to settings KT_THEME_VENDORS
+     *
+     * @param $type
+     *
+     * @return array
+     */
+    function getVendors($type)
+    {
+        return theme()->getVendors($type);
+    }
+}
+
+
+if (!function_exists('getCustomJs')) {
+    /**
+     * Get custom js files from the settings
+     *
+     * @return array
+     */
+    function getCustomJs()
+    {
+        return theme()->getCustomJs();
+    }
+}
+
+
+if (!function_exists('getCustomCss')) {
+    /**
+     * Get custom css files from the settings
+     *
+     * @return array
+     */
+    function getCustomCss()
+    {
+        return theme()->getCustomCss();
+    }
+}
+
+
+if (!function_exists('getHtmlAttribute')) {
+    /**
+     * Get HTML attribute based on the scope
+     *
+     * @param $scope
+     * @param $attribute
+     *
+     * @return array
+     */
+    function getHtmlAttribute($scope, $attribute)
+    {
+        return theme()->getHtmlAttribute($scope, $attribute);
+    }
+}
+
+
+if (!function_exists('isUrl')) {
+    /**
+     * Get HTML attribute based on the scope
+     *
+     * @param $url
+     *
+     * @return mixed
+     */
+    function isUrl($url)
+    {
+        return filter_var($url, FILTER_VALIDATE_URL);
+    }
+}
+
+
+if (!function_exists('image')) {
+    /**
+     * Get image url by path
+     *
+     * @param $path
+     *
+     * @return string
+     */
+    function image($path)
+    {
+        return asset('assets/media/'.$path);
+    }
+}
+
+
+if (!function_exists('getIcon')) {
+    /**
+     * Get icon
+     *
+     * @param $path
+     *
+     * @return string
+     */
+    function getIcon($name, $class = '', $type = '', $tag = 'span')
+    {
+        return theme()->getIcon($name, $class, $type, $tag);
+    }
+}
+
+if (!function_exists('decimalToTime')) {
+    /**
+     * Decimal To Time
+     *
+     * @param $decimal
+     *
+     * @return string
+     */
+    function decimalToTime($decimal) {
+        $hours      = floor($decimal);
+        $minutes    = round(($decimal - $hours) * 60);
+        return str_pad($hours, 2, "0", STR_PAD_LEFT) . ':' . str_pad($minutes, 2, "0", STR_PAD_LEFT);
+    }
+}
+
+    if (!function_exists('createFlightSchedule')) {
+        function createFlightSchedule($message)
+        {
+            /*
+             * ======================================
+             * Adjusting new record for Flight tables
+             * ======================================
+             * */
+            if ($message) {
+                try {
+                    if (trim($message->message_type) === 'LDM') {
+                        $parsed_ldm = (new LDMMessageParser($message->message))->parse();
+                        LDMHandler($parsed_ldm, $message);
+                    }else if (trim($message->message_type) === 'PNL') {
+                        $raw_msg    = $message->message ?? null;
+                        $parsed_pnl = (new PNLMessageParser($raw_msg))->parse();
+                        PNLHandler($parsed_pnl, $message, $raw_msg);
+                    }else if (trim($message->message_type) === 'PRL') {
+                        $raw_msg    = $message->message ?? null;
+                        $parsed_pnl = (new PRLMessageParser($raw_msg))->parse();
+                        PRLHandler($parsed_pnl, $message, $raw_msg);
+                    }else {
+                        $raw_msg = $message->message;
+                        $parsedMessage = (new MVTMessageParser($message->message))->parse();
+                        MVTHandler($parsedMessage, $message, $raw_msg);
+                    }
+                } catch (\Exception $exception) {
+                    Log::error($exception);
+                }
+            }
+            return true;
+        }
+    }
+
+    if (!function_exists('LDMHandler'))
+    {
+        function LDMHandler($parsed_LDM, $message)
+        {
+            if(!isset($parsed_LDM['flight_details'])) {
+                return true;
+            }
+            $flight_sector_id           = 0;
+            $loading_details            = $parsed_LDM['load_details'] ?? [];
+            $airline_iata               = $parsed_LDM['flight_details']['airline_code'] ?? '';
+            $flight_number              = $parsed_LDM['flight_details']['flight_number'] ?? '';
+            $flight_day                 = $parsed_LDM['flight_details']['date'] ?? '';
+            $flight_date                = $parsed_LDM['flight_details']['flight_date'] ?? date('Y-m-d');
+
+            $received_time              = Carbon::parse($message->received_datetime)->format('H:i:s');
+            $flight_datetime_carbon     = Carbon::parse($flight_date)->setTimeFromTimeString($received_time);
+            $flight_datetime            = $flight_datetime_carbon->toDateTimeString();
+
+            $aircraft_reg               = $parsed_LDM['flight_details']['aircraft_reg'] ?? '';
+            $flightIdentifier           = $parsed_LDM['flight_details']['call_sign'] .'/'.$flight_day;
+            $flightInfo                 = $parsed_LDM['flight_details']['call_sign'];
+            $destination                = $parsed_LDM['load_details'][0]['destination'] ?? '';
+            $pax_counts                 = $parsed_LDM['load_details'][0]['pax_counts'] ?? array();
+            $compartment_weights        = $parsed_LDM['load_details'][0]['compartment_weights'] ?? array();
+            $total_dead_weight          = $parsed_LDM['load_details'][0]['total_dead_weight'] ?? 0;
+            $baggage                    = $parsed_LDM['supplementary_info'][0]['baggage'] ?? array();
+
+            $classInfo                  = $parsed_LDM['flight_details']['class_info'] ?? [];
+
+            $cargo                      = $parsed_LDM['supplementary_info'][0]['cargo'] ?? array();
+            $crew                       = $parsed_LDM['flight_details']['crew'] ?? '';
+            $cargo_in_cabin             = $parsed_LDM['load_details'][0]['cargo_in_cabin'] ?? 0;
+            $deadhead_crew              = $parsed_LDM['load_details'][0]['deadhead_crew'] ?? 0;
+            $mail                       = $parsed_LDM['supplementary_info'][0]['mail'] ?? array();
+
+            $fuel                       = $parsed_LDM['fuel'] ?? '';
+            $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
+            $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
+
+            $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
+            $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
+            $arrival_airportId          = getAirportIdByIataCode($destination);
+
+            $airline_iata               = substr($flightInfo, 0, 2);
+            $airline_icao               = substr($flightInfo, 0, 3) ?? null;
+            $airline                    = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $db_airline_icao            = $airline ? $airline->icao : null;
+            $db_airline_iata            = $airline ? $airline->iata : $airline_iata;
+            $charCount                  = 2;
+            if($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+            $flight_info_new            = trim( $db_airline_iata . ' ' . ltrim(substr($flightInfo, $charCount),0));
+            $airline_iata               = $airline ? $airline->iata : null;
+            $flight                     = Flight::where('flight_info', $flight_info_new)
+                                            ->where('flight_day', $flight_day)
+                                            ->whereDate('flight_datetime', $flight_date)
+                                            ->where(function ($query) use ($arrival_airportId) {
+                                                if($arrival_airportId) {
+                                                    $query->where('arrival_airport_id', $arrival_airportId)
+                                                        ->orWhere('arrival_airport_id',0)
+                                                        ->orWhereNull('arrival_airport_id');
+                                                }
+                                            })
+                                            ->first();
+
+            if($flight) {
+                $flight->pax_inf_actual     = isset($pax_counts['infant']) ? $pax_counts['infant'] : null;
+                $flight->pax_adults_actual  = isset($pax_counts['adult']) ? $pax_counts['adult'] : null;
+                $flight->pax_m_actual       = isset($pax_counts['male']) ? $pax_counts['male'] : null;
+                $flight->pax_f_actual       = isset($pax_counts['female']) ? $pax_counts['female'] : null;
+                $flight->pax_ch_actual      = isset($pax_counts['child']) ? $pax_counts['child'] : null;
+                $flight->crew               = $crew;
+                $flight->deadhead_crew      = $deadhead_crew;
+                $flight->cargo_in_cabin     = $cargo_in_cabin;
+                $flight->fuel               = $fuel;
+                $flight->pax_c_actual       = $pax_c;
+                $flight->pax_y_actual       = $pax_y;
+                $flight->pax_w_actual       = $pax_w;
+                $flight->pax_a_actual       = $pax_f;
+
+                foreach ($classInfo as $class) {
+                    $type = strtoupper($class['type'] ?? ''); // Assuming the type is either 'C', 'Y', 'W', 'F'
+                    switch ($type) {
+
+                        // case 'J':
+                        case 'J':
+                        case 'C':
+                            $flight->capacity_c = $class['custom_format'] ?? null;
+                            break;
+                        case 'W':
+                            $flight->capacity_w = $class['custom_format'] ?? null;
+                            break;
+
+                            // case 'M':
+                        case 'Y':
+                            $flight->capacity_y = $class['custom_format'] ?? null;
+                            break;
+                        case 'M':
+                            $flight->capacity_m = $class['custom_format'] ?? null;
+                            break;
+                        case 'F':
+                            $flight->capacity_f = $class['custom_format'] ?? null;
+                            break;
+                        case 'S':
+                            $flight->capacity_s = $class['custom_format'] ?? null;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+
+                if (isset($compartment_weights) && is_array($compartment_weights)) {
+                    $flight->cmp_total_wt = $total_dead_weight;
+                    foreach ($compartment_weights as $compartment_weight) {
+                        list($compartment, $weight) = explode('/', $compartment_weight, 2);
+                        if($compartment) {
+                            $attributeName = "cmp_{$compartment}_wt";
+                            $flight->$attributeName = $weight;
+                        }
+
+                    }
+                }
+                if (isset($baggage) && is_array($baggage)) {
+                    $flight->baggage_pcs = $baggage['pieces'] ?? null;
+                    list($baggage_weight, $unit) = isset($baggage['weight']) ? explode('.', $baggage['weight'], 2) + [null, null] : [null, null];
+                    $flight->baggage = $baggage_weight ?? null;
+                }
+                if(isset($cargo) && is_array($cargo)) {
+                    $flight->cargo_pcs = $cargo['pieces'] ?? null;
+                    list($cargo_weight, $unit) = isset($cargo['weight']) ? explode('.', $cargo['weight'], 2) + [null, null] : [null, null];
+                    $flight->cargo = $cargo_weight ?? null;
+                }
+                if(isset($mail) && is_array($mail)) {
+                    // $flight->mail_pcs = $mail['pieces'] ?? null;
+                    // list($mail_weight, $unit) = isset($mail['weight']) ? explode('.', $mail['weight'], 2) + [null, null] : [null, null];
+                    $flight->mail = $mail['weight'] ?? null;
+                }
+
+                if($airline_iata && $aircraft_reg) {
+                    $airline_id             = getAirlineIdByIataCode($airline_iata);
+                    $aircraft               = registerAircraft($aircraft_reg, $airline_id);
+                    $flight->aircraft_id    = $aircraft->id ?? null;
+                }
+                $flight->save();
+            } else {
+                $airline_id = getAirlineIdByIataCode($airline_iata);
+                $aircraft   = registerAircraft($aircraft_reg, $airline_id);
+                $flight     = Flight::create([
+                    'flight_info'           => $flight_info_new,
+                    'flight_day'            => $flight_day,
+                    'ldm'                   => 1,
+                    'created_by_email'      => 1,
+                    'flight_datetime'       => $flight_datetime,
+                    'aircraft_id'           => $aircraft->id,
+                    'airline_id'            => $airline_id,
+                    'arrival_airport_id'    => $arrival_airportId,
+                    'pax_inf_actual'        => isset($pax_counts['infant']) ? $pax_counts['infant'] : null,
+                    'pax_adults_actual'     => isset($pax_counts['adult']) ? $pax_counts['adult'] : null,
+                    'pax_m_actual'          => isset($pax_counts['male']) ? $pax_counts['male'] : null,
+                    'pax_f_actual'          => isset($pax_counts['female']) ? $pax_counts['female'] : null,
+                    'pax_ch_actual'         => isset($pax_counts['child']) ? $pax_counts['child'] : null,
+                    'crew'                  => $crew,
+                    'deadhead_crew'         => $deadhead_crew,
+                    'cargo_in_cabin'        => $cargo_in_cabin,
+                    'fuel'                  => $fuel,
+                    'pax_c_actual'          => $pax_c,
+                    'pax_y_actual'          => $pax_y,
+                    'pax_w_actual'          => $pax_w,
+                    'pax_a_actual'          => $pax_f,
+                    'created_at'            => now()->toDateString(),
+                ]);
+
+               $master_id = __get_flight_number($flight);
+               $flight->master_id = $master_id;
+
+                foreach ($classInfo as $class) {
+                    $type = strtoupper($class['type'] ?? ''); // Assuming the type is either 'C', 'Y', 'W', 'F'
+                    switch ($type) {
+                        case 'J':
+                        case 'C':
+                            $flight->capacity_c = $class['custom_format'] ?? null;
+                            break;
+                        case 'W':
+                            $flight->capacity_w = $class['custom_format'] ?? null;
+                            break;
+                        // case 'Y':
+                        case 'Y':
+                            $flight->capacity_y = $class['custom_format'] ?? null;
+                            break;
+                        case 'M':
+                            $flight->capacity_m = $class['custom_format'] ?? null;
+                            break;
+                        case 'F':
+                            $flight->capacity_f = $class['custom_format'] ?? null;
+                            break;
+                        case 'S':
+                            $flight->capacity_s = $class['custom_format'] ?? null;
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+                if (isset($compartment_weights) && is_array($compartment_weights)) {
+                    $flight->cmp_total_wt = $total_dead_weight;
+                    foreach ($compartment_weights as $compartment_weight) {
+                        list($compartment, $weight) = explode('/', $compartment_weight, 2);
+                        if($compartment) {
+                            $attributeName = "cmp_{$compartment}_wt";
+                            $flight->$attributeName = $weight;
+                        }
+                    }
+                }
+                if (isset($baggage) && is_array($baggage)) {
+                    $flight->baggage_pcs = $baggage['pieces'] ?? null;
+                    list($baggage_weight, $unit) = isset($baggage['weight']) ? explode('.', $baggage['weight'], 2) + [null, null] : [null, null];
+                    $flight->baggage = $baggage_weight ?? null;
+                }
+                if(isset($cargo) && is_array($cargo)) {
+                    $flight->cargo_pcs = $cargo['pieces'] ?? null;
+                    list($cargo_weight, $unit) = isset($cargo['weight']) ? explode('.', $cargo['weight'], 2) + [null, null] : [null, null];
+                    $flight->cargo = $cargo_weight ?? null;
+                }
+                if(isset($mail) && is_array($mail)) {
+                    $flight->mail_pcs = $mail['pieces'] ?? null;
+                    list($mail_weight, $unit) = isset($mail['weight']) ? explode('.', $mail['weight'], 2) + [null, null] : [null, null];
+                    $flight->mail = $mail_weight ?? null;
+                }
+                $flight->save();
+            }
+
+            flightSequenceStore($flight->flight_datetime);
+
+            $attribute_message  = [
+                'flight_id'         => $flight->id,
+                'message_type'      => $message->message_type,
+                'message_id'        => $message->id,
+                'message'           => $message->message,
+                'is_arrival'        => 0,
+                'subject'           => $message->subject ?? '',
+                'source'            => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at'        => Carbon::now()->toDateTimeString(),
+                'updated_at'        => Carbon::now()->toDateTimeString()
+            ];
+
+            Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+            $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
+            updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
+
+
+            if(!empty($loading_details) and count($loading_details) > 1 ) {
+                foreach ($loading_details as $index => $detail) {
+                    if($index === 0) { continue; }
+                    $detail['destination'];
+                    if($detail['destination']) {
+                        $destination_airport_id = Airport::where('iata_code', $detail['destination'])
+                                                ->orWhere('icao_code', $detail['destination'])
+                                                ->orWhere('local_code', $detail['destination'])
+                                                ->value('id');
+                    }
+
+
+                    $pax_counts         = $detail['pax_counts'] ?? array();
+                    $destination        = $detail['destination'] ?? '';
+                    $cargo_in_cabin     = $detail['cargo_in_cabin'] ?? 0;
+                    $total_dead_weight  = $detail['total_dead_weight'] ?? 0;
+                    $pax_by_cabin       = $detail['pax_by_cabin'] ?? 0;
+                    $pax_c       = ($detail['pax_c']=='' ? '0' : $detail['pax_c'] );
+                    $pax_y       = ($detail['pax_y']=='' ? '0' : $detail['pax_y'] );
+                    $pax_w       = ($detail['pax_w']=='' ? '0' : $detail['pax_w'] );
+                    $pax_f       = ($detail['pax_f']=='' ? '0' : $detail['pax_f'] );
+
+                    $flight_sector = new FlightSectorLdm;
+                    $flight_sector->flight_id =  $flight->id;
+                    $flight_sector->arrival_id =  $destination_airport_id;
+                    $flight_sector->pax_m_actual =  $pax_counts['male'];
+                    $flight_sector->pax_f_actual =  $pax_counts['female'];
+                    $flight_sector->pax_ch_actual =  $pax_counts['child'];
+                    $flight_sector->pax_adults_actual =  $pax_counts['adult'] ?? '-';
+                    $flight_sector->pax_inf_actual =  $pax_counts['infant'];
+                    $flight_sector->cargo_in_cabin =  $cargo_in_cabin;
+                    $flight_sector->total_dead_weight =  $total_dead_weight;
+                    $flight_sector->pax_a_actual =  $pax_f;
+                    $flight_sector->pax_c_actual =  $pax_c;
+                    $flight_sector->pax_w_actual =  $pax_w;
+                    $flight_sector->pax_y_actual =  $pax_y;
+                    $flight_sector->save();
+                    $flight_sector_id = $flight_sector->id ?? 0;
+                }
+            }
+
+            $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;         
+            if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
+                    $item = $supplementary_info[1];                    
+                        $item['destination'];
+                        if($item['destination']) {
+                            $destination_airport_id = Airport::where('iata_code', $item['destination'])
+                                                    ->orWhere('icao_code', $item['destination'])
+                                                    ->orWhere('local_code', $item['destination'])
+                                                    ->value('id');
+                        }
+                        $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
+                        $baggage_weight         = $item['baggage']['weight'] ?? '-';
+                        $cargo                  = $item['cargo'] ?? '-';
+                        $mail                   = $item['mail'] ?? '-';
+                        $transit                = $item['transit'] ?? '-';
+                        $eic                    = $item['eic'] ?? '-';
+                        $flight_sector = FlightSectorLdm::where('id',$flight_sector_id)->first();
+                        $flight_sector->flight_id =  $flight->id;
+                        $flight_sector->arrival_id =  $destination_airport_id;
+                        $flight_sector->baggage_pcs =  $baggage_pieces;
+                        $flight_sector->baggage =  $baggage_weight;
+                        $flight_sector->cargo =  $cargo;
+                        $flight_sector->eic =  $eic;
+                        $flight_sector->mail =  $mail;
+                        $flight_sector->save();
+            }
+        }
+    }
+
+    if (!function_exists('MVTHandler'))
+    {
+        function MVTHandler($parsedMessage, $message, $raw_msg): bool
+        {
+
+            /*
+             * ======================================
+             * Adjusting new record for Flight tables
+             * ======================================
+             * */
+
+            if(!isset($parsedMessage['flight_info'])) {
+                return true;
+            }
+
+            $aFlight                            = explode("/", $parsedMessage['flight_info']);
+            $flightInfo                         = $aFlight[0];
+            $flightDay                          = str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
+            $flightDate                         = $parsedMessage['flight_date'];
+            $airline_iata                       = substr($flightInfo, 0, 2);
+            $airline_icao                       = substr($flightInfo, 0, 3) ?? null;
+            $airline                            = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $airline_id                         = $airline ? $airline->id : null;
+            $airline_iata                       = $airline ? $airline->iata : null;
+            $db_airline_icao                       = $airline ? $airline->icao : null;
+            $charCount                          = 2;
+            if($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+
+
+            if($airline_id == 16 || $airline_id == 18 || $airline_id == 24 ){
+                Airline::where('id', $airline_id)->update([
+                    'flag_mvt_ldm' => '1'
+                ]);
+                // if flag_mvt_ldm 1 it means thats pax details come from MVT , 1 is mvt and bydefault its from ldm whcih status is 0
+            }
+
+            $flight_info_new                    = trim( $airline_iata . ' ' . ltrim(substr($flightInfo, $charCount),0));
+            $aircraft                           = registerAircraft($parsedMessage['aircraft_registration'], $airline_id);
+            $destination_airport_code           = $parsedMessage['destination'] ?? "";
+            $final_destination_airport_code     = $parsedMessage['final_destination'] ?? "";
+            $destination_airport_id             = null;
+            $final_destination_airport_id       = null;
+            $parsedMessage['received_datetime'] = $message->received_datetime;
+
+            if($destination_airport_code) {
+                $destination_airport_id = Airport::where('iata_code', $destination_airport_code)
+                                        ->orWhere('icao_code', $destination_airport_code)
+                                        ->orWhere('local_code', $destination_airport_code)
+                                        ->value('id');
+            }
+
+            if($final_destination_airport_code) {
+                    $final_destination_airport_id = Airport::where('iata_code', $final_destination_airport_code)
+                                                    ->orWhere('icao_code', $final_destination_airport_code)
+                                                    ->orWhere('local_code', $final_destination_airport_code)
+                                                    ->value('id');
+            }
+
+           if($destination_airport_id ===  $final_destination_airport_id) {
+                $destination_airport_id = null;
+            }
+
+            $actual_departure           = $parsedMessage["actual_departure"] ?? null;
+            $estimated_departure        = $parsedMessage["estimated_departure"] ?? null;
+            $estimated_arrival          = $parsedMessage["estimated_arrival"] ?? null;
+            $estimated_take_off_time    = $parsedMessage["estimated_take_off_time"] ?? null;
+            $actual_take_off_time       = $parsedMessage["actual_take_off_time"] ?? null;
+            $arrival_touchdown          = $parsedMessage["arrival_touchdown"] ?? null;
+            $arrival_onblock            = $parsedMessage["arrival_onblock"] ?? null;
+            $desiredDate                = $flightDate;
+            $actual_departure_day       = empty($parsedMessage["actual_departure_day"]) ? $flightDay : $parsedMessage["actual_departure_day"];
+            $estimated_departure_day    = empty($parsedMessage["estimated_departure_day"]) ? $flightDay : $parsedMessage["estimated_departure_day"];
+            $estimated_take_off_time_day= empty($parsedMessage["estimated_take_off_time_day"]) ? $flightDay : $parsedMessage["estimated_take_off_time_day"];
+            $actual_take_off_time_day   = empty($parsedMessage["actual_take_off_time_day"]) ? $flightDay : $parsedMessage["actual_take_off_time_day"];
+            $estimated_arrival_day      = empty($parsedMessage["estimated_arrival_day"]) ? $flightDay : $parsedMessage["estimated_arrival_day"];
+            $pax_mvt_total              = $parsedMessage['number_of_passengers'] ?? null;
+            $pax_mvt_inf                = $parsedMessage['infants'] ?? null;
+            $baggage_pieces             = $parsedMessage['baggage_count'] ?? null;
+            $flight_code             = $parsedMessage['flight_code'] ?? null;
+
+            $departure_date = dateFlight($estimated_departure_day);
+            $arrival_date   = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day) : null;
+            $etd            = !is_null($estimated_departure) ? dateTimeFlight($estimated_departure_day, $estimated_departure) : null;
+            $atd            = !is_null($actual_departure) ? dateTimeFlight($actual_departure_day, $actual_departure) : null;
+            $abn            = !is_null($actual_departure) ? dateTimeFlight($actual_take_off_time_day, $actual_take_off_time) : null;
+            $etot           = !is_null($actual_departure) ? dateTimeFlight($estimated_take_off_time_day, $estimated_take_off_time) : null;
+            $eta            = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival) : null;
+            $tdn            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_touchdown) : null;
+            $ata            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_onblock) : null;
+            $is_arrival     = 0;
+
+            if(isset($parsedMessage['arrival_touchdown']) and !empty($parsedMessage['arrival_touchdown'])) {
+                $is_arrival = 1;
+            }else if(isset($parsedMessage['arrival_onblock']) and !empty($parsedMessage['arrival_onblock'])) {
+                $is_arrival = 1;
+            }
+
+            $is_arrival     = 0;
+
+            if(isset($parsedMessage['arrival_touchdown']) and !empty($parsedMessage['arrival_touchdown'])) {
+                $is_arrival = 1;
+            }else if(isset($parsedMessage['arrival_onblock']) and !empty($parsedMessage['arrival_onblock'])) {
+                $is_arrival = 1;
+            }else  {
+                $is_arrival = 0;
+            }
+            $flight_exist   = Flight::where('flight_info', $flight_info_new)
+                            ->where('flight_day', $flightDay)
+                            ->whereDate('flight_datetime', $flightDate)
+                            ->where(function ($query) use ($destination_airport_id) {
+                                if($destination_airport_id) {
+                                    $query->where('departure_airport_id', $destination_airport_id)
+                                        ->orWhere('departure_airport_id', 0)
+                                        ->orWhereNull('departure_airport_id');
+                                }
+                            })
+                            ->where(function ($query) use ($final_destination_airport_id) {
+                                if($final_destination_airport_id) {
+                                    $query->where('arrival_airport_id', $final_destination_airport_id)
+                                        ->orWhere('arrival_airport_id', 0)
+                                        ->orWhereNull('arrival_airport_id');
+                                }
+                            })
+                            ->first();
+
+            if ($flight_exist) {
+                if($final_destination_airport_id) {
+                    $flight_exist->arrival_airport_id   = $final_destination_airport_id;
+                    $flight_exist->arrival_date         = $arrival_date;
+                }
+                if($destination_airport_id) {
+                    $flight_exist->departure_airport_id   = $destination_airport_id;
+                }
+                if($etd) {$flight_exist->etd   = $etd;}
+                if($atd) {$flight_exist->atd   = $atd;}
+                if($abn) {$flight_exist->abn   = $abn;}
+                if($etot) {$flight_exist->etot = $etot;}
+                if($eta) {$flight_exist->eta   = $eta;}
+                if($tdn) {$flight_exist->tdn   = $tdn;}
+                if($ata) {$flight_exist->ata   = $ata;}
+                if($pax_mvt_total) {$flight_exist->pax_mvt_total            = $pax_mvt_total;}
+                if($pax_mvt_inf) {$flight_exist->pax_mvt_inf                = $pax_mvt_inf;}
+
+                if($baggage_pieces) {$flight_exist->baggage_pcs                = $baggage_pieces;}
+
+
+                if($pax_mvt_inf) {$flight_exist->pax_inf_actual                = $pax_mvt_inf;}
+
+                if($airline_id) {$flight_exist->airline_id                          = $airline_id ?? 0;}
+                if($aircraft->id) {$flight_exist->aircraft_id                       = $aircraft->id ?? 0;}
+                if($aircraft->aircraft_type_id) {$flight_exist->aircraft_type_id    = $aircraft->aircraft_type_id ?? null;}
+
+                if($departure_date) {$flight_exist->departure_date                  = $departure_date;}
+                if($arrival_date) {$flight_exist->arrival_date                      = $arrival_date;}
+
+                $flight_exist->save();
+                $flight = $flight_exist;
+            } else {
+                $flight = Flight::create([
+                    'flight_info'           => $flight_info_new,
+                    'flight_day'            => $flightDay,
+                    'flight_datetime'       => $flightDate,
+                    'created_by_email'      => 1,
+                    'airline_id'            => $airline_id,
+                    'aircraft_id'           => $aircraft->id,
+                    'aircraft_type_id'      => $aircraft->aircraft_type_id ?? null,
+                    'departure_airport_id'  => $destination_airport_id,
+                    'arrival_airport_id'    => $final_destination_airport_id,
+                    'departure_date'        => $departure_date,
+                    'arrival_date'          => $arrival_date,
+                    'etd'                   => $etd,
+                    'atd'                   => $atd,
+                    'abn'                   => $abn,
+                    'etot'                  => $etot,
+                    'eta'                   => $eta,
+                    'tdn'                   => $tdn,
+                    'ata'                   => $ata,
+                    'pax_mvt_total'         => $pax_mvt_total,
+                    'pax_mvt_inf'           => $pax_mvt_inf,
+                    'baggage_pcs'           => $baggage_pieces,
+                    // 'pax_y_actual'          => $pax_mvt_total,
+                    'pax_inf_actual'        => $pax_mvt_inf,
+                    'created_at'            => $flightDate,
+                ]);
+            }
+
+            flightSequenceStore($flight->flight_datetime);
+
+            $master_id = __get_flight_number($flight);
+            $flight->master_id = $master_id;
+            $flight->save();
+
+            if($atd && $flight && Carbon::parse($atd)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'ATD is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'atd' => null
+                ]);
+            }
+
+            if($ata && $flight && Carbon::parse($ata)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'ATA is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'ata' => null
+                ]);
+            }
+
+            $attribute_message  = [
+                'flight_id'         => $flight->id,
+                'message_type'      => $parsedMessage['message_type'] ?? '',
+                'message_id'        => $message->id,
+                'message'           => $raw_msg,
+                'is_arrival'        => $is_arrival,
+                'subject'           => $message->subject ?? '',
+                'source'            => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at'        => Carbon::now()->toDateTimeString(),
+                'updated_at'        => Carbon::now()->toDateTimeString()
+            ];
+
+            Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+            updateRawMsgs($parsedMessage['flight_info'], $desiredDate, $flight->id);
+
+            if(isset($parsedMessage['flight_delay']) and !empty($parsedMessage['flight_delay'])) {
+                foreach ($parsedMessage['flight_delay'] as $delay) {
+                    updateDLMsgs([
+                        'flight_id'     => $flight->id,
+                        'delay_type'    => $delay['delay_type'] ?? '',
+                        'delay_code'    => $delay['delay_code'] ?? '',
+                        'delay_date'    => $delay['delay_time'] ?? '',
+                        'created_at'    => now()->toDateTimeString(),
+                        'updated_at'    => now()->toDateTimeString()
+                    ]);
+                }
+            }
+            return true;
+        }
+    }
+
+    if (!function_exists('PNLHandler'))
+    {
+        function PNLHandler($parsedMessage, $message, $raw_msg): bool
+        {
+            /*
+             * ======================================
+             * Adjusting new record for Flight tables
+             * ======================================
+             * */
+            if(!isset($parsedMessage['flight_details']) || empty($parsedMessage['flight_details'])) {
+                return true;
+            }
+
+            $flight_details                     = $parsedMessage['flight_details'] ?? [];
+            $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
+            $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
+            $aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
+            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
+            $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
+            $airline_iata                       = substr($flight_number, 0, 2);
+            $airline_icao                       = substr($flight_number, 0, 3) ?? null;
+            $airline                            = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $airline_id                         = $airline ? $airline->id : null;
+            $airline_iata                       = $airline ? $airline->iata : null;
+            $db_airline_icao                    = $airline ? $airline->icao : null;
+            $charCount                          = 2;
+            $desiredDate                        = $flightDate;
+            if($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+
+            $received_time                      = Carbon::parse($message->received_datetime)->format('H:i:s');
+            $flightDateTime                     = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
+            $flight_info_new                    = trim( $airline_iata . ' ' . ltrim(substr($flight_number, $charCount),0));
+
+            $destination_airport_id             = null;
+            $final_destination_airport_id       = null;
+            $parsedMessage['received_datetime'] = $message->received_datetime;
+
+            if($destination_airport_code) {
+                $destination_airport_id = Airport::where('iata_code', $destination_airport_code)
+                    ->orWhere('icao_code', $destination_airport_code)
+                    ->orWhere('local_code', $destination_airport_code)
+                    ->value('id');
+            }
+
+            if($final_destination_airport_code) {
+                $final_destination_airport_id = Airport::where('iata_code', $final_destination_airport_code)
+                    ->orWhere('icao_code', $final_destination_airport_code)
+                    ->orWhere('local_code', $final_destination_airport_code)
+                    ->value('id');
+            }
+
+            if($destination_airport_id ===  $final_destination_airport_id) {
+                $destination_airport_id = null;
+            }
+
+            $flight_exist   = Flight::where('flight_info', $flight_info_new)
+                ->where('flight_day', $flightDay)
+                ->whereDate('flight_datetime', $flightDate)
+                ->where(function ($query) use ($destination_airport_id) {
+                    if($destination_airport_id) {
+                        $query->where('departure_airport_id', $destination_airport_id)
+                            ->orWhere('departure_airport_id', 0)
+                            ->orWhereNull('departure_airport_id');
+                    }
+                })
+                ->where(function ($query) use ($final_destination_airport_id) {
+                    if($final_destination_airport_id) {
+                        $query->where('arrival_airport_id', $final_destination_airport_id)
+                            ->orWhere('arrival_airport_id', 0)
+                            ->orWhereNull('arrival_airport_id');
+                    }
+                })
+                ->first();
+
+            if ($flight_exist) {
+                if($final_destination_airport_id) {
+                    $flight_exist->arrival_airport_id   = $final_destination_airport_id;
+                    $flight_exist->arrival_date         = $flightDateTime;
+                }
+                if($destination_airport_id) {
+                    $flight_exist->departure_airport_id   = $destination_airport_id;
+                }
+                $flight_exist->save();
+                $flight = $flight_exist;
+            } else {
+                $flight = Flight::create([
+                    'pnl'                   => 1,
+                    'flight_info'           => $flight_info_new,
+                    'flight_day'            => $flightDay,
+                    'flight_datetime'       => $flightDateTime,
+                    'created_by_email'      => 1,
+                    'airline_id'            => $airline_id,
+                    'aircraft_id'           => null,
+                    'aircraft_type_id'      => null,
+                    'departure_airport_id'  => $destination_airport_id,
+                    'arrival_airport_id'    => $final_destination_airport_id,
+                    'departure_date'        => $flightDateTime,
+                    'arrival_date'          => $flightDateTime,
+                    'etd'                   => null,
+                    'atd'                   => null,
+                    'abn'                   => null,
+                    'etot'                  => null,
+                    'eta'                   => null,
+                    'tdn'                   => null,
+                    'ata'                   => null,
+                    'created_at'            => Carbon::now()->toDateTimeString(),
+                ]);
+                $master_id = __get_flight_number($flight);
+                $flight->master_id = $master_id;
+                $flight->save();
+            }
+
+            flightSequenceStore($flight->flight_datetime);
+
+            $attribute_message  = [
+                'flight_id'         => $flight->id,
+                'message_type'      => $parsedMessage['message_type'] ?? '',
+                'message_id'        => $message->id,
+                'message'           => $raw_msg,
+                'is_arrival'        => 0,
+                'subject'           => $message->subject ?? '',
+                'source'            => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at'        => Carbon::now()->toDateTimeString(),
+                'updated_at'        => Carbon::now()->toDateTimeString()
+            ];
+
+            Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+            return true;
+        }
+    }
+
+    if (!function_exists('PRLHandler'))
+    {
+        function PRLHandler($parsedMessage, $message, $raw_msg): bool
+        {
+            /*
+             * ======================================
+             * Adjusting new record for Flight tables
+             * ======================================
+             * */
+            if(!isset($parsedMessage['flight_details']) || empty($parsedMessage['flight_details'])) {
+                return true;
+            }
+
+            $flight_details                     = $parsedMessage['flight_details'] ?? [];
+            $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
+            $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
+            $aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
+            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
+            $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
+            $airline_iata                       = substr($flight_number, 0, 2);
+            $airline_icao                       = substr($flight_number, 0, 3) ?? null;
+            $airline                            = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $airline_id                         = $airline ? $airline->id : null;
+            $airline_iata                       = $airline ? $airline->iata : null;
+            $db_airline_icao                    = $airline ? $airline->icao : null;
+            $charCount                          = 2;
+            $desiredDate                        = $flightDate;
+            if($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+
+            $received_time                      = Carbon::parse($message->received_datetime)->format('H:i:s');
+            $flightDateTime                     = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
+            $flight_info_new                    = trim( $airline_iata . ' ' . ltrim(substr($flight_number, $charCount),0));
+
+            $destination_airport_id             = null;
+            $final_destination_airport_id       = null;
+            $parsedMessage['received_datetime'] = $message->received_datetime;
+
+            if($destination_airport_code) {
+                $destination_airport_id = Airport::where('iata_code', $destination_airport_code)
+                    ->orWhere('icao_code', $destination_airport_code)
+                    ->orWhere('local_code', $destination_airport_code)
+                    ->value('id');
+            }
+
+            if($final_destination_airport_code) {
+                $final_destination_airport_id = Airport::where('iata_code', $final_destination_airport_code)
+                    ->orWhere('icao_code', $final_destination_airport_code)
+                    ->orWhere('local_code', $final_destination_airport_code)
+                    ->value('id');
+            }
+
+            if($destination_airport_id ===  $final_destination_airport_id) {
+                $destination_airport_id = null;
+            }
+
+            $flight_exist   = Flight::where('flight_info', $flight_info_new)
+                ->where('flight_day', $flightDay)
+                ->whereDate('flight_datetime', $flightDate)
+                ->where(function ($query) use ($destination_airport_id) {
+                    if($destination_airport_id) {
+                        $query->where('departure_airport_id', $destination_airport_id)
+                            ->orWhere('departure_airport_id', 0)
+                            ->orWhereNull('departure_airport_id');
+                    }
+                })
+                ->where(function ($query) use ($final_destination_airport_id) {
+                    if($final_destination_airport_id) {
+                        $query->where('arrival_airport_id', $final_destination_airport_id)
+                            ->orWhere('arrival_airport_id', 0)
+                            ->orWhereNull('arrival_airport_id');
+                    }
+                })
+                ->first();
+
+            if ($flight_exist) {
+                if($final_destination_airport_id) {
+                    $flight_exist->arrival_airport_id   = $final_destination_airport_id;
+                    $flight_exist->arrival_date         = $flightDateTime;
+                }
+                if($destination_airport_id) {
+                    $flight_exist->departure_airport_id   = $destination_airport_id;
+                }
+                $flight_exist->save();
+                $flight = $flight_exist;
+            } else {
+                $flight = Flight::create([
+                    'pnl'                   => 2,
+                    'flight_info'           => $flight_info_new,
+                    'flight_day'            => $flightDay,
+                    'flight_datetime'       => $flightDateTime,
+                    'created_by_email'      => 1,
+                    'airline_id'            => $airline_id,
+                    'aircraft_id'           => null,
+                    'aircraft_type_id'      => null,
+                    'departure_airport_id'  => $destination_airport_id,
+                    'arrival_airport_id'    => $final_destination_airport_id,
+                    'departure_date'        => $flightDateTime,
+                    'arrival_date'          => $flightDateTime,
+                    'etd'                   => null,
+                    'atd'                   => null,
+                    'abn'                   => null,
+                    'etot'                  => null,
+                    'eta'                   => null,
+                    'tdn'                   => null,
+                    'ata'                   => null,
+                    'created_at'            => Carbon::now()->toDateTimeString(),
+                ]);
+                $master_id = __get_flight_number($flight);
+                $flight->master_id = $master_id;
+                $flight->save();
+            }
+
+            flightSequenceStore($flight->flight_datetime);
+
+            $attribute_message  = [
+                'flight_id'         => $flight->id,
+                'message_type'      => $parsedMessage['message_type'] ?? '',
+                'message_id'        => $message->id,
+                'message'           => $raw_msg,
+                'is_arrival'        => 0,
+                'subject'           => $message->subject ?? '',
+                'source'            => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at'        => Carbon::now()->toDateTimeString(),
+                'updated_at'        => Carbon::now()->toDateTimeString()
+            ];
+
+            Messages::updateOrCreate(
+                ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                $attribute_message
+            );
+            return true;
+        }
+    }
+
+    if (!function_exists('updateRawMsgs')) {
+        /**
+         * Include additional Msgs using identifier.
+         *
+         * @param $identifier
+         * @param $date
+         * @param $flight_id
+         *
+         * @return boolean
+         */
+        function updateRawMsgs($identifier, $date, $flight_id) {
+            $new_message = [];
+            if(!empty($flight_id) and !empty($identifier)) {
+                $messages     = IMAPMsgs::whereDate('received_datetime',$date)
+                                ->where('message', 'LIKE', "%{$identifier}%")
+                                ->where('message_type', '!=', "MVT")
+                                ->where('message_type', '!=', "MVA")
+                                ->where('message_type', '!=', "LDM")
+                                ->where('message_type', '!=', "PNL")
+                                ->where('message_type', '!=', "PRL")
+                                ->whereNotNull('message_type')
+                                ->get();
+                foreach ($messages as $message) {
+                    $new_message = [
+                        'flight_id'         => $flight_id,
+                        'message_type'      => $message->message_type,
+                        'message_id'        => $message->id,
+                        'message'           => $message->message,
+                        'is_arrival'        => 0,
+                        'subject'           => $message->subject ?? '',
+                        'source'            => $message->source ?? '',
+                        'received_datetime' => $message->received_datetime,
+                        'created_at'        => Carbon::now()->toDateTimeString(),
+                        'updated_at'        => Carbon::now()->toDateTimeString()
+                    ];
+                    Messages::updateOrCreate(
+                        ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                        $new_message
+                    );
+                }
+            }
+            return true;
+        }
+    }
+
+    if (!function_exists('updateDLMsgs')) {
+        /**
+         * Save Delay Codes against flights.
+         * @param $flight_id
+         * @param $delay_data
+         *
+         * @return boolean
+         */
+        function updateDLMsgs($delay_data) {
+            if(!empty($delay_data)) {
+                FlightDelays::updateOrCreate(
+                    [
+                        'flight_id'     => $delay_data['flight_id'],
+                        'delay_code'    => $delay_data['delay_code'],
+                        'delay_date'    => $delay_data['delay_date']
+                    ],
+                    $delay_data
+                );
+            }
+            return true;
+        }
+    }
+
+    if (!function_exists('dateTimeFlight')) {
+        function dateTimeFlight($estimated_departure_day, $estimated_departure_time)
+        {
+            if($estimated_departure_day == null || $estimated_departure_time == null)
+                return null;
+            // Get the current month and year
+            $currentMonth = now()->format('m');
+            $currentYear = now()->format('Y');
+
+            // Combine day, month, year, and time components
+            $datetimeString = "$currentYear-$currentMonth-$estimated_departure_day $estimated_departure_time";
+
+            // Create a Carbon instance from the combined string
+            $carbonDateTime = Carbon::createFromFormat('Y-m-d Hi', $datetimeString);
+
+            // Format the Carbon instance to "yyyy-MM-dd HH:mm:ss"
+            return $carbonDateTime->format('Y-m-d H:i:s');
+        }
+    }
+
+    if (!function_exists('dateFlight')) {
+        function dateFlight($estimated_departure_day)
+        {
+            if($estimated_departure_day == null)
+                return null;
+            // Get the current month and year
+            $currentMonth = now()->format('m');
+            $currentYear = now()->format('Y');
+
+            // Combine day, month, year, and time components
+            $datetimeString = "$currentYear-$currentMonth-$estimated_departure_day";
+
+            // Create a Carbon instance from the combined string
+            $carbonDateTime = Carbon::createFromFormat('Y-m-d', $datetimeString);
+
+            // Format the Carbon instance to "yyyy-MM-dd HH:mm:ss"
+            return $carbonDateTime->format('Y-m-d');
+        }
+    }
+
+    if (!function_exists('formatTimestamps')){
+        function formatTimestamps($timestamp)
+        {
+            $formats = [
+                'date_time'=> $timestamp ? Carbon::parse($timestamp)->format('Y-m-d H:i') : '',
+                'date' => $timestamp ? Carbon::parse($timestamp)->format('d M y') : '--',
+                'day_time' => $timestamp ? Carbon::parse($timestamp)->format('d H:i') : '--',
+                'time' => $timestamp ? Carbon::parse($timestamp)->format('H:i') : '--',
+            ];
+
+            return $formats;
+        }
+    }
+
+    // get airport id by iata code
+    if (!function_exists('getAirportIdByIataCode')) {
+        function getAirportIdByIataCode($iata_code)
+        {
+            if(!empty($iata_code)) {
+                return Airport::where('iata_code', $iata_code)
+                    ->orWhere('icao_code', $iata_code)
+                    ->orWhere('local_code', $iata_code)
+                    ->value('id');
+            }
+        }
+    }
+
+    if (!function_exists('getAirlineIdByIataCode')) {
+        function getAirlineIdByIataCode($iata_code)
+        {
+            $airline        = Airline::where('iata', $iata_code)->first();
+            return $airline ? $airline->id : null;
+        }
+    }
+
+    if (!function_exists('check_msg_available')) {
+        function check_msg_available($flight_messages, $type) {
+           $style = '';
+           if(is_array($type)) {
+               if(!empty($flight_messages) and $flight_messages->whereIn('message_type',$type)->count() > 0) {
+                   $style = 'style="background: #add58f;"';
+               }
+           }else{
+               if(!empty($flight_messages) and $flight_messages->where('message_type',$type)->count() > 0) {
+                   $style = 'style="background: #add58f;"';
+               }
+           }
+           return $style;
+        }
+    }
+
+
+    if(!function_exists('registerAircraft'))
+    {
+        function registerAircraft($aircraftRegistration, $airline_id)
+        {
+            # aircraft insertion
+            $existingAircraft   = Aircraft::where('mvt_name', $aircraftRegistration)->first();
+            if(!$existingAircraft) {
+                $first_letter       = substr($aircraftRegistration, 0, 1);
+                $first_two_letter   = substr($aircraftRegistration, 0, 2);
+                $first_three_letter = substr($aircraftRegistration, 0, 3);
+                $prefix             = AircraftRegistrationPrefix::where('prefix', $first_two_letter)
+                                    ->orWhere('prefix', $first_three_letter)
+                                    ->orWhere('prefix', $first_letter)
+                                    ->first();
+                if ($prefix) {
+                    $aircraft_regis_prefix = $prefix->prefix . '-' . substr($aircraftRegistration, strlen($prefix->prefix));
+                    $aircraft_attr = ['prefix_id' => $prefix->id, 'name' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                } else {
+                    $aircraft_regis_prefix = substr($aircraftRegistration, 0, 2) . '-' . substr($aircraftRegistration, 2);
+                    $aircraft_attr = ['prefix_id' => null, 'name' => $aircraft_regis_prefix, 'airline_id' => $airline_id];
+                }
+                $aircraft   = Aircraft::firstOrCreate($aircraft_attr, $aircraft_attr);
+            } else {
+                $aircraft   = $existingAircraft;
+            }
+
+            return $aircraft;
+        }
+    }
+
+    if(!function_exists('utcToDateTime')) {
+        function utcToDateTime($utcTime) {
+            $currentTime = gmdate("Y-m-d");
+            $dateTimeString = $currentTime . " " . substr($utcTime, 0, 2) . ":" . substr($utcTime, 2);
+            $dateTime = DateTime::createFromFormat('Y-m-d H:i', $dateTimeString, new DateTimeZone('UTC'));
+            return $dateTime;
+        }
+    }
+
+    if(!function_exists('getAvailableDateTime')) {
+        function getAvailableDateTime($flight_id) {
+            $datetime = [
+                'arrival'   => null,
+                'departure' => null
+            ];
+            $flight = Flight::select('sta','pta','eta','tdn','ata','std','ptd','etd','atd','abn','etot')
+                        ->where('id', $flight_id)
+                        ->first();
+
+            if($flight) {
+                switch ($flight){
+                    case (!empty($flight->ata) && $flight->ata !== '--'):
+                        $datetime['arrival'] = $flight->ata;
+                        break;
+                    case (!empty($flight->eta) && $flight->eta !== '--'):
+                        $datetime['arrival'] = $flight->eta;
+                        break;
+                    case (!empty($flight->pta) && $flight->pta !== '--'):
+                        $datetime['arrival'] = $flight->pta;
+                        break;
+                    case (!empty($flight->tdn) && $flight->tdn !== '--'):
+                        $datetime['arrival'] = $flight->tdn;
+                        break;
+                    case (!empty($flight->sta) && $flight->sta !== '--'):
+                        $datetime['arrival'] = $flight->sta;
+                        break;
+                }
+
+                switch ($flight){
+                    case (!empty($flight->atd) && $flight->atd !== '--'):
+                        $datetime['departure'] = $flight->atd;
+                        break;
+                    case (!empty($flight->etd) && $flight->etd !== '--'):
+                        $datetime['departure'] = $flight->etd;
+                        break;
+                    case (!empty($flight->ptd) && $flight->ptd !== '--'):
+                        $datetime['departure'] = $flight->ptd;
+                        break;
+                    case (!empty($flight->abn) && $flight->abn !== '--'):
+                        $datetime['departure'] = $flight->abn;
+                        break;
+                    case (!empty($flight->etot) && $flight->etot !== '--'):
+                        $datetime['departure'] = $flight->etot;
+                        break;
+                    case (!empty($flight->std) && $flight->std !== '--'):
+                        $datetime['departure'] = $flight->std;
+                        break;
+                }
+            }
+
+            return $datetime;
+        }
+    }
+    if(!function_exists('checkOverlap')) {
+        function checkOverlap($flight1, $flight2) {
+            return $flight1['scheduled_departure_time'] < $flight2['scheduled_arrival_time'] &&
+                $flight1['scheduled_arrival_time'] > $flight2['scheduled_departure_time'];
+        }
+    }
+
+    if(!function_exists('sortFlights')) {
+        if(!function_exists('sortFlights')) {
+            function sortFlights($flights) {
+                usort($flights, function($a, $b) {
+                    $a['airline_id'] = $a['airline_id'] ?? PHP_INT_MAX;
+                    $b['airline_id'] = $b['airline_id'] ?? PHP_INT_MAX;
+                    $a['aircraft_id'] = $a['aircraft_id'] ?? PHP_INT_MAX;
+                    $b['aircraft_id'] = $b['aircraft_id'] ?? PHP_INT_MAX;
+                    $a['scheduled_departure_time'] = $a['scheduled_departure_time'] ?? PHP_INT_MAX;
+                    $b['scheduled_departure_time'] = $b['scheduled_departure_time'] ?? PHP_INT_MAX;
+                    $a['departure_airport_id'] = $a['departure_airport_id'] ?? PHP_INT_MAX;
+                    $b['departure_airport_id'] = $b['departure_airport_id'] ?? PHP_INT_MAX;
+                    $a['arrival_airport_id'] = $a['arrival_airport_id'] ?? PHP_INT_MAX;
+                    $b['arrival_airport_id'] = $b['arrival_airport_id'] ?? PHP_INT_MAX;
+
+                    if ($a['airline_id'] === $b['airline_id']) {
+                        if ($a['aircraft_id'] === $b['aircraft_id']) {
+                            if ($a['scheduled_departure_time'] === $b['scheduled_departure_time']) {
+                                if ($a['departure_airport_id'] === $b['departure_airport_id']) {
+                                    return $a['arrival_airport_id'] <=> $b['arrival_airport_id'];
+                                }
+                                return $a['departure_airport_id'] <=> $b['departure_airport_id'];
+                            }
+                            return $a['scheduled_departure_time'] <=> $b['scheduled_departure_time'];
+                        }
+                        return $a['aircraft_id'] <=> $b['aircraft_id'];
+                    }
+                    return $a['airline_id'] <=> $b['airline_id'];
+                });
+
+                $flights = array_reduce($flights, function($carry, $flight) {
+                    $carry[$flight['airline_id']][] = $flight;
+                    return $carry;
+                }, []);
+
+                $sortNum = 1;
+                $prevFlight = null;
+                $overlap = false;
+                foreach ($flights as $airline_id => &$airline_flights) {
+                    foreach ($airline_flights as &$flight) {
+                        if ($prevFlight) {
+                            if ($prevFlight['aircraft_id'] === $flight['aircraft_id'] ||
+                                substr($prevFlight['flight_info'], 0, -1) === substr($flight['flight_info'], 0, -1) ||
+                                (!$overlap && $prevFlight['scheduled_arrival_time'] <= $flight['scheduled_departure_time'])) {
+                                $flight['sort_num'] = $sortNum;
+                                $overlap = false;
+                            } else {
+                                $flight['sort_num'] = ++$sortNum;
+                                $overlap = true;
+                            }
+                        } else {
+                            $flight['sort_num'] = $sortNum;
+                        }
+                        $prevFlight = $flight;
+                    }
+                }
+                return $flights;
+            }
+        }
+    }
+
+    if(!function_exists('uploadFile')) {
+        function uploadFile($path,$file,$fileName = '') {
+            $name   =   "";
+            if (!empty($fileName)) {
+               $name    =   $fileName;
+            } else {
+                $name   =   Str::random(10);
+                $name .= '.' . $file->getClientOriginalExtension();
+            }
+            $filePath = $path .$name;
+        }
+    }
+
+    if(!function_exists('stringToDays')) {
+        function stringToDays($day) {
+            return match (strtolower($day)) {
+                'monday'    => 1,
+                'tuesday'   => 2,
+                'wednesday' => 3,
+                'thursday'  => 4,
+                'friday'    => 5,
+                'saturday'  => 6,
+                'sunday'    => 7,
+                default     => null,
+            };
+        }
+    }
+
+    if(!function_exists('dateFormatting')) {
+        function dateFormatting($date) {
+            $format_date    =   "";
+            switch (true) {
+                case strpos($date, '.') !== false:
+                    $format         =   "d.m";
+                    $date_array     =   explode('.', $date);
+                    if (($date_array[0]  <= 31) && ($date_array[1]  <= 12)) {
+                        $format     =   "d.m";
+                    } elseif (($date_array[0] <= 12) && ($date_array[1] <= 31)) {
+                        $format     =   "m.d";
+                    }
+                    if (strlen($date_array[2]) == 2) {
+                        $format     =   $format.".y";
+                    } else {
+                        $format     =   $format.".Y";
+                    }
+                    $format_date = Carbon::createFromFormat($format, $date)->format('Y-m-d');
+                    break;
+                case strpos($date, '/') !== false:
+                    $format         =   "d/m";
+                    $date_array     =   explode('/', $date);
+                    if (($date_array[0]  <= 31) && ($date_array[1]  <= 12)) {
+                        $format     =   "d/m";
+                    } elseif (($date_array[0] <= 12) && ($date_array[1] <= 31)) {
+                        $format     =   "m/d";
+                    }
+                    if (strlen($date_array[2]) == 2) {
+                        $format     =   $format."/y";
+                    } else {
+                        $format     =   $format."/Y";
+                    }
+                    $format_date = Carbon::createFromFormat($format, $date)->format('Y-m-d');
+                    break;
+                case strpos($date, ',') !== false:
+                        $format         =   "d,m";
+                        $date_array     =   explode(',', $date);
+                        if (($date_array[0]  <= 31) && ($date_array[1]  <= 12)) {
+                            $format     =   "d,m";
+                        } elseif (($date_array[0] <= 12) && ($date_array[1] <= 31)) {
+                            $format     =   "m,d";
+                        }
+                        if (strlen($date_array[2]) == 2) {
+                            $format     =   $format.",y";
+                        } else {
+                            $format     =   $format.",Y";
+                        }
+                        $format_date = Carbon::createFromFormat($format, $date)->format('Y-m-d');
+                    break;
+
+                case is_numeric($date):
+                        $format_date = Date::excelToDateTimeObject($date)->format('Y-m-d');
+                    break;
+                case Carbon::createFromFormat('dMY', $date)->isValid() !== false:
+                        $format_date = Carbon::createFromFormat('dMY', $date)->format('Y-m-d');
+                    break;
+                case preg_match('/^\d+$/', $date) !== false:
+                        $format_date = Date::excelToDateTimeObject($date)->format('Y-m-d');
+                    break;
+            }
+            return $format_date;
+        }
+    }
+
+    if(!function_exists('dateTimeFormat')) {
+        function dateTimeFormat($dateTime) {
+            return Carbon::parse($dateTime)->format('Y-m-d H:i');
+        }
+    }
+
+    if (!function_exists('ajax_form_response')) {
+        function ajax_form_response($output, $status=true, $message='', $format='json', $status_code=200) {
+            $response = [
+                'status'  => $status ? true : false,
+                'message' => $status ? $message : (is_array($output) ? implode("\n", $output) : $output),
+                // 'paging'  => self::$pagination ?: new stdClass(),
+            ];
+            if ( !$status ) {
+                $response['error_code'] = $message;
+                $response['message']    = is_array($output) ? implode("\n", $output) : $output;
+            } else {
+                if (is_array($output) && count($output)) {
+                    $response['body']   = $output;
+                } elseif (!is_array($output) && !empty($output)) {
+                    $response['body']   = $output;
+                } else {
+                    $response['body']   = (object)[];
+                }
+            }
+            return response()->json( $response, $status_code, ['Content-type'=> 'application/json; charset=utf-8'], JSON_PRESERVE_ZERO_FRACTION | JSON_UNESCAPED_UNICODE  );
+        }
+    }
+
+    if (!function_exists('allAirlines')) {
+        function allAirlines() {
+            return Airline::where('active','Y')->get();
+        }
+    }
+
+    if (!function_exists('timeChangeWithTimezone')) {
+        function timeChangeWithTimezone($time,$timezone) {
+            $timezone = (float) $timezone;
+            $initialTime = Carbon::createFromFormat('H:i', $time);
+
+            if ($timezone < 0) {
+                $resultTime = $initialTime->addHours(abs($timezone));
+            } else {
+                $resultTime = $initialTime->subHours(abs($timezone));
+            }
+
+            return $formattedResultTime = $resultTime->format('H:i');
+        }
+    }
+
+    if (!function_exists('getFlightData')) {
+        function getFlightData($flight_id) {
+            $flight_q       = Flight::where('id',$flight_id)->first();
+            $update_data    = [];
+
+            if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
+                $date   = $flight_q->flight_datetime;
+                $date   =  Carbon::parse($date)->format('Y-m-d');
+                $flight = strtolower(str_replace([' ', '-'], '', $flight_q->flight_info));
+                try {
+                    $client = new Client();
+                    $userAgents = [
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0',
+                        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1 Safari/605.1.15'
+                    ];
+                    $randomUserAgent    = $userAgents[array_rand($userAgents)];
+                    $headers            = ['headers' => ['User-Agent' => $randomUserAgent]];
+                    $client_response    = $client->get("https://www.flightradar24.com/data/flights/".$flight,$headers);
+                    $htmlContent        = $client_response->getBody()->getContents();
+                    $crawler            = new Crawler($htmlContent);
+                    $table              = $crawler->filter('#tbl-datatable');
+                    $data = [];
+                    if ($table->count() > 0) {
+                        $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
+                            if ($tr->filter('td')->count() > 0) {
+                                $rowData = $tr->filter('td')->each(function (Crawler $td, $j) {
+                                    return trim($td->text());
+                                });
+                                if ($rowData[2] !== "" &&  $rowData[2] !== " " && $rowData[2] != null && $rowData[2] !== "\u{A0}") {
+                                    $data[] = [
+                                        'date' => $rowData[2] ?? '-',
+                                        'from' => $rowData[3] ?? '-',
+                                        'to' => $rowData[4] ?? '-',
+                                        'aircraft' => $rowData[5] ?? '',//aircraft_type
+                                        'aircraft_reg' => $rowData[5] ?? '',//aircraft
+                                        'std' => str_replace('—', '', ($rowData[7] ?? null)),
+                                        'abn' => str_replace('—', '', ($rowData[8] ?? null)), // atd
+                                        'sta' => str_replace('—', '', ($rowData[9] ?? null)),
+                                        'tdn' => str_replace('—', '', ($rowData[11] ?? null)), // ata
+                                    ];
+                                }
+                            }
+                        });
+                    }
+                    $data       = collect($data);
+                    if($data->isNotEmpty()) {
+                        $pattern    = '/\((.*?)\)/';
+                        $data       = $data->map(function ($item) use ($pattern) {
+                            $item['date'] = Carbon::parse($item['date'])->format('Y-m-d');
+                            preg_match($pattern, $item['from'], $matches) ? $item['from'] = $matches[1] : $item['from'] = $item['from'];
+                            preg_match($pattern, $item['to'], $matches) ? $item['to'] = $matches[1] : $item['to'] = $item['to'];
+                            $item['aircraft'] = trim(preg_replace('/\((.*?)\)/', '', $item['aircraft']));
+                            preg_match($pattern, $item['aircraft_reg'], $matches) ? $item['aircraft_reg'] = $matches[1] : $item['aircraft_reg'] = $item['aircraft_reg'];
+
+                            if(is_numeric($item['aircraft_reg'])) {
+                                $item['aircraft_reg'] = "";
+                            }
+
+                            $new_tdn = "";
+                            if (stripos($item['tdn'], 'Estimated departure') !== false) {
+                                $new_tdn = '';
+                            }else if (stripos($item['tdn'], 'Estimated') !== false) {
+                                $new_tdn = '';
+                            }else if (stripos($item['tdn'], 'Scheduled') !== false) {
+                                $new_tdn = '';
+                            }else if (stripos($item['tdn'], 'Unknown') !== false) {
+                                $new_tdn = '';
+                            }else if (stripos($item['tdn'], 'Canceled') !== false) {
+                                $new_tdn = 'cancelled';
+                            }else {
+                                $new_tdn = preg_replace('/\s*(Landed|Delayed)\s*/i', '', $item['tdn']);
+                            }
+                            $item['tdn'] = $new_tdn;
+                            return $item;
+                        });
+                        $result     = $data->where('date', $date)->first();
+                        if (isset($result) && count($result) > 0) {
+                            $departure_airport_id   =   0;
+                            $arrival_airport_id     =   0;
+                            $da_timezone   =   "";
+                            $aa_timezone   =   "";
+
+                            $departure_airport  = Airport::where('iata_code',$result['from'])
+                                ->orWhere('icao_code',$result['from'])
+                                ->first();
+                            if (!empty($departure_airport)) {
+                                $departure_airport_id   =   $departure_airport->id;
+                                $da_timezone            =   $departure_airport->timezone;
+                            }
+                            $arrival_airport = Airport::where('iata_code',$result['to'])
+                                                ->orWhere('icao_code',$result['to'])
+                                                ->first();
+                            if (!empty($arrival_airport)) {
+                                $arrival_airport_id   =   $arrival_airport->id;
+                                $aa_timezone          =   $arrival_airport->timezone;
+                            }
+
+                            if(!empty($flight_q->departure_airport_id) && $flight_q->departure_airport_id ===  $arrival_airport_id) {
+                                $flight_q->update(['scrapper_failed' => 3]);
+                                return;
+                            }
+
+                            if(!empty($flight_q->arrival_airport_id) && $flight_q->arrival_airport_id ===  $departure_airport_id) {
+                                $flight_q->update(['scrapper_failed' => 3]);
+                                return;
+                            }
+
+                            if(!empty($result['aircraft_reg']) and $result['aircraft_reg'] == $result['aircraft']) {
+                                $result['aircraft_reg'] = "";
+                            }
+
+                            if (!empty($departure_airport_id) && empty($flight_q->departure_airport_id)) {
+                                $update_data['departure_airport_id'] = $departure_airport_id;
+                            }
+                            if (!empty($arrival_airport_id) && empty($flight_q->arrival_airport_id)) {
+                                $update_data['arrival_airport_id'] = $arrival_airport_id;
+                            }
+
+                            //if (!empty($departure_airport_id) || !empty($arrival_airport_id)) {
+                                __get_flight_number($flight_q);
+                            //}
+
+                            $std    =   $result['std'];
+                            $abn    =   $result['abn'];
+                            $sta    =   $result['sta'];
+                            $tdn    =   $result['tdn'];
+
+                            if(!empty($tdn) and $tdn === "cancelled") {
+                                $tdn                                = "";
+                                $update_data['status']              = 'Cancelled';
+                                $update_data['cancellation_reason'] = 'By Crawler';
+                            }
+
+                            if (!empty($std) && ($flight_q->std === "" || $flight_q->std === null)) {
+                                $update_data['std'] = $result['date']." ".$std;
+                            }
+
+                            if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                                $abn = $result['date']." ".$abn;
+                                $update_data['abn'] = $abn;
+                                $update_data['scheduled_departure_time'] = $abn;
+                            }
+
+                            if (!empty($sta) && ($flight_q->sta === "" || $flight_q->sta === null)) {
+                                $update_data['sta'] = $result['date']." ".$sta;
+                            }
+
+                            if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                                $tdn = $result['date']." ".$tdn;
+                                $update_data['tdn'] = $tdn;
+                                $update_data['scheduled_arrival_time'] = $tdn;
+                            }
+
+                            if(empty($flight_q->aircraft_id) && !empty($result['aircraft_reg'])) {
+                                $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
+                                if($aircraft && !empty($aircraft->id) ) {
+                                    $update_data['aircraft_id'] = $aircraft->id;
+                                }
+                            }
+
+                            if(empty($flight_q->aircraft_type_id) && !empty($result['aircraft'])) {
+                                $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                                                ->where(function($q) use ($result){
+                                                    $q->where('icao', $result['aircraft'])
+                                                    ->orWhere('iata_name', $result['aircraft']);
+                                                })
+                                                ->first();
+                                if($aircraft_type) {
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                }else {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id'    => $flight_q->airline_id,
+                                        'icao'          => $result['aircraft'],
+                                    ]);
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                }
+                            }
+
+                            $flight_q->update($update_data);
+                            Log::info('getFlightData called #'.$flight_q->id);
+                            $flight_q->update(['scrapper_failed' => 2]);
+                        }else{
+                            $flight_q->update(['scrapper_failed' => 1]);
+                        }
+                    }else {
+                        $flight_q->update(['scrapper_failed' => 1]);
+                    }
+                } catch (Exception $e) {
+                    $flight_q->update(['scrapper_failed' => 1]);
+                    Log::error('Error occurred in getFlightData function : ' . $e->getMessage());
+                }
+            }
+        }
+    }
+
+    if (!function_exists('getFlighteraNet')) {
+        function getFlighteraNet($flight_id) {
+            $flight_q   = Flight::where('id',$flight_id)->first();
+
+            if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
+                $date   = $flight_q->flight_datetime;
+                $date   =  Carbon::parse($date)->format('Y-m-d');
+                $icao   = $flight_q->airline?->icao ?? null;
+                $iata   = $flight_q->airline?->iata ?? null;
+                $flight = strtolower(str_replace([' ', '-', $iata], ['','',$icao], $flight_q->flight_info));
+
+                try {
+                    $client = new Client();
+                    $userAgents = [
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0',
+                        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1 Safari/605.1.15'
+                    ];
+                    $randomUserAgent    =   $userAgents[array_rand($userAgents)];
+                    $headers            =   ['headers' => ['User-Agent' => $randomUserAgent]];
+                    $client_response    =   $client->get("https://www.flightera.net/en/flight/$flight", $headers);
+                    $htmlContent        =   $client_response->getBody()->getContents();
+                    $crawler            =   new Crawler($htmlContent);
+                    $table              =   $crawler->filter('table');
+                    $data = [];
+                    if ($table->count() > 0) {
+                        $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
+                            if ($tr->filter('td')->count() > 0) {
+                                $rowData = $tr->filter('td')->each(function (Crawler $td, $j) {
+                                    return trim($td->text());
+                                });
+                                $data[] = [
+                                    'date' => $rowData[0] ?? '',
+                                    'from' => $rowData[1] ?? '',
+                                    'to' => $rowData[1] ?? '',
+                                    'aircraft' => '',
+                                    'aircraft_reg' => '',
+                                    'std' => $rowData[2]??'',
+                                    'atd' => $rowData[4]??'',
+                                    'sta' => $rowData[3]??'',
+                                    'ata' => $rowData[5]??'',
+                                ];
+                            }
+                        });
+                    }
+                    $data = collect($data);
+                    if($data->isNotEmpty()) {
+                        $data = $data->map(function ($item) {
+                            $pattern = '/\((.*?)\)/';
+
+                            $dateString = $item['date'];
+                            $pattern = '/(\d+)\. (\w+)/';
+                            // Match day and month using the pattern
+                            preg_match($pattern, $dateString, $matches);
+
+                            // Extract day and month from the matched groups
+                            $day = $matches[1]??"";
+                            $month = $matches[2]??"";
+                            // Construct the desired format "22 Mar"
+                            $formattedDate = $day . " " . $month;
+                            $timestamp = strtotime($formattedDate . '2024');
+                            $formattedDate = date('d M Y', $timestamp);
+                            $item['date'] = Carbon::parse($formattedDate)->format('Y-m-d');
+                            $fromToParts = explode(' -> ', $item['from']);
+                            $fromParts = explode(' ', $fromToParts[0]);
+                            $from = explode(' ', $fromToParts[0])[1]??$item['to'] = $from = isset($fromParts[1]) ? $fromParts[1] : (isset($fromParts[2]) ? $fromParts[2] : $fromParts[0]);
+                            $item['from']   = $from??"";
+                            $item['to']     = $fromToParts[1]??"";
+
+                            // Extracting times
+                            preg_match('/(\d{2}:\d{2})/', $item['std'], $matches);
+                            $item['std'] = $matches[1] ?? '';
+                            preg_match('/(\d{2}:\d{2})/', $item['atd'], $matches);
+                            $item['atd'] = $matches[1] ?? '';
+                            preg_match('/(\d{2}:\d{2})/', $item['sta'], $matches);
+                            $item['sta'] = $matches[1] ?? '';
+                            preg_match('/(\d{2}:\d{2})/', $item['ata'], $matches);
+                            $item['ata'] = $matches[1] ?? '';
+                            $item['aircraft'] = preg_replace('/\s*\([^)]*\)/', '', $item['aircraft']);
+                            $item['aircraft_reg'] = preg_replace('/\s*\([^)]*\)/', '', $item['aircraft_reg']);
+
+                            return $item;
+                        });
+                        $result     =   $data->where('date', $date)->first();
+                        if (isset($result) && count($result) > 0) {
+                            $update_data = [];
+                            $departure_airport_id   =   0;
+                            $arrival_airport_id     =   0;
+                            $departure_airport  = Airport::where('iata_code',$result['from'])
+                                ->orWhere('icao_code',$result['from'])
+                                ->first();
+                            if (!empty($departure_airport)) {
+                                $departure_airport_id   =   $departure_airport->id;
+                                $update_data['departure_airport_id']    =   $departure_airport_id;
+                            }
+
+                            $arrival_airport = Airport::where('iata_code',$result['to'])
+                                ->orWhere('icao_code',$result['to'])
+                                ->first();
+                            if (!empty($arrival_airport)) {
+                                $arrival_airport_id   =   $arrival_airport->id;
+                                $update_data['arrival_airport_id']    =   $arrival_airport_id;
+                            }
+
+                            $std    =   $result['std'];
+                            $abn    =   $result['atd']; //atd to abn
+                            $sta    =   $result['sta'];
+                            $tdn    =   $result['ata']; //ata to tdn
+
+                            if (!empty($std) && ($flight_q->std === "" || $flight_q->std === null)) {
+                                $update_data['std'] = __changeToUTCTimezone('Europe/Paris',($result['date']." ".$std));
+                            }
+
+                            if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                                $abn = $result['date']." ".$abn;
+                                $update_data['abn'] = __changeToUTCTimezone('Europe/Paris',$abn);
+                                $update_data['scheduled_departure_time'] = __changeToUTCTimezone('Europe/Paris',$abn);
+                            }
+
+                            if (!empty($sta) && ($flight_q->sta === "" || $flight_q->sta === null)) {
+                                $update_data['sta'] = __changeToUTCTimezone('Europe/Paris',($result['date']." ".$sta));
+                            }
+
+                            if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                                $tdn = $result['date']." ".$tdn;
+                                $update_data['tdn'] = __changeToUTCTimezone('Europe/Paris',$tdn);
+                                $update_data['scheduled_arrival_time'] = __changeToUTCTimezone('Europe/Paris',$tdn);
+                            }
+
+                            if(empty($flight_q->aircraft_id) && !empty($result['aircraft_reg'])) {
+                                $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
+                                if($aircraft && !empty($aircraft->id) ) {
+                                    $update_data['aircraft_id'] = $aircraft->id;
+                                }
+                            }
+
+                            if(empty($flight_q->aircraft_type_id) && !empty($result['aircraft'])) {
+                                $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                                                ->where('icao', $result['aircraft'])
+                                                ->first();
+                                if($aircraft_type) {
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                }else {
+                                    $aircraft_type = AircraftType::create([
+                                        'airline_id'    => $flight_q->airline_id,
+                                        'icao'          => $result['aircraft'],
+                                    ]);
+                                    $update_data['aircraft_type_id'] = $aircraft_type->id;
+                                }
+                            }
+
+                            if (isset($update_data) && count($update_data) > 0) {
+                                $update_data['scrapper_failed'] = 2;
+                                $flight_q->update($update_data);
+                            }
+                        }
+                    }
+                }  catch (Exception $e) {
+                    $flight_q->update(['scrapper_failed' => 3]);
+                    Log::error('Error occurred in getFlighteraNet function : ' . $e->getMessage());
+                }
+            }
+        }
+    }
+
+    if (!function_exists('getFlightPlaneFinder')) {
+        function getFlightPlaneFinder($flight_id)
+        {
+            $flight_q   = Flight::where('id',$flight_id)->first();
+
+            if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
+                $date   = $flight_q->flight_datetime;
+                $date   =  Carbon::parse($date)->format('Y-m-d');
+
+                $flight_info_arr =  explode(" ", $flight_q->flight_info);
+                $airline_code   =   $flight_info_arr[0];
+                $flight_no      =   $flight_info_arr[1];
+
+                try {
+                    $client = new Client();
+                    $userAgents = [
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                        'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0',
+                        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1 Safari/605.1.15',
+                        'Your Custom User-Agent 1',
+                        'Your Custom User-Agent 2',
+                        'Your Custom User-Agent 3',
+                        'Your Custom User-Agent 4',
+                        'Your Custom User-Agent 5',
+                        'Your Custom User-Agent 6',
+                        'Your Custom User-Agent 7',
+                    ];
+                    $randomUserAgent    =   $userAgents[array_rand($userAgents)];
+                    $headers = ['headers' => ['User-Agent' => $randomUserAgent]];
+                    $url = "https://www.flightstats.com/v2/flight-tracker/$airline_code/$flight_no?year=" . date('Y', strtotime($date)) . "&month=" . date('m', strtotime($date)) . "&date=" . date('d', strtotime($date)) . "&flightId=1242420243/";
+
+                    $client_response = $client->get($url, $headers);
+                    $htmlContent = $client_response->getBody()->getContents();
+                    $crawler = new Crawler($htmlContent);
+
+                    $fromAirport = $crawler->filter('.ticket__RouteWithPlaneVisibilityWrapper-sc-1rrbl5o-18 .route-with-plane__AirportCodeLabel-sc-154xj1h-2 a')->eq(0)->text();
+                    $toAirport = $crawler->filter('.ticket__RouteWithPlaneVisibilityWrapper-sc-1rrbl5o-18 .route-with-plane__AirportCodeLabel-sc-154xj1h-2 a')->eq(1)->text();
+                    $status = $crawler->filter('.ticket__StatusContainer-sc-1rrbl5o-17 .text-helper__TextHelper-sc-8bko4a-0')->text();
+                    $departureScheduled = $crawler->filter('.ticket__TimeGroupContainer-sc-1rrbl5o-11 .text-helper__TextHelper-sc-8bko4a-0')->eq(1)->text();
+                    $departureActual = $crawler->filter('.ticket__TimeGroupContainer-sc-1rrbl5o-11 .text-helper__TextHelper-sc-8bko4a-0')->eq(3)->text();
+                    $arrivalScheduled = $crawler->filter('.ticket__TimeGroupContainer-sc-1rrbl5o-11 .text-helper__TextHelper-sc-8bko4a-0')->eq(5)->text();
+                    $arrivalActual = $crawler->filter('.ticket__TimeGroupContainer-sc-1rrbl5o-11 .text-helper__TextHelper-sc-8bko4a-0')->eq(7)->text();
+
+                    // Remove "CET" from time values
+                    $std = "";
+                    $departureScheduledArray =  explode(" ", $departureScheduled);
+
+                    if (isset($departureScheduledArray) && count($departureScheduledArray) == 2) {
+                        $std     =   trim($departureScheduledArray[0]);
+                    }
+
+                    $abn = "";
+                    $departureActualArray =  explode(" ", $departureActual);
+                    if (isset($departureActualArray) && count($departureActualArray) == 2) {
+                        $abn     =   trim($departureActualArray[0]);
+                    }
+
+                    $sta = "";
+                    $arrivalScheduledArray =  explode(" ", $arrivalScheduled);
+                    if (isset($arrivalScheduledArray) && count($arrivalScheduledArray) == 2) {
+                        $sta     =   trim($arrivalScheduledArray[0]);
+                    }
+
+                    $tdn = "";
+                    $arrivalActualArray =  explode(" ", $arrivalActual);
+                    if (isset($arrivalActualArray) && count($arrivalActualArray) == 2) {
+                        $tdn     =   trim($arrivalActualArray[0]);
+                    }
+
+                    // Format the data into the desired structure
+                    $result = [
+                        "date" => $date,
+                        "from" => $fromAirport,
+                        "to" => $toAirport,
+                        "aircraft" => " ",
+                        "aircraft_reg" => " ",
+                        "std" => $std,
+                        "abn" => $abn,
+                        "sta" => $sta,
+                        "tdn" => $tdn
+                    ];
+                    $update_data = [];
+                    $departure_airport_id   =   0;
+                    $arrival_airport_id     =   0;
+                    $departure_airport  = Airport::where('iata_code',$result['from'])
+                        ->orWhere('icao_code',$result['from'])
+                        ->first();
+                    if (!empty($departure_airport)) {
+                        $departure_airport_id   =   $departure_airport->id;
+                        $update_data['departure_airport_id']    =   $departure_airport_id;
+                    }
+
+                    $arrival_airport = Airport::where('iata_code',$result['to'])
+                        ->orWhere('icao_code',$result['to'])
+                        ->first();
+                    if (!empty($arrival_airport)) {
+                        $arrival_airport_id   =   $arrival_airport->id;
+                        $update_data['arrival_airport_id']    =   $arrival_airport_id;
+                    }
+
+                    $std    =   $result['std'];
+                    $abn    =   $result['abn'];
+                    $sta    =   $result['sta'];
+                    $tdn    =   $result['tdn'];
+
+                    if (!empty($std) && ($flight_q->std === "" || $flight_q->std === null)) {
+                        $update_data['std'] = $result['date']." ".$std;
+                    }
+
+                    if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                        $abn = $result['date']." ".$abn;
+                        $update_data['abn'] = $abn;
+                        $update_data['scheduled_departure_time'] = $abn;
+                    }
+
+                    if (!empty($sta) && ($flight_q->sta === "" || $flight_q->sta === null)) {
+                        $update_data['sta'] = $result['date']." ".$sta;
+                    }
+
+                    if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                        $tdn = $result['date']." ".$tdn;
+                        $update_data['tdn'] = $tdn;
+                        $update_data['scheduled_arrival_time'] = $tdn;
+                    }
+
+                    if(empty($flight_q->aircraft_id) && !empty($result['aircraft_reg'])) {
+                        $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
+                        if($aircraft && !empty($aircraft->id) ) {
+                            $update_data['aircraft_id'] = $aircraft->id;
+                        }
+                    }
+
+                    if(empty($flight_q->aircraft_type_id) && !empty($result['aircraft'])) {
+                        $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
+                                        ->where('icao', $result['aircraft'])
+                                        ->first();
+                        if($aircraft_type) {
+                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                        }else {
+                            $aircraft_type = AircraftType::create([
+                                'airline_id'    => $flight_q->airline_id,
+                                'icao'          => $result['aircraft'],
+                            ]);
+                            $update_data['aircraft_type_id'] = $aircraft_type->id;
+                        }
+                    }
+
+                    if (isset($update_data) && count($update_data) > 0) {
+                        $update_data['scrapper_failed'] = 2;
+                        $flight_q->update($update_data);
+                    }
+                }  catch (Exception $e) {
+                    $flight_q->update(['scrapper_failed' => 3]);
+                    Log::error('Error occurred in getFlightPlaneFinder function : ' . $e->getMessage());
+                }
+            }
+        }
+    }
+
+    if (!function_exists('flightSequenceStore')) {
+        function flightSequenceStore($date){
+            $date       = Carbon::parse($date)->format('Y-m-d');
+            $duplicates = FlightSequences::select('flight_id', DB::raw('COUNT(*) as count'))
+                        ->whereDate('flight_date', $date)
+                        ->groupBy('flight_id')
+                        ->having('count', '>', 1)
+                        ->get();
+            foreach ($duplicates as $duplicate) {
+                $recordsToDelete = FlightSequences::where('flight_id', $duplicate->flight_id)
+                    // ->orderBy('id')
+                    ->skip(1)
+                    ->take(10)
+                    ->get();
+                foreach ($recordsToDelete as $record) {
+                    $record->delete();
+                }
+            }
+
+
+            $airlines   = Flight::select('airline_id')
+                ->whereBetween('flight_datetime', [$date.' 00:00:00', $date.' 23:59:59'])
+                ->distinct()
+                ->get();
+
+
+            if (isset($airlines) && count($airlines) > 0) {
+                $row    =   0;
+                $col    =   1;
+                foreach ($airlines as $key => $airline) {
+
+                    $flights    =   Flight::select(
+                        'id',
+                        'airline_id',
+                        'flight_day',
+                        'flight_datetime',
+                        'flight_info',
+                        'scheduled_departure_time',
+                        'scheduled_arrival_time',
+                        'departure_airport_id',
+                        'arrival_airport_id',
+                        'aircraft_id',
+                        'created_at'
+                    )
+                        ->where('airline_id' , $airline->airline_id)
+                        ->where('status' , 'Active')
+                        ->whereBetween('flight_datetime', [$date.' 00:00:00', $date.' 23:59:59'])
+                        ->orderBy('scheduled_departure_time', 'ASC')
+                        ->orderBy('flight_info', 'ASC')
+                        ->get();
+
+                    $n          = count($flights);
+                    $p          = [];
+                    $records    = [];
+                    $row = 0;
+                    foreach ($flights as $i => $iValue) {
+                        if (empty($iValue->arrival_airport_id) || empty($iValue->departure_airport_id)) {
+                            $createdAt = Carbon::parse($iValue->created_at);
+                            $now = Carbon::now();
+                            $timeDifference = $now->diffInMinutes($createdAt);
+                            if ($timeDifference <= 10) {
+                                continue;
+                            }
+                        }
+
+                        if (array_key_exists($iValue->id,$records)) {
+                            continue;
+                        }
+
+                        ++$row;
+                        $col    =   1;
+                        $iValue->row = $row;
+                        $iValue->col = $col;
+                        $p        = $iValue;
+                        $records[$iValue->id]  = $iValue;
+
+                        for ($j = $i+1; $j < $n; $j++) {
+                            if (
+                                $p->arrival_airport_id === $flights[$j]->departure_airport_id
+                                && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                && $p->departure_airport_id === $flights[$j]->arrival_airport_id
+                                && $p->airline_id === $flights[$j]->airline_id
+                                && !array_key_exists($flights[$j]->id,$records)
+                            ) {
+                                $records[$flights[$j]->id]  =   $flights[$j];
+                                if ($p['col'] % 2 !== 0) {
+                                    $records[$flights[$j]->id]->paired_id = $p->id; // Set paired_id for the other flight
+                                }
+
+                                $flights[$j]->row   =   $row;
+                                ++$col;
+                                $flights[$j]->col   =   $col;
+                                $p = $flights[$j];
+                            }
+                        }
+                    }
+                    foreach ($records as $flight) {
+                        $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
+
+                        if (!empty($existFs)) {
+                            $existFs->update([
+                                'paired_id'                     =>  $flight['paired_id']??null,
+                                'airline_id'                    =>  $flight['airline_id'],
+                                'flight_date'                   =>  $flight['flight_datetime'],
+                                'flight_day'                    =>  $flight['flight_day'],
+                                'flight_info'                   =>  $flight['flight_info'],
+                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                                'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                                'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_id'                   =>  $flight['aircraft_id'],
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                            ]);
+                        } else {
+
+                            FlightSequences::create([
+                                'flight_id'                     =>  $flight['id'],
+                                'paired_id'                     =>  $flight['paired_id']??null,
+                                'airline_id'                    =>  $flight['airline_id'],
+                                'flight_date'                   =>  $flight['flight_datetime'],
+                                'flight_day'                    =>  $flight['flight_day'],
+                                'flight_info'                   =>  $flight['flight_info'],
+                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                                'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                                'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_id'                   =>  $flight['aircraft_id'],
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                            ]);
+                        }
+                    }
+                }
+
+                flightSuquenceByAircraft($date);
+            }
+        }
+    }
+
+    if (!function_exists('flightSuquenceByAircraft')) {
+        function flightSuquenceByAircraft($date){
+            $airlines = FlightSequences::select('airline_id')
+                ->whereDate('flight_date', '=', $date)
+                ->distinct()
+                ->get();
+            if (isset($airlines) && count($airlines) > 0) {
+                $row    =   0;
+                $col    =   1;
+                foreach ($airlines as $key => $airline) {
+                    $flights    =   FlightSequences::where('airline_id' , $airline->airline_id)
+                        ->whereDate('flight_date', '=', $date)
+                        ->orderBy('scheduled_departure_time', 'ASC')
+                        ->orderBy('flight_info', 'ASC')
+                        ->get();
+                    $n          =   count($flights);
+                    $p          =   [];
+                    $records    =   [];
+
+                    $row = 0;
+                    for ($i = 0; $i < $n; $i++) {
+                        if (array_key_exists($flights[$i]->id,$records)) {
+                            continue;
+                        }
+
+                        ++$row;
+                        $col    =   1;
+                        $flights[$i]->row           =   $row;
+                        $flights[$i]->col           =   $col;
+                        $p                          =   $flights[$i];
+                        $records[$flights[$i]->id]  =   $flights[$i];
+
+                        // echo $flights[$i]->flight_info.'=='.$row.'==='.$col;
+                        //         echo "<br>";
+
+                        for ($j = $i+1; $j < $n; $j++) {
+                            if (!empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
+                                && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                && !array_key_exists($flights[$j]->id,$records)
+                            ) {
+                                $records[$flights[$j]->id]  =   $flights[$j];
+
+                                $flights[$j]->row   =   $row;
+                                ++$col;
+                                $flights[$j]->col   =   $col;
+                                $records[$flights[$i]->id]->paired_id = null;
+                                $flights[$j]->paired_id   =   $p->flight_id;
+
+                                $p = $flights[$j];
+                                // echo $flights[$j]->flight_info.'=='.$row.'==='.$col;
+                                // echo "<br>";
+                            }
+                        }
+                    }
+                    foreach ($records as $flight) {
+                        // echo $flight->flight_info.'==='.$flight->paired_id.'=='.$row.'==='.$col;
+                        //         echo "<br>";
+
+                        $existFs = FlightSequences::where('id',$flight['id'])->first();
+                        if (!empty($existFs)) {
+                            $existFs->update([
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                                'paired_id'                     =>  $flight['paired_id']?$flight['paired_id']:null,
+                            ]);
+                        }
+                    }
+                }
+
+                spaces($date);
+            }
+        }
+    }
+
+    if (!function_exists('spaces')) {
+        function spaces($date){
+            $airlines = FlightSequences::select('airline_id')
+                ->whereDate('flight_date', '=', $date)
+                ->distinct()
+                ->get();
+            if (isset($airlines) && count($airlines) > 0) {
+                foreach ($airlines as $key => $airline) {
+                    $totalRows = FlightSequences::where('airline_id', $airline->airline_id)
+                        ->whereDate('flight_date', '=', $date)
+                        ->distinct('row')
+                        ->count('row');
+
+                    for ($i=1; $i <= $totalRows ; $i++) {
+                        $row1 = FlightSequences::where('airline_id', $airline->airline_id)
+                            ->whereDate('flight_date', '=', $date)
+                            ->where('row',$i)
+                            ->orderBy('column','desc')
+                            ->first();
+
+                        if (!empty($row1)) {
+                            $col    =   $row1->column;
+                            $row    =   $row1->row;
+                            for ($j = $i+1; $j <= $totalRows; $j++) {
+                                $row2 = FlightSequences::where('airline_id', $airline->airline_id)
+                                    ->whereDate('flight_date', '=', $date)
+                                    ->where('row',$j)
+                                    ->orderBy('column','ASC')
+                                    ->first();
+
+                                if (!empty($row2)
+                                    && ($row2->scheduled_departure_time > $row1->scheduled_arrival_time
+                                    && $row2->departure_airport_id === $row1->arrival_airport_id)
+                                ) {
+
+                                    ++$col;
+                                    $row2->update([
+                                        'row'       =>  $row,
+                                        'column'    =>  $col,
+                                    ]);
+                                    $row1 = $row2;
+                                    $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
+                                        ->whereDate('flight_date', '=', $date)
+                                        ->where('paired_id',$row2->flight_id)
+                                        ->first();
+                                    if (!empty($paired_flight)) {
+                                        $row1 = $paired_flight;
+                                        ++$col;
+                                        $paired_flight->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+
+                    for ($i=1; $i <= $totalRows ; $i++) {
+                        $row1 = FlightSequences::where('airline_id', $airline->airline_id)
+                            ->whereDate('flight_date', '=', $date)
+                            ->where('row',$i)
+                            ->orderBy('column','desc')
+                            ->first();
+
+                        if (!empty($row1)) {
+                            $col    =   $row1->column;
+                            $row    =   $row1->row;
+                            for ($j = $i+1; $j <= $totalRows; $j++) {
+                                $row2 = FlightSequences::where('airline_id', $airline->airline_id)
+                                    ->whereDate('flight_date', '=', $date)
+                                    ->where('row',$j)
+                                    ->orderBy('column','ASC')
+                                    ->first();
+
+                                if (!empty($row2)
+                                    && $row2->scheduled_departure_time > $row1->scheduled_arrival_time
+                                ) {
+
+                                    ++$col;
+                                    $row2->update([
+                                        'row'       =>  $row,
+                                        'column'    =>  $col,
+                                    ]);
+                                    $row1 = $row2;
+                                    $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
+                                        ->whereDate('flight_date', '=', $date)
+                                        ->where('paired_id',$row2->flight_id)
+                                        ->first();
+                                    if (!empty($paired_flight)) {
+                                        $row1 = $paired_flight;
+                                        ++$col;
+                                        $paired_flight->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+
+    if (!function_exists('_format_date')) {
+        function _format_date($date, $format) {
+            if($date && $format) {
+                return Carbon::parse($date)->format($format);
+            }
+        }
+    }
+
+    if (!function_exists('__get_flight_number')) {
+        function __get_flight_number(Flight $flight) {
+            $id            = 0;
+            $flight_number = FlightNumber::where('flight_info', $flight->flight_info)
+                            ->where('airline_id', $flight->airline_id)
+                            ->first();
+            if($flight_number) {
+                $id = $flight_number->id;
+                $flight_number->update([
+                    'airline_id'             => $flight->airline_id,
+                    'flight_sector_id'       => 0,
+                    'departure_airport_id'   => $flight->departure_airport_id,
+                    'arrival_airport_id'     => $flight->arrival_airport_id,
+                    'updated_at'             => Carbon::now()->toDateTimeString(),
+                ]);
+            }else{
+                $id = FlightNumber::insertGetId([
+                    'flight_info'            => $flight->flight_info,
+                    'airline_id'             => $flight->airline_id,
+                    'flight_sector_id'       => 0,
+                    'departure_airport_id'   => $flight->departure_airport_id,
+                    'arrival_airport_id'     => $flight->arrival_airport_id,
+                    'created_at'             => Carbon::now()->toDateTimeString(),
+                    'updated_at'             => Carbon::now()->toDateTimeString(),
+                ]);
+            }
+            return $id;
+        }
+    }
+
+    if (!function_exists('getSectorFlightData')) {
+        function getSectorFlightData($date, $flight) {
+            $client = new Client();
+            $userAgent = request()->header('User-Agent');
+            $headers = ['headers' => ['User-Agent' => $userAgent]];
+
+            $client_response = $client->get("https://www.flightradar24.com/data/flights/$flight", $headers);
+
+            $htmlContent = $client_response->getBody()->getContents();
+            $crawler = new Crawler($htmlContent);
+            $table = $crawler->filter('#tbl-datatable');
+            $data = [];
+            if ($table->count() > 0) {
+                $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
+                    if ($tr->filter('td')->count() > 0) {
+                        $rowData = $tr->filter('td')->each(function (Crawler $td, $j) {
+                            return trim($td->text());
+                        });
+                        if ($rowData[2] != "" &&  $rowData[2] != " " && $rowData[2] != null && $rowData[2] != "\u{A0}") {
+                            $data[] = [
+                                'date' => $rowData[2] ?? '-',
+                                'from' => $rowData[3] ?? '-',
+                                'to' => $rowData[4] ?? '-',
+                                'aircraft' => $rowData[5] ?? '-',
+                                'aircraft_reg' => $rowData[5] ?? '-',
+                                'std' => $rowData[7] ?? '-',
+                                'abn' => $rowData[8] ?? '-',
+                                'sta' => $rowData[9] ?? '-',
+                                'tdn' => $rowData[11] ?? '-',
+                            ];
+                        }
+                    }
+                });
+            }
+            $data = collect($data);
+
+            $pattern = '/\((.*?)\)/';
+            $data = $data->map(function ($item) use ($pattern) {
+                $item['date'] = Carbon::parse($item['date'])->format('Y-m-d');
+                preg_match($pattern, $item['from'], $matches) ? $item['from'] = $matches[1] : $item['from'] = $item['from'];
+                preg_match($pattern, $item['to'], $matches) ? $item['to'] = $matches[1] : $item['to'] = $item['to'];
+                $item['aircraft'] = trim(preg_replace('/\((.*?)\)/', '', $item['aircraft']));
+                preg_match($pattern, $item['aircraft_reg'], $matches) ? $item['aircraft_reg'] = $matches[1] : $item['aircraft_reg'] = $item['aircraft_reg'];
+
+                //$item['tdn'] = preg_replace('/\s*Landed\s*/i', '', $item['tdn']);
+                $new_tdn = "";
+                if (stripos($item['tdn'], 'Estimated departure') !== false) {
+                    $new_tdn = '';
+                }else if (stripos($item['tdn'], 'Estimated') !== false) {
+                    $new_tdn = '';
+                }else if (stripos($item['tdn'], 'Scheduled') !== false) {
+                    $new_tdn = '';
+                } else {
+                    $new_tdn = preg_replace('/\s*(Landed|Delayed)\s*/i', '', $item['tdn']);
+                }
+                $item['tdn'] = $new_tdn;
+
+                return $item;
+            });
+
+            $filteredData = $data->where('date', $date)->all();
+            return $filteredData;
+        }
+    }
+
+    if (!function_exists('adjustEndDate')) {
+        function adjustEndDate($startDateTime, $endDateTime): Carbon
+        {
+            $startDateTime = Carbon::parse($startDateTime);
+            $endDateTime = Carbon::parse($endDateTime);
+            if ($endDateTime->greaterThan($startDateTime)) {
+                $endDateTime->addDay();
+            }
+            return $endDateTime;
+        }
+    }
+
+    if (!function_exists('__changeToUTCTimezone')) {
+        function __changeToUTCTimezone($provided_timezone, $datetime): string
+        {
+            $provided_timezone = new DateTimeZone($provided_timezone);
+            $datetime = Carbon::parse($datetime, $provided_timezone);
+            $datetime->setTimezone('UTC');
+            return $datetime->toDateTimeString();
+        }
+    }
+
+    if (!function_exists('updateFlightNumbers')) {
+        function updateFlightNumbers()
+        {
+            $flightNumbers  =   FlightNumber::whereNull('airline_id')
+                ->orWhereNull('departure_airport_id')
+                ->orWhereNull('arrival_airport_id')
+                ->get();
+            if (isset($flightNumbers) && count($flightNumbers) > 0) {
+                foreach ($flightNumbers as $key => $flightNumber) {
+                    $flight = Flight::where('master_id',$flightNumber)->first();    
+
+                    if (!empty($flight)) {
+                        $update_data = [];
+                        if (empty($flightNumber->airline_id) || is_null($flightNumber->airline_id)) {
+                            $update_data['airline_id']  =   $flight->airline_id??null;
+                        }
+
+                        if (empty($flightNumber->departure_airport_id) || is_null($flightNumber->departure_airport_id)) {
+                            $update_data['departure_airport_id']  =   $flight->departure_airport_id??null;
+                        }
+
+                        if (empty($flightNumber->arrival_airport_id) || is_null($flightNumber->arrival_airport_id)) {
+                            $update_data['arrival_airport_id']  =   $flight->arrival_airport_id??null;
+                        }
+                        
+                        if (count($update_data) > 0) {
+                            $flightNumber->update($update_data);
+                        }
+                    }
+                }
+                return "Record update successfully.";
+            } else {
+                return "No record found.";
+            }
+        }
+    }
+    

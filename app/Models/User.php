@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Sanctum\HasApiTokens;
+use Rappasoft\LaravelAuthenticationLog\Traits\AuthenticationLoggable;
+use Spatie\Permission\Traits\HasRoles;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable, AuthenticationLoggable;
+    use HasRoles;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+
+    protected $fillable = [
+        'name',
+        'email',
+        'gender',
+        'dob',
+        'doj',
+        'location_id',
+        'work_type',
+        'designated_approver',
+        'contractor',
+        'department',
+        'position',
+        'phone',
+        'mobile_personal',
+        'mobile_company',
+        'tax_code',
+        'passport_no',
+        'passport_doi',
+        'passport_dex',
+        'staff_no',
+        'id_card_no',
+        'cost_center',
+        'nationality',
+        'place_of_birth',
+        'address',
+        'city',
+        'date_of_termination',
+        'reason_of_termination',
+        'min_hours',
+        'max_hours',
+        'salary_h',
+        'email_verified_at',
+        'password',
+        'avatar',
+        'last_login_at',
+        'last_login_ip',
+        'profile_photo_path',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'last_login_at' => 'datetime',
+    ];
+
+    public function getProfilePhotoUrlAttribute()
+    {
+        if ($this->profile_photo_path) {
+            return asset('storage/' . $this->profile_photo_path);
+        }
+
+        return $this->profile_photo_path;
+    }
+}

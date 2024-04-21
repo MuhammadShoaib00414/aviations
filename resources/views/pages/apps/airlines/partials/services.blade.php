@@ -1,0 +1,334 @@
+<div class="add-search row align-items-center mt-md-1">
+    <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="showService"
+            onclick="window.location.href='/pages/apps/airlines/partials/addService'">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Service
+        </button>
+    </div>
+    <div class="tab-pane fade show active mb-2 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="row">
+            <div class="col searchCol">
+                <div class="d-flex align-items-center position-relative my-1">
+                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    <input type="text" id="services-search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search Service">
+                </div>
+            </div>
+            <div class="col-sm-5 mt-1 ">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-down fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export Report
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                clipboard</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                Excel</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                CSV</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                PDF</a>
+                        </div>
+                    </div>
+                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+</div>
+
+<ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="true" href="#tablists" data-bs-toggle="tab"
+            class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+            List </a>
+    </li>
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab"
+            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
+            tabindex="-1">
+            Log </a>
+    </li>
+</ul>
+<div class="tab-content">
+    <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive align-middle">
+            <table class="table  mt-4 align-middle" id="kt_table_airline_service">
+                <thead class="text-center">
+                    <tr class="align-middle">
+                        <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>
+                        <th nowrap="nowrap" class="px-5" rowspan="2">Service</th>
+                        <th nowrap="nowrap" class="px-5" rowspan="2">Decode</th>
+                        <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
+                        <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
+                            Services
+                        </th>
+                        <th nowrap="nowrap" colspan="5" class="text-center">
+                            Arrival Services
+                        </th>
+                        <th nowrap="nowrap" colspan="5" class="text-center">
+                            Departure Services
+                        </th>
+                        <th nowrap="nowrap" colspan="2" class="px-5     text-center">
+                            Effective Time
+                        </th>
+                        <th nowrap="nowrap" rowspan="2">Actions</th>
+                    </tr>
+                    <tr>
+                        <td nowrap="nowrap" class="px-5">Staff Req
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Staff Min
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Report
+                            Time
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Release Time</td>
+                        <td nowrap="nowrap"> &nbsp;Duration
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Staff Req
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Staff Min
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Report
+                            Time
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Release Time</td>
+                        <td nowrap="nowrap"> &nbsp;Duration
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Staff Req
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Staff Min
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Report
+                            Time
+                        </td>
+                        <td nowrap="nowrap" class="px-5">Release Time</td>
+                        <td nowrap="nowrap"> &nbsp;Duration
+                        </td>
+                        <td nowrap="nowrap" class="px-5">
+                            From</td>
+                        <td nowrap="nowrap">To
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="tablog" role="tabpanel" aria-labelledby="flightsTab-tab">....
+    </div>
+</div>
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+<script>
+    $(document).ready(function () {
+
+        $('#service_sla').on('click', function () {
+            if ($.fn.DataTable.isDataTable('#kt_table_airline_service')) {
+            $('#kt_table_airline_service').DataTable().destroy();
+        }
+            Servicetables = $('#kt_table_airline_service').DataTable({
+                processing: true,
+                serverSide: true,
+                searching: true,
+                paging: false,
+                reportName: "Export Handling Airlines Services",
+                lengthChange: false,
+                ajax: {
+                    url: "{{ route('admin.services.index') }}",
+                    data: {
+                    filter_status: 'Y',
+                },
+                    type: "GET",
+                },
+                columns: [
+                    { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
+                    { data: 'abbr', class: 'text-nowrap text-start' },
+                    { data: 'name', class: 'text-nowrap  text-start' },
+                    {
+                                data: 'include_all_stations',
+                                render: function(data) {
+                                    return data ?
+                                        '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
+                                        '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path></svg>';
+                                }
+                            },
+                    { data: 'turn_staff_req' },
+                    { data: 'turn_staff_min' },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.turn_report_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.turn_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.turn_report_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.turn_release_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.turn_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.turn_release_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    { data: 'tur_duration' , searchable: false },
+                    { data: 'arr_staff_req' },
+                    { data: 'arr_staff_min' },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.arr_report_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.arr_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.arr_report_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.arr_release_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.arr_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.arr_release_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    { data: 'arr_duration', searchable: false },
+                    { data: 'dep_staff_req' },
+                    { data: 'dep_staff_min' },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.dep_report_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.dep_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.dep_report_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    {
+                        "data": null,
+                        "render": function (data, type, row) {
+                            if (row.dep_release_time === null) {
+                                return null;
+                            } else {
+                                var arrivalStatus = row.dep_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+
+                                return row.dep_release_time + '<br>' + arrivalStatus;
+                            }
+                        }
+                    },
+                    { data: 'dep_duration' , searchable: false },
+                    { data: 'effective_from' },
+                    { data: 'effective_to' },
+                        { data: 'actions' },
+                    ],
+
+            });
+
+
+            $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
+                const btn = $(e.currentTarget);
+                const filter_status = $('[name="filter_status"]');
+                if (btn.is('.btn-filter-apply')) {
+                    TblCrudAirlineService.data.filter_status = filter_status.val();
+                }
+                if (btn.is('.btn-filter-reset')) {
+                    TblCrudAirlineService.data.filter_status = 'Y';
+                    filter_status.eq(1).prop('selected', true);
+                }
+                TblCrudAirlineService.refreshTable();
+            });
+        });
+        $('#services-search-input').on('input', function () {
+
+                Servicetables.search($(this).val()).draw();
+            });
+        $(document).on('click', '[id^="editBtn_"]', function () {
+            var rowId = $(this).data('service-id');
+
+            window.location.href = '/admin/airline/service/edit/' + rowId;
+        });
+
+        $(document).on('click', '[id^="deleteBtn_"]', function () {
+            var rowId = $(this).data('service-id');
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You won\'t be able to revert this!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: 'DELETE',
+                        url: '/admin/airline/service/delete/' + rowId,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            Servicetables.ajax.reload();
+                            console.log(response.message);
+                            Swal.fire('Deleted!', response.message, 'success');
+
+                            $('#kt_table_airline_service').DataTable().ajax.reload();
+                        },
+                        error: function (error) {
+                            console.error('Error deleting service:', error);
+                            Swal.fire('Error!', 'An error occurred while deleting the service.', 'error');
+                        }
+                    });
+                }
+            });
+        });
+
+        $(".kt_datepicker_8").flatpickr({
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i",
+            time_24hr: true,
+        });
+
+    });
+</script>
+
+@endpush

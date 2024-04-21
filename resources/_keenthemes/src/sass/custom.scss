@@ -1,0 +1,16 @@
+div#kt_app_header {
+    background: #fff;
+    border-bottom: 1px solid #ececec;
+}
+div#kt_app_footer {
+    background: #fff;
+    border-top: 1px solid #ececec;
+}
+.panel_choices {
+    .img-thumbnail {
+        &:hover {
+            background: #eeeeee;
+            box-shadow: 1px 5px 10px #000;
+        }
+    }
+}

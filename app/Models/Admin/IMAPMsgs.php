@@ -1,0 +1,41 @@
+<?php
+
+namespace App\Models\Admin;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class IMAPMsgs extends Model
+{
+    use HasFactory;
+    protected $table = "imap_msgs";
+    protected $fillable = [
+        'message_type', 'message_no', 'message', 'subject', 'source', 'attachment', 'received_datetime',
+        'is_manual', 'created_at'
+    ];
+    const message_types = [
+        'L O A D S H E E T', 'CAL', 'PDM', 'MVT', 'MVA', 'CPM', 'LDM', 'ADL', 'PSM', 'PTM', 'PAL', 'CGO', 'SSM',
+        'RFI', 'PRL', 'PML', 'TPM', 'ASM', 'ACH', 'RQM', 'PNL', 'FLT', 'PNL', 'LIR',
+        'LDS', 'UCM', 'CREW', 'OTHS', 'SOD', 'SRM', 'DES', 'FLS', 'SAM', 'ACTION FILE', 'TVG', 'FOH', 'SLS',
+        'COR', 'NOTIFICATION TO CAPTAIN', 'LOADING INSTRUCTION'
+    ];
+
+    static function getMsgType($message) {
+        $matchedType = null;
+        $message     = trim($message);
+        foreach (self::message_types as $type) {
+            if (preg_match('/\b' . preg_quote($type, '/') . '\b/', $message)) {
+                $matchedType = $type;
+                if($type === 'L O A D S H E E T') {
+                    $matchedType = 'LDS';
+                }elseif($type === 'NOTIFICATION TO CAPTAIN'){
+                    $matchedType = 'NOTOC';
+                }elseif($type === 'LOADING INSTRUCTION'){
+                    $matchedType = 'LIR';
+                }
+                break;
+            }
+        }
+        return $matchedType ?? "N/A";
+    }
+}

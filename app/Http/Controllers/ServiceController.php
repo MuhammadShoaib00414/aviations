@@ -1,0 +1,215 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Admin\Service;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Yajra\DataTables\Facades\DataTables;
+
+class ServiceController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(Request $request)
+    {
+            addJavascriptFile('assets/js/custom/lodash.min.js');
+            addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Service::query()
+                ->orderBy('id', 'asc');
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+                ->editColumn('name', function ($row) {
+                    return $row->name ?: '  ';
+                })
+                ->editColumn('decode', function ($row) {
+                    return $row->abbr ?: '  ';
+                })
+                ->editColumn('include_all_stations', function ($row) {
+                    return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
+                })
+                ->editColumn('turn_staff_req', function ($row) {
+                    return $row->turn_staff_req ?: '  ';
+                })
+                ->editColumn('turn_staff_min', function ($row) {
+                    return $row->turn_staff_min ?: ' ';
+                })
+                ->editColumn('tur_duration', function ($row) {
+                    $startDate = $row->turn_report_time ? Carbon::parse($row->turn_report_time) : null;
+                    $endDate = $row->turn_release_time ? Carbon::parse($row->turn_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+
+                ->editColumn('arr_staff_req', function ($row) {
+                    return $row->arr_staff_req ?: '  ';
+                })
+                ->editColumn('arr_staff_min', function ($row) {
+                    return $row->arr_staff_min ?: '  ';
+                })
+                ->editColumn('arr_duration', function ($row) {
+                    $startDate = $row->arr_report_time ? Carbon::parse($row->arr_report_time) : null;
+                    $endDate = $row->arr_release_time ? Carbon::parse($row->arr_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+                ->editColumn('dep_staff_req', function ($row) {
+                    return $row->dep_staff_req ?: '  ';
+                })
+                ->editColumn('dep_staff_min', function ($row) {
+                    return $row->dep_staff_min ?: '  ';
+                })
+                ->editColumn('dep_duration', function ($row) {
+                    $startDate = $row->dep_report_time ? Carbon::parse($row->dep_report_time) : null;
+                    $endDate = $row->dep_release_time ? Carbon::parse($row->dep_release_time) : null;
+
+                    if ($startDate && $endDate) {
+                        $duration = $startDate->diff($endDate);
+                        return $duration->format('%H:%I');
+                    } else {
+                        return "  ";
+                    }
+                })
+                ->editColumn('effective_from', function ($row) {
+                    return $row->effective_from ?: '  ';
+                })
+                ->editColumn('effective_to', function ($row) {
+                    return $row->effective_to ?: '  ';
+                })
+                ->addColumn('actions', function ($row) {
+                    return '<td>
+                    <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
+                    <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
+                        style="width: 148%;">Edit</button>
+                    <button type="button" class="deleteBtn rounded-end" id="deleteBtn_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
+                    </div>
+                    </td>';
+                })
+
+                ->rawColumns(['id', 'actions'])
+                ->make();
+        }
+    }
+                public function create(Request $request)
+            {
+                DB::beginTransaction();
+
+                $request->validate([
+                    'abbr' => 'nullable',
+                    'name' => 'nullable',
+                    'include_all_stations' => 'nullable',
+                    'arrival_service' => 'nullable',
+                    'arr_staff_req' => 'nullable',
+                    'arr_staff_min' => 'nullable',
+                    'arr_report_time' => 'nullable',
+                    'arr_report_time_check' => 'nullable',
+                    'arr_release_time' => 'nullable',
+                    'arr_release_time_check' => 'nullable',
+
+                    'departure_service' => 'nullable',
+                    'dep_staff_req' => 'nullable',
+                    'dep_staff_min' => 'nullable',
+                    'dep_report_time' => 'nullable',
+                    'dep_report_time_check' => 'nullable',
+                    'dep_release_time' => 'nullable',
+                    'dep_release_time_check' => 'nullable',
+
+                    'turnaround_service' => 'nullable',
+                    'turn_staff_req' => 'nullable',
+                    'turn_staff_min' => 'nullable',
+                    'turn_report_time' => 'nullable',
+                    'turn_report_time_check' => 'nullable',
+                    'turn_release_time' => 'nullable',
+                    'turn_release_time_check' => 'nullable',
+                ]);
+
+                $id = $request->input('id');
+
+                $data = [
+                    'abbr' => $request->abbr,
+                    'name' => $request->name,
+                    'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
+                    'arrival_service' => $request->input('arrival_service'),
+                    'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
+                    'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,
+                    'arr_report_time' => $request->input('arrival_service') ? $request->input('arr_report_time') : null,
+                    'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
+                    'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
+                    'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
+                    'departure_service' => $request->input('departure_service'),
+                    'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
+                    'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
+                    'dep_report_time' => $request->input('departure_service') ? $request->input('dep_report_time') : null,
+                    'dep_report_time_check' => $request->input('departure_service') ? $request->input('dep_report_time_check') : null,
+                    'dep_release_time' => $request->input('departure_service') ? $request->input('dep_release_time') : null,
+                    'dep_release_time_check' => $request->input('departure_service') ? $request->input('dep_release_time_check') : null,
+
+                    'turnaround_service' => $request->input('turnaround_service'),
+                    'turn_staff_req' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : null,
+                    'turn_staff_min' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : null,
+                    'turn_report_time' => $request->input('turnaround_service') ? $request->input('turn_report_time') : null,
+                    'turn_report_time_check' => $request->input('turnaround_service') ? $request->input('turn_report_time_check') : null,
+                    'turn_release_time' => $request->input('turnaround_service') ? $request->input('turn_release_time') : null,
+                    'turn_release_time_check' => $request->input('turnaround_service') ? $request->input('turn_release_time_check') : null,
+                ];
+
+                try {
+                    if ($id) {
+                        Service::where('id', $id)->update($data);
+                        $message = 'Service updated successfully';
+                    } else {
+                        Service::create($data);
+                        $message = 'Service created successfully';
+                    }
+                    DB::commit();
+
+                    return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
+                } catch (\Exception $e) {
+                  
+                    DB::rollback();
+
+                    return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
+                }
+            }
+
+
+    public function edit($id)
+    { 
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+        $service = Service::find($id);
+
+        if (!$service) {
+            return abort(404);
+        }
+
+        return view('pages.apps.airlines.partials.editService', ['service' => $service]);
+    }
+    
+    public function delete($id)
+    {
+        $service = Service::find($id);
+        if (!$service) {
+            return response()->json(['message' => 'service not found'], 404);
+        }
+
+        $service->delete();
+
+        return response()->json(['message' => 'Service deleted successfully']);
+    }
+}

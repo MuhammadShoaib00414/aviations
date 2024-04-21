@@ -1,0 +1,1014 @@
+<x-default-layout>
+    @section('title')
+        Flights
+    @endsection
+   
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+        <style>
+            .width100 {
+                display: flex;
+            }
+        </style>
+    @endpush
+
+    <div class="navigation my-0 ">
+        <ul class="nav nav-tabs nav-line-tabs mb-5 " role="tablist">
+            <li class="nav-item" role="presentation">
+                <a class="nav-link active " data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
+                    role="tab" tabindex="-1">Home / Admin / Flights</a>
+            </li>
+        </ul>
+
+            <!-- 
+        <div class="row">
+            <div class="col-md-2">
+                <div class="datetimepicker-group1">
+                    <div class="input rounded w-125px h-25px datetimepicker-view" style="display: flex;align-items: center;" contenteditable="true">YYYY-MM-DD</div>
+                    <input  type="hidden" name="test" placeholder="YYYY-MM-DD"  autocomplete="off" class="input rounded w-125px h-25px datetimepicker-input" >
+                </div>
+            </div>
+
+            <div class="col-md-2">
+                <div class="datetimepicker-group1">
+                    <div class="input rounded w-125px h-25px datetimepicker-view" contenteditable="true" style="display: flex;align-items: center;">YYYY-MM-DD</div>
+                    <input  type="hidden" name="test" placeholder="YYYY-MM-DD"  autocomplete="off" class="input rounded w-125px h-25px datetimepicker-input" >
+                </div>
+            </div> 
+
+            <div class="col-md-2">
+                <div class="datetimepicker-group1">
+                    <div class="input rounded w-125px h-25px datetimepicker-view" contenteditable="true"></div>
+                    <input  type="hidden" name="test1" placeholder="YYYY-MM-DD"  autocomplete="off"
+                                    class="input rounded w-125px h-25px datetimepicker-input" >
+                </div>
+            </div> 
+        </div>
+        -->
+    </div>   
+
+    <div class="row  align-items-center">
+        <form action="javascript:void(0)" id="searchForm" class="d-flex">
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center mt-4">
+                <label class="w-50px me-1" for="airline_id">Airline</label>
+                <div class="input-group">
+                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
+                        <option value=""></option>
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->icao }} |
+                                {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> {{ $airline->name }}
+                            </option>
+                        @endforeach                
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                <label class="w-50px me-1" for="airport_id">Airport</label>
+                <div class="input-group">
+                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport_id" name="airport_id">
+                        <option value=""></option>
+                        @foreach ($airports as $airport)
+                            <option value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}}</option>
+                        @endforeach            
+                    </select>
+                </div>
+            </div>
+            
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                <label class="w-50px me-1" for="from_date">From</label>
+                <div class="input-group">
+                    <input  type="text" name="from_date" placeholder="YYYY-MM-DD" id="from_date" autocomplete="off"
+                        class="input rounded w-125px h-25px">
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center ">
+                <label class="w-50px me-1" id="to_date">To</label>
+                <div class="input-group">
+                    <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD" autocomplete="off"
+                        class="input rounded w-125px h-25px">
+                </div>
+            </div>
+
+            <!-- <div class="col-lg-3 col-sm-6 d-flex align-items-center mt-4 pe-0">
+                <label class="w-100px me-1" for="flight">Flight ID</label>
+                <div class="input-group">
+                    <input type="text" name="flight" id="flight" autocomplete="off"
+                        class="input rounded w-125px h-25px">
+                </div>
+            </div> -->
+
+            <div class="col ps-3 mt-3">
+                <button type="submit" class="submitButton">Submit</button>
+                <button type="button" class="submitButton-red resetSearchForm">Reset</button>
+            </div>
+        </div>
+    </form>
+
+    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
+                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active" tabindex="-1">
+                Live
+            </a>
+        </li>
+        
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
+                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                Cancelled
+            </a>
+        </li>
+        
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
+                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                Removed
+            </a>
+        </li>
+
+        <li class="nav-item-inner" role="presentation">
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"  role="tab" aria-selected="false" id="manualCreatedFlightsTab"  href="#manualCreatedFlights" data-bs-toggle="tab" tabindex="-1">
+                Manually Created
+            </a>
+        </li>
+       
+        <li class="nav-item-inner" role="presentation">
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
+                data-bs-toggle="tab" tabindex="-1">
+                Auto Created
+            </a>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <div class="tab-pane fade active show" id="liveFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.flights.partials.live_flights')
+        </div>
+
+        <div class="tab-pane fade " id="cancelFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.flights.partials.cancelled_flights')
+        </div>
+
+        <div class="tab-pane fade " id="removeFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.flights.partials.remove_flights')
+        </div>
+
+        <div class="tab-pane fade " id="manualCreatedFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.flights.partials.manual_created_flights')
+        </div>
+
+        <div class="tab-pane fade " id="autoCreatedFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @include('pages.apps.flights.partials.auto_created_flights')
+        </div>
+    </div>
+
+    <!-- Cancel Flight modal -->
+    <div class="modal fade" id="cancelFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="heading">Cancel</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="cancel_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                            <input type="hidden" name="flight_id" id="c_flight_id">
+                            <input type="hidden" name="flight_datetime" id="c_flight_datetime">
+                            <input type="hidden" name="cancel_from" id="cancel_from">
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="cancellation_reason" id="cancellation_reason" placeholder="Reason for Cancellation" required>
+                            </div>
+
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Cancellation Received At<span class="text-danger">*</span></label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" name="cancellation_received_at" id="cancellation_received_at" placeholder="YYYY-MM-DD H:i" autocomplete="off" required>
+                            </div>
+
+                            <div class="col-md-12 ">
+                                <div class="d-flex">
+                                    <input type="checkbox"  name="sod_completed" id="sod_completed">
+                                    <h6  class="pb-1 w-175px fw-semibold table-heading-conf ms-2 mt-3">
+                                        <label for="sod_completed">SOD Completed</label>
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Cancel Flight modal -->
+
+    <!-- Cancel Multiple Flight modal -->
+    <div class="modal fade" id="cancelMultipleFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="cm_heading">Cancel Flights</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="cancel_multiple_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0">
+                            <input type="hidden" name="flight_ids" id="cm_flight_ids">
+                            <input type="hidden" name="action_from" id="cm_action_from">
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation</label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="cancellation_reason" id="cm_cancellation_reason" placeholder="Reason for Cancellation">
+                            </div>
+
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Cancellation Received At</label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" name="cancellation_received_at" id="cm_cancellation_received_at" placeholder="YYYY-MM-DD H:i" autocomplete="off">
+                            </div>
+
+                            <div class="col-md-12 ">
+                                <div class="d-flex">
+                                    <input type="checkbox"  name="sod_completed" id="cm_sod_completed">
+                                    <h6  class="pb-1 w-175px fw-semibold table-heading-conf ms-2 mt-3">
+                                        <label for="cm_sod_completed">SOD Completed</label>
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Cancel Multiple Flight modal -->
+
+    <!-- Remove Flight modal -->
+    <div class="modal fade" id="removeFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="remove_heading">Cancel</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="remove_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                            <input type="hidden" name="flight_id" id="r_flight_id">
+                            <input type="hidden" name="flight_datetime" id="r_flight_datetime">
+                            <input type="hidden" name="remove_from" id="remove_from">
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal<span class="text-danger">*</span></label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="removal_reason" placeholder="Reason For Removal" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Remove Flight modal -->
+
+    <!-- Remove Multiple Flight modal -->
+    <div class="modal fade" id="removeMultipleFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="cm_heading">Remove Flights</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="remove_multiple_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0">
+                            <input type="hidden" name="flight_ids" id="rm_flight_ids">
+                            <input type="hidden" name="action_from" id="rm_action_from">
+                            
+                            <div class="col-md-12 mb-2">
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal</label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="rm_removal_reason" placeholder="Reason For Removal">
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Remove Multiple Flight modal -->
+
+    <!-- Restore Flight modal -->
+    <div class="modal fade" id="restoreFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="restore_heading">Restore</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="restore_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                            <input type="hidden" name="flight_id" id="r_flight_id">
+                            <input type="hidden" name="flight_datetime" id="r_flight_datetime">
+                            <input type="hidden" name="restore_from" id="restore_from">
+                            <div class="col-md-12">
+                                <h3>Are you sure you want to restore flight?</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Restore Flight modal -->
+
+    <!-- Restore Multiple Flight modal -->
+    <div class="modal fade" id="restoreMultipleFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="restore_heading">Restore Flights</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="restore_multiple_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                            <input type="hidden" name="flight_ids" id="restore_m_flight_ids">
+                            <input type="hidden" name="restore_from" id="restore_m_action_from">
+                            <div class="col-md-12">
+                                <h3>Are you sure you want to restore flights?</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Confirm</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Restore Multiple Flight modal -->
+
+    <!-- Edit Flight modal -->
+    <div class="modal fade" id="editFlightModal"  role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                            height="35px">
+                        <span id="edit_heading">Edit Flight</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <form action="javascript:void(0)" id="edit_flight_form" method="POST">
+                    <div class="modal-body py-4">
+                        <div class="row w-100 m-0 pt-0">
+                            <input type="hidden" name="flight_id" id="edit_flight_id">
+                            <input type="hidden" name="action_from" id="eidt_action_from">
+                            @csrf
+                        </div>
+                        <div id="editReponseBody"></div>
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" class="submitButton">Update</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <!-- Edit Flight modal -->
+
+    @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script>
+        jQuery(document).ready(function () {
+            // 'use strict';
+
+            jQuery('#from_date, #to_date').datetimepicker({
+                format:'Y-m-d',
+                // onShow:function( ct ){
+                //  this.setOptions({
+                //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
+                //  })
+                // },
+                timepicker:false
+            });
+
+            $(".cancellation_received_at").datetimepicker({
+                format:'Y-m-d H:i',
+                step:5,
+            });
+
+            function initDateTimePicker() {
+                $(".datetimepicker-input").datetimepicker({
+                    format:'Y-m-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    // onChangeDateTime: function(ct, $i) {
+                    //     var formattedDate = moment(ct).format("DMMMYY H:mm").toUpperCase();
+                    //     if (formattedDate != "Invalid date") {
+                    //         $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    //     }
+                    //     $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                    //     $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    //     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                    // }
+                });
+            }
+
+            // $(document).on('click','.datetimepicker-view',function(){
+            //     var sl = $(this);
+            //     sl.css('display', 'none');
+            //     sl.addClass("active");
+            //     sl.parent().find('.datetimepicker-input').attr('type', 'text');
+            //     sl.parent().find('.datetimepicker-input').addClass("active");
+            //     sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
+            // });
+
+            $(document).ready(function(){
+                $('.selectAllCheckbox').change(function(){
+                    $('.select-checkbox').prop('checked', $(this).prop('checked'));
+                });
+
+                $(document).change('.select-checkbox',function(){
+                    if($('.select-checkbox:checked').length == $('.select-checkbox').length){
+                        $('.selectAllCheckbox').prop('checked', true);
+                    } else {
+                        $('.selectAllCheckbox').prop('checked', false);
+                    }
+                });
+            });
+
+            //Edit Flight Begin
+            $(document).on('click','.editFlight',function(){
+                var flight_id = $(this).attr('data-id');
+                var edit_from = $(this).attr('edit-from');
+                var flight_info = $(this).attr('flight-info');
+                $("#edit_heading").text('Edit Flight ('+flight_info+')')
+                $("#edit_flight_id").val(flight_id);
+                $("#eidt_action_from").val(edit_from);
+
+                $.ajax({
+                    url: "{{route('flights.editFlight')}}",
+                    method: 'GET',
+                    data: {
+                        'flight_id': flight_id,
+                    },
+                    success: function(data) {
+                        $("#editReponseBody").empty();
+                        $("#editReponseBody").html(data);
+                        $('[data-control="select2"]').select2({ dropdownParent: "#edit_flight_form" })
+                        initDateTimePicker();
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
+                    }
+                });
+
+                $('#editFlightModal').modal('show');
+                
+            });
+
+            $("#edit_flight_form").submit(function(e){
+                e.preventDefault();
+                var form_fields =   $(this).serializeArray();
+                var manualFlightNoValue = $('#manualFlightNo').is(':checked') ? '1' : '';
+                form_fields.push({ name: 'manualFlightNo', value: manualFlightNoValue });
+
+                var action_from                 =   $("#eidt_action_from").val()??"";
+                $.ajax({
+                    url: "{{route('flights.updateFlight')}}",
+                    method: 'POST',
+                    data: form_fields,
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                        } else {
+                            $("#editFlightModal").modal('hide');
+                            $("#edit_flight_form")[0].reset();
+                            toastr.success("Success", data.message, '');
+                            if (action_from == "Live") {
+                                loadLiveFlights();
+                            } else if(action_from == "Cancel"){
+                                loadCancelFlights();
+                            } else if(action_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
+                    }
+                });                
+            });
+
+            $(document).on('click','#manualFlightNo',function() {
+                $("#toggleInput").slideToggle(500);
+            });
+            //Edit Flight End 
+
+            //Cancel Multiple Flight Begin
+                $(document).on('click','.cancelFlightMultiple',function(){
+                    var action_from = $(this).attr("action-from");
+                    var checkedIds = []; // Array to store checked checkbox IDs
+                    $('.select-checkbox:checked').each(function(){
+                        checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
+                    });
+
+                    if(checkedIds.length > 0) {
+                        $('#cancelMultipleFlightModal').modal("show");
+                        $("#cm_action_from").val(action_from);
+                        $("#cm_flight_ids").val(checkedIds);
+                        
+                    } else {
+                        toastr.error("Error", "Please checked the checkbox first", '');
+                    }
+                });
+
+                $("#cancel_multiple_flight_form").submit(function(e){
+                    e.preventDefault();
+                    
+                    var cancellation_reason         =   $('#cm_cancellation_reason').val()??'';
+                    var cancellation_received_at    =   $('#cm_cancellation_received_at').val()??'';
+                    var sod_completed               =   $('#cm_sod_completed').prop('checked')?1:'';;
+                    var flight_ids                  =   $('#cm_flight_ids').val()??'';
+                    var action_from                 =   $("#cm_action_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.cancel_multiple_flights')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_ids': flight_ids,
+                            'cancellation_reason': cancellation_reason,
+                            'cancellation_received_at': cancellation_received_at,
+                            'sod_completed': sod_completed,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                            } else {
+                                $("#cancelMultipleFlightModal").modal('hide');
+                                $("#cancel_multiple_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (action_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(action_from == "Cancel"){
+                                    loadCancelFlights();
+                                } else if(action_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });                
+                });
+            //Cancel Multiple Flight End
+
+            //Remove Multiple Flights Begin
+                $(document).on('click','.removeFlightMultiple',function(){
+                    var action_from = $(this).attr("action-from");
+                    var checkedIds = []; // Array to store checked checkbox IDs
+                    $('.select-checkbox:checked').each(function(){
+                        checkedIds.push($(this).val());
+                    });
+
+                    if(checkedIds.length > 0) {
+                        $('#removeMultipleFlightModal').modal("show");
+                        $("#rm_action_from").val(action_from);
+                        $("#rm_flight_ids").val(checkedIds);
+                        
+                    } else {
+                        toastr.error("Error", "Please checked the checkbox first", '');
+                    }
+                });
+                
+                $("#remove_multiple_flight_form").submit(function(e){
+                    e.preventDefault();
+                    
+                    var removal_reason          =   $('#rm_removal_reason').val()??'';
+                    var flight_ids              =   $('#rm_flight_ids').val()??'';
+                    var action_from             =   $("#rm_action_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.remove_multiple_flights')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_ids': flight_ids,
+                            'removal_reason': removal_reason,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                            } else {
+                                $("#removeMultipleFlightModal").modal('hide');
+                                $("#remove_multiple_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (action_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(action_from == "Cancel"){
+                                    loadCancelFlights();
+                                } else if(action_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });                
+                });
+            //Remove Multiple Flights Begin
+
+            //Restore Multiple Flights Begin
+                $(document).on('click','.restoreFlightMultiple',function(){
+                    var action_from = $(this).attr("action-from");
+                    var checkedIds = []; // Array to store checked checkbox IDs
+                    $('.select-checkbox:checked').each(function(){
+                        checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
+                    });
+
+                    if(checkedIds.length > 0) {
+                        $('#restoreMultipleFlightModal').modal("show");
+                        $("#restore_m_action_from").val(action_from);
+                        $("#restore_m_flight_ids").val(checkedIds);
+                        
+                    } else {
+                        toastr.error("Error", "Please checked the checkbox first", '');
+                    }
+                });
+
+                $("#restore_multiple_flight_form").submit(function(e){
+                    e.preventDefault();
+                    var flight_ids              =   $('#restore_m_flight_ids').val()??'';
+                    var action_from             =   $("#restore_m_action_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.remove_multiple_flights')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_ids': flight_ids,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                            } else {
+                                $("#restoreMultipleFlightModal").modal('hide');
+                                $("#restore_multiple_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (action_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(action_from == "Cancel"){
+                                    loadCancelFlights();
+                                } else if(action_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                } else if(action_from == "Remove") {
+                                    loadRemoveFlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });                
+                });
+            //Restore Multiple Flights End
+
+            //Restore Flight Begin
+                $(document).on('click','.restoreFlight',function(){
+                    var flight_id = $(this).attr('data-id');
+                    var flight_datetime = $(this).attr('data-date');
+                    var restore_from = $(this).attr('restore-from');
+                    var flight_info = $(this).attr('flight-info');
+                    $("#restore_heading").text('Restore Flight ('+flight_info+')')
+                    $("#r_flight_id").val(flight_id);
+                    $("#r_flight_datetime").val(flight_datetime);
+                    $("#restore_from").val(restore_from);
+                    $('#restoreFlightModal').modal('show');
+                });
+                
+                $("#restore_flight_form").submit(function(e){
+                    e.preventDefault();
+                    var flight_id           =   $('#r_flight_id').val()??'';
+                    var flight_datetime     =   $('#r_flight_datetime').val()??'';
+                    var restore_from        =   $("#restore_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.restore_flight')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_datetime':flight_datetime,
+                            'flight_id': flight_id,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                            } else {
+                                $("#restoreFlightModal").modal('hide');
+                                $("#restore_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (restore_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(restore_from == "Cancel"){
+                                    loadCancelFlights();
+                                } else if(restore_from == "Remove"){
+                                    loadRemoveFlights();
+                                } else if(restore_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });
+                });
+            //Restore Flight End
+
+            //Remove Flight Begin
+                $(document).on('click','.removeFlight',function(){
+                    var flight_id = $(this).attr('data-id');
+                    var flight_datetime = $(this).attr('data-date');
+                    var remove_from = $(this).attr('remove-from');
+                    var flight_info = $(this).attr('flight-info');
+                    $("#remove_heading").text('Remove Flight ('+flight_info+')')
+                    $("#r_flight_id").val(flight_id);
+                    $("#r_flight_datetime").val(flight_datetime);
+                    $("#remove_from").val(remove_from);
+                    $('#removeFlightModal').modal('show');
+                    if (remove_from == "Live") {
+                        $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
+                        $("#removal_reason").attr('required', 'required');
+                    } else {
+                        $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
+                        $("#removal_reason").removeAttr('required');
+                    }
+                });
+
+                $("#remove_flight_form").submit(function(e){
+                    e.preventDefault();
+                    var removal_reason = $('#removal_reason').val()??'';
+                    var flight_id   =   $('#r_flight_id').val()??'';
+                    var flight_datetime   =   $('#r_flight_datetime').val()??'';
+                    var remove_from = $("#remove_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.remove_flight')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_datetime':flight_datetime,
+                            'flight_id': flight_id,
+                            'removal_reason': removal_reason,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                                // if (data.error_code == "error_exception") {
+                                // } else {
+                                //     $("#error_note_1").text(data.message);
+                                // }
+                            } else {
+                                $("#removeFlightModal").modal('hide');
+                                $("#remove_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (remove_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(remove_from == "Cancel"){
+                                    loadCancelFlights();
+                                } else if(remove_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });
+                    
+                });
+            //Remove Flight End
+
+            //Cancel Flight Begin
+                $(document).on('click','.cancelFlight',function(){
+                    var flight_id = $(this).attr('data-id');
+                    var flight_datetime = $(this).attr('data-date');
+                    var cancel_from = $(this).attr('cancel-from');
+                    var flight_info = $(this).attr('flight-info');
+                    $("#heading").text('Cancel Flight ('+flight_info+')')
+                    $("#c_flight_id").val(flight_id);
+                    $("#c_flight_datetime").val(flight_datetime);
+                    $("#cancel_from").val(cancel_from);
+                    $('#cancelFlightModal').modal('show');
+                    if (cancel_from == "Live") {
+                        $("#cancellation_reason").closest('.col-md-12').find('.text-danger').show();
+                        $("#cancellation_reason").attr('required', 'required');
+
+                        $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').show();
+                        $("#cancellation_received_at").attr('required', 'required');
+                    } else {
+                        $("#cancellation_reason").closest('.col-md-12').find('.text-danger').hide();
+                        $("#cancellation_reason").removeAttr('required');
+
+                        $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').hide();
+                        $("#cancellation_received_at").removeAttr('required');
+                    }
+                });
+
+                $("#cancel_flight_form").submit(function(e){
+                    e.preventDefault();
+                    // var form_fields =   $(this).serializeArray();
+                    // console.log(form_fields);
+
+                    var cancellation_reason = $('#cancellation_reason').val()??'';
+                    var cancellation_received_at = $('#cancellation_received_at').val()??'';
+                    var sod_completed = $('#sod_completed').prop('checked')?1:'';;
+                    var flight_id   =   $('#c_flight_id').val()??'';
+                    var flight_datetime   =   $('#c_flight_datetime').val()??'';
+                    var cancel_from = $("#cancel_from").val()??"";
+                   
+                    $.ajax({
+                        url: "{{route('flight-watch.cancel_flight')}}",
+                        method: 'POST',
+                        data: {
+                            'flight_datetime':flight_datetime,
+                            'flight_id': flight_id,
+                            'cancellation_reason': cancellation_reason,
+                            'cancellation_received_at':cancellation_received_at,
+                            'sod_completed': sod_completed,
+                            'updated_by_id': "{{\Auth::user()->id}}"
+                        },
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("Error", data.message, '');
+                                // if (data.error_code == "error_exception") {
+                                // } else {
+                                //     $("#error_note_1").text(data.message);
+                                // }
+                            } else {
+                                $("#cancelFlightModal").modal('hide');
+                                $("#cancel_flight_form")[0].reset();
+                                toastr.success("Success", data.message, '');
+                                if (cancel_from == "Live") {
+                                    loadLiveFlights();
+                                } else if(cancel_from == "Remove"){
+                                    loadRemoveFlights();
+                                } else if(cancel_from == "AutoCreated") {
+                                    loadAutoCreatedlights();
+                                }
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to cancel flight";
+                            toastr.error("Error", errorMessage, '');
+                        }
+                    });
+                    
+                });
+            //Cancel Flight End
+
+        });
+    </script>
+    @endpush
+</x-default-layout>

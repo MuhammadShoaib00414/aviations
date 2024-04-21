@@ -1,0 +1,61 @@
+Name,IATA,ICAO,Number of aircraft,Airline Name,IATA,ICAO,Fleet Type,F,C,W,Y
+BOEING 737-800,738,B738,43,Pegasus Airlines,PC,PGT,N B,Empty,Empty,Empty,189
+AIRBUS A320-100/200,320,A320,31,Pegasus Airlines,PC,PGT,N B,Empty,Empty,Empty,180
+AIRBUS A320 NEO,32N,A20N,48,Pegasus Airlines,PC,PGT,N B,Empty,Empty,Empty,186
+AIRBUS A321 NEO,32Q,A21N,36,Pegasus Airlines,PC,PGT,N B,Empty,Empty,Empty,239
+AIRBUS A220-300,CS3,BCS3,60,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,145
+AIRBUS 321,321,A321,1,Pegasus Airlines,PC,PGT,N B,Empty,Empty,Empty,220
+AIRBUS 320-200,320,A320,30,ITA Airways,AZ,ITY,N B,Empty,0,Empty,171
+BOMBARDIER CRJ-1000,CRK,CRJX,5,ITA Airways,AZ,ITY,N B,Empty,0,Empty,100
+AIRBUS 319-100,319,A319,20,ITA Airways,AZ,ITY,N B,Empty,0,Empty,144
+AIRBUS 220-300,CS3,BCS3,4,ITA Airways,AZ,ITY,N B,Empty,0,Empty,148
+EMBRAER ERJ-175,E75,E175,14,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,82
+EMBRAER ERJ-E195,E95,E195,21,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,112
+EMBRAER ERJ-E190,E90,E190,8,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,106
+BOEING 737-8 MAX,7M8,B38M,12,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,189
+EMBRAER ERJ-170,E70,E170,6,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,76
+BOEING 737-800,73H,B738,6,LOT Polish Airlines,LO,LOT,N B,Empty,0,Empty,186
+BOEING 737-800,738,B738,24,Corendon Airlines,XC,CAI,N B,Empty,Empty,Empty,189
+BOEING 737 MAX 878,7M8,B38M,6,Corendon Airlines,XC,CAI,N B,Empty,Empty,Empty,189
+AIRBUS 320-200,320,A320,64,easyJet UK,U2,EZY,N B,Empty,Empty,Empty,186
+AIRBUS 319-100,319,A319,63,easyJet UK,U2,EZY,N B,Empty,Empty,Empty,150
+AIRBUS 320NEO,32N,A20N,32,easyJet UK,U2,EZY,N B,Empty,Empty,Empty,186
+AIRBUS 321NEO,32Q,A21N,10,easyJet UK,U2,EZY,N B,Empty,Empty,Empty,235
+AIRBUS 319,319,A319,2,HiSky,H4,HYS,N B,Empty,Empty,Empty,144
+AIRBUS 220-232,320,A320,3,HiSky,H4,HYS,N B,Empty,Empty,Empty,180
+AIRBUS 320-272N NEO,32N,A20N,4,ITA Airways,AZ,ITY,N B,Empty,0,Empty,180
+BOEING 787-8 DREAMLINER,788,B788,8,LOT Polish Airlines,LO,LOT,W B,Empty,18,21,213
+BOEING 787-9 DREAMLINER,789,B789,7,LOT Polish Airlines,LO,LOT,W B,Empty,24,21,249
+AIRBUS 320-200,320,A320,8,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,180
+BOEING 737-400,734,B734,1,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,Empty
+BOEING 737-8 MAX,7M8,B38M,0,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,Empty
+BOEING 737-700,73G,B737,1,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,Empty
+AIRBUS A321-200NEO,32Q,A21N,1,HiSky,H4,HYS,N B,Empty,Empty,Empty,201
+AIRBUS A319-100,319,A319,4,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,156
+BOEING 737-800,738,B738,0,TUI fly Deutschland,X3,TUI,N B,Empty,Empty,Empty,189
+BOEING 737-8 MAX,7M8,B38M,0,TUI fly Deutschland,X3,TUI,N B,Empty,Empty,Empty,189
+BOMBARDIER DHC-8-400,DH8,DH8A,2,Avanti Air,,ATV,N B,Empty,Empty,Empty,78
+BOEING 737-800,738,B738,3,Bluebird Airways,BZ,BBG,N B,Empty,Empty,Empty,189
+BOEING 737-800,738,B738,0,WINDROSE Airlines,7W,WRC,N B,Empty,Empty,Empty,Empty
+BOEING 737-900ER,739,B739,1,WINDROSE Airlines,7W,WRC,N B,Empty,Empty,Empty,189
+EMBRAER ERJ-E190-100,E90,E190,0,WINDROSE Airlines,7W,WRC,N B,Empty,Empty,Empty,104
+AIRBUS A320-200,320,A320,5,easyJet Europe,EC,EJU,N B,Empty,Empty,Empty,186
+AIRBUS A319-100,319,A319,4,easyJet Europe,EC,EJU,N B,Empty,Empty,Empty,156
+BOEING 737-800,738,B738,5,Alba Star,AP,LAV,N B,Empty,Empty,Empty,Empty
+A320-232,320,A320,2,Dan Air,DN,JCO,N B,Empty,Empty,Empty,180
+AIRBUS A319-100,319,A319,5,Finnair,AY,FIN,N B,Empty,1,Empty,143
+AIRBUS A320-200,320,A320,10,Finnair,AY,FIN,N B,Empty,1,Empty,173
+AIRBUS A321-200,321,A321,15,Finnair,AY,FIN,N B,Empty,2,Empty,207
+EMBRAER E175-STD,E75,E75S,1,Marathon Airlines,O8,MTO,N B,Empty,Empty,Empty,Empty
+BOMBARDIER DHC-8-400,DH8,DH8D,5,SkyAlps,BQ,SWU,N B,Empty,Empty,Empty,78
+EMBRAER ERJ-E190,E90,E190,12,Finnair,AY,FIN,N B,Empty,1,Empty,99
+A320-2111,320,A320,4,FlyOne,5F,FIA,N B,Empty,Empty,Empty,174
+BOEING 737-800,738,B738,2,Red Sea Airlines,4S,ERS,N B,Empty,Empty,Empty,189
+AIRBUS A330-300,333,A333,2,Finnair,AY,FIN,W B,Empty,Empty,Empty,Empty
+BOEING 737-800,738,B738,3,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,Empty
+AIRBUS A321-200,321,A321,1,Air Baltic,BT,BTI,N B,Empty,Empty,Empty,Empty
+AIRBUS A350-900,359,A359,1,Finnair,AY,FIN,W B,Empty,Empty,Empty,Empty
+AIRBUS 330-200,A332,332,1,Maleth Aero,DB,MLT,N B,Empty,Empty,Empty,Empty
+BOEING 737-300,733,B733,1,FlyOne,5F,FIA,N B,Empty,Empty,Empty,Empty
+AIRBUS A340-300,343,A343,2,Hi Fly Malta,7L,HFM,W B,Empty,Empty,Empty,Empty
+AIRBUS A330-202,332,A332,1,Hi Fly Malta,7L,HFM,W B,Empty,Empty,Empty,Empty

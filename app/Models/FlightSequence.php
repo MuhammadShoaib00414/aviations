@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class FlightSequence extends Model
+{
+    use HasFactory;
+
+    protected $table='flight_sequences';
+
+    protected $fillable = [
+        'flight_id',
+        'paired_id',
+        'airline_id',
+        'flight_day',
+        'flight_info',
+        'scheduled_departure_time',
+        'scheduled_arrival_time',
+        'arrival_airport_id',
+        'departure_airport_id',
+        'row',
+        'column',
+    ];
+}
