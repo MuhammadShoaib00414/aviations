@@ -47,10 +47,9 @@ class LDMMessageParser
                 $supplementary_info = $this->parseSupplementaryInfo($line,$result);
                 if($supplementary_info){
                     foreach($result as $index=>$cc){
-
-                            if($cc['destination']==$supplementary_info['destination']){
-                                $data['supplementary_info'][$index] = $this->parseSupplementaryInfo($line,$total);
-                            }
+                        if(isset($cc['destination']) && $cc['destination'] === $supplementary_info['destination']){
+                            $data['supplementary_info'][$index] = $this->parseSupplementaryInfo($line,$total);
+                        }
                     }
 
                 }

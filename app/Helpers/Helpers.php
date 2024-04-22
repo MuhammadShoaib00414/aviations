@@ -711,7 +711,7 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
-                if (isset($compartment_weights) && is_array($compartment_weights)) {
+               /* if (isset($compartment_weights) && is_array($compartment_weights)) {
                     $flight->cmp_total_wt = $total_dead_weight;
                     foreach ($compartment_weights as $compartment_weight) {
                         list($compartment, $weight) = explode('/', $compartment_weight, 2);
@@ -720,7 +720,8 @@ if (!function_exists('decimalToTime')) {
                             $flight->$attributeName = $weight;
                         }
                     }
-                }
+                }*/
+
                 if (isset($baggage) && is_array($baggage)) {
                     $flight->baggage_pcs = $baggage['pieces'] ?? null;
                     list($baggage_weight, $unit) = isset($baggage['weight']) ? explode('.', $baggage['weight'], 2) + [null, null] : [null, null];
