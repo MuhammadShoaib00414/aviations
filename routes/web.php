@@ -217,10 +217,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //Aircraft
         Route::get('/aircraft',[AircraftController::class, 'index'])->name('aircraft.index');
         Route::get('/add-aircraft',[AircraftController::class, 'aircraft_save'])->name('aircraft.aircraft_save');
-   
+
         Route::get('/fetch-aircraft-data', [AircraftController::class, 'fetchAircraftData'])->name('aircraft.fetchData');
 
-   
+
         Route::view('/add-aircraft','pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet','pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet','pages.apps.aircraft.add-sub-fleet');
@@ -916,7 +916,7 @@ Route::get('/radar', function() {
             }
         }
     } catch (Exception $e) {
-        
+
         Log::error('Error occurred in getFlightData function : ' . $e->getMessage());
     }
 });

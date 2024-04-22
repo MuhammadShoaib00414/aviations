@@ -618,8 +618,8 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
-
-                if (isset($compartment_weights) && is_array($compartment_weights)) {
+                /*Skipped - Need to re-adjust according to sub-comparments */
+                /*if (isset($compartment_weights) && is_array($compartment_weights)) {
                     $flight->cmp_total_wt = $total_dead_weight;
                     foreach ($compartment_weights as $compartment_weight) {
                         list($compartment, $weight) = explode('/', $compartment_weight, 2);
@@ -627,9 +627,9 @@ if (!function_exists('decimalToTime')) {
                             $attributeName = "cmp_{$compartment}_wt";
                             $flight->$attributeName = $weight;
                         }
-
                     }
-                }
+                }*/
+
                 if (isset($baggage) && is_array($baggage)) {
                     $flight->baggage_pcs = $baggage['pieces'] ?? null;
                     list($baggage_weight, $unit) = isset($baggage['weight']) ? explode('.', $baggage['weight'], 2) + [null, null] : [null, null];
@@ -803,9 +803,9 @@ if (!function_exists('decimalToTime')) {
                 }
             }
 
-            $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;         
+            $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;
             if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
-                    $item = $supplementary_info[1];                    
+                    $item = $supplementary_info[1];
                         $item['destination'];
                         if($item['destination']) {
                             $destination_airport_id = Airport::where('iata_code', $item['destination'])
@@ -867,7 +867,7 @@ if (!function_exists('decimalToTime')) {
                 Airline::where('id', $airline_id)->update([
                     'flag_mvt_ldm' => '1'
                 ]);
-                // if flag_mvt_ldm 1 it means thats pax details come from MVT , 1 is mvt and bydefault its from ldm whcih status is 0
+                // if flag_mvt_ldm 1 it means that's pax details come from MVT , 1 is mvt and by default it's from ldm which status is 0
             }
 
             $flight_info_new                    = trim( $airline_iata . ' ' . ltrim(substr($flightInfo, $charCount),0));
@@ -931,15 +931,6 @@ if (!function_exists('decimalToTime')) {
                 $is_arrival = 1;
             }
 
-            $is_arrival     = 0;
-
-            if(isset($parsedMessage['arrival_touchdown']) and !empty($parsedMessage['arrival_touchdown'])) {
-                $is_arrival = 1;
-            }else if(isset($parsedMessage['arrival_onblock']) and !empty($parsedMessage['arrival_onblock'])) {
-                $is_arrival = 1;
-            }else  {
-                $is_arrival = 0;
-            }
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
                             ->where('flight_day', $flightDay)
                             ->whereDate('flight_datetime', $flightDate)
@@ -974,14 +965,10 @@ if (!function_exists('decimalToTime')) {
                 if($eta) {$flight_exist->eta   = $eta;}
                 if($tdn) {$flight_exist->tdn   = $tdn;}
                 if($ata) {$flight_exist->ata   = $ata;}
-                if($pax_mvt_total) {$flight_exist->pax_mvt_total            = $pax_mvt_total;}
-                if($pax_mvt_inf) {$flight_exist->pax_mvt_inf                = $pax_mvt_inf;}
-
-                if($baggage_pieces) {$flight_exist->baggage_pcs                = $baggage_pieces;}
-
-
-                if($pax_mvt_inf) {$flight_exist->pax_inf_actual                = $pax_mvt_inf;}
-
+                if($pax_mvt_total) {$flight_exist->pax_mvt_total                    = $pax_mvt_total;}
+                if($pax_mvt_inf) {$flight_exist->pax_mvt_inf                        = $pax_mvt_inf;}
+                if($baggage_pieces) {$flight_exist->baggage_pcs                     = $baggage_pieces;}
+                if($pax_mvt_inf) {$flight_exist->pax_inf_actual                     = $pax_mvt_inf;}
                 if($airline_id) {$flight_exist->airline_id                          = $airline_id ?? 0;}
                 if($aircraft->id) {$flight_exist->aircraft_id                       = $aircraft->id ?? 0;}
                 if($aircraft->aircraft_type_id) {$flight_exist->aircraft_type_id    = $aircraft->aircraft_type_id ?? null;}
@@ -1057,6 +1044,40 @@ if (!function_exists('decimalToTime')) {
                 ]);
                 Flight::where('id', $flight->id)->update([
                     'ata' => null
+                ]);
+            }
+
+            if($tdn && $flight && Carbon::parse($tdn)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'TDN is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'tdn' => null
+                ]);
+            }
+
+            if($abn && $flight && Carbon::parse($abn)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'ABN is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'abn' => null
                 ]);
             }
 
@@ -2810,7 +2831,7 @@ if (!function_exists('decimalToTime')) {
                 ->get();
             if (isset($flightNumbers) && count($flightNumbers) > 0) {
                 foreach ($flightNumbers as $key => $flightNumber) {
-                    $flight = Flight::where('master_id',$flightNumber)->first();    
+                    $flight = Flight::where('master_id',$flightNumber)->first();
 
                     if (!empty($flight)) {
                         $update_data = [];
@@ -2825,7 +2846,7 @@ if (!function_exists('decimalToTime')) {
                         if (empty($flightNumber->arrival_airport_id) || is_null($flightNumber->arrival_airport_id)) {
                             $update_data['arrival_airport_id']  =   $flight->arrival_airport_id??null;
                         }
-                        
+
                         if (count($update_data) > 0) {
                             $flightNumber->update($update_data);
                         }
@@ -2837,4 +2858,4 @@ if (!function_exists('decimalToTime')) {
             }
         }
     }
-    
+

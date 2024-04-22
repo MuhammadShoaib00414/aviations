@@ -94,9 +94,13 @@ class LDMMessageParser
                             $matches = array_map('array_filter', $matches);
                             $matches = array_map('array_values', $matches);
                             foreach ($matches as $pax_index => $pax_name) {
-                                $paxRelation = $this->pax_relation($pax_name[1]);
-                                if($paxRelation) {
-                                    $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                foreach($pax_name as $pax_alpha) {
+                                    if(ctype_alpha($pax_alpha)) {
+                                        $paxRelation = $this->pax_relation($pax_alpha);
+                                        if($paxRelation) {
+                                            $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                        }
+                                    }
                                 }
                             }
                         }
@@ -312,9 +316,13 @@ class LDMMessageParser
                     $matches = array_map('array_filter', $matches);
                     $matches = array_map('array_values', $matches);
                     foreach ($matches as $pax_index => $pax_name) {
-                        $paxRelation = $this->pax_relation($pax_name[1]);
-                        if($paxRelation) {
-                            $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                        foreach($pax_name as $pax_alpha) {
+                            if(ctype_alpha($pax_alpha)) {
+                                $paxRelation = $this->pax_relation($pax_alpha);
+                                if($paxRelation) {
+                                    $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                }
+                            }
                         }
                     }
                 }
