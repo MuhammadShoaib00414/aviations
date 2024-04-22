@@ -2580,6 +2580,16 @@ if (!function_exists('decimalToTime')) {
                                 && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
                                 && !array_key_exists($flights[$j]->id,$records)
                             ) {
+                        
+                                $sat = Carbon::parse($p->scheduled_arrival_time);
+                                $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
+                                $timeDifference = $sdt->diffInMinutes($sat);
+                                if ($timeDifference < 6) {
+                                    $sdt->addMinutes(6);
+                                    $flights[$j]->scheduled_departure_time = $sdt;
+                                }
+                            
+                        
                                 $records[$flights[$j]->id]  =   $flights[$j];
 
                                 $flights[$j]->row   =   $row;
@@ -2601,6 +2611,7 @@ if (!function_exists('decimalToTime')) {
                         $existFs = FlightSequences::where('id',$flight['id'])->first();
                         if (!empty($existFs)) {
                             $existFs->update([
+                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
                                 'row'                           =>  $flight['row'],
                                 'column'                        =>  $flight['col'],
                                 'paired_id'                     =>  $flight['paired_id']?$flight['paired_id']:null,
@@ -2650,10 +2661,23 @@ if (!function_exists('decimalToTime')) {
                                 ) {
 
                                     ++$col;
-                                    $row2->update([
-                                        'row'       =>  $row,
-                                        'column'    =>  $col,
-                                    ]);
+                                    $sat = Carbon::parse($row1->scheduled_arrival_time);
+                                    $sdt = Carbon::parse($row2->scheduled_departure_time);
+                                    $timeDifference = $sdt->diffInMinutes($sat);
+                                    if ($timeDifference < 6) {
+                                        $sdt->addMinutes(6);
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                            'scheduled_departure_time' => $sdt,
+                                        ]);
+                                    } else {
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                    
                                     $row1 = $row2;
                                     $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
                                         ->whereDate('flight_date', '=', $date)
@@ -2695,10 +2719,23 @@ if (!function_exists('decimalToTime')) {
                                 ) {
 
                                     ++$col;
-                                    $row2->update([
-                                        'row'       =>  $row,
-                                        'column'    =>  $col,
-                                    ]);
+                                    $sat = Carbon::parse($row1->scheduled_arrival_time);
+                                    $sdt = Carbon::parse($row2->scheduled_departure_time);
+                                    $timeDifference = $sdt->diffInMinutes($sat);
+                                    if ($timeDifference < 6) {
+                                        $sdt->addMinutes(6);
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                            'scheduled_departure_time' => $sdt,
+                                        ]);
+                                    } else {
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+
                                     $row1 = $row2;
                                     $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
                                         ->whereDate('flight_date', '=', $date)
