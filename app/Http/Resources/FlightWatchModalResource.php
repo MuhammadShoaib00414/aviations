@@ -21,6 +21,7 @@ class FlightWatchModalResource extends JsonResource
         $scheduledDepartureTime     = Carbon::parse($this->scheduled_departure_time) ??  '';
         $scheduledArrivalTime       = Carbon::parse($this->scheduled_arrival_time) ??  '';
         $capacityString             = ($this->capacity_c ? $this->capacity_c . ' ' : '')
+                                    . ($this->capacity_j ? $this->capacity_j . ' ' : '')
                                     . ($this->capacity_w ? $this->capacity_w . ' ' : '')
                                     . ($this->capacity_s ? $this->capacity_s . ' ' : '')
                                     . ($this->capacity_y ? $this->capacity_y . ' ' : '')
@@ -186,11 +187,12 @@ class FlightWatchModalResource extends JsonResource
                 'total_bcem'            => $this->cmp_total_wt ?? '-',
                 'fuel'                  => '-',
                 'capacity_f'            => str_replace('F','', $this->capacity_f) ?? '-',
-                'capacity_c'            => str_replace(['C','J'],['',''], $this->capacity_c) ?? '-',
+                'capacity_c'            => str_replace('C','', $this->capacity_c) ?? '-',
+                'capacity_j'            => str_replace('J','', $this->capacity_j) ?? '-',
                 'capacity_w'            => str_replace('W','', $this->capacity_w) ?? '-',
                 'capacity_y'            => str_replace('Y','', $this->capacity_y) ?? '-',
-                'capacity_s'            => str_replace('S','', $this->capacity_s),
-                'capacity_m'            => str_replace('M','', $this->capacity_m),
+                'capacity_s'            => str_replace('S','', $this->capacity_s) ?? '-',
+                'capacity_m'            => str_replace('M','', $this->capacity_m) ?? '-',
                 'gate_staff'            => $this->gate_staff ?? '',
                 'pos'                   => $this->pos ?? '',
                 'ckin_desk_no'          => $this->ckin_desk_no ?? '',
@@ -211,7 +213,7 @@ class FlightWatchModalResource extends JsonResource
                 'flight_schedule_info'  => $this->flight_schedule_info ?? '',
                 'flight_booking_status' => $this->flight_booking_status ?? '',
                 'flight_special'        => $this->flight_special ?? '',
-                'pax_a_actual'          => $this->pax_a_actual ?? '',
+                'pax_a_actual'          => $this->pax_a_actual ?? '-',
                 'lofo'                  => $this->arr->lofo ?? '',
                 'lofo_remarks'          => $this->arr->lofo_remarks ?? '',
                 'start_time'            => $this->arr->end_time  ?? '',

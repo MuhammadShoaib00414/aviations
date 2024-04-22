@@ -542,11 +542,35 @@ if (!function_exists('decimalToTime')) {
             $mail                       = $parsed_LDM['supplementary_info'][0]['mail'] ?? array();
 
             $fuel                       = $parsed_LDM['fuel'] ?? '';
-            $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
-            $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
+            
+            if($parsed_LDM['load_details'][0]['pax_c'] == '' ){
+                $pax_c                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_c'] ?? '';
+            }else{
+                $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
+            }
 
-            $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
-            $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
+            if($parsed_LDM['load_details'][0]['pax_y'] == '' ){
+                $pax_y                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_y'] ?? '';
+            }else{
+                $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
+            }
+
+            if($parsed_LDM['load_details'][0]['pax_w'] == '' ){
+                $pax_w                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_w'] ?? '';
+            }else{
+                $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
+            }
+
+            if($parsed_LDM['load_details'][0]['pax_f'] == '' ){
+                $pax_f                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_f'] ?? '';
+            }else{
+                $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
+            }
+            // $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
+            // $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
+
+            // $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
+            // $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
             $arrival_airportId          = getAirportIdByIataCode($destination);
 
             $airline_iata               = substr($flightInfo, 0, 2);
