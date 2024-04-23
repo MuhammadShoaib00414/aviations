@@ -315,13 +315,9 @@ class LDMMessageParser
                     $matches = array_map('array_filter', $matches);
                     $matches = array_map('array_values', $matches);
                     foreach ($matches as $pax_index => $pax_name) {
-                        foreach($pax_name as $pax_alpha) {
-                            if(ctype_alpha($pax_alpha)) {
-                                $paxRelation = $this->pax_relation($pax_alpha);
-                                if($paxRelation) {
-                                    $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
-                                }
-                            }
+                        $paxRelation = $this->pax_relation($pax_name[1]);
+                        if($paxRelation) {
+                            $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
                         }
                     }
                 }
@@ -386,8 +382,21 @@ class LDMMessageParser
             return true;
         }
 
-        if(preg_match('/\b[A-Z]{3}\s/', $item, $matches)  ) {
+        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) {
             $data['destination'] = $matches[0];
+        }
+
+        if(preg_match('/SI\s([A-Z]+)\sBAG\s(\d+)\sPOS\s(\d+)\sFRE\s(\d+)/', $item, $matches)  ) {
+            $data['baggage'] = ['weight'=> $matches[2]];
+            $data['cargo'] = ['weight'=> $matches[4]];
+            $data['mail'] = ['weight'=> $matches[3]];
+
+        }
+
+        if(preg_match('/SI\s([A-Z]+)\sFRE\s(\d+)\sPOS\s(\d+)\sBAG\s(\d+)/', $item, $matches)  ) {
+            $data['baggage'] = ['weight'=> $matches[4]];
+            $data['cargo'] = ['weight'=> $matches[2]];
+            $data['mail'] = ['weight'=> $matches[3]];
         }
 
         if(preg_match('/SI\s([A-Z]+)\.(\d+)bags/', $item, $matches)  ) {
