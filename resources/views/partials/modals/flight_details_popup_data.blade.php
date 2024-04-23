@@ -348,7 +348,7 @@
                                             }
                                             $total_value += is_numeric($flight_details['flight']['pax_a_booked']) ? $flight_details['flight']['pax_a_booked'] : 0;
                                         @endphp
-                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0) ? ' ' : $total_value }}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0) ? '-' : $total_value }}</td>
                                         @endif
                                         <td class="g-row" style="width: 34.5%;">{{($flight_details['flight']['pax_a_booked'] == '-') ? '-' : $flight_details['flight']['pax_a_booked']  }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -376,7 +376,7 @@
                                             }
                                             $total_value += is_numeric($flight_details['flight']['pax_c_booked']) ? $flight_details['flight']['pax_c_booked'] : 0;
                                         @endphp
-                                        <td class="g-row">{{$total_value}}</td>
+                                        <td class="g-row">{{($total_value == 0) ? '-' : $total_value }}</td>
                                         @endif
                                         <td class="g-row">{{$flight_details['flight']['pax_c_booked']}}</td>
                                           @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -411,7 +411,7 @@
                                             }
                                             $total_value += is_numeric($flight_details['flight']['pax_w_booked']) ? $flight_details['flight']['pax_w_booked'] : 0;
                                         @endphp
-                                        <td class="g-row">{{$total_value}}</td>
+                                        <td class="g-row">{{($total_value == 0) ? '-' : $total_value }}</td>
                                         @endif
                                         <td class="g-row">{{$flight_details['flight']['pax_w_booked']}}</td>
                                       @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -440,7 +440,7 @@
                                             }
                                             $total_value += is_numeric($flight_details['flight']['pax_y_booked']) ? $flight_details['flight']['pax_y_booked'] : 0;
                                         @endphp
-                                        <td class="g-row">{{$total_value}}</td>
+                                        <td class="g-row">{{($total_value == 0) ? '-' : $total_value }}</td>
                                         @endif
                                         <td class="g-row">{{$flight_details['flight']['pax_y_booked']}}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -461,7 +461,7 @@
                                             }
                                             $total_value += is_numeric($flight_details['flight']['pax_inf_booked']) ? $flight_details['flight']['pax_inf_booked'] : 0;
                                         @endphp
-                                        <td class="g-row">{{$total_value}}</td>
+                                        <td class="g-row">{{($total_value == 0) ? '-' : $total_value }}</td>
                                         @endif
                                         <td class="g-row">{{$flight_details['flight']['pax_inf_booked']}}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -538,13 +538,13 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
                                         @endphp
                                          @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                            <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? ' ' : $total_value  }}</td>
+                                            <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                          @endif
                                             <td class="g-row" style="width: 34.5%;">{{ isset($flight_details['flight']['pax_a_actual']) && !empty($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : '-' }}</td>
 
                                          @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                              @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                 <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_a_actual) && !empty($item->pax_a_actual) ? $item->pax_a_actual : ' ' }}</td>
+                                                 <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_a_actual) && !empty($item->pax_a_actual) ? $item->pax_a_actual : '-' }}</td>
                                              @endforeach
                                          @endif
                                     </tr>
@@ -557,17 +557,6 @@
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-c"></td>
                                         @endif
-                                        {{-- <td class="y-row text-start ps-2 pax-ldm-capacity-c">{{$flight_details['flight']['capacity_j']}}</td>  --}}
-                                        {{-- @if($flight_details['flight']['capacity_j'] != null || $flight_details['flight']['capacity_j'] != '-' )
-
-                                        @else
-
-                                        @endif
-                                        <td class="y-row text-start ps-2 pax-ldm-capacity-c">{{$flight_details['flight']['capacity_j']}}</td> --}}
-                                        {{-- @if($flight_details['flight']['capacity_j'] == null)
-                                        @else
-                                        <td class="y-row text-start ps-2 pax-ldm-capacity-c">J</td>
-                                        @endif --}}
                                         @php
                                         $total_value = 0;
                                             if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
@@ -578,12 +567,12 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0 ;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_c_actual']) && !empty($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_c_actual) ? $item->pax_c_actual : '-' }}</td>
+                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_c_actual)  && !empty($item->pax_c_actual) ? $item->pax_c_actual : '-' }}</td>
                                             @endforeach
                                         @endif
                                     </tr>
@@ -605,12 +594,12 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0 ;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_w_actual']) && !empty($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_w_actual) ? $item->pax_w_actual : '-' }}</td>
+                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_w_actual) && !empty($item->pax_w_actual) ? $item->pax_w_actual : '-'  }}</td>
                                             @endforeach
                                         @endif
                                     </tr>
@@ -624,11 +613,6 @@
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
                                         @endif
-                                        {{-- @if($flight_details['flight']['capacity_m'] == null)
-                                        <td class="y-row text-start ps-2 pax-ldm-capacity-w">Y</td>
-                                        @else
-                                        <td class="y-row text-start ps-2 pax-ldm-capacity-w">M</td>
-                                        @endif                                         --}}
                                         @php
                                         $total_value = 0;
                                             if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
@@ -640,7 +624,7 @@
                                         @endphp
                                         {{-- {{$flight_details['airline']['flag_mvt_ldm']}} --}}
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
 
                                         @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
@@ -650,7 +634,7 @@
                                         @endif
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_y_actual) ? $item->pax_y_actual : '-' }}</td>
+                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_y_actual) && !empty($item->pax_y_actual) ? $item->pax_y_actual : '-'  }}</td>
                                             @endforeach
                                         @endif
                                     </tr>
@@ -666,12 +650,12 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_inf_actual']) && !empty($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_inf_actual) ? $item->pax_inf_actual : '-' }}</td>
+                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_inf_actual)  && !empty($item->pax_inf_actual) ? $item->pax_inf_actual : '-'  }}</td>
                                             @endforeach
                                         @endif
                                     </tr>
@@ -687,12 +671,12 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_ch_actual']) ? $flight_details['flight']['pax_ch_actual'] : 0;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_ch_actual']) && !empty($flight_details['flight']['pax_ch_actual']) ? $flight_details['flight']['pax_ch_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
                                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
-                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_ch_actual) ? $item->pax_ch_actual : '-' }}</td>
+                                                <td class="g-row" style="width: 34.5%;">{{ isset($item->pax_ch_actual)  && !empty($item->pax_ch_actual) ? $item->pax_ch_actual : '-'   }}</td>
                                             @endforeach
                                         @endif
                                     </tr>
@@ -708,7 +692,7 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_adults_actual']) ? $flight_details['flight']['pax_adults_actual'] : 0;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" style="width: 34.5%;">{{$total_value}}</td>
+                                        <td class="g-row" style="width: 34.5%;">{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_adults_actual']) && !empty($flight_details['flight']['pax_adults_actual']) ? $flight_details['flight']['pax_adults_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) || $flight_details['flight']['sector_ldm'] == '-' )
@@ -729,7 +713,7 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_f_actual']) ? $flight_details['flight']['pax_f_actual'] : 0;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" >{{$total_value}}</td>
+                                        <td class="g-row" >{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
 
                                         <td class="g-row">{{ isset($flight_details['flight']['pax_f_actual']) && !empty($flight_details['flight']['pax_f_actual']) ? $flight_details['flight']['pax_f_actual'] : '-' }}</td>
@@ -752,7 +736,7 @@
                                             $total_value += is_numeric($flight_details['flight']['pax_m_actual']) ? $flight_details['flight']['pax_m_actual'] : 0;
                                         @endphp
                                         @if(!empty($flight_details['flight']['sector_ldm']) AND $flight_details['flight']['sector_ldm'] !='[]'   )
-                                        <td class="g-row" >{{$total_value}}</td>
+                                        <td class="g-row" >{{($total_value == 0)  ? '-' : $total_value  }}</td>
                                         @endif
                                         <td class="g-row" style="width: 34.5%;">{{ isset($flight_details['flight']['pax_m_actual']) && !empty($flight_details['flight']['pax_m_actual']) ? $flight_details['flight']['pax_m_actual'] : '-' }}</td>
                                         @if(!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-' )
