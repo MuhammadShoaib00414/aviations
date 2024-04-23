@@ -542,35 +542,12 @@ if (!function_exists('decimalToTime')) {
             $mail                       = $parsed_LDM['supplementary_info'][0]['mail'] ?? array();
 
             $fuel                       = $parsed_LDM['fuel'] ?? '';
-            
-            if($parsed_LDM['load_details'][0]['pax_c'] == '' ){
-                $pax_c                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_c'] ?? '';
-            }else{
-                $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
-            }
 
-            if($parsed_LDM['load_details'][0]['pax_y'] == '' ){
-                $pax_y                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_y'] ?? '';
-            }else{
-                $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
-            }
+            $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
+            $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
 
-            if($parsed_LDM['load_details'][0]['pax_w'] == '' ){
-                $pax_w                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_w'] ?? '';
-            }else{
-                $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
-            }
-
-            if($parsed_LDM['load_details'][0]['pax_f'] == '' ){
-                $pax_f                      = $parsed_LDM['load_details'][0]['load_details'][0]['pax_f'] ?? '';
-            }else{
-                $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
-            }
-            // $pax_c                      = $parsed_LDM['load_details'][0]['pax_c'] ?? '';
-            // $pax_y                      = $parsed_LDM['load_details'][0]['pax_y'] ?? '';
-
-            // $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
-            // $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
+            $pax_w                      = $parsed_LDM['load_details'][0]['pax_w'] ?? '';
+            $pax_f                      = $parsed_LDM['load_details'][0]['pax_f'] ?? '';
             $arrival_airportId          = getAirportIdByIataCode($destination);
 
             $airline_iata               = substr($flightInfo, 0, 2);
@@ -614,9 +591,9 @@ if (!function_exists('decimalToTime')) {
                 foreach ($classInfo as $class) {
                     $type = strtoupper($class['type'] ?? ''); // Assuming the type is either 'C', 'Y', 'W', 'F'
                     switch ($type) {
-
-                        // case 'J':
                         case 'J':
+                            $flight->capacity_j = $class['custom_format'] ?? null;
+                            break;
                         case 'C':
                             $flight->capacity_c = $class['custom_format'] ?? null;
                             break;
@@ -624,7 +601,6 @@ if (!function_exists('decimalToTime')) {
                             $flight->capacity_w = $class['custom_format'] ?? null;
                             break;
 
-                            // case 'M':
                         case 'Y':
                             $flight->capacity_y = $class['custom_format'] ?? null;
                             break;
@@ -640,6 +616,10 @@ if (!function_exists('decimalToTime')) {
                         default:
                             break;
                     }
+                }
+
+                if($total_dead_weight) {
+                    $flight->cmp_total_wt = $total_dead_weight;
                 }
 
                 /*Skipped - Need to re-adjust according to sub-comparments */
@@ -710,14 +690,16 @@ if (!function_exists('decimalToTime')) {
                 foreach ($classInfo as $class) {
                     $type = strtoupper($class['type'] ?? ''); // Assuming the type is either 'C', 'Y', 'W', 'F'
                     switch ($type) {
+
                         case 'J':
+                            $flight->capacity_j = $class['custom_format'] ?? null;
+                            break;
                         case 'C':
                             $flight->capacity_c = $class['custom_format'] ?? null;
                             break;
                         case 'W':
                             $flight->capacity_w = $class['custom_format'] ?? null;
                             break;
-                        // case 'Y':
                         case 'Y':
                             $flight->capacity_y = $class['custom_format'] ?? null;
                             break;
@@ -735,6 +717,9 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
+                if($total_dead_weight) {
+                    $flight->cmp_total_wt = $total_dead_weight;
+                }
                /* if (isset($compartment_weights) && is_array($compartment_weights)) {
                     $flight->cmp_total_wt = $total_dead_weight;
                     foreach ($compartment_weights as $compartment_weight) {
@@ -786,73 +771,147 @@ if (!function_exists('decimalToTime')) {
             $desiredDate = Carbon::parse($message->received_datetime)->format('Y-m-d');
             updateRawMsgs($flightIdentifier, $desiredDate, $flight->id);
 
+            $flight_sector  = FlightSectorLdm::where('flight_id', $flight->id)
+            ->first();
 
-            if(!empty($loading_details) and count($loading_details) > 1 ) {
-                foreach ($loading_details as $index => $detail) {
-                    if($index === 0) { continue; }
-                    $detail['destination'];
-                    if($detail['destination']) {
-                        $destination_airport_id = Airport::where('iata_code', $detail['destination'])
-                                                ->orWhere('icao_code', $detail['destination'])
-                                                ->orWhere('local_code', $detail['destination'])
-                                                ->value('id');
-                    }
+            if($flight_sector){
 
-
-                    $pax_counts         = $detail['pax_counts'] ?? array();
-                    $destination        = $detail['destination'] ?? '';
-                    $cargo_in_cabin     = $detail['cargo_in_cabin'] ?? 0;
-                    $total_dead_weight  = $detail['total_dead_weight'] ?? 0;
-                    $pax_by_cabin       = $detail['pax_by_cabin'] ?? 0;
-                    $pax_c       = ($detail['pax_c']=='' ? '0' : $detail['pax_c'] );
-                    $pax_y       = ($detail['pax_y']=='' ? '0' : $detail['pax_y'] );
-                    $pax_w       = ($detail['pax_w']=='' ? '0' : $detail['pax_w'] );
-                    $pax_f       = ($detail['pax_f']=='' ? '0' : $detail['pax_f'] );
-
-                    $flight_sector = new FlightSectorLdm;
-                    $flight_sector->flight_id =  $flight->id;
-                    $flight_sector->arrival_id =  $destination_airport_id;
-                    $flight_sector->pax_m_actual =  $pax_counts['male'];
-                    $flight_sector->pax_f_actual =  $pax_counts['female'];
-                    $flight_sector->pax_ch_actual =  $pax_counts['child'];
-                    $flight_sector->pax_adults_actual =  $pax_counts['adult'] ?? '-';
-                    $flight_sector->pax_inf_actual =  $pax_counts['infant'];
-                    $flight_sector->cargo_in_cabin =  $cargo_in_cabin;
-                    $flight_sector->total_dead_weight =  $total_dead_weight;
-                    $flight_sector->pax_a_actual =  $pax_f;
-                    $flight_sector->pax_c_actual =  $pax_c;
-                    $flight_sector->pax_w_actual =  $pax_w;
-                    $flight_sector->pax_y_actual =  $pax_y;
-                    $flight_sector->save();
-                    $flight_sector_id = $flight_sector->id ?? 0;
-                }
-            }
-
-            $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;
-            if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
-                    $item = $supplementary_info[1];
-                        $item['destination'];
-                        if($item['destination']) {
-                            $destination_airport_id = Airport::where('iata_code', $item['destination'])
-                                                    ->orWhere('icao_code', $item['destination'])
-                                                    ->orWhere('local_code', $item['destination'])
+                if(!empty($loading_details) and count($loading_details) > 1 ) {
+                    foreach ($loading_details as $index => $detail) {
+                        if($index === 0) { continue; }
+                        $detail['destination'];
+                        if($detail['destination']) {
+                            $destination_airport_id = Airport::where('iata_code', $detail['destination'])
+                                                    ->orWhere('icao_code', $detail['destination'])
+                                                    ->orWhere('local_code', $detail['destination'])
                                                     ->value('id');
                         }
-                        $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
-                        $baggage_weight         = $item['baggage']['weight'] ?? '-';
-                        $cargo                  = $item['cargo'] ?? '-';
-                        $mail                   = $item['mail'] ?? '-';
-                        $transit                = $item['transit'] ?? '-';
-                        $eic                    = $item['eic'] ?? '-';
-                        $flight_sector = FlightSectorLdm::where('id',$flight_sector_id)->first();
+
+
+                        $pax_counts         = $detail['pax_counts'] ?? array();
+                        $destination        = $detail['destination'] ?? '';
+                        $cargo_in_cabin     = $detail['cargo_in_cabin'] ?? 0;
+                        $total_dead_weight  = $detail['total_dead_weight'] ?? 0;
+                        $pax_by_cabin       = $detail['pax_by_cabin'] ?? 0;
+                        $pax_c       = ($detail['pax_c']=='' ? '' : $detail['pax_c'] );
+                        $pax_y       = ($detail['pax_y']=='' ? '' : $detail['pax_y'] );
+                        $pax_w       = ($detail['pax_w']=='' ? '' : $detail['pax_w'] );
+                        $pax_f       = ($detail['pax_f']=='' ? '' : $detail['pax_f'] );
+
                         $flight_sector->flight_id =  $flight->id;
                         $flight_sector->arrival_id =  $destination_airport_id;
-                        $flight_sector->baggage_pcs =  $baggage_pieces;
-                        $flight_sector->baggage =  $baggage_weight;
-                        $flight_sector->cargo =  $cargo;
-                        $flight_sector->eic =  $eic;
-                        $flight_sector->mail =  $mail;
+                        $flight_sector->pax_m_actual =  $pax_counts['male'];
+                        $flight_sector->pax_f_actual =  $pax_counts['female'];
+                        $flight_sector->pax_ch_actual =  $pax_counts['child'];
+                        $flight_sector->pax_adults_actual =  $pax_counts['adult'] ?? '-';
+                        $flight_sector->pax_inf_actual =  $pax_counts['infant'];
+                        $flight_sector->cargo_in_cabin =  $cargo_in_cabin;
+                        $flight_sector->total_dead_weight =  $total_dead_weight;
+                        $flight_sector->pax_a_actual =  $pax_f;
+                        $flight_sector->pax_c_actual =  $pax_c;
+                        $flight_sector->pax_w_actual =  $pax_w;
+                        $flight_sector->pax_y_actual =  $pax_y;
                         $flight_sector->save();
+                        $flight_sector_id = $flight_sector->id ?? 0;
+                    }
+                }
+
+                $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;
+                if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
+                        $item = $supplementary_info[1];
+                            $item['destination'];
+                            if($item['destination']) {
+                                $destination_airport_id = Airport::where('iata_code', $item['destination'])
+                                                        ->orWhere('icao_code', $item['destination'])
+                                                        ->orWhere('local_code', $item['destination'])
+                                                        ->value('id');
+                            }
+                            $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
+                            $baggage_weight         = $item['baggage']['weight'] ?? '-';
+                            $cargo                  = $item['cargo'] ?? '-';
+                            $mail                   = $item['mail'] ?? '-';
+                            $transit                = $item['transit'] ?? '-';
+                            $eic                    = $item['eic'] ?? '-';
+                            $flight_sector = FlightSectorLdm::where('id',$flight_sector_id)->first();
+                            $flight_sector->flight_id =  $flight->id;
+                            $flight_sector->arrival_id =  $destination_airport_id;
+                            $flight_sector->baggage_pcs =  $baggage_pieces;
+                            $flight_sector->baggage =  $baggage_weight;
+                            $flight_sector->cargo =  $cargo;
+                            $flight_sector->eic =  $eic;
+                            $flight_sector->mail =  $mail;
+                            $flight_sector->save();
+                }
+
+            }else{
+
+                if(!empty($loading_details) and count($loading_details) > 1 ) {
+                    foreach ($loading_details as $index => $detail) {
+                        if($index === 0) { continue; }
+                        $detail['destination'];
+                        if($detail['destination']) {
+                            $destination_airport_id = Airport::where('iata_code', $detail['destination'])
+                                                    ->orWhere('icao_code', $detail['destination'])
+                                                    ->orWhere('local_code', $detail['destination'])
+                                                    ->value('id');
+                        }
+
+
+                        $pax_counts         = $detail['pax_counts'] ?? array();
+                        $destination        = $detail['destination'] ?? '';
+                        $cargo_in_cabin     = $detail['cargo_in_cabin'] ?? 0;
+                        $total_dead_weight  = $detail['total_dead_weight'] ?? 0;
+                        $pax_by_cabin       = $detail['pax_by_cabin'] ?? 0;
+                        $pax_c       = ($detail['pax_c']=='' ? '' : $detail['pax_c'] );
+                        $pax_y       = ($detail['pax_y']=='' ? '' : $detail['pax_y'] );
+                        $pax_w       = ($detail['pax_w']=='' ? '' : $detail['pax_w'] );
+                        $pax_f       = ($detail['pax_f']=='' ? '' : $detail['pax_f'] );
+
+                        $flight_sector = new FlightSectorLdm;
+                        $flight_sector->flight_id =  $flight->id;
+                        $flight_sector->arrival_id =  $destination_airport_id;
+                        $flight_sector->pax_m_actual =  $pax_counts['male'];
+                        $flight_sector->pax_f_actual =  $pax_counts['female'];
+                        $flight_sector->pax_ch_actual =  $pax_counts['child'];
+                        $flight_sector->pax_adults_actual =  $pax_counts['adult'] ?? '-';
+                        $flight_sector->pax_inf_actual =  $pax_counts['infant'];
+                        $flight_sector->cargo_in_cabin =  $cargo_in_cabin;
+                        $flight_sector->total_dead_weight =  $total_dead_weight;
+                        $flight_sector->pax_a_actual =  $pax_f;
+                        $flight_sector->pax_c_actual =  $pax_c;
+                        $flight_sector->pax_w_actual =  $pax_w;
+                        $flight_sector->pax_y_actual =  $pax_y;
+                        $flight_sector->save();
+                        $flight_sector_id = $flight_sector->id ?? 0;
+                    }
+                }
+
+                $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;
+                if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
+                        $item = $supplementary_info[1];
+                            $item['destination'];
+                            if($item['destination']) {
+                                $destination_airport_id = Airport::where('iata_code', $item['destination'])
+                                                        ->orWhere('icao_code', $item['destination'])
+                                                        ->orWhere('local_code', $item['destination'])
+                                                        ->value('id');
+                            }
+                            $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
+                            $baggage_weight         = $item['baggage']['weight'] ?? '-';
+                            $cargo                  = $item['cargo'] ?? '-';
+                            $mail                   = $item['mail'] ?? '-';
+                            $transit                = $item['transit'] ?? '-';
+                            $eic                    = $item['eic'] ?? '-';
+                            $flight_sector = FlightSectorLdm::where('id',$flight_sector_id)->first();
+                            $flight_sector->flight_id =  $flight->id;
+                            $flight_sector->arrival_id =  $destination_airport_id;
+                            $flight_sector->baggage_pcs =  $baggage_pieces;
+                            $flight_sector->baggage =  $baggage_weight;
+                            $flight_sector->cargo =  $cargo;
+                            $flight_sector->eic =  $eic;
+                            $flight_sector->mail =  $mail;
+                            $flight_sector->save();
+                }
             }
         }
     }
@@ -1103,6 +1162,23 @@ if (!function_exists('decimalToTime')) {
                 ]);
                 Flight::where('id', $flight->id)->update([
                     'abn' => null
+                ]);
+            }
+
+            if($eta && $flight && Carbon::parse($eta)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'ETA is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'eta' => null
                 ]);
             }
 
@@ -2442,6 +2518,7 @@ if (!function_exists('decimalToTime')) {
                         'departure_airport_id',
                         'arrival_airport_id',
                         'aircraft_id',
+                        'aircraft_type_id',
                         'created_at'
                     )
                         ->where('airline_id' , $airline->airline_id)
@@ -2510,6 +2587,7 @@ if (!function_exists('decimalToTime')) {
                                 'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
                                 'arrival_airport_id'            =>  $flight['arrival_airport_id'],
                                 'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_type_id'              =>  $flight['aircraft_type_id'],
                                 'aircraft_id'                   =>  $flight['aircraft_id'],
                                 'row'                           =>  $flight['row'],
                                 'column'                        =>  $flight['col'],
@@ -2527,6 +2605,7 @@ if (!function_exists('decimalToTime')) {
                                 'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
                                 'arrival_airport_id'            =>  $flight['arrival_airport_id'],
                                 'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_type_id'              =>  $flight['aircraft_type_id'],
                                 'aircraft_id'                   =>  $flight['aircraft_id'],
                                 'row'                           =>  $flight['row'],
                                 'column'                        =>  $flight['col'],
@@ -2576,9 +2655,17 @@ if (!function_exists('decimalToTime')) {
                         //         echo "<br>";
 
                         for ($j = $i+1; $j < $n; $j++) {
-                            if (!empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
-                                && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
-                                && !array_key_exists($flights[$j]->id,$records)
+                            if (
+                                (
+                                    !empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
+                                    && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                    && !array_key_exists($flights[$j]->id,$records)
+                                ) ||
+                                (
+                                    !empty($p->aircraft_type_id) && $p->aircraft_type_id === $flights[$j]->aircraft_type_id
+                                    && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                    && !array_key_exists($flights[$j]->id,$records)
+                                )
                             ) {
                         
                                 $sat = Carbon::parse($p->scheduled_arrival_time);

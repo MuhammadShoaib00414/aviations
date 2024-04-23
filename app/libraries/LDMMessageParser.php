@@ -19,6 +19,7 @@ class LDMMessageParser
     {
         $lines = explode("\n", $this->message);
         $data = [];
+        $data['load_details'] = [];
 
         foreach ($lines as $line) {
             $line = trim($line);
@@ -314,6 +315,7 @@ class LDMMessageParser
                     preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
                     $matches = array_map('array_filter', $matches);
                     $matches = array_map('array_values', $matches);
+
                     foreach ($matches as $pax_index => $pax_name) {
                         $paxRelation = $this->pax_relation($pax_name[1]);
                         if($paxRelation) {
