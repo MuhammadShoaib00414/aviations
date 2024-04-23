@@ -142,7 +142,7 @@
                                 <option value="{{ $flight_details['aircraftType']['id'] }}">
                                     {{ $flight_details['aircraftType']['icao'] }}</option>
                             @else
-                            <option disabled selected>Select A/C Type</option>  
+                            <option disabled selected>Select A/C Type</option>
                             @endif
                             @foreach ($aircraftTypes as $aircraftType)
                                 <option value="{{ $aircraftType->id }}">
@@ -782,14 +782,14 @@
                                 class="fw-semibold table-heading-conf text-center text-nowrap px-3">
                                 @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
                                 {{ $flight_details['aircraftType']['icao'] }}
-                                @else  
+                                @else
                                 {{ $flight_details['aircraft']['aircraftType']['icao'] }}
                                 @endif
                             </th>
                             <th colspan="1" class="fw-semibold table-heading-conf text-center px-4">
                                 @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
                                 {{ $flight_details['aircraftType']['iata'] }}
-                                @else  
+                                @else
                                 {{ $flight_details['aircraft']['aircraftType']['iata'] }}
                                 @endif
                                 {{-- {{ $flight_details['aircraft']['aircraftType']['iata'] }} --}}
@@ -810,7 +810,7 @@
                             <td colspan="5">Config</td>
                         </tr>
                         <tr class="fs-8 fw-normal text-center">
-                            
+
                             <td class="border-0"></td>
                             @if($flight_details['flight']['capacity_f'] != null  )
                             <td class="border-0">F</td>
@@ -986,7 +986,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
-    
+
                                 @if($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0">J</td>
                                 @elseif($flight_details['flight']['capacity_c'] != null)
@@ -994,7 +994,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
-    
+
                                 @if($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0">S</td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
@@ -1002,7 +1002,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
-    
+
                                 @if($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0">M</td>
                                 @elseif($flight_details['flight']['capacity_y'] != null)
@@ -1012,7 +1012,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
-{{--                                 
+{{--
                                 <td class="border-0">F</td>
                                 @if($flight_details['flight']['capacity_j'] == null)
                                 <td class="border-0">C</td>
@@ -1296,7 +1296,7 @@
                                 <th></th>
                             </tr>
                             <tr class="fs-8 fw-normal text-center">
-                        {{-- 
+                        {{--
                         <td class="border-0">F</td>
                         @if($flight_details['flight']['capacity_j'] == null)
                         <td class="border-0">C</td>
@@ -1380,10 +1380,19 @@
                                 </td>
                                 <td class="border-0 text-center">
 
+                                    @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
+                                    <input type="text" name="text"
+                                    value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off"
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
+                                    id="pax_y_actual">
+
+                                    @else
+
                                     <input type="text" name="text"
                                         value="{{ $flight_details['flight']['pax_y_actual'] }}" autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
                                         id="pax_y_actual">
+                                    @endif
 
                                 </td>
                                 <td class="border-0 text-center">
@@ -1665,9 +1674,16 @@
                                             ? $flight_details['flight']['pax_c_actual']
                                             : 0;
                                     @endphp
-                                    <input type="text" name="text" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        value="{{ intval($flight_details['flight']['capacity_c']) - $total_value }}">
+                                        @if($flight_details['flight']['capacity_j'] == null)
+                                            <input type="text" name="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            value="{{ intval($flight_details['flight']['capacity_c']) - $total_value }}">
+                                        @else
+                                            <input type="text" name="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            value="{{ intval($flight_details['flight']['capacity_j']) - $total_value }}">
+                                        @endif
+
                                 </td>
                                 <td class="border-0 text-center">
                                     @php
@@ -1683,9 +1699,15 @@
                                             ? $flight_details['flight']['pax_w_actual']
                                             : 0;
                                     @endphp
-                                    <input type="text" name="text" autocomplete="off"
+                                    @if($flight_details['flight']['capacity_s'] == null)
+                                        <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ intval($flight_details['flight']['capacity_w']) - $total_value }}">
+                                    @else
+                                        <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        value="{{ intval($flight_details['flight']['capacity_s']) - $total_value }}">
+                                    @endif
                                 </td>
                                 <td class="border-0 text-center">
                                     @php
@@ -1701,9 +1723,27 @@
                                             ? $flight_details['flight']['pax_y_actual']
                                             : 0;
                                     @endphp
+
+                                    @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
+
                                     <input type="text" name="text" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        value="{{ intval($flight_details['flight']['capacity_y']) - $total_value }}">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ intval($flight_details['flight']['capacity_y']) - $total_value }}">
+
+                                    @elseif($flight_details['flight']['capacity_m'] == null)
+
+                                    <input type="text" name="text" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ intval($flight_details['flight']['capacity_y']) - $total_value }}">
+
+                                    @else
+
+                                    <input type="text" name="text" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ intval($flight_details['flight']['capacity_m']) - $total_value }}">
+
+
+                                    @endif
                                 </td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" value=" "
@@ -2251,7 +2291,7 @@
                             @else
                             <td class="border-0"></td>
                             @endif
-    
+
                         <td class="border-0">INF</td>
                     </tr>
                 </thead>
@@ -2863,7 +2903,7 @@
                                 @if($total_value_inf > 0)
                                     + {{$total_value_inf}} INF
                                 @else
-                                    0 INF
+                                   + 0 INF
                                 @endif
                             @endif
                         @endif

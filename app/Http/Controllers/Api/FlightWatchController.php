@@ -648,7 +648,7 @@ class FlightWatchController extends Controller
                                 'baggage','baggage_pcs','cargo','cargo_pcs','mail','mail_pcs','fuel','capacity_f',
                                 'capacity_w','capacity_y','capacity_c','crew','deadhead_crew','cargo_in_cabin',
                                 'eic','eic_pcs','transit','transit_pcs','pax_a_booked','pax_c_booked','pax_w_booked',
-                                'pax_y_booked','pax_inf_booked','capacity_s','capacity_m'
+                                'pax_y_booked','pax_inf_booked','capacity_s','capacity_m','capacity_j'
                             ]);
 
                             $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
@@ -704,7 +704,7 @@ class FlightWatchController extends Controller
                                 'capacity_w','capacity_y','capacity_c','crew','deadhead_crew','cargo_in_cabin','call_sign','gate','pos','etot'
                                 ,'ptd','ctot','tobt','eibt','tsat','flight_special','flight_booking_status','flight_schedule_info','flight_docs_check',
                                 'flight_ramp','flight_other','ckin_desk_used','ckin_desk_no','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked','pax_inf_booked','note_1','note_2',
-                                'capacity_s','capacity_m'
+                                'capacity_s','capacity_m','capacity_j'
 
                             ]);
                             // return $flightSchedules;
