@@ -19,6 +19,7 @@ class LDMMessageParser
     {
         $lines = explode("\n", $this->message);
         $data = [];
+        $data['load_details'] = [];
 
         foreach ($lines as $line) {
             $line = trim($line);

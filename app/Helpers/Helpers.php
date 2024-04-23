@@ -618,6 +618,10 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
+                if($total_dead_weight) {
+                    $flight->cmp_total_wt = $total_dead_weight;
+                }
+
                 /*Skipped - Need to re-adjust according to sub-comparments */
                 /*if (isset($compartment_weights) && is_array($compartment_weights)) {
                     $flight->cmp_total_wt = $total_dead_weight;
@@ -711,6 +715,9 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
+                if($total_dead_weight) {
+                    $flight->cmp_total_wt = $total_dead_weight;
+                }
                /* if (isset($compartment_weights) && is_array($compartment_weights)) {
                     $flight->cmp_total_wt = $total_dead_weight;
                     foreach ($compartment_weights as $compartment_weight) {
@@ -1079,6 +1086,23 @@ if (!function_exists('decimalToTime')) {
                 ]);
                 Flight::where('id', $flight->id)->update([
                     'abn' => null
+                ]);
+            }
+
+            if($eta && $flight && Carbon::parse($eta)->greaterThan(Carbon::now())) {
+                MessagesLog::insert([
+                    'flight_id'         => $flight->id,
+                    'flight_info'       => $flight_info_new,
+                    'message_id'        => $message->id,
+                    'atd'               => $atd,
+                    'ata'               => $ata,
+                    'flight_datetime'   => $flightDate,
+                    'comment'           => 'ETA is greater than current time.',
+                    'created_at'        => now(),
+                    'updated_at'        => now()
+                ]);
+                Flight::where('id', $flight->id)->update([
+                    'eta' => null
                 ]);
             }
 
