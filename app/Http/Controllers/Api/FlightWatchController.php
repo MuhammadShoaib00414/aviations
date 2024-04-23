@@ -1103,6 +1103,18 @@ class FlightWatchController extends Controller
                     $flight->capacity_s = $first.$capacity_s;
                 }
 
+                if ($request->filled('cfg_capacity_m') &&  $request->cfg_capacity_m != '-') {
+                    $capacity_m = $request->cfg_capacity_m;
+                    $first='M';
+                    $flight->capacity_m = $first.$capacity_m;
+                }
+
+                if ($request->filled('cfg_capacity_j') &&  $request->cfg_capacity_j != '-') {
+                    $capacity_j = $request->cfg_capacity_j;
+                    $first='J';
+                    $flight->capacity_j = $first.$capacity_j;
+                }
+
                 if ($request->filled('cfg_capacity_y') &&  $request->cfg_capacity_y != '-') {
                     $capacity_y = $request->cfg_capacity_y;
                     $first='Y';
