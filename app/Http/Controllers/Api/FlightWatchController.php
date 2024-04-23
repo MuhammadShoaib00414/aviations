@@ -620,7 +620,7 @@ class FlightWatchController extends Controller
             "success" => true
         ]);
     }
-
+// is it push
     public function getFlightPopup(Request $request)
     {
         $flight_id          = $request->get('flightId');
