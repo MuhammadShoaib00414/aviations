@@ -56,24 +56,26 @@
     </div>
 
 </div>
-
 <ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
     <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="true" href="#tablists" data-bs-toggle="tab"
-            class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
-            List </a>
+        <a role="tab" aria-selected="true" ref="#tablists" data-bs-toggle="tab"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+            tabindex="-1"> List
+            <span class="underline"></span>
+        </a>
     </li>
-    <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab"
-            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-            tabindex="-1">
-            Log </a>
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab" id="airline_info"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+            Log
+            <span class="underline"></span>
+        </a>
     </li>
 </ul>
 <div class="tab-content">
     <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-middle">
-            <table class="table  mt-4 align-middle" id="kt_table_airline_service">
+            <table class="table align-middle" id="kt_table_airline_service">
                 <thead class="text-center">
                     <tr class="align-middle">
                         <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>

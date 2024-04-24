@@ -2,7 +2,7 @@
     @section('title')
         Flights
     @endsection
-   
+
     @push('styles')
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -12,41 +12,14 @@
             }
         </style>
     @endpush
-
-    <div class="navigation my-0 ">
-        <ul class="nav nav-tabs nav-line-tabs mb-5 " role="tablist">
-            <li class="nav-item" role="presentation">
-                <a class="nav-link active " data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
-                    role="tab" tabindex="-1">Home / Admin / Flights</a>
-            </li>
-        </ul>
-
-            <!-- 
-        <div class="row">
-            <div class="col-md-2">
-                <div class="datetimepicker-group1">
-                    <div class="input rounded w-125px h-25px datetimepicker-view" style="display: flex;align-items: center;" contenteditable="true">YYYY-MM-DD</div>
-                    <input  type="hidden" name="test" placeholder="YYYY-MM-DD"  autocomplete="off" class="input rounded w-125px h-25px datetimepicker-input" >
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="datetimepicker-group1">
-                    <div class="input rounded w-125px h-25px datetimepicker-view" contenteditable="true" style="display: flex;align-items: center;">YYYY-MM-DD</div>
-                    <input  type="hidden" name="test" placeholder="YYYY-MM-DD"  autocomplete="off" class="input rounded w-125px h-25px datetimepicker-input" >
-                </div>
-            </div> 
-
-            <div class="col-md-2">
-                <div class="datetimepicker-group1">
-                    <div class="input rounded w-125px h-25px datetimepicker-view" contenteditable="true"></div>
-                    <input  type="hidden" name="test1" placeholder="YYYY-MM-DD"  autocomplete="off"
-                                    class="input rounded w-125px h-25px datetimepicker-input" >
-                </div>
-            </div> 
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep">Flights</a></li>
+            </ul>
         </div>
-        -->
-    </div>   
+    </div>
 
     <div class="row  align-items-center">
         <form action="javascript:void(0)" id="searchForm" class="d-flex">
@@ -60,7 +33,7 @@
                                 {{ $airline->icao }} |
                                 {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> {{ $airline->name }}
                             </option>
-                        @endforeach                
+                        @endforeach
                     </select>
                 </div>
             </div>
@@ -72,11 +45,11 @@
                         <option value=""></option>
                         @foreach ($airports as $airport)
                             <option value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}}</option>
-                        @endforeach            
+                        @endforeach
                     </select>
                 </div>
             </div>
-            
+
             <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                 <label class="w-50px me-1" for="from_date">From</label>
                 <div class="input-group">
@@ -103,7 +76,7 @@
 
             <div class="col ps-3 mt-3">
                 <button type="submit" class="submitButton">Submit</button>
-                <button type="button" class="submitButton-red resetSearchForm">Reset</button>
+                <button type="button" class="submitButton submitButton-red resetSearchForm">Reset</button>
             </div>
         </div>
     </form>
@@ -115,14 +88,14 @@
                 Live
             </a>
         </li>
-        
+
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
                 Cancelled
             </a>
         </li>
-        
+
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
@@ -135,7 +108,7 @@
                 Manually Created
             </a>
         </li>
-       
+
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
                 data-bs-toggle="tab" tabindex="-1">
@@ -348,7 +321,7 @@
                         <div class="row w-100 m-0 pt-0">
                             <input type="hidden" name="flight_ids" id="rm_flight_ids">
                             <input type="hidden" name="action_from" id="rm_action_from">
-                            
+
                             <div class="col-md-12 mb-2">
                                 <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal</label>
                                 <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="rm_removal_reason" placeholder="Reason For Removal">
@@ -589,7 +562,7 @@
                 });
 
                 $('#editFlightModal').modal('show');
-                
+
             });
 
             $("#edit_flight_form").submit(function(e){
@@ -624,13 +597,13 @@
                             .responseJSON.message : "Failed to remove flight";
                         toastr.error("Error", errorMessage, '');
                     }
-                });                
+                });
             });
 
             $(document).on('click','#manualFlightNo',function() {
                 $("#toggleInput").slideToggle(500);
             });
-            //Edit Flight End 
+            //Edit Flight End
 
             //Cancel Multiple Flight Begin
                 $(document).on('click','.cancelFlightMultiple',function(){
@@ -644,7 +617,7 @@
                         $('#cancelMultipleFlightModal').modal("show");
                         $("#cm_action_from").val(action_from);
                         $("#cm_flight_ids").val(checkedIds);
-                        
+
                     } else {
                         toastr.error("Error", "Please checked the checkbox first", '');
                     }
@@ -652,13 +625,13 @@
 
                 $("#cancel_multiple_flight_form").submit(function(e){
                     e.preventDefault();
-                    
+
                     var cancellation_reason         =   $('#cm_cancellation_reason').val()??'';
                     var cancellation_received_at    =   $('#cm_cancellation_received_at').val()??'';
                     var sod_completed               =   $('#cm_sod_completed').prop('checked')?1:'';;
                     var flight_ids                  =   $('#cm_flight_ids').val()??'';
                     var action_from                 =   $("#cm_action_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.cancel_multiple_flights')}}",
                         method: 'POST',
@@ -690,7 +663,7 @@
                                 .responseJSON.message : "Failed to remove flight";
                             toastr.error("Error", errorMessage, '');
                         }
-                    });                
+                    });
                 });
             //Cancel Multiple Flight End
 
@@ -706,19 +679,19 @@
                         $('#removeMultipleFlightModal').modal("show");
                         $("#rm_action_from").val(action_from);
                         $("#rm_flight_ids").val(checkedIds);
-                        
+
                     } else {
                         toastr.error("Error", "Please checked the checkbox first", '');
                     }
                 });
-                
+
                 $("#remove_multiple_flight_form").submit(function(e){
                     e.preventDefault();
-                    
+
                     var removal_reason          =   $('#rm_removal_reason').val()??'';
                     var flight_ids              =   $('#rm_flight_ids').val()??'';
                     var action_from             =   $("#rm_action_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.remove_multiple_flights')}}",
                         method: 'POST',
@@ -748,7 +721,7 @@
                                 .responseJSON.message : "Failed to remove flight";
                             toastr.error("Error", errorMessage, '');
                         }
-                    });                
+                    });
                 });
             //Remove Multiple Flights Begin
 
@@ -764,7 +737,7 @@
                         $('#restoreMultipleFlightModal').modal("show");
                         $("#restore_m_action_from").val(action_from);
                         $("#restore_m_flight_ids").val(checkedIds);
-                        
+
                     } else {
                         toastr.error("Error", "Please checked the checkbox first", '');
                     }
@@ -774,7 +747,7 @@
                     e.preventDefault();
                     var flight_ids              =   $('#restore_m_flight_ids').val()??'';
                     var action_from             =   $("#restore_m_action_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.remove_multiple_flights')}}",
                         method: 'POST',
@@ -805,7 +778,7 @@
                                 .responseJSON.message : "Failed to remove flight";
                             toastr.error("Error", errorMessage, '');
                         }
-                    });                
+                    });
                 });
             //Restore Multiple Flights End
 
@@ -821,13 +794,13 @@
                     $("#restore_from").val(restore_from);
                     $('#restoreFlightModal').modal('show');
                 });
-                
+
                 $("#restore_flight_form").submit(function(e){
                     e.preventDefault();
                     var flight_id           =   $('#r_flight_id').val()??'';
                     var flight_datetime     =   $('#r_flight_datetime').val()??'';
                     var restore_from        =   $("#restore_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.restore_flight')}}",
                         method: 'POST',
@@ -889,7 +862,7 @@
                     var flight_id   =   $('#r_flight_id').val()??'';
                     var flight_datetime   =   $('#r_flight_datetime').val()??'';
                     var remove_from = $("#remove_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.remove_flight')}}",
                         method: 'POST',
@@ -925,7 +898,7 @@
                             toastr.error("Error", errorMessage, '');
                         }
                     });
-                    
+
                 });
             //Remove Flight End
 
@@ -966,7 +939,7 @@
                     var flight_id   =   $('#c_flight_id').val()??'';
                     var flight_datetime   =   $('#c_flight_datetime').val()??'';
                     var cancel_from = $("#cancel_from").val()??"";
-                   
+
                     $.ajax({
                         url: "{{route('flight-watch.cancel_flight')}}",
                         method: 'POST',
@@ -1004,7 +977,7 @@
                             toastr.error("Error", errorMessage, '');
                         }
                     });
-                    
+
                 });
             //Cancel Flight End
 

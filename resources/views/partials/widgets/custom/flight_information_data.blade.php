@@ -41,7 +41,7 @@
                                 <option value="1"> asd</option>
                         </select> --}}
                     <div class="input-group">
-                        <select class="form-select" data-control="select2" data-close-on-select="false"
+                        <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false"
                             data-placeholder="Select Airport" data-allow-clear="true" id="airline_id">
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}"
@@ -354,7 +354,7 @@
                                 <div>
                                     <input type="text" name="std_display" id="std_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['std']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="std" id="std"
                                         value="{{ $flight_details['flight']['std']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -378,7 +378,7 @@
                                 <div>
                                     <input type="text" name="etd_display" id="etd_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['etd']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="etd" id="etd"
                                         value="{{ $flight_details['flight']['etd']['date_time'] ?? '00 00:00' }}">
 
@@ -391,7 +391,7 @@
                                 <div>
                                     <input type="text" name="tsat_display" id="tsat_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['tsat']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="tsat" id="tsat"
                                         value="{{ $flight_details['flight']['tsat']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -403,7 +403,7 @@
                                 <div>
                                     <input type="text" name="tobt_display" id="tobt_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['tobt']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="tobt" id="tobt"
                                         value="{{ $flight_details['flight']['tobt']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -415,7 +415,7 @@
                                 <div>
                                     <input type="text" name="atd_display" id="atd_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['atd']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="atd" id="atd"
                                         value="{{ $flight_details['flight']['atd']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -428,7 +428,7 @@
 
                                     <input type="text" name="etot_display" id="etot_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['etot']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="etot" id="etot"
                                         value="{{ $flight_details['flight']['etot']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -441,7 +441,7 @@
 
                                     <input type="text" name="ctot_display" id="ctot_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['ctot']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="ctot" id="ctot"
                                         value="{{ $flight_details['flight']['ctot']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -454,7 +454,7 @@
 
                                     <input type="text" name="abn_display" id="abn_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['abn']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="abn" id="abn"
                                         value="{{ $flight_details['flight']['abn']['date_time'] ?? '00 00:00' }}">
 
@@ -470,7 +470,7 @@
 
                                     <input type="text" name="sta_display" id="sta_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['sta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="sta" id="sta"
                                         value="{{ $flight_details['flight']['sta']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -482,7 +482,7 @@
                                 <div>
                                     <input type="text" name="pta_display" id="pta_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['pta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="pta" id="pta"
                                         value="{{ $flight_details['flight']['pta']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -495,7 +495,7 @@
 
                                     <input type="text" name="eta_display" id="eta_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['eta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="eta" id="eta"
                                         value="{{ $flight_details['flight']['eta']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -508,7 +508,7 @@
 
                                     <input type="text" name="tdn_display" id="tdn_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['tdn']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="tdn" id="tdn"
                                         value="{{ $flight_details['flight']['tdn']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -521,7 +521,7 @@
 
                                     <input type="text" name="eibt_display" id="eibt_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['eibt']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="eibt" id="eibt"
                                         value="{{ $flight_details['flight']['eibt']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -534,7 +534,7 @@
 
                                     <input type="text" name="ata_display" id="ata_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['ata']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                        class="datetime input rounded border border-dark fs-8 border-opacity-50 w-75 fs-8" />
                                     <input type="hidden" name="ata" id="ata"
                                         value="{{ $flight_details['flight']['ata']['date_time'] ?? '00 00:00' }}">
                                 </div>
@@ -752,7 +752,7 @@
             </div>
         </div>
         <div class="row justify-content-between">
-            <div class="col-lg-3 col-sm-12 ps-lg-5">
+            <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
                 <table class="inline-table w-100 border-0 mt-3">
                     <thead>
                         <tr>
@@ -967,12 +967,12 @@
                 </table>
 
             </div>
-            <div class="col-lg-3 col-sm-12">
+            <div class="col-lg-3 col-sm-12 px-lg-0">
                 <div class=" mt-2 mx-0 h-175px">
                     <table class=" inline-table w-100 h-175px ">
                         <thead>
                             <tr>
-                                <th colspan="6"
+                                <th colspan="7"
                                     class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                     Booked Pax</th>
                             </tr>
@@ -1029,6 +1029,7 @@
                                 @else
                                 <td class="border-0">M</td>
                                 @endif --}}
+                                <td class="border-0">TOTAL</td>
                                 <td class="border-0">INF</td>
                             </tr>
                         </thead>
@@ -1056,6 +1057,12 @@
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['pax_y_booked'] }}" id="pax_y_booked">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        value=""
+                                        id="">
                                 </td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
@@ -1144,6 +1151,22 @@
                                     </td>
                                 @endif
 
+                                @if ($flight_details['flight']['sector_ldm'] != '[]')
+                                    @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                        <td class="border-0 text-center">
+                                            <input type="text" name="text" value=""
+                                                autocomplete="off"
+                                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                                id="">
+                                        </td>
+                                    @endforeach
+                                @else
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="text" autocomplete="off"
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
+                                            disabled value='-'>
+                                    </td>
+                                @endif
                                 @if ($flight_details['flight']['sector_ldm'] != '[]')
                                     @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                         <td class="border-0 text-center">
@@ -1236,6 +1259,24 @@
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
+                                    {{-- @php
+                                        $total_value = 0;
+                                        if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                                $total_value += is_numeric($item['pax_inf_booked'])
+                                                    ? $item['pax_inf_booked']
+                                                    : 0;
+                                            }
+                                        }
+                                        $total_value += is_numeric($flight_details['flight']['pax_inf_booked'])
+                                            ? $flight_details['flight']['pax_inf_booked']
+                                            : 0;
+                                    @endphp --}}
+                                    <input type="text" name="text" autocomplete="off"
+                                        value="{{ $total_value }}"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
                                         if ($flight_details['flight']['sector_ldm'] != '[]') {
@@ -1257,6 +1298,10 @@
 
                             <tr>
                                 <td class="fs-9 text-dark">AVBL</td>
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -1346,9 +1391,9 @@
                         @else
                         <td class="border-0"></td>
                         @endif
+                        <td class="border-0">Total</td>
                         <td class="border-0">INF</td>
                         <td class="border-0">JMP</td>
-                        <td class="border-0">Total</td>
                             </tr>
                         </thead>
                         <tbody>
@@ -1396,15 +1441,15 @@
 
                                 </td>
                                 <td class="border-0 text-center">
+                                    <input type="text" name="text" value="" autocomplete="off"
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
+                                </td>
+                                <td class="border-0 text-center">
                                     <input type="text" name="text"
                                         value="{{ $flight_details['flight']['pax_inf_actual'] }}" autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
                                         id="pax_inf_actual">
 
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text" name="text" value="" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                                 </td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" value="" autocomplete="off"
@@ -1614,6 +1659,10 @@
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                                 <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off" value=" "
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
                                         if ($flight_details['flight']['sector_ldm'] != '[]') {
@@ -1631,10 +1680,7 @@
                                         value="{{ $total_value }}"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
-                                <td class="border-0 text-center">
-                                    <input type="text" name="text" autocomplete="off" value=" "
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
+
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" value=" "
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -1994,12 +2040,238 @@
             </div>
         </div>
 <div class="row justify-content-between">
+    <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
+        <div class="table-responsive payloadTableMain">
+            <table class=" inline-table w-100 mt-4">
+                <thead>
+                    <tr>
+                        <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                            Catering</th>
+                    </tr>
+                    <tr>
+                        <th></th>
+                    </tr>
+                    <tr class="fs-8 fw-normal text-center">
+                        <td class="border-0"></td>
+                        @if($flight_details['flight']['capacity_f'] != null  )
+                            <td class="border-0">F</td>
+                            @else
+                            <td class="border-0"></td>
+                            @endif
 
-    <div class="col-lg-3 col-sm-12 ps-lg-5">
+                            @if($flight_details['flight']['capacity_j'] != null)
+                            <td class="border-0">J</td>
+                            @elseif($flight_details['flight']['capacity_c'] != null)
+                            <td class="border-0">C</td>
+                            @else
+                            <td class="border-0"></td>
+                            @endif
+
+                            @if($flight_details['flight']['capacity_s'] != null)
+                            <td class="border-0">S</td>
+                            @elseif($flight_details['flight']['capacity_w'] != null)
+                            <td class="border-0">W</td>
+                            @else
+                            <td class="border-0"></td>
+                            @endif
+
+                            @if($flight_details['flight']['capacity_m'] != null)
+                            <td class="border-0">M</td>
+                            @elseif($flight_details['flight']['capacity_y'] != null)
+                            <td class="border-0">Y</td>
+                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                            <td class="border-0">Y</td>
+                            @else
+                            <td class="border-0"></td>
+                            @endif
+
+                        <td class="border-0">TOTAL</td>
+                        <td class="border-0">INF</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="h-30px">
+                        <td class="fs-9 text-dark text-nowrap ">
+                            STD MEAL
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['std_meal_f'] }}" id="std_meal_f">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['std_meal_c'] }}" id="std_meal_c">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['std_meal_w'] }}" id="std_meal_w">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['std_meal_y'] }}" id="std_meal_y">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value=" "
+                                id=" ">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
+                                id="std_meal_inf">
+
+                        </td>
+                    </tr>
+
+                    <tr class="h-30px">
+                        <td class="fs-9 text-dark text-nowrap ">
+                            SPCL MEAL
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
+                                id="spcl_meal_f">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
+                                id="spcl_meal_c">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
+                                id="spcl_meal_w">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
+                                id="spcl_meal_y">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
+                                id="spcl_meal_inf">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value=" "
+                                id=" ">
+
+                        </td>
+                    </tr>
+
+                    <tr class="h-30px">
+                        <td class="fs-9 text-dark">Total</td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                        <td class="border-0 text-center">
+                            {{-- @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp --}}
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
+                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
+                                $total_value = $std_meal_f + $spcl_meal_f;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                value="{{ $total_value }}">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-12 px-lg-0">
         <table class=" inline-table mt-4 w-100">
             <thead>
                 <tr>
-                    <th colspan="6" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                    <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                         Zone
                         Seating
                     </th>
@@ -2014,6 +2286,7 @@
                     <td class="border-0">OC</td>
                     <td class="border-0">OD</td>
                     <td class="border-0">OE</td>
+                    <td class="border-0">OF</td>
                 </tr>
             </thead>
             <tbody>
@@ -2054,6 +2327,13 @@
                         <input type="text" name="text" autocomplete="off"
                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                             value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe">
+
+                    </td>
+                    <td class="border-0 text-center">
+
+                        <input type="text" name="text" autocomplete="off"
+                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                            value=" " id=" ">
 
                     </td>
                 </tr>
@@ -2159,6 +2439,22 @@
                                 disabled>
                         </td>
                     @endif
+                    @if ($flight_details['flight']['sector_ldm'] != '[]')
+                        @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                            <td class="border-0 text-center">
+                                <input type="text" name="text" value=" "
+                                    autocomplete="off"
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                    id=" ">
+                            </td>
+                        @endforeach
+                    @else
+                        <td class="border-0 text-center">
+                            <input type="text" name="text" value="-" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                disabled>
+                        </td>
+                    @endif
 
                 </tr>
                 <tr class="h-30px">
@@ -2243,215 +2539,33 @@
                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                             value="{{ $total_value }}">
                     </td>
+                    <td class="border-0 text-center">
+                        {{-- @php
+                            $total_value = 0;
+                            if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                    $total_value += is_numeric($item[' ']) ? $item[' '] : 0;
+                                }
+                            }
+                            $total_value += is_numeric($flight_details['flight']['zone_seating'][' '])
+                                ? $flight_details['flight']['zone_seating'][' ']
+                                : 0;
+                        @endphp --}}
+                        <input type="text" name="text" autocomplete="off"
+                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                            value="{{ $total_value }}">
+                    </td>
                 </tr>
             </tbody>
         </table>
     </div>
-    <div class="col-lg-3 col-sm-12">
-        <div class="table-responsive payloadTableMain">
-            <table class=" inline-table w-100 mt-4">
-                <thead>
-                    <tr>
-                        <th colspan="6" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                            Catering</th>
-                    </tr>
-                    <tr>
-                        <th></th>
-                    </tr>
-                    <tr class="fs-8 fw-normal text-center">
-                        <td class="border-0"></td>
-                        @if($flight_details['flight']['capacity_f'] != null  )
-                            <td class="border-0">F</td>
-                            @else
-                            <td class="border-0"></td>
-                            @endif
 
-                            @if($flight_details['flight']['capacity_j'] != null)
-                            <td class="border-0">J</td>
-                            @elseif($flight_details['flight']['capacity_c'] != null)
-                            <td class="border-0">C</td>
-                            @else
-                            <td class="border-0"></td>
-                            @endif
-
-                            @if($flight_details['flight']['capacity_s'] != null)
-                            <td class="border-0">S</td>
-                            @elseif($flight_details['flight']['capacity_w'] != null)
-                            <td class="border-0">W</td>
-                            @else
-                            <td class="border-0"></td>
-                            @endif
-
-                            @if($flight_details['flight']['capacity_m'] != null)
-                            <td class="border-0">M</td>
-                            @elseif($flight_details['flight']['capacity_y'] != null)
-                            <td class="border-0">Y</td>
-                            @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
-                            <td class="border-0">Y</td>
-                            @else
-                            <td class="border-0"></td>
-                            @endif
-
-                        <td class="border-0">INF</td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="h-30px">
-                        <td class="fs-9 text-dark text-nowrap ">
-                            STD MEAL
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['std_meal_f'] }}" id="std_meal_f">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['std_meal_c'] }}" id="std_meal_c">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['std_meal_w'] }}" id="std_meal_w">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['std_meal_y'] }}" id="std_meal_y">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['std_meal_inf'] }}"
-                                id="std_meal_inf">
-
-                        </td>
-                    </tr>
-
-                    <tr class="h-30px">
-                        <td class="fs-9 text-dark text-nowrap ">
-                            SPCL MEAL
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['spcl_meal_f'] }}"
-                                id="spcl_meal_f">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['spcl_meal_c'] }}"
-                                id="spcl_meal_c">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['spcl_meal_w'] }}"
-                                id="spcl_meal_w">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['spcl_meal_y'] }}"
-                                id="spcl_meal_y">
-
-                        </td>
-                        <td class="border-0 text-center">
-
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['catering']['spcl_meal_inf'] }}"
-                                id="spcl_meal_inf">
-
-                        </td>
-                    </tr>
-
-                    <tr class="h-30px">
-                        <td class="fs-9 text-dark">Total</td>
-                        <td class="border-0 text-center">
-                            @php
-                                $total_value = 0;
-                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                $total_value = $std_meal_f + $spcl_meal_f;
-                            @endphp
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value }}">
-                        </td>
-                        <td class="border-0 text-center">
-                            @php
-                                $total_value = 0;
-                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                $total_value = $std_meal_f + $spcl_meal_f;
-                            @endphp
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value }}">
-                        </td>
-                        <td class="border-0 text-center">
-                            @php
-                                $total_value = 0;
-                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                $total_value = $std_meal_f + $spcl_meal_f;
-                            @endphp
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value }}">
-                        </td>
-                        <td class="border-0 text-center">
-                            @php
-                                $total_value = 0;
-                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                $total_value = $std_meal_f + $spcl_meal_f;
-                            @endphp
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value }}">
-                        </td>
-                        <td class="border-0 text-center">
-                            @php
-                                $total_value = 0;
-                                $std_meal_f = is_numeric($flight_details['flight']['catering']['std_meal_f']);
-                                $spcl_meal_f = is_numeric($flight_details['flight']['catering']['spcl_meal_f']);
-                                $total_value = $std_meal_f + $spcl_meal_f;
-                            @endphp
-                            <input type="text" name="text" autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value }}">
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
     <div class="col-lg-4 col-sm-12 ">
         <div class="table-responsive payloadTableMain">
             <table class=" inline-table mt-4 w-100">
                 <thead>
                     <tr>
-                        <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
+                        <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
                     </tr>
                     <tr>
                         <th></th>
@@ -2462,7 +2576,8 @@
                         <td class="border-0">M</td>
                         <td class="border-0">F</td>
                         <td class="border-0">C</td>
-                        <td class="border-0">I</td>
+                        <td class="border-0">TOTAL</td>
+                        <td class="border-0">INF</td>
                         <td class="border-0">JMP</td>
                     </tr>
                 </thead>
@@ -2498,6 +2613,13 @@
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['pax_ch_actual'] }}" id="pax_ch_actual">
+
+                        </td>
+                        <td class="border-0 text-center">
+
+                            <input type="text" name="text" autocomplete="off"
+                                class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                value="">
 
                         </td>
                         <td class="border-0 text-center">
@@ -2587,6 +2709,21 @@
                                         autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         id="pax_ch_actual_sector">
+                                </td>
+                            @endforeach
+                        @else
+                            <td class="fs-9 text-dark text-nowrap text-center">
+                                <input type="text" name="text" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="-" disabled>
+                            </td>
+                        @endif
+
+                        @if ($flight_details['flight']['sector_ldm'] != '[]')
+                            @foreach ($flight_details['flight']['sector_ldm'] as $item)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" value="" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
                             @endforeach
                         @else
@@ -2696,6 +2833,24 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 value="{{ $total_value }}"
+                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                        </td>
+                        <td class="border-0 text-center">
+                            @php
+                                $total_value = 0;
+                                if ($flight_details['flight']['sector_ldm'] != '[]') {
+                                    foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                        $total_value += is_numeric($item['pax_inf_actual'])
+                                            ? $item['pax_inf_actual']
+                                            : 0;
+                                    }
+                                }
+                                $total_value += is_numeric($flight_details['flight']['pax_inf_actual'])
+                                    ? $flight_details['flight']['pax_inf_actual']
+                                    : 0;
+                            @endphp
+                            <input type="text" name="text" autocomplete="off"
+                                value=" "
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                         </td>
                         <td class="border-0 text-center">
@@ -2925,7 +3080,7 @@
 
                                 A/C & Fuel Data</th>
                         </tr>
-                        <tr>
+                        <tr class="h-25px">
                             <th></th>
                         </tr>
                     </thead>

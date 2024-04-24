@@ -7,7 +7,14 @@
     @section('title')
     Aircraft-type
     @endsection
-
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep">Aircraft Type</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal" data-bs-target="#addAircraftTypeModal">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -260,7 +267,7 @@
                 ]
             });
             $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-      
+
                 var searchText = $(this).val();
 
                 ATtable.search(searchText).draw();
@@ -268,7 +275,7 @@
 
             $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                 var id = $(this).data('id');
-                
+
                 Swal.fire({
                     title: 'Are you sure?',
                     text: 'You are about to delete this record.',
@@ -298,7 +305,7 @@
                                 $('#aircraftTypeTable').DataTable().ajax.reload();
                             },
                             error: function(xhr, status, error) {
-                             
+
                                 Swal.fire({
                                     icon: 'error',
                                     title: 'Error',
@@ -339,7 +346,7 @@
         }
 
         function Aircrafttype_save() {
-            const id = document.getElementById('editAircraftTypeId').value; 
+            const id = document.getElementById('editAircraftTypeId').value;
             const name = document.getElementById('nameInput').value;
             const iata = document.getElementById('iataInput').value;
             const icao = document.getElementById('icaoInput').value;
@@ -353,7 +360,7 @@
             const ccmPolicy = document.getElementById('ccmPolicyInput').value;
 
             const payload = {
-                id: id, 
+                id: id,
                 name: name,
                 iata: iata,
                 icao: icao,
@@ -400,7 +407,7 @@
         }
 
         $(document).ready(function() {
-    
+
     $('#addAircraftTypeModal').on('hidden.bs.modal', function (e) {
         $(this).find('input').val('');
         $('#editAircraftTypeId').val('');

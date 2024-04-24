@@ -1,7 +1,6 @@
-
 <div class="add-button  col-11  col-lg-2  text-md-start">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-    data-bs-target="#addairline">
+        data-bs-target="#addairline">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airline
     </button>
@@ -65,8 +64,8 @@
                             <section class="mb-10">
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid"
-                                        name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
 
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
@@ -75,12 +74,9 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button
-                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                    data-kt-menu-dismiss="true"
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
                                     data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
@@ -90,79 +86,33 @@
         </div>
     </div>
 </div>
-<div class="modal fade" id="addairline" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                    height="35px">
-                    Add New Airline
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <!-- <div class="modal-header bg-primary text-white p-2">
-                <h5 class="modal-title fs-6 text-white fw-light">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add New Airline
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div> -->
-            <div class="modal-body py-2">
-                <div class="row">
-                    <div class="col-sm-12 my-5">
-
-                    <div class="input-group">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded" value="">
-                                                <label class="user-label">Enter ICAO Code</label>
-                                            </div>
-                    </div>
-                    <div class="col-sm-12">
-                    <div class="input-group">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded" value="">
-                                                <label class="user-label">Enter IATA Code</label>
-                                            </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-            <button class="submitButton w-100px">Save Changes</button>
-                <!-- <button type="button" class="edit-btndelay greenBtn float-end">Add Airline</button> -->
-            </div>
-        </div>
-    </div>
-</div>
+  
 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 active">
-            Airline/Operators
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+            tabindex="-1"> Airline/Operators
+            <span class="underline"></span>
         </a>
     </li>
-    <li class="nav-item-inner" role="presentation">
-        <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0" id="airline_info" role="tab" aria-selected="false"
-            href="#tabsubfleet" data-bs-toggle="tab" tabindex="-1">
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" id="airline_info"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
             Airline Info
+            <span class="underline"></span>
         </a>
     </li>
-    <li class="nav-item-inner" role="presentation">
-        <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0" id="airline_service" role="tab" aria-selected="false"
-            href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" id="airline_service"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
             Airline Services
+            <span class="underline"></span>
         </a>
     </li>
 
 </ul>
 <div class="tab-content mb-2">
-    <div class="tab-pane fade show active" id="tabactype" role="tabpanel"
-        aria-labelledby="flightsTab-tab">
+    <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_operator')
     </div>
     <div class="tab-pane fade" id="tabsubfleet" role="tabpanel" aria-labelledby="flightsTab-tab">

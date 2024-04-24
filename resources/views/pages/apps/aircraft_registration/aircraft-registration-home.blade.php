@@ -7,22 +7,32 @@
     @section('title')
     Aircraft Registration
     @endsection
-
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep">Aircraft Registration</a></li>
+            </ul>
+        </div>
+    </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
-                Aircraft
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
+                Aircraft</button>
         </li>
-        <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
-                Certificates
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
+                Certificates</button>
         </li>
-        <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
-                Engine
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
+                Engine</button>
         </li>
     </ul>
 
@@ -42,7 +52,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row d-flex">
-                        <div class="col-sm-6">
+                        <div class="col-sm-12 col-lg-6">
                             <div class="row">
                                 <div class="col-sm-10 d-flex mt-4">
                                 <input type="hidden" id="editAcreg">
@@ -87,7 +97,7 @@
 
                                     <label class=" w-325px">Airline</label>
                                     <div class="input-group">
-                                            <select type="text" class="input rounded" id="airline_id">
+                                            <select type="text" class="input rounded w-200px" id="airline_id">
                                             <option selected="" disabled="">Airline</option>
                                             @foreach($airlines as $airline)
                                                 <option value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>
@@ -198,7 +208,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-12 col-lg-6">
                             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="true" href="#firstclass" data-bs-toggle="tab" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
@@ -677,8 +687,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row">
-                        
-                    <input type="text" id="QeditAcreg">
+                    <input type="hidden" id="QeditAcreg">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Name</label>
                             <div class="input-group" >
@@ -726,7 +735,7 @@
 
                 </div>
                 <div class="modal-footer pt-0">
-                    <div class=" d-flex mt-4">
+                    <div class=" d-flex ">
                         <button class="submitButton" onclick="Aircraftreg_save()">Save</button>
                     </div>
                 </div>
@@ -818,7 +827,7 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive  ">
+            <div class=" table-responsive  ">
                 <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_aircraft_registration">
                     <thead class="text-center">
                         <tr>
@@ -843,16 +852,16 @@
 
                         </tr>
                         <tr>
-                            <th nowrap="nowrap">IATA</th>
-                            <th nowrap="nowrap">ICAO</th>
-                            <th nowrap="nowrap">Subfleet</th>
-                            <th nowrap="nowrap">Name</th>
-                            <th nowrap="nowrap">IATA</th>
-                            <th nowrap="nowrap">ICAO</th>
-                            <th nowrap="nowrap">F</th>
-                            <th nowrap="nowrap">C</th>
-                            <th nowrap="nowrap">W</th>
-                            <th nowrap="nowrap">Y</th>
+                            <th nowrap="nowrap" class="px-5">IATA</th>
+                            <th nowrap="nowrap" class="px-5">ICAO</th>
+                            <th nowrap="nowrap" class="px-5">Subfleet</th>
+                            <th nowrap="nowrap" class="px-5">Name</th>
+                            <th nowrap="nowrap" class="px-5">IATA</th>
+                            <th nowrap="nowrap" class="px-5">ICAO</th>
+                            <th nowrap="nowrap" class="px-5">F</th>
+                            <th nowrap="nowrap" class="px-5">C</th>
+                            <th nowrap="nowrap" class="px-5">W</th>
+                            <th nowrap="nowrap" class="px-5">Y</th>
                         </tr>
                     </thead>
 
@@ -860,16 +869,10 @@
             </div>
 
         </div>
-    </div>
-
-    <div class="tab-content">
         <div class="tab-pane fade " id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
 
 
         </div>
-    </div>
-
-    <div class="tab-content">
         <div class="tab-pane fade " id="engine" role="tabpanel" aria-labelledby="flightsTab-tab">
 
 
@@ -889,35 +892,35 @@
                     },
                     {
                         "data": "name",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "mvt_name",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "hex_code",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "iata_code",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "icao_code",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
@@ -930,18 +933,18 @@
                     },
                     {
                         "data": "airline_name",
-                        "class": "text-nowrap  align-middle"
+                        "class": "text-nowrap px-5  align-middle"
                     },
                     {
                         "data": "airline_iata",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "airline_icao",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
@@ -956,77 +959,77 @@
                     },
                     {
                         "data": "config_a",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "config_c",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "config_w",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "config_y",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "flexi_config",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "engine_id",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "delivery_date",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "msn",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "line_number",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "first_flight",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
                     },
                     {
                         "data": "airframe_status",
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "render": function(data, type, row) {
                             return data ? data : "-";
                         }
@@ -1047,7 +1050,7 @@
                     },
                     {
                         "data": null,
-                        "class": "text-nowrap",
+                        "class": "text-nowrap px-5",
                         "orderable": false,
                         "searchable": false,
                         "render": function(data, type, row) {
@@ -1070,7 +1073,7 @@
 
                 AT_REGtable.search(searchText).draw();
             });
-              
+
         });
         function Aircraftreg_save() {
             const id = document.getElementById('editAcreg').value;
@@ -1167,7 +1170,7 @@
                     $('#first_flight').val(response.first_flight);
                     $('#noise_category').val(response.noise_category);
                     $('#cargo_compartments').val(response.cargo_compartments);
-           
+
                     $('#addNewaircraftreg').modal('show');
                 },
                 error: function(xhr, status, error) {
