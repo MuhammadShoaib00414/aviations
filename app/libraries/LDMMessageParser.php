@@ -33,6 +33,7 @@ class LDMMessageParser
             } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line)) {
                 $data['load_details'][] = $this->parseLoadDetails($line);
             } elseif (Str::startsWith($line, 'SI ')) {
+
                 $line = preg_replace('/\s+/', ' ', $line);
                 $result = [];
                 $total = $data['load_details'];
@@ -365,6 +366,7 @@ class LDMMessageParser
     }
 
     private function parseSupplementaryInfo($line,$result){
+
         $item = $line;
         $data = [
             'cargo'         => '',
@@ -388,8 +390,16 @@ class LDMMessageParser
             return true;
         }
 
-        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) {
+        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) { 
             $data['destination'] = $matches[0];
+        }
+
+        if(preg_match('/([A-Z]+)\sFRE\s(\d+)\sPOS\s(\d+)\sBAG\s(\d+)\sTRA\s(\d+)/', $item, $matches)  ) { 
+            $data['destination'] = $matches[1];
+            $data['cargo'] = ['weight'=> $matches[2]];
+            $data['mail'] = ['weight'=> $matches[3]];
+            $data['baggage'] = ['weight'=> $matches[4]];
+            $data['transit'] = ['weight'=> $matches[5]];
         }
 
         if(preg_match('/SI\s([A-Z]+)\sBAG\s(\d+)\sPOS\s(\d+)\sFRE\s(\d+)/', $item, $matches)  ) {
