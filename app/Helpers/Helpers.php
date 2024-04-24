@@ -510,9 +510,11 @@ if (!function_exists('decimalToTime')) {
     {
         function LDMHandler($parsed_LDM, $message)
         {
-            if(!isset($parsed_LDM['flight_details'])) {
+            if(!isset($parsed_LDM['flight_details']) and !empty($parsed_LDM['flight_details'])) {
+                Log::info('Flight details not found in LDM message');
                 return true;
             }
+
             $flight_sector_id           = 0;
             $loading_details            = $parsed_LDM['load_details'] ?? [];
             $airline_iata               = $parsed_LDM['flight_details']['airline_code'] ?? '';

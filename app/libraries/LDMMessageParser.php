@@ -18,21 +18,31 @@ class LDMMessageParser
     public function parse()
     {
         $lines = explode("\n", $this->message);
-        $data = [];
-        $data['load_details'] = [];
+        $data = [
+            'message_type'          => [],
+            'flight_details'        => [],
+            'load_details'          => [],
+            'supplementary_info'    => [],
+        ];
 
-        foreach ($lines as $line) {
+        foreach ($lines as $index => $line) {
             $line = trim($line);
 
             if (preg_match('/^(LDM)$/', $line)) {
                 $data['message_type'] = $line;
-            } elseif (preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
+            } elseif ($index === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetails($line);
-            } elseif (preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
+            } elseif ($index === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
+                $data['flight_details'] = $this->parseFlightDetails($line);
+            } elseif ($index === 1 && preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetailsV2($line);
-            } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line)) {
+            } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line,$matches)) {
+
                 $data['load_details'][] = $this->parseLoadDetails($line);
+
+
             } elseif (Str::startsWith($line, 'SI ')) {
+
                 $line = preg_replace('/\s+/', ' ', $line);
                 $result = [];
                 $total = $data['load_details'];
@@ -47,18 +57,25 @@ class LDMMessageParser
 
                 $supplementary_info = $this->parseSupplementaryInfo($line,$result);
                 if($supplementary_info){
-                    foreach($result as $index=>$cc){
-                        if(isset($cc['destination']) && $cc['destination'] === $supplementary_info['destination']){
+                    foreach($result as $index => $cc){
+                        if(isset($cc['destination']) && is_array($supplementary_info) && $cc['destination'] === $supplementary_info['destination']){
                             $data['supplementary_info'][$index] = $this->parseSupplementaryInfo($line,$total);
                         }
                     }
 
                 }
-            }
-            elseif (preg_match('/^[A-Z]{3} C /', $line)) {
+            
+            }elseif (preg_match('/^\.[A-Z]{3}\/(\d+)/', $line,$matches)) {
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
+            }elseif (preg_match('/^\.B(\d+)/', $line,$matches)) {
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
+            }elseif (preg_match('/^[A-Z]{3} C /', $line)) {
                 $line = preg_replace('/\s+/', ' ', $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
-            }elseif(preg_match('/[A-Z]{3} FRE /', $line)) {
+            }elseif(preg_match('/[A-Z]{3}\s{1,}BAG/', $line)) {
+                $line = preg_replace('/\s+/', ' ', $line);
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
+            }elseif(preg_match('/[A-Z]{3}\s{1,}FRE\s{1,}/', $line)) {
                 $line = preg_replace('/\s+/', ' ', $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif(preg_match('/[A-Z]{3}\.\d+/', $line)) {
@@ -110,6 +127,7 @@ class LDMMessageParser
         }
 
         return $data;
+
     }
 
     private function parseFlightDetails($line){
@@ -164,7 +182,7 @@ class LDMMessageParser
             ];
         }
 
-        $flight_day         = $flight[1];
+        $flight_day         = $flight[1] ?? 0;
         $flight_date        = "";
 
         if($flight_day) {
@@ -183,17 +201,19 @@ class LDMMessageParser
             }
         }
         $this->aircraft_config = $parts[2] ?? "";
-        return [
-            'call_sign'         => trim($flight[0]) ?? "",
-            'airline_code'      => trim(substr($flight[0], 0, $code_counter)),
-            'flight_number'     => trim(substr($flight[0], $code_counter)),
-            'date'              => $flight_day,
-            'flight_date'       => $flight_date,
-            'aircraft_reg'      => $parts[1],
-            'aircraft_config'   => $parts[2],
-            'class_info'        => $classInfo,
-            'crew'              => $parts[3]
-        ];
+        if(trim(substr($flight[0], $code_counter))) {
+            return [
+                'call_sign'         => trim($flight[0]) ?? "",
+                'airline_code'      => trim(substr($flight[0], 0, $code_counter)),
+                'flight_number'     => trim(substr($flight[0], $code_counter)),
+                'date'              => $flight_day,
+                'flight_date'       => $flight_date,
+                'aircraft_reg'      => $parts[1],
+                'aircraft_config'   => $parts[2],
+                'class_info'        => $classInfo,
+                'crew'              => $parts[3]
+            ];
+        }
     }
 
     private function parseFlightDetailsV2($line){
@@ -302,6 +322,8 @@ class LDMMessageParser
         $parts = explode('.', $line);
 
         foreach ($parts as $part) {
+
+
             if (Str::startsWith($part, '-')) {
                 $data['destination'] = substr($part, 1);
             } elseif (Str::startsWith($part, 'T')) {
@@ -361,7 +383,9 @@ class LDMMessageParser
     }
 
     private function parseSupplementaryInfo($line,$result){
+
         $item = $line;
+      
         $data = [
             'cargo'         => '',
             'mail'          => '',
@@ -384,8 +408,42 @@ class LDMMessageParser
             return true;
         }
 
-        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) {
+        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) { 
             $data['destination'] = $matches[0];
+        }
+
+        if(preg_match('/^\.B(\d+)\/(\d+).C\/(\d+).M\/(\d+)/',$item,$matches)){
+            $data['baggage'] = ['pieces'=> $matches[1],'weight'=> $matches[2]];
+            $data['cargo'] = ['weight'=> $matches[3]];
+            $data['mail'] = ['weight'=> $matches[4]];
+        }
+
+        if(preg_match('/^\.[A-Z]{3}\/(\d+)\/(\d+)\.B(\d+)\/(\d+)/',$item,$matches)){
+            $data['baggage'] = ['pieces'=> $matches[3],'weight'=> $matches[4]];
+        }
+
+      
+        if(preg_match('/([A-Z]+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)\s{1,}BAG\s{1,}(\d+)\s{1,}TRA\s{1,}(\d+)/', $item, $matches)  ) { 
+            $data['destination'] = $matches[1];
+            $data['cargo'] = ['weight'=> $matches[2]];
+            $data['mail'] = ['weight'=> $matches[3]];
+            $data['baggage'] = ['weight'=> $matches[4]];
+            $data['transit'] = ['weight'=> $matches[5]];
+        }
+
+        if(preg_match('/([A-Z]+)\s{1,}BAG\s{1,}(\d+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)\s{1,}TRA\s{1,}(\d+)/', $item, $matches)  ) { 
+            $data['destination'] = $matches[1];
+            $data['baggage'] = ['weight'=> $matches[2]];
+            $data['cargo'] = ['weight'=> $matches[3]];
+            $data['mail'] = ['weight'=> $matches[4]];
+            $data['transit'] = ['weight'=> $matches[5]];
+        }
+
+        if(preg_match('/SI\s{1,}([A-Z]+)\s{1,}BAG\s{1,}(\d+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)/', $item, $matches)  ) { 
+            $data['destination'] = $matches[1];
+            $data['baggage'] = ['weight'=> $matches[2]];
+            $data['cargo'] = ['weight'=> $matches[3]];
+            $data['mail'] = ['weight'=> $matches[4]];
         }
 
         if(preg_match('/SI\s([A-Z]+)\sBAG\s(\d+)\sPOS\s(\d+)\sFRE\s(\d+)/', $item, $matches)  ) {
@@ -490,7 +548,7 @@ class LDMMessageParser
                 }
             }
         }
-
+      
         return $data;
     }
 
