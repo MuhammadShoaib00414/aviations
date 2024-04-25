@@ -48,16 +48,20 @@ class LDMMessageParser
                     if($part && Str::startsWith($part, 'PAX/') && isset($data['load_details'][0])) {
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
-                        if($this->aircraft_config) {
-                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
-                            $matches = array_map('array_filter', $matches);
-                            $matches = array_map('array_values', $matches);
-                            foreach ($matches as $pax_index => $pax_name) {
-                                foreach($pax_name as $pax_alpha) {
-                                    if(ctype_alpha($pax_alpha)) {
-                                        $paxRelation = $this->pax_relation($pax_alpha);
-                                        if($paxRelation) {
-                                            $data['load_details'][$load_details_index][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                        if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
+                            $data['pax_y'] = $paxCounts[0] ?? '';
+                        }else {
+                            if ($this->aircraft_config) {
+                                preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                                $matches = array_map('array_filter', $matches);
+                                $matches = array_map('array_values', $matches);
+                                foreach ($matches as $pax_index => $pax_name) {
+                                    foreach ($pax_name as $pax_alpha) {
+                                        if (ctype_alpha($pax_alpha)) {
+                                            $paxRelation = $this->pax_relation($pax_alpha);
+                                            if ($paxRelation) {
+                                                $data['load_details'][$load_details_index][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                            }
                                         }
                                     }
                                 }
@@ -84,16 +88,20 @@ class LDMMessageParser
                     if($part && Str::startsWith($part, 'PAX/') && isset($data['load_details'][0])) {
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
-                        if($this->aircraft_config) {
-                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
-                            $matches = array_map('array_filter', $matches);
-                            $matches = array_map('array_values', $matches);
-                            foreach ($matches as $pax_index => $pax_name) {
-                                foreach($pax_name as $pax_alpha) {
-                                    if(ctype_alpha($pax_alpha)) {
-                                        $paxRelation = $this->pax_relation($pax_alpha);
-                                        if($paxRelation) {
-                                            $data['load_details'][$load_details_index][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                        if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
+                            $data['pax_y'] = $paxCounts[0] ?? '';
+                        }else {
+                            if ($this->aircraft_config) {
+                                preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                                $matches = array_map('array_filter', $matches);
+                                $matches = array_map('array_values', $matches);
+                                foreach ($matches as $pax_index => $pax_name) {
+                                    foreach ($pax_name as $pax_alpha) {
+                                        if (ctype_alpha($pax_alpha)) {
+                                            $paxRelation = $this->pax_relation($pax_alpha);
+                                            if ($paxRelation) {
+                                                $data['load_details'][$load_details_index][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                            }
                                         }
                                     }
                                 }
@@ -372,19 +380,20 @@ class LDMMessageParser
             } elseif (Str::startsWith($part, 'PAX/')) {
                 $paxCounts = explode('/', substr($part, 4));
                 $data['pax_by_cabin'] = substr($part, 4);
-
-                if($this->aircraft_config) {
-
-                    preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
-                    $matches = array_map('array_filter', $matches);
-                    $matches = array_map('array_values', $matches);
-
-                    foreach ($matches as $pax_index => $pax_name) {
-                        foreach($pax_name as $pax_alpha) {
-                            if(ctype_alpha($pax_alpha)) {
-                                $paxRelation = $this->pax_relation($pax_alpha);
-                                if($paxRelation) {
-                                    $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
+                if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
+                    $data['pax_y'] = $paxCounts[0] ?? '';
+                }else {
+                    if($this->aircraft_config) {
+                        preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                        $matches = array_map('array_filter', $matches);
+                        $matches = array_map('array_values', $matches);
+                        foreach ($matches as $pax_index => $pax_name) {
+                            foreach($pax_name as $pax_alpha) {
+                                if(ctype_alpha($pax_alpha)) {
+                                    $paxRelation = $this->pax_relation($pax_alpha);
+                                    if($paxRelation) {
+                                        $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                    }
                                 }
                             }
                         }
