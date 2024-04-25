@@ -53,7 +53,7 @@ class LDMMessageParser
                 }
             }
              elseif (Str::startsWith($line, 'SI ')) {
-
+                
                 $line = preg_replace('/\s+/', ' ', $line);
                 $result = [];
                 $total = $data['load_details'];
@@ -86,9 +86,11 @@ class LDMMessageParser
 
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^[A-Z]{3} C /', $line)) {
-              
-                $line = preg_replace('/\s+/', ' ', $line);
-                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
+
+                if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])) {
+                    $line = preg_replace('/\s+/', ' ', $line);
+                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                }
             }elseif(preg_match('/[A-Z]{3}\s{1,}BAG\s/', $line)) {
               
                 $line = preg_replace('/\s+/', ' ', $line);
@@ -121,7 +123,7 @@ class LDMMessageParser
 
             //     $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
             // }
-            elseif (preg_match('/BAGS\s/', $line,$matches)) {
+            elseif (preg_match('/BAGS\s(\d+)/', $line,$matches)) {
 
                 $baggagePieces = $this->parseSupplementaryInfo($line,$total='');    
                 $pieces = $baggagePieces['baggage']['pieces'];
