@@ -799,9 +799,10 @@ Route::get('/mvt-testing', function() {
 
 
 Route::get('/ldm-testing-uk', function() {
-    $message = \App\Models\Admin\IMAPMsgs::where('id','1032')->first();
+    $message = \App\Models\Admin\IMAPMsgs::where('id','117')->first();
     $raw_msg    = $message->message ?? null;
     $parsed = (new \App\libraries\LDMMessageParser($raw_msg))->parse();
+    dd($parsed);
     LDMHandler($parsed, $message, $raw_msg);
 });
 
