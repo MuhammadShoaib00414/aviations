@@ -251,6 +251,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('admin/airline/library/upload_document', [AirlineLibraryController::class, 'upload_document'])->name('airline.upload_library_document');
         Route::get('admin/airline/library/edit-library/{id}',[AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}',[AirlineLibraryController::class, 'delete_library'])->name('delete_library');
+
+        // Public Holiday
+        Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
+
+        //Finance
+        Route::view('/billingreport','pages.apps.Finance.billingreport');
+
+        //OCC
+            //Punctuality
+            Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
+            //Uld Report
+            Route::view('/Uld-report','pages.apps.occ.uld-report');
+            //SCM Report
+            Route::view('/Scm-report','pages.apps.occ.scm-report');
+
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });

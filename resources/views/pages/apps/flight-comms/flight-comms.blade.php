@@ -329,7 +329,7 @@
             background: pink;
         }
         .leftPanelItem {
-            background: #fff9cf;
+            background: #ffffac;
         }
         .descLogo {
             width: 15%;

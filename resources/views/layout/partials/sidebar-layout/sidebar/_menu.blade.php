@@ -186,7 +186,7 @@
                         </a>
                     </div>
                     <div class="menu-item">
-                        <a class="menu-link" href="#" >
+                        <a class="menu-link" href="{{url('publicholiday')}}" >
                             <span class="menu-bullet">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -221,7 +221,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item">
-                        <a class="menu-link" href="#">
+                        <a class="menu-link" href="{{url('billingreport')}}">
                             <span class="menu-bullet">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -346,7 +346,7 @@
                             <span class="menu-title">Flight Schedule Upload</span>
                         </a>
                     </div>
-                    
+
                     <div class="menu-item">
                         <a class="menu-link" href="#" >
                             <span class="menu-bullet">
@@ -438,7 +438,7 @@
                                 </a>
                             </div>
                             <div class="menu-item">
-                                <a class="menu-link" href="#">
+                                <a class="menu-link" href="{{url('punctuality-network')}}">
                                     <span class="menu-bullet">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -448,7 +448,7 @@
                         </div>
                     </div>
                     <div class="menu-item">
-                        <a class="menu-link" href="#" >
+                        <a class="menu-link" href="{{url('Scm-report')}}" >
                             <span class="menu-bullet">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -456,7 +456,7 @@
                         </a>
                     </div>
                     <div class="menu-item">
-                        <a class="menu-link" href="#" >
+                        <a class="menu-link" href="{{url('Uld-report')}}" >
                             <span class="menu-bullet">
 								<span class="bullet bullet-dot"></span>
 							</span>
