@@ -889,32 +889,34 @@ if (!function_exists('decimalToTime')) {
                 }
 
                 $supplementary_info = $parsed_LDM['supplementary_info'] ?? null;
-                if(!empty($supplementary_info) &&  isset($supplementary_info[1])) {
-                        $item = $supplementary_info[1];
-                            $item['destination'];
-                            if($item['destination']) {
-                                $destination_airport_id = Airport::where('iata_code', $item['destination'])
-                                                        ->orWhere('icao_code', $item['destination'])
-                                                        ->orWhere('local_code', $item['destination'])
-                                                        ->value('id');
-                            }
-                            $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
-                            $baggage_weight         = $item['baggage']['weight'] ?? '-';
-                            $cargo                  = $item['cargo'] ?? '-';
-                            $mail                   = $item['mail'] ?? '-';
-                            $transit                = $item['transit'] ?? '-';
-                            $eic                    = $item['eic'] ?? '-';
-                            $flight_sector = FlightSectorLdm::where('id',$flight_sector_id)->first();
-                            $flight_sector->flight_id =  $flight->id;
-                            $flight_sector->arrival_id =  $destination_airport_id;
-                            $flight_sector->baggage_pcs =  $baggage_pieces;
-                            $flight_sector->baggage =  $baggage_weight;
-                            $flight_sector->cargo =  $cargo;
-                            $flight_sector->eic =  $eic;
-                            $flight_sector->mail =  $mail;
-                            $flight_sector->save();
+                if(isset($supplementary_info[1]) && !empty($supplementary_info) && is_array($supplementary_info)) {
+                    $item = $supplementary_info[1];
+                    if($item['destination']) {
+                        $destination_airport_id = Airport::where('iata_code', $item['destination'])
+                                                ->orWhere('icao_code', $item['destination'])
+                                                ->orWhere('local_code', $item['destination'])
+                                                ->value('id');
+                    }
+                    $baggage_pieces         = $item['baggage']['pieces'] ?? '-';
+                    $baggage_weight         = $item['baggage']['weight'] ?? '-';
+                    $cargo                  = $item['cargo'] ?? '-';
+                    $mail                   = $item['mail'] ?? '-';
+                    $transit                = $item['transit'] ?? '-';
+                    $eic                    = $item['eic'] ?? '-';
+                    $flight_sector          = FlightSectorLdm::where('id',$flight_sector_id)->first();
+                    if($flight_sector) {
+                        $flight_sector->flight_id   =  $flight->id;
+                        $flight_sector->arrival_id  =  $destination_airport_id;
+                        $flight_sector->baggage_pcs =  $baggage_pieces;
+                        $flight_sector->baggage     =  $baggage_weight;
+                        $flight_sector->cargo       =  $cargo;
+                        $flight_sector->eic         =  $eic;
+                        $flight_sector->mail        =  $mail;
+                        $flight_sector->save();
+                    }
                 }
             }
+            return true;
         }
     }
 
@@ -998,7 +1000,7 @@ if (!function_exists('decimalToTime')) {
             $pax_mvt_total              = $parsedMessage['number_of_passengers'] ?? null;
             $pax_mvt_inf                = $parsedMessage['infants'] ?? null;
             $baggage_pieces             = $parsedMessage['baggage_count'] ?? null;
-            $flight_code             = $parsedMessage['flight_code'] ?? null;
+            $flight_code                = $parsedMessage['flight_code'] ?? null;
 
             $departure_date = dateFlight($estimated_departure_day);
             $arrival_date   = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day) : null;
@@ -1056,8 +1058,12 @@ if (!function_exists('decimalToTime')) {
                 if($baggage_pieces) {$flight_exist->baggage_pcs                     = $baggage_pieces;}
                 if($pax_mvt_inf) {$flight_exist->pax_inf_actual                     = $pax_mvt_inf;}
                 if($airline_id) {$flight_exist->airline_id                          = $airline_id ?? 0;}
-                if($aircraft->id) {$flight_exist->aircraft_id                       = $aircraft->id ?? 0;}
+
                 if($aircraft->aircraft_type_id) {$flight_exist->aircraft_type_id    = $aircraft->aircraft_type_id ?? null;}
+
+                if($aircraft->id && empty($flight_exist->aircraft_id)) {
+                    $flight_exist->aircraft_id = $aircraft->id ?? 0;
+                }
 
                 if($departure_date) {$flight_exist->departure_date                  = $departure_date;}
                 if($arrival_date) {$flight_exist->arrival_date                      = $arrival_date;}
