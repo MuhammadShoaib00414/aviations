@@ -527,8 +527,8 @@ if (!function_exists('decimalToTime')) {
             $flight_datetime            = $flight_datetime_carbon->toDateTimeString();
 
             $aircraft_reg               = $parsed_LDM['flight_details']['aircraft_reg'] ?? '';
-            $flightInfo                 = $parsed_LDM['flight_details']['call_sign'] ?? '';
-            $flightIdentifier           = $flightInfo .'/'.$flight_day;
+            $flightIdentifier           = $parsed_LDM['flight_details']['call_sign'] .'/'.$flight_day;
+            $flightInfo                 = $parsed_LDM['flight_details']['call_sign'];
             $destination                = $parsed_LDM['load_details'][0]['destination'] ?? '';
             $pax_counts                 = $parsed_LDM['load_details'][0]['pax_counts'] ?? array();
             $compartment_weights        = $parsed_LDM['load_details'][0]['compartment_weights'] ?? array();
