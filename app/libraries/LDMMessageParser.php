@@ -9,6 +9,7 @@ class LDMMessageParser
 {
     private string $message;
     private string $aircraft_config = "";
+    private int $flight_details_line = 0;
 
     public function __construct($message) {
         $this->message = $message;
@@ -26,14 +27,20 @@ class LDMMessageParser
 
         foreach ($lines as $index => $line) {
             $line = trim($line);
+            $line = str_replace(['\x07','',''], '', $line);
+
+            if($index == 1) {
+                $line = str_replace(' ', '', $line);
+            }
 
             if (preg_match('/^(LDM)$/', $line)) {
                 $data['message_type'] = $line;
-            } elseif ($index === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
+                $this->flight_details_line = 1;
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetails($line);
-            } elseif ($index === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetails($line);
-            } elseif ($index === 1 && preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetailsV2($line);
             } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line,$matches)) {
                 $data['load_details'][] = $this->parseLoadDetails($line);
@@ -49,7 +56,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
                         if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
-                            $data['pax_y'] = $paxCounts[0] ?? '';
+                            $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
                                 preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
@@ -89,7 +96,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
                         if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
-                            $data['pax_y'] = $paxCounts[0] ?? '';
+                            $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
                                 preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
