@@ -31,6 +31,7 @@ class LDMMessageParser
             if (preg_match('/^(LDM)$/', $line)) {
                 $data['message_type'] = $line;
             } elseif ($index === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
+               
                 $data['flight_details'] = $this->parseFlightDetails($line);
             } elseif ($index === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
                 $data['flight_details'] = $this->parseFlightDetails($line);
@@ -207,11 +208,6 @@ class LDMMessageParser
 
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
             }
-
-            // elseif (preg_match('/^.C(\d+).M(\d+)/', $line,$matches)) {  
-
-            //     $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
-            // }
             elseif (preg_match('/BAGS\s(\d+)/', $line,$matches)) {
                 $baggagePieces = $this->parseSupplementaryInfo($line,$total='');    
                 $pieces = $baggagePieces['baggage']['pieces'];
