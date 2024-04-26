@@ -121,13 +121,32 @@
                             <span class="menu-title">Departments</span>
                         </a>
                     </div>
-                    <div class="menu-item">
-                    <a class="menu-link" href="{{ route('admin.emailNotificationGroups.index') }}">
+                    <div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+                        <span class="menu-link">
                             <span class="menu-bullet">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Email Notifications</span>
-                        </a>
+                            <span class="menu-arrow"></span>
+                        </span>
+                        <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
+                            <div class="menu-item">
+                                <a class="menu-link" href="{{ route('admin.emailNotificationGroups.index') }}">
+                                    <span class="menu-bullet">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">Delay Diversion</span>
+                                </a>
+                            </div>
+                            <div class="menu-item">
+                                <a class="menu-link" href="{{url('License-approval')}}">
+                                    <span class="menu-bullet">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">License Approval</span>
+                                </a>
+                            </div>
+                        </div>
                     </div>
                     <div class="menu-item">
                         <a class="menu-link" href="{{ url('/Flight-Number') }}" >
@@ -154,7 +173,7 @@
                         </a>
                     </div>
                     <div class="menu-item">
-                        <a class="menu-link" href="#" >
+                        <a class="menu-link" href="{{url('Licence-Approval')}}" >
                             <span class="menu-bullet">
 								<span class="bullet bullet-dot"></span>
 							</span>

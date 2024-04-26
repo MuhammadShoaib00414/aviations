@@ -1096,6 +1096,7 @@ input[type="file"]::file-selector-button {
 .flightwatchTab{
     background-color: #cde7ff;
     border-top: 3px solid #cde7ff !important;
+    border-radius: 0.275rem !important;
 }
 .flightwatchTab.active{
     background-color: #cde7ff !important;

@@ -393,4 +393,4 @@
 }
 
 </script>
-@endpush --}}
+@endpush

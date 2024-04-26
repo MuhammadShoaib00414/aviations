@@ -64,46 +64,46 @@
                 <div class="navigation mt-5 border-bottom-0" >
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link active" data-bs-toggle="tab" href="#tabgeneral" aria-selected="false"
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#tabgeneral" aria-selected="false"
                                 role="tab" tabindex="-1">General</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link " data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                 role="tab">SLA</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
                                 tabindex="-1">FHR</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" href="#tablicapproval" aria-selected="false"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tablicapproval" aria-selected="false"
                                 role="tab" tabindex="-1">
                                 Licenses Approvals
                             </a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" href="#appstaff" aria-selected="false"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#appstaff" aria-selected="false"
                                 role="tab" tabindex="-1">Approved Staff</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" id="aircraft" href="#tabaircraft"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="aircraft" href="#tabaircraft"
                                 aria-selected="false" role="tab">Aircraft</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" id="delcode" href="#tabdc"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="delcode" href="#tabdc"
                                 aria-selected="false" tabindex="-1" role="tab">Delay Codes</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" id="flnum" href="#tabflightno"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="flnum" href="#tabflightno"
                                 aria-selected="false" tabindex="-1" role="tab">Flight Numbers</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link" data-bs-toggle="tab" href="#tabschedule" aria-selected="false"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabschedule" aria-selected="false"
                                 tabindex="-1" role="tab">Schedule</a>
                         </li>
-                        <li class="nav-item" role="presentation">
-                            <a class="nav-link libraryTab" data-bs-toggle="tab" href="#tablibrary" aria-selected="false"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab" data-bs-toggle="tab" href="#tablibrary" aria-selected="false"
                                 tabindex="-1" role="tab">Library</a>
                         </li>
                     </ul>

@@ -2,17 +2,6 @@
     @section('title')
         Airlines
     @endsection
-    {{-- <div aria-label="Breadcrumb" class="steps rounded">
-        <div class=" d-flex align-items-start">
-            <div aria-label="Breadcrumb" class="steps rounded">
-                <ul class="d-flex mb-0 list-style-none ps-0">
-                    <li><a href="#"></a></li>
-                    <li><a href="#" aria-current="page"></a></li>
-                    <li><a href="#" aria-current="page"> </a></li>
-                </ul>
-            </div>
-        </div>
-    </div> --}}
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -40,11 +29,6 @@
                 </li>
             </ul>
         </div>
-        <div class="add-search row align-items-center mt-md-1">
-            <div class=" add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
-            </div>
-        </div>
-
 
         <div class="tab-content">
             <div class="tab-pane fade show active tableStandard" id="handlingairport" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -56,12 +40,6 @@
             <div class="tab-pane fade tableStandard" id="tabstaffloc" role="tabpanel" aria-labelledby="flightsTab-tab">
                 @include('pages.apps.airlines.partials.services')
             </div>
-
-
-
-
-
-
         </div>
 @push('script')
         <script>
