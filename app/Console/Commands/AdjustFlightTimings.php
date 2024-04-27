@@ -71,30 +71,60 @@ class AdjustFlightTimings extends Command
                 $ata = Carbon::parse($flight->ata);
                 $atd = Carbon::parse($flight->atd);
                 if($ata->lt($atd)) {
-                    $flight->ata = $ata->addDay();
-                } 
+                    $new_ata = $ata->copy()->addDay();
+                    if($new_ata->lt(Carbon::now())) {
+                        $flight->ata = $new_ata;
+                    }else{
+                        $flight->ata = null;
+                        $flight->scrapper_failed = 3;
+                    }
+                }
             }
             elseif($flight->ata !== null && $flight->atd == null) {
                 $ata = Carbon::parse($flight->ata);
                 $std = Carbon::parse($flight->std);
                 if($flight->std !== null && $ata->lt($std)) {
-                    $flight->ata = $ata->addDay();
+                    $new_ata = $ata->copy()->addDay();
+                    if($new_ata->lt(Carbon::now())) {
+                        $flight->ata = $new_ata;
+                    }else{
+                        $flight->ata = null;
+                        $flight->scrapper_failed = 3;
+                    }
                 }
             }
             if($flight->abn !== null && $flight->tdn !== null) {
                 $abn = Carbon::parse($flight->abn);
                 $tdn = Carbon::parse($flight->tdn);
                 if($tdn->lt($abn)) {
-                    $flight->tdn = $tdn->addDay();
+                    $new_tdn = $tdn->copy()->addDay();
+                    if($new_tdn->lt(Carbon::now())) {
+                        $flight->tdn = $new_tdn;
+                    }else{
+                        $flight->tdn = null;
+                        $flight->scrapper_failed = 3;
+                    }
                 } elseif($flight->std !== null &&  $tdn->lt($std)) {
-                    $flight->tdn = $tdn->addDay();
+                    $new_tdn = $tdn->copy()->addDay();
+                    if($new_tdn->lt(Carbon::now())) {
+                        $flight->tdn = $new_tdn;
+                    }else{
+                        $flight->tdn = null;
+                        $flight->scrapper_failed = 3;
+                    }
                 }
             }
             elseif($flight->abn == null && $flight->tdn !== null) {
                 $std = Carbon::parse($flight->std);
                 $tdn = Carbon::parse($flight->tdn);
                 if($flight->std !== null &&  $tdn->lt($std)) {
-                    $flight->tdn = $tdn->addDay();
+                    $new_tdn = $tdn->copy()->addDay();
+                    if($new_tdn->lt(Carbon::now())) {
+                        $flight->tdn = $new_tdn;
+                    }else{
+                        $flight->tdn = null;
+                        $flight->scrapper_failed = 3;
+                    }
                 }
             }
             $flight->save();
