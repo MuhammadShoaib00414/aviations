@@ -9,8 +9,10 @@ class LDMMessageParser
 {
     private string $message;
     private string $aircraft_config = "";
+    private int $flight_details_line = 0;
 
-    public function __construct($message) {
+    public function __construct($message)
+    {
         $this->message = $message;
     }
 
@@ -26,17 +28,40 @@ class LDMMessageParser
 
         foreach ($lines as $index => $line) {
             $line = trim($line);
+            $line = str_replace(['\x07','',''], '', $line);
+
+            if($index === 1) {
+                $line = str_replace(' ', '', $line);
+            }
 
             if (preg_match('/^(LDM)$/', $line)) {
                 $data['message_type'] = $line;
-            } elseif ($index === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
-                $data['flight_details'] = $this->parseFlightDetails($line);
-            } elseif ($index === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
-                $data['flight_details'] = $this->parseFlightDetails($line);
-            } elseif ($index === 1 && preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
-                $data['flight_details'] = $this->parseFlightDetailsV2($line);
+                $this->flight_details_line = 1;
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
+                if(empty($data['flight_details'])) {
+                    $data['flight_details'] = $this->parseFlightDetails($line);
+                }
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z]{1`,3}\d+\/\d{1,2}\.\w+\.\w+\.\d+\/\d+$/', $line)) {
+                if(empty($data['flight_details'])) {
+                    $data['flight_details'] = $this->parseFlightDetails($line);
+                }
+            } elseif ($this->flight_details_line === 1 && preg_match('/^[A-Z]{1,3}\d+\/\d{1,2}\.\w+\.\d{3}[A-Z]\/[A-Z]\d{3}\.\d+\/\d+$/', $line)) {
+                if(empty($data['flight_details'])) {
+                    $data['flight_details'] = $this->parseFlightDetailsV2($line);
+                }
             } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line,$matches)) {
                 $data['load_details'][] = $this->parseLoadDetails($line);
+                $data['supplementary_info'] = [];
+                foreach($data['load_details'] as $item){
+                    if (array_key_exists('baggage', $item) || array_key_exists('mail', $item) || array_key_exists('cargo', $item)) {
+                        $result = [
+                            'baggage' => ($item['baggage']) ?? '',
+                            'cargo' => ($item['cargo']) ?? '',
+                            'mail' => ($item['mail']) ?? '',
+                        ];
+                        $data['supplementary_info'][] = $result;
+                    }
+                }
             } elseif (Str::startsWith($line, '.PAX/')) {
                 $line   = substr($line, 1);
                 $parts  = explode('.', trim($line));
@@ -49,7 +74,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
                         if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
-                            $data['pax_y'] = $paxCounts[0] ?? '';
+                            $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
                                 preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
@@ -67,7 +92,7 @@ class LDMMessageParser
                                 }
                             }
                         }
-                    }elseif (Str::startsWith($part, 'JMP/')) {
+                    } elseif (Str::startsWith($part, 'JMP/')) {
                         $data['load_details'][$load_details_index]['jump_seat_passenger'] = substr($part, 4); // Extracting number of jump seat passengers
                     } elseif (Str::startsWith($part, 'CRW/')) {
                         $data['load_details'][$load_details_index]['additional_crew'] = substr($part, 4); // Extracting number of additional crew members
@@ -75,7 +100,14 @@ class LDMMessageParser
                         $data['load_details'][$load_details_index]['passenger_available_for_disembarkation'] = substr($part, 4); // Extracting PAD details
                     } elseif (Str::startsWith($part, 'DHC/')) {
                         $data['load_details'][$load_details_index]['deadhead_crew'] = substr($part, 4);
+                    } elseif (preg_match('/^B(\d+)\/(\d+)/', $part,$matches)) {
+                        $data['supplementary_info'][0]['baggage'] = ['pieces'=> $matches[1] , 'weight'=> $matches[2] ];
+                    } elseif (preg_match('/^C(\d+)/', $part,$matches)) {
+                        $data['supplementary_info'][0]['cargo'] = [ 'weight'=> $matches[1] ];
+                    } elseif (preg_match('/^M(\d+)/', $part,$matches)) {
+                        $data['supplementary_info'][0]['mail'] = [ 'weight'=> $matches[1] ];
                     }
+
                 }
             } elseif (preg_match('/^\.H[1-9]/', $line)) {
                 $line   = substr($line, 1);
@@ -89,7 +121,7 @@ class LDMMessageParser
                         $paxCounts = explode('/', substr($part, 4));
                         $data['load_details'][$load_details_index]['pax_by_cabin'] = substr($part, 4);
                         if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
-                            $data['pax_y'] = $paxCounts[0] ?? '';
+                            $data['load_details'][$load_details_index]['pax_y'] = $paxCounts[0] ?? '';
                         }else {
                             if ($this->aircraft_config) {
                                 preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
@@ -117,11 +149,13 @@ class LDMMessageParser
                         $data['load_details'][$load_details_index]['deadhead_crew'] = substr($part, 4);
                     }
                 }
-            } elseif (Str::startsWith($line, 'SI ')) {
+            }
+             elseif (Str::startsWith($line, 'SI ')) {
+                
                 $line = preg_replace('/\s+/', ' ', $line);
                 $result = [];
                 $total = $data['load_details'];
-                foreach ($total as $index1 => $item) {
+                foreach ($total as $item) {
                     if (array_key_exists('total_dead_weight', $item)) {
                         $result[] = [
                             'destination' => $item['destination'],
@@ -129,32 +163,40 @@ class LDMMessageParser
                         ];
                     }
                 }
+
                 $supplementary_info = $this->parseSupplementaryInfo($line,$result);
                 if($supplementary_info){
-                    foreach($result as $index2 => $cc){
+                    foreach($result as $index_cc => $cc){
                         if(isset($cc['destination']) && is_array($supplementary_info) && $cc['destination'] === $supplementary_info['destination']){
-                            $data['supplementary_info'][$index2] = $this->parseSupplementaryInfo($line,$total);
+                            $data['supplementary_info'][$index_cc] = $this->parseSupplementaryInfo($line,$total);
                         }
                     }
+
                 }
-            
-            }elseif (preg_match('/^\.[A-Z]{3}\/(\d+)/', $line,$matches)) {
-                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^\.B(\d+)/', $line,$matches)) {
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^[A-Z]{3} C /', $line)) {
-
-                if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])) {
-                    $line = preg_replace('/\s+/', ' ', $line);
+                if(isset($data['supplementary_info'][0])){
+                    if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
+                        $line = preg_replace('/\s+/', ' ', $line);
+                        $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                    }
+                }else{
                     $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
                 }
             }elseif(preg_match('/[A-Z]{3}\s{1,}BAG\s/', $line)) {
-              
+                if(isset($data['supplementary_info'][0])){
+                    if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
+                        $line = preg_replace('/\s+/', ' ', $line);
+                        $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                    }
+                }else{
+                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                }
+            }elseif(preg_match('/[A-Z]{3}\s{1,}FRE\s{1,}/', $line)) {
                 $line = preg_replace('/\s+/', ' ', $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
-            }elseif(preg_match('/[A-Z]{3}\s{1,}FRE\s{1,}/', $line)) {
-              
-              
+            }elseif(preg_match('/[A-Z]{3}\s{1,}POS\s{1,}/', $line)) {
                 $line = preg_replace('/\s+/', ' ', $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif(preg_match('/[A-Z]{3}\.\d+/', $line)) {
@@ -170,38 +212,53 @@ class LDMMessageParser
                         }
                     }
                 }
-                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$result);            
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$result);
             }
-            elseif (preg_match('/^(?!\.pax).B\/(\d+)/', $line,$matches)) {  
-
-                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
+            elseif (preg_match('/^(?!\.pax).B\/(\d+)/', $line,$matches)) {
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }
-            // elseif (preg_match('/^.C(\d+).M(\d+)/', $line,$matches)) {  
-
-            //     $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
-            // }
             elseif (preg_match('/BAGS\s(\d+)/', $line,$matches)) {
-
-                $baggagePieces = $this->parseSupplementaryInfo($line,$total='');    
+                $baggagePieces = $this->parseSupplementaryInfo($line,$total='');
                 $pieces = $baggagePieces['baggage']['pieces'];
                 if($pieces !=null){
-                     $data['supplementary_info'][0]['baggage']['pieces'] = $pieces ;
+                    $data['supplementary_info'][0]['baggage']['pieces'] = $pieces ;
                 }
             }
-
-            elseif (preg_match('/\.B/', $line,$matches)) {  
-                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');             
+            elseif (preg_match('/\.B/', $line,$matches)) {
+                $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^\d+\s+CGO\s+LDD\s+H\/\d+$/', $line)) {
                 $data['loading_info'] = $this->parseLoadingInfo($line);
             } elseif (preg_match('/^NOTOC:.+$/', $line)) {
                 $data['notoc'] = $this->parseNotoc($line);
             }elseif (preg_match('/FUEL IN TANKS (\d+)/', $line, $matches)) {
                 $data['fuel'] = $matches[1];
+            }elseif (preg_match('/^\.PAX\/(\d+)/', $line)) {
+                $parts = explode('.', $line);
+                foreach ($parts as $part) {
+                    if($part && Str::startsWith($part, 'PAX/') && isset($data['load_details'][0])) {
+                        $paxCounts = explode('/', substr($part, 4));
+                        $data['load_details'][0]['pax_by_cabin'] = substr($part, 4);
+                        if($this->aircraft_config) {
+                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                            $matches = array_map('array_filter', $matches);
+                            $matches = array_map('array_values', $matches);
+                            foreach ($matches as $pax_index => $pax_name) {
+                                foreach($pax_name as $pax_alpha) {
+                                    if(ctype_alpha($pax_alpha)) {
+                                        $paxRelation = $this->pax_relation($pax_alpha);
+                                        if($paxRelation) {
+                                            $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
         return $data;
-
     }
 
     private function parseFlightDetails($line){
@@ -376,7 +433,6 @@ class LDMMessageParser
 
     private function parseLoadDetails($line)
     {
-        
         $data = [
             'destination'           => '',
             'pax_counts'            => [],
@@ -396,21 +452,17 @@ class LDMMessageParser
         $parts = explode('.', $line);
         // dd($parts);
         foreach ($parts as $part) {
-     
-
             if (Str::startsWith($part, '-')) {
                 $data['destination'] = substr($part, 1);
-            } 
-            elseif (Str::startsWith($part, 'B/')) {
+            } elseif (Str::startsWith($part, 'B/')) {
                 $data['baggage']['weight'] = substr($part, 2);
-            }elseif (preg_match('/^B(\d+)\/(\d+)/',$part,$matches)) {
+            } elseif (preg_match('/^B(\d+)\/(\d+)/',$part,$matches)) {
                 $data['baggage']=['pieces'=> $matches[1],'weight'=>$matches[2]];
-            }elseif (preg_match('/^C(\d+)/',$part,$matches)) {
+            } elseif (preg_match('/^C(\d+)/',$part,$matches)) {
                 $data['cargo']=['weight'=> $matches[1]];
-            }elseif (preg_match('/^M(\d+)/',$part,$matches)) {
+            } elseif (preg_match('/^M(\d+)/',$part,$matches)) {
                 $data['mail']=['weight'=> $matches[1]];
-            }
-             elseif (Str::startsWith($part, 'C/')) {
+            } elseif (Str::startsWith($part, 'C/')) {
                 $data['cargo']['weight'] = substr($part, 2);
             } elseif (Str::startsWith($part, 'M/')) {
                 $data['mail']['weight'] = substr($part, 2);
@@ -437,7 +489,6 @@ class LDMMessageParser
                         }
                     }
                 }
-
             } elseif (Str::startsWith($part, 'DHC/')) {
                 $data['deadhead_crew'] = substr($part, 4);
             } elseif (preg_match('/^(\d+)\/(\d+)\/(\d+)(\/\d+)?$/', $part, $matches)) {
@@ -474,10 +525,10 @@ class LDMMessageParser
         return $data;
     }
 
-    private function parseSupplementaryInfo($line,$result){
-
+    private function parseSupplementaryInfo($line,$result)
+    {
         $item = $line;
-      
+     
         $data = [
             'cargo'         => '',
             'mail'          => '',
@@ -488,8 +539,7 @@ class LDMMessageParser
             'destination'   => '',
         ];
 
-        
-        if(preg_match('/\b(CHECKED BAGGAGE|DLW|CARGO|PIECES)\b/i',$item,$matches)){
+        if(preg_match('/\b(CHECKED BAGGAGE|DLW|CARGO|PIECES|LOAD)\b/i',$item,$matches)){
             return true;
         }
         if (preg_match('/SI\s([A-Za-z]+)\s\d+\/\d+/', $item, $matches)) {
@@ -500,9 +550,49 @@ class LDMMessageParser
             return true;
         }
 
-        if(preg_match('/\b[A-Z]{3}/', $item, $matches)  ) { 
-            $data['destination'] = $matches[0];
+        if(preg_match('/SI\s([A-Z]+)\sB\/(\d+)/', $item, $matches)  ) {
+            $data['baggage'] = ['weight'=> $matches[2]];
+            $data['destination'] = $matches[1];
         }
+
+        if(preg_match('/BAGS\s(\d+)\sPCS/', $item, $matches)  ) {
+            $data['baggage'] = ['pieces'=>$matches[1]];
+        }
+
+        if(preg_match('/SI\s([A-Z]+)\sFRE\s(\d+)\sPOS\s(\d+)\sBAG\s(\d+)\sTRA/', $item, $matches)  ) {
+            $data['baggage'] = ['weight'=> $matches[4]];
+            $data['destination'] = $matches[1];
+            $data['cargo'] = ['weight'=> $matches[2]];
+            $data['mail'] = ['weight'=> $matches[3]];
+        }
+        // (\d+)\s{1,}M\s{1,}(\d+)\s{1,}B\s{1,}(\d+)\s{1,}O\s{1,}(\d+)\sT\s{1,}(\d+)
+        if(preg_match('/([A-Z]+)\s{1,}C\s{1,}\s(\d+)\s{1,}M\s{1,}(\d+)\s{1,}B\s{1,}(\d+)\/\s{1,}(\d+)\s{1,}O\s{1,}(\d+)\s{1,}T\s{1,}(\d+)/', $item, $matches)  ) {
+
+            $data['destination'] = $matches[1];
+            $data['baggage'] = ['pieces'=> $matches[4] , 'weight'=> $matches[4]];
+            $data['cargo'] = ['weight'=> $matches[2]];
+            $data['mail'] = ['weight'=> $matches[3]];
+            $data['transit'] = ['weight'=> $matches[7]];
+            $data['eic'] = $matches[6];
+        }
+
+
+        if(preg_match('/SI\s([A-Z]+)\sTRA\s(\d+)\sFRE\s(\d+)\sBAG\s(\d+)/', $item, $matches)  ) {
+            $data['transit'] = ['weight'=> $matches[2]];
+            $data['destination'] = $matches[1];
+            $data['cargo'] = ['weight'=> $matches[3]];
+            $data['baggage'] = ['weight'=> $matches[4]];
+        }
+
+
+        if(preg_match('/([A-Z]+)\sPOS\s(\d+)\sFRE\s(\d+)\sTRA\s(\d+)\sBAG\s(\d+)/', $item, $matches)  ) {
+            $data['destination'] = $matches[1];
+            $data['baggage'] = ['weight'=> $matches[5]];
+            $data['cargo'] = ['weight'=> $matches[3]];
+            $data['mail'] = ['weight'=> $matches[2]];
+            $data['transit'] = ['weight'=> $matches[4]];
+        }
+
 
         if(preg_match('/^\.B(\d+)\/(\d+).C\/(\d+).M\/(\d+)/',$item,$matches)){
        
@@ -512,27 +602,28 @@ class LDMMessageParser
         }
 
         if(preg_match('/^\.C(\d+).M(\d+)/',$item,$matches)){
-        
             $data['cargo'] = ['weight'=> $matches[1]];
             $data['mail'] = ['weight'=> $matches[2]];
         }
-        
-        
+
+
         if(preg_match('/^\.[A-Z]{3}\/(\d+)\/(\d+)\.B(\d+)\/(\d+)/',$item,$matches)){
        
             $data['baggage'] = ['pieces'=> $matches[3],'weight'=> $matches[4]];
         }
-
-      
+        
+        
         if(preg_match('/([A-Z]+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)\s{1,}BAG\s{1,}(\d+)\s{1,}TRA\s{1,}(\d+)/', $item, $matches)  ) { 
+       
             $data['destination'] = $matches[1];
             $data['cargo'] = ['weight'=> $matches[2]];
             $data['mail'] = ['weight'=> $matches[3]];
             $data['baggage'] = ['weight'=> $matches[4]];
             $data['transit'] = ['weight'=> $matches[5]];
         }
-
+        
         if(preg_match('/([A-Z]+)\s{1,}BAG\s{1,}(\d+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)\s{1,}TRA\s{1,}(\d+)/', $item, $matches)  ) { 
+            
             $data['destination'] = $matches[1];
             $data['baggage'] = ['weight'=> $matches[2]];
             $data['cargo'] = ['weight'=> $matches[3]];
@@ -540,7 +631,7 @@ class LDMMessageParser
             $data['transit'] = ['weight'=> $matches[5]];
         }
 
-        if(preg_match('/SI\s{1,}([A-Z]+)\s{1,}BAG\s{1,}(\d+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)/', $item, $matches)  ) {
+        if(preg_match('/SI\s{1,}([A-Z]+)\s{1,}BAG\s{1,}(\d+)\s{1,}FRE\s{1,}(\d+)\s{1,}POS\s{1,}(\d+)/', $item, $matches)  ) { 
             $data['destination'] = $matches[1];
             $data['baggage'] = ['weight'=> $matches[2]];
             $data['cargo'] = ['weight'=> $matches[3]];
@@ -551,7 +642,6 @@ class LDMMessageParser
             $data['baggage'] = ['weight'=> $matches[2]];
             $data['cargo'] = ['weight'=> $matches[4]];
             $data['mail'] = ['weight'=> $matches[3]];
-
         }
 
         if(preg_match('/SI\s([A-Z]+)\sFRE\s(\d+)\sPOS\s(\d+)\sBAG\s(\d+)/', $item, $matches)  ) {
@@ -578,7 +668,6 @@ class LDMMessageParser
         }elseif(preg_match('/\sB\s(\d+)\/(\d+)/', $item, $baggageMatches)){
             $data['baggage'] = ['pieces' => $baggageMatches[1],'weight' => $baggageMatches[2]];
         }
-        
         if (preg_match('/\sC\/(\d+)\/(\d+)/', $item, $cargoMatches)) {
             $data['cargo'] = ['pieces' => $cargoMatches[1], 'weight' => $cargoMatches[2]];
         }elseif((preg_match('/\sC\/(\d+)/', $item, $cargoMatches))){
@@ -596,7 +685,7 @@ class LDMMessageParser
         }elseif((preg_match('/M (\d+)/', $item, $mailMatches))){
             $data['mail'] = ['weight'=>$mailMatches[1]];
         }elseif((preg_match('/M(\d+)/', $item, $mailMatches))){
-                $data['mail'] = ['weight'=>$mailMatches[1]];
+            $data['mail'] = ['weight'=>$mailMatches[1]];
         }
 
 
@@ -636,26 +725,25 @@ class LDMMessageParser
         }
 
         if(preg_match('/SI\s([A-Z]+)\sC\s(\d+)\sM\s(\d+)\sB\s(\d+)\/\s(\d+)\sO\s(\d+)\sT\s(\d+)/',$item,$matches)){
-            $data['destination']    = $matches[1];
-            $data['cargo']          = ['weight' => $matches[2]];
-            $data['baggage']        = ['pieces' => $matches[4], 'weight' => $matches[5]];
-            $data['mail']           = ['weight' => $matches[6]];
-            $data['transit']        = ['weight' => $matches[7]];
+            $data['destination'] = $matches[1];
+            $data['cargo'] = ['weight' => $matches[2]];
+            $data['baggage'] = ['pieces' => $matches[4],'weight' => $matches[5]];
+            $data['mail'] = ['weight' => $matches[6]];
+            $data['transit'] = ['weight' => $matches[7]];
         }
 
         if(preg_match('/.(\d+)bags/', $item, $baggageMatches)){
             foreach($result as $sub){
-                if($sub['destination'] == $data['destination']){
+                if($sub['destination']==$data['destination']){
                     $total_cargo            = $data['cargo']['weight'] ?? '0';
                     $total_baggage_weight   = $sub['total_dead_weight']- $total_cargo;
                     $data['baggage']        = [
-                                                'pieces' => $data['baggage']['pieces'] ?? 0,
-                                                'weight' => $total_baggage_weight
-                                            ];
+                        'pieces' => $data['baggage']['pieces'] ?? 0,
+                        'weight' => $total_baggage_weight
+                    ];
                 }
             }
         }
-      
         return $data;
     }
 
