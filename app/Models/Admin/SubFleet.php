@@ -13,6 +13,7 @@ class SubFleet extends Model
     protected $table="sub_fleets";
 
     protected $fillable = [
+        'airline_id',
         'name',
         'created_by',
         'updated_by',

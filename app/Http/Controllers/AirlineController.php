@@ -25,6 +25,10 @@ class AirlineController extends Controller
 
     public function index(Request $request)
     {
+        // $s = Service::query()
+        //         ->orderBy('id', 'asc')
+        //         ->get();
+        // dd($s);
         if ($request->ajax()) {
             $query = Airline::with('country')
                 ->orderByDesc('picture');

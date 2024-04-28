@@ -111,10 +111,10 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">A/C Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Aircraft</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">SVC Type</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Departure Time
                 </th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Arrival Time
                 </th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
@@ -130,8 +130,7 @@
             <tr>
                 <th nowrap="nowrap" class="px-13">STD
                 </th>
-                <th nowrap="nowrap" class="px-13">PTD
-                </th>
+                <!-- <th nowrap="nowrap" class="px-13">PTD</th> -->
                 <th nowrap="nowrap" class="px-13">ETD
                 </th>
                 <th nowrap="nowrap" class="px-13">ATD
@@ -140,8 +139,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">STA
                 </th>
-                <th nowrap="nowrap" class="px-13">PTA
-                </th>
+                <!-- <th nowrap="nowrap" class="px-13">PTA</th> -->
 
                 <th nowrap="nowrap" class="px-13">ETA
                 </th>
@@ -218,12 +216,12 @@
                 { data: 'aircraft',class:'py-1' },
                 { data: 'svc_type',class:'py-1' },
                 { data: 'std',class: 'text-nowrap py-1' },
-                { data: 'ptd',class: 'text-nowrap py-1' },
+                // { data: 'ptd',class: 'text-nowrap py-1' },
                 { data: 'etd',class: 'text-nowrap py-1' },
                 { data: 'atd',class: 'text-nowrap py-1' },
                 { data: 'abn',class: 'text-nowrap py-1' },
                 { data: 'sta',class: 'text-nowrap py-1' },
-                { data: 'pta',class: 'text-nowrap py-1' },
+                // { data: 'pta',class: 'text-nowrap py-1' },
                 { data: 'eta',class: 'text-nowrap py-1' },
                 { data: 'tdn',class: 'text-nowrap py-1' },
                 { data: 'ata',class: 'text-nowrap py-1' },

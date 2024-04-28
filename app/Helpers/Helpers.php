@@ -3016,3 +3016,18 @@ if (!function_exists('decimalToTime')) {
         }
     }
 
+    if (!function_exists('formatMinutes')) {
+        function formatMinutes($minutes){
+            if ($minutes < 60) {
+                return $minutes . 'm';
+            } else {
+                $hours = floor($minutes / 60);
+                $remainingMinutes = $minutes % 60;
+                if ($remainingMinutes === 0) {
+                    return $hours . 'h';
+                } else {
+                    return $hours . 'h ' . $remainingMinutes . 'm';
+                }
+            }
+        }
+    }

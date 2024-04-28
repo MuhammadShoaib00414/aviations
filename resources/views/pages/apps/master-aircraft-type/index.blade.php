@@ -92,16 +92,16 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="masterAircraftTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="2" class="px-5 align-middle">Name</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                    <th  class="px-1 align-middle">Id</th>
+                    <th  class="px-5 align-middle">Name</th>
+                    <th  class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                    <th  class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <!-- <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th> -->
+                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
-                <tr>
+                <!-- <tr>
                     <th class="px-5 align-middle" nowrap="nowrap">F</th>
                     <th class="px-5 align-middle" nowrap="nowrap">C</th>
                     <th class="px-5 align-middle" nowrap="nowrap">W</th>
@@ -110,7 +110,7 @@
                     <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                </tr>
+                </tr> -->
             </thead>
             <tbody>
             </tbody>
@@ -220,30 +220,30 @@
                     {
                         "data": "icao"
                     },
-                    {
-                        "data": "config_a"
-                    },
-                    {
-                        "data": "config_c"
-                    },
-                    {
-                        "data": "config_w"
-                    },
-                    {
-                        "data": "config_y"
-                    },
-                    {
-                        "data": "min_ccm"
-                    },
-                    {
-                        "data": "policy_ccm"
-                    },
-                    {
-                        "data": "min_fcm"
-                    },
-                    {
-                        "data": "policy_fcm"
-                    },
+                    // {
+                    //     "data": "config_a"
+                    // },
+                    // {
+                    //     "data": "config_c"
+                    // },
+                    // {
+                    //     "data": "config_w"
+                    // },
+                    // {
+                    //     "data": "config_y"
+                    // },
+                    // {
+                    //     "data": "min_ccm"
+                    // },
+                    // {
+                    //     "data": "policy_ccm"
+                    // },
+                    // {
+                    //     "data": "min_fcm"
+                    // },
+                    // {
+                    //     "data": "policy_fcm"
+                    // },
                     {
                         "data": null,
                         "class": "text-nowrap",

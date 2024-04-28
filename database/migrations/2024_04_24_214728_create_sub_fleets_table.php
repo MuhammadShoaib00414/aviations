@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('sub_fleets', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('airline_id')->index();
             $table->string('name')->nullable();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('airline_id')->references('id')->on('airline')->onDelete('cascade');
         });
     }
 
