@@ -294,6 +294,30 @@ class LDMMessageParser
                         }
                     }
                 }
+            }elseif (Str::contains($line,'PAX/')) {
+                $this->addDebugData('22', $index, $line);
+                $parts = explode('.', $line);
+                foreach ($parts as $part) {
+                    if($part && Str::startsWith($part, 'PAX/') && isset($data['load_details'][0])) {
+                        $paxCounts = explode('/', substr($part, 4));
+                        $data['load_details'][0]['pax_by_cabin'] = substr($part, 4);
+                        if($this->aircraft_config) {
+                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                            $matches = array_map('array_filter', $matches);
+                            $matches = array_map('array_values', $matches);
+                            foreach ($matches as $pax_index => $pax_name) {
+                                foreach($pax_name as $pax_alpha) {
+                                    if(ctype_alpha($pax_alpha)) {
+                                        $paxRelation = $this->pax_relation($pax_alpha);
+                                        if($paxRelation) {
+                                            $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
         if($this->debug) {
