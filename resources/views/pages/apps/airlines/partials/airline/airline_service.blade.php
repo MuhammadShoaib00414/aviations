@@ -11,6 +11,7 @@ $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
                 <th class="text-center align-middle py-3 px-0">No</th>
                 <th class="text-center align-middle py-3 px-0">logo</th>
                 <th class="text-center align-middle py-3 px-0">Name</th>
+                <th class="text-center align-middle py-3 px-0">Airport</th>
                 <th class="text-center align-middle py-3 px-0">ICAO</th>
                 <th class="text-center align-middle py-3 px-0">IATA</th>
                 @forelse($services as $service)

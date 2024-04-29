@@ -24,9 +24,9 @@
                     </h3>
 
                     <!--begin::Toolbar-->
-                    <div class="card-toolbar">
+                    {{-- <div class="card-toolbar">
                         <a href="#" class="btn btn-sm btn-light">Report Cecnter</a>
-                    </div>
+                    </div> --}}
                     <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->

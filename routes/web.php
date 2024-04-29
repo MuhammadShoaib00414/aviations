@@ -247,6 +247,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //License-Approval
         Route::view('/Licence-Approval','pages.apps.license-approval.index');
+        //Modules
+        Route::view('/Modules','pages.apps.modules.index');
+        //Department
+        Route::view('/Department','pages.apps.Department.index');
 
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');

@@ -6,7 +6,7 @@
             Add Service
         </button>
     </div>
-    <div class="tab-pane fade show active mb-2 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+    <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="row">
             <div class="col searchCol">
                 <div class="d-flex align-items-center position-relative my-1">

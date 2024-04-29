@@ -22,22 +22,19 @@
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
-                    data-bs-toggle="tab" href="#tabairline" aria-selected="false" role="tab"
-                    tabindex="-1">
+                    data-bs-toggle="tab" href="#tabairline" aria-selected="false" role="tab" tabindex="-1">
                     Airline</button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
-                    data-bs-toggle="tab" href="#tabairport" aria-selected="false" role="tab"
-                    tabindex="-1">
+                    data-bs-toggle="tab" href="#tabairport" aria-selected="false" role="tab" tabindex="-1">
                     Airport</button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
-                    data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab"
-                    tabindex="-1">
+                    data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab" tabindex="-1">
                     Others</button>
             </li>
         </ul>
@@ -57,21 +54,21 @@
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-exit-down fs-2">
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export Report
                 </button>
                 <div id="kt_datatable_export_menu"
-                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -89,8 +86,8 @@
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
                     <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-filter fs-2">
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
@@ -118,10 +115,10 @@
                             <div class="d-flex justify-content-end">
                                 <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
                                     data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                    <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
                                     data-kt-docs-table-filter="filter">Apply</button>
-                                </div>
                             </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -151,7 +148,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -160,7 +158,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -173,7 +171,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -182,7 +181,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -195,7 +194,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -204,7 +204,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -217,7 +217,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -226,7 +227,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -239,7 +240,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -248,7 +250,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -261,7 +263,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -270,7 +273,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -283,7 +286,8 @@
                             <td></td>
                             <td>
                                 <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
+                                    viewBox="0 0 16 16">
                                     <path
                                         d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
                                     </path>
@@ -292,7 +296,7 @@
                             <td>
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-            data-bs-target="#editNewLicense">Edit</button>
+                                        data-bs-target="#editNewLicense">Edit</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -326,14 +330,14 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4" >
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4" >
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Abbr</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
@@ -343,17 +347,21 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Type</label>
                             <div class="input-group">
-                                <select class=" input rounded" >
+                                <select class=" input rounded">
                                     <option value="">Airline</option>
                                     <option value="">Airport</option>
                                     <option value="">Others</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Required for Positions</label>
+                        <div class="col-sm-12 d-flex mt-4 h-40px">
+                            <div class="form-check">
+                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                    type="checkbox" value="" id="defaultCheck2">
+                            </div>
+                            <label class="w-150px text-dark">Required for Positions</label>
                             <div class="input-group">
-                                <select class=" input rounded" >
+                                <select class=" input rounded">
                                     <option value="">Finance | Finance Assistant</option>
                                     <option value="">Finance | Head of Finance</option>
                                     <option value="">HR | Head of HR</option>
@@ -361,10 +369,23 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-sm-12 d-flex mt-4 h-35px">
+                            <div class="form-check">
+                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                    type="checkbox" value="" id="defaultCheck2">
+                            </div>
+                            <label class="w-150px text-dark">Required for Service</label>
+                            <div class="input-group">
+                                <select class=" input rounded">
+                                    <option value="">choose Service</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-175px">Send Notification</label>
-                            <div class="input-group">
-                                <input class="form-check-input border-dark border-opacity-50" type="checkbox" value="" id="defaultCheck1">
+                            <div class="input-group form-check">
+                                <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                     </div>
@@ -390,14 +411,14 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4" >
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4" >
+                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Abbr</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
@@ -407,17 +428,21 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Type</label>
                             <div class="input-group">
-                                <select class=" input rounded" >
+                                <select class=" input rounded">
                                     <option value="">Airline</option>
                                     <option value="">Airport</option>
                                     <option value="">Others</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Required for Positions</label>
+                        <div class="col-sm-12 d-flex mt-4 h-40px">
+                            <div class="form-check">
+                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                    type="checkbox" value="" id="defaultCheck2">
+                            </div>
+                            <label class="w-150px text-dark">Required for Positions</label>
                             <div class="input-group">
-                                <select class=" input rounded" >
+                                <select class=" input rounded">
                                     <option value="">Finance | Finance Assistant</option>
                                     <option value="">Finance | Head of Finance</option>
                                     <option value="">HR | Head of HR</option>
@@ -425,10 +450,23 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="col-sm-12 d-flex mt-4 h-35px">
+                            <div class="form-check">
+                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                    type="checkbox" value="" id="defaultCheck2">
+                            </div>
+                            <label class="w-150px text-dark">Required for Service</label>
+                            <div class="input-group">
+                                <select class=" input rounded">
+                                    <option value="">choose Service</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-175px">Send Notification</label>
-                            <div class="input-group">
-                                <input class="form-check-input border-dark border-opacity-50" type="checkbox" value="" id="defaultCheck1">
+                            <div class="input-group form-check">
+                                <input class="form-check-input border-dark border-opacity-50" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                     </div>

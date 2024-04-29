@@ -696,6 +696,7 @@ td.odd-row {
     font-size: 0.85rem !important;
     text-align: center;
     font-weight: 400 !important;
+    vertical-align: middle;
     border: none !important;
 }
 .form-check-input:checked {
@@ -801,7 +802,7 @@ textarea:valid ~ label {
     transform: translateY(-50%) scale(0.8);
     background-color: #ffffff;
     padding: 0rem;
-    color: #032e66 !important;
+    color: #032e66 ;
 }
 .input-group select.input {
     height: 24px;
@@ -1005,8 +1006,8 @@ input[type="file"]::file-selector-button {
     height: 300px;
 }
 [data-bs-theme="light"] {
-    --bs-scrollbar-color: #032e66 !important;
-    --bs-scrollbar-hover-color: #032e66 !important;
+    --bs-scrollbar-color:#1ae5ef !important;
+    --bs-scrollbar-hover-color:#1ae5ef !important;
 }
 .navfixed {
     height: 40px;
@@ -1100,4 +1101,33 @@ input[type="file"]::file-selector-button {
 }
 .flightwatchTab.active{
     background-color: #cde7ff !important;
+}
+[data-kt-app-layout=dark-sidebar] .app-sidebar {
+    background-color: #2e4362 !important;
+}
+.menu-sub-indention .menu-sub:not([data-popper-placement]) {
+    margin-left: 0rem !important;
+}
+.menu-sub-indention .menu-item .menu-item .menu-link.active {
+    margin-right: 0rem !important;
+}
+[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-link.active {
+    background-color: #7a7ebb9e;
+}
+[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-link .menu-title {
+    color: #ffffff !important;
+}
+[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-sub .menu-item .menu-link .menu-title {
+    color: #d2d3d5 !important;
+    font-size: 0.9rem;
+
+}
+[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-heading {
+    color: #ffff !important;
+}
+:root, [data-bs-theme=light] {
+        --bs-border-radius:0.275rem;
+}
+.table > :not(caption) > * > * {
+    padding: 0.25rem;
 }
