@@ -49,7 +49,7 @@ class LDMMessageParser
         foreach ($lines as $index => $line) {
             $line = trim($line);
             $line = str_replace(['\x07','',''], '', $line);
-           
+
             if($index === 1) {
                 $line = str_replace(' ', '', $line);
             }
@@ -61,10 +61,6 @@ class LDMMessageParser
             } elseif ($this->flight_details_line === 1 && Str::startsWith($line, '.PAX/') === false && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {
                 $this->addDebugData('2', $index, $line);
                 if(empty($data['flight_details'])) {
-                $data['message_type'] = $line;                
-                $this->flight_details_line = 1;
-            } elseif ($this->flight_details_line === 1 && Str::startsWith($line, '.PAX/') === false && preg_match('/^[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+\.[A-Z0-9\/.]+$/', $line)) {           
-                if(empty($data['flight_details'])) {                    
                     $data['flight_details'] = $this->parseFlightDetails($line);
                 }
                 $this->flight_details_line = 0;
@@ -80,8 +76,8 @@ class LDMMessageParser
                     $data['flight_details'] = $this->parseFlightDetailsV2($line);
                 }
                 $this->flight_details_line = 0;
-            } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line,$matches)) {      
-                $this->addDebugData('5', $index, $line);        
+            } elseif (preg_match('/^-[\w]+\.(\d+\/\d+\/\d+\/\d+|(\d+\/\d+))/', $line,$matches)) {
+                $this->addDebugData('5', $index, $line);
                 $data['load_details'][] = $this->parseLoadDetails($line);
                 $data['supplementary_info'] = [];
                 foreach($data['load_details'] as $item){
@@ -94,7 +90,6 @@ class LDMMessageParser
                         $data['supplementary_info'][] = $result;
                     }
                 }
-                $this->flight_details_line = 0;
             } elseif (Str::startsWith($line, '.PAX/')) {
                 $this->addDebugData('6', $index, $line);
                 $line   = substr($line, 1);
@@ -280,7 +275,7 @@ class LDMMessageParser
                 $this->addDebugData('16', $index, $line);
                 $this->flight_details_line = 0;
             } elseif (preg_match('/^(?!\.pax).B\/(\d+)/', $line,$matches)) {
-     
+
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
                 $this->flight_details_line = 0;
             } elseif (preg_match('/BAGS\s(\d+)/', $line,$matches)) {
@@ -296,7 +291,7 @@ class LDMMessageParser
                 $this->addDebugData('18', $index, $line);
                 $this->flight_details_line = 0;
             } elseif (preg_match('/\.B/', $line,$matches)) {
-           
+
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
                 $this->flight_details_line = 0;
             } elseif (preg_match('/^\d+\s+CGO\s+LDD\s+H\/\d+$/', $line)) {
@@ -700,7 +695,7 @@ class LDMMessageParser
 
 
         if(preg_match('/^\.B(\d+)\/(\d+).C\/(\d+).M\/(\d+)/',$item,$matches)){
-            
+
             $data['baggage'] = ['pieces'=> $matches[1],'weight'=> $matches[2]];
             $data['cargo'] = ['weight'=> $matches[3]];
             $data['mail'] = ['weight'=> $matches[4]];
