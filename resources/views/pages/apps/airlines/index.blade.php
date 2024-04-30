@@ -27,6 +27,13 @@
                         aria-selected="false" role="tab" tabindex="-1">
                         Services</button>
                 </li>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                        data-bs-toggle="tab" href="#tabreports"
+                        aria-selected="false" role="tab" tabindex="-1">
+                        Reports</button>
+                </li>
             </ul>
         </div>
 
@@ -34,11 +41,13 @@
             <div class="tab-pane fade show active tableStandard" id="handlingairport" role="tabpanel" aria-labelledby="flightsTab-tab">
                  @include('pages.apps.airlines.partials.handling_airlines')
             </div>
-
-
             <!-- ------------services tab----------- -->
             <div class="tab-pane fade tableStandard" id="tabstaffloc" role="tabpanel" aria-labelledby="flightsTab-tab">
                 @include('pages.apps.airlines.partials.services')
+            </div>
+                        <!-- ------------report tab----------- -->
+            <div class="tab-pane fade tableStandard" id="tabreports" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @include('pages.apps.airlines.partials.reports')
             </div>
         </div>
 @push('script')

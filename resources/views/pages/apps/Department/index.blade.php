@@ -1015,8 +1015,8 @@
                     <tbody>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>
@@ -1031,8 +1031,8 @@
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>Finance Assistant</td>
-                            <td>Finance</td>
+                            <td class="text-start">Finance Assistant</td>
+                            <td class="text-start">Finance</td>
                             <td>CEO</td>
                             <td>CEO</td>
                             <td>EMPTY</td>
@@ -1047,8 +1047,8 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>
@@ -1063,8 +1063,8 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>
@@ -1079,8 +1079,8 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>
@@ -1095,8 +1095,8 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>
@@ -1111,8 +1111,8 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>CEO</td>
-                            <td>Management</td>
+                            <td class="text-start">CEO</td>
+                            <td class="text-start">Management</td>
                             <td>EMPTY</td>
                             <td>Chain</td>
                             <td>EMPTY</td>

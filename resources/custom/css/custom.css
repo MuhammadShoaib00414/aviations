@@ -695,7 +695,7 @@ td.odd-row {
 .airlineDetailsTable td {
     font-size: 0.85rem !important;
     text-align: center;
-    font-weight: 400 !important;
+    font-weight: 400;
     vertical-align: middle;
     border: none !important;
 }
