@@ -10,7 +10,7 @@ class LDMMessageParser
     private string $message;
     private string $aircraft_config = "";
     private int $flight_details_line = 0;
-    private bool $debug = false;
+    private bool $debug = true;
     private array $debug_data = [];
 
     public function __construct($message)
@@ -202,12 +202,12 @@ class LDMMessageParser
                     }
 
                 }
-      
+
             }elseif (preg_match('/^\.B[1-9]/', $line,$matches)) {
                 $this->addDebugData('9', $index, $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^[A-Z]{3} C /', $line)) {
-              
+
                 $this->addDebugData('10', $index, $line);
                 // if(isset($data['supplementary_info'][0])){
                 //     if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
@@ -267,6 +267,30 @@ class LDMMessageParser
             }elseif (preg_match('/\.B/', $line,$matches)) {
                 $this->addDebugData('17', $index, $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
+
+                $parts = explode('.', $line);
+                foreach ($parts as $part) {
+                    if($part && Str::startsWith($part, 'PAX/') && isset($data['load_details'][0])) {
+                        $paxCounts = explode('/', substr($part, 4));
+                        $data['load_details'][0]['pax_by_cabin'] = substr($part, 4);
+                        if($this->aircraft_config) {
+                            preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                            $matches = array_map('array_filter', $matches);
+                            $matches = array_map('array_values', $matches);
+                            foreach ($matches as $pax_index => $pax_name) {
+                                foreach($pax_name as $pax_alpha) {
+                                    if(ctype_alpha($pax_alpha)) {
+                                        $paxRelation = $this->pax_relation($pax_alpha);
+                                        if($paxRelation) {
+                                            $data['load_details'][0][$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
             } elseif (preg_match('/^\d+\s+CGO\s+LDD\s+H\/\d+$/', $line)) {
                 $this->addDebugData('18', $index, $line);
                 $data['loading_info'] = $this->parseLoadingInfo($line);
@@ -575,7 +599,7 @@ class LDMMessageParser
     private function parseSupplementaryInfo($line,$result)
     {
         $item = $line;
-      
+
         $data = [
             'cargo'         => '',
             'mail'          => '',
