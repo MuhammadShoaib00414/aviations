@@ -924,3 +924,27 @@ Route::get('/radar', function() {
 
 
 
+
+Route::get('test_flight',function(){
+    
+    $flight = Flight::where(function($query) {
+        $query->whereNotNull('scheduled_arrival_time')
+        ->whereNotNull('scheduled_departure_time')
+        ->whereNotNull('etd')
+        ->whereNull('eta');
+        
+    })
+    ->first();
+
+        if(isset($flight)){
+        $std = Carbon::parse($flight->scheduled_departure_time);
+        $sta = Carbon::parse($flight->scheduled_arrival_time);
+        $etd = Carbon::parse($flight->etd);
+        $hours_diff = $std->diffInHours($sta);
+        $minutes_diff = $hours_diff * 60;
+        $eta = $etd->copy()->addMinutes($minutes_diff);
+        $flight->eta = $eta;
+        $flight->save();
+        Log::info('ETA add for flight# '.$flight->id);
+        }
+});
