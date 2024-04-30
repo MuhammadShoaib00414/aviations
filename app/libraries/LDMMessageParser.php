@@ -202,29 +202,35 @@ class LDMMessageParser
                     }
 
                 }
+      
             }elseif (preg_match('/^\.B[1-9]/', $line,$matches)) {
                 $this->addDebugData('9', $index, $line);
                 $data['supplementary_info'][] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/^[A-Z]{3} C /', $line)) {
+              
                 $this->addDebugData('10', $index, $line);
-                if(isset($data['supplementary_info'][0])){
-                    if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
-                        $line = preg_replace('/\s+/', ' ', $line);
-                        $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
-                    }
-                }else{
-                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
-                }
+                // if(isset($data['supplementary_info'][0])){
+                //     if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
+                //         $line = preg_replace('/\s+/', ' ', $line);
+                //         $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                //     }
+                // }else{
+                //     $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                // }
+                                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
             }elseif (preg_match('/[A-Z]{3}\s{1,}BAG\s/', $line)) {
                 $this->addDebugData('11', $index, $line);
-                if(isset($data['supplementary_info'][0])){
-                    if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
-                        $line = preg_replace('/\s+/', ' ', $line);
-                        $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
-                    }
-                }else{
-                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
-                }
+                // if(isset($data['supplementary_info'][0])){
+                //     if (!array_key_exists('pieces', $data['supplementary_info'][0]['baggage'])){
+                //         dd($line);
+                //         $line = preg_replace('/\s+/', ' ', $line);
+                //         $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+
+                //     }
+                // }else{
+                //     $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
+                // }
+                                    $data['supplementary_info'][0] = $this->parseSupplementaryInfo($line,$total='');
             }elseif(preg_match('/[A-Z]{3}\s{1,}FRE\s{1,}/', $line)) {
                 $this->addDebugData('12', $index, $line);
                 $line = preg_replace('/\s+/', ' ', $line);
@@ -569,6 +575,7 @@ class LDMMessageParser
     private function parseSupplementaryInfo($line,$result)
     {
         $item = $line;
+      
         $data = [
             'cargo'         => '',
             'mail'          => '',
@@ -782,6 +789,8 @@ class LDMMessageParser
                 }
             }
         }
+        // dd($item);
+        // dd($data);
         return $data;
     }
 
