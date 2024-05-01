@@ -1,0 +1,127 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\DataTables\AircraftDataTable;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\MasterAircraftType;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use Yajra\DataTables\Facades\DataTables;
+
+class MasterAircraftTypeController extends Controller
+{
+  	public function index(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $data = MasterAircraftType::orderBy('id')->get();
+            return DataTables::of($data)
+                
+                ->make(true);
+        }
+
+        return view('pages.apps.master-aircraft-type.index');
+    }
+
+    public function save(Request $request)
+    {
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string',
+                'iata' => 'required|string',
+                'icao' => 'required|string',
+                'f' => 'nullable|integer',
+                'c' => 'nullable|integer',
+                'w' => 'nullable|integer',
+                'y' => 'nullable|integer',
+                'fcmMin' => 'nullable|string',
+                'fcmPolicy' => 'nullable|string',
+                'ccmMin' => 'nullable|string',
+                'ccmPolicy' => 'nullable|string',
+            ]);
+
+            $masterAircraftType = new MasterAircraftType();
+            $masterAircraftType->name = $validatedData['name'];
+            $masterAircraftType->iata = $validatedData['iata'];
+            $masterAircraftType->icao = $validatedData['icao'];
+            $masterAircraftType->config_a = $validatedData['f'];
+            $masterAircraftType->config_c = $validatedData['c'];
+            $masterAircraftType->config_w = $validatedData['w'];
+            $masterAircraftType->config_y = $validatedData['y'];
+            $masterAircraftType->min_fcm = $validatedData['fcmMin'];
+            $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
+            $masterAircraftType->min_ccm = $validatedData['ccmMin'];
+            $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
+
+            $masterAircraftType->save();
+
+            return response()->json(['message' => 'Master aircraft type saved successfully'], 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Internal server error'], 500);
+        }
+    }
+
+    public function edit($id)
+    {
+        try {
+            $masterAircrafttype = MasterAircraftType::findOrFail($id);
+            return response()->json($masterAircrafttype);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Master aircraft not found'], 404);
+        }
+    }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string',
+                'iata' => 'required|string',
+                'icao' => 'required|string',
+                'f' => 'nullable|integer',
+                'c' => 'nullable|integer',
+                'w' => 'nullable|integer',
+                'y' => 'nullable|integer',
+                'fcmMin' => 'nullable|string',
+                'fcmPolicy' => 'nullable|string',
+                'ccmMin' => 'nullable|string',
+                'ccmPolicy' => 'nullable|string',
+            ]);
+
+            $masterAircraftType = MasterAircraftType::findOrFail($id);
+
+            $masterAircraftType->name = $validatedData['name'];
+            $masterAircraftType->iata = $validatedData['iata'];
+            $masterAircraftType->icao = $validatedData['icao'];
+            $masterAircraftType->config_a = $validatedData['f'];
+            $masterAircraftType->config_c = $validatedData['c'];
+            $masterAircraftType->config_w = $validatedData['w'];
+            $masterAircraftType->config_y = $validatedData['y'];
+            $masterAircraftType->min_fcm = $validatedData['fcmMin'];
+            $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
+            $masterAircraftType->min_ccm = $validatedData['ccmMin'];
+            $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
+
+            $masterAircraftType->save();
+
+            return response()->json(['message' => 'Master Aircraft type updated successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Internal server error'], 500);
+        }
+    }
+
+
+    public function delete(Request $request, $id)
+    {
+        try {
+            $aircraftType = MasterAircraftType::findOrFail($id);
+            $aircraftType->delete();
+            return response()->json(['message' => 'Master Aircraft type deleted successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to delete aircraft type'], 500);
+        }
+    }
+}

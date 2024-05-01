@@ -1,10 +1,11 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="showService"
-            onclick="window.location.href='/pages/apps/airlines/partials/addService'">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Service
-        </button>
+        <a href="{{route('admin.services.create')}}">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" >
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add Service
+            </button>
+        </a>
     </div>
     <div class="tab-pane fade show active mb-2 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="row">

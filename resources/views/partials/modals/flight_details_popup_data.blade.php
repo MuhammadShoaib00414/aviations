@@ -584,6 +584,7 @@
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
                                         @endif
+                                    
                                         @php
                                         $total_value = 0;
                                             if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {

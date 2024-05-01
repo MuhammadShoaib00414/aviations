@@ -390,7 +390,5 @@
             });
         },
     });
-}
-
 </script>
-@endpush --}}
+@endpush 

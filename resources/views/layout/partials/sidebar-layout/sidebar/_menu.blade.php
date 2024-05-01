@@ -72,14 +72,25 @@
                             <span class="menu-title">Aircraft</span>
                         </a>
                     </div>
+                    
                     <div class="menu-item">
-                        <a class="menu-link" href="{{ url('/aircraft-type') }}">
+                        <a class="menu-link" href="{{ route('admin.master-aircraft-type.index') }}">
+                            <span class="menu-bullet">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Master Aircraft Type</span>
+                        </a>
+                    </div>
+
+                    <div class="menu-item">
+                        <a class="menu-link" href="{{ route('admin.aircraft-type.index') }}">
                             <span class="menu-bullet">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Aircraft Type</span>
                         </a>
                     </div>
+
                     <div class="menu-item">
                         <a class="menu-link" href="{{ url('/aircraft_registration') }}">
                             <span class="menu-bullet">
