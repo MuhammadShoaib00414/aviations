@@ -1173,7 +1173,7 @@ if (!function_exists('decimalToTime')) {
                 ]);
             }
 
-            if($eta && $flight && Carbon::parse($eta)->greaterThan(Carbon::now())) {
+            /*if($eta && $flight && Carbon::parse($eta)->greaterThan(Carbon::now())) {
                 MessagesLog::insert([
                     'flight_id'         => $flight->id,
                     'flight_info'       => $flight_info_new,
@@ -1188,7 +1188,7 @@ if (!function_exists('decimalToTime')) {
                 Flight::where('id', $flight->id)->update([
                     'eta' => null
                 ]);
-            }
+            }*/
 
             $attribute_message  = [
                 'flight_id'         => $flight->id,
@@ -2928,5 +2928,21 @@ if (!function_exists('decimalToTime')) {
             $datetime = Carbon::parse($datetime, $provided_timezone);
             $datetime->setTimezone('UTC');
             return $datetime->toDateTimeString();
+        }
+    }
+
+    if (!function_exists('formatMinutes')) {
+        function formatMinutes($minutes){
+            if ($minutes < 60) {
+                return $minutes . 'm';
+            } else {
+                $hours = floor($minutes / 60);
+                $remainingMinutes = $minutes % 60;
+                if ($remainingMinutes === 0) {
+                    return $hours . 'h';
+                } else {
+                    return $hours . 'h ' . $remainingMinutes . 'm';
+                }
+            }
         }
     }

@@ -27,10 +27,13 @@ class UpdateFlightNumbers extends Command
      */
     public function handle()
     {
-        $flightNumbers = FlightNumber::whereNull('airline_id')
-                        ->orWhereNull('departure_airport_id')
-                        ->orWhereNull('arrival_airport_id')
+        $flightNumbers = FlightNumber::whereNotNull('airline_id')
+                        ->where(function($query) {
+                            $query->whereNull('departure_airport_id')
+                                ->orWhereNull('arrival_airport_id');
+                        })
                         ->get();
+
         if (isset($flightNumbers) && count($flightNumbers) > 0) {
             foreach ($flightNumbers as $flightNumber) {
                 $flight = Flight::where('master_id',$flightNumber->id)
@@ -42,9 +45,9 @@ class UpdateFlightNumbers extends Command
 
                 if (!empty($flight)) {
                     $update_data = [];
-                    if (empty($flightNumber->airline_id)) {
+                    /*if (empty($flightNumber->airline_id)) {
                         $update_data['airline_id']  =   $flight->airline_id??null;
-                    }
+                    }*/
                     if (empty($flightNumber->departure_airport_id)) {
                         $update_data['departure_airport_id']  =   $flight->departure_airport_id??null;
                     }
