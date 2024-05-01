@@ -96,6 +96,8 @@ class Flight extends Model
         'eet',
         'remark',
         'gate',
+        'gate_dep',
+        'hex',
         'pos',
         'ckin_desk_no',
         'ckin_secured',

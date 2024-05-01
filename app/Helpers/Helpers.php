@@ -12,6 +12,7 @@ use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Messages;
 use App\Models\AircraftRegistrationPrefix;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\Models\Admin\FlightDelays;
 use Illuminate\Support\Facades\DB;
@@ -1994,6 +1995,7 @@ if (!function_exists('decimalToTime')) {
                     $client_response    = $client->get("https://www.flightradar24.com/data/flights/".$flight,$headers);
                     $htmlContent        = $client_response->getBody()->getContents();
                     $crawler            = new Crawler($htmlContent);
+                    $flight_id_hex      = $crawler->filter('[data-flight]')->attr('data-flight');
                     $table              = $crawler->filter('#tbl-datatable');
                     $data = [];
                     if ($table->count() > 0) {
@@ -2159,6 +2161,32 @@ if (!function_exists('decimalToTime')) {
                             $flight_q->update($update_data);
                             Log::info('getFlightData called #'.$flight_q->id);
                             $flight_q->update(['scrapper_failed' => 2]);
+
+                            if($flight_id_hex) {
+                                $flightRadarUrl = 'https://data-live.flightradar24.com/clickhandler/?version=1.5&flight='.$flight_id_hex;
+                                $response       = Http::get($flightRadarUrl);
+                                if($response->successful()) {
+                                    $response_object = $response->object();
+                                    $new_callsign = $response_object->identification->callsign ?? "";
+                                    $new_gate1 = $response_object->airport->origin->info->gate ?? "";
+                                    $new_gate2 = $response_object->airport->destination->info->gate ?? "";
+                                    $new_hex = $response_object->aircraft->hex ?? "";
+
+                                    if($new_callsign) {
+                                        $flight_q->update(['call_sign' => $new_callsign]);
+                                    }
+                                    if($new_gate1) {
+                                        $flight_q->update(['gate' => $new_gate1]);
+                                    }
+                                    if($new_gate2) {
+                                        $flight_q->update(['gate_dep' => $new_gate2]);
+                                    }
+                                    if($new_hex) {
+                                        $flight_q->update(['hex' => $new_hex]);
+                                    }
+                                }
+                            }
+
                         }else{
                             $flight_q->update(['scrapper_failed' => 1]);
                         }
