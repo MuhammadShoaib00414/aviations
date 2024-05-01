@@ -1002,15 +1002,15 @@ if (!function_exists('decimalToTime')) {
             $baggage_pieces             = $parsedMessage['baggage_count'] ?? null;
             $flight_code                = $parsedMessage['flight_code'] ?? null;
 
-            $departure_date = dateFlight($estimated_departure_day);
-            $arrival_date   = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day) : null;
-            $etd            = !is_null($estimated_departure) ? dateTimeFlight($estimated_departure_day, $estimated_departure) : null;
-            $atd            = !is_null($actual_departure) ? dateTimeFlight($actual_departure_day, $actual_departure) : null;
-            $abn            = !is_null($actual_departure) ? dateTimeFlight($actual_take_off_time_day, $actual_take_off_time) : null;
-            $etot           = !is_null($actual_departure) ? dateTimeFlight($estimated_take_off_time_day, $estimated_take_off_time) : null;
-            $eta            = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival) : null;
-            $tdn            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_touchdown) : null;
-            $ata            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_onblock) : null;
+            $departure_date = dateFlight($estimated_departure_day, $flightDate);
+            $arrival_date   = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day, $flightDate) : null;
+            $etd            = !is_null($estimated_departure) ? dateTimeFlight($estimated_departure_day, $estimated_departure, $flightDate) : null;
+            $atd            = !is_null($actual_departure) ? dateTimeFlight($actual_departure_day, $actual_departure, $flightDate) : null;
+            $abn            = !is_null($actual_departure) ? dateTimeFlight($actual_take_off_time_day, $actual_take_off_time, $flightDate) : null;
+            $etot           = !is_null($actual_departure) ? dateTimeFlight($estimated_take_off_time_day, $estimated_take_off_time, $flightDate) : null;
+            $eta            = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival, $flightDate) : null;
+            $tdn            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_touchdown, $flightDate) : null;
+            $ata            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_onblock, $flightDate) : null;
             $is_arrival     = 0;
 
             if(isset($parsedMessage['arrival_touchdown']) and !empty($parsedMessage['arrival_touchdown'])) {
@@ -1570,33 +1570,42 @@ if (!function_exists('decimalToTime')) {
     }
 
     if (!function_exists('dateTimeFlight')) {
-        function dateTimeFlight($estimated_departure_day, $estimated_departure_time)
+        function dateTimeFlight($estimated_departure_day, $estimated_departure_time, $flightDate = null)
         {
             if($estimated_departure_day == null || $estimated_departure_time == null)
                 return null;
-            // Get the current month and year
-            $currentMonth = now()->format('m');
-            $currentYear = now()->format('Y');
 
-            // Combine day, month, year, and time components
+            // Check if $flightDate is a valid date
+            if ($flightDate && ($timestamp = strtotime($flightDate)) !== false) {
+                $currentMonth = date('m', $timestamp);
+                $currentYear = date('Y', $timestamp);
+            } else {
+                // Get the current month and year
+                $currentMonth = now()->format('m');
+                $currentYear = now()->format('Y');
+            }
+
             $datetimeString = "$currentYear-$currentMonth-$estimated_departure_day $estimated_departure_time";
-
-            // Create a Carbon instance from the combined string
             $carbonDateTime = Carbon::createFromFormat('Y-m-d Hi', $datetimeString);
-
-            // Format the Carbon instance to "yyyy-MM-dd HH:mm:ss"
             return $carbonDateTime->format('Y-m-d H:i:s');
         }
     }
 
     if (!function_exists('dateFlight')) {
-        function dateFlight($estimated_departure_day)
+        function dateFlight($estimated_departure_day, $flightDate = null)
         {
             if($estimated_departure_day == null)
                 return null;
-            // Get the current month and year
-            $currentMonth = now()->format('m');
-            $currentYear = now()->format('Y');
+
+            // Check if $flightDate is a valid date
+            if ($flightDate && ($timestamp = strtotime($flightDate)) !== false) {
+                $currentMonth = date('m', $timestamp);
+                $currentYear = date('Y', $timestamp);
+            } else {
+                // Get the current month and year
+                $currentMonth = now()->format('m');
+                $currentYear = now()->format('Y');
+            }
 
             // Combine day, month, year, and time components
             $datetimeString = "$currentYear-$currentMonth-$estimated_departure_day";
@@ -2686,7 +2695,7 @@ if (!function_exists('decimalToTime')) {
                                     && !array_key_exists($flights[$j]->id,$records)
                                 )
                             ) {
-                        
+
                                 // $sat = Carbon::parse($p->scheduled_arrival_time);
                                 // $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
                                 // $timeDifference = $sdt->diffInMinutes($sat);
@@ -2694,8 +2703,8 @@ if (!function_exists('decimalToTime')) {
                                 //     $sdt->addMinutes(6);
                                 //     $flights[$j]->scheduled_departure_time = $sdt;
                                 // }
-                            
-                        
+
+
                                 $records[$flights[$j]->id]  =   $flights[$j];
 
                                 $flights[$j]->row   =   $row;
@@ -2783,7 +2792,7 @@ if (!function_exists('decimalToTime')) {
                                             'row'       =>  $row,
                                             'column'    =>  $col,
                                         ]);
-                                    
+
                                     $row1 = $row2;
                                     $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
                                         ->whereDate('flight_date', '=', $date)
