@@ -2531,8 +2531,10 @@ if (!function_exists('decimalToTime')) {
                     )
                         ->where('airline_id' , $airline->airline_id)
                         ->where('status' , 'Active')
-                        ->whereBetween('flight_datetime', [$date.' 00:00:00', $date.' 23:59:59'])
-                        ->orWhereBetween('scheduled_arrival_time',[$date.' 00:00:00', $date.' 23:59:59'])
+                        ->where(function ($query) use ($date) {
+                            $query->whereBetween('flight_datetime', [$date . ' 00:00:00', $date . ' 23:59:59'])
+                                ->orWhereBetween('scheduled_arrival_time', [$date . ' 00:00:00', $date . ' 23:59:59']);
+                        })
                         ->orderBy('scheduled_departure_time', 'ASC')
                         ->orderBy('flight_info', 'ASC')
                         ->get();

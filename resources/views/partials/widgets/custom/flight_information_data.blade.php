@@ -141,6 +141,8 @@
                             @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
                                 <option value="{{ $flight_details['aircraftType']['id'] }}">
                                     {{ $flight_details['aircraftType']['icao'] }}</option>
+                            @else
+                            <option disabled selected>Select A/C Type</option>
                             @endif
                             @foreach ($aircraftTypes as $aircraftType)
                                 <option value="{{ $aircraftType->id }}">
@@ -778,9 +780,20 @@
                             <th class="w-65px"></th>
                             <th colspan="1"
                                 class="fw-semibold table-heading-conf text-center text-nowrap px-3">
-                                {{ $flight_details['aircraft']['aircraftType']['icao'] }}</th>
+                                @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
+                                {{ $flight_details['aircraftType']['icao'] }}
+                                @else
+                                {{ $flight_details['aircraft']['aircraftType']['icao'] }}
+                                @endif
+                            </th>
                             <th colspan="1" class="fw-semibold table-heading-conf text-center px-4">
-                                {{ $flight_details['aircraft']['aircraftType']['iata'] }}</th>
+                                @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
+                                {{ $flight_details['aircraftType']['iata'] }}
+                                @else
+                                {{ $flight_details['aircraft']['aircraftType']['iata'] }}
+                                @endif
+                                {{-- {{ $flight_details['aircraft']['aircraftType']['iata'] }} --}}
+                            </th>
                             <th colspan="1"
                                 class=" fw-semibold table-heading-conf text-center text-nowrap">
                                 {{$flight_details['airline']['iata']}}-
@@ -797,6 +810,7 @@
                             <td colspan="5">Config</td>
                         </tr>
                         <tr class="fs-8 fw-normal text-center">
+
                             <td class="border-0"></td>
                             @if($flight_details['flight']['capacity_f'] != null  )
                             <td class="border-0">F</td>
@@ -967,6 +981,38 @@
                             </tr>
                             <tr class="fs-8 fw-normal text-center">
                                 <td class="border-0"></td>
+                                @if($flight_details['flight']['capacity_f'] != null  )
+                                <td class="border-0">F</td>
+                                @else
+                                <td class="border-0"></td>
+                                @endif
+
+                                @if($flight_details['flight']['capacity_j'] != null)
+                                <td class="border-0">J</td>
+                                @elseif($flight_details['flight']['capacity_c'] != null)
+                                <td class="border-0">C</td>
+                                @else
+                                <td class="border-0"></td>
+                                @endif
+
+                                @if($flight_details['flight']['capacity_s'] != null)
+                                <td class="border-0">S</td>
+                                @elseif($flight_details['flight']['capacity_w'] != null)
+                                <td class="border-0">W</td>
+                                @else
+                                <td class="border-0"></td>
+                                @endif
+
+                                @if($flight_details['flight']['capacity_m'] != null)
+                                <td class="border-0">M</td>
+                                @elseif($flight_details['flight']['capacity_y'] != null)
+                                <td class="border-0">Y</td>
+                                @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0">Y</td>
+                                @else
+                                <td class="border-0"></td>
+                                @endif
+{{--
                                 <td class="border-0">F</td>
                                 @if($flight_details['flight']['capacity_j'] == null)
                                 <td class="border-0">C</td>
@@ -1250,7 +1296,7 @@
                                 <th></th>
                             </tr>
                             <tr class="fs-8 fw-normal text-center">
-                                <td class="border-0"></td>
+                        {{--
                         <td class="border-0">F</td>
                         @if($flight_details['flight']['capacity_j'] == null)
                         <td class="border-0">C</td>
@@ -2243,8 +2289,8 @@
                             @elseif($flight_details['airline']['flag_mvt_ldm'] == 1)
                             <td class="border-0">Y</td>
                             @else
-                            <td class="border-0">M</td>
-                        @endif
+                            <td class="border-0"></td>
+                            @endif
 
                         <td class="border-0">INF</td>
                     </tr>
@@ -2852,14 +2898,13 @@
                         @else
                         @if($total_value == 0 AND $total_value_inf == 0)
                         @else
-                        PAX &nbsp; &nbsp;:
-                            @if($total_value > 0)
-                                {{$total_value}}
-                            @endif
-                            @if($total_value_inf > 0)
-                                + {{$total_value_inf}} INF
-                            @else
-                                0 INF
+                            PAX &nbsp; &nbsp;:
+                                    {{$total_value}}
+                                @if($total_value_inf > 0)
+                                    + {{$total_value_inf}} INF
+                                @else
+                                   + 0 INF
+                                @endif
                             @endif
                         @endif
                     </td>
@@ -3565,7 +3610,7 @@
         </div>
         <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
             <div class="col d-flex justify-content-end align-items-end pe-0">
-                <button data-bs-toggle="modal" data-bs-target="#removeFlightModal"
+                <button id="removeFlightBtn"
                     class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove
                     Flight</button>
                 <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal"
@@ -4994,6 +5039,7 @@
     </div>
 </div>
 <!-- Add Aircraft Type Modal End -->
+
 <!--  Remove Flight Modal Begin -->
 <div class="modal fade" id="removeFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -5037,6 +5083,7 @@
     </div>
 </div>
 <!--  Remove Flight Modal End -->
+
 <!-- Cancel Flight modal -->
 <div class="modal fade" id="cancelFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -5610,6 +5657,10 @@
                 }
             });
 
+            $(document).on('click',"#removeFlightBtn",function(){
+                $("#removeFlightModal").modal("show");
+            })
+
             $('#removeFlight').on('click', function() {
                 var removal_reason = $('#removal_reason').val() ?? '';
                 var flight_id = $('#flight_id').val() ?? '';
@@ -5622,6 +5673,7 @@
                             'flight_datetime': date,
                             'flight_id': flight_id,
                             'removal_reason': removal_reason,
+                            'updated_by_id': "{{\Auth::user()->id??0}}"
                         },
                         success: function(data) {
                             if (data.status == false) {
@@ -5632,6 +5684,8 @@
                                 }
                             } else {
                                 // $("#add_flight_no_form")[0].reset();
+                                $("#removeFlightModal").modal("hide");
+                                $('#removal_reason').val("");
                                 customMethod(date)
                                 my_method(date)
                                 toastr.success("Success", data.message, MESSAGE_SUCCESS);

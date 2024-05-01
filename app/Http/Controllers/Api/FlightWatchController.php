@@ -129,6 +129,7 @@ class FlightWatchController extends Controller
                                     $query->where('scheduled_arrival_time', '>=', $startDate)
                                         ->where('scheduled_departure_time', '<=', $endDate);
                                 });
+                                // ->whereHas('flight');
         if ($airport_id) {
             $flightSchedules    = $flightSchedules->where(function ($query) use ($airport_id) {
                 $query->whereIn('departure_airport_id', $airport_id)->orWhereIn('arrival_airport_id', $airport_id);
@@ -140,6 +141,13 @@ class FlightWatchController extends Controller
                                 ->orderBy('row', 'ASC')
                                 ->orderBy('column', 'ASC')
                                 ->get();
+        // foreach ($flightSchedules as $schedule) {
+        //     if (empty($schedule->flight)) {
+        //     echo $schedule->id;
+        //     echo "<br>";
+        //     }
+        // }
+        // die();
 
         foreach ($flightSchedules as $schedule) {
 
@@ -1405,15 +1413,17 @@ class FlightWatchController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
+            $flight = Flight::select('flight_datetime')->where('id',$request->flight_id)->first();
+
             $result = Flight::where('id',$request->flight_id)->update([
                 'removal_reason'            =>  $request->removal_reason,
                 'status'                    =>  'Removed',
                 'updated_by_id'             =>  $request->updated_by_id??0,
             ]);
-            if ($result) {
-                FlightSequences::where('flight_id',$request->flight_id)->delete();
-            }
-            flightSequenceStore($request->flight_datetime);
+            
+            FlightSequences::where('flight_id',$request->flight_id)->delete();
+            
+            flightSequenceStore($flight->flight_datetime);
             $reply      =   1;
             $msg        =   "Flight removed successfully";
         } catch (\Exception $e) {
