@@ -2,6 +2,7 @@
     @section('title')
         Flight Watch
     @endsection
+    
     @section('breadcrumbs')
         {{ Breadcrumbs::render('flight-watch') }}
     @endsection
