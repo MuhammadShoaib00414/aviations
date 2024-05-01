@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\AircraftController;
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
 use App\Http\Controllers\Apps\PermissionManagementController;
@@ -157,9 +158,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
         Route::delete('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'destroy'])->name('emailNotificationGroups.destroy');
 
-        Route::get('/pages/apps/airlines/partials/addService', function () {
-            return view('pages.apps.airlines.partials.addService');
-        });
+        
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
         });
@@ -173,22 +172,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected');
 
         //Service-Crud Operation
-        Route::resource('/admin/services', ServiceController::class);
-        Route::post('admin/airline/service/add', [ServiceController::class, 'create'])->name('airline-service.create');
+        // Route::get('/pages/apps/airlines/partials/addService', function () {
+        //     return view('pages.apps.airlines.partials.addService');
+        // });
+        // Route::resource('/admin/services', ServiceController::class);
+        Route::get('/admin/services', [ServiceController::class,'index'])->name('services.index');
+        Route::get('/admin/services/create', [ServiceController::class,'create'])->name('services.create');
+        Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
+        Route::get('/admin/services/edit/{id}', [ServiceController::class,'edit'])->name('services.edit');
         Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete');
         Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit');
 
         //SLA-Crud Operation
         Route::post('/admin/airline/update/{id}', [SlaController::class, 'update'])->name('airline.update');
-        Route::post('/admin/airline/add-sla', [SlaController::class, 'add'])->name('airline.add');
+        Route::post('/admin/airline/add-sla', [SlaController::class, 'add'])->name('airline.addSla');
         Route::get('/admin/airline/get-services', [SlaController::class, 'getServices'])->name('airline.getServices');
-        Route::get('/admin/airline/show-sla', [SlaController::class, 'show'])->name('airline.show');
+        Route::get('/admin/airline/show-sla', [SlaController::class, 'show'])->name('airline.showSla');
         Route::get('/admin/airline/fetch-sla-data', [SlaController::class, 'fetch'])->name('airline.fetch');
         Route::delete('/admin/airline/delete-sla/{id}', [SlaController::class, 'delete'])->name('airline.delete');
         Route::match(['get', 'post'], '/admin/airline/edit-sla/{id}', [SlaController::class, 'editSla'])->name('airline.edit-sla');
 
-        Route::resource('/admin/aircraft', AircraftController::class);
-        Route::resource('/admin/aircraft-type', AircraftTypeController::class);
+        // Route::resource('/admin/aircraft', AircraftController::class);
+        // Route::resource('/admin/aircraft-type', AircraftTypeController::class);
 //
         //library-crud
         //library-crud
@@ -228,12 +233,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/read-and-sign-filter',[LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
 
 
-        //Aircraft-type
-        Route::get('/aircraft-type', [AircraftController::class, 'view_aircraft_type'])->name('aircraft_types');
-        Route::delete('/aircraft-type/delete/{id}', [AircraftController::class, 'deleteAircraftType'])->name('deleteAircraftType');
-        Route::get('/aircraft-type/edit/{id}', [AircraftController::class, 'Aircrafttype_edit']);
-        Route::post('/aircraft-type/add', [AircraftController::class, 'Aircrafttype_save'])->name('Aircrafttype_save');
-        Route::put('/aircraft-type/update/{id}', [AircraftController::class, 'Aircrafttype_update'])->name('Aircrafttype_update');
+        //Master Aircraft Type Begin
+        Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index');
+        Route::post('/master-aircraft-type/add', [MasterAircraftTypeController::class, 'save'])->name('master-aircraft-type.save');
+        Route::get('/master-aircraft-type/edit/{id}', [MasterAircraftTypeController::class, 'edit'])->name('master-aircraft-type.edit');
+        Route::put('/master-aircraft-type/update/{id}', [MasterAircraftTypeController::class, 'update'])->name('master-aircraft-type.update');
+        Route::delete('/master-aircraft-type/delete/{id}', [MasterAircraftTypeController::class, 'delete'])->name('master-aircraft-type.delete');
+        //Master Aircraft Type End
+
+
+        //Aircraft Type Begin
+        Route::get('/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
+        Route::get('/airline-sub-fleets', [AircraftTypeController::class, 'airlineSubFleets'])->name('airlineSubFleets');
+        Route::get('/master-aircraft-type-details', [AircraftTypeController::class, 'masterAircraftTypeDetails'])->name('masterAircraftTypeDetails');
+        Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
+        Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save');
+        Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type.edit');
+        Route::put('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update');
+        Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete');
+        //Aircraft Type End
 
         // Aircraft Registration
         // Route::view('/aircraft_registration','pages.apps.aircraft_registration.aircraft-registration-home');

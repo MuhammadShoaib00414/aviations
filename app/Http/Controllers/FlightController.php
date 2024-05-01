@@ -92,12 +92,12 @@ class FlightController extends Controller
                         $query->where(function($q) use ($searchValue) {
                             $q->where('flight_info', 'like', "%" . $searchValue . "%")
                                 ->orWhere('std', 'like', "%" . $searchValue . "%")
-                                ->orWhere('ptd', 'like', "%" . $searchValue . "%")
+                                // ->orWhere('ptd', 'like', "%" . $searchValue . "%")
                                 ->orWhere('etd', 'like', "%" . $searchValue . "%")
                                 ->orWhere('atd', 'like', "%" . $searchValue . "%")
                                 ->orWhere('abn', 'like', "%" . $searchValue . "%")
                                 ->orWhere('sta', 'like', "%" . $searchValue . "%")
-                                ->orWhere('pta', 'like', "%" . $searchValue . "%")
+                                // ->orWhere('pta', 'like', "%" . $searchValue . "%")
                                 ->orWhere('eta', 'like', "%" . $searchValue . "%")
                                 ->orWhereHas('departureAirport', function($q) use ($searchValue) {
                                     $q->where('iata_code', 'LIKE', "%$searchValue%");
@@ -161,34 +161,66 @@ class FlightController extends Controller
                     return $msgs;
                 })
                 ->addColumn('std', function ($row) {
-                    return $row->std??'-';
+                    if(isset($row->std)) {
+                        return Carbon::parse($row->std)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
-                ->addColumn('ptd', function ($row) {
-                    return $row->ptd??'-';
-                })
+                // ->addColumn('ptd', function ($row) {
+                //     return $row->ptd??'-';
+                // })
                 ->addColumn('etd', function ($row) {
-                    return $row->etd??'-';
+                    if(isset($row->etd)) {
+                        return Carbon::parse($row->etd)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('atd', function ($row) {
-                    return $row->atd??'-';
+                    if(isset($row->atd)) {
+                        return Carbon::parse($row->atd)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('abn', function ($row) {
-                    return $row->abn??'-';
+                    if(isset($row->abn)) {
+                        return Carbon::parse($row->abn)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('sta', function ($row) {
-                    return $row->sta??'-';
+                    if(isset($row->sta)) {
+                        return Carbon::parse($row->sta)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
-                ->addColumn('pta', function ($row) {
-                    return $row->pta??'-';
-                })
+                // ->addColumn('pta', function ($row) {
+                //     return $row->pta??'-';
+                // })
                 ->addColumn('eta', function ($row) {
-                    return $row->eta??'-';
+                    if(isset($row->eta)) {
+                        return Carbon::parse($row->eta)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('tdn', function ($row) {
-                    return $row->tdn??'-';
+                    if(isset($row->tdn)) {
+                        return Carbon::parse($row->tdn)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('ata', function ($row) {
-                    return $row->ata??'-';
+                    if(isset($row->ata)) {
+                        return Carbon::parse($row->ata)->format('Y-m-d H:i');
+                    } else {
+                        return '-';
+                    }
                 })
                 ->addColumn('flight', function ($row) {
                     return $row->flight_info;
@@ -276,7 +308,7 @@ class FlightController extends Controller
                     return $created_at;                    
                 })
                 
-                ->rawColumns(['sel','messages','actions','std','ptd','etd','atd','abn','sta','pta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
+                ->rawColumns(['sel','messages','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
                 ->make(true);
         }
         return view('pages.apps.flights.index',compact('airlines','airports'));

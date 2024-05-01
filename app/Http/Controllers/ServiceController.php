@@ -33,19 +33,26 @@ class ServiceController extends Controller
                 ->editColumn('include_all_stations', function ($row) {
                     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
                 })
+
                 ->editColumn('turn_staff_req', function ($row) {
                     return $row->turn_staff_req ?: '  ';
                 })
                 ->editColumn('turn_staff_min', function ($row) {
                     return $row->turn_staff_min ?: ' ';
                 })
+                ->addColumn('turn_report_time', function ($row) {
+                    return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
+                })
+                ->addColumn('turn_release_time', function ($row) {
+                    return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
+                })
                 ->editColumn('tur_duration', function ($row) {
-                    $startDate = $row->turn_report_time ? Carbon::parse($row->turn_report_time) : null;
-                    $endDate = $row->turn_release_time ? Carbon::parse($row->turn_release_time) : null;
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($turn_report_time && $turn_release_time) {
+                        $tur_duration =  ($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
                     } else {
                         return "  ";
                     }
@@ -57,34 +64,48 @@ class ServiceController extends Controller
                 ->editColumn('arr_staff_min', function ($row) {
                     return $row->arr_staff_min ?: '  ';
                 })
-                ->editColumn('arr_duration', function ($row) {
-                    $startDate = $row->arr_report_time ? Carbon::parse($row->arr_report_time) : null;
-                    $endDate = $row->arr_release_time ? Carbon::parse($row->arr_release_time) : null;
+                ->addColumn('arr_report_time', function ($row) {
+                    return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
+                })
+                ->addColumn('arr_release_time', function ($row) {
+                    return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
+                })
+                ->addColumn('arr_duration', function ($row) {
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($arr_report_time && $arr_release_time) {
+                        $arr_duration =  ($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
                     } else {
                         return "  ";
                     }
                 })
+
                 ->editColumn('dep_staff_req', function ($row) {
                     return $row->dep_staff_req ?: '  ';
                 })
                 ->editColumn('dep_staff_min', function ($row) {
                     return $row->dep_staff_min ?: '  ';
                 })
+                ->addColumn('dep_report_time', function ($row) {
+                    return $row->dep_report_time?formatMinutes($row->dep_report_time):null;
+                })
+                ->addColumn('dep_release_time', function ($row) {
+                    return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
+                })
                 ->editColumn('dep_duration', function ($row) {
-                    $startDate = $row->dep_report_time ? Carbon::parse($row->dep_report_time) : null;
-                    $endDate = $row->dep_release_time ? Carbon::parse($row->dep_release_time) : null;
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($dep_report_time && $dep_release_time) {
+                        $dep_duration =  ($dep_report_time - $dep_release_time);
+                        return formatMinutes($dep_duration);
                     } else {
                         return "  ";
                     }
                 })
+
                 ->editColumn('effective_from', function ($row) {
                     return $row->effective_from ?: '  ';
                 })
@@ -100,93 +121,98 @@ class ServiceController extends Controller
                     </div>
                     </td>';
                 })
-
-                ->rawColumns(['id', 'actions'])
+                
+                
+                ->rawColumns(['id', 'turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_duration','dep_report_time','dep_release_time','actions'])
                 ->make();
         }
     }
-                public function create(Request $request)
-            {
-                DB::beginTransaction();
+    
+    public function create(){
+        return view('pages.apps.airlines.partials.addService');
+    }
 
-                $request->validate([
-                    'abbr' => 'nullable',
-                    'name' => 'nullable',
-                    'include_all_stations' => 'nullable',
-                    'arrival_service' => 'nullable',
-                    'arr_staff_req' => 'nullable',
-                    'arr_staff_min' => 'nullable',
-                    'arr_report_time' => 'nullable',
-                    'arr_report_time_check' => 'nullable',
-                    'arr_release_time' => 'nullable',
-                    'arr_release_time_check' => 'nullable',
+    public function store(Request $request)
+    {
+        DB::beginTransaction();
 
-                    'departure_service' => 'nullable',
-                    'dep_staff_req' => 'nullable',
-                    'dep_staff_min' => 'nullable',
-                    'dep_report_time' => 'nullable',
-                    'dep_report_time_check' => 'nullable',
-                    'dep_release_time' => 'nullable',
-                    'dep_release_time_check' => 'nullable',
+        $request->validate([
+            'abbr' => 'nullable',
+            'name' => 'nullable',
+            'include_all_stations' => 'nullable',
+            'arrival_service' => 'nullable',
+            'arr_staff_req' => 'nullable',
+            'arr_staff_min' => 'nullable',
+            'arr_report_time' => 'nullable',
+            'arr_report_time_check' => 'nullable',
+            'arr_release_time' => 'nullable',
+            'arr_release_time_check' => 'nullable',
 
-                    'turnaround_service' => 'nullable',
-                    'turn_staff_req' => 'nullable',
-                    'turn_staff_min' => 'nullable',
-                    'turn_report_time' => 'nullable',
-                    'turn_report_time_check' => 'nullable',
-                    'turn_release_time' => 'nullable',
-                    'turn_release_time_check' => 'nullable',
-                ]);
+            'departure_service' => 'nullable',
+            'dep_staff_req' => 'nullable',
+            'dep_staff_min' => 'nullable',
+            'dep_report_time' => 'nullable',
+            'dep_report_time_check' => 'nullable',
+            'dep_release_time' => 'nullable',
+            'dep_release_time_check' => 'nullable',
 
-                $id = $request->input('id');
+            'turnaround_service' => 'nullable',
+            'turn_staff_req' => 'nullable',
+            'turn_staff_min' => 'nullable',
+            'turn_report_time' => 'nullable',
+            'turn_report_time_check' => 'nullable',
+            'turn_release_time' => 'nullable',
+            'turn_release_time_check' => 'nullable',
+        ]);
 
-                $data = [
-                    'abbr' => $request->abbr,
-                    'name' => $request->name,
-                    'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
-                    'arrival_service' => $request->input('arrival_service'),
-                    'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
-                    'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,
-                    'arr_report_time' => $request->input('arrival_service') ? $request->input('arr_report_time') : null,
-                    'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
-                    'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
-                    'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
-                    'departure_service' => $request->input('departure_service'),
-                    'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
-                    'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
-                    'dep_report_time' => $request->input('departure_service') ? $request->input('dep_report_time') : null,
-                    'dep_report_time_check' => $request->input('departure_service') ? $request->input('dep_report_time_check') : null,
-                    'dep_release_time' => $request->input('departure_service') ? $request->input('dep_release_time') : null,
-                    'dep_release_time_check' => $request->input('departure_service') ? $request->input('dep_release_time_check') : null,
+        $id = $request->input('id');
 
-                    'turnaround_service' => $request->input('turnaround_service'),
-                    'turn_staff_req' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : null,
-                    'turn_staff_min' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : null,
-                    'turn_report_time' => $request->input('turnaround_service') ? $request->input('turn_report_time') : null,
-                    'turn_report_time_check' => $request->input('turnaround_service') ? $request->input('turn_report_time_check') : null,
-                    'turn_release_time' => $request->input('turnaround_service') ? $request->input('turn_release_time') : null,
-                    'turn_release_time_check' => $request->input('turnaround_service') ? $request->input('turn_release_time_check') : null,
-                ];
+        $data = [
+            'abbr' => $request->abbr,
+            'name' => $request->name,
+            'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
+            'arrival_service' => $request->input('arrival_service'),
+            'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
+            'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,
+            'arr_report_time' => $request->input('arrival_service') ? $request->input('arr_report_time') : null,
+            'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
+            'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
+            'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
+            'departure_service' => $request->input('departure_service'),
+            'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
+            'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
+            'dep_report_time' => $request->input('departure_service') ? $request->input('dep_report_time') : null,
+            'dep_report_time_check' => $request->input('departure_service') ? $request->input('dep_report_time_check') : null,
+            'dep_release_time' => $request->input('departure_service') ? $request->input('dep_release_time') : null,
+            'dep_release_time_check' => $request->input('departure_service') ? $request->input('dep_release_time_check') : null,
 
-                try {
-                    if ($id) {
-                        Service::where('id', $id)->update($data);
-                        $message = 'Service updated successfully';
-                    } else {
-                        Service::create($data);
-                        $message = 'Service created successfully';
-                    }
-                    DB::commit();
+            'turnaround_service' => $request->input('turnaround_service'),
+            'turn_staff_req' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : null,
+            'turn_staff_min' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : null,
+            'turn_report_time' => $request->input('turnaround_service') ? $request->input('turn_report_time') : null,
+            'turn_report_time_check' => $request->input('turnaround_service') ? $request->input('turn_report_time_check') : null,
+            'turn_release_time' => $request->input('turnaround_service') ? $request->input('turn_release_time') : null,
+            'turn_release_time_check' => $request->input('turnaround_service') ? $request->input('turn_release_time_check') : null,
+        ];
 
-                    return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
-                } catch (\Exception $e) {
-                  
-                    DB::rollback();
-
-                    return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
-                }
+        try {
+            if ($id) {
+                Service::where('id', $id)->update($data);
+                $message = 'Service updated successfully';
+            } else {
+                Service::create($data);
+                $message = 'Service created successfully';
             }
+            DB::commit();
 
+            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
+        } catch (\Exception $e) {
+          
+            DB::rollback();
+
+            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
+        }
+    }
 
     public function edit($id)
     { 

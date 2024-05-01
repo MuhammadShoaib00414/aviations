@@ -118,7 +118,7 @@
                         }
                     }
                 });
-                Operatortables.ajax.reload();
+                // Operatortables.ajax.reload();
             }
         });
     });

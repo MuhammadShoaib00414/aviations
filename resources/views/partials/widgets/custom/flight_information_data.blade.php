@@ -3610,7 +3610,7 @@
         </div>
         <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
             <div class="col d-flex justify-content-end align-items-end pe-0">
-                <button data-bs-toggle="modal" data-bs-target="#removeFlightModal"
+                <button id="removeFlightBtn"
                     class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove
                     Flight</button>
                 <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal"
@@ -5039,6 +5039,7 @@
     </div>
 </div>
 <!-- Add Aircraft Type Modal End -->
+
 <!--  Remove Flight Modal Begin -->
 <div class="modal fade" id="removeFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -5082,6 +5083,7 @@
     </div>
 </div>
 <!--  Remove Flight Modal End -->
+
 <!-- Cancel Flight modal -->
 <div class="modal fade" id="cancelFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -5655,6 +5657,10 @@
                 }
             });
 
+            $(document).on('click',"#removeFlightBtn",function(){
+                $("#removeFlightModal").modal("show");
+            })
+
             $('#removeFlight').on('click', function() {
                 var removal_reason = $('#removal_reason').val() ?? '';
                 var flight_id = $('#flight_id').val() ?? '';
@@ -5667,6 +5673,7 @@
                             'flight_datetime': date,
                             'flight_id': flight_id,
                             'removal_reason': removal_reason,
+                            'updated_by_id': "{{\Auth::user()->id??0}}"
                         },
                         success: function(data) {
                             if (data.status == false) {
@@ -5677,6 +5684,8 @@
                                 }
                             } else {
                                 // $("#add_flight_no_form")[0].reset();
+                                $("#removeFlightModal").modal("hide");
+                                $('#removal_reason').val("");
                                 customMethod(date)
                                 my_method(date)
                                 toastr.success("Success", data.message, MESSAGE_SUCCESS);

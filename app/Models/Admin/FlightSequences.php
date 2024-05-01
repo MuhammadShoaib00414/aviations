@@ -27,6 +27,7 @@ class FlightSequences extends Model
         'scheduled_arrival_time',
         'arrival_airport_id',
         'departure_airport_id',
+        'aircraft_type_id',
         'aircraft_id',
         'column',
         'row',

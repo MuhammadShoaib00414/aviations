@@ -1,0 +1,635 @@
+<x-default-layout>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+
+    @section('title')
+        Aircraft Type
+    @endsection
+
+    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addAircraftType" >
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Aircraft Type
+        </button>
+    </div>
+
+    <div class="row mt-2 mb-4">
+        <div class="col ms-0 searchCol">
+            <div class="d-flex align-items-center position-relative my-1">
+                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Aircraft Type">
+            </div>
+        </div>
+        <div class="col-sm-5 mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export Report
+                </button>
+                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                            clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                            Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                            CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                            PDF</a>
+                    </div>
+                </div>
+                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                <div data-kt-docs-table-toolbar="base">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-filter fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Filters
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                        <div class="px-7 py-5">
+                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                        </div>
+                        <div class="separator border-gray-200"></div>
+                        <div class="px-7 py-5">
+                            <section class="mb-10">
+                                <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
+                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                        <option selected="" value="Y">Online</option>
+                                        <option value="N">Offline</option>&gt;
+                                    </select>
+                                </div>
+                            </section>
+
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-table table-responsive  ">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="aircraftTypeTable">
+            <thead class="text-center">
+                <tr>
+                    <th rowspan="2" class="px-1 align-middle">Id</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
+                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
+                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
+                </tr>
+                <tr>
+                    <th class="px-5 align-middle" nowrap="nowrap">Name</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add Modal Begin-->
+    <div class="modal fade" id="addAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh" >
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="modalLable">Aircraft Type</span>
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="aircraftTypeForm">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mb-4">
+                                <label class="w-175px" for="airline_id">Airline</label>
+                                <div class="input-group">
+                                    <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
+                                        <option value=""></option>
+                                        @foreach ($airlines as $airline)
+                                            @php
+                                                $name = $airline->name;
+                                                /*if (strlen($name) > 2) {
+                                                    $name = substr($name, 0, 10) . '...';
+                                                }*/
+                                            @endphp
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->icao }} |
+                                                {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> {{ $name }}
+                                            </option>
+                                        @endforeach                
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mb-2">
+                                <label class="w-175px" for="aircraft_type_master_id">Master Aircraft Type</label>
+                                <div class="input-group">
+                                    <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Master Aircraft Type" data-allow-clear="true" id="aircraft_type_master_id" name="aircraft_type_master_id">
+                                        <option value=""></option>
+                                        @foreach ($master_aircraft_types as $master_aircraft_type)
+                                            @php
+                                                $name = $master_aircraft_type->name;
+                                                /*if (strlen($name) > 2) {
+                                                    $name = substr($name, 0, 10) . '...';
+                                                }*/
+                                            @endphp
+                                            <option value="{{ $master_aircraft_type->id }}">
+                                                {{ $master_aircraft_type->icao }} |
+                                                {{ empty($master_aircraft_type->iata) ? ' ' : $master_aircraft_type->iata }} |<br> {{ $name }}
+                                            </option>
+                                        @endforeach                
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mb-4">
+                                <label class="w-175px" for="sub_fleet_id">Sub Fleet</label>
+                                <div class="input-group" style="width: 415px;">
+                                    <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Sub Fleet" data-allow-clear="true" id="sub_fleet_id" name="sub_fleet_id">
+                                        <option value=""></option>
+                                    </select>
+                                </div>
+
+                                <div class="d-flex align-items-center" >
+                                    <a class="button ms-1" id="showSubFleet">
+                                        <svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon ">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div id="subFleetForm" style="display: none;">
+                                <div class="col-sm-12 d-flex mb-4" >
+                                    <label class="w-175px" for="sub_fleet_name">Sub Fleet Name</label>
+                                    <div class="input-group" style="width: 415px;">
+                                        <input type="text" class="rounded input" id="sub_fleet_name" name="sub_fleet_name">
+                                    </div>
+
+                                    <div class="d-flex align-items-center">
+                                        <button type="button" id="saveSubFleet" style="margin-left: 2px;" class="rounded text-white py-1 px-2 greenBtn"><i class="fas fa-save" style="color: white;"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-0">
+                                <label class="w-175px" for="nameInput">Name</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="nameInput">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="iataInput">IATA</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="iataInput" maxlength="3" pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="icaoInput">ICAO</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="icaoInput" maxlength="4" pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px">Default Configuration</label>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px" for="fInput">F</label>
+                                <div class="input-group">
+                                    <input type="number" class="rounded input w-85px me-2" id="fInput">
+                                </div>
+                                <label class="w-150px" for="cInput">C</label>
+                                <div class="input-group">
+                                    <input type="number" class="rounded input w-85px me-2" id="cInput">
+                                </div>
+                                <label class="w-150px" for="wInput">W</label>
+                                <div class="input-group">
+                                    <input type="number" class="rounded input w-85px me-2" id="wInput">
+                                </div>
+                                <label class="w-150px" for="yInput">Y</label>
+                                <div class="input-group">
+                                    <input type="number" class="rounded input w-85px" id="yInput">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">FCM Requirements</label>
+                                <div class="input-group d-flex">
+                                    <input type="number" class="rounded w-150px input" id="fcmMinInput" placeholder="minimum">
+                                    <input type="number" class="rounded w-150px ms-4 input" id="fcmPolicyInput" placeholder="policy">
+                                </div>
+                            </div>
+                            <input type="hidden" id="editAircraftTypeId">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-200px">CCM Requirements</label>
+                                <div class="input-group d-flex">
+                                    <input type="number" class="rounded w-150px input" id="ccmMinInput" placeholder="minimum">
+                                    <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput" placeholder="policy">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer pt-0">
+                    <div class="d-flex">
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button>
+                        <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Add Modal End-->
+
+    @push('scripts')
+    <script>
+        $(document).ready(function() {
+            // 'use strict';
+            var ATtable =   $('#aircraftTypeTable').DataTable({
+                "processing": true,
+                "serverSide": true,
+                "ajax": "{{ route('admin.aircraft-type.index') }}",
+                "pageLength": 500,
+                "columns": [{
+                        "data": "DT_RowIndex",
+                        "orderable": true,
+                    },
+                    {
+                        "data": "name",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "iata_name"
+                    },
+                    {
+                        "data": "icao"
+                    },
+                    {
+                        "data": "airline",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "airline_iata"
+                    },
+                    {
+                        "data": "airline_icao"
+                    },
+                    {
+                        "data": "sub_fleet",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "config_a"
+                    },
+                    {
+                        "data": "config_c"
+                    },
+                    {
+                        "data": "config_w"
+                    },
+                    {
+                        "data": "config_y"
+                    },
+                    {
+                        "data": "min_ccm"
+                    },
+                    {
+                        "data": "policy_ccm"
+                    },
+                    {
+                        "data": "min_fcm"
+                    },
+                    {
+                        "data": "policy_fcm"
+                    },
+                    {
+                        "data": null,
+                        "class": "text-nowrap",
+                        "orderable": false,
+                        "searchable": false,
+                        "render": function(data, type, row) {
+                            var editBtnId = 'editBtn_' + row.id;
+                            var deleteBtnId = 'deleteBtn_' + row.id;
+                            return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start" onclick="editAircraftType(' + row.id + ')">Edit</button>' +
+                                '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end" data-id="' + row.id + '">Delete</button>';
+                        }
+
+                    }
+                ]
+            });
+
+            $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                var searchText = $(this).val();
+                ATtable.search(searchText).draw();
+            });
+
+            $('#aircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
+                var id = $(this).data('id');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You are about to delete this record.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '/aircraft-type/delete/' + id,
+                            type: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: 'Master aircraft type deleted successfully.',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+
+                                $('#aircraftTypeTable').DataTable().ajax.reload();
+                            },
+                            error: function(xhr, status, error) {
+                             
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Failed to delete record: ' + error
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+
+            $(document).on('click','#addAircraftType', function (e) {
+                $("#modalLable").text("Add Aircraft Type");
+                $("#actionBtn").text("Add");
+                $("#addAircraftTypeModal").modal('show');
+            });
+
+            $(document).on("change","#airline_id",function(){
+                var edit_id = $('#editAircraftTypeId').val()??"";
+                var airline_id =  $(this).val()??"";
+                if (airline_id != "") {
+                    $.ajax({
+                        url: "{{ route('admin.airlineSubFleets') }}",
+                        method: 'GET',
+                        data: {
+                            airline_id: airline_id,
+                            edit_id:edit_id,
+                        },
+                        success: function(response) {
+                            var sub_fleet_id = $('#sub_fleet_id');
+                            sub_fleet_id.empty();
+                            sub_fleet_id.append(response)
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Failed to fetching master aircraft type'
+                            });
+                        }
+                    });
+                }
+            });
+
+            $(document).on('click','#showSubFleet', function(){
+                var airline_id = $("#airline_id").val()??"";
+                if (airline_id == "") {
+                    toastr.error("Error", "Please select airline first.");
+                } else {
+                    $("#subFleetForm").slideToggle(500);
+                }
+            })
+
+            $(document).on('click','#saveSubFleet',function(){
+                var airline_id = $("#airline_id").val()??"";
+                var sub_fleet_name = $("#sub_fleet_name").val()??"";
+                if (sub_fleet_name == "") {
+                    toastr.error("Error", "Sub fleet name is required.");
+                } else {
+                    $.ajax({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url: "{{route('admin.subFleetSave')}}",
+                        method: 'POST',
+                        data: {
+                            "airline_id":airline_id,
+                            "sub_fleet_name":sub_fleet_name
+                        },
+                        success: function(response) {
+                            var sub_fleet_id = $('#sub_fleet_id');
+                            sub_fleet_id.empty();
+                            sub_fleet_id.append(response)
+                            $("#subFleetForm").slideToggle(500);
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: 'Sub fleet add successfully',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Failed to ' + (id ? 'update' : 'save') + ' aircraft type'
+                            });
+                        }
+                    });
+                }
+            });
+
+            $(document).on('change',"#aircraft_type_master_id",function(){
+                var edit_id = $('#editAircraftTypeId').val()??"";
+                var aircraft_type_master_id =  $(this).val()??"";
+                if (edit_id == "" && aircraft_type_master_id != "") {
+                    $.ajax({
+                        url: "{{ route('admin.masterAircraftTypeDetails') }}",
+                        method: 'GET',
+                        data: {
+                            aircraft_type_master_id: aircraft_type_master_id,
+                        },
+                        success: function(response) {
+                            $("#nameInput").val(response.name);
+                            $("#iataInput").val(response.iata);
+                            $("#icaoInput").val(response.icao);
+                            $("#fInput").val(response.config_a);
+                            $("#cInput").val(response.config_c);
+                            $("#wInput").val(response.config_w);
+                            $("#yInput").val(response.config_y);
+                            $("#ccmMinInput").val(response.min_ccm);
+                            $("#ccmPolicyInput").val(response.policy_ccm);
+                            $("#fcmMinInput").val(response.min_fcm);
+                            $("#fcmPolicyInput").val(response.policy_fcm);
+                        },
+                        error: function(xhr, status, error) {
+                            Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Failed to fetching master aircraft type'
+                                });
+                        }
+                    });
+                }
+            });
+        });
+
+        function editAircraftType(id) {
+            $.ajax({
+                url: '/aircraft-type/edit/' + id,
+                type: 'GET',
+                success: function(response) {
+                    $('#editAircraftTypeId').val(response.id);
+                    $("#airline_id").val(response.airline_id).trigger('change');
+                    $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
+                    $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
+
+                    $('#nameInput').val(response.name);
+                    $('#iataInput').val(response.iata_name);
+                    $('#icaoInput').val(response.icao);
+                    $('#fInput').val(response.config_a);
+                    $('#cInput').val(response.config_c);
+                    $('#wInput').val(response.config_w);
+                    $('#yInput').val(response.config_y);
+                    $('#fcmMinInput').val(response.min_fcm);
+                    $('#fcmPolicyInput').val(response.policy_fcm);
+                    $('#ccmMinInput').val(response.min_ccm);
+                    $('#ccmPolicyInput').val(response.policy_ccm);
+                    $("#modalLable").text("Edit Aircraft Type")
+                    $("#actionBtn").text("Update");
+
+                    $('#addAircraftTypeModal').modal('show');
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching aircraft type:', error);
+                }
+            });
+        }
+
+        function Aircrafttype_save() {
+            const id = document.getElementById('editAircraftTypeId').value; 
+            const airline_id = document.getElementById('airline_id').value;
+            const aircraft_type_master_id = document.getElementById('aircraft_type_master_id').value;
+            const sub_fleet_id = document.getElementById('sub_fleet_id').value;
+            const name = document.getElementById('nameInput').value;
+            const iata = document.getElementById('iataInput').value;
+            const icao = document.getElementById('icaoInput').value;
+            const f = document.getElementById('fInput').value;
+            const c = document.getElementById('cInput').value;
+            const w = document.getElementById('wInput').value;
+            const y = document.getElementById('yInput').value;
+            const fcmMin = document.getElementById('fcmMinInput').value;
+            const fcmPolicy = document.getElementById('fcmPolicyInput').value;
+            const ccmMin = document.getElementById('ccmMinInput').value;
+            const ccmPolicy = document.getElementById('ccmPolicyInput').value;
+
+            const payload = {
+                id: id, 
+                airline_id:airline_id,
+                aircraft_type_master_id:aircraft_type_master_id,
+                sub_fleet_id:sub_fleet_id,
+                name: name,
+                iata: iata,
+                icao: icao,
+                f: f,
+                c: c,
+                w: w,
+                y: y,
+                fcmMin: fcmMin,
+                fcmPolicy: fcmPolicy,
+                ccmMin: ccmMin,
+                ccmPolicy: ccmPolicy
+            };
+
+            const method = id ? 'PUT' : 'POST';
+
+            $.ajax({
+                type: method,
+                url: '/aircraft-type/' + (id ? 'update/' + id : 'add'),
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: JSON.stringify(payload),
+                contentType: 'application/json',
+                success: function(response) {
+                    $("#aircraftTypeForm")[0].reset();
+                    $("#airline_id").val(null).trigger('change');
+                    $("#aircraft_type_master_id").val(null).trigger('change');
+                    $("#sub_fleet_id").val(null).trigger('change');
+
+                  
+                    $(this).find('input').val('');
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Aircraft type ' + (id ? 'updated' : 'saved') + ' successfully',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+
+                    $('#aircraftTypeTable').DataTable().ajax.reload();
+                    $('#addAircraftTypeModal').modal('hide');
+                },
+                error: function(xhr, status, error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to ' + (id ? 'update' : 'save') + ' aircraft type'
+                    });
+                }
+            });
+        }
+
+
+    </script>
+    @endpush
+</x-default-layout>

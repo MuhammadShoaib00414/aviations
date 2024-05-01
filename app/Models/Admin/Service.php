@@ -75,35 +75,35 @@ class Service extends Model
         return $carbonTime->format('H:i');
     }
     
-    public function getTurnReportTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['turn_report_time']);
-    }
+    // public function getTurnReportTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['turn_report_time']);
+    // }
     
-    public function getTurnReleaseTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['turn_release_time']);
-    }
+    // public function getTurnReleaseTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['turn_release_time']);
+    // }
     
-    public function getDepReportTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['dep_report_time']);
-    }
+    // public function getDepReportTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['dep_report_time']);
+    // }
     
-    public function getDepReleaseTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['dep_release_time']);
-    }
+    // public function getDepReleaseTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['dep_release_time']);
+    // }
     
-    public function getArrReportTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['arr_report_time']);
-    }
+    // public function getArrReportTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['arr_report_time']);
+    // }
     
-    public function getArrReleaseTimeAttribute($value)
-    {
-        return $this->formatTimeAttribute($this->attributes['arr_release_time']);
-    }
+    // public function getArrReleaseTimeAttribute($value)
+    // {
+    //     return $this->formatTimeAttribute($this->attributes['arr_release_time']);
+    // }
 
 
 

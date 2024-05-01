@@ -12,8 +12,10 @@ class AircraftType extends Model
     protected $fillable = [
         'name',
         'airline_id',
+        'aircraft_type_master_id',
         'iata_name',
         'icao',
+        'sub_fleet_id',
         'wide_board',
         'flexi_config',
         'config_a',
@@ -36,6 +38,11 @@ class AircraftType extends Model
     public function airline()
     {
         return $this->belongsTo(Airline::class);
+    }
+
+    public function sub_fleet()
+    {
+        return $this->belongsTo(SubFleet::class);
     }
 
     public function aircraft()

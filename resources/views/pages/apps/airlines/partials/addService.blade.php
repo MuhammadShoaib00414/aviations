@@ -63,13 +63,13 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service" value="1">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service">Yes</label>
+                                        name="arrival_service" id="arrival_service_yes" value="1">
+                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service" value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service">No</label>
+                                        name="arrival_service" id="arrival_service_no" value="0">
+                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -83,9 +83,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="text" name="arr_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
-                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
+                                    <input  type="number" name="arr_report_time" id="arr_report_time" autocomplete="off" min="0" class="input  rounded-start rounded-0 h-25px w-lg-70px">
+                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton " for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -117,8 +116,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="text" name="arr_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" min="0" name="arr_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -155,15 +154,15 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" id="turnaround_service" value="1">
+                                        name="turnaround_service" id="turnaround_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="turnaround_service">Yes</label>
+                                        for="turnaround_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" id="turnaround_service" value="0">
+                                        name="turnaround_service" id="turnaround_service_no" value="0">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="turnaround_service">No</label>
+                                        for="turnaround_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -177,8 +176,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="text" name="turn_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" min="0" name="turn_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -211,8 +210,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="text" name="turn_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" min="0" name="turn_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -249,14 +248,14 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" id="departure_service" value="1">
+                                        name="departure_service" id="departure_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="departure_service">Yes</label>
+                                        for="departure_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" id="departure_service" value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="departure_service">No</label>
+                                        name="departure_service" id="departure_service_no" value="0">
+                                    <label class="form-check-label serviceLabel mt-2" for="departure_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -270,8 +269,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="text" name="dep_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" min="0" name="dep_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -304,8 +303,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="text" name="dep_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" min="0" name="dep_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -405,7 +404,7 @@
 
             $.ajax({
                 type: "POST",
-                url: "{{ route('admin.airline-service.create') }}",
+                url: "{{ route('admin.services.store') }}",
                 data: formData,
                 success: function (response) {
                     // Handle success

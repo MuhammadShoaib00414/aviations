@@ -114,10 +114,10 @@
                 <th nowrap="nowrap" class="px-5" rowspan="2">A/C Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Aircraft</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">SVC Type</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Departure Time
                 </th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
+                <th nowrap="nowrap" class="px-5 text-center" colspan="4">
                     Arrival Time
                 </th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Messages</th>
@@ -133,8 +133,7 @@
             <tr>
                 <th nowrap="nowrap" class="px-13">STD
                 </th>
-                <th nowrap="nowrap" class="px-13">PTD
-                </th>
+                <!-- <th nowrap="nowrap" class="px-13">PTD</th> -->
                 <th nowrap="nowrap" class="px-13">ETD
                 </th>
                 <th nowrap="nowrap" class="px-13">ATD
@@ -143,8 +142,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">STA
                 </th>
-                <th nowrap="nowrap" class="px-13">PTA
-                </th>
+                <!-- <th nowrap="nowrap" class="px-13">PTA</th> -->
 
                 <th nowrap="nowrap" class="px-13">ETA
                 </th>
@@ -152,28 +150,6 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
                 </th>
-                <!-- 
-                <th nowrap="nowrap" class="px-13">F
-                </th>
-                <th nowrap="nowrap" class="px-13">C
-                </th>
-                <th nowrap="nowrap" class="px-13">W
-                </th>
-                <th nowrap="nowrap" class="px-13">Y
-                </th>
-                <th nowrap="nowrap" class="px-13">INF
-                </th>
-                <th nowrap="nowrap" class="px-13">F
-                </th>
-                <th nowrap="nowrap" class="px-13">C
-                </th>
-                <th nowrap="nowrap" class="px-13">W
-                </th>
-                <th nowrap="nowrap" class="px-13">Y
-                </th>
-                <th nowrap="nowrap" class="px-13">INF
-                </th>
-            -->
                 <th nowrap="nowrap" class="px-13">User
                 </th>
                 <th nowrap="nowrap" class="px-13">Date

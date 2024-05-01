@@ -252,6 +252,7 @@ class FlightScheduleController extends Controller
                                 $airline_icao   =   $first_three_characters;
                                 $n_airline_code =   $airline_icao;
                             }
+                            $flt_no     =   ltrim($flt_no, $n_airline_code);;
                             if ($airline_code   !=   $n_airline_code) {
                                 if (!empty($airline_iata)) {
                                     $airline = Airline::where('iata',$airline_iata)->first();

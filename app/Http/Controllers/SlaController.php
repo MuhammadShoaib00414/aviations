@@ -37,35 +37,53 @@ class SlaController extends Controller
                 ->editColumn('include_all_stations', function ($row) {
                     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
                 })
-                ->editColumn('tur_duration', function ($row) {
-                    $startDate = $row->turn_report_time ? Carbon::parse($row->turn_report_time) : null;
-                    $endDate = $row->turn_release_time ? Carbon::parse($row->turn_release_time) : null;
+                ->addColumn('turn_report_time', function ($row) {
+                    return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
+                })
+                ->addColumn('turn_release_time', function ($row) {
+                    return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
+                })
+                ->addColumn('tur_duration', function ($row) {
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($turn_report_time && $turn_release_time) {
+                        $tur_duration =  ($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
                     } else {
                         return "  ";
                     }
                 })
-                ->editColumn('arr_duration', function ($row) {
-                    $startDate = $row->arr_report_time ? Carbon::parse($row->arr_report_time) : null;
-                    $endDate = $row->arr_release_time ? Carbon::parse($row->arr_release_time) : null;
+                ->addColumn('arr_report_time', function ($row) {
+                    return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
+                })
+                ->addColumn('arr_release_time', function ($row) {
+                    return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
+                })
+                ->addColumn('arr_duration', function ($row) {
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($arr_report_time && $arr_release_time) {
+                        $arr_duration =  ($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
                     } else {
                         return "  ";
                     }
+                })
+                ->addColumn('dep_report_time', function ($row) {
+                    return $row->dep_report_time?formatMinutes($row->dep_report_time):null;
+                })
+                ->addColumn('dep_release_time', function ($row) {
+                    return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $startDate = $row->dep_report_time ? Carbon::parse($row->dep_report_time) : null;
-                    $endDate = $row->dep_release_time ? Carbon::parse($row->dep_release_time) : null;
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
 
-                    if ($startDate && $endDate) {
-                        $duration = $startDate->diff($endDate);
-                        return $duration->format('%H:%I');
+                    if ($dep_report_time && $dep_release_time) {
+                        $dep_duration =  ($dep_report_time - $dep_release_time);
+                        return formatMinutes($dep_duration);
                     } else {
                         return "  ";
                     }
@@ -74,7 +92,7 @@ class SlaController extends Controller
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
                         '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
                 })
-                ->rawColumns(['actions'])
+                ->rawColumns(['turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
                 ->make(true);
         }
 
@@ -101,8 +119,8 @@ class SlaController extends Controller
                     'airline_id' => $validatedData['airline_id'],
                     'service_id' => $serviceId,
                 ]);
-                $sla->save();
-    
+                // $sla->save();
+
                 $servicedata = Service::find($serviceId);
     
                 AirlineSlaService::create([
@@ -112,6 +130,7 @@ class SlaController extends Controller
                     'name' => $servicedata->name,
                     'abbr' => $servicedata->abbr,
                     'enabled' => $servicedata->enabled,
+                    'position'  =>  $servicedata->position,
                     'include_all_stations' => $servicedata->include_all_stations,
                     'turnaround_service' => $servicedata->turnaround_service,
                     'turn_staff_req' => $servicedata->turn_staff_req,

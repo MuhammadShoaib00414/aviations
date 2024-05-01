@@ -13,7 +13,7 @@
 
 
     <div class="card p-5">
-        <div id="serviceContent" data-edit-route="{{ route('admin.airline-service.edit', ['id' => ':serviceId']) }}"
+        <div id="serviceContent" data-edit-route="{{ route('admin.services.create', ['id' => ':serviceId']) }}"
             class="">
             <form id="createsla">
                 @csrf
@@ -64,13 +64,13 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service" value="1">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service">Yes</label>
+                                        name="arrival_service" id="arrival_service_yes" value="1">
+                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service" value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service">No</label>
+                                        name="arrival_service" id="arrival_service_no" value="0">
+                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -84,8 +84,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input required="" type="text" name="arr_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" name="arr_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -97,15 +97,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_time_check" id="arr_report_time_check" value="1">
+                                            name="arr_report_time_check" id="arr_report_time_check_b" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_report_time_check">Before Arrival</label>
+                                            for="arr_report_time_check_b">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_time_check" id="arr_report_time_check" value="0">
+                                            name="arr_report_time_check" id="arr_report_time_check_a" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_report_time_check">After Arrival</label>
+                                            for="arr_report_time_check_a">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
@@ -118,8 +118,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input required="" type="text" name="arr_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input  type="number" name="arr_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -131,15 +131,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_release_time_check" id="arr_release_time_check" value="1">
+                                            name="arr_release_time_check" id="arr_release_time_check_b" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_release_time_check">Before Arrival</label>
+                                            for="arr_release_time_check_b">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_release_time_check" id="arr_release_time_check" value="0">
+                                            name="arr_release_time_check" id="arr_release_time_check_a" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_release_time_check">After Arrival</label>
+                                            for="arr_release_time_check_a">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
@@ -156,15 +156,15 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" id="turnaround_service" value="1">
+                                        name="turnaround_service" id="turnaround_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="turnaround_service">Yes</label>
+                                        for="turnaround_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" id="turnaround_service" value="0">
+                                        name="turnaround_service" id="turnaround_service_no" value="0">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="turnaround_service">No</label>
+                                        for="turnaround_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -178,8 +178,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input required="" type="text" name="turn_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="number" name="turn_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -191,15 +191,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_report_time_check" id="turn_report_time_check" value="1">
+                                            name="turn_report_time_check" id="turn_report_time_check_b" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="turn_report_time_check">Before Arrival</label>
+                                            for="turn_report_time_check_b">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_report_time_check" id="turn_report_time_check" value="0">
+                                            name="turn_report_time_check" id="turn_report_time_check_a" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="turn_report_time_check">After Arrival</label>
+                                            for="turn_report_time_check_a">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
@@ -212,8 +212,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input required="" type="text" name="turn_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="text" name="turn_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -250,14 +250,14 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" id="departure_service" value="1">
+                                        name="departure_service" id="departure_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
-                                        for="departure_service">Yes</label>
+                                        for="departure_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" id="departure_service" value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="departure_service">No</label>
+                                        name="departure_service" id="departure_service_no" value="0">
+                                    <label class="form-check-label serviceLabel mt-2" for="departure_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -271,8 +271,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input required="" type="text" name="dep_report_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="number" name="dep_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -284,15 +284,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_report_time_check" id="dep_report_time_check" value="1">
+                                            name="dep_report_time_check" id="dep_report_time_check_b" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="dep_report_time_check">Before Departure</label>
+                                            for="dep_report_time_check_b">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_report_time_check" id="dep_report_time_check" value="0">
+                                            name="dep_report_time_check" id="dep_report_time_check_a" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="dep_report_time_check">After Departure</label>
+                                            for="dep_report_time_check_a">After Departure</label>
                                     </div>
                                 </div>
                             </div>
@@ -305,8 +305,8 @@
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input required="" type="text" name="dep_release_time" autocomplete="off"
-                                        class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="number" name="dep_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -318,15 +318,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_release_time_check" id="dep_release_time_check" value="1">
+                                            name="dep_release_time_check" id="dep_release_time_check_b" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="dep_release_time_check">Before Departure</label>
+                                            for="dep_release_time_check_b">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_release_time_check" id="dep_release_time_check" value="0">
+                                            name="dep_release_time_check" id="dep_release_time_check_a" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="dep_release_time_check">After Departure</label>
+                                            for="dep_release_time_check_a">After Departure</label>
                                     </div>
                                 </div>
                             </div>
@@ -415,7 +415,7 @@
                 var formData = $("#createsla").serialize() + "&id={{ $service->id }}";
                 $.ajax({
                     type: "POST",
-                    url: "{{ route('admin.airline-service.create') }}",
+                    url: "{{ route('admin.services.store') }}",
                     data: formData,
                     success: function (response) {
                         console.log(response);

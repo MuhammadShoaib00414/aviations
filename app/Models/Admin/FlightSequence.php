@@ -23,6 +23,8 @@ class FlightSequence extends Model
         'arrival_airport_id',
         'departure_airport_id',
         'flight_datetime',
+        'aircraft_type_id',
+        'aircraft_id',
         'row',
         'column'
     ];
