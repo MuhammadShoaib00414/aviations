@@ -2101,7 +2101,11 @@ if (!function_exists('decimalToTime')) {
                             $sta    =   $result['sta'];
                             $tdn    =   $result['tdn'];
 
-                            if(!empty($tdn) and $tdn === "cancelled") {
+                            if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
+                                $tdn = '';
+                            }
+
+                            if(!empty($tdn) && $tdn === "cancelled") {
                                 $tdn                                = "";
                                 $update_data['status']              = 'Cancelled';
                                 $update_data['cancellation_reason'] = 'By Crawler';
