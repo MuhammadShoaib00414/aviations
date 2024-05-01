@@ -10,7 +10,7 @@ class LDMMessageParser
     private string $message;
     private string $aircraft_config = "";
     private int $flight_details_line = 0;
-    private bool $debug = true;
+    private bool $debug = false;
     private array $debug_data = [];
 
     public function __construct($message)
@@ -543,23 +543,26 @@ class LDMMessageParser
                 $paxCounts = explode('/', substr($part, 4));
                 $data['pax_by_cabin'] = substr($part, 4);
 
-                if($this->aircraft_config) {
-
-                    preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
-                    $matches = array_map('array_filter', $matches);
-                    $matches = array_map('array_values', $matches);
-
-                    foreach ($matches as $pax_index => $pax_name) {
-                        foreach($pax_name as $pax_alpha) {
-                            if(ctype_alpha($pax_alpha)) {
-                                $paxRelation = $this->pax_relation($pax_alpha);
-                                if($paxRelation) {
-                                    $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
+                if(count($paxCounts) === 1 && Str::contains($this->aircraft_config, 'Y')) {
+                    $data['pax_y'] = $paxCounts[0] ?? '';
+                }else {
+                    if ($this->aircraft_config) {
+                        preg_match_all('/([FCJMWYS])(\d+)|(\d+)([FCJMWYS])/', $this->aircraft_config, $matches, PREG_SET_ORDER);
+                        $matches = array_map('array_filter', $matches);
+                        $matches = array_map('array_values', $matches);
+                        foreach ($matches as $pax_index => $pax_name) {
+                            foreach ($pax_name as $pax_alpha) {
+                                if (ctype_alpha($pax_alpha)) {
+                                    $paxRelation = $this->pax_relation($pax_alpha);
+                                    if ($paxRelation) {
+                                        $data[$paxRelation] = $paxCounts[$pax_index] ?? '';
+                                    }
                                 }
                             }
                         }
                     }
                 }
+
             } elseif (Str::startsWith($part, 'DHC/')) {
                 $data['deadhead_crew'] = substr($part, 4);
             } elseif (preg_match('/^(\d+)\/(\d+)\/(\d+)(\/\d+)?$/', $part, $matches)) {
