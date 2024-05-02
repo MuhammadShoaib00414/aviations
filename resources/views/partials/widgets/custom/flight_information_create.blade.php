@@ -206,7 +206,7 @@
                                             <input type="hidden" name="std" id="std"> -->
                                             <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
                                             <input  type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
-                
+
                                         </div>
                                     </div>
 
@@ -305,7 +305,7 @@
                                             <input  type="hidden" name="sta" id="sta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
-                                   
+
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">ELDT</div> | <div class="w-30px ms-1">ETA</div>
@@ -338,7 +338,7 @@
                                             <input type="hidden" name="eibt" id="eibt"> -->
 
                                             <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                            <input  type="hidden" name="eibt" id="eibt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >         
+                                            <input  type="hidden" name="eibt" id="eibt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
@@ -353,6 +353,9 @@
                                             <input  type="hidden" name="ata" id="ata" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
+                                    <div class="col-lg-3 col-sm-6 d-flex mt-4 displayNone">
+
+                                    </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
                                         <label class="radio radio-square fw-semibold text-danger">
                                             <input type="radio" name="radios15_1" data-bs-toggle="modal"
@@ -360,14 +363,14 @@
                                             <span>DIV</span>
                                         </label>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
+                                    <div class="col-lg-2 col-sm-6 d-flex mt-4 ps-lg-0">
                                         <label class="radio radio-square fw-semibold text-danger">
                                             <input type="radio" name="radios15_1" data-bs-toggle="modal"
                                                 class="mt-1"data-bs-target="#rrmodal" />
                                             <span>RR</span>
                                         </label>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
+                                    <div class="col-lg-1 justify-content-end col-sm-6 d-flex mt-4 ">
                                         <label class="radio radio-square fw-semibold text-danger">
                                             <input type="radio" name="radios15_1"class="mt-1"
                                                 data-bs-toggle="modal" data-bs-target="#frmodal" />
@@ -434,8 +437,8 @@
             </div>
 
             <div class="row justify-content-between">
-                <div class="col-lg-3 col-sm-12 ps-lg-5">
-                    <table class="inline-table w-100 border-0 mt-3">
+                <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
+                    <table class="inline-table border-0 mt-3" style="width:110%">
                         <thead>
                             <tr>
                                 <th colspan="2"
@@ -555,12 +558,12 @@
                                 </tbody>
                     </table>
                 </div>
-                <div class="col-lg-3 col-sm-12">
+                <div class="col-lg-3 col-sm-12 px-lg-0">
                     <div class=" mt-2 mx-0 h-150px">
-                        <table class=" inline-table w-100 h-150px ">
+                        <table class=" inline-table h-150px " style="width: 110%">
                             <thead>
                                 <tr>
-                                    <th colspan="6"
+                                    <th colspan="7"
                                         class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                         Booked Pax</th>
                                 </tr>
@@ -588,6 +591,7 @@
                                     @else
                                     <td class="border-0">M</td>
                                     @endif --}}
+                                    <td class="border-0 fw-bold">Total</td>
                                     <td class="border-0">INF</td>
                                 </tr>
                             </thead>
@@ -614,6 +618,10 @@
                                     </td>
                                     <td class="border-0 text-center">
                                         <input type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
+                                    <td class="border-0 text-center">
+                                        <input type="text"  autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_inf_booked" name="pax_inf_booked">
                                     </td>
                                 </tr>
@@ -621,7 +629,7 @@
 
 
                                 <tr>
-                                    <td class="border-0 text-center fs-8 text-dark">Total</td>
+                                    <td class="border-0 text-start fs-8 text-dark">Total</td>
 
                                     <td class="border-0 text-center">
                                         <input type="text"
@@ -652,10 +660,20 @@
                                         value=""
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
+                                    <td class="border-0 text-center">
+
+                                        <input type="text"  autocomplete="off"
+                                        value=""
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
                                 </tr>
 
                                 <tr>
-                                    <td class="border-0 text-center fs-9 text-dark">AVBL</td>
+                                    <td class="border-0 text-start fs-9 text-dark">Available</td>
+                                    <td class="border-0 text-center">
+                                        <input type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
                                     <td class="border-0 text-center">
                                         <input type="text"  autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -715,10 +733,10 @@
                                 <td class="border-0">Y</td>
                             @else
                                 <td class="border-0">M</td>
-                            @endif --}}
+                                @endif --}}
+                                <td class="border-0 fw-bold">Total</td>
                             <td class="border-0">INF</td>
                             <td class="border-0">JMP</td>
-                            <td class="border-0">Total</td>
                                 </tr>
                             </thead>
                             <tbody>
@@ -754,14 +772,14 @@
 
                                     </td>
                                     <td class="border-0 text-center">
+                                        <input type="text"   value=""
+                                        autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_actual" name="pax_a_actual">
+                                    </td>
+                                    <td class="border-0 text-center">
                                             <input type="text"
                                                 autocomplete="off"
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_inf_actual" name="pax_inf_actual">
 
-                                    </td>
-                                    <td class="border-0 text-center">
-                                            <input type="text"   value=""
-                                                autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_a_actual" name="pax_a_actual">
                                     </td>
                                     <td class="border-0 text-center">
                                             <input type="text"   value=""
@@ -807,7 +825,7 @@
 
 
                                 <tr>
-                                    <td class="fs-9 text-dark">AVBL</td>
+                                    <td class="fs-9 text-dark">Available</td>
                                     <td class="border-0 text-center">
 
                                         <input type="text"  autocomplete="off"
@@ -853,97 +871,12 @@
 
 
             <div class="row justify-content-between">
-
-                <div class="col-lg-3 col-sm-12 ps-lg-5">
-                    <table class=" inline-table mt-4 w-100 h-125px">
-                        <thead>
-                            <tr>
-                                <th colspan="6" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    Zone
-                                    Seating
-                                </th>
-                            </tr>
-                            <tr>
-                                <th></th>
-                            </tr>
-                            <tr class="fs-8 fw-normal text-center">
-                                <td class="border-0"></td>
-                                <td class="border-0">OA</td>
-                                <td class="border-0">OB</td>
-                                <td class="border-0">OC</td>
-                                <td class="border-0">OD</td>
-                                <td class="border-0">OE</td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="fs-9 text-dark text-nowrap">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oa" name="oa">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="ob" name="ob">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oc" name="oc">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="od" name="od">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oe" name="oe">
-
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="fs-9 text-dark">Total</td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="col-lg-3 col-sm-12">
+                <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
                     <div class="table-responsive payloadTableMain">
-                        <table class=" inline-table w-100 mt-4 h-150px">
+                        <table class=" inline-table mt-4 h-150px" style="width: 110%">
                             <thead>
                                 <tr>
-                                    <th colspan="6" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                    <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
                                         Catering</th>
                                 </tr>
                                 <tr>
@@ -955,6 +888,7 @@
                                     <td>C</td>
                                     <td>W</td>
                                     <td>Y</td>
+                                    <td class="fw-bold">Total</td>
                                     <td>INF</td>
                                 </tr>
                             </thead>
@@ -990,12 +924,22 @@
                                     <td class="border-0 text-center">
 
                                             <input  type="text"  autocomplete="off"
+                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+
+                                    </td>
+                                    <td class="border-0 text-center">
+
+                                            <input  type="text"  autocomplete="off"
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="catering_inf" name="catering_inf">
 
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="fs-9 text-dark">SPCL MEAL</td>
+                                    <td class="border-0 text-center">
+                                        <input type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
                                     <td class="border-0 text-center">
                                         <input type="text"  autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -1039,18 +983,120 @@
                                         <input type="text"  autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
+                                    <td class="border-0 text-center">
+                                        <input type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+                <div class="col-lg-3 col-sm-12 px-lg-0 ">
+                    <table class=" inline-table mt-4 h-125px" style="width: 110%">
+                        <thead>
+                            <tr>
+                                <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                    Zone
+                                    Seating
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                            </tr>
+                            <tr class="fs-8 fw-normal text-center">
+                                <td class="border-0"></td>
+                                <td class="border-0">OA</td>
+                                <td class="border-0">OB</td>
+                                <td class="border-0">OC</td>
+                                <td class="border-0">OD</td>
+                                <td class="border-0">OE</td>
+                                <td class="border-0">OF</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fs-9 text-dark text-nowrap">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oa" name="oa">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="ob" name="ob">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oc" name="oc">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="od" name="od">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oe" name="oe">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fs-9 text-dark">Total</td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+
+
+
 
                 <div class="col-lg-4 col-sm-12 ">
                     <div class="table-responsive payloadTableMain">
                         <table class=" inline-table mt-4 w-100 h-125px">
                             <thead>
                                 <tr>
-                                    <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
+                                    <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
                                 </tr>
                                 <tr>
                                     <th></th>
@@ -1061,7 +1107,8 @@
                                     <td class="border-0">M</td>
                                     <td class="border-0">F</td>
                                     <td class="border-0">C</td>
-                                    <td class="border-0">I</td>
+                                    <td class="border-0 fw-bold">Total</td>
+                                    <td class="border-0">INF</td>
                                     <td class="border-0">JMP</td>
                                 </tr>
                             </thead>
@@ -1092,6 +1139,12 @@
 
                                             <input  type="text"  autocomplete="off"
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="pax_ch_actual" name="pax_ch_actual">
+
+                                    </td>
+                                    <td class="border-0 text-center">
+
+                                            <input  type="text"  autocomplete="off"
+                                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
 
                                     </td>
                                     <td class="border-0 text-center">
@@ -1146,6 +1199,13 @@
                                             value=""
                                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                         </td>
+                                        <td class="border-0 text-center">
+
+                                            <input type="text"  autocomplete="off"
+                                                value=""
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                            </td>
+                                    </tr>
                                 </tr>
 
                             </tbody>
@@ -1261,7 +1321,7 @@
 
                     <tr>
                         <td class=" d-flex pt-12 fs-2 fw-bolder text-danger ps-5">
-                            123+4 INF + 1 JMP</td>
+                             </td>
                     </tr>
                 </tbody>
             </table>

@@ -1,5 +1,5 @@
 <div class="add-search row align-items-center mt-md-1">
-    <div class="add-button px-1 col-11 ms-2 col-lg-2 text-md-start">
+    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal" data-target="#editflightnumbermodal">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Flight No.

@@ -8,13 +8,14 @@
     <div class="navigation my-0 ">
 
 
-        <ul class="nav nav-tabs nav-line-tabs mb-5 " role="tablist">
-            <li class="nav-item" role="presentation">
-                <a class="nav-link active " data-bs-toggle="tab" aria-selected="true" role="tab" tabindex="-1">Home /
-                    Admin / Flight Number</a>
-            </li>
-
-        </ul>
+        <div class=" d-flex align-items-start">
+            <div aria-label="Breadcrumb" class="steps rounded">
+                <ul class="d-flex mb-0 list-style-none ps-0">
+                    <li><a href="#" >Admin</a></li>
+                    <li><a href="#" class="secondStep">Flight Numbers</a></li>
+                </ul>
+            </div>
+        </div>
 
         <div class="mb-5">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal" data-bs-target="#AddNewFlightNumber">

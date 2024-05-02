@@ -1,12 +1,27 @@
 <table class="table  dataTable no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
     <thead>
         <tr>
-            <th class="text-center align-middle px-0">No.</th>
-            <th class="text-center align-middle px-0">Logo</th>
-            <th class="text-center align-middle px-0">Name</th>
-            <th class="text-center align-middle px-0">IATA</th>
-            <th class="text-center align-middle px-0">ICAO</th>
-            <th class="text-center align-middle px-0">Handling Airport (Terminal)</th>
+            <th rowspan="2" class="text-center align-middle px-0">No.</th>
+            <th rowspan="2" class="text-center align-middle px-0">Logo</th>
+            <th rowspan="2" class="text-center align-middle px-0">Name</th>
+            <th rowspan="2" class="text-center align-middle px-0">IATA</th>
+            <th rowspan="2" class="text-center align-middle px-0">ICAO</th>
+            <th colspan="4" class="text-center align-middle px-0">Handling Airport (Terminal)</th>
+        </tr>
+        <tr>
+            <th>
+                FRA
+            </th>
+            <th>
+                MUC
+            </th>
+            <th>
+                HAM
+            </th>
+            <th>
+                DUS
+            </th>
+        </tr>
     </thead>
     <tbody></tbody>
 </table>

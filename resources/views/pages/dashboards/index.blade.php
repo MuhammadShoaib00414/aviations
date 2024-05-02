@@ -24,9 +24,9 @@
                     </h3>
 
                     <!--begin::Toolbar-->
-                    <div class="card-toolbar">
+                    {{-- <div class="card-toolbar">
                         <a href="#" class="btn btn-sm btn-light">Report Cecnter</a>
-                    </div>
+                    </div> --}}
                     <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->
@@ -482,7 +482,7 @@
     <!--begin::Row-->
     <div class="row g-5 g-xl-10 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
@@ -496,7 +496,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body px-5 py-1 arilinePunctualityCol">
+                <div class="card-body px-5 pt-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
 
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
@@ -518,16 +518,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     On-Time
                                 </span>
-                                <!--end::Value-->
-                                <!--begin::Progress-->
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-success">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -537,14 +537,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 10 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-bg-warning">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -554,15 +556,17 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 30 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-orange">
-                                    <div class="progress-bar" role="progressbar"
-                                        style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -572,14 +576,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Above 1 hr
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-danger">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
-                                        aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     87
                                 </span>
                                 <!--end::Value-->
@@ -615,16 +621,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     On-Time
                                 </span>
-                                <!--end::Value-->
-                                <!--begin::Progress-->
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-success">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -634,14 +640,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 10 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-bg-warning">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -651,15 +659,17 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 30 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-orange">
-                                    <div class="progress-bar" role="progressbar"
-                                        style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -669,14 +679,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Above 1 hr
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-danger">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
-                                        aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     87
                                 </span>
                                 <!--end::Value-->
@@ -712,16 +724,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     On-Time
                                 </span>
-                                <!--end::Value-->
-                                <!--begin::Progress-->
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-success">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -731,14 +743,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 10 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-bg-warning">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -748,15 +762,17 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 30 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-orange">
-                                    <div class="progress-bar" role="progressbar"
-                                        style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -766,14 +782,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Above 1 hr
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-danger">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
-                                        aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     87
                                 </span>
                                 <!--end::Value-->
@@ -808,16 +826,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     On-Time
                                 </span>
-                                <!--end::Value-->
-                                <!--begin::Progress-->
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-success">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -827,14 +845,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 10 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-bg-warning">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -844,15 +864,17 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 30 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-orange">
-                                    <div class="progress-bar" role="progressbar"
-                                        style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -862,14 +884,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Above 1 hr
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-danger">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
-                                        aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     87
                                 </span>
                                 <!--end::Value-->
@@ -905,16 +929,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     On-Time
                                 </span>
-                                <!--end::Value-->
-                                <!--begin::Progress-->
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-success">
-                                    <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -924,14 +948,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 10 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-bg-warning">
-                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
-                                        aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -941,15 +967,17 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Within 30 min
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-orange">
-                                    <div class="progress-bar" role="progressbar"
-                                        style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
-                                        aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     65
                                 </span>
                                 <!--end::Value-->
@@ -959,14 +987,16 @@
                                 <span class="text-gray-500 fw-semibold pe-3 w-100px">
                                     Above 1 hr
                                 </span>
-                                <div class="progress h-6px  min-w-100px me-3 bg-light-danger">
-                                    <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
-                                        aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
                                 </div>
                                 <!--end::Progress-->
 
                                 <!--begin::Value-->
-                                <span class="text-gray-500 fw-semibold">
+                                <span class="text-gray-500 fw-semibold ms-3">
                                     87
                                 </span>
                                 <!--end::Value-->
@@ -983,7 +1013,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
@@ -1011,7 +1041,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
@@ -1090,7 +1120,7 @@
     <!--end::Row-->
     <div class="row g-5 g-xl-10 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <!--begin::Card widget 17-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
@@ -1196,7 +1226,7 @@
             <!--end::Card widget 17-->
             <!--begin::Col-->
         </div>
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <div class="card card-flush h-md-100" style="background-color: #ebeff0">
                 <!--begin::Header-->
                 <div class="card-header flex-nowrap pt-0">
@@ -1289,7 +1319,7 @@
 
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <!--begin::Table widget 14-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
@@ -1902,7 +1932,7 @@
     <!--end::Col-->
     <div class="row g-5 g-xl-10 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <!--begin::List widget 26-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
@@ -2098,7 +2128,7 @@
             <!--end::LIst widget 26-->
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <!--begin::List widget 26-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
@@ -2156,7 +2186,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-xl-4 col-xxl-3 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->

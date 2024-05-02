@@ -1,68 +1,87 @@
-<div class="add-button col-lg-2 py-6 text-center text-md-start">
-    <button class="border-0 py-4 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal" data-bs-target="#addStaffLocation">
-        <span class="rounded me-1 text-white py-1 px-2" style="background: #00a100;">+</span>
+
+<div class="add-button  col-11  col-lg-2  text-md-start mt-4">
+    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+    data-bs-target="#addStaffLocation">
+        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Staff Location
     </button>
 </div>
 
-<div class="d-flex flex-stack mb-5">
-    <div class="d-flex align-items-center position-relative my-1">
-        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-            <span class="path1"></span>
-            <span class="path2"></span>
-        </i>
-        <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search Staff Locations"/>
-    </div>
-    <div class="d-flex justify-content-end">
-        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-            <i class="ki-duotone ki-exit-down fs-2">
+<div class="row mt-2">
+    <div class="col searchCol">
+        <div class="d-flex align-items-center position-relative my-1">
+            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            Export Report
-        </button>
-        <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
-            <div class="menu-item px-3">
-                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-            </div>
-            <div class="menu-item px-3">
-                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-            </div>
-            <div class="menu-item px-3">
-                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-            </div>
-            <div class="menu-item px-3">
-                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-            </div>
+            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
         </div>
-        <div id="kt_datatable_export_buttons" class="d-none"></div>
-        <div  data-kt-docs-table-toolbar="base">
-            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-filter fs-2">
+    </div>
+    <div class="col-sm-5 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns">
+            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Filters
+                Export Report
             </button>
-            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                <div class="px-7 py-5">
-                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                 </div>
-                <div class="separator border-gray-200"></div>
-                <div class="px-7 py-5">
-                    <section class="mb-10">
-                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                <option selected value="Active">Online</option>
-                                <option value="Inactive">Offline</option>>
-                            </select>
-                        </div>
-                    </section>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                </div>
+            </div>
+            <div id="kt_datatable_export_buttons" class="d-none"></div>
+            <div data-kt-docs-table-toolbar="base">
+                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-filter fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Filters
+                </button>
+                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                    id="kt-toolbar-filter">
+                    <div class="px-7 py-5">
+                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                    </div>
+                    <div class="separator border-gray-200"></div>
+                    <div class="px-7 py-5">
+                        <section class="mb-10">
+                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                <select class="form-select form-select-sm form-select-solid"
+                                    name="filter_status" id="filter_status">
 
-                    <div class="d-flex justify-content-end">
-                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                    <option selected="" value="Y">Online</option>
+                                    <option value="N">Offline</option>&gt;
+                                </select>
+                            </div>
+                        </section>
+
+                        <div class="d-flex justify-content-end">
+                            <button
+                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                data-kt-menu-dismiss="true"
+                                data-kt-docs-table-filter="reset">Reset</button>
+                            <button class="btn-filter-apply btn btn-sm btn-primary"
+                                data-kt-menu-dismiss="true"
+                                data-kt-docs-table-filter="filter">Apply</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -106,24 +125,26 @@
     </div>
 </div>
 
-<table class="table table-condensed table-striped table-bordered table-sm align-middle" id="kt_table_handling_stafflocations">
-    <thead class="bg-gray-300">
-    <tr>
-        <th scope="col">No.</th>
-        <th scope="col">Name</th>
-        <th scope="col">IATA</th>
-        <th scope="col">ICAO</th>
-        <th scope="col">City</th>
-        
-        <th scope="col">Country</th>
-        <th scope="col">Time-zone</th>
-        <th scope="col">Handling&nbsp;Airports</th>
-        <th scope="col">Email&nbsp;Forwarding</th>
-        <th class="no_export" scope="col">Actions</th>
+<div class=" table-responsive">
+    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_stafflocations">
+        <thead>
+            <tr>
+        <th class="px-5 text-nowrap">No.</th>
+        <th class="px-5 text-nowrap">Name</th>
+        <th class="px-5 text-nowrap">IATA</th>
+        <th class="px-5 text-nowrap">ICAO</th>
+        <th class="px-5 text-nowrap">City</th>
+
+        <th class="px-5 text-nowrap">Country</th>
+        <th class="px-5 text-nowrap">Time-zone</th>
+        <th class="px-5 text-nowrap">Handling Airports</th>
+        <th class="px-5 text-nowrap">Email Forwarding</th>
+        <th class="no_export" class="px-5 text-nowrap">Actions</th>
     </tr>
     </thead>
     <tbody></tbody>
 </table>
+</div>
 @push('scripts')
     <script>
         $('#stafflocations').on('click', function () {

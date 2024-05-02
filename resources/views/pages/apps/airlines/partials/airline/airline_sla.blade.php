@@ -2,9 +2,11 @@
     <div class="d-flex">
         <span role="presentation" class="mr-3 nav-item-inner">
             <a role="tab" aria-selected="true" href="javascript:void(0)"
-                class="active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 filter-anchor all-airports-tab airport-tab"
+                class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center active filter-anchor all-airports-tab"
                 data-airport-id="all_airports" data-airline-id="{{ $airlineId }}">
                 All Airports
+                       <span class="underline"></span>
+
             </a>
         </span>
         @php
@@ -14,9 +16,11 @@
         @foreach ($uniqueAirports as $sla)
             <span role="presentation" class="mr-3 nav-item-inner">
                 <a role="tab" aria-selected="true" href="javascript:void(0)"
-                    class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 filter-anchor airport-tab"
+                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center filter-anchor airport-tab"
                     data-airport-id="{{ $sla->airport_id }}" data-airline-id="{{ $airlineId }}">
                     {{ $sla->airport_iata_code }}
+                           <span class="underline"></span>
+
                 </a>
             </span>
         @endforeach
@@ -37,11 +41,11 @@
     <table class="table  mt-4 align-middle" id="kt_table_handling_airline_sla">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="align-middle text-center px-2" rowspan="2">No.</th>
-                <th class="px-2" rowspan="2">Service</th>
-                <th class="px-2" rowspan="2">Decode</th>
-                <th nowrap="nowrap" class="px-2" rowspan="2">Include All Stations</th>
-                <th nowrap="nowrap" class="px-2 text-center" colspan="5">Turnaround
+                <th class="align-middle text-center px-5" rowspan="2">No.</th>
+                <th class="px-5" rowspan="2">Service</th>
+                <th class="px-5" rowspan="2">Decode</th>
+                <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
+                <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
                     Services
                 </th>
                 <th nowrap="nowrap" colspan="5" class="text-center">
@@ -50,25 +54,15 @@
                 <th nowrap="nowrap" colspan="5" class="text-center">
                     Departure Services
                 </th>
-                <th nowrap="nowrap" colspan="2" class="px-2     text-center">
+                <th nowrap="nowrap" colspan="2" class="px-5 text-center">
                     Effective Time
                 </th>
-                <th nowrap="nowrap" rowspan="2">Actions</th>
+                <th nowrap="nowrap" class="px-5 text-center" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td nowrap="nowrap" class="px-2">Staff Req
+                <td nowrap="nowrap" class="px-5">Staff Req
                 </td>
-                <td nowrap="nowrap" class="px-2">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
-                    Time
-                </td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-2">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-2">Staff Min
+                <td nowrap="nowrap" class="px-5">Staff Min
                 </td>
                 <td nowrap="nowrap" class="px-6">Report
                     Time
@@ -76,9 +70,9 @@
                 <td nowrap="nowrap" class="px-6">Release Time</td>
                 <td nowrap="nowrap"> &nbsp;Duration
                 </td>
-                <td nowrap="nowrap" class="px-2">Staff Req
+                <td nowrap="nowrap" class="px-5">Staff Req
                 </td>
-                <td nowrap="nowrap" class="px-2">Staff Min
+                <td nowrap="nowrap" class="px-5">Staff Min
                 </td>
                 <td nowrap="nowrap" class="px-6">Report
                     Time
@@ -86,7 +80,17 @@
                 <td nowrap="nowrap" class="px-6">Release Time</td>
                 <td nowrap="nowrap"> &nbsp;Duration
                 </td>
-                <td nowrap="nowrap" class="px-2">
+                <td nowrap="nowrap" class="px-5">Staff Req
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Min
+                </td>
+                <td nowrap="nowrap" class="px-6">Report
+                    Time
+                </td>
+                <td nowrap="nowrap" class="px-6">Release Time</td>
+                <td nowrap="nowrap"> &nbsp;Duration
+                </td>
+                <td nowrap="nowrap" class="px-5">
                     From</td>
                 <td nowrap="nowrap">To
                 </td>

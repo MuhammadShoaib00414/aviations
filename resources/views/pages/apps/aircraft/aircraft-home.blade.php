@@ -11,27 +11,29 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">Admin</a></li>
-                <li><a href="#">Aircraft</a></li>
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep">Aircraft</a></li>
             </ul>
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="true" href="#aircraft_main" data-bs-toggle="tab" tabindex="-1">
-                Aircraft
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                role="tab" aria-selected="true" href="#aircraft_main" data-bs-toggle="tab" tabindex="-1">
+                Aircraft</button>
         </li>
-        <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#aircraft_fleet" data-bs-toggle="tab" tabindex="-1">
-                Fleet
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                role="tab" aria-selected="false" href="#aircraft_fleet" data-bs-toggle="tab" tabindex="-1">
+                Fleet</button>
         </li>
-        <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#aircraft_sub-fleet" data-bs-toggle="tab" tabindex="-1">
-                Sub Fleet
-            </a>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                role="tab" aria-selected="false" href="#aircraft_sub-fleet" data-bs-toggle="tab" tabindex="-1">
+                Sub Fleet</button>
         </li>
     </ul>
 
@@ -161,7 +163,7 @@
                             <th colspan="1" nowrap="nowrap">Engine Power</th>
                         </tr>
                     </thead>
-                  
+
                 </table>
             </div>
 
@@ -715,80 +717,80 @@
             //             type: "GET",
             //         },
             //         columns: [
-                    //     { data: 'crew', name: 'crew', className: 'text-center' }, 
+                    //     { data: 'crew', name: 'crew', className: 'text-center' },
                     //     { data: 'passengers', name: 'passengers', className: 'text-center' },
-                    //     { data: 'propulsion', name: 'propulsion', className: 'text-center' }, 
+                    //     { data: 'propulsion', name: 'propulsion', className: 'text-center' },
                     //     { data: 'mvt_name', name: 'mvt_name', className: 'text-center' },
-                    //     { data: 'engine_model', name: 'engine_model', className: 'text-center' }, 
-                    //     { data: 'engine_power', name: 'engine_power', className: 'text-center' }, 
-                    //     { data: 'alt_engine_model', name: 'alt_engine_model', className: 'text-center' }, 
+                    //     { data: 'engine_model', name: 'engine_model', className: 'text-center' },
+                    //     { data: 'engine_power', name: 'engine_power', className: 'text-center' },
+                    //     { data: 'alt_engine_model', name: 'alt_engine_model', className: 'text-center' },
                     //     { data: 'alt_engine_power', name: 'alt_engine_power', className: 'text-center' }
-                    //     { data: 'speed', name: 'speed', className: 'text-center' }, 
-                    //     { data: 'mmo', name: 'mmo', className: 'text-center' }, 
+                    //     { data: 'speed', name: 'speed', className: 'text-center' },
+                    //     { data: 'mmo', name: 'mmo', className: 'text-center' },
                     //     { data: 'service_ceiling', name: 'service_ceiling', className: 'text-center' },
-                    //     { data: 'range', name: 'range', className: 'text-center' }, 
-                    //     { data: 'empty_weight', name: 'empty_weight', className: 'text-center' }, 
-                    //     { data: 'max_takeoff_weight', name: 'max_takeoff_weight', className: 'text-center' }, 
+                    //     { data: 'range', name: 'range', className: 'text-center' },
+                    //     { data: 'empty_weight', name: 'empty_weight', className: 'text-center' },
+                    //     { data: 'max_takeoff_weight', name: 'max_takeoff_weight', className: 'text-center' },
                     //     { data: 'max_landing_weight', name: 'max_landing_weight', className: 'text-center' },n
-                    //     { data: 'wing_span', name: 'wing_span', className: 'text-center' }, 
+                    //     { data: 'wing_span', name: 'wing_span', className: 'text-center' },
                     //     { data: 'wing_area', name: 'wing_area', className: 'text-center' },
-                    //     { data: 'length', name: 'length', className: 'text-center' }, 
-                    //     { data: 'height', name: 'height', className: 'text-center' }, 
-                    //     { data: 'first_flight', name: 'first_flight', className: 'text-center' }, 
-                    //     { data: 'production_status', name: 'production_status', className: 'text-center' }, 
-                    //     { data: 'developed_from', name: 'developed_from', className: 'text-center' }, 
-                    //     { data: 'icao_code', name: 'icao_code', className: 'text-center' }, 
-                    //     { data: 'iata_code', name: 'iata_code', className: 'text-center' }, 
-                    //     { data: 'faa_tcds', name: 'faa_tcds', className: 'text-center' }, 
-                    //     { data: 'easa_tcds', name: 'easa_tcds', className: 'text-center' }, 
-                    //     { data: 'data_version', name: 'data_version', className: 'text-center' }, 
-                    //     { data: 'variants', name: 'variants', className: 'text-center' }, 
+                    //     { data: 'length', name: 'length', className: 'text-center' },
+                    //     { data: 'height', name: 'height', className: 'text-center' },
+                    //     { data: 'first_flight', name: 'first_flight', className: 'text-center' },
+                    //     { data: 'production_status', name: 'production_status', className: 'text-center' },
+                    //     { data: 'developed_from', name: 'developed_from', className: 'text-center' },
+                    //     { data: 'icao_code', name: 'icao_code', className: 'text-center' },
+                    //     { data: 'iata_code', name: 'iata_code', className: 'text-center' },
+                    //     { data: 'faa_tcds', name: 'faa_tcds', className: 'text-center' },
+                    //     { data: 'easa_tcds', name: 'easa_tcds', className: 'text-center' },
+                    //     { data: 'data_version', name: 'data_version', className: 'text-center' },
+                    //     { data: 'variants', name: 'variants', className: 'text-center' },
                     // ],
-            //         order: [[1, 'asc']], 
+            //         order: [[1, 'asc']],
             //     });
 
             var AircraftTable =   $('#kt_table_aircraft').DataTable({
         processing: true,
         serverSide: true,
         ajax: {
-            url: '/aircraft', 
+            url: '/aircraft',
             type: 'GET',
         },
         columns: [
             { data: 'id', name: 'id' },
-            { data: 'name', name: 'name', className: 'text-center' }, 
-            { data: 'crew', name: 'crew', className: 'text-center' }, 
+            { data: 'name', name: 'name', className: 'text-center' },
+            { data: 'crew', name: 'crew', className: 'text-center' },
                         { data: 'passengers', name: 'passengers', className: 'text-center' },
-                        { data: 'propulsion', name: 'propulsion', className: 'text-center' }, 
+                        { data: 'propulsion', name: 'propulsion', className: 'text-center' },
                         { data: 'mvt_name', name: 'mvt_name', className: 'text-center' },
-                        { data: 'engine_model', name: 'engine_model', className: 'text-center' }, 
-                        { data: 'engine_power', name: 'engine_power', className: 'text-center' }, 
-                        { data: 'engine_model_2', name: 'engine_model_2', className: 'text-center' }, 
+                        { data: 'engine_model', name: 'engine_model', className: 'text-center' },
+                        { data: 'engine_power', name: 'engine_power', className: 'text-center' },
+                        { data: 'engine_model_2', name: 'engine_model_2', className: 'text-center' },
                         { data: 'engine_power_2', name: 'engine_power_2', className: 'text-center' },
-                        { data: 'engine_model_3', name: 'engine_model_3', className: 'text-center' }, 
+                        { data: 'engine_model_3', name: 'engine_model_3', className: 'text-center' },
                         { data: 'engine_power_3', name: 'engine_power_3', className: 'text-center' },
-                        { data: 'speed', name: 'speed', className: 'text-center' }, 
-                        { data: 'mmo', name: 'mmo', className: 'text-center' }, 
+                        { data: 'speed', name: 'speed', className: 'text-center' },
+                        { data: 'mmo', name: 'mmo', className: 'text-center' },
                         { data: 'service_ceiling', name: 'service_ceiling', className: 'text-center' },
-                        { data: 'range', name: 'range', className: 'text-center' }, 
-                        { data: 'empty_weight', name: 'empty_weight', className: 'text-center' }, 
-                        { data: 'max_takeoff_weight', name: 'max_takeoff_weight', className: 'text-center' }, 
-                        { data: 'max_landing_weight', name: 'max_landing_weight', className: 'text-center' },   
-                        { data: 'wing_span', name: 'wing_span', className: 'text-center' }, 
+                        { data: 'range', name: 'range', className: 'text-center' },
+                        { data: 'empty_weight', name: 'empty_weight', className: 'text-center' },
+                        { data: 'max_takeoff_weight', name: 'max_takeoff_weight', className: 'text-center' },
+                        { data: 'max_landing_weight', name: 'max_landing_weight', className: 'text-center' },
+                        { data: 'wing_span', name: 'wing_span', className: 'text-center' },
                         { data: 'wing_area', name: 'wing_area', className: 'text-center' },
-                        { data: 'Length', name: 'length', className: 'text-center' }, 
-                        { data: 'Height', name: 'height', className: 'text-center' }, 
-                        { data: 'first_flight', name: 'first_flight', className: 'text-center' }, 
-                        { data: 'production_status', name: 'production_status', className: 'text-center' }, 
-                        { data: 'developed_from', name: 'developed_from', className: 'text-center' }, 
-                        { data: 'icao_code', name: 'icao_code', className: 'text-center' }, 
-                        { data: 'iata_code', name: 'iata_code', className: 'text-center' }, 
-                        { data: 'FAA_TCDS', name: 'faa_tcds', className: 'text-center' }, 
-                        { data: 'EASA_TCDS', name: 'easa_tcds', className: 'text-center' }, 
-                        { data: 'DATA_FOR', name: 'data_version', className: 'text-center' }, 
-                        { data: 'Variants', name: 'variants', className: 'text-center' }, 
-              
-          
+                        { data: 'Length', name: 'length', className: 'text-center' },
+                        { data: 'Height', name: 'height', className: 'text-center' },
+                        { data: 'first_flight', name: 'first_flight', className: 'text-center' },
+                        { data: 'production_status', name: 'production_status', className: 'text-center' },
+                        { data: 'developed_from', name: 'developed_from', className: 'text-center' },
+                        { data: 'icao_code', name: 'icao_code', className: 'text-center' },
+                        { data: 'iata_code', name: 'iata_code', className: 'text-center' },
+                        { data: 'FAA_TCDS', name: 'faa_tcds', className: 'text-center' },
+                        { data: 'EASA_TCDS', name: 'easa_tcds', className: 'text-center' },
+                        { data: 'DATA_FOR', name: 'data_version', className: 'text-center' },
+                        { data: 'Variants', name: 'variants', className: 'text-center' },
+
+
         ]
     });
 

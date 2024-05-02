@@ -126,34 +126,38 @@ aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-body">
 
             <div class="row">
-                <div class="col-sm-12">
-                    <div class="input-group mt-4">
-                        <input required="" type="text"autocomplete="off" class="input rounded">
-                        <label class="user-label">Name*</label>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="input-group mt-4">
-                        <input required="" type="text"autocomplete="off" class="input rounded">
-                        <label class="user-label">Abbr</label>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="input-group mt-4">
-                        <select required="" type="text"autocomplete="off" class="input rounded h-25px"></select>
-                        <label class="user-label">Type</label>
+                <div class="col-sm-12 d-flex mt-4">
+                    <label class=" w-175px">Name*</label>
+                    <div class="input-group">
+                        <input type="text" class="rounded input">
+
                     </div>
                 </div>
                 <div class="col-sm-12 d-flex mt-4">
-                    <label class="w-150px">Send Notification</label>
-                    <div class="input-group mt-2 ms-2">
-                        <input class="form-check-input h-20px w-20px" type="checkbox"
-                        value="" id="flexSwitch20x30">
+                    <label class=" w-175px">Abbr</label>
+                    <div class="input-group">
+                        <input type="text" class="rounded input">
+
+                    </div>
+                </div>
+                <div class="col-sm-12 d-flex mt-4">
+                    <label class=" w-175px">Type</label>
+                    <div class="input-group">
+                        <select type="text" class="rounded input"></select>
+
                     </div>
                 </div>
 
+                <div class="col-sm-12 d-flex mt-4">
+                    <label class=" w-175px">Send Notification</label>
+                    <div class="input-group">
+                        <input type="checkbox" class="rounded input ms-4 w-25px" value="" id="flexSwitch20x30">
+                    </div>
+                </div>
+
+
             </div>
-        </div>
+          </div>
         <div class="modal-footer pt-0">
 
             <button type="button" class="submitButton float-end">Add</button>

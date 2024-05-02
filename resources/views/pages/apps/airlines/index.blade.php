@@ -2,44 +2,53 @@
     @section('title')
         Airlines
     @endsection
-    @section('breadcrumbs')
-        {{ Breadcrumbs::render('airlines') }}
-    @endsection
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Airlines</a></li>
+            </ul>
+        </div>
+    </div>
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <div class="navigation my-1 ">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link active" data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
-                        role="tab" tabindex="-1" >Airlines</a>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                        data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
+                        role="tab" tabindex="-1">
+                        Airlines</button>
                 </li>
-                <li class="nav-item" role="presentation">
-                    <a class="nav-link" data-bs-toggle="tab" id="service_sla" href="#tabstaffloc"
-                        aria-selected="false" role="tab" tabindex="-1">Services</a>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                        data-bs-toggle="tab" id="service_sla" href="#tabstaffloc"
+                        aria-selected="false" role="tab" tabindex="-1">
+                        Services</button>
+                </li>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                        data-bs-toggle="tab" href="#tabreports"
+                        aria-selected="false" role="tab" tabindex="-1">
+                        Reports</button>
                 </li>
             </ul>
         </div>
-        <div class="add-search row align-items-center mt-md-1">
-            <div class=" add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
-            </div>
-        </div>
-
 
         <div class="tab-content">
             <div class="tab-pane fade show active tableStandard" id="handlingairport" role="tabpanel" aria-labelledby="flightsTab-tab">
                  @include('pages.apps.airlines.partials.handling_airlines')
             </div>
-
-
             <!-- ------------services tab----------- -->
             <div class="tab-pane fade tableStandard" id="tabstaffloc" role="tabpanel" aria-labelledby="flightsTab-tab">
                 @include('pages.apps.airlines.partials.services')
             </div>
-
-
-
-
-
-
+                        <!-- ------------report tab----------- -->
+            <div class="tab-pane fade tableStandard" id="tabreports" role="tabpanel" aria-labelledby="flightsTab-tab">
+                @include('pages.apps.airlines.partials.reports')
+            </div>
         </div>
 @push('script')
         <script>

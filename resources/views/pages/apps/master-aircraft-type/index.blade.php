@@ -7,7 +7,14 @@
     @section('title')
         Master Aircraft Type
     @endsection
-
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep">Aircraft Type</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType" >
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -252,8 +259,8 @@
                         "render": function(data, type, row) {
                             var editBtnId = 'editBtn_' + row.id;
                             var deleteBtnId = 'deleteBtn_' + row.id;
-                            return '<button id="' + editBtnId + '" class="editBtn-sla px-2 py-1 rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
-                                '<button id="' + deleteBtnId + '" class="deleteBtn-sla px-2 py-1 rounded-end" data-id="' + row.id + '">Delete</button>';
+                            return '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
+                                '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
                         }
 
                     }
@@ -266,7 +273,7 @@
 
             $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
                 var id = $(this).data('id');
-                
+
                 Swal.fire({
                     title: 'Are you sure?',
                     text: 'You are about to delete this record.',
@@ -296,7 +303,7 @@
                                 $('#masterAircraftTypeTable').DataTable().ajax.reload();
                             },
                             error: function(xhr, status, error) {
-                             
+
                                 Swal.fire({
                                     icon: 'error',
                                     title: 'Error',
@@ -346,7 +353,7 @@
         }
 
         function Aircrafttype_save() {
-            const id = document.getElementById('editAircraftTypeId').value; 
+            const id = document.getElementById('editAircraftTypeId').value;
             const name = document.getElementById('nameInput').value;
             const iata = document.getElementById('iataInput').value;
             const icao = document.getElementById('icaoInput').value;
@@ -360,7 +367,7 @@
             const ccmPolicy = document.getElementById('ccmPolicyInput').value;
 
             const payload = {
-                id: id, 
+                id: id,
                 name: name,
                 iata: iata,
                 icao: icao,

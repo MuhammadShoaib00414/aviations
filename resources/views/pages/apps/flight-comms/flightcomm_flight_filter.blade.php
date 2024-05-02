@@ -21,7 +21,7 @@
                                 <div class="m-0  d-flex">
                                     <div class="w-70px">
                                         <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
-                                            class="w-65px">
+                                            class="w-65px mh-30px">
                                     </div>
                                     <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-65px">
                                         {{ $item['flight_info'] }}</div>
@@ -38,7 +38,7 @@
                                             <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
                                                 ATD</div>
                                         </div>
-                                        <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27 
+                                        <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27
                                             {{ $item['atd']['time'] }}
                                         </div>
                                     @elseif(isset($item['std']['time']) and !empty($item['std']['time']) and $item['std']['time'] != '--')
@@ -74,8 +74,10 @@
                                         <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['ata']['time'] }}
                                         </div>
                                     @elseif(isset($item['sta']['time']) and !empty($item['sta']['time']) and $item['sta']['time'] != '--')
+                                    <div class="text-dark w-40px">
                                         <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
                                             STA</div>
+                                    </div>
                                         <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['sta']['time'] }}
                                         </div>
                                     @elseif(isset($item['eta']['time']) and !empty($item['eta']['time']) and $item['eta']['time'] != '--')
@@ -111,7 +113,7 @@
     </div>
 </div>
 
-{{-- 
+{{--
 @foreach ($data as $item)
 
 <a href="#" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}" >

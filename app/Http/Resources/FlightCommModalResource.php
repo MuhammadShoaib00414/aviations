@@ -38,7 +38,7 @@ class FlightCommModalResource extends JsonResource
         $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
         $total_bcem = ($this->baggage + $this->cargo + $this->mail);
 
-        $aircraft_aircraft_gate = $this->aircraft->name;
+        $aircraft_aircraft_gate = $this->aircraft?->name;
         if(!empty($this->aircraft->aircraftType?->icao)) {
             $aircraft_aircraft_gate .= "({$this->aircraft->aircraftType?->icao})";
         }
