@@ -753,20 +753,17 @@
         </div>
         <div class="row justify-content-between">
             <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
-                <table class="inline-table w-100 border-0 mt-3">
+                <table class="inline-table border-0 mt-3" style="width:110%">
                     <thead>
                         <tr>
-                            <th colspan="2"
+                            <th colspan="1"
                                 class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                 A/C type</th>
-                            <th
+                                <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
+                            <th colspan="2"
                                 class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                 {{ $flight_details['aircraft']['name'] }}
                             </th>
-                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
-
-                            </th>
-                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
 
                             </th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
@@ -786,7 +783,7 @@
                                 {{ $flight_details['aircraft']['aircraftType']['icao'] }}
                                 @endif
                             </th>
-                            <th colspan="1" class="fw-semibold table-heading-conf text-center px-4">
+                            <th colspan="2" class="fw-semibold table-heading-conf text-center px-4">
                                 @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
                                 {{ $flight_details['aircraftType']['iata'] }}
                                 @else
@@ -796,15 +793,12 @@
                             </th>
                             <th colspan="1"
                                 class=" fw-semibold table-heading-conf text-center text-nowrap">
-                                {{$flight_details['airline']['iata']}}-
-                                @if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 )
-                                {{$flight_details['aircraftType']['iata']}}
+                                {{$flight_details['airline']['iata']}}-@if($flight_details['flight']['aircraft_type_id'] != null AND $flight_details['flight']['aircraft_type_id'] != 0 ){{$flight_details['aircraftType']['iata']}}
                                 @else
                                 {{$flight_details['aircraft']['aircraftType']['iata'] }}
                                 @endif
 
                             </th>
-                            <th class="px-7"></th>
                         </tr>
                         <tr class="fw-semibold table-heading-conf h-20px">
                             <td colspan="5">Config</td>
@@ -969,7 +963,7 @@
             </div>
             <div class="col-lg-3 col-sm-12 px-lg-0">
                 <div class=" mt-2 mx-0 h-175px">
-                    <table class=" inline-table w-100 h-175px ">
+                    <table class=" inline-table h-175px " style="width:110%">
                         <thead>
                             <tr>
                                 <th colspan="7"
@@ -1029,7 +1023,7 @@
                                 @else
                                 <td class="border-0">M</td>
                                 @endif --}}
-                                <td class="border-0">TOTAL</td>
+                                <td class="border-0 fw-bold">Total</td>
                                 <td class="border-0">INF</td>
                             </tr>
                         </thead>
@@ -1297,7 +1291,7 @@
                             </tr>
 
                             <tr>
-                                <td class="fs-9 text-dark">AVBL</td>
+                                <td class="fs-9 text-dark">Available</td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -1391,7 +1385,7 @@
                         @else
                         <td class="border-0"></td>
                         @endif
-                        <td class="border-0">Total</td>
+                        <td class="border-0 fw-bold">Total</td>
                         <td class="border-0">INF</td>
                         <td class="border-0">JMP</td>
                             </tr>
@@ -1687,7 +1681,7 @@
                                 </td>
                             </tr>
                             <tr class="h-30px">
-                                <td class="fs-9 text-dark">AVBL</td>
+                                <td class="fs-9 text-dark">Available</td>
                                 <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
@@ -2042,7 +2036,7 @@
 <div class="row justify-content-between">
     <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
         <div class="table-responsive payloadTableMain">
-            <table class=" inline-table w-100 mt-4">
+            <table class=" inline-table mt-4" style="width:110%">
                 <thead>
                     <tr>
                         <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
@@ -2085,7 +2079,7 @@
                             <td class="border-0"></td>
                             @endif
 
-                        <td class="border-0">TOTAL</td>
+                        <td class="border-0 fw-bold">Total</td>
                         <td class="border-0">INF</td>
                     </tr>
                 </thead>
@@ -2268,7 +2262,7 @@
         </div>
     </div>
     <div class="col-lg-3 col-sm-12 px-lg-0">
-        <table class=" inline-table mt-4 w-100">
+        <table class=" inline-table mt-4" style="width:110%">
             <thead>
                 <tr>
                     <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
@@ -2576,7 +2570,7 @@
                         <td class="border-0">M</td>
                         <td class="border-0">F</td>
                         <td class="border-0">C</td>
-                        <td class="border-0">TOTAL</td>
+                        <td class="border-0 fw-bold">Total</td>
                         <td class="border-0">INF</td>
                         <td class="border-0">JMP</td>
                     </tr>
