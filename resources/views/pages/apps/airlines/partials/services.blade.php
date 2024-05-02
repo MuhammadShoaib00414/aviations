@@ -7,74 +7,72 @@
             </button>
         </a>
     </div>
-    <div class="tab-pane fade show active mb-2 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="row">
-            <div class="col searchCol">
-                <div class="d-flex align-items-center position-relative my-1">
-                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    <input type="text" id="services-search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search Service">
-                </div>
-            </div>
-            <div class="col-sm-5 mt-1 ">
-                <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Export Report
-                    </button>
-                    <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                        data-kt-menu="true">
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                clipboard</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                Excel</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                CSV</a>
-                        </div>
-                        <div class="menu-item px-3">
-                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                PDF</a>
-                        </div>
-                    </div>
-                    <div id="kt_datatable_export_buttons" class="d-none"></div>
-                </div>
-            </div>
-        </div>
-
-
-    </div>
 
 </div>
-
 <ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
     <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="true" href="#tablists" data-bs-toggle="tab"
-            class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
-            List </a>
+        <a role="tab" aria-selected="true" ref="#tablists" data-bs-toggle="tab"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
+            tabindex="-1"> List
+            <span class="underline"></span>
+        </a>
     </li>
-    <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab"
-            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-            tabindex="-1">
-            Log </a>
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab" id="airline_info"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+            Log
+            <span class="underline"></span>
+        </a>
     </li>
 </ul>
+<div class="row mt-2">
+    <div class="col searchCol">
+        <div class="d-flex align-items-center position-relative ">
+            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <span class="path1"></span>
+                <span class="path2"></span>
+            </i>
+            <input type="text" id="services-search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search Service">
+        </div>
+    </div>
+    <div class="col-sm-5 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns">
+            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-down fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                Export Report
+            </button>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                        clipboard</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                        Excel</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                        CSV</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                        PDF</a>
+                </div>
+            </div>
+            <div id="kt_datatable_export_buttons" class="d-none"></div>
+        </div>
+    </div>
+</div>
 <div class="tab-content">
     <div class="tab-pane fade active show" id="tablists" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-middle">
-            <table class="table  mt-4 align-middle" id="kt_table_airline_service">
+            <table class="table align-middle" id="kt_table_airline_service">
                 <thead class="text-center">
                     <tr class="align-middle">
                         <th nowrap="nowrap" class="align-middle text-center px-2" rowspan="2">No.</th>

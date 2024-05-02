@@ -2,27 +2,37 @@
     @section('title')
         Airports
     @endsection
-    @section('breadcrumbs')
-        {{ Breadcrumbs::render('airports') }}
-    @endsection
-    <div class="card">
-        <div class="card-body">
-            <ul class="nav nav-tabs nav-line-tabs nav-line-tabs-2x fs-6">
-                <li class="nav-item">
-                    <a class="nav-link active btn btn-active-light btn-active-color-dark fw-bold" data-bs-toggle="tab" href="#kt_tab_handling_airports">Handling Airports</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link btn btn-active-light btn-active-color-dark fw-bold" data-bs-toggle="tab" id="stafflocations" href="#kt_tab_staff_locations">Staff Locations</a>
-                </li>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Airport</a></li>
             </ul>
-            <div class="tab-content" id="myTabContent">
-                <div class="tab-pane fade show active" id="kt_tab_handling_airports" role="tabpanel">
-                    @include('pages.apps.airport.partials.handling_airports')
-                </div>
-                <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
-                    @include('pages.apps.airport.partials.staff_locations')
-                </div>
-            </div>
+        </div>
+    </div>
+    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                data-bs-toggle="tab" href="#kt_tab_handling_airports" aria-selected="true"
+                role="tab" tabindex="-1">
+                Handling Airports</button>
+        </li>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                data-bs-toggle="tab" id="service_sla" href="#kt_tab_staff_locations"
+                aria-selected="false" role="tab" tabindex="-1">
+                Staff Locations</button>
+        </li>
+    </ul>
+    <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="kt_tab_handling_airports" role="tabpanel">
+            @include('pages.apps.airport.partials.handling_airports')
+        </div>
+        <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
+            @include('pages.apps.airport.partials.staff_locations')
         </div>
     </div>
 </x-default-layout>

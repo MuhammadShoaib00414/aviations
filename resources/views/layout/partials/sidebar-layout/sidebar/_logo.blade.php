@@ -1,7 +1,7 @@
-<div class="app-sidebar-logo px-6" id="kt_app_sidebar_logo">
+<div class="app-sidebar-logo px-6 bg-white border-end border-3 border-bottom-0 " id="kt_app_sidebar_logo">
 	<a href="{{ route('dashboard') }}">
-		<img alt="Logo" src="{{image('logo/logo_client.png')}}" class="h-30px app-sidebar-logo-default" />
-		<img alt="Logo" src="{{image('logo/logo_client.png')}}" class="h-20px app-sidebar-logo-minimize" />
+		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-30px app-sidebar-logo-default" />
+		<img alt="Logo" src="{{image('logo/logo-2.png')}}" class="h-20px app-sidebar-logo-minimize" />
 	</a>
 	<!--end::Logo image-->
 	<!--begin::Sidebar toggle-->
