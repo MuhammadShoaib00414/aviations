@@ -1736,7 +1736,6 @@ class FlightWatchController extends Controller
 
     public function addFlight(Request $request)
     {
-
         $validator = Validator::make($request->all(),[
             'airline_id'        =>  ['required', 'integer'],
             'flight_datetime'   =>  ['required'],
@@ -1763,6 +1762,8 @@ class FlightWatchController extends Controller
             $flight_number = FlightNumber::where('id',$request->flight_number)->first();
             $date = Carbon::parse($request->flight_datetime);
             $flight_day    =   $date->day;
+
+            $flight_datetime = $date->format("Y-m-d");
 
             if ($request->filled('cfg_capacity_a')) {
                 $capacity_a = $request->cfg_capacity_a;
@@ -1799,7 +1800,7 @@ class FlightWatchController extends Controller
                 'aircraft_id'               =>  $request->aircraft_regn_id??null,
                 'departure_airport_id'      =>  $flight_number->departure_airport_id,
                 'arrival_airport_id'        =>  $flight_number->arrival_airport_id,
-                'flight_datetime'           =>  $request->flight_datetime,
+                'flight_datetime'           =>  $flight_datetime,
                 'departure_date'            =>  $request->std,
                 'arrival_date'              =>  $request->sta,
                 'scheduled_departure_time'  =>  $request->std,
@@ -1888,7 +1889,7 @@ class FlightWatchController extends Controller
                 'catering_inf'             =>  $request->catering_inf,
             ]);
 
-            flightSequenceStore($request->flight_datetime);
+            flightSequenceStore($flight_datetime);
             $reply = 1;
             $msg = "success";
         } catch (\Exception $e) {

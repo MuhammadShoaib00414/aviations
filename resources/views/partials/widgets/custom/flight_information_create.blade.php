@@ -1,5 +1,5 @@
 @push('styles')
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css" rel="stylesheet" /> -->
 @endpush
 
 <form method="POST" action="javascript:void(0)" accept-charset="UTF-8" class="form-horizontal" id="form_flight_watch">
@@ -68,13 +68,6 @@
                             <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
                                 data-placeholder="Select Flight No" data-allow-clear="true" id="flight_number" name="flight_number">
                                 <option selected disabled>Select Flight No</option>
-                                {{--
-                                @foreach ($flights as $flight)
-                                    <option> {{substr($flight->flight_info, 2) }}
-                                        {{ $flight->departureAirport->iata_code ?? null }} - {{ $flight->arrivalAirport->iata_code ?? null }}
-                                    </option>
-                                @endforeach
-                                --}}
                             </select>
                         </div>
                         <div class="d-flex align-items-center">
@@ -105,7 +98,7 @@
                         Date
                     </div>
                     <div class="input-group">
-                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" name="flight_datetime" id="flight_datetime" type="date" />
+                        <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker" name="flight_datetime" id="flight_datetime" type="text" />
                     </div>
                 </div>
 
@@ -207,87 +200,95 @@
                                     MVT</div>
                                 <div class="row">
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex"><span class="w-30px me-1">SOBT</span> | <span
-                                                class="w-30px ms-1">STD</span></div>
-                                        <div>
-                                            <input type="text" name="std_display" id="std_display"input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"/>
-                                               <input type="hidden" name="std" id="std">
+                                        <div class="fs-8 text-dark pe-1 d-flex"><span class="w-30px me-1">SOBT</span> | <span class="w-30px ms-1">STD</span></div>
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="std_display" id="std_display"input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"/>
+                                            <input type="hidden" name="std" id="std"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
+                
                                         </div>
                                     </div>
 
-                                    {{-- <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1"></div> | <div class="w-30px ms-1">PTD</div>
-                                        </div>
-                                        <div><input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"
-                                                id="ptd_display" name="ptd_display">
-                                                <input type="hidden" name="ptd" id="ptd">
-                                        </div>
-                                    </div> --}}
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">EOBT</div> | <div class="w-30px ms-1">ETD</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="etd_display" id="etd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="etd" id="etd">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="etd_display" id="etd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="etd" id="etd"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="etd" id="etd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
+
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">TSAT</div> | <div class="w-30px ms-1"></div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="tsat_display" id="tsat_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tsat" id="tsat">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="tsat_display" id="tsat_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tsat" id="tsat"> -->
 
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="tsat" id="tsat" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
+
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">TOBT</div> | <div class="w-30px ms-1"></div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="tobt_display" id="tobt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tobt" id="tobt">
-
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="tobt_display" id="tobt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tobt" id="tobt"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="tobt" id="tobt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">AOBT</div> | <div class="w-30px ms-1"> ATD</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="atd_display" id="atd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="atd" id="atd">
-
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="atd_display" id="atd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="atd" id="atd"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="atd" id="atd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">ETOT</div> | <div class="w-30px ms-1"></div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="etot_display" id="etot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="etot" id="etot">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="etot_display" id="etot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="etot" id="etot"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="etot" id="etot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">CTOT</div> | <div class="w-30px ms-1"></div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="ctot_display" id="ctot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="ctot" id="ctot">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="ctot_display" id="ctot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="ctot" id="ctot"> -->
+
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="ctot" id="ctot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">ATOT</div> | <div class="w-30px ms-1"> ABN</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="abn_display" id="abn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="abn" id="abn">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="abn_display" id="abn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="abn" id="abn"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="abn" id="abn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                 </div>
@@ -296,52 +297,60 @@
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">SIBT</div> | <div class="w-30px ms-1">STA</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="sta_display" id="sta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="sta" id="sta">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="sta_display" id="sta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="sta" id="sta"> -->
+
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="sta" id="sta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
-                                    {{-- <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1"> </div> | <div class="w-30px ms-1">PTA</div>
-                                        </div>
-                                        <div>
-                                            <input type="text" name="pta_display" id="pta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="pta" id="pta">                                        </div>
-                                    </div> --}}
+                                   
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">ELDT</div> | <div class="w-30px ms-1">ETA</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="eta_display" id="eta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="eta" id="eta">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="eta_display" id="eta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="eta" id="eta"> -->
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="eta" id="eta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">ALDT</div> | <div class="w-30px ms-1">TDN</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="tdn_display" id="tdn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="tdn" id="tdn">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="tdn_display" id="tdn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="tdn" id="tdn"> -->
+
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="tdn" id="tdn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">EIBT</div> | <div class="w-30px ms-1"></div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="eibt_display" id="eibt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="eibt" id="eibt">                                        </div>
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="eibt_display" id="eibt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="eibt" id="eibt"> -->
+
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="eibt" id="eibt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >         
+                                        </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
                                             <div class="w-30px me-1">AIBT</div> | <div class="w-30px ms-1">ATA</div>
                                         </div>
-                                        <div>
-                                            <input type="text" name="ata_display" id="ata_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                            <input type="hidden" name="ata" id="ata">
+                                        <div class="input-group">
+                                            <!-- <input type="text" name="ata_display" id="ata_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
+                                            <input type="hidden" name="ata" id="ata"> -->
+
+                                            <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                            <input  type="hidden" name="ata" id="ata" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" >
                                         </div>
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4 ">
@@ -3374,6 +3383,7 @@
         </div>
     </div>
 <!--  fr end -->
+
 <!--  Remove Flight Modal Begin -->
 <div class="modal fade" id="removeFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -3417,6 +3427,7 @@
     </div>
 </div>
 <!--  Remove Flight Modal End -->
+
 <!-- Cancel Flight modal -->
 <div class="modal fade" id="cancelFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
@@ -3480,22 +3491,51 @@
 </div>
 <!-- Cancel Flight modal -->
 @push('scripts')
-<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script> -->
 
 <script>
     $(document).ready(function() {
+        $('.dmyDatepicker').datetimepicker({
+            format:'d-M-Y',
+            timepicker:false
+        });
 
+        // $('.datetime').datetimepicker({
+        //     format: 'DD HH:mm',
+        //     locale: 'en',
+        //     sideBySide: true,
+        //     icons: {
+        //         up: 'fas fa-chevron-up',
+        //         down: 'fas fa-chevron-down',
+        //         previous: 'fas fa-chevron-left',
+        //         next: 'fas fa-chevron-right'
+        //     }
+        // });
+        initDateTimePicker();
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format:'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function(ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate != "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                }
+            });
+        }
 
-        $('.datetime').datetimepicker({
-            format: 'DD HH:mm',
-            locale: 'en',
-            sideBySide: true,
-            icons: {
-                up: 'fas fa-chevron-up',
-                down: 'fas fa-chevron-down',
-                previous: 'fas fa-chevron-left',
-                next: 'fas fa-chevron-right'
-            }
+        $(document).on('click','.datetimepicker-view',function(){
+            var sl = $(this);
+            sl.css('display', 'none');
+            sl.addClass("active");
+            sl.parent().find('.datetimepicker-input').attr('type', 'text');
+            sl.parent().find('.datetimepicker-input').addClass("active");
+            sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
         });
 
 
@@ -3503,9 +3543,7 @@
             e.preventDefault();
             var newRow = $('#delayRows .row').first().clone().show();
             $('#delayRows').append(newRow);
-            });
-
-
+        });
 
 
         $('#removeButton').click(function() {
@@ -3547,95 +3585,6 @@
                     toastr.success("Success", "Airline Added!", MESSAGE_SUCCESS);
                 }
             });
-        });
-
-        //Dates formatting begin
-        $("#std_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#std").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#ptd_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#ptd").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#etd_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#etd").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#tsat_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#tsat").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#tobt_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#tobt").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#atd_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#atd").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#etot_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#etot").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#etot_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#etot").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#ctot_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#ctot").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#abn_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#abn").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#pta_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#pta").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#eta_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#eta").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#tdn_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#tdn").val(selectedDate)
-        });
-
-                //Dates formatting begin
-                $("#eibt_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#eibt").val(selectedDate)
-        });
-
-        $("#sta_display").on('dp.change', function(e) {
-            var selectedDate = e.date.format('YYYY-MM-DD HH:mm');
-            $("#sta").val(selectedDate)
         });
         //Dates formatting end
 
@@ -3865,12 +3814,15 @@
                 method: 'POST',
                 data: formData,
                 success: function(data) {
-                    // console.log(flight_datetime);
-                    $("#form_flight_watch")[0].reset();
-                    $('[data-control="select2"]').val(null).trigger('change');
-                    customMethod(flight_datetime)
-                    my_method(flight_datetime)
-                    toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                    if (data.status == false) {
+                        toastr.error("", data.message, '');
+                    } else {
+                        $("#form_flight_watch")[0].reset();
+                        $('[data-control="select2"]').val(null).trigger('change');
+                        customMethod(flight_datetime)
+                        my_method(flight_datetime)
+                        toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                    }
                 },
                 error: function(xhr, status, error) {
                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
