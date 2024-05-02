@@ -426,7 +426,7 @@
 
             <div class="row justify-content-between">
                 <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
-                    <table class="inline-table w-100 border-0 mt-3">
+                    <table class="inline-table border-0 mt-3" style="width:110%">
                         <thead>
                             <tr>
                                 <th colspan="2"
@@ -548,7 +548,7 @@
                 </div>
                 <div class="col-lg-3 col-sm-12 px-lg-0">
                     <div class=" mt-2 mx-0 h-150px">
-                        <table class=" inline-table w-100 h-150px ">
+                        <table class=" inline-table h-150px " style="width: 110%">
                             <thead>
                                 <tr>
                                     <th colspan="7"
@@ -579,7 +579,7 @@
                                     @else
                                     <td class="border-0">M</td>
                                     @endif --}}
-                                    <td class="border-0">TOTAL</td>
+                                    <td class="border-0 fw-bold">Total</td>
                                     <td class="border-0">INF</td>
                                 </tr>
                             </thead>
@@ -657,7 +657,7 @@
                                 </tr>
 
                                 <tr>
-                                    <td class="border-0 text-center fs-9 text-dark">AVBL</td>
+                                    <td class="border-0 text-center fs-9 text-dark">Available</td>
                                     <td class="border-0 text-center">
                                         <input type="text"  autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
@@ -722,7 +722,7 @@
                             @else
                                 <td class="border-0">M</td>
                                 @endif --}}
-                                <td class="border-0">Total</td>
+                                <td class="border-0 fw-bold">Total</td>
                             <td class="border-0">INF</td>
                             <td class="border-0">JMP</td>
                                 </tr>
@@ -813,7 +813,7 @@
 
 
                                 <tr>
-                                    <td class="fs-9 text-dark">AVBL</td>
+                                    <td class="fs-9 text-dark">Available</td>
                                     <td class="border-0 text-center">
 
                                         <input type="text"  autocomplete="off"
@@ -860,8 +860,102 @@
 
             <div class="row justify-content-between">
                 <div class="col-lg-3 col-sm-12 px-lg-0 ms-lg-5">
+                    <table class=" inline-table mt-4 h-125px" style="width: 110%">
+                        <thead>
+                            <tr>
+                                <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                    Zone
+                                    Seating
+                                </th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                            </tr>
+                            <tr class="fs-8 fw-normal text-center">
+                                <td class="border-0"></td>
+                                <td class="border-0">OA</td>
+                                <td class="border-0">OB</td>
+                                <td class="border-0">OC</td>
+                                <td class="border-0">OD</td>
+                                <td class="border-0">OE</td>
+                                <td class="border-0">OF</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fs-9 text-dark text-nowrap">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oa" name="oa">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="ob" name="ob">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oc" name="oc">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="od" name="od">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oe" name="oe">
+
+                                </td>
+                                <td class="border-0 text-center">
+
+                                        <input  type="text"  autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fs-9 text-dark">Total</td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                                <td class="border-0 text-center">
+                                    <input type="text"  autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-lg-3 col-sm-12 px-lg-0 ">
                     <div class="table-responsive payloadTableMain">
-                        <table class=" inline-table w-100 mt-4 h-150px">
+                        <table class=" inline-table mt-4 h-150px" style="width: 110%">
                             <thead>
                                 <tr>
                                     <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
@@ -876,7 +970,7 @@
                                     <td>C</td>
                                     <td>W</td>
                                     <td>Y</td>
-                                    <td>TOTAL</td>
+                                    <td class="fw-bold">Total</td>
                                     <td>INF</td>
                                 </tr>
                             </thead>
@@ -980,100 +1074,7 @@
                         </table>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-12 px-lg-0">
-                    <table class=" inline-table mt-4 w-100 h-125px">
-                        <thead>
-                            <tr>
-                                <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    Zone
-                                    Seating
-                                </th>
-                            </tr>
-                            <tr>
-                                <th></th>
-                            </tr>
-                            <tr class="fs-8 fw-normal text-center">
-                                <td class="border-0"></td>
-                                <td class="border-0">OA</td>
-                                <td class="border-0">OB</td>
-                                <td class="border-0">OC</td>
-                                <td class="border-0">OD</td>
-                                <td class="border-0">OE</td>
-                                <td class="border-0">OF</td>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="fs-9 text-dark text-nowrap">
 
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oa" name="oa">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="ob" name="ob">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oc" name="oc">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="od" name="od">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" id="oe" name="oe">
-
-                                </td>
-                                <td class="border-0 text-center">
-
-                                        <input  type="text"  autocomplete="off"
-                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-
-                                </td>
-                            </tr>
-                            <tr>
-                                <td class="fs-9 text-dark">Total</td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                                <td class="border-0 text-center">
-                                    <input type="text"  autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
 
 
 
@@ -1093,7 +1094,7 @@
                                     <td class="border-0">M</td>
                                     <td class="border-0">F</td>
                                     <td class="border-0">C</td>
-                                    <td class="border-0">TOTAL</td>
+                                    <td class="border-0 fw-bold">Total</td>
                                     <td class="border-0">INF</td>
                                     <td class="border-0">JMP</td>
                                 </tr>
