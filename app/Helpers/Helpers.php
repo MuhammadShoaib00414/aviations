@@ -2535,7 +2535,6 @@ if (!function_exists('decimalToTime')) {
                         ->get();
             foreach ($duplicates as $duplicate) {
                 $recordsToDelete = FlightSequences::where('flight_id', $duplicate->flight_id)
-                    // ->orderBy('id')
                     ->skip(1)
                     ->take(10)
                     ->get();
@@ -2544,12 +2543,18 @@ if (!function_exists('decimalToTime')) {
                 }
             }
 
+            $parseDate  =   Carbon::parse($date);
+            $startDate  =   $parseDate->startOfDay();
+            $endDate    =   $parseDate->copy()->endOfDay();
+
+            // dd($startDate,$endDate);
 
             $airlines   = Flight::select('airline_id')
-                ->whereBetween('flight_datetime', [$date.' 00:00:00', $date.' 23:59:59'])
+                // ->where('airline_id',68)
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                ->whereNotNull('airline_id')
                 ->distinct()
                 ->get();
-
 
             if (isset($airlines) && count($airlines) > 0) {
                 $row    =   0;
@@ -2572,9 +2577,9 @@ if (!function_exists('decimalToTime')) {
                     )
                         ->where('airline_id' , $airline->airline_id)
                         ->where('status' , 'Active')
-                        ->where(function ($query) use ($date) {
-                            $query->whereBetween('flight_datetime', [$date . ' 00:00:00', $date . ' 23:59:59'])
-                                ->orWhereBetween('scheduled_arrival_time', [$date . ' 00:00:00', $date . ' 23:59:59']);
+                        ->where(function ($query) use ($startDate,$endDate) {
+                            $query->whereBetween('flight_datetime', [$startDate, $endDate])
+                                ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
                         })
                         ->orderBy('scheduled_departure_time', 'ASC')
                         ->orderBy('flight_info', 'ASC')
@@ -2606,13 +2611,6 @@ if (!function_exists('decimalToTime')) {
                         $records[$iValue->id]  = $iValue;
 
                         for ($j = $i+1; $j < $n; $j++) {
-                            // $sat = Carbon::parse($p->scheduled_arrival_time);
-                            // $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
-                            // $timeDifference = $sdt->diffInMinutes($sat);
-                            // if ($timeDifference <= 10) {
-                            //     $sdt->addMinutes(10);
-                            //     $flights[$j]->scheduled_departure_time = $sdt;
-                            // }
 
                             if (
                                 $p->arrival_airport_id === $flights[$j]->departure_airport_id
@@ -2640,7 +2638,7 @@ if (!function_exists('decimalToTime')) {
                             $existFs->update([
                                 'paired_id'                     =>  $flight['paired_id']??null,
                                 'airline_id'                    =>  $flight['airline_id'],
-                                'flight_date'                   =>  $flight['flight_datetime'],
+                                'flight_date'                   =>  $date,
                                 'flight_day'                    =>  $flight['flight_day'],
                                 'flight_info'                   =>  $flight['flight_info'],
                                 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
@@ -2658,7 +2656,7 @@ if (!function_exists('decimalToTime')) {
                                 'flight_id'                     =>  $flight['id'],
                                 'paired_id'                     =>  $flight['paired_id']??null,
                                 'airline_id'                    =>  $flight['airline_id'],
-                                'flight_date'                   =>  $flight['flight_datetime'],
+                                'flight_date'                   =>  $date,
                                 'flight_day'                    =>  $flight['flight_day'],
                                 'flight_info'                   =>  $flight['flight_info'],
                                 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
@@ -2710,33 +2708,12 @@ if (!function_exists('decimalToTime')) {
                         $flights[$i]->col           =   $col;
                         $p                          =   $flights[$i];
                         $records[$flights[$i]->id]  =   $flights[$i];
-
-                        // echo $flights[$i]->flight_info.'=='.$row.'==='.$col;
-                        //         echo "<br>";
-
                         for ($j = $i+1; $j < $n; $j++) {
                             if (
-                                (
-                                    !empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
-                                    && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
-                                    && !array_key_exists($flights[$j]->id,$records)
-                                ) ||
-                                (
-                                    !empty($p->aircraft_type_id) && $p->aircraft_type_id === $flights[$j]->aircraft_type_id
-                                    && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
-                                    && !array_key_exists($flights[$j]->id,$records)
-                                )
+                                !empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
+                                && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                && !array_key_exists($flights[$j]->id,$records)
                             ) {
-
-                                // $sat = Carbon::parse($p->scheduled_arrival_time);
-                                // $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
-                                // $timeDifference = $sdt->diffInMinutes($sat);
-                                // if ($timeDifference < 6) {
-                                //     $sdt->addMinutes(6);
-                                //     $flights[$j]->scheduled_departure_time = $sdt;
-                                // }
-
-
                                 $records[$flights[$j]->id]  =   $flights[$j];
 
                                 $flights[$j]->row   =   $row;
@@ -2745,15 +2722,29 @@ if (!function_exists('decimalToTime')) {
                                 $records[$flights[$i]->id]->paired_id = null;
                                 $flights[$j]->paired_id   =   $p->flight_id;
 
-                                $p = $flights[$j];
-                                // echo $flights[$j]->flight_info.'=='.$row.'==='.$col;
-                                // echo "<br>";
-                            }
-                        }
+                                $p = $flights[$j];                            
+                            } 
+                            // elseif(
+                            //     !empty($p->aircraft_type_id)
+                            //     && !is_null($p->aircraft_type_id) 
+                            //     && !is_null($flights[$j]->aircraft_type_id) 
+                            //     && $p->aircraft_type_id === $flights[$j]->aircraft_type_id
+                            //     && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                            //     && !array_key_exists($flights[$j]->id,$records)
+                            // ) {
+                            //     $records[$flights[$j]->id]  =   $flights[$j];
+
+                            //     $flights[$j]->row   =   $row;
+                            //     ++$col;
+                            //     $flights[$j]->col   =   $col;
+                            //     $records[$flights[$i]->id]->paired_id = null;
+                            //     $flights[$j]->paired_id   =   $p->flight_id;
+
+                            //     $p = $flights[$j];    
+                            // }
+                        } 
                     }
                     foreach ($records as $flight) {
-                        // echo $flight->flight_info.'==='.$flight->paired_id.'=='.$row.'==='.$col;
-                        //         echo "<br>";
 
                         $existFs = FlightSequences::where('id',$flight['id'])->first();
                         if (!empty($existFs)) {
