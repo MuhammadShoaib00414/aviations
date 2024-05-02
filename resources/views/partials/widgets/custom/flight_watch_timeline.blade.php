@@ -86,7 +86,7 @@
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row justify-content-end my-3 rounded" style="border: 1px solid #ececec;padding: 10px;">
+        <div class="row justify-content-end my-3 rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
@@ -97,9 +97,9 @@
                                     {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <input
-                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50"
-                                type="date" value="{{ date('Y-m-d') }}" id="input_date">
+
+                            <input class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter" style="margin:0px;text-align: center;" type="text">
+                            
                             <span class="input-group-text rounded-end nextBtn">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
@@ -116,7 +116,7 @@
                     <div class="d-flex gap-4 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date' : '' }}"
-                                style="background-color: #C1DCFF;border-radius:5px; border:1px solid #ececec;">
+                                style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
                                 <a href="#" class="custom_date_selector" id="{{ $date }}">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
@@ -188,6 +188,23 @@
                 dateFormat: "H:i",
                 time_24hr: true,
             });
+
+            $('.datetimepicker').datetimepicker({
+                format:'Y-m-d',
+                // onShow:function( ct ){
+                //  this.setOptions({
+                //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
+                //  })
+                // },
+                timepicker:false
+            });
+
+            // moment(new Date()).format("Y-m-d")
+            $('.dateFilter').datetimepicker({
+                format:'d-M-Y',
+                value: new Date(),
+                timepicker:false
+            });
         });
 
         $.ajaxSetup({
@@ -197,7 +214,10 @@
         });
         var flight_with_icao = null;
         jQuery(function() {
-            var inputDate = document.getElementById('input_date').value;
+            var inputDate = $(".dateFilter").val();
+
+            // var inputDate = document.getElementById('input_date').value;
+
             my_method(inputDate);
 
             $("#flight_message_csv").on("click", function() {
@@ -212,8 +232,6 @@
             $("#flight_message_pdf").on("click", function() {
                 $(".buttons-pdf").trigger("click");
             });
-
-
             $("#flight_departure_csv").on("click", function() {
                 $(".buttons-csv").trigger("click");
             });
@@ -248,6 +266,7 @@
                         return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
                     });
                 }
+
             });
             jQuery('#airport').on('change', function() {
                 const $select = $(this);
@@ -260,21 +279,23 @@
             });
 
             jQuery('#airline').on('change', function() {
-                var inputDate = document.getElementById('input_date').value;
+                var inputDate = $(".dateFilter").val();
+                // var inputDate = document.getElementById('input_date').value;
                 var airlines = jQuery(this).val();
                 customMethod(inputDate, airlines)
             });
 
             jQuery('#airport').on('change', function() {
-                var inputDate = document.getElementById('input_date').value;
+                var inputDate = $(".dateFilter").val();
+                // var inputDate = document.getElementById('input_date').value;
                 var airports = jQuery(this).val();
                 customMethod(inputDate, [], airports)
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
-                var inputDate = document.getElementById('input_date').value;
-                console.log(inputDate);
+                var inputDate = $(".dateFilter").val();
+                // var inputDate = document.getElementById('input_date').value;
                 customMethod(inputDate)
                 my_method(inputDate)
             });
@@ -287,30 +308,30 @@
             })
 
             $('#btn_next_date').on('click', function() {
-                var currentDate = new Date($('#input_date').val());
+                var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
-                nextdate = formatDate(currentDate)
+                formatedDate = formatDate(currentDate)
 
-                $('#input_date').val(nextdate);
-                var inputDate = document.getElementById('input_date').value;
-                customMethod(inputDate)
-                my_method(inputDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                // var inputDate = document.getElementById('input_date').value;
+                customMethod(formatedDate)
+                my_method(formatedDate)
             })
 
             $('#btn_prev_date').on('click', function() {
-                var currentDate = new Date($('#input_date').val());
+                var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
-                prevdate = formatDate(currentDate)
-                $('#input_date').val(prevdate);
-                var inputDate = document.getElementById('input_date').value;
-                customMethod(inputDate)
-                my_method(inputDate)
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                // var inputDate = document.getElementById('input_date').value;
+                customMethod(formatedDate)
+                my_method(formatedDate)
 
             });
         });
 
         function openModal(flightId) {
-            jQuery('.popupHtmlContent').html(' ');
+            jQuery('.popupHtmlContent').empty();
             $.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-popup',
@@ -344,9 +365,9 @@
                     jQuery('#flightInformationTab-tab').click();
 
                     // jQuery('#flightInformationTab-tab').html('');  //update
-                    jQuery('.flighInfoHtmlContent').html(''); //update
-                    jQuery('.flighInfoHtmlContent').show();
+                    jQuery('.flighInfoHtmlContent').empty(); //update
                     jQuery('.flighInfoHtmlContent').html(response);
+                    jQuery('.flighInfoHtmlContent').show();
                     jQuery('.flighInfoHtmlContent2').hide(); //create
                     $('.flighInfoHtmlContent select[data-control="select2"]').select2();
                     $(".flightInfo-date").flatpickr({
@@ -1172,7 +1193,7 @@
                             });
                             var year = startDate.getFullYear().toString().substr(-2);
                             var selected_date = day + ' ' + month + ' ' + year;
-                            console.log(selected_date);
+                            // console.log(selected_date);
                             customMethod(selected_date)
                             my_method(selected_date)
                         }

@@ -1,7 +1,4 @@
-@push('styles')
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/css/bootstrap-datetimepicker.min.css"
-        rel="stylesheet" />
-@endpush
+
 {{-- <form method="POST" action="#" accept-charset="UTF-8" class="form-horizontal" id="form_flight_watch"> --}}
 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
     <li class="nav-item-inner col" role="presentation">
@@ -116,16 +113,16 @@
                         id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" />
                 </div>
             </div>
+            
             <div class="col-lg-1 px-2 w-xxl-175px w-lg-140px col-sm-6 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Date
                 </div>
                 <div class="input-group">
-
-                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                        type="date" value="{{ $flight_details['scheduled_departure_date_format'] }}" />
+                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker" value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}" name="flight_datetime" id="flight_datetime" type="text" />
                 </div>
             </div>
+
             <div class="col px-2 mt-3 ">
                 <div class="table-heading-conf fw-semibold ps-2">
                     A/C Type
@@ -351,113 +348,92 @@
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex"><span class="w-30px me-1">SOBT</span> | <span
                                         class="w-30px ms-1">STD</span></div>
-                                <div>
+                                <div class="input-group">
+                                    {{--
                                     <input type="text" name="std_display" id="std_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['std']['day_time'] }}"
                                         class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
                                     <input type="hidden" name="std" id="std"
                                         value="{{ $flight_details['flight']['std']['date_time'] ?? '00 00:00' }}">
+                                    --}}
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['std']['day_time'] }}</div>
+                                    <input  type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['std']['date_time'] ?? '' }}">
                                 </div>
                             </div>
-                            {{-- <div class="col-lg-2 col-sm-6 d-flex mt-4">
-                                <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1"></div> | <div class="w-30px ms-1">PTD</div>
-                                </div>
-                                <div>
-                                    <input type="text" name="ptd_display" id="ptd_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['ptd']['day_time'] }}"
-                                        class="datetime input rounded border border-dark border-opacity-50 fs-8" />
-                                    <input type="hidden" name="ptd" id="ptd"
-                                        value="{{ $flight_details['flight']['ptd']['date_time'] ?? '00 00:00' }}">
-                                </div>
-                            </div> --}}
+                          
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">EOBT</div> | <div class="w-30px ms-1">ETD</div>
                                 </div>
-                                <div>
+                                <div class="input-group">
+                                    {{--
                                     <input type="text" name="etd_display" id="etd_display" autocomplete="off"
                                         value="{{ $flight_details['flight']['etd']['day_time'] }}"
                                         class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
                                     <input type="hidden" name="etd" id="etd"
                                         value="{{ $flight_details['flight']['etd']['date_time'] ?? '00 00:00' }}">
+                                    --}}
 
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['etd']['day_time'] }}</div>
+                                    <input  type="hidden" name="etd" id="etd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['etd']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">TSAT</div> | <div class="w-30px ms-1"></div>
                                 </div>
-                                <div>
-                                    <input type="text" name="tsat_display" id="tsat_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['tsat']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="tsat" id="tsat"
-                                        value="{{ $flight_details['flight']['tsat']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tsat']['day_time'] }}</div>
+                                    <input  type="hidden" name="tsat" id="tsat" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['tsat']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">TOBT</div> | <div class="w-30px ms-1"></div>
                                 </div>
-                                <div>
-                                    <input type="text" name="tobt_display" id="tobt_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['tobt']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="tobt" id="tobt"
-                                        value="{{ $flight_details['flight']['tobt']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tobt']['day_time'] }}</div>
+                                    <input  type="hidden" name="tobt" id="tobt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['tobt']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">AOBT</div> | <div class="w-30px ms-1"> ATD</div>
                                 </div>
-                                <div>
-                                    <input type="text" name="atd_display" id="atd_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['atd']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="atd" id="atd"
-                                        value="{{ $flight_details['flight']['atd']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['atd']['day_time'] }}</div>
+                                    <input  type="hidden" name="atd" id="atd" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['atd']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">ETOT</div> | <div class="w-30px ms-1"></div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="etot_display" id="etot_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['etot']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="etot" id="etot"
-                                        value="{{ $flight_details['flight']['etot']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['etot']['day_time'] }}</div>
+                                    <input  type="hidden" name="etot" id="etot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['etot']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">CTOT</div> | <div class="w-30px ms-1"></div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="ctot_display" id="ctot_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['ctot']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="ctot" id="ctot"
-                                        value="{{ $flight_details['flight']['ctot']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['ctot']['day_time'] }}</div>
+                                    <input  type="hidden" name="ctot" id="ctot" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['ctot']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">ATOT</div> | <div class="w-30px ms-1"> ABN</div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="abn_display" id="abn_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['abn']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="abn" id="abn"
-                                        value="{{ $flight_details['flight']['abn']['date_time'] ?? '00 00:00' }}">
-
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['abn']['day_time'] }}</div>
+                                    <input  type="hidden" name="abn" id="abn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['abn']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                         </div>
@@ -466,77 +442,47 @@
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">SIBT</div> | <div class="w-30px ms-1">STA</div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="sta_display" id="sta_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['sta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="sta" id="sta"
-                                        value="{{ $flight_details['flight']['sta']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['sta']['day_time'] }}</div>
+                                    <input  type="hidden" name="sta" id="sta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['sta']['date_time'] ?? '' }}">
                                 </div>
                             </div>
-                            {{-- <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1"> </div> | <div class="w-30px ms-1">PTA</div>
-                                </div>
-                                <div>
-                                    <input type="text" name="pta_display" id="pta_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['pta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="pta" id="pta"
-                                        value="{{ $flight_details['flight']['pta']['date_time'] ?? '00 00:00' }}">
-                                </div>
-                            </div> --}}
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">ELDT</div> | <div class="w-30px ms-1">ETA</div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="eta_display" id="eta_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['eta']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="eta" id="eta"
-                                        value="{{ $flight_details['flight']['eta']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['eta']['day_time'] }}</div>
+                                    <input  type="hidden" name="eta" id="eta" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['eta']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">ALDT</div> | <div class="w-30px ms-1">TDN</div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="tdn_display" id="tdn_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['tdn']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="tdn" id="tdn"
-                                        value="{{ $flight_details['flight']['tdn']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tdn']['day_time'] }}</div>
+                                    <input  type="hidden" name="tdn" id="tdn" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['tdn']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">EIBT</div> | <div class="w-30px ms-1"></div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="eibt_display" id="eibt_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['eibt']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="eibt" id="eibt"
-                                        value="{{ $flight_details['flight']['eibt']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['eibt']['day_time'] }}</div>
+                                    <input  type="hidden" name="eibt" id="eibt" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['eibt']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">AIBT</div> | <div class="w-30px ms-1">ATA</div>
                                 </div>
-                                <div>
-
-                                    <input type="text" name="ata_display" id="ata_display" autocomplete="off"
-                                        value="{{ $flight_details['flight']['ata']['day_time'] }}"
-                                        class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
-                                    <input type="hidden" name="ata" id="ata"
-                                        value="{{ $flight_details['flight']['ata']['date_time'] ?? '00 00:00' }}">
+                                <div class="input-group">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['ata']['day_time'] }}</div>
+                                    <input  type="hidden" name="ata" id="ata" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['ata']['date_time'] ?? '' }}">
                                 </div>
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-6">
@@ -5148,12 +5094,40 @@
 <!-- Cancel Flight modal -->
 
 @push('scripts')
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js">
-    </script>
-
+    
     <script>
         $(document).ready(function() {
+            $('.dmyDatepicker').datetimepicker({
+                format:'d-M-Y',
+                timepicker:false
+            });
+
+            initDateTimePicker();
+            function initDateTimePicker() {
+                $(".datetimepicker-input").datetimepicker({
+                    format:'Y-m-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    onChangeDateTime: function(ct, $i) {
+                        var formattedDate = moment(ct).format("DD H:mm");
+                        if (formattedDate != "Invalid date") {
+                            $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                        }
+                        $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                        $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                        $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                    }
+                });
+            }
+
+            $(document).on('click','.datetimepicker-view',function(){
+                var sl = $(this);
+                sl.css('display', 'none');
+                sl.addClass("active");
+                sl.parent().find('.datetimepicker-input').attr('type', 'text');
+                sl.parent().find('.datetimepicker-input').addClass("active");
+                sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
+            });
 
             $('.datetime').datetimepicker({
                 format: 'DD HH:mm',
@@ -5359,8 +5333,9 @@
             });
 
             $('#reset').click(function() {
-                jQuery('.flighInfoHtmlContent').hide();
+                jQuery('.flighInfoHtmlContent').empty();
                 jQuery('.flighInfoHtmlContent2').show();
+                $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
             });
 
             $('.removeButton').click(function() {
