@@ -113,7 +113,7 @@
                         id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" />
                 </div>
             </div>
-            
+
             <div class="col-lg-1 px-2 w-xxl-175px w-lg-140px col-sm-6 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Date
@@ -360,7 +360,7 @@
                                     <input  type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['std']['date_time'] ?? '' }}">
                                 </div>
                             </div>
-                          
+
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
                                     <div class="w-30px me-1">EOBT</div> | <div class="w-30px ms-1">ETD</div>
@@ -485,6 +485,9 @@
                                     <input  type="hidden" name="ata" id="ata" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['ata']['date_time'] ?? '' }}">
                                 </div>
                             </div>
+                            <div class="col-lg-3 col-sm-6 d-flex mt-6 displayNone">
+
+                            </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-6">
                                 <label class="radio radio-square fw-semibold text-danger">
                                     <input type="radio" name="radios15_1" data-bs-toggle="modal"
@@ -492,14 +495,14 @@
                                     <span>DIV</span>
                                 </label>
                             </div>
-                            <div class="col-lg-3 col-sm-6 d-flex mt-6 ">
+                            <div class="col-lg-2 col-sm-6 d-flex mt-6 ps-lg-0">
                                 <label class="radio radio-square fw-semibold text-danger">
                                     <input type="radio" name="radios15_1" data-bs-toggle="modal"
                                         class="mt-1"data-bs-target="#rrmodal" />
                                     <span>RR</span>
                                 </label>
                             </div>
-                            <div class="col-lg-3 col-sm-6 d-flex mt-6 ">
+                            <div class="col-lg-1 col-sm-6 d-flex mt-6 justify-content-end">
                                 <label class="radio radio-square fw-semibold text-danger">
                                     <input type="radio" name="radios15_1"class="mt-1" data-bs-toggle="modal"
                                         data-bs-target="#frmodal" />
@@ -5258,7 +5261,7 @@
 <!-- Cancel Flight modal -->
 
 @push('scripts')
-    
+
     <script>
         $(document).ready(function() {
             $('.dmyDatepicker').datetimepicker({

@@ -1136,7 +1136,66 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-ligh">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Module
+                        Edit Sub department
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <button class="submitButton submitButton-green w-175px" data-bs-target="#addSubdepartment"
+                        data-bs-toggle="modal">Add New Sub department</button>
+                    <div class="data-table table-responsive  ">
+                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-5">No</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Name</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Position</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Last Updated</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>
+                                        Back Office
+                                    </td>
+                                    <td>
+                                    </td>
+                                    <td>
+                                        2024-05-02 11:52
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sx" role="group"
+                                            aria-label="Basic example">
+                                            <button type="button" class="editBtn rounded-start"
+                                                data-bs-toggle="modal" data-bs-target="#editSubdepartment">Edit</button>
+                                            {{-- <button type="button" class="blueBtn"
+                                                data-bs-toggle="modal" data-bs-target="#addsubdepartposition">Position</button> --}}
+                                            <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Edit Sub Department
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1147,74 +1206,14 @@
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Name</label>
-                            <div class="input-group">
+                            <div class="input-group w-75">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Subname</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Link</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Icon</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Hiden</label>
-                            <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
-                                    type="checkbox" value="" id="defaultCheck1">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">New Tab</label>
-                            <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
-                                    type="checkbox" value="" id="defaultCheck1">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Quick Links</label>
-                            <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
-                                    type="checkbox" value="" id="defaultCheck1">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Department</label>
-                            <div class="input-group">
-                                <select class=" input rounded">
-                                    <option value="">Select </option>
-                                    <option value="">Admin</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Categories</label>
-                            <div class="input-group">
-                                <select class=" input rounded">
-                                    <option value="">Select </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">New Category</label>
-                            <div class="input-group">
+                            <label class="w-175px">Position</label>
+                            <div class="input-group w-75">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
@@ -1222,11 +1221,81 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
+                    <button class="submitButton submitButton-red"  data-bs-toggle="modal" data-bs-target="#subDepartment">Back</button>
                     <button class="submitButton">Add</button>
                 </div>
             </div>
         </div>
     </div>
+    <div class="modal fade" id="addSubdepartment" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add New Sub Department
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Name</label>
+                            <div class="input-group w-75">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded " value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Position</label>
+                            <div class="input-group w-75">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded " value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton submitButton-red"  data-bs-toggle="modal" data-bs-target="#subDepartment">Back</button>
+                    <button class="submitButton">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{-- <div class="modal fade" id="addsubdepartposition" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add Postion
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Name</label>
+                            <div class="input-group w-75">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded " value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton submitButton-red"  data-bs-toggle="modal" data-bs-target="#subDepartment">Back</button>
+                    <button class="submitButton">Add</button>
+                </div>
+            </div>
+        </div>
+    </div> --}}
     <div class="modal fade" id="addNewPosition" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
@@ -1304,6 +1373,35 @@
                                     class="input rounded " value="">
                             </div>
                         </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-150px">Library</label>
+                            <div class="input-group w-25px ps-2">
+                                <input  type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-150px">Sub department</label>
+                            <div class="input-group w-25px ps-2">
+                                <input  type="checkbox" id="toggleInputButton" autocomplete="off" class="input rounded h-20px w-20px " value="">
+                            </div>
+                        </div>
+
+                        <div id="toggleInput">
+                            <div class="row">
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Name</label>
+                                    <div class="input-group w-75">
+                                        <input type="text" required="" autocomplete="off" class="input rounded ">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Position</label>
+                                    <div class="input-group w-75">
+                                        <input type="text" required="" autocomplete="off" class="input rounded ">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
@@ -1312,4 +1410,15 @@
             </div>
         </div>
     </div>
+    @push('scripts')
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#toggleInput").hide();
+
+            $("#toggleInputButton").click(function() {
+                $("#toggleInput").slideToggle(500);
+            });
+        });
+    </script>
+@endpush
 </x-default-layout>
