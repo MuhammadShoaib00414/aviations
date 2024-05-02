@@ -3484,7 +3484,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="text-center">
@@ -3504,7 +3504,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="ps-5 text-center">
@@ -3524,7 +3524,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="text-center">
@@ -3544,7 +3544,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="ps-5 text-center">
@@ -3564,7 +3564,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="text-center">
@@ -3584,7 +3584,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
 
@@ -3605,7 +3605,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="text-center">
@@ -3625,7 +3625,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
                                 <td class="ps-5 text-center">
@@ -3645,7 +3645,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
 
 
@@ -3666,7 +3666,7 @@
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                        value="{{ $total_value }}">
                                 </td>
                                 <td class="ps-3">
                                     @php
@@ -3686,7 +3686,7 @@
                                             : 0;
                                     @endphp
                                     <input type="text" name="text" autocomplete="off"
-                                        value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                        value="{{ $total_value }}"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
                                 </td>
 

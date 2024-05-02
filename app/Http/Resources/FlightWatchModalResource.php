@@ -77,10 +77,10 @@ class FlightWatchModalResource extends JsonResource
             'aircraft' => [
                 'id' => $this->aircraft?->id,
                 'name' => $this->aircraft?->name,
-                'config_a' => $this->aircraft?->config_a ?? '-',
-                'config_c' => $this->aircraft?->config_c ?? '-',
-                'config_w' => $this->aircraft?->config_w ?? '-',
-                'config_y' => $this->aircraft?->config_y ?? '-',
+                'config_a' => $this->aircraft?->config_a ,
+                'config_c' => $this->aircraft?->config_c ,
+                'config_w' => $this->aircraft?->config_w ,
+                'config_y' => $this->aircraft?->config_y ,
                 'aircraftType' => [
                     'id' => $this->aircraft?->aircraftType?->id,
                     'icao' => $this->aircraft?->aircraftType?->icao,
