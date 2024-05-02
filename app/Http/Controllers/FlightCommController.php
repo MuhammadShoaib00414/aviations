@@ -31,6 +31,7 @@ class FlightCommController extends Controller
 
         $flightSchedules    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
                             ->whereBetween('created_at', [$startDate, $endDate])
+                            ->whereNotNULL('airline_id')
                             ->orderBy('id','DESC')->get();
 
                 foreach($flightSchedules as $item){
@@ -3237,7 +3238,7 @@ $mhb_dhr
                     $data[]=[
                         'flight_id'=>  $item->id,
                         'flight_info'=>  $item->flight_info ?? '',
-                        'aircraft_aircraft_gate' =>  "|" .$item->aircraft->name . "|" . "({$item->aircraft->aircraftType?->icao})",
+                        'aircraft_aircraft_gate' =>  "|" .$item->aircraft?->name . "|" . "({$item->aircraft?->aircraftType?->icao})",
                         'airline_picture' =>  $item->airline->picture ?? '',
                         'departure_code' => $item->departureAirport->iata_code ?? '',
                         'arrival_code' => $item->arrivalAirport->iata_code ?? '',
