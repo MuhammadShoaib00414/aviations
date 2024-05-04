@@ -31,6 +31,7 @@ class FlightCommController extends Controller
 
         $flightSchedules    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
                             ->whereBetween('created_at', [$startDate, $endDate])
+                            ->whereNotNULL('airline_id')
                             ->orderBy('id','DESC')->get();
 
                 foreach($flightSchedules as $item){

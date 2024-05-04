@@ -417,8 +417,7 @@ Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getF
 
 use App\Models\Admin\FlightSequences;
 Route::get('/flight_suquence_store',function(){
-        flightSequenceStore('2024-3-23');
-        die();
+       
         $totalRows = FlightSequences::where('airline_id', 12)
             ->whereDate('flight_date', '=', '2024-3-20')
             ->distinct('row')
