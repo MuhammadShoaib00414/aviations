@@ -146,7 +146,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
         Route::delete('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'destroy'])->name('emailNotificationGroups.destroy');
 
-        
+
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
         });
@@ -269,6 +269,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Modules','pages.apps.modules.index');
         //Department
         Route::view('/Department','pages.apps.Department.index');
+        Route::view('/Department-position','pages.apps.Department.inner-position');
+        Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
 
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
@@ -945,13 +947,13 @@ Route::get('/radar', function() {
 
 
 Route::get('test_flight',function(){
-    
+
     $flight = Flight::where(function($query) {
         $query->whereNotNull('scheduled_arrival_time')
         ->whereNotNull('scheduled_departure_time')
         ->whereNotNull('etd')
         ->whereNull('eta');
-        
+
     })
     ->first();
 

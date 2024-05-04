@@ -1,5 +1,5 @@
 <div class="card" id="kt_chat_messenger">
-    <div class="card-header p-2" id="kt_chat_messenger_header">
+    <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row width100">
             <div class="col-lg-9">
                 <div class="row">
@@ -28,63 +28,63 @@
             </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
-            <li class="nav-item" role="presentation">
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false" role="tab"
                     tabindex="-1">TRC</a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" role="tab"
                     tabindex="-1">CKIN</a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
                     tabindex="-1">ARR</a>
             </li>
-            <li class="nav-item" role="presentation">
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab"
                     tabindex="-1">PIC</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
                     tabindex="-1">MVT</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
                     role="tab">LDM</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
                     role="tab">LIR</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
                     role="tab">LDS</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
                     role="tab">NOTOC</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
                     role="tab" tabindex="-1">CPM</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
                     tabindex="-1" role="tab">PAL/CAL</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
                     tabindex="-1" role="tab">PSM</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
                     tabindex="-1" role="tab">PTM</a>
             </li>
-            <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
+            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false"
                     tabindex="-1" role="tab">SOD</a>
             </li>
@@ -254,7 +254,7 @@
                         role="tabpanel">
                         <div class="d-flex flex-stack">
                             <div class="d-flex align-items-center me-2">
-                                <div class="row mt-3 px-1">                    
+                                <div class="row mt-3 px-1">
                                     <div class="col px-2 ">
                                         <div class="table-heading-conf fw-semibold ps-2">
                                             Flight No.
@@ -498,7 +498,7 @@
                                     </tbody>
                                 </table>
                             </div>
-                          
+
                         </div>
                         <div class="d-flex justify-content-between trcTableMain mx-4">
 
@@ -574,8 +574,8 @@
                                             </td>
                                         </tr>
 
-                                      
-                                  
+
+
                                     </tbody>
                                 </table>
                             </div>
@@ -593,7 +593,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                     
+
                                         <tr class="mb-3">
                                             <td>
                                                 <div class="input-group mt-2">
@@ -1203,7 +1203,7 @@
                     <div class="tab-pane fade bg-color-white editable_div " id="chkin" role="tabpanel">
                         <div class="d-flex flex-stack">
                             <div class="d-flex align-items-center me-2">
-                                <div class="row mt-3 px-1">                    
+                                <div class="row mt-3 px-1">
                                     <div class="col px-2 ">
                                         <div class="table-heading-conf fw-semibold ps-2">
                                             Flight No.

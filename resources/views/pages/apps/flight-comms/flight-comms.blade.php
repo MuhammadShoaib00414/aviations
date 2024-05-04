@@ -448,7 +448,7 @@
                     <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
-                                <span class="input-group-text darkBlueBtn h-35px mt-1 border border-dark">
+                                <span class="input-group-text rounded-start darkBlueBtn h-35px mt-1 border border-dark">
                                     <button id="btn_prev_date" class="btn fw-bold p-0">
                                         <span class="svg-icon svg-icon-primary"><svg class="text-white" width="24"
                                                 height="24" viewBox="0 0 24 24" fill="none"
