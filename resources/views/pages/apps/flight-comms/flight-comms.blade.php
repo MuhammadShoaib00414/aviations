@@ -7,7 +7,9 @@
     <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    
     <style>
         .flightCommsLowerTab {
             border-radius: 8px;
@@ -440,7 +442,19 @@
                 display: block !important
             }
         }
+        .bntActive {
+            background-color: #3378b9 !important;
+            color: white!important;
+        }
+        .w-360px {
+            width: 375px !important;
+        }
+        .align-items {
+            align-items:center !important;
+        }
     </style>
+
+    @endpush
     <div class="container-fluid">
         <div class="row pt-5">
             <div class="flex-column col-lg-4 col-sm-6 mb-10 mb-lg-1 pe-1">
@@ -448,36 +462,25 @@
                     <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
-                                <span class="input-group-text darkBlueBtn h-35px mt-1 border border-dark">
-                                    <button id="btn_prev_date" class="btn fw-bold p-0">
-                                        <span class="svg-icon svg-icon-primary"><svg class="text-white" width="24"
-                                                height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M17.6 4L9.6 12L17.6 20H13.6L6.3 12.7C5.9 12.3 5.9 11.7 6.3 11.3L13.6 4H17.6Z"
-                                                    fill="currentColor"></path>
-                                            </svg>
-                                        </span>
+
+                                <span class="input-group-text rounded-start darkBlueBtn h-35px mt-1 border border-dark">
+                                    <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
                                 </span>
-                                <input class="form-control py-0 px-1 h-35px mt-1" placeholder="Date" id="input_date"
-                                    name="go_to_date" type="date" value="{{ date('Y-m-d') }}">
+
+                                <input class="form-control py-0 px-1 h-35px mt-1 dateFilter" id="input_date"
+                                    name="go_to_date" style="margin:0px;text-align: center;width: 100px;" type="text">
+
                                 <span class="input-group-text rounded-end darkBlueBtn h-35px mt-1 border border-dark">
-                                    <button id="btn_next_date" class="btn fw-bold p-0 rounded-end">
-                                        <span class="svg-icon svg-icon-primary rounded-end"><svg class="text-white"
-                                                width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path
-                                                    d="M6 4L14 12L6 20H10L17.3 12.7C17.7 12.3 17.7 11.7 17.3 11.3L10 4H6Z"
-                                                    fill="currentColor"></path>
-                                            </svg>
-                                        </span>
+                                    <button id="btn_next_date" class="btn fw-bold p-0" type="button">
+                                        {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
                                 </span>
+                                
                                 <div class="m-demo__preview m-demo__preview--btn ">
-                                    <button type="button"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover submitButton"
-                                        onClick="search_flight()">Submit</button>
+                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover submitButton" >Submit</button>
+
                                     <button type="button" onClick="all_flight()"
                                         class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white">Today</button>
                                     <button type="button" onClick="window.location.reload();"
@@ -486,18 +489,18 @@
                             </div>
                         </div>
                         <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" onClick="arrival_flight()"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Arrivals</button>
-                            <button type="button" id="departure_flight" onClick="departure_flight()"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Departures</button>
-                            <button type="button" onClick="all_flight()"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">All</button>
-                            <button type="button"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Cancelled</button>
-                            <button type="button"
-                                class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
+                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark bntActive" style="margin-left: 0px!important;">All</button>
+
+                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Arrivals</button>
+
+                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Departures</button>
+                            
+                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Cancelled</button>
+                            
+                            <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
                         </div>
+
                         <form class="w-100 position-relative" autocomplete="off">
                             <i
                                 class="ki-duotone ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
@@ -526,13 +529,13 @@
                                     <div class="timeline timeline-5">
                                         <div class="timeline-items">
                                         @foreach ($data as $item)
-                                            <a href="#" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
+                                            <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
                                                 <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1">
                                                     <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
                                                         <img class="mh-25px mw-30px"
                                                             src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
                                                     </div>
-                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-325px">
+                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-360px">
                                                         <div class="m-0  d-flex">
                                                             <div class="w-70px">
                                                                 <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
@@ -548,68 +551,69 @@
                                                         </div>
 
                                                         <div class="one m-0 d-flex mt-1">
-                                                            @if (isset($item['atd']['time']) and !empty($item['atd']['time']) and $item['atd']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        ATD</div>
+                                                            @if (isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATD</div>
                                                                 </div>
-                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27
-                                                                    {{ $item['atd']['time'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">
+                                                                    {{ $item['atd']['day_time'] }}
                                                                 </div>
-                                                            @elseif(isset($item['std']['time']) and !empty($item['std']['time']) and $item['std']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        STD</div>
+                                                            @elseif(isset($item['std']['day_time']) and !empty($item['std']['day_time']) and $item['std']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STD</div>
                                                                 </div>
-                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27 {{ $item['std']['time'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">
+                                                                    {{ $item['std']['day_time'] }}
                                                                 </div>
-                                                            @elseif(isset($item['etd']['time']) and !empty($item['etd']['time']) and $item['etd']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        ETD</div>
+                                                            @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETD</div>
                                                                 </div>
-                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27 {{ $item['etd']['time'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">
+                                                                    {{ $item['etd']['day_time'] }}
                                                                 </div>
-                                                            @elseif(isset($item['ptd']['time']) and !empty($item['ptd']['time']) and $item['ptd']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        PTD</div>
+                                                            @elseif(isset($item['ptd']['day_time']) and !empty($item['ptd']['day_time']) and $item['ptd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTD</div>
                                                                 </div>
-                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">27 {{ $item['ptd']['time'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-65px fw-semibold">
+                                                                    {{ $item['ptd']['day_time'] }}
                                                                 </div>
                                                             @endif
 
 
-                                                            @if (isset($item['ata']['time']) and !empty($item['ata']['time']) and $item['ata']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        ATA</div>
+                                                            @if (isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['ata']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['sta']['day_time']) and !empty($item['sta']['day_time']) and $item['sta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['sta']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['eta']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['pta']['day_time']) and !empty($item['pta']['day_time']) and $item['pta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTA</div>
                                                                 </div>
 
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['ata']['time'] }}
-                                                                </div>
-                                                            @elseif(isset($item['sta']['time']) and !empty($item['sta']['time']) and $item['sta']['time'] != '--')
-                                                            <div class="text-dark w-40px">
-                                                                <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                    STA</div>
-                                                            </div>
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['sta']['time'] }}
-                                                                </div>
-                                                            @elseif(isset($item['eta']['time']) and !empty($item['eta']['time']) and $item['eta']['time'] != '--')
-                                                                <div class="text-dark w-40px">
-                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                        ETA</div>
-                                                                </div>
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['eta']['time'] }}
-                                                                </div>
-                                                            @elseif(isset($item['pta']['time']) and !empty($item['pta']['time']) and $item['pta']['time'] != '--')
-                                                                <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                    PTA</div>
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">27 {{ $item['pta']['time'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['pta']['time'] }}
                                                                 </div>
                                                             @endif
                                                             <div class="delaycode text-danger fw-semibold fs-7">
-                                                                DL 93/34/87
+                                                                {{$item['flight_delays']}}
                                                             </div>
                                                         </div>
                                                     </div>
@@ -635,50 +639,49 @@
             </div>
         </div>
     </div>
-    {{-- <button type="button" class="btn btn-sm btn-icon btn-active-light-primary me-1"data-toggle="popover" title="Popover Header">
-        <i class="ki-duotone ki-paper-clip fs-3 clip bg-dark text-light rounded-circle p-2 fs-6"></i>
-     </button> --}}
 
-
-    <script></script>
+    @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    
     <script>
         $(document).ready(function() {
-
-            /*  $('button.add-to-program-popover').click(function() {
-               if (!$('.movement-program-select').hasClass("select2-hidden-accessible")) {
-                 $('.movement-program-select').select2({
-                   width: "100%",
-                   dropdownParent: $('.popover-content')
-                 });
-               }
-             }); */
-
-
-
-            // closepop = function(){
-            //     $('[data-toggle="popover"]').popover('hide');
-            // }
-
-            // var pop = $('[data-toggle="popover"]').popover({
-            // html:true,
-            // content: function(){
-            // return  "<p></p>"
-            // }});
-
+            $('.dateFilter').datetimepicker({
+                format:'d-M-Y',
+                value: new Date(),
+                timepicker:false,
+                // onChangeDateTime: function(ct, $i) {
+                //     listFlights();
+                //     // var formattedDate = moment(ct).format("DMMMYY H:mm").toUpperCase();
+                //     // if (formattedDate != "Invalid date") {
+                //     //     $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                //     // }
+                //     // $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                //     // $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                //     // $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                // }
+            });
+       
             $('#btn_prev_date').on('click', function() {
-
-                var currentDate = new Date($('#input_date').val());
+                var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
-                prevdate = formatDate(currentDate)
-                $('#input_date').val(prevdate);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                listFlights();
             });
 
             $('#btn_next_date').on('click', function() {
-                var currentDate = new Date($('#input_date').val());
+                var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
-                nextdate = formatDate(currentDate)
-                $('#input_date').val(nextdate);
-            })
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                listFlights();
+            });
+
+            $(document).on("click",'.submitButton',function(){
+                listFlights();
+            });
 
         });
 
@@ -695,9 +698,27 @@
             }
         });
 
+        function listFlights(){
+            var filterDAte  =   $('.dateFilter').val();
+            $.ajax({
+                url: "{{route('flight.comms.flightCommsFilter')}}",
+                method: 'GET',
+                data: {
+                    'date': filterDAte,
+                },
+                success: function(response) {
+                    jQuery('#checking').empty();
+                    jQuery('#checking').html(response);
+                },
+                error: function(xhr, status, error) {
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                        .responseJSON.message : "Failed to remove flight";
+                    toastr.error("Error", errorMessage, '');
+                }
+            });
+        }
 
         function hit_me(flight_id) {
-            // alert(flight_id);
             $.ajax({
                 type: 'POST',
                 url: '/flight-comm/get-flight',
@@ -709,9 +730,9 @@
                 },
                 success: function(response) {
                     jQuery('.flightcommdetailget').html(response);
-                    setInterval(get_chat, 2000);
+                    // setInterval(get_chat, 2000);
                     get_attach(flight_id);
-                    get_chat();
+                    get_chat(flight_id);
 
 
                 },
@@ -754,7 +775,6 @@
                 },
             });
         }
-
 
         function all_flight() {
             jQuery('#checking').html('');
@@ -855,4 +875,5 @@
         //     });
         // }
     </script>
+    @endpush
 </x-fullscreen-layout>

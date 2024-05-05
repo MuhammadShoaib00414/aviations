@@ -2603,6 +2603,7 @@ if (!function_exists('decimalToTime')) {
                             continue;
                         }
 
+
                         ++$row;
                         $col    =   1;
                         $iValue->row = $row;
@@ -2611,6 +2612,19 @@ if (!function_exists('decimalToTime')) {
                         $records[$iValue->id]  = $iValue;
 
                         for ($j = $i+1; $j < $n; $j++) {
+                            
+                            $sat = Carbon::parse($p->scheduled_arrival_time);
+                            $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
+                            $timeDifference = $sdt->diffInMinutes($sat);
+                            if ($timeDifference < 10) {
+                                $sdt->addMinutes(10);
+                                // $flights[$j]->scheduled_departure_time.'==='.$flights[$j]->flight_info;
+                                $flights[$j]->scheduled_departure_time = $sdt;
+                                // echo "<>".$flights[$j]->scheduled_departure_time.'==='.$flights[$j]->flight_info;
+                                // echo "<br>";
+                                // dd($p);
+                            }
+
 
                             if (
                                 $p->arrival_airport_id === $flights[$j]->departure_airport_id

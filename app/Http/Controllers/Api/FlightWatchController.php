@@ -633,7 +633,7 @@ class FlightWatchController extends Controller
     {
         $flight_id          = $request->get('flightId');
         $flightSchedules    = Flight::with(
-                    'sector_ldm',
+                            'sector_ldm',
                             'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
                             'departureAirport:id,country_id,name,city,icao_code,iata_code',
                             'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
