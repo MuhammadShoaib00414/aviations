@@ -163,12 +163,14 @@
                             <td class="text-start">2024-04-29 11:59</td>
                             <td class="text-start">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Organisation</button>
+                                    <a href="{{url('Department-organisation')}}">
+                                        <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                    </a>
                                     <button type="button" class="editBtn" data-bs-toggle="modal"
                                         data-bs-target="#editDepartment">Edit</button>
-                                    <button type="button" class="greenBtn" data-bs-toggle="modal"
-                                        data-bs-target="#">Positions</button>
+                                        <a href="{{url('Department-position')}}">
+                                            <button type="button" class="greenBtn" >Positions</button>
+                                        </a>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -190,12 +192,14 @@
                             <td class="text-start">2024-04-29 01:34</td>
                             <td class="text-start">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Organisation</button>
+                                  <a href="{{url('Department-organisation')}}">
+                                        <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                    </a>
                                     <button type="button" class="editBtn" data-bs-toggle="modal"
                                         data-bs-target="#editDepartment">Edit</button>
-                                    <button type="button" class="greenBtn" data-bs-toggle="modal"
-                                        data-bs-target="#">Positions</button>
+                                        <a href="{{url('Department-position')}}">
+                                            <button type="button" class="greenBtn" >Positions</button>
+                                        </a>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -217,12 +221,14 @@
                             <td class="text-start">2024-02-14 05:26</td>
                             <td class="text-start">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Organisation</button>
+                                  <a href="{{url('Department-organisation')}}">
+                                        <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                    </a>
                                     <button type="button" class="editBtn" data-bs-toggle="modal"
                                         data-bs-target="#editDepartment">Edit</button>
-                                    <button type="button" class="greenBtn" data-bs-toggle="modal"
-                                        data-bs-target="#">Positions</button>
+                                        <a href="{{url('Department-position')}}">
+                                            <button type="button" class="greenBtn" >Positions</button>
+                                        </a>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -244,12 +250,14 @@
                             <td class="text-start">2024-04-29 11:59</td>
                             <td class="text-start">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Organisation</button>
+                                  <a href="{{url('Department-organisation')}}">
+                                        <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                    </a>
                                     <button type="button" class="editBtn" data-bs-toggle="modal"
                                         data-bs-target="#editDepartment">Edit</button>
-                                    <button type="button" class="greenBtn" data-bs-toggle="modal"
-                                        data-bs-target="#">Positions</button>
+                                        <a href="{{url('Department-position')}}">
+                                            <button type="button" class="greenBtn" >Positions</button>
+                                        </a>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -275,14 +283,15 @@
                             <td class="text-start">2024-04-29 11:59</td>
                             <td class="text-start">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#">Organisation</button>
+                                  <a href="{{url('Department-organisation')}}">
+                                        <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                    </a>
                                     <button type="button" class="editBtn" data-bs-toggle="modal"
                                         data-bs-target="#editDepartment">Edit</button>
                                     <button type="button" class="bg-primary-active text-white border-0"
-                                        data-bs-toggle="modal" data-bs-target="#subDepartment">Sub-Department</button>
-                                    <button type="button" class="greenBtn" data-bs-toggle="modal"
-                                        data-bs-target="#">Positions</button>
+                                        data-bs-toggle="modal" data-bs-target="#subDep
+                                        <a>artment">Sub-Department</button>
+                                    <button type="button" class="greenBtn" >Positions</button>
                                     <button type="button" class="deleteBtn rounded-end">Delete</button>
                                 </div>
                             </td>
@@ -293,106 +302,452 @@
             </div>
         </div>
         <div class="tab-pane fade tableStandard" id="Organisation" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewOrgansition">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Organsition
-                </button>
-            </div>
-            <div class="row mt-2">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
-                    </div>
+            <div class="row">
+                <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 d-flex">
+                    <label class="w-125px">Department</label>
+                    <select class="input rounded h-25px w-75 " fdprocessedid="wfg5hl">
+                        <option value="" disabled="" selected="">Select</option>
+                        <option>Finance</option>
+                        <option>HR</option>
+                        <option>Management</option>
+                        <option>Operations</option>
+                    </select>
                 </div>
-                <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-down fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export Report
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                <div class="col-lg-2 col-sm-6 mt-1  d-flex">
+                 <button class="submitButton ">
+                    Submit
+                 </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-3 col-sm-12 mt-5">
+                    <div class="border scroll-y h-lg-auto mh-650px p-3">
+                        <h3>
+                            Auto Layout Options
+                        </h3>
+                        <div class="detailBox">
+                            <h5 class="mt-4">Page Fit Mode</h5>
+                            <div class="form-check">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    None
+                                </span>
                             </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Page Width
+                                </span>
                             </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Page Height
+                                </span>
                             </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Fit to Page
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Print Preview
+                                </span>
                             </div>
                         </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
+                        <div class="detailBox">
+                            <h5 class="mt-4">Orientation</h5>
+                            <div class="form-check">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    Top
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Bottom
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Left
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault3"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Right
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detailBox">
+                            <h5 class="mt-4">Items Vertical Alignment</h5>
+                            <div class="form-check">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    Top
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    Middle
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault4"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Bottom
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detailBox">
+                            <h5 class="mt-4">tems Horizontal Alignment</h5>
+                            <div class="form-check">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    Auto
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Vertical
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault5"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Horizontal
+                                </span>
+                            </div>
+                        </div>
+                        <div class="detailBox">
+                            <h5 class="mt-4">Leaves Placement</h5>
+                            <div class="form-check">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                    id="flexRadioDefault1">
+                                <span class="form-check-label text-dark" for="flexRadioDefault1">
+                                    Auto
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                   Normal
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Dot
+                                </span>
+                            </div>
+                            <div class="form-check mt-3">
+                                <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
+                                    id="flexRadioDefault2" checked>
+                                <span class="form-check-label text-dark" for="flexRadioDefault2">
+                                    Line
+                                </span>
+                            </div>
+                        </div>
+                    </div>
 
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
+                </div>
+                <div class="col-lg-9 col-sm-12 ">
+                    <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
+                        <li class="mt-5">
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    FRA, John Albert
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
                                         </div>
-                                    </section>
-
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                            </ol>
+                        </li>
+                        <li class="mt-5">
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    FRA, John Albert
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
                                 </div>
                             </div>
-                        </div>
-                    </div>
+                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                            </ol>
+                        </li>
+                        <li class="mt-5">
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    FRA, John Albert
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                            </ol>
+                        </li>
+                        <li class="mt-5">
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    FRA, John Albert
+                                </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                                </div>
+                            </div>
+                            <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            FRA, Henry William
+                                        </div>
+                                    <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                  <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
+                                    </h4>
+                                </li>
+                            </ol>
+                        </li>
+                    </ol>
                 </div>
-            </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Department Name</th>
-                            <th class="text-center align-middle text-nowrap px-5 w-75">List Of Modules</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    </tbody>
-                </table>
             </div>
         </div>
         <div class="tab-pane fade tableStandard" id="Position" role="tabpanel" aria-labelledby="flightsTab-tab">

@@ -98,7 +98,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
-    Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
+    
+
+
     Route::name('user-management.')->group(function () {
         Route::resource('/user-management/users', UserManagementController::class);
         Route::resource('/user-management/roles', RoleManagementController::class);
@@ -146,7 +148,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
         Route::delete('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'destroy'])->name('emailNotificationGroups.destroy');
 
-        
+
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
         });
@@ -269,6 +271,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Modules','pages.apps.modules.index');
         //Department
         Route::view('/Department','pages.apps.Department.index');
+        Route::view('/Department-position','pages.apps.Department.inner-position');
+        Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
 
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
@@ -288,6 +292,10 @@ Route::view('/pnl-parse', 'pages.custom.pnl_parse');
 Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
+
+Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
+Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
+
 
 Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in_save'])->name('check_in_save');
 Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
@@ -944,13 +952,13 @@ Route::get('/radar', function() {
 
 
 Route::get('test_flight',function(){
-    
+
     $flight = Flight::where(function($query) {
         $query->whereNotNull('scheduled_arrival_time')
         ->whereNotNull('scheduled_departure_time')
         ->whereNotNull('etd')
         ->whereNull('eta');
-        
+
     })
     ->first();
 

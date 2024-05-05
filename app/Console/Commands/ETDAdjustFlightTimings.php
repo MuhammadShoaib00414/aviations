@@ -40,15 +40,15 @@ class ETDAdjustFlightTimings extends Command
         ->first();
 
             if(isset($flight)){
-            $std = Carbon::parse($flight->scheduled_departure_time);
-            $sta = Carbon::parse($flight->scheduled_arrival_time);
-            $etd = Carbon::parse($flight->etd);
-            $hours_diff = $std->diffInHours($sta);
-            $minutes_diff = $hours_diff * 60;
-            $eta = $etd->copy()->addMinutes($minutes_diff);
-            $flight->eta = $eta;
-            $flight->save();
-            Log::info('ETA add for flight# '.$flight->id);
+                $std = Carbon::parse($flight->scheduled_departure_time);
+                $sta = Carbon::parse($flight->scheduled_arrival_time);
+                $etd = Carbon::parse($flight->etd);
+                $hours_diff = $std->diffInHours($sta);
+                $minutes_diff = $hours_diff * 60;
+                $eta = $etd->copy()->addMinutes($minutes_diff);
+                $flight->eta = $eta;
+                $flight->save();
+                Log::info('ETA add for flight# '.$flight->id);
             }
             
         return Command::SUCCESS;
