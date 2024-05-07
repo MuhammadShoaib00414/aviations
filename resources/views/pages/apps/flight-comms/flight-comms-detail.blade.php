@@ -176,23 +176,21 @@
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
-                        <button class=" w-125px submitButton"id="toggleTabButton" type="button"
+                        <button class="w-125px submitButton"id="toggleTabButton" type="button"
                             data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
                             data-bs-toggle="modal" data-bs-target="#attchmentModal">
-                            <i
-                                class="ki-duotone ki-paper-clip fs-3 clip bg-dark text-light rounded-circle p-2 fs-6"></i>
+                            <i class="ki-duotone ki-paper-clip fs-3 clip bg-dark text-light rounded-circle p-2 fs-6"></i>
                         </button>
-
                     </div>
                     <input type="hidden" id="c_flight_id" value="{{$flight_details['flight']['id']}}">
-                    <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
-                        id="chat_message"></textarea>
+                    <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"  id="chat_message"></textarea>
                     <button class=" submitButton w-80px px-2" data-kt-element="send"
                         onclick="chat()">Send</button>
                 </div>
             </div>
             {{-- Bottom Tab --}}
+
             <div id="toggleTab">
                 <div
                     class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded">
@@ -274,7 +272,7 @@
                                         </div>
                                         <div class="input-group">
                                             <input required="" type="text" name="text" autocomplete="off"
-                                            class="input rounded" value="EI393">
+                                            class="input rounded" value="{{ $flight_details['flight']['call_sign'] }}">
                                         </div>
                                     </div>
                                     <div class="col px-2">
@@ -292,8 +290,20 @@
                                         </div>
                                         <div class="d-flex">
                                             <div class="input-group" >
+                                                {{-- 
                                                 <input required="" type="text" name="text" autocomplete="off" class="input rounded"
                                                 value="{{ $flight_details['aircraft']['aircraftType']['icao'] }}">
+                                                --}}
+                                                <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
+                                                    data-placeholder="Select A/C Type" data-allow-clear="true" id="aircraft_type_id">
+                                                    <option disabled selected>Select A/C Type</option>
+                                                
+                                                    @foreach ($aircraftTypes as $aircraftType)
+                                                        <option {{($aircraftType->id == $flight_details['aircraft_type_id'])?"selected":""}} value="{{ $aircraftType->id }}">
+                                                            {{ $aircraftType->icao }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
                                             </div>
                                         </div>
                                     </div>
@@ -305,12 +315,14 @@
                                             <div class="input-group">
                                                 <select required="" type="text" name="text" autocomplete="off"
                                                 class="input rounded h-25px">
-                                                <option disabled selected>A/C REGN</option>
-                                                <option>ABC</option>
-                                                <option>DEF</option>
-                                                <option>GHI</option>
-                                                <option>JKL</option>
-                                            </select>
+                                                    <option disabled selected>A/C REGN</option>
+                                                    
+                                                    @foreach ($aircrafts as $aircraft)
+                                                        <option {{($aircraft->id == $flight_details['aircraft_id'])?"selected":""}} value="{{ $aircraft->id }}">
+                                                            {{ $aircraft->name }}</option>
+                                                    @endforeach
+                                                </select>
+
                                             </div>
                                         </div>
                                     </div>
@@ -320,7 +332,7 @@
                                         </div>
                                         <div class="input-group">
                                             <input required="" type="text" name="text" autocomplete="off"
-                                            class="input rounded " id="gate_trc">
+                                            class="input rounded " id="gate_trc" value="{{ $flight_details['flight']['gate'] }}">
                                         </div>
                                     </div>
                                     <div class="col px-2">
