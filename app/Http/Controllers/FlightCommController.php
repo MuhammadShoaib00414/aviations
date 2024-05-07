@@ -31,7 +31,7 @@ class FlightCommController extends Controller
         $endDate               = $currentDate->copy()->endOfDay();
 
         // $startDate  =   Carbon::today();
-        $today      =   $currentDate->format('d-M-Y');
+        $today      =   $currentDate->format('l, d F Y');
         // $endDate    =   $startDate->copy()->addHours(23)->addMinutes(59)->addSeconds(59);
 
         $data       =   array();
@@ -115,7 +115,7 @@ class FlightCommController extends Controller
         $currentDate            =   Carbon::parse($request->date);
         $startDate              =   $currentDate->startOfDay();
         $endDate                =   $currentDate->copy()->endOfDay();
-        $today                  =   $currentDate->format('d-M-Y');
+        $today                  =   $currentDate->format('l, d F Y');
         $data                   =   array();
         $tab                    =   $request->tab??'';
         
@@ -125,6 +125,7 @@ class FlightCommController extends Controller
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             })
+            ->withCount('messages')
             ->whereNotNULL('airline_id');
         
         if (!empty($tab) && $tab == "arrival_flights") {
@@ -190,10 +191,20 @@ class FlightCommController extends Controller
 
                 $flight_delays = "";
                 if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
-                    foreach ($item->flightDelays as $key => $delay) {
-                        $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                    if (count($item->flightDelays) > 1) {
+                        foreach ($item->flightDelays as $key => $delay) {
+                            if ($key == 0) {
+                                $flight_delays .= $delay->delay_type;
+                            }
+                            $flight_delays .= '|'.$delay->delay_code;
+                        }
+                    } else {
+                        foreach ($item->flightDelays as $key => $delay) {
+                            $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                        }
                     }
                 }
+
                 $flight_delays = trim($flight_delays,' | ');
                 $data[]=[
                     'flight_id'=>  $item->id,
@@ -203,6 +214,7 @@ class FlightCommController extends Controller
                     'departure_code' => $item->departureAirport->iata_code ?? '',
                     'arrival_code' => $item->arrivalAirport->iata_code ?? '',
                     'flight_delays' =>  $flight_delays,
+                    'messages_count'    =>  $item->messages_count,
                     'atd' => formatTimestamps($item->atd),
                     'std' => formatTimestamps($item->std),
                     'etd' => formatTimestamps($item->etd),
