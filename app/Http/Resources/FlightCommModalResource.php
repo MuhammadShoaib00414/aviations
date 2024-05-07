@@ -19,10 +19,13 @@ class FlightCommModalResource extends JsonResource
         $scheduledDepartureTime = Carbon::parse($this->scheduled_departure_time) ??  '';
         $scheduledArrivalTime = Carbon::parse($this->scheduled_arrival_time) ??  '';
 
-        $capacityString = ($this->capacity_c ? $this->capacity_c . ' ' : '')
-            . ($this->capacity_w ? $this->capacity_w . ' ' : '')
-            . ($this->capacity_y ? $this->capacity_y . ' ' : '')
-            . ($this->capacity_f ? $this->capacity_f . '' : '');
+        $capacityString         = ($this->capacity_c ? $this->capacity_c . ' ' : '')
+                                    . ($this->capacity_j ? $this->capacity_j . ' ' : '')
+                                    . ($this->capacity_w ? $this->capacity_w . ' ' : '')
+                                    . ($this->capacity_s ? $this->capacity_s . ' ' : '')
+                                    . ($this->capacity_y ? $this->capacity_y . ' ' : '')
+                                    . ($this->capacity_m ? $this->capacity_m . ' ' : '')
+                                    . ($this->capacity_f ? $this->capacity_f . ' ' : '');
 
 
         $flight_no_with_icao = "";
@@ -39,15 +42,18 @@ class FlightCommModalResource extends JsonResource
         $total_bcem = ($this->baggage + $this->cargo + $this->mail);
 
         $aircraft_aircraft_gate = $this->aircraft?->name;
-        if(!empty($this->aircraft->aircraftType?->icao)) {
-            $aircraft_aircraft_gate .= "({$this->aircraft->aircraftType?->icao})";
+
+        if(!empty($this->aircraftType?->icao)) {
+            $aircraft_aircraft_gate .= "({$this->aircraftType?->icao})";
         }
+        
         if(!empty($capacityString)) {
             $aircraft_aircraft_gate .= " | {$capacityString}";
         }
 
         return [
             'id' => $this->id,
+            'aircraft_type_id'  =>  $this->aircraft_type_id??'',
             'flight_id' => $this->flight_id,
             'aircraft_id' => $this->aircraft_id,
             'airline_id' => $this->airline_id,
@@ -101,7 +107,8 @@ class FlightCommModalResource extends JsonResource
             ],
 
             'flight' => [
-                'gate'                  =>   $this->gate ?? '',
+                'call_sign'         =>  $this->call_sign??'',
+                'gate'              =>   $this->gate ?? '',
                 'id'                => $this->id,
                 'flight_info'       => $this->flight_info,
                 'flight_no_icao'    => $flight_no_with_icao,

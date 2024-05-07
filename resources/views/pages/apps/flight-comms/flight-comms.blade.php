@@ -479,23 +479,22 @@
                                 </span>
                                 
                                 <div class="m-demo__preview m-demo__preview--btn ">
-                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover submitButton" >Submit</button>
+                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton" >Submit</button>
 
-                                    <button type="button" onClick="all_flight()"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white">Today</button>
-                                    <button type="button" onClick="window.location.reload();"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
+                                    <button type="button" id="today_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
+
+                                    <button type="button" id="refresh" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
                                 </div>
                             </div>
                         </div>
                         <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark bntActive" style="margin-left: 0px!important;">All</button>
+                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark bntActive filterBtn" style="margin-left: 0px!important;">All</button>
 
-                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Arrivals</button>
+                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Arrivals</button>
 
-                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Departures</button>
+                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Departures</button>
                             
-                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark">Cancelled</button>
+                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Cancelled</button>
                             
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
@@ -506,8 +505,7 @@
                                 class="ki-duotone ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
                                     class="path1"></span><span class="path2"></span></i>
 
-                            <input type="text" class="py-2 w-100 px-13 rounded" name="search" value=""
-                                placeholder="Filter">
+                            <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
                         </form>
                     </div>
                     <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
@@ -619,7 +617,7 @@
                                                     </div>
                                                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
                                                         <div class="badge badge-success blueBadge fs-9 rounded-4">
-                                                           85</div>
+                                                           {{$item['messages_count']}}</div>
                                                     </div>
                                                 </div>
                                             </a>
@@ -679,7 +677,33 @@
                 listFlights();
             });
 
-            $(document).on("click",'.submitButton',function(){
+            $(document).on("click",'.dateSubmitButton',function(){
+                listFlights();
+            });
+
+            $('#search_flight').on('keyup', function() {
+                listFlights();
+            });
+            
+            $(document).on("click","#refresh",function(){
+                var currentDate = new Date();
+                $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
+                $('#search_flight').val("");
+                $("#all_flights").addClass("bntActive");
+                listFlights();
+            });
+
+            $(document).on("click",".filterBtn",function(){
+                if ($(".filterBtn").hasClass("bntActive")) {
+                    $(".filterBtn").removeClass("bntActive");
+                }
+                if ($(this).attr('id') == "today_flights") {
+                    var currentDate = new Date();
+                    $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
+                    $("#all_flights").addClass("bntActive");
+                } else {
+                    $(this).addClass("bntActive");
+                }
                 listFlights();
             });
 
@@ -698,13 +722,20 @@
             }
         });
 
+
         function listFlights(){
+            if ($(".filterBtn").hasClass("bntActive")) {
+                var tab = $(".filterBtn.bntActive").attr("id");
+            }
             var filterDAte  =   $('.dateFilter').val();
+            var search      =   $('#search_flight').val().trim()??"";
             $.ajax({
                 url: "{{route('flight.comms.flightCommsFilter')}}",
                 method: 'GET',
                 data: {
                     'date': filterDAte,
+                    'tab': tab,
+                    'search':search,
                 },
                 success: function(response) {
                     jQuery('#checking').empty();
