@@ -12,11 +12,11 @@
                                         @foreach ($data as $item)
                                             <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
                                                 <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1">
-                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
+                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center leftPanelItemActive h-50px">
                                                         <img class="mh-25px mw-30px"
                                                             src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
                                                     </div>
-                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-360px">
+                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
                                                         <div class="m-0  d-flex">
                                                             <div class="w-70px">
                                                                 <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
@@ -99,7 +99,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
-                                                        <div class="badge badge-success blueBadge fs-9 rounded-4">
+                                                        <div class="badge badge-success fs-9 rounded-4">
                                                            {{$item['messages_count']}}</div>
                                                     </div>
                                                 </div>
