@@ -100,7 +100,7 @@
                                                     </div>
                                                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
                                                         <div class="badge badge-success blueBadge fs-9 rounded-4">
-                                                           85</div>
+                                                           {{$item['messages_count']}}</div>
                                                     </div>
                                                 </div>
                                             </a>
