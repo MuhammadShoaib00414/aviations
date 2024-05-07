@@ -1659,11 +1659,11 @@ if (!function_exists('decimalToTime')) {
            $style = '';
            if(is_array($type)) {
                if(!empty($flight_messages) and $flight_messages->whereIn('message_type',$type)->count() > 0) {
-                   $style = 'style="background: #add58f;"';
+                   $style = 'style="background: #6bf106;"';
                }
            }else{
                if(!empty($flight_messages) and $flight_messages->where('message_type',$type)->count() > 0) {
-                   $style = 'style="background: #add58f;"';
+                   $style = 'style="background: #6bf106;"';
                }
            }
            return $style;

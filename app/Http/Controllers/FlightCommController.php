@@ -357,7 +357,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-
+        
         $flight_id = $request->flight_id;
 
         $checkin_exists = Flight::where('id', $flight_id)->first();
@@ -2681,9 +2681,10 @@ $mhb_dhr
 
         return response()->json($flight_id);
     }
+
     public function trc_save(Request $request)
     {
-
+        // return $request->all();
         $flight_id =  $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();
