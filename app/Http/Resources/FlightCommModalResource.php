@@ -70,7 +70,8 @@ class FlightCommModalResource extends JsonResource
                 'name' => $this->airline?->name,
                 'iata' => $this->airline?->iata,
                 'icao' => $this->airline?->icao,
-                'callsign' => $this->airline?->callsign
+                'callsign' => $this->airline?->callsign,
+                'flag_mvt_ldm' => $this->airline?->flag_mvt_ldm
             ],
             'aircraft' => [
                 'id' => $this->aircraft?->id,
@@ -107,6 +108,7 @@ class FlightCommModalResource extends JsonResource
             ],
 
             'flight' => [
+                'sector_ldm'            => $this->sector_ldm ,
                 'call_sign'         =>  $this->call_sign??'',
                 'gate'              =>   $this->gate ?? '',
                 'id'                => $this->id,
