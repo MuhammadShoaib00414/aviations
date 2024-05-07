@@ -956,18 +956,18 @@
                                 <div class="input-group mb-4">
                                     <select type="text" name="text" autocomplete="off" class="input rounded"
                                         id="airline">
-                                        <option value="ABC">ABC</option>
+                                        <option selected disabled>Select Airline</option>
                                     </select>
-                                    <label class="user-label">AIRLINE</label>
+                                    {{-- <label class="user-label">AIRLINE</label> --}}
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="input-group mb-4">
                                     <select type="text" name="text" autocomplete="off" class="input rounded"
                                         id="airport">
-                                        <option value="PIA">PIA</option>
+                                        <option selected disabled>Select Airport</option>
                                     </select>
-                                    <label class="user-label">AIRPORT</label>
+                                    {{-- <label class="user-label">AIRPORT</label> --}}
                                 </div>
                             </div>
                             <div class="col">
@@ -3500,27 +3500,30 @@
                                 <div class="input-group">
                                     <select type="text" name="text" autocomplete="off"
                                         class="input rounded w-lg-25" id="ssr_name">
-                                        <option value="ABC">ABC</option>
+                                        <option value="ABC">SSR</option>
+                                        <option value="UMNR">UMNR</option>
+                                        <option value="VIP">VIP</option>
+                                        <option value="MAAS">MAAS</option>
                                     </select>
-                                    <label class="user-label">SSR</label>
+                                    {{-- <label class="user-label">SSR</label> --}}
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group ">
+                        <div class="form-group mt-4 ">
                             <div class="input-group">
                                 <input type="text" name="text" autocomplete="off"
                                     class="input rounded w-lg-25" id="umnr">
                                 <label class="user-label">UMNR</label>
                             </div>
                         </div>
-                        <div class="form-group ">
+                        <div class="form-group mt-4 ">
                             <div class="input-group">
                                 <input type="text" name="text" autocomplete="off"
                                     class="input rounded w-lg-25" id="vip">
                                 <label class="user-label">VIP</label>
                             </div>
                         </div>
-                        <div class="form-group ">
+                        <div class="form-group mt-4 ">
                             <div class="input-group">
                                 <input type="text" name="text" autocomplete="off"
                                     class="input rounded w-lg-25" id="maas">
