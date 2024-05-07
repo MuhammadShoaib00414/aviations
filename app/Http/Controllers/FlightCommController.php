@@ -47,7 +47,7 @@ class FlightCommController extends Controller
 
             foreach($flightSchedules as $item){
 
-                $aircraft_aircraft_gate = "| ";
+                $aircraft_aircraft_gate = "";
                 // $capacityString             = "";
 
                 // $capacityString             = ($item->capacity_c ? $item->capacity_c . ' ' : '')
@@ -59,7 +59,7 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
                 
                 if(!empty($item->aircraftType?->icao)) {
-                    $aircraft_aircraft_gate .= "{$item->aircraftType?->icao}";
+                    $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
 
                 if(!empty($item->aircraft?->name)) {
@@ -76,7 +76,7 @@ class FlightCommController extends Controller
                             if ($key == 0) {
                                 $flight_delays .= $delay->delay_type;
                             }
-                            $flight_delays .= '|'.$delay->delay_code;
+                            $flight_delays .= '/'.$delay->delay_code;
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
@@ -167,8 +167,8 @@ class FlightCommController extends Controller
 
         foreach($flightSchedules as $item){
 
-                $aircraft_aircraft_gate = "| ";
-                $capacityString             = "";
+                $aircraft_aircraft_gate = "";
+                // $capacityString             = "";
 
                 // $capacityString             = ($item->capacity_c ? $item->capacity_c . ' ' : '')
                 //                         . ($item->capacity_j ? $item->capacity_j . ' ' : '')
@@ -179,11 +179,11 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
                 
                 if(!empty($item->aircraftType?->icao)) {
-                    $aircraft_aircraft_gate .= "{$item->aircraftType?->icao}";
+                    $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
 
                 if(!empty($item->aircraft?->name)) {
-                    $aircraft_aircraft_gate .= $item->aircraft?->name;
+                    $aircraft_aircraft_gate .= ' | '.$item->aircraft?->name;
                 }
                 // if(!empty($capacityString)) {
                 //     $aircraft_aircraft_gate .= " | {$capacityString}";
@@ -196,7 +196,7 @@ class FlightCommController extends Controller
                             if ($key == 0) {
                                 $flight_delays .= $delay->delay_type;
                             }
-                            $flight_delays .= '|'.$delay->delay_code;
+                            $flight_delays .= '/'.$delay->delay_code;
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
