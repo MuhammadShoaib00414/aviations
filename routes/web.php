@@ -295,10 +295,10 @@ Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
 Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
+Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
 
 
 Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in_save'])->name('check_in_save');
-Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
 Route::any('/flight-comm/chat_send', [FlightCommController::class, 'chat_send'])->name('chat_send');
 Route::any('/flight-comm/attach_send', [FlightCommController::class, 'attach_send'])->name('attach_send');
 Route::any('/flight-comm/get_chat', [FlightCommController::class, 'get_chat'])->name('get_chat');
