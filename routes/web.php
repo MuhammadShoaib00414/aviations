@@ -296,9 +296,9 @@ Route::view('/custom-msg', 'pages.custom.custom_parse');
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
 Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
 Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
-
-
+Route::any('/flight-comm/trc_save', [FlightCommController::class, 'trc_save'])->name('trc_save');
 Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in_save'])->name('check_in_save');
+
 Route::any('/flight-comm/chat_send', [FlightCommController::class, 'chat_send'])->name('chat_send');
 Route::any('/flight-comm/attach_send', [FlightCommController::class, 'attach_send'])->name('attach_send');
 Route::any('/flight-comm/get_chat', [FlightCommController::class, 'get_chat'])->name('get_chat');
@@ -309,7 +309,6 @@ Route::any('/flight-comm/dsr_save', [FlightCommController::class, 'dsr_save'])->
 Route::any('/flight-comm/fhr_save', [FlightCommController::class, 'fhr_save'])->name('fhr_save');
 Route::any('/flight-comm/pts_save', [FlightCommController::class, 'pts_save'])->name('pts_save');
 Route::any('/flight-comm/occ_save', [FlightCommController::class, 'occ_save'])->name('occ_save');
-Route::any('/flight-comm/trc_save', [FlightCommController::class, 'trc_save'])->name('trc_save');
 Route::get('/flight-comms/departure', [FlightCommController::class, 'departure'])->name('flight.departure');
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
