@@ -333,6 +333,9 @@
         .leftPanelItem {
             background: #ffffac;
         }
+        .leftPanelItemActive {
+            background: pink;
+        }
         .descLogo {
             width: 15%;
         }
@@ -488,13 +491,13 @@
                             </div>
                         </div>
                         <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark bntActive filterBtn" style="margin-left: 0px!important;">All</button>
+                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark bntActive filterBtn" style="margin-left: 0px!important;">All</button>
 
-                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Arrivals</button>
+                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
 
-                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Departures</button>
+                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Departures</button>
                             
-                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 btn-active-secondary btn-active-color-white text-dark filterBtn">Cancelled</button>
+                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
                             
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
@@ -750,6 +753,11 @@
         }
 
         function hit_me(flight_id) {
+            if ($(".leftPanelItem").hasClass("leftPanelItemActive")) {
+                $(".leftPanelItem").removeClass("leftPanelItemActive");
+            }
+            
+            $("#"+flight_id).find('.leftPanelItem').addClass("leftPanelItemActive");
             $.ajax({
                 type: 'POST',
                 url: '/flight-comm/get-flight',
