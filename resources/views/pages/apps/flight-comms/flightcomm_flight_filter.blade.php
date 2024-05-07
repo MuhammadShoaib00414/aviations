@@ -11,8 +11,8 @@
                                         <div class="timeline-items">
                                         @foreach ($data as $item)
                                             <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
-                                                <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1">
-                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center leftPanelItemActive h-50px">
+                                                <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1 leftPanelItemActive">
+                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center  h-50px">
                                                         <img class="mh-25px mw-30px"
                                                             src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
                                                     </div>
