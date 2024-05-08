@@ -9,6 +9,191 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    
+    <style>
+        .flightCommsLowerTab {
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .flightCommsLowerTab .nav-item {
+            margin-bottom: 0;
+        }
+        .flightCommsLowerTab .nav-link {
+            color: #495057;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 2px 6px 2px 6px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .flightCommsLowerTab .nav-link.active,
+        .flightCommsLowerTab .nav-link:hover {
+            color: #fff;
+        }
+        .tab-content {
+            overflow: hidden;
+        }
+        .tab-pane {
+            animation: slideIn 0.5s ease-in-out;
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .scroller {
+            max-height: 500px;
+            overflow-y: scroll
+        }
+        .darkBlueBtnHover {
+            background-color: #032e66 !important;
+            border: 2px solid #032e66 !important;
+        }
+        /*****************CHAT BODY *******************/
+        .chat-body .answer.left {
+            padding: 0 0 10px 50px;
+        }
+        .chat-body .answer {
+            position: relative;
+            max-width: 600px;
+            overflow: hidden;
+            clear: both;
+        }
+        .chat-body .answer.left .avatar {
+            left: 0;
+        }
+        .chat .avatar {
+            position: absolute;
+        }
+        .chat .avatar img {
+            display: block;
+            height: 100%;
+        }
+        .chat-body .answer .name {
+            font-size: 13px;
+            line-height: 13px;
+            color: #1469f2 !important;
+        }
+        .chat-body .answer.left .avatar .status {
+            right: 4px;
+        }
+        .chat-body .answer .avatar .status {
+            bottom: 0;
+        }
+        .chat-body .answer.left .text {
+            background: #ebebeb;
+            border-radius: 0px 8px 8px 8px;
+            min-width: 400px;
+            text-align: left !important
+        }
+        .chat-body .answer .text {
+            padding: 2px 10px;
+            font-size: 14px;
+            line-height: 20px;
+            position: relative;
+        }
+        .chat-body .answer.left .text:before {
+            left: -11px;
+            top: 0;
+            border-right-color: #ebebeb;
+            border-right-width: 13px;
+        }
+        .chat-body .answer .text:before {
+            content: '';
+            display: block;
+            position: absolute;
+            border: 0px solid transparent;
+            border-bottom-width: 16px;
+        }
+        .chat-body .answer.left .time {
+            color: #1469f2 !important
+        }
+        .chat-body .answer .time {
+            line-height: 14px;
+            position: relative;
+            padding-bottom: 1px;
+            margin-top: 4px;
+            font-size: 12px
+        }
+        .card .card-body {
+            padding: 0.5rem 0.25rem !important;
+        }
+        .chat-body .answer.right {
+            padding: 0 50px 10px 0;
+        }
+        .chat-body .answer.right .name,
+        .chat-body .answer.right .time {
+            color: #0808af !important
+        }
+        .chat-body .answer.right .avatar {
+            right: 0;
+        }
+        .chat-body .answer.right .avatar .status {
+            left: 4px;
+        }
+        .chat-body .answer.right .text {
+            background: #e9f2ff;
+            border-radius: 8px 0px 8px 8px;
+            max-width: 500px;
+            min-width: 315px;
+            text-align: left !important
+        }
+        .chat-body .answer.right .text:before {
+            right: -9px;
+            top: 0;
+            border-left-color: #e9f2ff;
+            border-left-width: 10px;
+        }
+        .chat-body .answer.right .time {
+            padding-right: 12px;
+            color: #ffff;
+        }
+        .appendme .answer {
+            position: relative;
+            max-width: 600px;
+            overflow: hidden;
+            clear: both;
+        }
+        .appendme .answer.left .avatar {
+            left: 0;
+        }
+        .appendme .answer .avatar {
+            bottom: 36px;
+        }
+        .card .appendme {
+            padding: 0.5rem 0.25rem !important;
+        }
+        .appendme .answer.right {
+            padding: 0 58px 10px 0;
+        }
+        .appendme .answer.right .name,
+        .appendme .answer.right .time {
+            color: navy !important
+        }
+        .appendme .answer.right .avatar {
+            right: 0;
+        }
+        .appendme .answer.right .avatar .status {
+            left: 4px;
+        }
+        .appendme .answer.right .text {
+            background: #e9f2ff;
+            border-radius: 8px 8px 0 8px;
+        }
+        .appendme .answer.right .text:before {
+            right: -30px;
+            border-left-color: #e9f2ff;
+            border-left-width: 12px;
+        }
+        .appendme .answer.right .time {
+            padding-right: 12px;
+            color: #ffff;
+        }
+        /* End Appending */
 
         <style>
             .badge-success {
@@ -341,7 +526,29 @@
                 padding-left: 4px;
                 border-right: none;
             }
-
+            .upperTrc .smallInput {
+                width: 100% !important;
+            }
+            #kt_tab_pane_1 .greysmallFeild {
+                width: 15px !important;
+            }
+            .bookedPaxckinTable {
+                margin-top: 100px
+            }
+            .checkDiv {
+                display: block !important
+            }
+        }
+        .bntActive {
+            background-color: #3378b9 !important;
+            color: white!important;
+        }
+        .align-items {
+            align-items:center !important;
+        }
+        .badge-success {
+            background-color: #44e110 !important;
+        }
             #pts input.input-field {
                 border: none;
                 background: #faf8ee;
@@ -582,11 +789,10 @@
                                     </button>
                                 </span>
 
-                                <input class="form-control py-0 px-1 h-35px dateFilter" id="input_date"
-                                    name="go_to_date" style="margin:0px;text-align: center;width: 100px;"
-                                    type="text">
+                                <input class="form-control py-0 px-1 h-35px  dateFilter" id="input_date"
+                                    name="go_to_date" style="margin:0px;text-align: center;width: 100px;" type="text">
 
-                                <span class="input-group-text rounded-end darkBlueBtn h-35px border border-dark">
+                                <span class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
                                     <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                         {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
@@ -644,15 +850,26 @@
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
                                         <div class="timeline-items">
-                                            @foreach ($data as $item)
-                                                <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})"
-                                                    id="{{ $item['flight_id'] }}">
-                                                    <div
-                                                        class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1 leftPanelItemActive">
-                                                        <div
-                                                            class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
-                                                            <img class="mh-25px mw-30px"
-                                                                src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
+                                        @foreach ($data as $item)
+                                            <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
+                                                <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem min-h-50px pb-1">
+                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
+                                                        <img class="mh-25px mw-30px"
+                                                            src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
+                                                    </div>
+                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
+                                                        <div class="m-0  d-flex">
+                                                            <div class="w-70px">
+                                                                <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
+                                                                    class="w-65px mh-30px">
+                                                            </div>
+                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-65px">
+                                                                {{ $item['flight_info'] }}</div>
+                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-85px">|
+                                                                {{ $item['departure_code'] }} -
+                                                                {{ $item['arrival_code'] }} </div>
+                                                            <div class="one fs-8  mt-2 text-dark ps-1">
+                                                                {{ $item['aircraft_aircraft_gate'] }}</div>
                                                         </div>
                                                         <div
                                                             class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
@@ -673,105 +890,81 @@
                                                                     {{ $item['aircraft_aircraft_gate'] }}</div>
                                                             </div>
 
-                                                            <div class="one m-0 d-flex mt-1">
-                                                                @if (isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            ATD</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-65px fw-semibold">
-                                                                        {{ $item['atd']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['std']['day_time']) and !empty($item['std']['day_time']) and $item['std']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            STD</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-65px fw-semibold">
-                                                                        {{ $item['std']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            ETD</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-65px fw-semibold">
-                                                                        {{ $item['etd']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['ptd']['day_time']) and !empty($item['ptd']['day_time']) and $item['ptd']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            PTD</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-65px fw-semibold">
-                                                                        {{ $item['ptd']['day_time'] }}
-                                                                    </div>
-                                                                @endif
+                                                        <div class="one m-0 d-flex mt-1">
+                                                            @if (isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATD</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['atd']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['std']['day_time']) and !empty($item['std']['day_time']) and $item['std']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STD</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['std']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETD</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['etd']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['ptd']['day_time']) and !empty($item['ptd']['day_time']) and $item['ptd']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTD</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                                                    {{ $item['ptd']['day_time'] }}
+                                                                </div>
+                                                            @endif
 
 
-                                                                @if (isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            ATA</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                                                        {{ $item['ata']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['sta']['day_time']) and !empty($item['sta']['day_time']) and $item['sta']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            STA</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                                                        {{ $item['sta']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            ETA</div>
-                                                                    </div>
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                                                        {{ $item['eta']['day_time'] }}
-                                                                    </div>
-                                                                @elseif(isset($item['pta']['day_time']) and !empty($item['pta']['day_time']) and $item['pta']['day_time'] != '--')
-                                                                    <div class="text-dark w-25px align-items">
-                                                                        <div
-                                                                            class="badge badge-primary fs-9 blueBadge darkBlueBtn">
-                                                                            PTA</div>
-                                                                    </div>
+                                                            @if (isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-95px fw-semibold">
+                                                                    {{ $item['ata']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['sta']['day_time']) and !empty($item['sta']['day_time']) and $item['sta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-95px fw-semibold">
+                                                                    {{ $item['sta']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETA</div>
+                                                                </div>
+                                                                <div class="ps-2 text-dark fs-7 w-95px fw-semibold">
+                                                                    {{ $item['eta']['day_time'] }}
+                                                                </div>
+                                                            @elseif(isset($item['pta']['day_time']) and !empty($item['pta']['day_time']) and $item['pta']['day_time'] != '--')
+                                                                <div class="text-dark w-25px align-items">
+                                                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTA</div>
+                                                                </div>
 
-                                                                    <div
-                                                                        class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                                                        {{ $item['pta']['time'] }}
-                                                                    </div>
-                                                                @endif
-                                                                <div class="delaycode text-danger fw-semibold fs-7">
-                                                                    {{ $item['flight_delays'] }}
+                                                                <div class="ps-2 text-dark fs-7 w-95px fw-semibold">
+                                                                    {{ $item['pta']['time'] }}
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div
-                                                            class="notificationBadge d-flex justify-content-center align-items-center h-50px">
+                                                        <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
                                                             <div class="badge badge-success fs-9 rounded-4">
                                                                 {{ $item['messages_count'] }}</div>
                                                         </div>
                                                     </div>
-                                                </a>
-                                            @endforeach
+                                                        {{-- <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
+                                                            <div class="badge badge-success  fs-9 rounded-4">
+                                                                {{$item['messages_count']}}</div>
+                                                        </div> --}}
+                                                </div>
+                                            </a>
+                                        @endforeach
                                             <h6 align="center" style="padding-top:10px">Total Flights :
                                                 {{ $total_count }}</h6>
                                         </div>

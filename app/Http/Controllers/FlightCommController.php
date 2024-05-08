@@ -357,7 +357,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-        
+
         $flight_id = $request->flight_id;
 
         $checkin_exists = Flight::where('id', $flight_id)->first();
@@ -1788,9 +1788,7 @@ class FlightCommController extends Controller
                    $mybroadcast_message
                    $mytype_depature_arrival
                 </div>
-                <div class='time text-end'>$current_date</div>
-            </div>
-        </div>"
+                <div class='time text-end'>$current_date</div></div></div>"
             ];
 
 
