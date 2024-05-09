@@ -112,6 +112,7 @@ class FlightWatchController extends Controller
     }
 
     public function getTimelineData(Request $request) {
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
 
         $currentDate            = Carbon::now();
         $startOfDay             = $currentDate->startOfDay();
@@ -259,6 +260,10 @@ class FlightWatchController extends Controller
             ($airport_id) ? $query->whereIn('departure_airport_id', $airport_id)
                 ->orWhereIn('arrival_airport_id', $airport_id) : '';
         })
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
         ->get();
 
 
@@ -370,6 +375,10 @@ class FlightWatchController extends Controller
            ($airport_id) ? $query->whereIn('departure_airport_id', $airport_id)
                ->orWhereIn('arrival_airport_id', $airport_id) : '';
        })
+       ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
        ->get();
 
         foreach ($departure_flights as $schedule) {
@@ -477,6 +486,10 @@ class FlightWatchController extends Controller
            ($airport_id) ? $query->whereIn('departure_airport_id', $airport_id)
                ->orWhereIn('arrival_airport_id', $airport_id) : '';
        })
+       ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
        ->get();
 
         foreach ($all_flights as $schedule) {
