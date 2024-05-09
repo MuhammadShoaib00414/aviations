@@ -1,4 +1,5 @@
-<form id="updateGeneralForm" action="{{ route('admin.airline.general', ['id' => $airline->id]) }}" method="POST">
+<form id="updateGeneralForm" action="{{ route('admin.airline.general', ['id' => $airline->id]) }}" method="POST"
+    enctype="multipart/form-data">
     @csrf
     {{-- <div class="container-fluid">
         <div class="row mt-3">
@@ -168,17 +169,21 @@
     <div class="container-fluid">
         <div class="row mt-3">
             <div class="col-lg-3 col-sm-4 mt-9">
-
+                <div class="d-flex content-center mb-3">
+                    <label class="w-175px">Logo</label>
+                    <input type="file" name="logo" class="form-control rounded">
+                </div>
                 <div class="d-flex content-center">
                     <label class="w-175px">Airline</label>
-                    <input  type="text" name="group_name" autocomplete="off" class="input rounded" value="{{$airline->name}}">
+                    <input type="text" name="group_name" readonly autocomplete="off" class="input rounded"
+                        value="{{ $airline->name }}">
                 </div>
                 <div class="d-flex content-center mt-2">
-                    <label class="w-175px">Airline</label>
+                    <label class="w-175px">Country</label>
                     <select class="input rounded w-100 h-25px" name="country_id">
                         <option value="" disabled>Select Country</option>
-                        @foreach($countries as $country)
-                            <option value="{{ $country->id }}" @if($country->id == $airline->country_id) selected @endif>
+                        @foreach ($countries as $country)
+                            <option value="{{ $country->id }}" @if ($country->id == $airline->country_id) selected @endif>
                                 {{ $country->name }}
                             </option>
                         @endforeach
@@ -186,94 +191,170 @@
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Founded</label>
-                    <input  type="text" name="founded" value="{{$airline->founded}}" autocomplete="off" class="input rounded">
+                    <input type="datetime-local" name="founded"
+                        value="{{ date('Y-m-d\TH:i', strtotime($airline->founded)) }}" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Frequent Flyer</label>
-                    <input  type="text" name="frequent_flyer" value="{{$airline->frequent_flyer}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="frequent_flyer" value="{{ $airline->frequent_flyer }}"
+                        autocomplete="off" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Fleet Size</label>
-                    <input  type="text" name="fleet_size" value="{{$airline->fleet_size}}" autocomplete="off" class="input rounded">
+                    <input type="number" name="fleet_size" value="{{ $airline->fleet_size }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2  ">
                     <label class="w-175px">Destinations</label>
-                    <input  type="text" name="destinations" value="{{$airline->founded}}" autocomplete="off" class="input rounded">
+                    <input type="number" name="destinations" value="{{ $airline->destinations }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Key People</label>
-                    <input  type="text" name="key_people" value="{{$airline->founded}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="key_people" value="{{ $airline->key_people }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Headquarters</label>
-                    <input  type="text" name="headquarters" value="{{$airline->Headquarters}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Employees</label>
-                    <input  type="text" name="employees" value="{{$airline->employees}}" autocomplete="off" class="input rounded">
+                    <input type="number" name="employees" value="{{ $airline->employees }}" autocomplete="off"
+                        class="input rounded">
                 </div>
+
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Commenced</label>
-                    <input  type="text" name="commenced" value="{{$airline->Commenced}}" autocomplete="off" class="input rounded">
+                    <input type="datetime-local" name="commenced"
+                        value="{{ date('Y-m-d\TH:i', strtotime($airline->commenced)) }}" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Hubs</label>
-                    <input  type="text" name="hubs" value="{{$airline->Hubs}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="hubs" value="{{ $airline->hubs }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Parent Company</label>
-                    <input  type="text" name="parent_company" value="{{$airline->parent_company}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="parent_company" value="{{ $airline->parent_company }}"
+                        autocomplete="off" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Websites</label>
-                    <input  type="text" name="websites" value="{{$airline->website}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="websites" value="{{ $airline->websites }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Slogans</label>
-                    <input  type="text" name="slogans" value="{{$airline->slogan}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="slogans" value="{{ $airline->slogans }}" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Operation Bases</label>
-                    <input  type="text" name="operation_base" value="{{$airline->operation_base}}" autocomplete="off" class="input rounded">
+                    <input type="text" name="operation_base" value="{{ $airline->operation_base }}"
+                        autocomplete="off" class="input rounded">
                 </div>
             </div>
             <div class="col-lg-1 col-sm-1">
 
             </div>
             <div class="col-lg-8 col-sm-8" id="contact-details">
-                 <h4>Contact Details</h4>
-                <div class="row mt-2">
-                    <div class="col-lg-4 col-sm-6">
-                        <div class="d-flex content-center mt-2">
-                            <label class="w-150px">Phone No</label>
-                            <input  type="number" name="phone_no" id="phone_no" value="" autocomplete="off" class="input rounded">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6">
-                        <div class="d-flex content-center mt-2">
-                            <label class="w-70px">Email</label>
-                            <input  type="email" name="email" value="" id="email"  autocomplete="off" class="input rounded">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="d-flex content-center mt-2">
-                            <label class="w-70px">SITA</label>
-                            <input  type="text" name="sita" value="" id="sita" autocomplete="off" class="input rounded">
-                        </div>
-                    </div>
-                    <div class="col-1">
-                        <div class="d-flex align-items-center mt-2">
-                            <span id="addContactButton"  class="span">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                </svg>
-                            </span>
-                        </div>
-                    </div>
-                </div>
+                <h4>Contact Details</h4>
+                <div id="contact-container">
+                    @if (count($contact_airline) > 0)
+                        @foreach ($contact_airline as $index => $contact)
+                            <div class="row mt-2 contact-row">
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="d-flex content-center mt-2">
+                                        <label class="w-150px">Phone No</label>
+                                        <input type="number" name="phone_no[]" value="{{ $contact->phone_no }}"
+                                            autocomplete="off" class="input rounded" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-sm-6">
+                                    <div class="d-flex content-center mt-2">
+                                        <label class="w-70px">Email</label>
+                                        <input type="email" name="email[]" value="{{ $contact->email }}"
+                                            autocomplete="off" class="input rounded" required>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6">
+                                    <div class="d-flex content-center mt-2">
+                                        <label class="w-70px">SITA</label>
+                                        <input type="text" name="sita[]" value="{{ $contact->sita }}"
+                                            autocomplete="off" class="input rounded" required>
+                                    </div>
+                                </div>
+                                <div class="col-1">
+                                    <div class="d-flex align-items-center mt-2">
+                                        <button type="button" class="button btn btn-danger p-2 remove-contact">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
+                                                <path
+                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                    stroke-width="1.5"></path>
+                                                <path d="M12 10V12" stroke-width="4.5"></path>
 
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="row mt-2 contact-row">
+                            <div class="col-lg-4 col-sm-6">
+                                <div class="d-flex content-center mt-2">
+                                    <label class="w-150px">Phone No</label>
+                                    <input type="number" name="phone_no[]" value=""
+                                        autocomplete="off" class="input rounded" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-sm-6">
+                                <div class="d-flex content-center mt-2">
+                                    <label class="w-70px">Email</label>
+                                    <input type="email" name="email[]" value=""
+                                        autocomplete="off" class="input rounded" required>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="d-flex content-center mt-2">
+                                    <label class="w-70px">SITA</label>
+                                    <input type="text" name="sita[]" value=""
+                                        autocomplete="off" class="input rounded" required>
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <div class="d-flex align-items-center mt-2">
+                                    <button type="button" class="button btn btn-danger p-2 remove-contact">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M12 10V12" stroke-width="4.5"></path>
+
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    @endif
+
+                </div>
+                <div class="d-flex align-items-center mt-2">
+                    <button id="addContact" class="button btn btn-success p-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </div>
         <div class="row mt-3">
@@ -281,6 +362,7 @@
 
             </div>
         </div>
+        <input type="hidden" name="airline_id" value="{{ $airline->id }}">
         <!-- <div class="row mt-2">
             <div class="col-lg-3 col-sm-3">
                 <div class="input-group mt-2">
@@ -319,76 +401,80 @@
 </form>
 
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        var contactCounter = 0; // Counter for unique IDs
+    <script>
+        $(document).ready(function() {
+            var contactCounter = {{ $contact_airline->count() }}; // Initialize counter for unique IDs
 
-        $('#addContact').on('click', function() {
-            // Clone the form fields
-            var clonedFields = $('#contactWrapper').clone();
-
-            // Update IDs and names to make them unique
-            clonedFields.find('input, select, textarea').each(function() {
-                var oldId = $(this).attr('id');
-                var newId = oldId + '_' + contactCounter;
-                $(this).attr('id', newId).attr('name', newId).val('');
+            // Add contact row
+            $('#addContact').on('click', function(e) {
+                e.preventDefault();
+                var clonedRow = $('.contact-row').first().clone(); // Clone the first row
+                clonedRow.find('input').val(''); // Clear input values in the cloned row
+                $('#contact-container').append(clonedRow); // Append cloned row to contact details section
+                $('.remove-contact').show(); // Show remove button
+                contactCounter++; // Increment counter
             });
 
-            // Append cloned fields to the table
-            $('#contactTable tbody').append(clonedFields.html());
-
-            // Increment the counter for the next set of fields
-            contactCounter++;
-        });
-
-        function showHideGeneralInformation(airlineId) {
-            $.ajax({
-                url: '/admin/airlines/list/' + airlineId,
-                type: 'GET',
-                success: function(data) {
-                    $('input[name="founded"]').val(data.founded);
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
+            // Remove last added contact row
+            $(document).on('click', '.remove-contact', function(e) {
+                e.preventDefault();
+                if (contactCounter > 1) { // Check if there is more than one contact row
+                    $('#contact-container .contact-row:last').remove(); // Remove the last contact row
+                    contactCounter--; // Decrement counter
+                }
+                if (contactCounter == 1) {
+                    $('.remove-contact').hide(); // Hide remove button if there is only one row left
                 }
             });
-        }
 
-        $('select[name="airline_id"]').change(function() {
-            var selectedAirlineId = $(this).val();
-            showHideGeneralInformation(selectedAirlineId);
-        });
+            function showHideGeneralInformation(airlineId) {
+                $.ajax({
+                    url: '/admin/airlines/list/' + airlineId,
+                    type: 'GET',
+                    success: function(data) {
+                        $('input[name="founded"]').val(data.founded);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            }
 
-        var initialAirlineId = $('select[name="airline_id"]').val();
-        showHideGeneralInformation(initialAirlineId);
-
-        $('#updateGeneralForm').submit(function(event) {
-            event.preventDefault();
-            var formData = $(this).serialize();
-            $.ajax({
-                url: $(this).attr('action'),
-                type: 'POST',
-                data: formData,
-                dataType: 'json',
-                success: function(response) {
-                    console.log(response.message);
-                    var airlineId = $('input[name="airline_id"]').val();
-                    $.ajax({
-                        url: '/admin/airline/lists/' + airlineId,
-                        type: 'GET',
-                        success: function(data) {
-                            $('#targetDiv').html(data);
-                        },
-                        error: function(xhr, status, error) {
-                            console.error(xhr.responseText);
-                        }
-                    });
-                },
-                error: function(xhr, status, error) {
-                    console.error(xhr.responseText);
-                }
+            $('select[name="airline_id"]').change(function() {
+                var selectedAirlineId = $(this).val();
+                showHideGeneralInformation(selectedAirlineId);
             });
-        },
-    });
-</script>
-@endpush 
+
+            var initialAirlineId = $('select[name="airline_id"]').val();
+            showHideGeneralInformation(initialAirlineId);
+
+            $('#updateGeneralForm').submit(function(event) {
+                event.preventDefault();
+                var formData = $(this).serialize();
+                $.ajax({
+                    url: $(this).attr('action'),
+                    type: 'POST',
+                    data: formData,
+                    dataType: 'json',
+                    success: function(response) {
+                        console.log(response.message);
+                        var airlineId = $('input[name="airline_id"]').val();
+                        $.ajax({
+                            url: '/admin/airline/lists/' + airlineId,
+                            type: 'GET',
+                            success: function(data) {
+                                $('#targetDiv').html(data);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseText);
+                            }
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
+@endpush

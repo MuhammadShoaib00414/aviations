@@ -60,16 +60,16 @@ class AirlineController extends Controller
                     return '--';
                 })
                 ->editColumn('contact1', function ($row) {
-                    return '--';
+                    return ContactGeneral::where('airline_id', $row->id)->first()->phone_no ?? '--';
                 })
                 ->editColumn('contact2', function ($row) {
-                    return '--';
+                    return ContactGeneral::where('airline_id', $row->id)->skip(1)->first()->phone_no ?? '--';
                 })
                 ->editColumn('contact3', function ($row) {
-                    return '--';
+                    return ContactGeneral::where('airline_id', $row->id)->skip(2)->first()->phone_no ?? '--';
                 })
                 ->editColumn('contact4', function ($row) {
-                    return '--';
+                    return ContactGeneral::where('airline_id', $row->id)->skip(3)->first()->phone_no ?? '--';
                 })
                 ->filterColumn('country', function ($query, $keyword) {
                     $query->whereHas("country", function ($q) use ($keyword) {
@@ -123,7 +123,7 @@ class AirlineController extends Controller
         // $flighttypes = Flighttype::all();
         $slaData = Sla::where('airline_id', $airlineId)->get();
         $folders = LibraryClosure::where('airline_id',$id)->get();
-            
+
         foreach ($slaData as $sla) {
             $airport = Airport::find($sla->airport_id);
             $sla->airport_iata_code = $airport ? $airport->iata_code : null;
@@ -131,6 +131,7 @@ class AirlineController extends Controller
 
         $delayCodeGroups = DelayCodeGroup::all();
         $emailNotificationGroups = EmailNotificationGroup::all();
+        $contact_airline = ContactGeneral::where('airline_id' , $id)->get();
         return view(
             'pages.apps.airlines.partials.list',
             [
@@ -156,6 +157,7 @@ class AirlineController extends Controller
                 'airline_code' => $airline_code,
                 'countryid' => $countryid,
                 'countries' => $countries,
+                'contact_airline' => $contact_airline
             ]
         );
     }
@@ -579,9 +581,9 @@ class AirlineController extends Controller
     {
         $contactData = $request->input('contactData');
         $airline_id = $request->input('airline_id');
-    
+
         foreach ($contactData as $contact) {
-         
+
             if (isset($contact['id'])) {
                 ContactGeneral::updateOrCreate(['id' => $contact['id']], [
                     'phone_no' => $contact['phone_no'],
@@ -598,8 +600,8 @@ class AirlineController extends Controller
                 ]);
             }
         }
-    
+
         return response()->json(['message' => 'Contact data saved successfully']);
     }
-    
+
 }

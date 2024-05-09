@@ -1,14 +1,18 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Models\Admin\Airline;
+use App\Models\Admin\ContactGeneral;
 use App\Models\Admin\General;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class GeneralController extends Controller
 {
     public function update(Request $request, $id)
-    {   
+    {
         try {
             if ($request->isMethod('post')) {
                 $request->validate([
@@ -27,46 +31,59 @@ class GeneralController extends Controller
                     'websites' => 'nullable',
                     'operation_base' => 'nullable',
                     'phone_no' => 'nullable',
-                    'email' => 'nullable|email',
                     'sita' => 'nullable',
-
+                    'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif', // Add validation for logo field
                 ]);
 
-                $general = General::where('airline_id', $id)->first();
+                $airline = Airline::find($id);
 
-                if (!$general) {
-                    $general = new General();
-                    $general->airline_id = $id;
+                $airline->country_id = $request->input('country_id');
+                $airline->commenced = $request->input('commenced');
+                $airline->founded = date('Y-m-d H:i:s', strtotime($request->input('founded')));
+                $airline->hubs = $request->input('hubs');
+                $airline->frequent_flyer = $request->input('frequent_flyer');
+                $airline->fleet_size = $request->input('fleet_size');
+                $airline->destinations = $request->input('destinations');
+                $airline->slogans = $request->input('slogans');
+                $airline->parent_company = $request->input('parent_company');
+                $airline->key_people = $request->input('key_people');
+                $airline->headquarters = $request->input('headquarters');
+                $airline->employees = $request->input('employees');
+                $airline->websites = $request->input('websites');
+                $airline->operation_base = $request->input('operation_base');
+
+                if ($request->hasFile('logo')) {
+                    // Store the logo image
+                    $logoFilename = $request->file('logo')->getClientOriginalName();
+                    $request->file('logo')->move('storage/airline_img', $logoFilename);
+
+
+                    $airline->picture = $logoFilename;
                 }
-                $general->country_id = $request->input('country_id');
-                $general->founded = $request->input('founded');
-                $general->commenced = $request->input('commenced');
-                $general->hubs = $request->input('hubs');
-                $general->frequent_flyer = $request->input('frequent_flyer');
-                $general->fleet_size = $request->input('fleet_size');
-                $general->destinations = $request->input('destinations');
-                $general->slogans = $request->input('slogans');
-                $general->parent_company = $request->input('parent_company');
-                $general->key_people = $request->input('key_people');
-                $general->headquarters = $request->input('headquarters');
-                $general->employees = $request->input('employees');
-                $general->websites = $request->input('websites');
-                $general->operation_base = $request->input('operation_base');
-                $general->phone_no = $request->input('phone_no');
-                $general->email = $request->input('email');
-                $general->sita = $request->input('sita');
+                $airline->update();
 
-                $general->save();
+                $count = count($request->phone_no);
+
+                if ($count > 0) {
+                    ContactGeneral::where('airline_id', $airline->id)->delete();
+
+                    for ($i = 0; $i < $count; $i++) {
+                        $contact = new ContactGeneral;
+                        $contact->airline_id = $airline->id;
+                        $contact->phone_no = $request->phone_no[$i] ?? '';
+                        $contact->email = $request->email[$i] ?? '';
+                        $contact->sita = $request->sita[$i] ?? '';
+                        $contact->save();
+                    }
+                }
+
                 $request->session()->flash('success', 'Update successful');
 
                 return redirect()->back();
             }
-
-
         } catch (\Exception $e) {
             Log::error('Error during update: ' . $e->getMessage());
             return response()->json(['message' => 'An error occurred during the update'], 500);
         }
     }
-
 }
