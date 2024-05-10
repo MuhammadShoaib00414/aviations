@@ -1722,7 +1722,7 @@ if (!function_exists('decimalToTime')) {
 
             if($flight) {
                 switch ($flight){
-                    case (!empty($flight->ata) && $flight->ata !== '--'):
+                    case (!empty($flight->ata) && $flight->ata !== '--' && Carbon::parse($flight->ata)->lt(Carbon::now())):
                         $datetime['arrival'] = $flight->ata;
                         break;
                     case (!empty($flight->eta) && $flight->eta !== '--'):
@@ -1731,7 +1731,7 @@ if (!function_exists('decimalToTime')) {
                     case (!empty($flight->pta) && $flight->pta !== '--'):
                         $datetime['arrival'] = $flight->pta;
                         break;
-                    case (!empty($flight->tdn) && $flight->tdn !== '--'):
+                    case (!empty($flight->tdn) && $flight->tdn !== '--' && Carbon::parse($flight->tdn)->lt(Carbon::now())):
                         $datetime['arrival'] = $flight->tdn;
                         break;
                     case (!empty($flight->sta) && $flight->sta !== '--'):
@@ -1740,7 +1740,7 @@ if (!function_exists('decimalToTime')) {
                 }
 
                 switch ($flight){
-                    case (!empty($flight->atd) && $flight->atd !== '--'):
+                    case (!empty($flight->atd) && $flight->atd !== '--' && Carbon::parse($flight->atd)->lt(Carbon::now())):
                         $datetime['departure'] = $flight->atd;
                         break;
                     case (!empty($flight->etd) && $flight->etd !== '--'):
@@ -1749,7 +1749,7 @@ if (!function_exists('decimalToTime')) {
                     case (!empty($flight->ptd) && $flight->ptd !== '--'):
                         $datetime['departure'] = $flight->ptd;
                         break;
-                    case (!empty($flight->abn) && $flight->abn !== '--'):
+                    case (!empty($flight->abn) && $flight->abn !== '--' && Carbon::parse($flight->abn)->lt(Carbon::now())):
                         $datetime['departure'] = $flight->abn;
                         break;
                     case (!empty($flight->etot) && $flight->etot !== '--'):
@@ -2612,7 +2612,7 @@ if (!function_exists('decimalToTime')) {
                         $records[$iValue->id]  = $iValue;
 
                         for ($j = $i+1; $j < $n; $j++) {
-                            
+
                             $sat = Carbon::parse($p->scheduled_arrival_time);
                             $sdt = Carbon::parse($flights[$j]->scheduled_departure_time);
                             $timeDifference = $sdt->diffInMinutes($sat);
@@ -2736,12 +2736,12 @@ if (!function_exists('decimalToTime')) {
                                 $records[$flights[$i]->id]->paired_id = null;
                                 $flights[$j]->paired_id   =   $p->flight_id;
 
-                                $p = $flights[$j];                            
-                            } 
+                                $p = $flights[$j];
+                            }
                             // elseif(
                             //     !empty($p->aircraft_type_id)
-                            //     && !is_null($p->aircraft_type_id) 
-                            //     && !is_null($flights[$j]->aircraft_type_id) 
+                            //     && !is_null($p->aircraft_type_id)
+                            //     && !is_null($flights[$j]->aircraft_type_id)
                             //     && $p->aircraft_type_id === $flights[$j]->aircraft_type_id
                             //     && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
                             //     && !array_key_exists($flights[$j]->id,$records)
@@ -2754,9 +2754,9 @@ if (!function_exists('decimalToTime')) {
                             //     $records[$flights[$i]->id]->paired_id = null;
                             //     $flights[$j]->paired_id   =   $p->flight_id;
 
-                            //     $p = $flights[$j];    
+                            //     $p = $flights[$j];
                             // }
-                        } 
+                        }
                     }
                     foreach ($records as $flight) {
 
