@@ -11,6 +11,8 @@ use App\Http\Resources\FlightCommModalResource;
 use App\Models\Admin\Messages;
 use App\Models\Admin\Flight;
 use App\Models\Chat;
+use App\Models\ChatRecipient;
+use App\Models\User;
 use App\Models\Arr;
 use App\Models\Fhr;
 use App\Models\Dsr;
@@ -26,6 +28,8 @@ use Auth;
 class FlightCommController extends Controller
 {
     public function index(Request $request ){
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
         $currentDate           = Carbon::now();
         $startDate             = $currentDate->startOfDay();
         $endDate               = $currentDate->copy()->endOfDay();
@@ -41,6 +45,10 @@ class FlightCommController extends Controller
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             })
+            ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                })
             // ->whereBetween('created_at', [$startDate, $endDate])
             ->whereNotNULL('airline_id')
             ->orderBy('id','DESC')->get();
@@ -112,6 +120,7 @@ class FlightCommController extends Controller
 
     public function flightCommsFilter(Request $request)
     {
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
         $currentDate            =   Carbon::parse($request->date);
         $startDate              =   $currentDate->startOfDay();
         $endDate                =   $currentDate->copy()->endOfDay();
@@ -126,8 +135,12 @@ class FlightCommController extends Controller
                     ->where('scheduled_departure_time', '<=', $endDate);
             })
             ->withCount('messages')
-            ->whereNotNULL('airline_id');
-        
+            ->whereNotNULL('airline_id')
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+
         if (!empty($tab) && $tab == "arrival_flights") {
             $query->whereNotNull('arrival_airport_id')
             ->whereNotNull('ata');
@@ -908,16 +921,24 @@ class FlightCommController extends Controller
     }
 
     public function chat_send(Request $request){
-
+        $chat_message = trim($request->chat_message)??"";
+        if (!empty($chat_message)) {
             $chat = new Chat;
             $chat->message = $request->chat_message;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
             $chat->save();
-
-
+            if (!empty($chat)) {
+                $users = User::select('id')->get();
+                foreach ($users as $key => $user) {
+                    ChatRecipient::create([
+                        'chat_id'       =>  $chat->id,
+                        'recipient_id'  =>  $user->id,
+                    ]);
+                }
+            }
+        }
         return response()->json(['message' => 'Chat sent successfully']);
-
     }
 
     public function attach_send(Request $request){
