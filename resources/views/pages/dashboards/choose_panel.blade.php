@@ -33,7 +33,7 @@
                     </div>
                     <div class="card col-xxl-2 col-xl-2 col-md-4 col-sm-6 card-flush shadow-lg">
                         <div class="card-body">
-                            <a href="{{ route('dashboard') }}">
+                            <a href="{{ route('flight.comms')) }}">
                                 <img src="{{ image('panels/flight_comm_final.png') }}" class="img-fluid rounded h-80px"
                                     alt="">
                             </a>

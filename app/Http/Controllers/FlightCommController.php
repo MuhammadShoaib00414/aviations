@@ -22,7 +22,7 @@ use App\Models\Pts;
 use App\Models\TRC;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
-
+use App\Models\Admin\FlightNumber;
 use Auth;
 
 class FlightCommController extends Controller
@@ -59,7 +59,7 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
                 //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
-                
+
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -82,7 +82,7 @@ class FlightCommController extends Controller
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                            $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
                         }
                     }
                 }
@@ -108,7 +108,7 @@ class FlightCommController extends Controller
                 ];
             }
             $total_count =  count($flightSchedules);
-          
+
         return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count'));
     }
 
@@ -120,7 +120,7 @@ class FlightCommController extends Controller
         $today                  =   $currentDate->format('l, d F Y');
         $data                   =   array();
         $tab                    =   $request->tab??'';
-        
+
 
         $query    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where(function ($query) use ($startDate, $endDate) {
@@ -129,7 +129,7 @@ class FlightCommController extends Controller
             })
             ->withCount('messages')
             ->whereNotNULL('airline_id');
-        
+
         if (!empty($tab) && $tab == "arrival_flights") {
             $query->whereNotNull('arrival_airport_id')
             ->whereNotNull('ata');
@@ -160,7 +160,7 @@ class FlightCommController extends Controller
                     })
                     ->orWhereHas('aircraft', function($q) use ($searchValue) {
                         $q->where('name', 'LIKE', "%$searchValue%");
-                    });                            
+                    });
             });
         }
 
@@ -179,7 +179,7 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
                 //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
-                
+
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -202,7 +202,7 @@ class FlightCommController extends Controller
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                            $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
                         }
                     }
                 }
@@ -227,7 +227,7 @@ class FlightCommController extends Controller
                     'eta' => formatTimestamps($item->eta),
                 ];
             }
-        
+
         $total_count =  count($flightSchedules);
 
         return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
@@ -354,7 +354,8 @@ class FlightCommController extends Controller
                             ->where('airline_id',$flight_details['airline_id'])
                             ->get();
 
-        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts'));
+        $flight_numbers = FlightNumber::where('airline_id',$flight_details['airline_id'])->get();
+        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers'));
     }
 
     public function check_in_save(Request $request)
@@ -910,7 +911,7 @@ class FlightCommController extends Controller
     }
 
     public function chat_send(Request $request){
-        $chat_message = trim($request->chat_message)?"";
+        $chat_message = trim($request->chat_message);
         if (!empty($chat_message)) {
             $chat = new Chat;
             $chat->message = $request->chat_message;
@@ -3447,4 +3448,3 @@ $mhb_dhr
         return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
     }
 }
-

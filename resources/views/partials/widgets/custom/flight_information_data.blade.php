@@ -63,7 +63,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col px-2 mt-3 ">
+            <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Flight No.
                 </div>
@@ -104,9 +104,9 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-1 px-2 w-xxl-175px w-lg-140px col-sm-6 mt-3">
+            <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
-                    Call Sign
+                    Callsign
                 </div>
                 <div class="input-group">
                     <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
@@ -114,7 +114,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-1 px-2 w-xxl-175px w-lg-140px col-sm-6 mt-3">
+            <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Date
                 </div>
@@ -195,7 +195,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-1 ol-sm-6  px-2 mt-3">
+            <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Gate
                 </div>
@@ -204,13 +204,22 @@
                         value="{{ $flight_details['flight']['gate'] }}" id="gate" />
                 </div>
             </div>
-            <div class="col-lg-1 ol-sm-6  px-2 mt-3">
+            <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">
                     Stand
                 </div>
                 <div class="input-group">
                     <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
                         value="{{ $flight_details['flight']['pos'] }}" id="pos" />
+                </div>
+            </div>
+            <div class="col px-2 mt-3">
+                <div class="table-heading-conf fw-semibold ps-2">
+                    Baggage Belt
+                </div>
+                <div class="input-group">
+                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                        id=" " name=" "/>
                 </div>
             </div>
         </div>

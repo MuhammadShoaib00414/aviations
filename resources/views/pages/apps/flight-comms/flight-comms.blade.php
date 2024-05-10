@@ -195,336 +195,223 @@
         }
         /* End Appending */
 
-        <style>
-            .badge-success {
-                background-color: #44e110 !important;
+        .scroll-y.me-n5.pe-5.h-300px.h-lg-auto {
+            max-height: 244px !important;
+        }
+        /**************ADD FORM ***************/
+        .timeline.timeline-5 .timeline-items .timeline-item {
+            position: relative;
+        }
+        .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
+            content: "";
+            position: absolute;
+            width: 6px;
+            min-height: 55px;
+            background-color: #0040ff;
+            top: 0px;
+            left: 0px;
+        }
+        .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc.timeline-desc-light-primary::before {
+            background-color: #ff0000;
+        }
+        .timeline.timeline-5 .timeline-items .timeline-item:last-child {
+            border-left-color: transparent;
+            padding-bottom: 0;
+        }
+        .input-group-sm>.input-group-text {
+            border-radius: 0.425rem;
+            font-size: .95rem;
+            padding: 0.15rem 0.55rem;
+        }
+        button.btn.m-btn--pill.m-btn--air.btn-flex.fw-bold.btn-sm.m-btn.m-btn--custom {
+            padding: 5px 10px 5px 10px !important;
+        }
+        /* ------------------------------------------------------------------I Start */
+        #arr .form-group input {
+            width: 58%
+        }
+        #loading-fleetwatch-data {
+            font-size: 11px;
+            color: rgb(95, 95, 95);
+            margin-left: 20px;
+            display: none;
+        }
+        .leftPanelPinkBtn {
+            background-color: #f28d9e !important
+        }
+        .default-label-staff {
+            font-size: 10px !important;
+            color: white;
+            padding: 1px 3px 1px 3px;
+            border-radius: 2px;
+        }
+        .label-warning-slaStaff {
+            background-color: #FF680B !important;
+        }
+        .label-warning-PlnStaff {
+            background-color: #00ab21 !important;
+        }
+        .label-warning-ActStaff {
+            background-color: #007bff !important;
+        }
+        #pts .y-row {
+            font-size: 0.8rem;
+            width: 100%;
+            text-align: left !important;
+            padding-left: 4px;
+            border-right: none;
+        }
+        #pts input.input-field {
+            border: none;
+            background: #faf8ee;
+            width: 100%;
+            height: 16px;
+            text-align: center !important;
+            font-size: 0.83rem;
+        }
+        #pts select.input-field {
+            font-size: 0.8rem;
+        }
+        .ptsLongCol {
+            width: 219px !important;
+        }
+        .shortInput {
+            width: 8% !important;
+        }
+        .clockDiv {
+            background-color: aliceblue;
+            width: 100%;
+            height: 33px;
+        }
+        .upperTrc input.input-field {
+            width: 77%;
+        }
+        .upperTrc input.input-field::placeholder {
+            padding-left: 5px
+        }
+        .upperTrc .smallInput {
+            width: 51% !important;
+        }
+        .specialCol {
+            background-color: #D5FFBE
+        }
+        .upperCkin input.input-field {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        .upperCkin input.input-field::placeholder {
+            font-size: 0.95rem;
+        }
+        #trc input::placeholder {
+            color: black
+        }
+        .leftPanelItem:hover {
+            background: #ecebf3;
+        }
+        .leftPanelItem:active {
+            background: pink;
+        }
+        .leftPanelItem {
+            background: #ffffac;
+        }
+        .leftPanelItemActive {
+            background: pink;
+        }
+        .descLogo {
+            width: 15%;
+        }
+        .blueBadge {
+            padding: 4px 4px 2px 4px !important;
+            border-radius: 0.2rem
+        }
+        .width100 {
+            width: 100% !important;
+            font-size: 1rem
+        }
+        .rightPanelAirlineNo {
+            color: #032E66;
+        }
+        .typemsg {
+            border: 1px solid #c0dbfe !important;
+            width: 65% !important;
+        }
+        .width69 {
+            width: 69% !important
+        }
+        .width55 {
+            width: 55% !important
+        }
+        .width88 {
+            width: 87.7% !important
+        }
+        .width76 {
+            width: 76% !important
+        }
+        .tabLowerTrc1 {
+            border: 1px solid #032e66 !important
+        }
+        .tabLowerTrc2 {
+            padding: 40px !important !important;
+            display: inline-table !important;
+        }
+        .tabLowerTrc4 input::placeholder {
+            color: black !important;
+        }
+        .tabLowerTrc4trc input::placeholder {
+            color: black !important;
+        }
+        .departureBody {
+            background-color: #dcf0ce;
+        }
+        .arrivalBody {
+            background-color: #d2e3f7;
+        }
+        .square1 {
+            background-color: #dcf0ce;
+        }
+        .square2 {
+            background-color: #d2e3f7;
+        }
+        .popupYellowBodyFlightComm {
+            background-color: #FFF9CF;
+        }
+        .greysmallFeild {
+            background: #edeff5;
+            height: 20px;
+        }
+        .checkinUpperField {
+            width: 55.5%;
+        }
+        .checkinUpperFieldsmall {
+            width: 40% !important;
+        }
+        .flatpickr-calendar {
+            width: 70px !important;
+            font-size: 0.9rem !important
+        }
+        .flatpickr-am-pm {
+            display: none
+        }
+        .flatpickr-time {
+            widows: 65px;
+            line-height: 22px !important
+        }
+        .flatpickr-time input.flatpickr-hour,
+        .flatpickr-time input.flatpickr-minute {
+            height: 20px !important;
+        }
+        .flatpickr-time .numInputWrapper {
+            height: 20px !important;
+        }
+        @media (max-width:786px) {
+            .ckinTable td {
+                font-size: 0.8rem !important
             }
-
-            .flightCommsLowerTab {
-                border-radius: 8px;
-                padding: 10px;
+            #arr input {
+                width: 100% !important
             }
-
-            .flightCommsLowerTab .nav-item {
-                margin-bottom: 0;
-            }
-
-            .flightCommsLowerTab .nav-link {
-                color: #495057;
-                border: 1px solid #ced4da;
-                border-radius: 6px;
-                padding: 2px 6px 2px 6px;
-                transition: background-color 0.3s, color 0.3s;
-            }
-
-            .flightCommsLowerTab .nav-link.active,
-            .flightCommsLowerTab .nav-link:hover {
-                color: #fff;
-            }
-
-            .tab-content {
-                overflow: hidden;
-            }
-
-            .tab-pane {
-                animation: slideIn 0.5s ease-in-out;
-            }
-
-            @keyframes slideIn {
-                from {
-                    opacity: 0;
-                    transform: translateX(-20px);
-                }
-
-                to {
-                    opacity: 1;
-                    transform: translateX(0);
-                }
-            }
-
-            .scroller {
-                max-height: 500px;
-                overflow-y: scroll
-            }
-
-            .darkBlueBtnHover {
-                background-color: #032e66 !important;
-                border: 2px solid #032e66 !important;
-            }
-
-            /*****************CHAT BODY *******************/
-            .chat-body .answer.left {
-                padding: 0 0 10px 50px;
-            }
-
-            .chat-body .answer {
-                position: relative;
-                max-width: 600px;
-                overflow: hidden;
-                clear: both;
-            }
-
-            .chat-body .answer.left .avatar {
-                left: 0;
-            }
-
-            .chat .avatar {
-                position: absolute;
-            }
-
-            .chat .avatar img {
-                display: block;
-                height: 100%;
-            }
-
-            .chat-body .answer .name {
-                font-size: 13px;
-                line-height:13px;
-                color: #1469f2 !important
-            }
-
-            .chat-body .answer.left .avatar .status {
-                right: 4px;
-            }
-
-            .chat-body .answer .avatar .status {
-                bottom: 0;
-            }
-
-            .chat-body .answer.left .text {
-                background: #ebebeb;
-                border-radius: 0px 8px 8px 8px;
-                min-width: 400px;
-                text-align: left !important
-            }
-
-            .chat-body .answer .text {
-                padding: 2px 10px;
-                font-size: 14px;
-                line-height: 20px;
-                position: relative;
-            }
-
-            .chat-body .answer.left .text:before {
-                left: -11px;
-                top: 0;
-                border-right-color: #ebebeb;
-                border-right-width: 13px;
-            }
-
-            .chat-body .answer .text:before {
-                content: '';
-                display: block;
-                position: absolute;
-                border: 0px solid transparent;
-                border-bottom-width: 16px;
-            }
-
-            .chat-body .answer.left .time {
-                color: #1469f2 !important
-            }
-
-            .chat-body .answer .time {
-                line-height: 14px;
-                position: relative;
-                padding-bottom: 1px;
-                margin-top: 4px;
-                font-size: 12px
-            }
-
-            .card .card-body {
-                padding: 0.5rem 0.25rem !important;
-            }
-
-            .chat-body .answer.right {
-                padding: 0 50px 10px 0;
-            }
-
-            .chat-body .answer.right .name,
-            .chat-body .answer.right .time {
-                color: #0808af !important
-            }
-
-            .chat-body .answer.right .avatar {
-                right: 0;
-            }
-
-            .chat-body .answer.right .avatar .status {
-                left: 4px;
-            }
-
-            .chat-body .answer.right .text {
-                background: #e9f2ff;
-                border-radius: 8px 0px 8px 8px;
-                max-width: 500px;
-                min-width: 350px;
-                text-align: left !important
-            }
-
-            .chat-body .answer.right .text:before {
-                right: -9px;
-                top: 0;
-                border-left-color: #e9f2ff;
-                border-left-width: 10px;
-            }
-            .appendme .answer {
-                position: relative;
-                max-width: 600px;
-                overflow: hidden;
-                clear: both;
-            }
-
-            .appendme .answer.left .avatar {
-                left: 0;
-            }
-
-            .appendme .answer .avatar {
-                bottom: 36px;
-            }
-
-            .card .appendme {
-                padding: 0.5rem 0.25rem !important;
-            }
-
-            .appendme .answer.right {
-                padding: 0 58px 10px 0;
-            }
-
-            .appendme .answer.right .name,
-            .appendme .answer.right .time {
-                color: navy !important
-            }
-
-            .appendme .answer.right .avatar {
-                right: 0;
-            }
-
-            .appendme .answer.right .avatar .status {
-                left: 4px;
-            }
-
-            .appendme .answer.right .text {
-                background: #e9f2ff;
-                border-radius: 8px 8px 0 8px;
-            }
-
-            .appendme .answer.right .text:before {
-                right: -30px;
-                border-left-color: #e9f2ff;
-                border-left-width: 12px;
-            }
-
-            .appendme .answer.right .time {
-                padding-right: 12px;
-                color: #ffff;
-            }
-
-            /* End Appending */
-
-            .scroll-y.me-n5.pe-5.h-300px.h-lg-auto {
-                max-height: 244px !important;
-            }
-
-            /**************ADD FORM ***************/
-            .timeline.timeline-5 .timeline-items .timeline-item {
-                position: relative;
-            }
-
-            .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-                content: "";
-                position: absolute;
-                width: 6px;
-                min-height: 55px;
-                background-color: #0040ff;
-                top: 0px;
-                left: 0px;
-            }
-
-            .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc.timeline-desc-light-primary::before {
-                background-color: #ff0000;
-            }
-
-            .timeline.timeline-5 .timeline-items .timeline-item:last-child {
-                border-left-color: transparent;
-                padding-bottom: 0;
-            }
-
-            .input-group-sm>.input-group-text {
-                border-radius: 0.425rem;
-                font-size: .95rem;
-                padding: 0.15rem 0.55rem;
-            }
-
-            button.btn.m-btn--pill.m-btn--air.btn-flex.fw-bold.btn-sm.m-btn.m-btn--custom {
-                padding: 5px 10px 5px 10px !important;
-            }
-
-            /* ------------------------------------------------------------------I Start */
-            #arr .form-group input {
-                width: 58%
-            }
-
-            .flightCommsLowerTab a {
-                background: #d5d5d5;
-                padding: 6px 14px 6px 14px;
-                border-top: 3px solid transparent !important;
-            }
-
-            .flightCommsLowerTab a:hover {
-                color: black;
-                background: #d5d5d5;
-                border-top: 3px solid black !important;
-            }
-
-            .flightCommsLowerTab .active {
-                border-top: 3px solid black !important;
-                background-color: #d5d5d5 !important;
-            }
-
-            #dsr input {
-                width: 64%;
-            }
-
-            #dsr select {
-                width: 64%;
-            }
-
-            #loading-fleetwatch-data {
-                font-size: 11px;
-                color: rgb(95, 95, 95);
-                margin-left: 20px;
-                display: none;
-            }
-
-            .leftPanelPinkBtn {
-                background-color: #f28d9e !important
-            }
-
-            .default-label-staff {
-                font-size: 10px !important;
-                color: white;
-                padding: 1px 3px 1px 3px;
-                border-radius: 2px;
-            }
-
-            .label-warning-slaStaff {
-                background-color: #FF680B !important;
-            }
-
-            .label-warning-PlnStaff {
-                background-color: #00ab21 !important;
-            }
-
-            .label-warning-ActStaff {
-                background-color: #007bff !important;
-            }
-
-            #pts .y-row {
-                font-size: 0.8rem;
+            .upperTrc input.input-field {
                 width: 100%;
-                text-align: left !important;
-                padding-left: 4px;
-                border-right: none;
             }
             .upperTrc .smallInput {
                 width: 100% !important;
@@ -538,6 +425,7 @@
             .checkDiv {
                 display: block !important
             }
+        }
         .bntActive {
             background-color: #3378b9 !important;
             color: white!important;
@@ -548,232 +436,8 @@
         .badge-success {
             background-color: #44e110 !important;
         }
+    </style>
 
-            #pts input.input-field {
-                border: none;
-                background: #faf8ee;
-                width: 100%;
-                height: 16px;
-                text-align: center !important;
-                font-size: 0.83rem;
-            }
-
-            #pts select.input-field {
-                font-size: 0.8rem;
-            }
-
-            .ptsLongCol {
-                width: 219px !important;
-            }
-
-            .shortInput {
-                width: 8% !important;
-            }
-
-            .clockDiv {
-                background-color: aliceblue;
-                width: 100%;
-                height: 33px;
-            }
-
-            .upperTrc input.input-field {
-                width: 77%;
-            }
-
-            .upperTrc input.input-field::placeholder {
-                padding-left: 5px
-            }
-
-            .upperTrc .smallInput {
-                width: 51% !important;
-            }
-
-            .specialCol {
-                background-color: #D5FFBE
-            }
-
-            .upperCkin input.input-field {
-                margin-bottom: 5px;
-                font-size: 0.95rem;
-            }
-
-            .upperCkin input.input-field::placeholder {
-                font-size: 0.95rem;
-            }
-
-            #trc input::placeholder {
-                color: black
-            }
-
-            .leftPanelItem:hover {
-                background: #ecebf3;
-            }
-
-            .leftPanelItem:active {
-                background: pink;
-            }
-
-            .leftPanelItem {
-                background: #ffffac;
-            }
-
-            .descLogo {
-                width: 15%;
-            }
-
-            .blueBadge {
-                padding: 4px 4px 2px 4px !important;
-                border-radius: 0.2rem
-            }
-
-            .width100 {
-                width: 100% !important;
-                font-size: 1rem
-            }
-
-            .rightPanelAirlineNo {
-                color: #032E66;
-            }
-
-            .typemsg {
-                border: 1px solid #c0dbfe !important;
-                width: 65% !important;
-            }
-
-            .width69 {
-                width: 69% !important
-            }
-
-            .width55 {
-                width: 55% !important
-            }
-
-            .width88 {
-                width: 87.7% !important
-            }
-
-            .width76 {
-                width: 76% !important
-            }
-
-            .tabLowerTrc1 {
-                border: 1px solid #032e66 !important
-            }
-
-            .tabLowerTrc2 {
-                padding: 40px !important !important;
-                display: inline-table !important;
-            }
-
-            .tabLowerTrc4 input::placeholder {
-                color: black !important;
-            }
-
-            .tabLowerTrc4trc input::placeholder {
-                color: black !important;
-            }
-
-            .departureBody {
-                background-color: #dcf0ce;
-            }
-
-            .arrivalBody {
-                background-color: #d2e3f7;
-            }
-
-            .square1 {
-                background-color: #dcf0ce;
-            }
-
-            .square2 {
-                background-color: #d2e3f7;
-            }
-
-            .popupYellowBodyFlightComm {
-                background-color: #FFF9CF;
-            }
-
-            .greysmallFeild {
-                background: #edeff5;
-                height: 20px;
-            }
-
-            .checkinUpperField {
-                width: 55.5%;
-            }
-
-            .checkinUpperFieldsmall {
-                width: 40% !important;
-            }
-
-            .flatpickr-calendar {
-                width: 70px !important;
-                font-size: 0.9rem !important
-            }
-
-            .flatpickr-am-pm {
-                display: none
-            }
-
-            .flatpickr-time {
-                widows: 65px;
-                line-height: 22px !important
-            }
-
-            .flatpickr-time input.flatpickr-hour,
-            .flatpickr-time input.flatpickr-minute {
-                height: 20px !important;
-            }
-
-            .flatpickr-time .numInputWrapper {
-                height: 20px !important;
-            }
-
-            @media (max-width:786px) {
-                .ckinTable td {
-                    font-size: 0.8rem !important
-                }
-
-                #arr input {
-                    width: 100% !important
-                }
-
-                .upperTrc input.input-field {
-                    width: 100%;
-                }
-
-                .upperTrc .smallInput {
-                    width: 100% !important;
-                }
-
-                #kt_tab_pane_1 .greysmallFeild {
-                    width: 15px !important;
-                }
-
-                .bookedPaxckinTable {
-                    margin-top: 100px
-                }
-
-                .checkDiv {
-                    display: block !important
-                }
-            }
-
-            .bntActive {
-                background-color: #3378b9 !important;
-                color: white !important;
-            }
-
-            /* .w-360px {
-                width: 375px !important;
-            } */
-            .align-items {
-                align-items: center !important;
-            }
-            .leftPanelItemActive {
-            background: pink;
-        }
-        </style>
     @endpush
     <div class="container-fluid">
         <div class="row pt-5">
@@ -789,8 +453,8 @@
                                     </button>
                                 </span>
 
-                                <input class="form-control py-0 px-1 h-35px m-0 text-center w-100 dateFilter" id="input_date"
-                                    name="go_to_date" type="text">
+                                <input class="form-control py-0 px-1 h-35px  dateFilter" id="input_date"
+                                    name="go_to_date" style="margin:0px;text-align: center;width: 100px;" type="text">
 
                                 <span class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
                                     <button id="btn_next_date" class="btn fw-bold p-0" type="button">
@@ -799,19 +463,16 @@
                                 </span>
 
                                 <div class="m-demo__preview m-demo__preview--btn ">
-                                    <button type="button"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton">Submit</button>
+                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton" >Submit</button>
 
-                                    <button type="button" id="today_flights"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
+                                    <button type="button" id="today_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
 
-                                    <button type="button" id="refresh"
-                                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
+                                    <button type="button" id="refresh" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
                                 </div>
                             </div>
                         </div>
                         <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark bntActive filterBtn ms-0">All</button>
+                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark bntActive filterBtn" style="margin-left: 0px!important;">All</button>
 
                             <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
 
@@ -828,8 +489,7 @@
                                 class="ki-duotone ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
                                     class="path1"></span><span class="path2"></span></i>
 
-                            <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search"
-                                value="" placeholder="Filter">
+                            <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
                         </form>
                     </div>
                     <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
@@ -863,32 +523,14 @@
                                                                 <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
                                                                     class="w-65px mh-30px">
                                                             </div>
-                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-65px">
+                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-65px">
                                                                 {{ $item['flight_info'] }}</div>
-                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-85px">|
+                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-85px">|
                                                                 {{ $item['departure_code'] }} -
                                                                 {{ $item['arrival_code'] }} </div>
-                                                            <div class="one fs-8  mt-2 text-dark ps-1">
+                                                            <div class="one fs-8  text-dark ps-1">
                                                                 {{ $item['aircraft_aircraft_gate'] }}</div>
                                                         </div>
-                                                        <div
-                                                            class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
-                                                            <div class="m-0  d-flex">
-                                                                <div class="w-70px">
-                                                                    <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
-                                                                        class="w-65px mh-30px">
-                                                                </div>
-                                                                <div
-                                                                    class="two fs-7 mt-2 text-dark fw-bold ps-1 w-65px">
-                                                                    {{ $item['flight_info'] }}</div>
-                                                                <div
-                                                                    class="two fs-7 mt-2 text-dark fw-bold ps-1 w-85px">
-                                                                    |
-                                                                    {{ $item['departure_code'] }} -
-                                                                    {{ $item['arrival_code'] }} </div>
-                                                                <div class="one fs-8  mt-2 text-dark ps-1">
-                                                                    {{ $item['aircraft_aircraft_gate'] }}</div>
-                                                            </div>
 
                                                         <div class="one m-0 d-flex mt-1">
                                                             @if (isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
@@ -951,8 +593,12 @@
                                                                 <div class="ps-2 text-dark fs-7 w-95px fw-semibold">
                                                                     {{ $item['pta']['time'] }}
                                                                 </div>
+                                                            @endif
+                                                            <div class="delaycode text-danger fw-semibold fs-7">
+                                                                {{$item['flight_delays']}}
                                                             </div>
                                                         </div>
+                                                    </div>
                                                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
                                                         <div class="badge badge-success  fs-9 rounded-4">
                                                            {{$item['messages_count']}}</div>
@@ -960,7 +606,7 @@
                                                 </div>
                                             </a>
                                         @endforeach
-                                            <h6 align="center" class="pt-2">Total Flights :
+                                            <h6 align="center" style="padding-top:10px">Total Flights :
                                                 {{ $total_count }}</h6>
                                         </div>
                                     </div>
