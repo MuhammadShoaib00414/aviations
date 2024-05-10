@@ -26,7 +26,7 @@ class FlightController extends Controller
         $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->get();
 
         if ($request->ajax()) {
-
+            $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
             $query = Flight::query();
 
             if ($request->has('airline_id') && !empty($request->airline_id)) {
@@ -59,6 +59,10 @@ class FlightController extends Controller
             $query->where(function ($query) use ($startDate, $endDate) {
                     $query->where('scheduled_arrival_time', '>=', $startDate)
                         ->where('scheduled_departure_time', '<=', $endDate);
+                })
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
                 });
 
             // $from_date = date('Y-m-d').' 00:00:00';
