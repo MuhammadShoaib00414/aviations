@@ -185,7 +185,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-10 d-flex mt-4">
-                                    <label class=" w-325px">Hourly Flue Consumption
+                                    <label class=" w-325px">Hourly Feul Consumption
                                     </label>
                                     <div class="input-group " >
                                         <input  type="text" id="hourly_flue_comsumption" name="text" autocomplete="off" class="input rounded w-200px" value="">

@@ -8,14 +8,14 @@ $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
             <tr>
-                <th class="text-center align-middle py-3 px-0">No</th>
-                <th class="text-center align-middle py-3 px-0">logo</th>
-                <th class="text-center align-middle py-3 px-0">Name</th>
-                <th class="text-center align-middle py-3 px-0">Airport</th>
-                <th class="text-center align-middle py-3 px-0">ICAO</th>
-                <th class="text-center align-middle py-3 px-0">IATA</th>
+                <th class="text-center align-middle py-3 px-5">No</th>
+                <th class="text-center align-middle py-3 px-5">logo</th>
+                <th class="text-center align-middle py-3 px-5">Name</th>
+                <th class="text-center align-middle py-3 px-5">Airport</th>
+                <th class="text-center align-middle py-3 px-5">ICAO</th>
+                <th class="text-center align-middle py-3 px-5">IATA</th>
                 @forelse($services as $service)
-                <th class="text-center align-middle p-0 text-nowrap">{{ $service->abbr }}</th>
+                <th class="text-center align-middle px-5 text-nowrap">{{ $service->abbr }}</th>
                 @empty
                 @endforelse
             </tr>

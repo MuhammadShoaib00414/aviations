@@ -9,7 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-    
+
     <style>
         .flightCommsLowerTab {
             border-radius: 8px;
@@ -229,26 +229,6 @@
         /* ------------------------------------------------------------------I Start */
         #arr .form-group input {
             width: 58%
-        }
-        .flightCommsLowerTab a {
-            background: #d5d5d5;
-            padding: 6px 14px 6px 14px;
-            border-top: 3px solid transparent !important;
-        }
-        .flightCommsLowerTab a:hover {
-            color: black;
-            background: #d5d5d5;
-            border-top: 3px solid black !important;
-        }
-        .flightCommsLowerTab .active {
-            border-top: 3px solid black !important;
-            background-color: #d5d5d5 !important;
-        }
-        #dsr input {
-            width: 64%;
-        }
-        #dsr select {
-            width: 64%;
         }
         #loading-fleetwatch-data {
             font-size: 11px;
@@ -481,7 +461,7 @@
                                         {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
                                 </span>
-                                
+
                                 <div class="m-demo__preview m-demo__preview--btn ">
                                     <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton" >Submit</button>
 
@@ -497,9 +477,9 @@
                             <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
 
                             <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Departures</button>
-                            
+
                             <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
-                            
+
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
                         </div>
@@ -543,12 +523,12 @@
                                                                 <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
                                                                     class="w-65px mh-30px">
                                                             </div>
-                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-65px">
+                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-65px">
                                                                 {{ $item['flight_info'] }}</div>
-                                                            <div class="two fs-7 mt-2 text-dark fw-bold ps-1 w-85px">|
+                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-85px">|
                                                                 {{ $item['departure_code'] }} -
                                                                 {{ $item['arrival_code'] }} </div>
-                                                            <div class="one fs-8  mt-2 text-dark ps-1">
+                                                            <div class="one fs-8  text-dark ps-1">
                                                                 {{ $item['aircraft_aircraft_gate'] }}</div>
                                                         </div>
 
@@ -646,7 +626,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-    
+
     <script>
         $(document).ready(function() {
             $('.dateFilter').datetimepicker({
@@ -664,7 +644,7 @@
                 //     // $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
                 // }
             });
-       
+
             $('#btn_prev_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
@@ -688,7 +668,7 @@
             $('#search_flight').on('keyup', function() {
                 listFlights();
             });
-            
+
             $(document).on("click","#refresh",function(){
                 var currentDate = new Date();
                 $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
