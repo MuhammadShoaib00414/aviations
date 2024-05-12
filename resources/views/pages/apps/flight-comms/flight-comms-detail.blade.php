@@ -304,8 +304,7 @@
 
 
                     {{-- TRC Begin --}}
-                    <div class="tab-pane fade bg-color-white editable_div active  show" id="trc"
-                        role="tabpanel">
+                    <div class="tab-pane fade bg-color-white editable_div active  show" id="trc" role="tabpanel">
                         <div class="d-flex flex-stack">
                             <div class="d-flex align-items-center me-2">
                                 <div class="row mt-1 px-1">
@@ -316,15 +315,13 @@
                                         <div class="d-flex">
                                             <div class="input-group">
                                                 <select class="input rounded h-25px fs-8 ps-0" data-control="select2"
-                                                    data-close-on-select="false" data-placeholder="Select Flight No"
-                                                    data-allow-clear="true" id="flight_number" name="flight_number">
+                                                    data-close-on-select="false" data-placeholder="Select Flight No" data-allow-clear="true"
+                                                    id="flight_number" name="flight_number">
 
                                                     @foreach ($flight_numbers as $flight)
                                                         @php
-                                                            $airport_detail =
-                                                                $flight->departureAirport?->iata_code ?? null;
-                                                            $airport_detail .=
-                                                                ' - ' . $flight->arrivalAirport?->iata_code ?? null;
+                                                            $airport_detail = $flight->departureAirport?->iata_code ?? null;
+                                                            $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
                                                             // $flight_info = substr($flight->flight_info, 2);
                                                         @endphp
 
@@ -333,11 +330,6 @@
                                                             value="{{ $flight->id }}">
                                                             {{ $flight_details['flight']['flight_info'] . ' ' . $airport_detail }}
                                                         </option>
-                                                        {{--
-                                                        <option @if ($flight_details['flight']['flight_number_id'] == $flight->id) selected @endif > {{substr($flight->flight_info, 2) }}
-                                                            {{ $flight->departureAirport->iata_code ?? null }} - {{ $flight->arrivalAirport->iata_code ?? null }}
-                                                        </option>
-                                                        --}}
                                                     @endforeach
                                                 </select>
                                             </div>
@@ -349,8 +341,7 @@
                                         </div>
                                         <div class="input-group">
                                             <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded fs-8 h-25px"
-                                                value="{{ $flight_details['flight']['call_sign'] }}">
+                                                class="input rounded fs-8 h-25px" value="{{ $flight_details['flight']['call_sign'] }}">
                                         </div>
                                     </div>
                                     <div class="col px-2">
@@ -371,8 +362,8 @@
                                             <div class="input-group">
 
                                                 <select class="input rounded h-25px fs-8" data-control="select2"
-                                                    data-close-on-select="false" data-placeholder="Select A/C Type"
-                                                    data-allow-clear="true" id="aircraft_type_id">
+                                                    data-close-on-select="false" data-placeholder="Select A/C Type" data-allow-clear="true"
+                                                    id="aircraft_type_id">
                                                     <option disabled selected>Select A/C Type</option>
 
                                                     @foreach ($aircraftTypes as $aircraftType)
@@ -392,13 +383,12 @@
                                         </div>
                                         <div class="d-flex">
                                             <div class="input-group">
-                                                <select required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded h-25px fs-8">
+                                                <select required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded h-25px fs-8">
                                                     <option disabled selected>A/C REGN</option>
 
                                                     @foreach ($aircrafts as $aircraft)
-                                                        <option
-                                                            {{ $aircraft->id == $flight_details['aircraft_id'] ? 'selected' : '' }}
+                                                        <option {{ $aircraft->id == $flight_details['aircraft_id'] ? 'selected' : '' }}
                                                             value="{{ $aircraft->id }}">
                                                             {{ $aircraft->name }}</option>
                                                     @endforeach
@@ -423,7 +413,7 @@
                                         </div>
                                         <div class="input-group">
                                             <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded fs-8 h-25px" id="pos_trc">
+                                                class="input rounded fs-8 h-25px" id="stand_trc">
                                         </div>
                                     </div>
                                     <div class="col px-2">
@@ -432,7 +422,7 @@
                                         </div>
                                         <div class="input-group">
                                             <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded fs-8 h-25px" id=" ">
+                                                class="input rounded fs-8 h-25px" id="baggage_belt_trc">
                                         </div>
                                     </div>
                                 </div>
@@ -440,8 +430,7 @@
                         </div>
                         <div class="row justify-content-center">
                             <div class="col-lg-12 col-sm-6 ">
-                                <div
-                                    class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-100px py-3 mx-2">
+                                <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-100px py-3 mx-2">
                                     <table class=" tabLowerTrc2 float-start w-100">
                                         <tbody>
                                             <tr>
@@ -449,15 +438,15 @@
                                                     TRC</td>
                                                 <td class="tabLowerTrc4trc">
                                                     <div class="input-group pe-2">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded" id="name">
+                                                        <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                            id="name">
                                                         <label class="user-label">Name</label>
                                                     </div>
                                                 </td>
                                                 <td class="tabLowerTrc4trc">
                                                     <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded" id=" ">
+                                                        <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                            id="mobile">
                                                         <label class="user-label">Moblie No</label>
                                                     </div>
                                                 </td>
@@ -480,10 +469,8 @@
                                 <table class="inline-table ms-lg-1 w-100">
                                     <thead>
                                         <tr>
-                                            <th colspan="10"
-                                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-
-                                                A/C & Fuel Data</th>
+                                            <th colspan="10" class="table-heading-conf border-bottom py-0 border-dark fw-semibold"> A/C
+                                                & Fuel Data</th>
                                         </tr>
                                         <tr class="h-25px">
                                             <th></th>
@@ -496,8 +483,8 @@
 
                                             <td class="fs-9 text-dark">CREW</td>
                                             <td class="border-0 text-center">
-                                                <input type="input" value="{{ $flight_details['flight']['crew'] }}"
-                                                    name="text" autocomplete="off"
+                                                <input type="input" value="{{ $flight_details['flight']['crew'] }}" name="text"
+                                                    autocomplete="off"
                                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
                                                     id="crew">
                                             </td>
@@ -547,12 +534,8 @@
                                             <td class="fs-9 text-dark text-nowrap">BLOCK FUEL</td>
                                             <td class="text-center">
                                                 @php
-                                                    $taxi = isset($flight_details['flight']['trcs']['taxi'])
-                                                        ? floatval($flight_details['flight']['trcs']['taxi'])
-                                                        : '-';
-                                                    $tof_fuel = isset($flight_details['flight']['trcs']['tof_fuel'])
-                                                        ? floatval($flight_details['flight']['trcs']['tof_fuel'])
-                                                        : '-';
+                                                    $taxi = isset($flight_details['flight']['trcs']['taxi']) ? floatval($flight_details['flight']['trcs']['taxi']) : '-';
+                                                    $tof_fuel = isset($flight_details['flight']['trcs']['tof_fuel']) ? floatval($flight_details['flight']['trcs']['tof_fuel']) : '-';
                                                     if (is_numeric($taxi) && is_numeric($tof_fuel)) {
                                                         $block = $taxi + $tof_fuel;
                                                     } else {
@@ -586,10 +569,9 @@
                                         <tr>
                                             <td class="fs-9 text-dark">CAPTAIN</td>
                                             <td class="border-0 text-center" colspan="7">
-                                                <input type="input" value=" " name="text"
-                                                    autocomplete="off"
+                                                <input type="input" value="" name="text" autocomplete="off"
                                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1  fs-8"
-                                                    id=" ">
+                                                    id="captain">
                                             </td>
                                         </tr>
                                     </tbody>
@@ -600,8 +582,7 @@
                                     <table class="">
                                         <thead>
                                             <tr>
-                                                <th colspan="5"
-                                                    class="table-heading-conf border-bottom border-dark fw-bold">
+                                                <th colspan="5" class="table-heading-conf border-bottom border-dark fw-bold">
                                                     TOTAL ONBOARD
                                                 </th>
                                             </tr>
@@ -614,60 +595,28 @@
                                             @php
                                                 $total_value = 0;
                                                 $total_bags = 0;
-                                                if (
-                                                    !empty($flight_details['flight']['sector_ldm']) &&
-                                                    $flight_details['flight']['sector_ldm'] != '-'
-                                                ) {
+                                                if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
                                                     foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                        $total_value += is_numeric($item['pax_a_actual'])
-                                                            ? $item['pax_a_actual']
-                                                            : 0;
-                                                        $total_value += is_numeric($item['pax_c_actual'])
-                                                            ? $item['pax_c_actual']
-                                                            : 0;
-                                                        $total_value += is_numeric($item['pax_w_actual'])
-                                                            ? $item['pax_w_actual']
-                                                            : 0;
-                                                        $total_value += is_numeric($item['pax_y_actual'])
-                                                            ? $item['pax_y_actual']
-                                                            : 0;
-                                                        $total_bags += is_numeric($item['baggage_pcs'])
-                                                            ? $item['baggage_pcs']
-                                                            : 0;
+                                                        $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
+                                                        $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
+                                                        $total_value += is_numeric($item['pax_w_actual']) ? $item['pax_w_actual'] : 0;
+                                                        $total_value += is_numeric($item['pax_y_actual']) ? $item['pax_y_actual'] : 0;
+                                                        $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
                                                     }
                                                 }
-                                                $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
-                                                    ? $flight_details['flight']['pax_a_actual']
-                                                    : 0;
-                                                $total_value += is_numeric($flight_details['flight']['pax_c_actual'])
-                                                    ? $flight_details['flight']['pax_c_actual']
-                                                    : 0;
-                                                $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
-                                                    ? $flight_details['flight']['pax_w_actual']
-                                                    : 0;
-                                                $total_value += is_numeric($flight_details['flight']['pax_y_actual'])
-                                                    ? $flight_details['flight']['pax_y_actual']
-                                                    : 0;
-                                                $total_bags += is_numeric($flight_details['flight']['baggage_pcs'])
-                                                    ? $flight_details['flight']['baggage_pcs']
-                                                    : 0;
+                                                $total_value += is_numeric($flight_details['flight']['pax_a_actual']) ? $flight_details['flight']['pax_a_actual'] : 0;
+                                                $total_value += is_numeric($flight_details['flight']['pax_c_actual']) ? $flight_details['flight']['pax_c_actual'] : 0;
+                                                $total_value += is_numeric($flight_details['flight']['pax_w_actual']) ? $flight_details['flight']['pax_w_actual'] : 0;
+                                                $total_value += is_numeric($flight_details['flight']['pax_y_actual']) ? $flight_details['flight']['pax_y_actual'] : 0;
+                                                $total_bags += is_numeric($flight_details['flight']['baggage_pcs']) ? $flight_details['flight']['baggage_pcs'] : 0;
 
                                                 $total_value_inf = 0;
-                                                if (
-                                                    !empty($flight_details['flight']['sector_ldm']) &&
-                                                    $flight_details['flight']['sector_ldm'] != '-'
-                                                ) {
+                                                if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
                                                     foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                                        $total_value_inf += is_numeric($item['pax_inf_actual'])
-                                                            ? $item['pax_inf_actual']
-                                                            : 0;
+                                                        $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
                                                     }
                                                 }
-                                                $total_value_inf += is_numeric(
-                                                    $flight_details['flight']['pax_inf_actual'],
-                                                )
-                                                    ? $flight_details['flight']['pax_inf_actual']
-                                                    : 0;
+                                                $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual']) ? $flight_details['flight']['pax_inf_actual'] : 0;
                                             @endphp
                                             <tr>
                                                 <td class="d-flex pt-6 fs-2 fw-bolder text-danger ps-5">
@@ -714,15 +663,15 @@
 
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="dest">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="dest">
                                                     <label class="user-label">DEST</label>
                                                 </div>
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <select type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="pos_2">
+                                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="pos_2">
                                                         <option>11</option>
                                                         <option>12</option>
                                                         <option>13</option>
@@ -746,8 +695,8 @@
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <select type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="lr">
+                                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="lr">
                                                         <option>L</option>
                                                         <option>R</option>
                                                     </select>
@@ -756,8 +705,8 @@
                                             </div>
                                             <div class="col-2 px-1">
                                                 <div class="input-group">
-                                                    <select type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="content">
+                                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="content">
                                                         <option>B</option>
                                                         <option>C</option>
                                                         <option>M</option>
@@ -777,8 +726,8 @@
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <select type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="uld_id">
+                                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="uld_id">
                                                         <option></option>
                                                     </select>
                                                     <label class="user-label">ULD ID</label>
@@ -786,29 +735,29 @@
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="owner">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="owner">
                                                     <label class="user-label">OWNER</label>
                                                 </div>
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="pcs">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="pcs">
                                                     <label class="user-label">PCS</label>
                                                 </div>
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="wt">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="wt">
                                                     <label class="user-label">WT</label>
                                                 </div>
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <select type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="vr">
+                                                    <select type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="vr">
                                                         <option>0</option>
                                                         <option>1</option>
                                                         <option>2</option>
@@ -820,15 +769,15 @@
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="noctoc">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="noctoc">
                                                     <label class="user-label">NOTOC</label>
                                                 </div>
                                             </div>
                                             <div class="col px-1">
                                                 <div class="input-group">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded" id="details">
+                                                    <input type="text" name="text" autocomplete="off" class="input rounded"
+                                                        id="details">
                                                     <label class="user-label">DETAILS</label>
                                                 </div>
                                             </div>
@@ -840,8 +789,7 @@
                         <div class="d-flex align-items-center mt-4">
                             <button class="button border-0 bg-transparent ps-0">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path
-                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                         stroke-width="1.5"></path>
                                     <path d="M8 12H16" stroke-width="1.5"></path>
                                     <path d="M12 16V8" stroke-width="1.5"></path>
@@ -863,11 +811,9 @@
                                             Position:</label>
                                     </div>
                                     <div class="col-md-6 ps-0 d-flex">
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded h-25px">
+                                        <input type="text" name="text" autocomplete="off" class="input rounded h-25px">
                                         <button class="button ms-1 border-0 bg-transparent">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                                 <path
                                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                     stroke-width="1.5"></path>
@@ -876,8 +822,7 @@
                                             </svg>
                                         </button>
                                         <button class="button border-0 bg-transparent">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="iconMinus">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                             </svg>
@@ -9510,6 +9455,7 @@
             success: function(response) {
                 document.getElementById('chat_message').value = '';
                 get_chat(flight_id);
+                listFlights();
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -9966,15 +9912,15 @@
         var crew = document.getElementById('crew').value;
         var pantry = document.getElementById('pantry').value;
         // var uplifted = document.getElementById('uplifted').value??"";
-        var captain = document.getElementById('captain').value;
+        var captain = document.getElementById('captain').value??"";
         var dow = document.getElementById('dow').value;
         var doi_trc = document.getElementById('doi_trc').value;
         var mtow = document.getElementById('mtow').value;
         var rtow = document.getElementById('rtow').value;
         var taxi = document.getElementById('taxi').value;
         var block = document.getElementById('block').value;
-        var altn = document.getElementById('altn').value;
-        var take_off = document.getElementById('take_off').value;
+        // var altn = document.getElementById('altn').value;
+        // var take_off = document.getElementById('take_off').value;
         var trip = document.getElementById('trip').value;
         var eet = document.getElementById('eet').value;
 
@@ -9989,8 +9935,9 @@
         var vr = document.getElementById('vr').value;
         var noctoc = document.getElementById('noctoc').value;
         var details = document.getElementById('details').value;
-
-
+        var stand_trc = document.getElementById('stand_trc').value;
+        var baggage_belt_trc = document.getElementById('baggage_belt_trc').value;
+        var tof_fuel = document.getElementById('tof_fuel').value;
 
         $.ajax({
             headers: {
@@ -10012,8 +9959,8 @@
                 rtow: rtow,
                 taxi: taxi,
                 block: block,
-                altn: altn,
-                take_off: take_off,
+                // altn: altn,
+                // take_off: take_off,
                 trip: trip,
                 eet: eet,
                 dest: dest,
@@ -10029,6 +9976,9 @@
                 details: details,
                 gate_trc: gate_trc,
                 pos_trc: pos_trc,
+                stand: stand_trc,
+                baggage_belt: baggage_belt_trc,
+                tof_fuel: tof_fuel,
             },
             success: function(response) {
                 console.log(response);

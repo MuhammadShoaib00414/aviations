@@ -8,5 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class ChatRecipient extends Model
 {
     use HasFactory;
-    protected $fillable=['chat_id','recipient_id'];
+    protected $fillable=[
+        'chat_id',
+        'recipient_id',
+        'is_seen'
+    ];
 }

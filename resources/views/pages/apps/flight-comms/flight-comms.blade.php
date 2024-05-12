@@ -600,8 +600,10 @@
                                                         </div>
                                                     </div>
                                                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
+                                                        @if($item['chats_count'] > 0)
                                                         <div class="badge badge-success  fs-9 rounded-4">
-                                                           {{$item['messages_count']}}</div>
+                                                           {{$item['chats_count']}}</div>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </a>
@@ -707,12 +709,16 @@
         });
 
 
-        function listFlights(){
+        function listFlights(flight_id = ""){
             if ($(".filterBtn").hasClass("bntActive")) {
                 var tab = $(".filterBtn.bntActive").attr("id");
             }
             var filterDAte  =   $('.dateFilter').val();
             var search      =   $('#search_flight').val().trim()??"";
+          
+            var c_flight_id =   flight_id??"";
+            var c_flight_id =   $("#c_flight_id").val()??"";
+
             $.ajax({
                 url: "{{route('flight.comms.flightCommsFilter')}}",
                 method: 'GET',
@@ -720,6 +726,7 @@
                     'date': filterDAte,
                     'tab': tab,
                     'search':search,
+                    'flight_id':c_flight_id
                 },
                 success: function(response) {
                     jQuery('#checking').empty();
@@ -753,8 +760,9 @@
                     // setInterval(get_chat, 2000);
                     get_attach(flight_id);
                     get_chat(flight_id);
-
-
+                        listFlights(flight_id);
+                    // setTimeout(function() {
+                    // }, 2000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');

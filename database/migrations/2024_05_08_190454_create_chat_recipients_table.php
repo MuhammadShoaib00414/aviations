@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('chat_id')->index()->nullable();
             $table->unsignedBigInteger('recipient_id')->index()->nullable();
+            $table->tinyInteger('is_seen')->default(0);
             $table->timestamps();
 
             $table->foreign('chat_id')->references('id')->on('chats')->onDelete('cascade');

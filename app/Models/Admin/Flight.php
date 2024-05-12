@@ -13,6 +13,7 @@ use App\Models\Arr;
 use App\Models\TRC;
 use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
+use App\Models\Chat;
 use App\Models\User;
 
 class Flight extends Model
@@ -144,6 +145,11 @@ class Flight extends Model
     public function departureAirport()
     {
         return $this->belongsTo(Airport::class, 'departure_airport_id');
+    }
+
+    public function chats()
+    {
+        return $this->hasMany(Chat::class, 'flight_id');
     }
 
     public function arrivalAirport()
