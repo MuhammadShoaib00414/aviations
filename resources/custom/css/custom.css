@@ -825,13 +825,15 @@ input[type="file"]::file-selector-button {
     background: #032e66;
 }
 .steps a {
-        display: flex;
-        align-items: center;
-        height: 100%;
-        padding: 0.2rem 0.5rem;
-        color: #fff;
-        text-decoration: none;
-        text-shadow: 0 1px 1px #333;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    text-align: center !important;
+    font-size: 1.35rem;
+    padding: 0.5rem 0.5rem 0.5rem 3.5rem;
+    color: #fff;
+    text-decoration: none;
+    width: 140px;
     }
     .steps [aria-current] {
         padding: 0.375rem 2rem;
@@ -844,9 +846,12 @@ input[type="file"]::file-selector-button {
             calc(100% - 1rem) 100%,
             100% 50%,
             calc(100% - 1rem) 0%
+
         );
+        width: 140px;
     }
         .steps .secondStep {
+            width: 140px;
         padding: 0.375rem 1rem 0.375rem 2rem;
         border: 1px solid #5bb1eb;
         border-radius: 0px 3px 3px 0px;
