@@ -192,17 +192,6 @@ input.form-control[type="radio"] {
     margin: 0;
     width: 20px;
 }
-.pill-content > .active,
-.tab-content > .active {
-    display: block;
-}
-@media (min-width: 768px) {
-    .form-inline .form-group {
-        display: inline-block;
-        margin-bottom: 0;
-        vertical-align: middle;
-    }
-}
 label {
     display: inline-block;
     max-width: 100%;

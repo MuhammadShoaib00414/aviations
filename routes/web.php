@@ -98,7 +98,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
-    
+
 
 
     Route::name('user-management.')->group(function () {
@@ -167,6 +167,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //     return view('pages.apps.airlines.partials.addService');
         // });
         // Route::resource('/admin/services', ServiceController::class);
+        Route::view('/FHR-Report','pages.apps.airlines.partials.airline.fhr-detail-report');
         Route::get('/admin/services', [ServiceController::class,'index'])->name('services.index');
         Route::get('/admin/services/create', [ServiceController::class,'create'])->name('services.create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
@@ -422,7 +423,7 @@ Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getF
 
 use App\Models\Admin\FlightSequences;
 Route::get('/flight_suquence_store',function(){
-       
+
         $totalRows = FlightSequences::where('airline_id', 12)
             ->whereDate('flight_date', '=', '2024-3-20')
             ->distinct('row')

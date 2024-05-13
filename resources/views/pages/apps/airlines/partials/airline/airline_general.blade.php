@@ -167,11 +167,11 @@
 
     </div> --}}
     <div class="container-fluid">
-        <div class="row mt-3">
-            <div class="col-lg-3 col-sm-4 mt-9">
+        <div class="row mt-3 justify-content-between">
+            <div class="col-lg-4 col-sm-4 mt-9">
                 <div class="d-flex content-center mb-3">
                     <label class="w-175px">Logo</label>
-                    <input type="file" name="logo" class="form-control rounded">
+                    <input name="logo" type="file" class="input rounded ">
                 </div>
                 <div class="d-flex content-center">
                     <label class="w-175px">Airline</label>
@@ -256,100 +256,86 @@
                         autocomplete="off" class="input rounded">
                 </div>
             </div>
-            <div class="col-lg-1 col-sm-1">
-
-            </div>
-            <div class="col-lg-8 col-sm-8" id="contact-details">
+            <div class="col-lg-7 col-sm-8" id="contact-details">
                 <h4>Contact Details</h4>
                 <div id="contact-container">
                     @if (count($contact_airline) > 0)
                         @foreach ($contact_airline as $index => $contact)
                             <div class="row mt-2 contact-row">
-                                <div class="col-lg-4 col-sm-6">
-                                    <div class="d-flex content-center mt-2">
-                                        <label class="w-150px">Phone No</label>
-                                        <input type="number" name="phone_no[]" value="{{ $contact->phone_no }}"
-                                            autocomplete="off" class="input rounded" required>
-                                    </div>
-                                </div>
-                                <div class="col-lg-4 col-sm-6">
-                                    <div class="d-flex content-center mt-2">
-                                        <label class="w-70px">Email</label>
-                                        <input type="email" name="email[]" value="{{ $contact->email }}"
-                                            autocomplete="off" class="input rounded" required>
+                                <div class="col-lg-3 col-sm-6">
+                                    <div class="input-group">
+                                        <input type="text" name="" value=" " autocomplete="off" class="input rounded h-25px">
+                                        <label class="user-label">Name/Department</label>
                                     </div>
                                 </div>
                                 <div class="col-lg-3 col-sm-6">
-                                    <div class="d-flex content-center mt-2">
-                                        <label class="w-70px">SITA</label>
-                                        <input type="text" name="sita[]" value="{{ $contact->sita }}"
-                                            autocomplete="off" class="input rounded" required>
+                                    <div class="input-group">
+                                        <input type="number" name="phone_no[]" value="{{ $contact->phone_no }}" autocomplete="off" class="input rounded h-25px">
+                                        <label class="user-label">Phone No</label>
                                     </div>
                                 </div>
-                                <div class="col-1">
-                                    <div class="d-flex align-items-center mt-2">
-                                        <button type="button" class="button btn btn-danger p-2 remove-contact">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                class="icon">
-                                                <path
-                                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                    stroke-width="1.5"></path>
-                                                <path d="M12 10V12" stroke-width="4.5"></path>
-
+                                <div class="col-lg-3 col-sm-6">
+                                    <div class="input-group">
+                                        <input type="email" name="email[]" value="{{ $contact->email }}" autocomplete="off" class="input rounded h-25px">
+                                        <label class="user-label">Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 d-flex">
+                                    <div class="input-group">
+                                        <input type="text" name="sita[]" value="{{ $contact->sita }}" autocomplete="off" class="input rounded h-25px">
+                                        <label class="user-label">SITA</label>
+                                    </div>
+                                    <div class="d-flex align-items-center ">
+                                        <button class="button border-0 bg-transparent remove-contact">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                             </svg>
                                         </button>
                                     </div>
                                 </div>
-
                             </div>
                         @endforeach
                     @else
-                        <div class="row mt-2 contact-row">
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="d-flex content-center mt-2">
-                                    <label class="w-150px">Phone No</label>
-                                    <input type="number" name="phone_no[]" value=""
-                                        autocomplete="off" class="input rounded" required>
-                                </div>
+                    <div class="row mt-2 contact-row">
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="input-group">
+                                <input type="text" name="" value=" " autocomplete="off" class="input rounded h-25px">
+                                <label class="user-label">Name/Department</label>
                             </div>
-                            <div class="col-lg-4 col-sm-6">
-                                <div class="d-flex content-center mt-2">
-                                    <label class="w-70px">Email</label>
-                                    <input type="email" name="email[]" value=""
-                                        autocomplete="off" class="input rounded" required>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6">
-                                <div class="d-flex content-center mt-2">
-                                    <label class="w-70px">SITA</label>
-                                    <input type="text" name="sita[]" value=""
-                                        autocomplete="off" class="input rounded" required>
-                                </div>
-                            </div>
-                            <div class="col-1">
-                                <div class="d-flex align-items-center mt-2">
-                                    <button type="button" class="button btn btn-danger p-2 remove-contact">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                            <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M12 10V12" stroke-width="4.5"></path>
-
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
                         </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="input-group">
+                                <input type="number" name="phone_no[]" autocomplete="off" class="input rounded h-25px">
+                                <label class="user-label">Phone No</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="input-group">
+                                <input type="email" name="email[]" autocomplete="off" class="input rounded h-25px">
+                                <label class="user-label">Email</label>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="input-group">
+                                <input type="text" name="sita[]" autocomplete="off" class="input rounded h-25px">
+                                <label class="user-label">SITA</label>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <button class="button border-0 bg-transparent remove-contact">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                     @endif
 
                 </div>
-                <div class="d-flex align-items-center mt-2">
-                    <button id="addContact" class="button btn btn-success p-2">
+                <div class="d-flex align-items-center">
+                    <button class="button border-0 bg-transparent ps-0" id="addContact">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                            <path
-                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                stroke-width="1.5"></path>
+                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
                             <path d="M8 12H16" stroke-width="1.5"></path>
                             <path d="M12 16V8" stroke-width="1.5"></path>
                         </svg>

@@ -4,6 +4,14 @@
     @section('title')
         Airlines Details
     @endsection
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Airline Details</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="card">
         <div class="card-body">
             <div class="main">
@@ -49,7 +57,7 @@
 
                     </div>
                     <div class="col-md-1">
-                        <a  href="http://aviation.test/airline_setting/" class="btn darkbluebg text-white rounded setting py-1 px-3 mt-5 d-flex float-end" ><svg
+                        <a  href="{{url('/airline_setting')}}" class="btn darkbluebg text-white rounded setting py-1 px-3 mt-5 d-flex float-end" ><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -68,41 +76,41 @@
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#tabgeneral" aria-selected="false"
                                 role="tab" tabindex="-1">General</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                 role="tab">SLA</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
                                 tabindex="-1">FHR</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tablicapproval" aria-selected="false"
                                 role="tab" tabindex="-1">
                                 Licenses Approvals
                             </a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#appstaff" aria-selected="false"
                                 role="tab" tabindex="-1">Approved Staff</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="aircraft" href="#tabaircraft"
                                 aria-selected="false" role="tab">Aircraft</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="delcode" href="#tabdc"
                                 aria-selected="false" tabindex="-1" role="tab">Delay Codes</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="flnum" href="#tabflightno"
                                 aria-selected="false" tabindex="-1" role="tab">Flight Numbers</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabschedule" aria-selected="false"
                                 tabindex="-1" role="tab">Schedule</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
+                        <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab" data-bs-toggle="tab" href="#tablibrary" aria-selected="false"
                                 tabindex="-1" role="tab">Library</a>
                         </li>

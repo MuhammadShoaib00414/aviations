@@ -4,9 +4,15 @@
         Airline Setting
     @endsection
 
-    @section('breadcrumbs')
-        {{-- {{ Breadcrumbs::render('airlines') }} --}}
-    @endsection
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" aria-current="page">Airline Details</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </div>
+    </div>
 
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
@@ -221,7 +227,7 @@
                     </table>
                 </div>
             </form>
-            <button class="submitButton" type="button" id="btnsla">Save Changes</button>
+            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
         </div>
     </div>
     <div class="modal fade" id="slaType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
