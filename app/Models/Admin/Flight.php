@@ -109,6 +109,7 @@ class Flight extends Model
         'bdg_gate_opened',
         'bdg_gate_started',
         'bdg_gate_completed',
+        'bdg_gate_closed',
         'ckin_staff',
         'gate_staff',
         'spvr',
@@ -139,6 +140,8 @@ class Flight extends Model
         'cancellation_received_at',
         'sod_completed',
         'removal_reason',
+        'stand',
+        'baggage_belt',
     ];
 
 

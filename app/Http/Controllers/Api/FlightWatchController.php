@@ -217,7 +217,9 @@ class FlightWatchController extends Controller
                 $className = 'created_by_email';
             } elseif ($schedule->flight?->created_by_email == '2') {
                 $className = 'manually_created';
-            } else {
+            } elseif ($schedule->flight?->created_by_email == '0') {
+                $className = 'available';
+            }  else {
                 $className = 'edited';
             }
 
