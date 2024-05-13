@@ -125,6 +125,8 @@ class FlightCommModalResource extends JsonResource
                 'sector_ldm'            => $this->sector_ldm ,
                 'call_sign'         =>  $this->call_sign??'',
                 'gate'              =>   $this->gate ?? '',
+                'stand'              =>   $this->stand ?? '',
+                'baggage_belt'              =>   $this->baggage_belt ?? '',
                 'id'                => $this->id,
                 'flight_info'       => $this->flight_info,
                 'flight_no_icao'    => $flight_no_with_icao,

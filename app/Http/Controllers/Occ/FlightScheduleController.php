@@ -108,7 +108,7 @@ class FlightScheduleController extends Controller
 
                             $flightExist    =   Flight::where([
                                     'airline_id'        =>  $temp_flight_schedule->airline_id,
-                                    'flight_number_id'  =>  $temp_flight_schedule->flight_number_id,
+                                    'master_id'         =>  $temp_flight_schedule->flight_number_id,
                                 ])
                                 ->whereDate('departure_date', '>=', $temp_flight_schedule->departure_date)
                                 ->whereDate('arrival_date', '<=', $temp_flight_schedule->arrival_date)

@@ -85,7 +85,7 @@
             bottom: 0;
         }
         .chat-body .answer.left .text {
-            background: #ebebeb;
+            background: #ffe6cb;
             border-radius: 0px 8px 8px 8px;
             min-width: 400px;
             text-align: left !important
@@ -99,7 +99,7 @@
         .chat-body .answer.left .text:before {
             left: -11px;
             top: 0;
-            border-right-color: #ebebeb;
+            border-right-color: #ffe6cb;
             border-right-width: 13px;
         }
         .chat-body .answer .text:before {
@@ -136,7 +136,7 @@
             left: 4px;
         }
         .chat-body .answer.right .text {
-            background: #e9f2ff;
+            background: #c6ebfd;
             border-radius: 8px 0px 8px 8px;
             max-width: 500px;
             min-width: 315px;
@@ -145,7 +145,7 @@
         .chat-body .answer.right .text:before {
             right: -9px;
             top: 0;
-            border-left-color: #e9f2ff;
+            border-left-color: #c6ebfd;
             border-left-width: 10px;
         }
         .chat-body .answer.right .time {
