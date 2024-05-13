@@ -726,6 +726,16 @@ Route::get('flight_sequences_set_cols_rows',function(){
 });
 
 Route::get('set-flight-numbers',function(){
+
+    $flights = Flight::whereNotNull('temp_flight_schedule_id')->whereDate('flight_datetime', '<=', '2024-05-14')->get();
+    
+    foreach ($flights as $key => $flight) {
+        FlightNumber::where('id',$flight->master_id)->delete();
+        FlightSequences::where('flight_id',$flight->id)->delete();
+        $flight->forceDelete();
+    }
+    die();
+
     $flights = Flight::all();
     foreach ($flights as $key => $flight) {
         $flight_info = trim($flight->flight_info);

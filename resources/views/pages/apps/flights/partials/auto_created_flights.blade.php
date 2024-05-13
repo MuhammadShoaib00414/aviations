@@ -232,8 +232,8 @@
                 { data: 'last_updated_user',class:'text-nowrap py-1' },
                 { data: 'last_updated_at',class:'text-nowrap py-1' },
                 { data: 'schedule',class:'text-nowrap py-1' },
-                { data: 'created_by_user',class:'text-nowrap py-1' },
-                { data: 'created_at',class:'text-nowrap py-1' },
+                // { data: 'created_by_user',class:'text-nowrap py-1' },
+                // { data: 'created_at',class:'text-nowrap py-1' },
             ]
         });
 
