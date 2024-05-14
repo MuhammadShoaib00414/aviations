@@ -213,14 +213,34 @@ class FlightWatchController extends Controller
                 $airline_name       = $airline->name ?? '';
             }
 
-            if($schedule->flight?->created_by_email == '1') {
+            if($schedule->flight?->created_by_email == 1) {
+                $className = 'created_by_email'; //blue
+            }elseif ($schedule->flight?->edited_by_email == 1) {
+                $className = 'edited_by_email'; // brown
+            }elseif ($schedule->flight?->created_by_email == 2) {
+                $className = 'manually_created'; // orange
+            }elseif ($schedule->flight?->created_by_email == 0) {
+                $className = 'available'; // black
+            }elseif ($schedule->flight?->created_by_email == 3) {
+                $className = 'edited'; // purple
+            }elseif ($schedule->flight?->created_by_email == 4) {
+                $className = 'on_time'; // both on green
+            }elseif ($schedule->flight?->created_by_email == 5) {
+                $className = 'delayed'; // both delayed red
+            }elseif ($schedule->flight?->created_by_email == 6) {
+                $className = 'et_delayed'; // both delayed light_brown
+            }elseif ($schedule->flight?->created_by_email == 7) {
+                $className = 'on_time_delayed'; // green - red
+            }elseif ($schedule->flight?->created_by_email == 8) {
+                $className = 'on_time_et_delayed'; // green - light_brown
+            }elseif ($schedule->flight?->created_by_email == 9) {
+                $className = 'delayed_on_time'; // red - green
+            }elseif ($schedule->flight?->created_by_email == 10) {
+                $className = 'et_delayed_on_time'; // light_brown - green
+            }elseif ($schedule->flight?->created_by_email == 3) {
+                $className = 'edited'; // purple
+            }else {
                 $className = 'created_by_email';
-            } elseif ($schedule->flight?->created_by_email == '2') {
-                $className = 'manually_created';
-            } elseif ($schedule->flight?->created_by_email == '0') {
-                $className = 'available';
-            }  else {
-                $className = 'edited';
             }
 
             $sort_order = $schedule->row;
@@ -1060,6 +1080,11 @@ class FlightWatchController extends Controller
 
             $flight = Flight::where('id',$request->flight_id)->first();
             if(isset($flight)){
+
+                if($flight->created_by_email == 0) {
+                    $flight->created_by_email = 3;
+                }
+
                 $flight->airline_id = $request->airline_id??null;
                 $flight->master_id = $flight_number->id??null;
                 $flight->flight_number_id = $flight_number->id??null;
@@ -1435,9 +1460,9 @@ class FlightWatchController extends Controller
                 'status'                    =>  'Removed',
                 'updated_by_id'             =>  $request->updated_by_id??0,
             ]);
-            
+
             FlightSequences::where('flight_id',$request->flight_id)->delete();
-            
+
             flightSequenceStore($flight->flight_datetime);
             $reply      =   1;
             $msg        =   "Flight removed successfully";
