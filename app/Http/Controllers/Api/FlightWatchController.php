@@ -992,7 +992,7 @@ class FlightWatchController extends Controller
 
     public function update_flight(Request $request)
     {
-
+        // return $request->all();
         $flight_date_time = Carbon::parse($request->flight_datetime)->endOfDay();
         $flight_date_time->addDays(1);
 
@@ -1011,18 +1011,30 @@ class FlightWatchController extends Controller
         $eta = isset($request->eta) ? Carbon::parse($request->eta) : null;
         $tdn = isset($request->tdn) ? Carbon::parse($request->tdn) : null;
         $eibt = isset($request->eibt) ? Carbon::parse($request->eibt) : null;
-
-        if (($std !== null && $std > $sta) || ($atd !== null && $atd > $ata) || ($ata !== null && $ata > $flight_date_time) || ($atd !== null && $atd > $flight_date_time) || ($sta !== null && $sta > $flight_date_time) || ($std !== null && $std > $flight_date_time)
-        || ($ptd !== null && $ptd > $flight_date_time) || ($etd !== null && $etd > $flight_date_time) || ($tsat !== null && $tsat > $flight_date_time) || ($tobt !== null && $tobt > $flight_date_time)
-        || ($etot !== null && $etot > $flight_date_time) || ($ctot !== null && $ctot > $flight_date_time) || ($abn !== null && $abn > $flight_date_time) || ($pta !== null && $pta > $flight_date_time) || ($eta !== null && $eta > $flight_date_time)
-        || ($tdn !== null && $tdn > $flight_date_time) || ($eibt !== null && $eibt > $flight_date_time)
+        if (
+            ($std !== null && $sta !== null && $std > $sta) || 
+            ($atd !== null && $ata !== null && $atd > $ata) || 
+            ($ata !== null && $ata > $flight_date_time) || 
+            ($atd !== null && $atd > $flight_date_time) || 
+            ($sta !== null && $sta > $flight_date_time) || 
+            ($std !== null && $std > $flight_date_time) || 
+            ($ptd !== null && $ptd > $flight_date_time) || 
+            ($etd !== null && $etd > $flight_date_time) || 
+            ($tsat !== null && $tsat > $flight_date_time) || 
+            ($tobt !== null && $tobt > $flight_date_time) || 
+            ($etot !== null && $etot > $flight_date_time) || 
+            ($ctot !== null && $ctot > $flight_date_time) || 
+            ($abn !== null && $abn > $flight_date_time) || 
+            ($pta !== null && $pta > $flight_date_time) || 
+            ($eta !== null && $eta > $flight_date_time) || 
+            ($tdn !== null && $tdn > $flight_date_time) || 
+            ($eibt !== null && $eibt > $flight_date_time)
         )  {
-            return response()->json(['message' => 'Wrong Date Select'], 200);
+            return response()->json(['message' => 'Wrong Date Select'], 500);
         }else{
-
             if(isset($request->delay_data)){
-
-            $delayData = $request->delay_data;
+                \App\Models\Admin\FlightDelays::where('flight_id',$request->flight_id)->delete();
+                $delayData = $request->delay_data;
 
                 foreach ($delayData as $delay) {
 
@@ -1037,11 +1049,9 @@ class FlightWatchController extends Controller
                     }
                 }
             }
-
+            /*
             if(isset($request->delay_data_create)){
-
                 $delayData = $request->delay_data_create;
-
                 foreach ($delayData as $delay) {
 
                     if(isset($delay['delay_code']) && isset($delay['delay_time']) ){
@@ -1062,7 +1072,7 @@ class FlightWatchController extends Controller
             if ($delay) {
                 $delay->delay_date = $delayDate;
                 $delay->save();
-            }
+            }*/
 
             $mappings = [
                 'abn', 'sta', 'std', 'etd', 'ptd', 'atd', 'etot', 'pta', 'eta', 'tdn', 'eibt', 'ata', 'tobt', 'tsat', 'ctot'
