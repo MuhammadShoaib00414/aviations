@@ -108,7 +108,7 @@ class FlightScheduleController extends Controller
 
                             $flightExist    =   Flight::where([
                                     'airline_id'        =>  $temp_flight_schedule->airline_id,
-                                    'flight_number_id'  =>  $temp_flight_schedule->flight_number_id,
+                                    'master_id'         =>  $temp_flight_schedule->flight_number_id,
                                 ])
                                 ->whereDate('departure_date', '>=', $temp_flight_schedule->departure_date)
                                 ->whereDate('arrival_date', '<=', $temp_flight_schedule->arrival_date)
@@ -147,6 +147,9 @@ class FlightScheduleController extends Controller
                                     'flight_day'                =>  $flight_day,
                                     'flight_datetime'           =>  $temp_flight_schedule->flight_datetime,
                                     'departure_date'            =>  $temp_flight_schedule->departure_date,
+                                    'std'                       =>  $scheduled_departure_time,
+                                    'sta'                       =>  $scheduled_arrival_time,
+                                    'scrapper_failed'           =>  4,
                                     'arrival_date'              =>  $temp_flight_schedule->arrival_date,
                                     'scheduled_departure_time'  =>  $scheduled_departure_time,
                                     'scheduled_arrival_time'    =>  $scheduled_arrival_time,
@@ -341,7 +344,6 @@ class FlightScheduleController extends Controller
                                 return redirect()->back()->with('error',"Destination Airport is required.")->withInput();
                             }
                         //Destination
-
                         //Check flight number
                             $parts = preg_split("/[\s-]+/", $flt_no, 2); 
                             if (count($parts) > 1) {
@@ -350,9 +352,18 @@ class FlightScheduleController extends Controller
                                 $fn     =   $flt_no;
                             }
 
+                            $flight_info    =   $fn;
+                            if (!empty($airline)) {
+                                if (!empty($airline->iata)) {
+                                    $flight_info    =   $airline->iata.' '.$fn;
+                                } elseif (!empty($airline->icao)) {
+                                    $flight_info    =   $airline->icao.' '.$fn;
+                                }
+                            }
+
                             // $flight_number = FlightNumber::where('flight_info',$flt_no)->first();
                             $flight_number  =   FlightNumber::where([
-                                'flight_number'             =>  $fn,
+                                'flight_info'             =>  $flight_info,
                                 'airline_id'                =>  $airline->id,
                                 'departure_airport_id'      =>  $origin_airport->id,
                                 'arrival_airport_id'        =>  $destination_airport->id,
@@ -360,14 +371,6 @@ class FlightScheduleController extends Controller
 
                             if (empty($flight_number)) {
 
-                                $flight_info    =   $fn;
-                                if (!empty($airline)) {
-                                    if (!empty($airline->iata)) {
-                                        $flight_info    =   $airline->iata.' '.$fn;
-                                    } elseif (!empty($airline->icao)) {
-                                        $flight_info    =   $airline->icao.' '.$fn;
-                                    }
-                                }
                                 // dd($airline);
                                 $flight_number     =   FlightNumber::create([
                                     'flight_number'         =>  $fn,

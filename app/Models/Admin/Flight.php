@@ -13,6 +13,7 @@ use App\Models\Arr;
 use App\Models\TRC;
 use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
+use App\Models\Chat;
 use App\Models\User;
 
 class Flight extends Model
@@ -108,6 +109,7 @@ class Flight extends Model
         'bdg_gate_opened',
         'bdg_gate_started',
         'bdg_gate_completed',
+        'bdg_gate_closed',
         'ckin_staff',
         'gate_staff',
         'spvr',
@@ -138,12 +140,19 @@ class Flight extends Model
         'cancellation_received_at',
         'sod_completed',
         'removal_reason',
+        'stand',
+        'baggage_belt',
     ];
 
 
     public function departureAirport()
     {
         return $this->belongsTo(Airport::class, 'departure_airport_id');
+    }
+
+    public function chats()
+    {
+        return $this->hasMany(Chat::class, 'flight_id');
     }
 
     public function arrivalAirport()

@@ -15,6 +15,160 @@
                 border-radius: 8px;
                 padding: 10px;
             }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .scroller {
+            max-height: 500px;
+            overflow-y: scroll
+        }
+        .darkBlueBtnHover {
+            background-color: #032e66 !important;
+            border: 2px solid #032e66 !important;
+        }
+        /*****************CHAT BODY *******************/
+        .chat-body .answer.left {
+            padding: 0 0 10px 50px;
+        }
+        .chat-body .answer {
+            position: relative;
+            max-width: 600px;
+            overflow: hidden;
+            clear: both;
+        }
+        .chat-body .answer.left .avatar {
+            left: 0;
+        }
+        .chat .avatar {
+            position: absolute;
+        }
+        .chat .avatar img {
+            display: block;
+            height: 100%;
+        }
+        .chat-body .answer .name {
+            font-size: 13px;
+            line-height: 13px;
+            color: #1469f2 !important;
+        }
+        .chat-body .answer.left .avatar .status {
+            right: 4px;
+        }
+        .chat-body .answer .avatar .status {
+            bottom: 0;
+        }
+        .chat-body .answer.left .text {
+            background: #ffe6cb;
+            border-radius: 0px 8px 8px 8px;
+            min-width: 400px;
+            text-align: left !important
+        }
+        .chat-body .answer .text {
+            padding: 2px 10px;
+            font-size: 14px;
+            line-height: 20px;
+            position: relative;
+        }
+        .chat-body .answer.left .text:before {
+            left: -11px;
+            top: 0;
+            border-right-color: #ffe6cb;
+            border-right-width: 13px;
+        }
+        .chat-body .answer .text:before {
+            content: '';
+            display: block;
+            position: absolute;
+            border: 0px solid transparent;
+            border-bottom-width: 16px;
+        }
+        .chat-body .answer.left .time {
+            color: #1469f2 !important
+        }
+        .chat-body .answer .time {
+            line-height: 14px;
+            position: relative;
+            padding-bottom: 1px;
+            margin-top: 4px;
+            font-size: 12px
+        }
+        .card .card-body {
+            padding: 0.5rem 0.25rem !important;
+        }
+        .chat-body .answer.right {
+            padding: 0 50px 10px 0;
+        }
+        .chat-body .answer.right .name,
+        .chat-body .answer.right .time {
+            color: #0808af !important
+        }
+        .chat-body .answer.right .avatar {
+            right: 0;
+        }
+        .chat-body .answer.right .avatar .status {
+            left: 4px;
+        }
+        .chat-body .answer.right .text {
+            background: #c6ebfd;
+            border-radius: 8px 0px 8px 8px;
+            max-width: 500px;
+            min-width: 315px;
+            text-align: left !important
+        }
+        .chat-body .answer.right .text:before {
+            right: -9px;
+            top: 0;
+            border-left-color: #c6ebfd;
+            border-left-width: 10px;
+        }
+        .chat-body .answer.right .time {
+            padding-right: 12px;
+            color: #ffff;
+        }
+        .appendme .answer {
+            position: relative;
+            max-width: 600px;
+            overflow: hidden;
+            clear: both;
+        }
+        .appendme .answer.left .avatar {
+            left: 0;
+        }
+        .appendme .answer .avatar {
+            bottom: 36px;
+        }
+        .card .appendme {
+            padding: 0.5rem 0.25rem !important;
+        }
+        .appendme .answer.right {
+            padding: 0 58px 10px 0;
+        }
+        .appendme .answer.right .name,
+        .appendme .answer.right .time {
+            color: navy !important
+        }
+        .appendme .answer.right .avatar {
+            right: 0;
+        }
+        .appendme .answer.right .avatar .status {
+            left: 4px;
+        }
+        .appendme .answer.right .text {
+            background: #e9f2ff;
+            border-radius: 8px 8px 0 8px;
+        }
+        .appendme .answer.right .text:before {
+            right: -30px;
+            border-left-color: #e9f2ff;
+            border-left-width: 12px;
+        }
+        .appendme .answer.right .time {
+            padding-right: 12px;
+            color: #ffff;
+        }
+        /* End Appending */
 
             .flightCommsLowerTab .nav-item {
                 margin-bottom: 0;
@@ -754,8 +908,15 @@
                                                                 {{ $item['messages_count'] }}</div>
                                                         </div>
                                                     </div>
-                                                </a>
-                                            @endforeach
+                                                    <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
+                                                        @if($item['chats_count'] > 0)
+                                                        <div class="badge badge-success  fs-9 rounded-4">
+                                                           {{$item['chats_count']}}</div>
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        @endforeach
                                             <h6 align="center" style="padding-top:10px">Total Flights :
                                                 {{ $total_count }}</h6>
                                         </div>
@@ -850,9 +1011,34 @@
                 return formattedDate = year + '-' + month + '-' + day;
             }
 
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+
+        function listFlights(flight_id = ""){
+            if ($(".filterBtn").hasClass("bntActive")) {
+                var tab = $(".filterBtn.bntActive").attr("id");
+            }
+            var filterDAte  =   $('.dateFilter').val();
+            var search      =   $('#search_flight').val().trim()??"";
+
+            var c_flight_id =   flight_id??"";
+            var c_flight_id =   $("#c_flight_id").val()??"";
+
+            $.ajax({
+                url: "{{route('flight.comms.flightCommsFilter')}}",
+                method: 'GET',
+                data: {
+                    'date': filterDAte,
+                    'tab': tab,
+                    'search':search,
+                    'flight_id':c_flight_id
+                },
+                success: function(response) {
+                    jQuery('#checking').empty();
+                    jQuery('#checking').html(response);
+                },
+                error: function(xhr, status, error) {
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                        .responseJSON.message : "Failed to remove flight";
+                    toastr.error("Error", errorMessage, '');
                 }
             });
 
@@ -883,34 +1069,30 @@
                 });
             }
 
-            function hit_me(flight_id) {
-                if ($(".leftPanelItem").hasClass("leftPanelItemActive")) {
-                    $(".leftPanelItem").removeClass("leftPanelItemActive");
-                }
-
-                $("#" + flight_id).find('.leftPanelItem').addClass("leftPanelItemActive");
-                $.ajax({
-                    type: 'POST',
-                    url: '/flight-comm/get-flight',
-                    data: {
-                        flight_id: flight_id
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        jQuery('.flightcommdetailget').html(response);
-                        // setInterval(get_chat, 2000);
-                        get_attach(flight_id);
-                        get_chat(flight_id);
-
-
-                    },
-                    error: function() {
-                        alert('An error occurred while fetching flight details.');
-                    },
-                });
-            }
+            $("#"+flight_id).find('.leftPanelItem').addClass("leftPanelItemActive");
+            $.ajax({
+                type: 'POST',
+                url: '/flight-comm/get-flight',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    jQuery('.flightcommdetailget').html(response);
+                    // setInterval(get_chat, 2000);
+                    get_attach(flight_id);
+                    get_chat(flight_id);
+                        listFlights(flight_id);
+                    // setTimeout(function() {
+                    // }, 2000);
+                },
+                error: function() {
+                    alert('An error occurred while fetching flight details.');
+                },
+            });
+        }
 
             function departure_flight() {
                 jQuery('#checking').html('');

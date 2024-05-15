@@ -292,6 +292,8 @@ Route::view('/ldm-parse', 'pages.custom.ldm_parse');
 Route::view('/pnl-parse', 'pages.custom.pnl_parse');
 Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
+Route::view('/cal-parse', 'pages.custom.cal_parse');
+Route::view('/psm-parse', 'pages.custom.psm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
@@ -727,6 +729,16 @@ Route::get('flight_sequences_set_cols_rows',function(){
 });
 
 Route::get('set-flight-numbers',function(){
+
+    $flights = Flight::whereNotNull('temp_flight_schedule_id')->whereDate('flight_datetime', '<=', '2024-05-14')->get();
+
+    foreach ($flights as $key => $flight) {
+        FlightNumber::where('id',$flight->master_id)->delete();
+        FlightSequences::where('flight_id',$flight->id)->delete();
+        $flight->forceDelete();
+    }
+    die();
+
     $flights = Flight::all();
     foreach ($flights as $key => $flight) {
         $flight_info = trim($flight->flight_info);

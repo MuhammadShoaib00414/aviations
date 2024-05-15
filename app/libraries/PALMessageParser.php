@@ -23,7 +23,7 @@ class PALMessageParser
                 $data['message_type'] = $line;
             } elseif (preg_match('/^(\w+\/\d{2}\w{3}) (\w+)( PART\d+)?$/', $line)) {
                 $data['flight_details'] = array_merge($data['flight_details'], $this->parseFlightDetails($line));
-            }elseif (preg_match('/^-[A-Z]+\d+[A-Z]$/', $line)) {
+            }elseif (Str::startsWith($line,'-')) {
                 $data['flight_details'] = array_merge($data['flight_details'], $this->parseFlightArrivalDetails($line));
             }
         }
@@ -50,8 +50,8 @@ class PALMessageParser
         $finalDestination = substr($line, 0, 3);
         $aircraftConfig = substr($line, 3);
         return [
-            'final_destination' => $finalDestination,
-            'aircraft_config' => $aircraftConfig
+            'final_destination' => trim($finalDestination),
+            //'aircraft_config' => trim($aircraftConfig)
         ];
     }
 

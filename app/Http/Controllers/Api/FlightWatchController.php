@@ -213,12 +213,34 @@ class FlightWatchController extends Controller
                 $airline_name       = $airline->name ?? '';
             }
 
-            if($schedule->flight?->created_by_email == '1') {
+            if($schedule->flight?->created_by_email == 1) {
+                $className = 'created_by_email'; //blue
+            }elseif ($schedule->flight?->edited_by_email == 1) {
+                $className = 'edited_by_email'; // brown
+            }elseif ($schedule->flight?->created_by_email == 2) {
+                $className = 'manually_created'; // orange
+            }elseif ($schedule->flight?->created_by_email == 0) {
+                $className = 'available'; // black
+            }elseif ($schedule->flight?->created_by_email == 3) {
+                $className = 'edited'; // purple
+            }elseif ($schedule->flight?->created_by_email == 4) {
+                $className = 'on_time'; // both on green
+            }elseif ($schedule->flight?->created_by_email == 5) {
+                $className = 'delayed'; // both delayed red
+            }elseif ($schedule->flight?->created_by_email == 6) {
+                $className = 'et_delayed'; // both delayed light_brown
+            }elseif ($schedule->flight?->created_by_email == 7) {
+                $className = 'on_time_delayed'; // green - red
+            }elseif ($schedule->flight?->created_by_email == 8) {
+                $className = 'on_time_et_delayed'; // green - light_brown
+            }elseif ($schedule->flight?->created_by_email == 9) {
+                $className = 'delayed_on_time'; // red - green
+            }elseif ($schedule->flight?->created_by_email == 10) {
+                $className = 'et_delayed_on_time'; // light_brown - green
+            }elseif ($schedule->flight?->created_by_email == 3) {
+                $className = 'edited'; // purple
+            }else {
                 $className = 'created_by_email';
-            } elseif ($schedule->flight?->created_by_email == '2') {
-                $className = 'manually_created';
-            } else {
-                $className = 'edited';
             }
 
             $sort_order = $schedule->row;
@@ -970,7 +992,7 @@ class FlightWatchController extends Controller
 
     public function update_flight(Request $request)
     {
-
+        // return $request->all();
         $flight_date_time = Carbon::parse($request->flight_datetime)->endOfDay();
         $flight_date_time->addDays(1);
 
@@ -989,18 +1011,30 @@ class FlightWatchController extends Controller
         $eta = isset($request->eta) ? Carbon::parse($request->eta) : null;
         $tdn = isset($request->tdn) ? Carbon::parse($request->tdn) : null;
         $eibt = isset($request->eibt) ? Carbon::parse($request->eibt) : null;
-
-        if (($std !== null && $std > $sta) || ($atd !== null && $atd > $ata) || ($ata !== null && $ata > $flight_date_time) || ($atd !== null && $atd > $flight_date_time) || ($sta !== null && $sta > $flight_date_time) || ($std !== null && $std > $flight_date_time)
-        || ($ptd !== null && $ptd > $flight_date_time) || ($etd !== null && $etd > $flight_date_time) || ($tsat !== null && $tsat > $flight_date_time) || ($tobt !== null && $tobt > $flight_date_time)
-        || ($etot !== null && $etot > $flight_date_time) || ($ctot !== null && $ctot > $flight_date_time) || ($abn !== null && $abn > $flight_date_time) || ($pta !== null && $pta > $flight_date_time) || ($eta !== null && $eta > $flight_date_time)
-        || ($tdn !== null && $tdn > $flight_date_time) || ($eibt !== null && $eibt > $flight_date_time)
+        if (
+            ($std !== null && $sta !== null && $std > $sta) || 
+            ($atd !== null && $ata !== null && $atd > $ata) || 
+            ($ata !== null && $ata > $flight_date_time) || 
+            ($atd !== null && $atd > $flight_date_time) || 
+            ($sta !== null && $sta > $flight_date_time) || 
+            ($std !== null && $std > $flight_date_time) || 
+            ($ptd !== null && $ptd > $flight_date_time) || 
+            ($etd !== null && $etd > $flight_date_time) || 
+            ($tsat !== null && $tsat > $flight_date_time) || 
+            ($tobt !== null && $tobt > $flight_date_time) || 
+            ($etot !== null && $etot > $flight_date_time) || 
+            ($ctot !== null && $ctot > $flight_date_time) || 
+            ($abn !== null && $abn > $flight_date_time) || 
+            ($pta !== null && $pta > $flight_date_time) || 
+            ($eta !== null && $eta > $flight_date_time) || 
+            ($tdn !== null && $tdn > $flight_date_time) || 
+            ($eibt !== null && $eibt > $flight_date_time)
         )  {
-            return response()->json(['message' => 'Wrong Date Select'], 200);
+            return response()->json(['message' => 'Wrong Date Select'], 500);
         }else{
-
             if(isset($request->delay_data)){
-
-            $delayData = $request->delay_data;
+                \App\Models\Admin\FlightDelays::where('flight_id',$request->flight_id)->delete();
+                $delayData = $request->delay_data;
 
                 foreach ($delayData as $delay) {
 
@@ -1015,11 +1049,9 @@ class FlightWatchController extends Controller
                     }
                 }
             }
-
+            /*
             if(isset($request->delay_data_create)){
-
                 $delayData = $request->delay_data_create;
-
                 foreach ($delayData as $delay) {
 
                     if(isset($delay['delay_code']) && isset($delay['delay_time']) ){
@@ -1040,7 +1072,7 @@ class FlightWatchController extends Controller
             if ($delay) {
                 $delay->delay_date = $delayDate;
                 $delay->save();
-            }
+            }*/
 
             $mappings = [
                 'abn', 'sta', 'std', 'etd', 'ptd', 'atd', 'etot', 'pta', 'eta', 'tdn', 'eibt', 'ata', 'tobt', 'tsat', 'ctot'
@@ -1058,6 +1090,11 @@ class FlightWatchController extends Controller
 
             $flight = Flight::where('id',$request->flight_id)->first();
             if(isset($flight)){
+
+                if($flight->created_by_email == 0) {
+                    $flight->created_by_email = 3;
+                }
+
                 $flight->airline_id = $request->airline_id??null;
                 $flight->master_id = $flight_number->id??null;
                 $flight->flight_number_id = $flight_number->id??null;
@@ -1433,9 +1470,9 @@ class FlightWatchController extends Controller
                 'status'                    =>  'Removed',
                 'updated_by_id'             =>  $request->updated_by_id??0,
             ]);
-            
+
             FlightSequences::where('flight_id',$request->flight_id)->delete();
-            
+
             flightSequenceStore($flight->flight_datetime);
             $reply      =   1;
             $msg        =   "Flight removed successfully";

@@ -558,13 +558,14 @@
                             </div>
                             <div class="d-flex mt-3">
                                 <div class="col-lg-6 col-sm-6">
-                                    @foreach ($flight_delays as $item)
-                                        <div id="loop_delay">
+                                    <div id="loop_delay">
+                                    @if(isset($flight_delays) && count($flight_delays) > 0)
+                                        @foreach ($flight_delays as $item)
                                             <div class="row ">
                                                 <div class="col-lg-6 col-sm-6 fs-8">
-                                                    Delay Code <div class="d-flex">
-                                                        <select type="text" class="input rounded mb-1 fs-8 h-25px"
-                                                            fdprocessedid="xwygei" id="delay_code_{{ $item->id }}">
+                                                    Delay Code 
+                                                    <div class="d-flex">
+                                                        <select type="text" class="input rounded mb-1 fs-8 h-25px delay_code" fdprocessedid="xwygei" id="delay_code_{{ $item->id }}">
                                                             @foreach ($flight_delays as $sub)
                                                                 <option value="{{ $sub->id }}"
                                                                     @if ($sub->id == $item->id) selected @endif>
@@ -589,21 +590,18 @@
                                                 <div class="col-lg-6 col-sm-6 fs-8">
                                                     Delay Time
                                                     <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded mb-1 fs-8 h-25px border border-dark border-opacity-50 w-75"
+                                                        class="input rounded mb-1 fs-8 h-25px border border-dark border-opacity-50 w-75 delay_time"
                                                         value="{{ $item->delay_date }}"
                                                         id="delay_date_{{ $item->id }}">
                                                 </div>
                                             </div>
-                                        </div>
-                                    @endforeach
-                                    <div id="delayRows_1" style="display:none">
-                                        <div class="row check">
+                                        @endforeach
+                                    @else
+                                        <div class="row">
                                             <div class="col-lg-6 col-sm-6 fs-8">
                                                 Delay Codes
                                                 <div class="d-flex">
-                                                    <select type="text"
-                                                        class="input rounded mb-1 fs-8 h-25px delay-code-1">
-
+                                                    <select type="text" class="input rounded mb-1 fs-8 h-25px delay-code-1 delay_code">
                                                     </select>
                                                     <div class="d-flex align-items-center mt-n1">
                                                         <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
@@ -624,48 +622,12 @@
                                             <div class="col-lg-6 col-sm-6 fs-8">
                                                 Delay Time
                                                 <input type="text" name="text" autocomplete="off"
-                                                    class="input rounded mb-1 w-75 fs-8 h-25px delay-time-1  border border-dark border-opacity-50">
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div id="delayRowsContainer"></div>
-                                    <input type="hidden" value="{{ $flight_details['flight_datetime'] }}"
-                                        id="flight_datetime">
-                                    @if ($flight_delays == null || empty($flight_delays) || $flight_delays == '[]')
-                                        <div id="delayRows">
-                                            <div class="row">
-                                                <div class="col-lg-6 col-sm-6 fs-8">
-                                                    Delay Code
-                                                    <div class="d-flex">
-                                                        <select type="text"
-                                                            class="input rounded mb-1 fs-8 h-25px delay-code">
-
-                                                        </select>
-                                                        <div class="d-flex align-items-center mt-n1">
-                                                            <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
-                                                                data-bs-target="#adddelaycode">
-                                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                                    class="icon ">
-                                                                    <path
-                                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                        stroke-width="1.5"></path>
-                                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                                </svg>
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-lg-6 col-sm-6 fs-8">
-                                                    Delay Time
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded mb-1 w-75 fs-8 h-25px delay-time  border border-dark border-opacity-50">
-                                                </div>
+                                                    class="input rounded mb-1 w-75 fs-8 h-25px delay-time-1  border border-dark border-opacity-50 delay_time">
                                             </div>
                                         </div>
                                     @endif
+                                    </div>
+                                    
                                 </div>
 
                                 @php
@@ -692,17 +654,19 @@
                                     $flight_delays_count = count($flight_delays);
                                 @endphp
 
-                                @if ($flight_delays_count > 0)
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
                                         <button class="h-20px w-50px submitButton-green submitButton" id="addRowBtn">Add</button>
                                         <button class="h-20px w-65px mx-0 submitButton-red submitButton removeButton">Remove</button>
                                     </div>
+                                {{-- 
+                                @if ($flight_delays_count > 0)
                                 @else
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
                                         <button class="h-20px w-50px submitButton-green submitButton" id="addRowBtn_create">Add</button>
                                         <button class="h-20px w-65px mx-0 submitButton-red submitButton removeButton_create">Remove</button>
                                     </div>
                                 @endif
+                                --}}
                             </div>
                         </div>
                     </div>
@@ -5882,63 +5846,60 @@
                 @endforeach
             }
 
+            // $('#addRowBtn').click(function() {
+            //     var clonedRow = $('#delayRows_1').clone().removeAttr('id');
+            //     clonedRow.show().appendTo('#delayRowsContainer');
+            // });
+
             $('#addRowBtn').click(function() {
-
-                var clonedRow = $('#delayRows_1').clone().removeAttr('id');
-                clonedRow.show().appendTo('#delayRowsContainer');
-            });
-
-            $('#addRowBtn_create').click(function() {
-                var newRow = $('#delayRows .row').first().clone().show();
-                $('#delayRows').append(newRow);
+                var row = $('#loop_delay .row').last();
+                var row_clone = row.clone();
+                row_clone.find('.delay_code').val("");
+                row_clone.find('.delay_time').val("");
+                row.after(row_clone);
             });
 
 
             $('#update_data').on('click', function() {
 
-                var delayData_create = [];
-                $('#delayRows .row').each(function() {
-                    var delayCode = $(this).find('.delay-code').val();
-                    var delayTime = $(this).find('.delay-time').val();
-                    delayData_create.push({
-                        delay_code: delayCode,
-                        delay_time: delayTime
-                    });
-                });
-
-
+                // var delayData_create = [];
+                // $('#delayRows .row').each(function() {
+                //     var delayCode = $(this).find('.delay-code').val();
+                //     var delayTime = $(this).find('.delay-time').val();
+                //     delayData_create.push({
+                //         delay_code: delayCode,
+                //         delay_time: delayTime
+                //     });
+                // });
 
                 var delayData = [];
-                $('#delayRowsContainer  .row').each(function() {
-                    var delayCode = $(this).find('.delay-code-1').val();
-                    var delayTime = $(this).find('.delay-time-1').val();
+                $('#loop_delay  .row').each(function() {
+                    var delayCode = $(this).find('.delay_code').val();
+                    var delayTime = $(this).find('.delay_time').val();
                     delayData.push({
                         delay_code: delayCode,
                         delay_time: delayTime
                     });
                 });
 
-                // console.log("Update is ",delayData);
-                // console.log("Create is ",delayData_create);
+                // updateValues();
 
-                updateValues();
-
-            var formData = {};
-            var inputIds = ['flight_id','airline_id','flight_number' ,'call_sign', 'aircraft_type_id', 'aircraft_regn_id', 'gate', 'pos', 'abn', 'std', 'sta', 'etd', 'ptd',
-             'atd', 'etot', 'pta', 'eta', 'tobt', 'tdn', 'eibt', 'ata', 'tsat', 'aircraft_config_a', 'aircraft_config_c', 'aircraft_config_w',
-             'aircraft_config_y', 'cfg_capacity_a', 'cfg_capacity_c', 'cfg_capacity_w', 'cfg_capacity_y', 'aircraft_id', 'pax_a_booked', 'pax_c_booked',
-             'pax_w_booked', 'pax_y_booked', 'pax_inf_booked', 'pax_a_booked_sector', 'pax_c_booked_sector', 'pax_w_booked_sector', 'pax_y_booked_sector',
-              'pax_inf_booked_sector', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_inf_actual', 'pax_a_actual_sector', 'pax_c_actual_sector',
-              'pax_w_actual_sector', 'pax_y_actual_sector', 'pax_inf_actual_sector','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual','pax_inf_actual_pax',
-              'pax_adults_actual_sector','pax_m_actual_sector','pax_f_actual_sector','pax_ch_actual_sector','pax_inf_actual_sector_pax',
-              'oa','ob','oc','od','oe','oa_sector','ob_sector','oc_sector','od_sector','oe_sector',
-              'tof_fuel','trip','eet','block','rtow','mtow','doi_trc','dow','pantry','crew',
-              'baggage','baggage_pcs','cargo','cargo_pcs','mail','mail_pcs', 'eic_pcs','transit_pcs','transit','eic',
-              'baggage_sector','baggage_pcs_sector','cargo_sector','cargo_pcs_sector','mail_sector','mail_pcs_sector', 'eic_pcs_sector','transit_pcs_sector','transit_sector','eic_sector',
-              'flight_datetime','taxi','ctot',
-              'std_meal_f','std_meal_c','std_meal_w','std_meal_y','std_meal_inf',
-              'spcl_meal_f','spcl_meal_c','spcl_meal_w','spcl_meal_y','spcl_meal_inf', 'cfg_capacity_s','cfg_capacity_m','cfg_capacity_j'
-            ];
+                var formData = {};
+                var inputIds = ['flight_id','airline_id','flight_number' ,'call_sign', 'aircraft_type_id', 'aircraft_regn_id', 'gate', 'pos', 'abn', 'std', 'sta', 'etd', 'ptd',
+                 'atd', 'etot', 'pta', 'eta', 'tobt', 'tdn', 'eibt', 'ata', 'tsat', 'aircraft_config_a', 'aircraft_config_c', 'aircraft_config_w',
+                 'aircraft_config_y', 'cfg_capacity_a', 'cfg_capacity_c', 'cfg_capacity_w', 'cfg_capacity_y', 'aircraft_id', 'pax_a_booked', 'pax_c_booked',
+                 'pax_w_booked', 'pax_y_booked', 'pax_inf_booked', 'pax_a_booked_sector', 'pax_c_booked_sector', 'pax_w_booked_sector', 'pax_y_booked_sector',
+                  'pax_inf_booked_sector', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual', 'pax_y_actual', 'pax_inf_actual', 'pax_a_actual_sector', 'pax_c_actual_sector',
+                  'pax_w_actual_sector', 'pax_y_actual_sector', 'pax_inf_actual_sector','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual','pax_inf_actual_pax',
+                  'pax_adults_actual_sector','pax_m_actual_sector','pax_f_actual_sector','pax_ch_actual_sector','pax_inf_actual_sector_pax',
+                  'oa','ob','oc','od','oe','oa_sector','ob_sector','oc_sector','od_sector','oe_sector',
+                  'tof_fuel','trip','eet','block','rtow','mtow','doi_trc','dow','pantry','crew',
+                  'baggage','baggage_pcs','cargo','cargo_pcs','mail','mail_pcs', 'eic_pcs','transit_pcs','transit','eic',
+                  'baggage_sector','baggage_pcs_sector','cargo_sector','cargo_pcs_sector','mail_sector','mail_pcs_sector', 'eic_pcs_sector','transit_pcs_sector','transit_sector','eic_sector',
+                  'flight_datetime','taxi','ctot',
+                  'std_meal_f','std_meal_c','std_meal_w','std_meal_y','std_meal_inf',
+                  'spcl_meal_f','spcl_meal_c','spcl_meal_w','spcl_meal_y','spcl_meal_inf', 'cfg_capacity_s','cfg_capacity_m','cfg_capacity_j'
+                ];
 
                 inputIds.forEach(function(id) {
                     formData[id] = $('#' + id).val();
@@ -5946,15 +5907,15 @@
 
 
                 formData.delay_data = delayData;
-                formData.delay_data_create = delayData_create;
+                // formData.delay_data_create = delayData_create;
                 var flight_datetime = $("#flight_datetime").val();
-                console.log(formData);
+        
                 $.ajax({
                     url: "{{ route('update_flight') }}",
                     method: 'POST',
                     data: formData,
                     success: function(data) {
-                        toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        toastr.success("", data.message, MESSAGE_SUCCESS);
                         // console.log(data);
                         customMethod(flight_datetime)
                         my_method(flight_datetime)
@@ -5962,7 +5923,7 @@
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                             .responseJSON.message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        toastr.error("", errorMessage, MESSAGE_ERROR);
                     }
                 });
 
