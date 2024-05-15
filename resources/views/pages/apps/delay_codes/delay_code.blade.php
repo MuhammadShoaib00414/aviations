@@ -1,0 +1,884 @@
+<x-default-layout>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    @section('title')
+        Finance
+    @endsection
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Delay Codes</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col ms-0 searchCol">
+            <div class="d-flex align-items-center position-relative my-1">
+                <div class="add-button px-1 col-11 col-lg-4 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
+                        data-target="#addnewdelaymodal1" id="addNewDelayButton">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Delay
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-5 mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export Report
+                </button>
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                            clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                            Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                            CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                            PDF</a>
+                    </div>
+                </div>
+                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                <div data-kt-docs-table-toolbar="base">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-filter fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Filters
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                        id="kt-toolbar-filter">
+                        <div class="px-7 py-5">
+                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                        </div>
+                        <div class="separator border-gray-200"></div>
+                        <div class="px-7 py-5">
+                            <section class="mb-10">
+                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
+                                        <option selected="" value="Y">Online</option>
+                                        <option value="N">Offline</option>&gt;
+                                    </select>
+                                </div>
+                            </section>
+
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                    data-kt-docs-table-filter="filter">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
+        <div class="width100">
+            <div class="col-sm-7 d-flex ps-1">
+                <input
+                    class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
+                    type="checkbox" id="selectAllCheckbox" aria-label="Select All">
+                <p class="pt-5">Select All</p>
+                <button
+                    class="material-icons ms-4 text-danger fs-3 rounded  delete-selected-btn bg-transparent border-0 ">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="red"
+                        viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                    </svg>
+                </button>
+            </div>
+            <div class="col-lg-5 col-sm-6 mt-5">
+                <div class="d-flex justify-content-end">
+                    <label class="w-150px">Notification Group</label>
+                    <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
+                        <option value="" selected>Select</option>
+                        {{-- @foreach ($emailNotificationGroups as $group)
+                            <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                        @endforeach --}}
+                    </select>
+                    <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-table table-responsive align-middle">
+        <table class="table mt-4 align-middle" id="kt_table_deley1">
+            <thead class="text-center">
+                <tr class="align-middle">
+                    <th class="px-5" scope="col">Sel</th>
+                    <th class="px-5 align-middle text-center" scope="col">No.</th>
+                    <th class="px-5" scope="col">Group</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Group (Local)</th>
+                    <th class="px-5" scope="col">Airline</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Code - Alpha</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Email Notification Group</th>
+                    <th class="px-5" scope="col">Description</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Description (Local)</th>
+                    <th class="px-5" scope="col">Explanatiom</th>
+                    <th class="px-5" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
+                    <th class="px-5" scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+    <div class="modal fade add-modal" id="addnewdelaymodal1" tabindex="-1"
+        role="dialog"aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add New Delay
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">*Code (Numeric)</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="numericCode" name="numeric_code"
+                                    autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Code (Alpha)</label>
+                            <div class="input-group">
+                                <input required="" id="alphaCode" name="alpha_code" name="numeric_code"
+                                    autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Description</label>
+                            <div class="input-group">
+                                <input required="" id="description" name="description" name="numeric_code"
+                                    autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Description (Local)</label>
+                            <div class="input-group">
+                                <input required="" id="descriptionLocal" name="description_local"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Explanation</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="explanation" name="explanation"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Explanation (Local)</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="explanationLocal" name="explanation_local"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Airline</label>
+                            <div class="input-group">
+                                <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
+                                    class="input rounded" placeholder="Select Airline" />
+                                <datalist id="airlineDatalistdelay">
+                                    @foreach ($airlines as $airline)
+                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }} |
+                                            {{ $airline->iata }} | {{ $airline->name }}</option>
+                                    @endforeach
+                                </datalist>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Delay Codes</label>
+                            <div class="input-group">
+                                <select id="delayCodeGroupsDropdown" name="delay_code_group" type="text"
+                                    class="input rounded h-25px">
+                                    <option value="">Select Delay Codes</option>
+                                    @foreach ($delayCodeGroups as $group)
+                                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                                    @endforeach
+                                </select>
+
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">New Group</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="newGroup" name="new_group"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">New Group (Local)</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="newGroupLocal" name="new_group_local"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class=" w-200px">Email Notification</label>
+                            <div class="input-group">
+                                <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
+                                    type="text" class="input rounded h-25px">
+                                    <option value="" disabled selected>Select Email Notification</option>
+                                    {{-- @foreach ($emailNotificationGroups as $group)
+                                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                                    @endforeach --}}
+                                </select>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="submitButton float-end" id="add-btn"
+                        data-dismiss="modal">Add</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade edit-modal" id="Editnewdelaymodal" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Update Delay
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 ">
+                            <div class="input-group mt-4">
+                                <input required="" type="text" id="editnumericCode" name="editnumeric_code"
+                                    autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editnumericCode">*Code (Numeric)</label>
+                            </div>
+                            <div class="input-group mt-4 ">
+                                <input required="" id="editalphaCode" name="editalpha_code" name="numeric_code"
+                                    autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editalphaCode">Code (Alpha)</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group mt-4">
+                                <input required="" id="editdescription" name="editdescription"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editdescription">Description</label>
+                            </div>
+                            <div class="input-group mt-4">
+                                <input required="" id="editdescriptionLocal" name="editdescription_local"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editdescriptionLocal">Description (Local)</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group mt-4">
+                                <input required="" type="text" id="editexplanation" name="editexplanation"
+                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editexplanation">Explanation</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group mt-4">
+                                <input required="" type="text" id="editexplanationLocal"
+                                    name="editexplanation_local" name="numeric_code" autocomplete="off"
+                                    class="input rounded">
+                                <label class="user-label" for="editexplanationLocal">Explanation (Local)</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <div class="input-group" class="input rounded h-25px">
+                                <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
+                                    class="input rounded" placeholder="Select Airline">
+                                <datalist id="airlineDatalistdelay2">
+                                    @foreach ($airlines as $airline)
+                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }} |
+                                            {{ $airline->iata }} | {{ $airline->name }}</option>
+                                    @endforeach
+                                </datalist>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 d-flex mt-2">
+
+                            <div class="input-group ">
+                                <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group" type="text"
+                                    class="input rounded h-25px">
+                                    <option value="">Select Delay Codes</option>
+                                    @foreach ($delayCodeGroups as $group)
+                                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group mt-4">
+                                <input required="" type="text" id="editnewGroup" name="editnew_group"
+                                    autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editnewGroup">New Group</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="input-group mt-4">
+                                <input required="" type="text" id="editnewGroupLocal"
+                                    name="editnew_group_local" autocomplete="off" class="input rounded">
+                                <label class="user-label" for="editnewGroupLocal">New Group (Local)</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex  mt-2">
+                            <div class="input-group">
+                                <select id="editemailNotificationGroupsDropdown"
+                                    name="editemail_notification_group_id" type="text"
+                                    class="input rounded h-25px">
+                                    <option value="" disabled selected>Select Email Notification</option>
+                                    {{-- @foreach ($emailNotificationGroups as $group)
+                                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                                    @endforeach --}}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="button" class="edit-btndelay submitButton float-end" id="edit-btndelay"
+                        data-dismiss="modal">Edit Delay</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @push('scripts')
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+        <script>
+            $(document).ready(function() {
+                $('#editnewGroup').prop('disabled', true);
+
+                $('#editdelayCodeGroupsDropdown').change(function() {
+                    var selectedGroupId = $(this).val();
+                    if (selectedGroupId) {
+                        $('#editnewGroup').prop('disabled', true);
+                    } else {
+                        $('#editnewGroup').prop('disabled', false);
+                    }
+                });
+
+                $('#editnewGroup').on('input', function() {
+                    var newGroupValue = $(this).val();
+                    if (newGroupValue) {
+                        $('#editdelayCodeGroupsDropdown').prop('disabled', true);
+                    } else {
+                        $('#editdelayCodeGroupsDropdown').prop('disabled', false);
+                    }
+                });
+
+
+
+
+            });
+
+
+
+            function clearFormFields() {
+                $('#numericCode').val('');
+                $('#alphaCode').val('');
+                $('#description').val('');
+                $('#descriptionLocal').val('');
+                $('#explanation').val('');
+                $('#explanationLocal').val('');
+                $('#delayCodeGroupsDropdown').val('');
+                $('#newGroup').val('');
+                $('#newGroupLocal').val('');
+                $('#emailNotificationGroupsDropdown').val('');
+            }
+
+
+
+            $(document).ready(function() {
+                $('#editdelayCodeGroupsDropdown, #editnewGroup').prop('disabled', false);
+
+                $('#editdelayCodeGroupsDropdown').on('change', function() {
+                    var editselectedGroup = $(this).val();
+                    $('#editnewGroup').prop('disabled', editselectedGroup !== '');
+                });
+
+                $('#editnewGroup').on('input', function() {
+                    var newGroupValue = $(this).val();
+                    $('#editdelayCodeGroupsDropdown').prop('disabled', newGroupValue !== '');
+                });
+
+                $('#addNewDelayButton').on('click', function() {
+                    autofillActiveAirline();
+                    clearFormFields();
+                });
+
+
+
+                var airlineId = window.location.pathname.split('/').pop();
+                var delayTable = $('#kt_table_deley1').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    searching: false,
+                    lengthChange: false,
+                    ajax: {
+                        url: "{{ route('admin.airline.delaycodes.index') }}",
+                        data: {
+                            airline_id: airlineId
+                        },
+                        data1: function(d) {
+                            d.airline_id = airlineId;
+
+                        },
+                        type: "GET",
+                    },
+                    columns: [{
+                            data: 'sel',
+                            name: 'sel',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center',
+                            render: function(data, type, full, meta) {
+                                return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                    data + '';
+                            }
+                        },
+                        {
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center'
+                        },
+                        {
+                            data: 'group',
+                            name: 'group',
+                            class: 'text-nowrap',
+                            render: function(data, type, row) {
+                                return data !== '' ? data : '-';
+                            }
+                        },
+                        {
+                            data: 'group_local',
+                            name: 'group_local',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'airline',
+                            name: 'airline',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'numeric_code',
+                            name: 'numeric_code',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'alpha_code',
+                            name: 'alpha_code',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'email_notification_group',
+                            name: 'email_notification_group',
+                        },
+                        {
+                            data: 'description',
+                            class: 'text-nowrap',
+                            name: 'description',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'description_local',
+                            name: 'description_local',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'explanation',
+                            name: 'explanation',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'explanation_local',
+                            name: 'explanation_local',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: null,
+                            name: 'Actions',
+                            class: 'text-nowrap',
+                            render: function(data, type, row) {
+                                var actions = '';
+                                var editUrl = "{{ route('admin.airline.delaycodes.update', ':id') }}"
+                                    .replace(':id', row.id);
+                                actions +=
+                                    '<button  class="editBtn rounded-start" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
+                                    row.id + '">Edit</button>';
+                                actions += '<button id="delaydlt-btn_' + row.id +
+                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                    '">Delete</button>';
+                                return actions;
+                            }
+                        }
+
+                    ],
+                    select: {
+                        style: 'single',
+                    },
+                    createdRow: function(row, data, dataIndex) {
+                        $('td:eq(1)', row).html(dataIndex + 1);
+                    },
+                });
+                $(document).on('click', '#add-btn', function() {
+
+                    var numericCode = $('input[name="numeric_code"]').val();
+                    var alphaCode = $('input[name="alpha_code"]').val();
+                    var description = $('input[name="description"]').val();
+                    var descriptionLocal = $('input[name="description_local"]').val();
+                    var explanation = $('input[name="explanation"]').val();
+                    var explanationLocal = $('input[name="explanation_local"]').val();
+                    var airlineInput = $('input[name="airlines_delay"]');
+                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay');
+
+                    function getSelectedAirlineId(inputElement, datalistId) {
+                        var enteredValue = inputElement.val().trim().toLowerCase();
+                        var matchingOption = $(datalistId + ' option').filter(function() {
+                            return $(this).val().trim().toLowerCase() === enteredValue;
+                        });
+
+                        if (matchingOption.length > 0) {
+                            var selectedAirlineId = matchingOption.data('id');
+                            console.log("Selected Airline ID: " + selectedAirlineId);
+                            return selectedAirlineId;
+                        } else {
+                            return null;
+                        }
+                    }
+
+                    var selectedGroup = $('#delayCodeGroupsDropdown').val();
+                    var newGroup = $('input[name="new_group"]').val();
+                    var newGroupLocal = $('input[name="new_group_local"]').val();
+                    var emailNotificationGroupId = $('#emailNotificationGroupsDropdown').val();
+                    var groupValue = selectedGroup !== '' ? selectedGroup : newGroup;
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.store') }}",
+                        type: "POST",
+                        data: {
+                            numeric_code: numericCode,
+                            alpha_code: alphaCode,
+                            description: description,
+                            description_local: descriptionLocal,
+                            explanation: explanation,
+                            explanation_local: explanationLocal,
+                            airline: selectedAirlineId,
+                            group: groupValue,
+                            group_local: newGroupLocal,
+                            email_notification_group_id: emailNotificationGroupId,
+                            _token: "{{ csrf_token() }}",
+                        },
+                        success: function(data) {
+                            var newGroupId = data.delay_code_group_id;
+                            delayTable.ajax.reload();
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Added Successfully',
+                                text: 'The data has been added successfully!',
+                            });
+                            $('#addnewdelaymodal1').modal('hide');
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'An error occurred. Please try again.',
+                            });
+                        }
+                    });
+                });
+
+                $(document).on('click', '#edit-delay', function() {
+                    var airlines_delay2 = {!! json_encode($airlines) !!};
+
+                    function populateairlineDatalistdelay(datalist, airlines) {
+                        $(datalist).empty();
+
+                        $.each(airlines, function(index, airline) {
+                            var optionText = airline.icao + ' | ' + airline.iata + ' | ' + airline.name;
+                            $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
+                                '</option>');
+                        });
+                    }
+
+                    var editId = $(this).data('id');
+
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.fetchData') }}",
+                        type: "GET",
+                        data: {
+                            id: editId
+                        },
+                        success: function(data) {
+                            console.log('Fetched data for editing:', data);
+                            $('#editnumericCode').val(data.numeric_code);
+                            $('#editalphaCode').val(data.alpha_code);
+                            $('#editdescription').val(data.description);
+                            $('#editdescriptionLocal').val(data.description_local);
+                            $('#editexplanation').val(data.explanation);
+                            $('#editexplanationLocal').val(data.explanation_local);
+
+
+                            $('#airlineDatalistdelay2 option').each(function() {
+                                if ($(this).data('id') == data.airline) {
+                                    $('#airlines_delay2').val($(this).text());
+                                    return false;
+                                }
+                            });
+
+                            populateairlineDatalistdelay('#airlineDatalistdelay2', airlines_delay2);
+                            $('#airlines_delay2').attr('list', 'airlineDatalistdelay2');
+                            $('#editdelayCodeGroupsDropdown').val(data.delay_code_group_id).trigger(
+                                'change');
+                            $('#editnewGroupLocal').val(data.group_local);
+                            $('#editemailNotificationGroupsDropdown').val(data
+                                .email_notification_group).trigger('change');
+                            $('#edit-btndelay').data('edit-id', editId);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'An error occurred. Please try again.',
+                            });
+                        }
+                    });
+                });
+
+
+
+                $(document).on('click', '#edit-btndelay', function() {
+                    var editId = $('#edit-btndelay').data('edit-id');
+                    var selectedGroup = $('#editdelayCodeGroupsDropdown').val();
+                    var newGroup = $('#editnewGroup').val();
+                    var groupValue = selectedGroup !== '' ? selectedGroup : newGroup;
+
+                    var airlineInput = $('input[name="airlines_delay2"]');
+                    var selectedAirlineId = getSelectedAirlineId(airlineInput, '#airlineDatalistdelay2');
+
+                    function getSelectedAirlineId(inputElement, datalistId) {
+                        var enteredValue = inputElement.val().trim().toLowerCase();
+                        var matchingOption = $(datalistId + ' option').filter(function() {
+                            return $(this).val().trim().toLowerCase() === enteredValue;
+                        });
+
+                        if (matchingOption.length > 0) {
+                            var selectedAirlineId = matchingOption.data('id');
+                            console.log("Selected Airline ID: " + selectedAirlineId);
+                            return selectedAirlineId;
+                        } else {
+                            return null;
+                        }
+                    }
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.update', ['id' => ':id']) }}".replace(
+                            ':id', editId),
+                        type: "POST",
+                        data: {
+                            id: editId,
+                            editnumeric_code: $('#editnumericCode').val(),
+                            editalpha_code: $('#editalphaCode').val(),
+                            editdescription: $('#editdescription').val(),
+                            editdescription_local: $('#editdescriptionLocal').val(),
+                            editexplanation: $('#editexplanation').val(),
+                            editexplanation_local: $('#editexplanationLocal').val(),
+                            editairline: selectedAirlineId,
+                            editgroup: groupValue,
+                            editnew_group_local: $('#editnewGroupLocal').val(),
+                            editemail_notification_group_id: $('#editemailNotificationGroupsDropdown')
+                                .val(),
+                            _token: "{{ csrf_token() }}",
+                        },
+                        success: function(data) {
+                            var newGroupId = data.delay_code_group_id;
+                            delayTable.ajax.reload();
+                            $('#Editnewdelaymodal').modal('hide');
+
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Updated Successfully',
+                                text: 'The data has been Updated successfully!',
+                            });
+                        },
+                        error: function(xhr, status, error) {
+                            console.error(xhr.responseText);
+                            alert(
+                                'An error occurred while processing your request. Please check the console for more details.'
+                                );
+                        }
+                    });
+                });
+
+                function resetForm() {
+                    $('#selectAllCheckbox').prop('checked', false);
+                    $('select[name="email_notification_group"]').val('');
+                }
+
+                $(document).on('change', '#selectAllCheckbox', function() {
+                    var isChecked = $(this).prop('checked');
+                    $('.select-checkbox').prop('checked', isChecked);
+                });
+                $('.apply-selected-btn').click(function() {
+                    var selectedIds = $('.select-checkbox:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+
+                    var selectedEmailNotificationGroupId = $('select[name="email_notification_group"]').val();
+                    if (selectedIds.length > 0 && selectedEmailNotificationGroupId) {
+                        $.ajax({
+                            url: "{{ route('admin.airline.delaycodes.updateSelectedEntries') }}",
+                            type: "POST",
+                            data: {
+                                ids: selectedIds,
+                                email_notification_group: selectedEmailNotificationGroupId,
+                                _token: "{{ csrf_token() }}"
+                            },
+                            success: function(data) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'updated Successfully',
+                                    text: 'The data has been updated successfully!',
+                                });
+                                delayTable.ajax.reload();
+                                resetForm();
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseText);
+                                alert(
+                                    'An error occurred while updating delay codes. Please check the console for more details.'
+                                    );
+                            }
+                        });
+                    } else {
+                        alert('Please select items and an email notification group to apply entries.');
+                    }
+                });
+                $('.delete-selected-btn').click(function() {
+                    var selectedIds = $('.select-checkbox:checked').map(function() {
+                        return $(this).val();
+                    }).get();
+
+                    if (selectedIds.length > 0) {
+                        $.ajax({
+                            url: "{{ route('admin.airline.delaycodes.destroy') }}",
+                            type: "DELETE",
+                            data: {
+                                ids: selectedIds,
+                                _token: "{{ csrf_token() }}"
+                            },
+                            success: function(data) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted Successfully',
+                                    text: 'The data has been Deleted successfully!',
+                                });
+                                delayTable.ajax.reload();
+                                resetForm();
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseText);
+                                alert(
+                                    'An error occurred while deleting delay codes. Please check the console for more details.'
+                                    );
+                            }
+                        });
+                    } else {
+                        alert('Please select items to delete.');
+                    }
+                });
+
+
+                $(document).on('click', '[id^="delaydlt-btn_"]', function() {
+                    var selectedId = $(this).data('id');
+
+                    if (confirm('Are you sure?')) {
+                        $.ajax({
+                            url: "{{ route('admin.airline.delaycodes.destroy') }}",
+                            type: "DELETE",
+                            data: {
+                                ids: [selectedId],
+                                _token: "{{ csrf_token() }}"
+                            },
+                            success: function(data) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted Successfully',
+                                    text: 'The data has been Deleted successfully!',
+                                });
+                                delayTable.ajax.reload();
+                            },
+                            error: function(xhr, status, error) {
+                                console.error(xhr.responseText);
+                                alert(
+                                    'An error occurred while deleting the delay code. Please check the console for more details.'
+                                    );
+                            }
+                        });
+                    }
+                })
+            });
+        </script>
+    @endpush
+
+</x-default-layout>

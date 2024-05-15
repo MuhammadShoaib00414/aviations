@@ -1,0 +1,197 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Admin\EmailNotificationGroup;
+use App\Models\Admin\DelayCodeGroup;
+use App\Models\Admin\Airline;
+use App\Models\Admin\DelayCode;
+use Illuminate\Http\Request;
+use Yajra\DataTables\Facades\DataTables;
+use Illuminate\Support\Facades\DB;
+
+class AdminDelayCodeController extends Controller
+{
+    public function index(Request $request)
+    {
+        if ($request->ajax()) {
+            $airlineId = $request->input('airline_id');
+            $data = DelayCode::where('airline', $airlineId)
+                ->with(['delayCodeGroup', 'emailNotificationGroup'])
+                ->select('*')
+                ->get();
+            $delayCodeGroupIds = $data->pluck('delay_code_group_id')->unique()->toArray();
+            $delayCodeGroups = DelayCodeGroup::whereIn('id', $delayCodeGroupIds)->get(['id', 'group_name']);
+            $airlineIds = $data->pluck('airline')->unique()->toArray();
+            $airlines = Airline::whereIn('id', $airlineIds)->get();
+
+            $email_notificationIds = $data->pluck('email_notification_group')->unique()->toArray();
+            $email_notification = EmailNotificationGroup::whereIn('id', $email_notificationIds)->get(['id', 'group_name']);
+
+
+            foreach ($data as $row) {
+                $currentemailGroup = $email_notification->where('id', $row->email_notification_group)->first();
+                $email = $currentemailGroup ? $currentemailGroup->group_name : '';
+                $row->email_notification_group = $email;
+            }
+            foreach ($data as $row) {
+                $currentDelayGroup = $delayCodeGroups->where('id', $row->delay_code_group_id)->first();
+                $group = $currentDelayGroup ? $currentDelayGroup->group_name : '';
+                $row->group = $group;
+            }
+            foreach ($data as $row) {
+                $currentAirline = $airlines->where('id', $row->airline)->first();
+                $iata = $currentAirline->iata;
+                $icao = $currentAirline->icao;
+                $row->airline_codes = compact('iata', 'icao');
+            }
+
+            foreach ($data as $index => $row) {
+                $row->DT_RowIndex = $index + 1;
+            }
+            return DataTables::of($data)
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" class="select-checkbox" value="' . $row->id . '">';
+                })
+                ->addColumn('airline', function ($row) {
+                    $airlineCodes = $row->airline_codes;
+                    return $airlineCodes['iata'] . ' - ' . $airlineCodes['icao'];
+                })
+                ->addColumn('group', function ($row) {
+                    return $row->group;
+                })
+                ->addColumn('email_notification_group', function ($row) {
+                    return $row->email_notification_group;
+                })
+                ->addColumn('actions', 'pages.apps.delay_codes.delay_code')
+                ->addIndexColumn()
+                ->rawColumns(['sel', 'actions'])
+                ->make(true);
+        }
+        return view('pages.apps.delay_codes.delay_code');
+    }
+    public function store(Request $request)
+    {
+        return DB::transaction(function () use ($request) {
+            try {
+                $validatedData = $request->validate([
+                    'numeric_code' => 'required|integer',
+                    'alpha_code' => 'nullable|string',
+                    'description' => 'nullable|string',
+                    'description_local' => 'nullable|string',
+                    'explanation' => 'nullable|string',
+                    'explanation_local' => 'nullable|string',
+                    'airline' => 'required|exists:airline,id',
+                    'group' => 'nullable|string',
+                    'group_local' => 'nullable|string',
+                    'new_group_local' => 'nullable|string',
+                    'email_notification_group_id' => 'nullable|exists:email_notification_group,id',
+                ]);
+                $newGroupId = null;
+                if (!empty($validatedData['group'])) {
+                    if (is_numeric($validatedData['group'])) {
+                        $existingGroup = DelayCodeGroup::find($validatedData['group']);
+                        $newGroupId = $existingGroup ? $existingGroup->id : null;
+                    } else {
+                        $existingGroup = DelayCodeGroup::where('group_name', $validatedData['group'])->first();
+
+                        if ($existingGroup) {
+                            $newGroupId = $existingGroup->id;
+                        } else {
+                            $newGroup = DelayCodeGroup::create([
+                                'group_name' => $validatedData['group'],
+                            ]);
+                            $newGroupId = $newGroup->id;
+                        }
+                    }
+                }
+
+                $validatedData['group'] = $newGroupId;
+                $delayCode = DelayCode::create($validatedData);
+                $delayCode->email_notification_group = $validatedData['email_notification_group_id'] ?? null;
+                $delayCode->delay_code_group_id     = $newGroupId ?? null;
+                $delayCode->save();
+            } catch (\Exception $e) {
+
+                DB::rollBack();
+                throw $e;
+            }
+        });
+    }
+    public function update(Request $request, $id)
+    {
+
+        $request->validate([
+            'editnumeric_code' => 'nullable',
+            'editalpha_code' => 'nullable',
+            'editdescription' => 'nullable',
+            'editdescription_local' => 'nullable',
+            'editexplanation' => 'nullable',
+            'editexplanation_local' => 'nullable',
+            'editairline' => 'required|exists:airline,id',
+            'editgroup' => 'nullable',
+            'editnew_group_local' => 'nullable',
+            'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
+        ]);
+        $existingGroup = null;
+        if (is_numeric($request->input('editgroup'))) {
+            $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
+        }
+        else
+         {
+            $existingGroup = DelayCodeGroup::where('group_name', $request->input('editgroup'))->first();
+            if (!$existingGroup) {
+                $existingGroup = DelayCodeGroup::create([
+                    'group_name' => $request->input('editgroup'),
+                ]);
+            }
+            $existingGroup->refresh();
+        }
+        $delayCode = DelayCode::find($id);
+        $delayCode->update([
+            'numeric_code' => $request->input('editnumeric_code'),
+            'alpha_code' => $request->input('editalpha_code'),
+            'description' => $request->input('editdescription'),
+            'description_local' => $request->input('editdescription_local'),
+            'explanation' => $request->input('editexplanation'),
+            'explanation_local' => $request->input('editexplanation_local'),
+            'airline' => $request->input('editairline'),
+            'delay_code_group_id' => $existingGroup->id,
+            'new_group_local' => $request->input('editnew_group_local'),
+            'email_notification_group' => $request->input('editemail_notification_group_id'),
+        ]);
+
+        return response()->json([
+            'delay_code_group_id' => $existingGroup->id,
+        ]);
+    }
+
+
+    public function destroy(Request $request)
+    {
+        $ids = $request->input('ids');
+        if (!empty($ids)) {
+            DelayCode::whereIn('id', $ids)->delete();
+            return response()->json(['message' => 'Delay codes deleted successfully']);
+        } else {
+            return response()->json(['message' => 'No delay codes selected for deletion'], 422);
+        }
+    }
+    public function fetchData(Request $request)
+    {
+
+        $id = $request->input('id');
+        $delayCode = DelayCode::find($id);
+
+        return response()->json($delayCode);
+    }
+
+    public function updateSelectedEntries(Request $request)
+    {
+        $selectedIds = $request->input('ids', []);
+        DelayCode::whereIn('id', $selectedIds)
+            ->update(['email_notification_group' => $request->input('email_notification_group')]);
+
+        return response()->json(['message' => 'Selected delay codes updated successfully']);
+    }
+}

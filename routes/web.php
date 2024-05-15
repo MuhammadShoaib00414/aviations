@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\DelayCodeController;
+use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\SlaController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\Occ\FlightScheduleController;
@@ -274,7 +275,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Department','pages.apps.Department.index');
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
-
+        //Delay codes
+        Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+        Route::post('/Delay-codes', [AdminDelayCodeController::class, 'store'])->name('pages.apps.delay_codes.delay_code.store');
+        Route::post('/Delay-codes/update/{id}', [AdminDelayCodeController::class, 'update'])->name('pages.apps.delay_codes.delay_code.update');
+        Route::get('/Delay-codes/fetch-data', [AdminDelayCodeController::class, 'fetchData'])->name('pages.apps.delay_codes.delay_code.fetchData');
+        Route::post('/Delay-codes/updateentries', [AdminDelayCodeController::class, 'updateSelectedEntries'])->name('pages.apps.delay_codes.delay_code.updateSelectedEntries');
+        Route::get('/Delay-codes/airlines', [AdminDelayCodeController::class, 'getAirlines'])->name('pages.apps.delay_codes.delay_code.airlines');
+        Route::get('/Delay-codes/groups', [AdminDelayCodeController::class, 'getGroups'])->name('pages.apps.delay_codes.delay_code.groups');
+        Route::get('/Delay-codes/emailnotificationgroups', [AdminDelayCodeController::class, 'getEmailNotificationGroups'])->name('pages.apps.delay_codes.delay_code.emailnotificationgroups');
+        Route::delete('/Delay-codes', [AdminDelayCodeController::class, 'destroy'])->name('pages.apps.delay_codes.delay_code.destroy');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });

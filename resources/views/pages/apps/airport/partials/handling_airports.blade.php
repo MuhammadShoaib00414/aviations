@@ -1,8 +1,6 @@
-
-
 <div class="add-button  col-11  col-lg-2  text-md-start mt-4">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-    data-bs-target="#addairport">
+        data-bs-target="#addairport">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airport
     </button>
@@ -65,8 +63,8 @@
                         <section class="mb-10">
                             <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                             <div class="d-flex flex-column flex-wrap fw-semibold">
-                                <select class="form-select form-select-sm form-select-solid"
-                                    name="filter_status" id="filter_status">
+                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                    id="filter_status">
 
                                     <option selected="" value="Y">Online</option>
                                     <option value="N">Offline</option>&gt;
@@ -75,12 +73,9 @@
                         </section>
 
                         <div class="d-flex justify-content-end">
-                            <button
-                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                data-kt-menu-dismiss="true"
-                                data-kt-docs-table-filter="reset">Reset</button>
-                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                data-kt-menu-dismiss="true"
+                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
                                 data-kt-docs-table-filter="filter">Apply</button>
                         </div>
                     </div>
@@ -89,7 +84,27 @@
         </div>
     </div>
 </div>
-
+<div class=" table-responsive">
+    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airports">
+        <thead>
+            <tr>
+                <th class="text-nowrap px-5">No.</th>
+                <th class="text-nowrap px-5">Name</th>
+                <th class="text-nowrap px-5">IATA</th>
+                <th class="text-nowrap px-5">ICAO</th>
+                <th class="text-nowrap px-5">City</th>
+                <th class="text-nowrap px-5">Country</th>
+                <th class="text-nowrap px-5">Time-zone</th>
+                <th class="text-nowrap px-5">Handling Airports</th>
+                <th class="text-nowrap px-5">Staff Locations</th>
+                <th class="text-nowrap px-5">Flight Watch</th>
+                <th class="text-nowrap px-5">Email Forwarding</th>
+                <th class="no_export" class="text-nowrap px-5">Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
 
 <div class="modal fade" id="addairport" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
@@ -131,31 +146,11 @@
     </div>
 </div>
 
-<div class=" table-responsive">
-    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airports">
-        <thead>
-            <tr>
-                <th class="text-nowrap px-5">No.</th>
-                <th class="text-nowrap px-5">Name</th>
-                <th class="text-nowrap px-5">IATA</th>
-                <th class="text-nowrap px-5">ICAO</th>
-                <th class="text-nowrap px-5">City</th>
-                <th class="text-nowrap px-5">Country</th>
-                <th class="text-nowrap px-5">Time-zone</th>
-                <th class="text-nowrap px-5">Handling Airports</th>
-                <th class="text-nowrap px-5">Staff Locations</th>
-                <th class="text-nowrap px-5">Flight Watch</th>
-                <th class="text-nowrap px-5">Email Forwarding</th>
-                <th class="no_export" class="text-nowrap px-5">Actions</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-</div>
 @push('scripts')
     <script>
-        $(window).on('load', function () {
-           const TblCrud = new Crud({
+        $(window).on('load', function() {
+
+           airporTtables = $('#kt_table_handling_airports').DataTable({
                 search: {
                     custom: true,
                     selector: $('[name="datatables-search"]')
@@ -163,40 +158,79 @@
                 data: {
                     filter_status: 'Active',
                 },
+                processing: true,
+                serverSide: true,
+                searching: false,
                 enableExport: true,
+                paging: false,
                 reportName: "Export Handling Airports",
-                datatables: "#kt_table_handling_airports",
                 pageLength: 50,
-                columns: [
-                    { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                    { data: 'name', class: 'text-nowrap text-start'  },
-                    { data: 'iata_code' },
-                    { data: 'icao_code' },
-                    { data: 'city' },
-                    { data: 'country' },
-                    { data: 'timezone' },
-                    { data: 'handling_airports', class: 'text-center' },
-                    { data: 'staff_locations', class: 'text-center' },
-                    { data: 'flight_watch', class: 'text-center' },
-                    { data: 'email_fordwarding', class: 'text-center' },
-                    { data: 'actions', class: 'text-center', searchable: false, sortable: false },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold'
+                    },
+                    {
+                        data: 'name',
+                        class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'iata_code'
+                    },
+                    {
+                        data: 'icao_code'
+                    },
+                    {
+                        data: 'city'
+                    },
+                    {
+                        data: 'country'
+                    },
+                    {
+                        data: 'timezone'
+                    },
+                    {
+                        data: 'handling_airports',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'staff_locations',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'flight_watch',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'email_fordwarding',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'actions',
+                        class: 'text-center',
+                        searchable: false,
+                        sortable: false
+                    },
                 ],
                 routes: {
-                    index: "{{route('admin.airports.index')}}",
+                    index: "{{ route('admin.airports.index') }}",
                 },
-                order: [[1, 'ASC']]
+                order: [
+                    [1, 'ASC']
+                ]
             });
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
-                const btn           = $(e.currentTarget);
+                const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');
-                if(btn.is('.btn-filter-apply')){
-                    TblCrud.data.filter_status   = filter_status.val();
+                if (btn.is('.btn-filter-apply')) {
+                    airporTtables.data.filter_status = filter_status.val();
                 }
-                if(btn.is('.btn-filter-reset')){
-                    TblCrud.data.filter_status   = 'Active';
+                if (btn.is('.btn-filter-reset')) {
+                    airporTtables.data.filter_status = 'Active';
                     filter_status.eq(1).prop('selected', true);
                 }
-                TblCrud.refreshTable();
+                airporTtables.refreshTable();
             });
         });
     </script>
