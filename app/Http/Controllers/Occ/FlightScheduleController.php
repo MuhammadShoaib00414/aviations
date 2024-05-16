@@ -38,9 +38,11 @@ class FlightScheduleController extends Controller
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->addColumn('picture', function ($row) {
-                    $image_path = ($row->Airline->picture) ? asset('storage/airline_img/' . $row->Airline->picture) : asset('storage/airline_img/no_logo.png');
+                    $image_path = isset($row->Airline->picture) ? asset('storage/airline_img/' . $row->Airline->picture) : asset('storage/airline_img/no_logo.png');
+                   
+                    $airlineName = isset($row->Airline->name)?$row->Airline->name:'';
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a href="' . route('occ.singleFlight', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->Airline->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                                <a href="' . route('occ.singleFlight', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $airlineName . '" style="max-width: 80px; max-height: 35px;"/></a>
                             </div>';
                 })
                 ->addColumn('iata', function ($row) {
@@ -49,12 +51,15 @@ class FlightScheduleController extends Controller
                 ->addColumn('icao', function ($row) {
                     return !empty($row->Airline)?$row->Airline->icao:'-';
                 })
+                ->addColumn('flights_count', function ($row) {
+                    return !empty($row->totalFlights())?$row->totalFlights():'0';
+                })
                 ->addColumn('user', function ($row) {
                     $user   =   "-";
-                    if(!empty($row->UpdatedBy)){
-                        $user = $row->UpdatedBy->name;
+                    if(isset($row->UpdatedBy) && !empty($row->UpdatedBy)){
+                        $user = $row->UpdatedBy->name??'-';
                     } else{
-                        $user = $row->CreatedBy->name;
+                        // $user = $row->CreatedBy->name??'-';
                     }
                     return $user;
                 })
@@ -82,7 +87,7 @@ class FlightScheduleController extends Controller
                         return '<a href="javascript:void(0)" class="greenBtn activeSchedule" data-id="'.$row->id.'" style="border-radius: 5px; padding:3px 8px">Publish</a>';
                     }
                 })
-                ->rawColumns(['picture','iata','icao','user','created_at','updated_at','actions'])
+                ->rawColumns(['picture','iata','icao','flights_count','user','created_at','updated_at','actions'])
                 ->make(true);
         }
 

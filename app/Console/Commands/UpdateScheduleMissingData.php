@@ -31,7 +31,7 @@ class UpdateScheduleMissingData extends Command
         $flight = Flight::where('scrapper_failed', 4)
                 ->whereNotNull('airline_id')
                 ->where('scheduled_arrival_time', '>=', Carbon::now())
-                ->where('scheduled_arrival_time', '<=', Carbon::now()->addDays(7)->toDateTimeString())
+                ->where('scheduled_arrival_time', '<=', Carbon::now()->addDays(1)->toDateTimeString())
                 ->whereDoesntHave('sector_ldm')
                 ->orderBy('scheduled_arrival_time','ASC')
                 ->first();
