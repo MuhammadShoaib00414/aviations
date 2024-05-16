@@ -68,7 +68,10 @@ class AdminDelayCodeController extends Controller
                 ->rawColumns(['sel', 'actions'])
                 ->make(true);
         }
-        return view('pages.apps.delay_codes.delay_code');
+        $delayCodeGroups = DelayCodeGroup::all();
+        $airlines = Airline::all();
+        $emailNotificationGroups = EmailNotificationGroup::all();
+        return view('pages.apps.delay_codes.delay_code', compact('delayCodeGroups', 'airlines','emailNotificationGroups'));
     }
     public function store(Request $request)
     {

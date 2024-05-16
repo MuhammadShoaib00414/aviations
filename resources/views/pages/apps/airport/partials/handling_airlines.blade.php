@@ -118,6 +118,15 @@
 
 <div class="view table-responsive">
     <table class="table tableStandard" id="kt_table_handling_airlines">
+        {{-- <thead>
+            <tr>
+                <th class="text-nowrap px-5">No.</th>
+                <th class="text-nowrap px-5">Name</th>
+                <th class="text-nowrap px-5">IATA Code</th>
+                <th class="text-nowrap px-5">Airlines</th>
+            </tr>
+        </thead>
+        <tbody></tbody> --}}
         <thead>
             <tr>
                 <th class="sticky-col first-col">No</th>
@@ -174,46 +183,56 @@
         </tbody>
     </table>
 </div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
 @push('scripts')
     <script>
-        $(window).on('load', function() {
-
-            airlineTables = $('#kt_table_handling_airlines').DataTable({
-                search: {
-                    custom: true,
-                    selector: $('[name="datatables-search"]')
+    $(window).on('load', function() {
+        airlineTables = $('#kt_table_handling_airlines').DataTable({
+            search: {
+                custom: true,
+                selector: $('[name="datatables-search"]')
+            },
+            processing: true,
+            serverSide: true,
+            searching: false,
+            enableExport: true,
+            paging: false,
+            reportName: "Export Handling Airlines",
+            pageLength: 50,
+            columns: [{
+                    data: 'DT_RowIndex',
+                    searchable: false,
+                    sortable: false,
+                    class: 'fw-bold'
                 },
-                data: {
-                    filter_status: 'Active',
+                {
+                    data: 'name',
+                    class: 'text-nowrap text-start'
                 },
-                processing: true,
-                serverSide: true,
-                searching: false,
-                enableExport: true,
-                paging: false,
-                reportName: "Export Handling Airlines",
-                pageLength: 50,
-                columns: [{
-                        data: 'DT_RowIndex',
-                        searchable: false,
-                        sortable: false,
-                        class: 'fw-bold'
-                    },
-                    {
-                        data: 'name',
-                        class: 'text-nowrap text-start'
-                    },
-                    {
-                        data: 'iata_code'
-                    },
-                ],
-                routes: {
-                    index: "{{ route('admin.airports.index') }}",
+                {
+                    data: 'code'
                 },
-                order: [
-                    [1, 'ASC']
-                ]
-            });
+                {
+                    data: 'country'
+                },
+                {
+                    data: 'status'
+                },
+                {
+                    data: 'actions',
+                    class: 'text-center',
+                    searchable: false,
+                    sortable: false
+                },
+            ],
+            routes: {
+                index: "{{ route('admin.airlines.index') }}",
+            },
+            order: [
+                [1, 'ASC']
+            ]
+        });
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
                 const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');

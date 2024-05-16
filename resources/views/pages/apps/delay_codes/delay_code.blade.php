@@ -1,8 +1,8 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-        Finance
+        Delay Codes
     @endsection
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -14,9 +14,9 @@
     <div class="row">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <div class="add-button px-1 col-11 col-lg-4 text-md-start">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
-                        data-target="#addnewdelaymodal1" id="addNewDelayButton">
+                <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                    data-target="#addnewdelaymodal1" id="addNewDelayButton">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Delay
                     </button>
@@ -95,8 +95,7 @@
     </div>
 
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="width100">
-            <div class="col-sm-7 d-flex ps-1">
+            <div class="col-sm-7 d-flex ps-4">
                 <input
                     class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
                     type="checkbox" id="selectAllCheckbox" aria-label="Select All">
@@ -115,14 +114,13 @@
                     <label class="w-150px">Notification Group</label>
                     <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
                         <option value="" selected>Select</option>
-                        {{-- @foreach ($emailNotificationGroups as $group)
+                        @foreach ($emailNotificationGroups as $group)
                             <option value="{{ $group->id }}">{{ $group->group_name }}</option>
-                        @endforeach --}}
+                        @endforeach
                     </select>
                     <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
                 </div>
             </div>
-        </div>
     </div>
 
     <div class="data-table table-responsive align-middle">
@@ -149,8 +147,7 @@
             </tbody>
         </table>
     </div>
-    <div class="modal fade add-modal" id="addnewdelaymodal1" tabindex="-1"
-        role="dialog"aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addnewdelaymodal1" tabindex="-1" role="dialog" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -158,10 +155,10 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Delay
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
@@ -264,9 +261,9 @@
                                 <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
                                     type="text" class="input rounded h-25px">
                                     <option value="" disabled selected>Select Email Notification</option>
-                                    {{-- @foreach ($emailNotificationGroups as $group)
+                                    @foreach ($emailNotificationGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
-                                    @endforeach --}}
+                                    @endforeach
                                 </select>
 
                             </div>
@@ -290,10 +287,10 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Update Delay
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
@@ -381,9 +378,9 @@
                                     name="editemail_notification_group_id" type="text"
                                     class="input rounded h-25px">
                                     <option value="" disabled selected>Select Email Notification</option>
-                                    {{-- @foreach ($emailNotificationGroups as $group)
+                                    @foreach ($emailNotificationGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
-                                    @endforeach --}}
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -396,7 +393,7 @@
             </div>
         </div>
     </div>
-    @push('scripts')
+    {{-- @push('scripts')
         <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
         <script>
@@ -879,6 +876,5 @@
                 })
             });
         </script>
-    @endpush
-
+    @endpush --}}
 </x-default-layout>
