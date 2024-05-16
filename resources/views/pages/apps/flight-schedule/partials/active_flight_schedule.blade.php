@@ -7,6 +7,7 @@
             <th rowspan="2">Airline</th>
             <th rowspan="2">IATA</th>
             <th rowspan="2">ICAO</th>
+            <th rowspan="2">Flights</th>
             <th colspan="2" class="text-center">Period</th>
             <th rowspan="2" class="w-125px">Created</th>
             <th colspan="2" class="text-center">Last Updated
@@ -57,6 +58,7 @@
                 { data: 'picture' },
                 { data: 'iata' },
                 { data: 'icao' },
+                { data: 'flights_count' },
                 { data: 'from_date' },
                 { data: 'to_date' },
                 { data: 'created_at' },
