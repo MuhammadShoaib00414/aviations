@@ -2710,12 +2710,15 @@ if (!function_exists('decimalToTime')) {
                             if(is_numeric($item['aircraft_reg'])) {
                                 $item['aircraft_reg'] = "";
                             }
-
-                            $new_tdn = "";
+                            $new_etd    =   "";
+                            $new_tdn    =   "";
+                            $new_eta    =   "";
                             if (stripos($item['tdn'], 'Estimated departure') !== false) {
-                                $new_tdn = '';
+                                $new_etd    =   preg_replace('/\s*(Estimated departure)\s*/i', '', $item['tdn']);
+                                $new_tdn    =   '';
                             }else if (stripos($item['tdn'], 'Estimated') !== false) {
-                                $new_tdn = '';
+                                $new_tdn    =   '';
+                                $new_eta    =   preg_replace('/\s*(Estimated)\s*/i', '', $item['tdn']);
                             }else if (stripos($item['tdn'], 'Scheduled') !== false) {
                                 $new_tdn = '';
                             }else if (stripos($item['tdn'], 'Unknown') !== false) {
@@ -2725,10 +2728,13 @@ if (!function_exists('decimalToTime')) {
                             }else {
                                 $new_tdn = preg_replace('/\s*(Landed|Delayed)\s*/i', '', $item['tdn']);
                             }
-                            $item['tdn'] = $new_tdn;
+                            $item['tdn']    =   $new_tdn;
+                            $item['etd']    =   $new_etd;
+                            $item['eta']    =   $new_eta;
                             return $item;
                         });
                         $result     = $data->where('date', $date)->first();
+                        
                         if (isset($result) && count($result) > 0) {
                             $departure_airport_id   =   0;
                             $arrival_airport_id     =   0;
@@ -2779,9 +2785,19 @@ if (!function_exists('decimalToTime')) {
                             $abn    =   $result['abn'];
                             $sta    =   $result['sta'];
                             $tdn    =   $result['tdn'];
-
+                            $etd    =   $result['etd'];
+                            $eta    =   $result['eta'];
+                           
                             if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                                 $tdn = '';
+                            }
+
+                            if (!empty($etd) && ($flight_q->etd === "" || $flight_q->etd === null)) {
+                                $update_data['etd'] = $etd;
+                            }
+
+                            if (!empty($eta) && ($flight_q->eta === "" || $flight_q->eta === null)) {
+                                $update_data['eta'] = $eta;
                             }
 
                             if(!empty($tdn) && $tdn === "cancelled") {

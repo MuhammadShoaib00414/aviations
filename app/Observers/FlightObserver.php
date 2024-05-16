@@ -22,7 +22,7 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         $departure_datetime = $flight->scheduled_departure_time;
 
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
-            $flight->scheduled_arrival_time     = $flight_dates['arrival']; //$this->checkDateTime($flight_dates['arrival'], $flight_dates['departure']);
+            $flight->scheduled_arrival_time     = $flight_dates['arrival'];
             $flight->scheduled_departure_time   = $flight_dates['departure'];
             $flight->saveQuietly();
         }else if(!empty($flight_dates['arrival']) and empty($flight_dates['departure'])) {
@@ -63,8 +63,8 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
         $departure_datetime = $flight->scheduled_departure_time;
 
         if(!empty($flight_dates['arrival']) and !empty($flight_dates['departure'])) {
-            $flight->scheduled_arrival_time     = $flight_dates['arrival']; //$this->checkDateTime($flight_dates['arrival'], $flight_dates['departure']);
-            $flight->scheduled_departure_time   = $flight_dates['departure'];
+            $flight->scheduled_arrival_time     = Carbon::parse($flight_dates['arrival'])->toDateTimeString();
+            $flight->scheduled_departure_time   = Carbon::parse($flight_dates['departure'])->toDateTimeString();
             $flight->saveQuietly();
         }else if(!empty($flight_dates['arrival']) and empty($flight_dates['departure'])) {
             $newArrivalTime = Carbon::parse($flight_dates['arrival']);
@@ -115,18 +115,4 @@ class FlightObserver implements ShouldHandleEventsAfterCommit
     {
         //
     }
-
-    /*private function checkDateTime($scheduled_arrival_time, $scheduled_departure_time) {
-        $scheduled_arrival_time = Carbon::parse($scheduled_arrival_time, 'UTC');
-        $scheduled_departure_time = Carbon::parse($scheduled_departure_time, 'UTC');
-        if($scheduled_arrival_time < $scheduled_departure_time) {
-            $scheduled_arrival_time = $scheduled_arrival_time->addDay();
-            Flight::query()->whereNotNull('sta')->update(['sta' => DB::raw('DATE_ADD(sta, INTERVAL 1 DAY)')]);
-            Flight::query()->whereNotNull('pta')->update(['pta' => DB::raw('DATE_ADD(pta, INTERVAL 1 DAY)')]);
-            Flight::query()->whereNotNull('eta')->update(['eta' => DB::raw('DATE_ADD(eta, INTERVAL 1 DAY)')]);
-            Flight::query()->whereNotNull('ata')->update(['ata' => DB::raw('DATE_ADD(ata, INTERVAL 1 DAY)')]);
-            Flight::query()->whereNotNull('tdn')->update(['tdn' => DB::raw('DATE_ADD(tdn, INTERVAL 1 DAY)')]);
-        }
-        return $scheduled_arrival_time;
-    }*/
 }
