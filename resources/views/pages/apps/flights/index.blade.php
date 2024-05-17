@@ -279,8 +279,8 @@
                             <input type="hidden" name="flight_datetime" id="r_flight_datetime">
                             <input type="hidden" name="remove_from" id="remove_from">
                             <div class="col-md-12 mb-2">
-                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal<span class="text-danger">*</span></label>
-                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="removal_reason" placeholder="Reason For Removal" required>
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal</label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="removal_reason" placeholder="Reason For Removal">
                             </div>
                         </div>
                     </div>
@@ -849,7 +849,7 @@
                     $('#removeFlightModal').modal('show');
                     if (remove_from == "Live") {
                         $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
-                        $("#removal_reason").attr('required', 'required');
+                        // $("#removal_reason").attr('required', 'required');
                     } else {
                         $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
                         $("#removal_reason").removeAttr('required');

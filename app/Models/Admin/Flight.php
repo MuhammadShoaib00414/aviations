@@ -133,6 +133,7 @@ class Flight extends Model
         'transit_pcs',
         'created_at',
         'scrapper_failed',
+        'sdt_three_hours',
         'note_1',
         'note_2',
         'status',

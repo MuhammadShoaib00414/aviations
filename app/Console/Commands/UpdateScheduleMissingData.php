@@ -36,7 +36,6 @@ class UpdateScheduleMissingData extends Command
                 ->orderBy('scheduled_arrival_time','ASC')
                 ->first();
         if($flight && function_exists('getFlightScheduleData')) {
-            Log::info("Starting Update schedule Missing Data Command for Flight#".$flight->id);
             getFlightScheduleData($flight->id);
         }
 
