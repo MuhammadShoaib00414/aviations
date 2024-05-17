@@ -123,7 +123,7 @@ class FlightScheduleController extends Controller
 
                             $scheduled_arrival_time     =   $temp_flight_schedule->arrival_date.' '.$temp_flight_schedule->arrival_time;
 
-                            $date = Carbon::parse($temp_flight_schedule->arrival_date);
+                            $date = Carbon::parse($temp_flight_schedule->departure_date);
                             $flight_day    =   $date->day;
 
                             if (!empty($flightExist)) {

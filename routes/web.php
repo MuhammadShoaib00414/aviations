@@ -728,15 +728,31 @@ Route::get('flight_sequences_set_cols_rows',function(){
 });
 
 Route::get('set-flight-numbers',function(){
-
-    $flights = Flight::whereNotNull('temp_flight_schedule_id')->whereDate('flight_datetime', '>=', '2024-05-17')->get();
+    $flights = Flight::whereNotNull('temp_flight_schedule_id')->get();
 
     foreach ($flights as $key => $flight) {
-        FlightNumber::where('id',$flight->master_id)->delete();
-        FlightSequences::where('flight_id',$flight->id)->delete();
-        $flight->forceDelete();
+        $date = Carbon::parse($flight->scheduled_departure_time);
+        $flight_day    =   $date->day;
+        // $r = "N";
+        if ($flight_day != $flight->flight_day) {
+            $flight->update(['flight_day' => $flight_day]);
+            // $r = "N";
+            // echo $r."==".$flight->flight_day."==".$flight->scheduled_departure_time;
+            // echo "<br>";
+        }
+        // FlightNumber::where('id',$flight->master_id)->delete();
+        // FlightSequences::where('flight_id',$flight->id)->delete();
+        // $flight->forceDelete();
     }
     die();
+    // $flights = Flight::whereNotNull('temp_flight_schedule_id')->whereDate('flight_datetime', '>=', '2024-05-17')->get();
+
+    // foreach ($flights as $key => $flight) {
+    //     FlightNumber::where('id',$flight->master_id)->delete();
+    //     FlightSequences::where('flight_id',$flight->id)->delete();
+    //     $flight->forceDelete();
+    // }
+    // die();
 
     $flights = Flight::all();
     foreach ($flights as $key => $flight) {
