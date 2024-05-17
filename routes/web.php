@@ -266,6 +266,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::view('/Uld-report','pages.apps.occ.uld-report');
             //SCM Report
             Route::view('/Scm-report','pages.apps.occ.scm-report');
+            //Monthly-Statics
+            Route::view('/Monthly-Statics','pages.apps.occ.monthly-statics');
+            //SCM Report
+            Route::view('/OPS-report','pages.apps.occ.ops-report');
 
         //License-Approval
         Route::view('/Licence-Approval','pages.apps.license-approval.index');
@@ -273,8 +277,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Modules','pages.apps.modules.index');
         //Organisation
         Route::view('/Organisation','pages.apps.organisation.organisation');
-        //Airline-Library
-        Route::view('/Airline-Library','pages.apps.airline_library.index');
+        //User-Modules
+        Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         //Department
         Route::view('/Department','pages.apps.Department.index');
         Route::view('/Department-position','pages.apps.Department.inner-position');

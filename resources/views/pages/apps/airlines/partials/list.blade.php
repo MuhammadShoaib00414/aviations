@@ -62,8 +62,7 @@
                             </div>
                             <div class="col">
                                 <label
-                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">Airline
-                                    Code</label>
+                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">IATA Form</label>
                             </div>
                             <div class="col">
                                 <label
