@@ -1,13 +1,13 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-        Monthly Statics
+        Monthly Statistics
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">OCC</a></li>
-                <li><a href="#" class="secondStep">Monthly Statics</a></li>
+                <li><a href="#" class="secondStep w-200px">Monthly Statistics</a></li>
             </ul>
         </div>
     </div>

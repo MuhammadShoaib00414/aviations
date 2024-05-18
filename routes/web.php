@@ -277,6 +277,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Modules','pages.apps.modules.index');
         //Organisation
         Route::view('/Organisation','pages.apps.organisation.organisation');
+        //Telephone-Directory
+        Route::view('/Telephone-Directory','pages.apps.telephone-directory.index');
         //User-Modules
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         //Department
