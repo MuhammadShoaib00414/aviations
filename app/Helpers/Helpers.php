@@ -3495,7 +3495,7 @@ if (!function_exists('decimalToTime')) {
                 ->whereNotNull('airline_id')
                 ->distinct()
                 ->get();
-            $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+            $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
             if (isset($airlines) && count($airlines) > 0) {
                 $row    =   0;

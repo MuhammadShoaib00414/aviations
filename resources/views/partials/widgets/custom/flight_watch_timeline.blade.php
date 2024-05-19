@@ -304,6 +304,9 @@
             jQuery('.custom_date_selector').on('click', function(e) {
                 e.preventDefault();
                 let selected_date = jQuery(this).attr('id');
+                var currentDate = new Date(selected_date);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 customMethod(selected_date)
                 my_method(selected_date)
             })
@@ -366,7 +369,7 @@
                     jQuery('#flightInformationTab-tab').click();
 
                     // jQuery('#flightInformationTab-tab').html('');  //update
-                    jQuery('.flighInfoHtmlContent').empty(); //update
+                    jQuery('.flighInfoHtmlContent').html(""); //update
                     jQuery('.flighInfoHtmlContent').html(response);
                     jQuery('.flighInfoHtmlContent').show();
                     jQuery('.flighInfoHtmlContent2').hide(); //create
