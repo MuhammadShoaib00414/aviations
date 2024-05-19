@@ -423,57 +423,140 @@ Route::get('getFlightPlaneFinder/{flight_id}', function ($flight_id) {
 Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getFlightData']);
 
 use App\Models\Admin\FlightSequences;
+use App\Models\Admin\Airport;
 Route::get('/flight_suquence_store',function(){
+        FlightSequence::truncate();
+        $parseDate  =   Carbon::parse("2024-05-18");
+        $startDate  =   $parseDate->startOfDay();
+        $endDate    =   $parseDate->copy()->endOfDay();
 
-        $totalRows = FlightSequences::where('airline_id', 12)
-            ->whereDate('flight_date', '=', '2024-3-20')
-            ->distinct('row')
-            ->count('row');
+        $airlines   = Flight::select('airline_id')
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                ->whereNotNull('airline_id')
+                ->distinct()
+                ->get();
+        $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
-        for ($i=1; $i <= $totalRows ; $i++) {
-            $row1 = FlightSequences::where('airline_id', 12)
-                ->whereDate('flight_date', '=', '2024-3-20')
-                ->where('row',$i)
-                ->orderBy('id','desc')
-                ->first();
-            // echo $i;
-            // echo "<br>";
-            if (!empty($row1)) {
-                $col    =   $row1->column;
-                $row    =   $row1->row;
-                for ($j = $i+1; $j <= $totalRows; $j++) {
-                    $row2 = FlightSequences::where('airline_id', 12)
-                        ->whereDate('flight_date', '=', '2024-3-20')
-                        ->where('row',$j)
-                        ->orderBy('id','ASC')
-                        ->first();
-                    // echo !empty($row2)?$row2->flight_info:'-';
-                    // echo "<br>";
-                    if (!empty($row2) && $row2->scheduled_departure_time > $row1->scheduled_arrival_time) {
-                    // dd($row2);
-                        ++$col;
-                        $row2->update([
-                            'row'       =>  $row,
-                            'column'    =>  $col,
-                        ]);
-                        $row1 = $row2;
-                        $paired_flight = FlightSequences::where('airline_id', 12)
-                            ->whereDate('flight_date', '=', '2024-3-20')
-                            ->where('paired_id',$row2->flight_id)
-                            ->first();
-                        if (!empty($paired_flight)) {
-                            $row1 = $paired_flight;
-                            ++$col;
-                            $paired_flight->update([
-                                'row'       =>  $row,
-                                'column'    =>  $col,
-                            ]);
+        if (isset($airlines) && count($airlines) > 0) {
+            $records    = [];
+            foreach ($airlines as  $airline) {
+                $row    =   0;
+                $col    =   1;
+                foreach ($h_airports as $key => $h_airport) {
+                    $flights = Flight::select(
+                            'id',
+                            'airline_id',
+                            'flight_day',
+                            'flight_datetime',
+                            'flight_info',
+                            'scheduled_departure_time',
+                            'scheduled_arrival_time',
+                            'departure_airport_id',
+                            'arrival_airport_id',
+                            'aircraft_id',
+                            'aircraft_type_id',
+                            'created_at'
+                        )
+                        ->where('airline_id', $airline->airline_id)
+                        ->where('status', 'Active')
+                        ->where(function ($query) use ($startDate, $endDate) {
+                            $query->whereBetween('flight_datetime', [$startDate, $endDate])
+                                  ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                        })
+                        ->where(function ($query) use ($h_airport) {
+                            $query->where('departure_airport_id', $h_airport)
+                                  ->orWhere('arrival_airport_id', $h_airport);
+                        })
+                        ->orderBy('scheduled_departure_time', 'ASC')
+                        ->orderBy('flight_info', 'ASC')
+                        ->get();
+
+                    $n          = count($flights);
+                    $p          = [];
+                    if (isset($flights) && count($flights) > 0) {
+                        foreach ($flights as $i => $flight) {
+                            if (array_key_exists($flight->id,$records)) {
+                                continue;
+                            }
+                            ++$row;
+                            $col            =   1;
+                            $flight->row    =   $row;
+                            $flight->col    =   $col;
+                            $p              =   $flight;
+                            $records[$flight->id]  = $flight;
+                            for ($j = $i+1; $j < $n; $j++) {
+
+                                if (
+                                    $p->arrival_airport_id === $flights[$j]->departure_airport_id
+                                    && $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                    && $p->departure_airport_id === $flights[$j]->arrival_airport_id
+                                    && $p->airline_id === $flights[$j]->airline_id
+                                    && !array_key_exists($flights[$j]->id,$records)
+                                ) {
+                                    
+                                    $records[$flights[$j]->id]  =   $flights[$j];
+                                    if ($p['col'] % 2 !== 0) {
+                                        $records[$flights[$j]->id]->paired_id = $p->id; // Set paired_id for the other flight
+                                    }
+
+                                    $flights[$j]->row   =   $row;
+                                    ++$col;
+                                    $flights[$j]->col   =   $col;
+                                    $p = $flights[$j];
+                                }
+                            }
                         }
                     }
+
                 }
             }
+
+            foreach ($records as $key => $flight) {
+                echo $flight['flight_info']."===".$flight->row."===".$flight->col;
+                echo "<br>";
+
+                $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
+                $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
+                if (!empty($existFs)) {
+                    $existFs->update([
+                        'paired_id'                     =>  $flight['paired_id']??null,
+                        'airline_id'                    =>  $flight['airline_id'],
+                        'flight_date'                   =>  $flight_date,
+                        'flight_day'                    =>  $flight['flight_day'],
+                        'flight_info'                   =>  $flight['flight_info'],
+                        'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                        'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                        'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                        'departure_airport_id'          =>  $flight['departure_airport_id'],
+                        'aircraft_type_id'              =>  $flight['aircraft_type_id'],
+                        'aircraft_id'                   =>  $flight['aircraft_id'],
+                        'row'                           =>  $flight['row'],
+                        'column'                        =>  $flight['col'],
+                    ]);
+                } else {
+
+                    FlightSequences::create([
+                        'flight_id'                     =>  $flight['id'],
+                        'paired_id'                     =>  $flight['paired_id']??null,
+                        'airline_id'                    =>  $flight['airline_id'],
+                        'flight_date'                   =>  $flight_date,
+                        'flight_day'                    =>  $flight['flight_day'],
+                        'flight_info'                   =>  $flight['flight_info'],
+                        'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                        'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                        'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                        'departure_airport_id'          =>  $flight['departure_airport_id'],
+                        'aircraft_type_id'              =>  $flight['aircraft_type_id'],
+                        'aircraft_id'                   =>  $flight['aircraft_id'],
+                        'row'                           =>  $flight['row'],
+                        'column'                        =>  $flight['col'],
+                    ]);
+                }
+            }
+
+            // flightSuquenceByAircraft("2024-05-18");
+            die();
         }
-        dd($totalRows);
 
         // $is_exist = App\Models\FlightSequence::where('flight_day','02')->first();
         // if(isset($is_exist)){
@@ -791,10 +874,58 @@ Route::get('set-flight-numbers',function(){
 });
 
 Route::get("spaces",function(){
-    $totalRows = FlightSequences::where('airline_id', 22)
-        ->whereDate('flight_date', '=', '2024-3-23')
-        ->distinct('row')
-        ->count('row');
+    $h_row = 1;
+    $rows_array = [];
+    $h_airports = App\Models\Admin\Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+    foreach ($h_airports as $key => $h_airport) {
+
+        $rows = FlightSequences::where('airline_id', 37)
+            ->whereDate('flight_date', '=', '2024-5-17')
+            ->where(function ($query) use ($h_airport) {
+                $query->where('departure_airport_id', $h_airport)
+                      ->orWhere('arrival_airport_id', $h_airport);
+            })
+        //     ->orderByRaw('FIELD(departure_airport_id, ' . implode(',', $h_airports) . ')')
+        //     ->orderByRaw('FIELD(arrival_airport_id, ' . implode(',', $h_airports) . ')')
+        //     ->orderBy('row','ASC')
+        //     ->get();
+        // dd($rows);
+
+            ->groupBy('row')
+            ->pluck('row')
+            ->toArray();
+        if (isset($rows) && count($rows) > 0) {
+            foreach ($rows as $key => $row_num) {
+                if (!in_array($row_num, $rows_array)) {
+                    $rows_array[]   =   $row_num;
+
+                    $r=  FlightSequences::where('airline_id', 37)
+                        ->whereDate('flight_date', '=', '2024-5-17')
+                        ->where(function ($query) use ($h_airport) {
+                            $query->where('departure_airport_id', $h_airport)
+                                  ->orWhere('arrival_airport_id', $h_airport);
+                        })
+                        ->where('row',$row_num)                    
+                        ->update(['row' => $h_row]);
+                        if ($r) {
+                            echo $row_num;
+                            echo "<br>";
+                        }
+                    echo $row_num."==".$h_row;
+                    echo "<br>";
+                    $h_row++;
+                
+                }
+                // if ($row_num != $h_row ) {
+                // }
+            }
+        }
+            // ->orderBy('row', 'ASC')
+            // ->orderBy('column', 'ASC')
+            // ->get();
+    }
+    die();
+    dd($flights);
     for ($i=1; $i <= $totalRows ; $i++) {
         $row1 = FlightSequences::where('airline_id', 22)
             ->whereDate('flight_date', '=', '2024-3-23')

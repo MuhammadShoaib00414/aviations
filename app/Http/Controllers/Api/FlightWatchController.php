@@ -1351,17 +1351,18 @@ class FlightWatchController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
-            $result = Flight::where('id',$request->flight_id)->update([
-                'cancellation_reason'       =>  $request->cancellation_reason,
-                'cancellation_received_at'  =>  $request->cancellation_received_at,
-                'sod_completed'             =>  $request->sod_completed,
-                'status'                    =>  'Cancelled',
-                'updated_by_id'             =>  $request->updated_by_id??0,
-            ]);
-            if ($result) {
+            $flight = Flight::select('flight_datetime')->where('id',$request->flight_id)->first();
+            if (!empty($flight)) {
+                $result = Flight::where('id',$request->flight_id)->update([
+                    'cancellation_reason'       =>  $request->cancellation_reason,
+                    'cancellation_received_at'  =>  $request->cancellation_received_at,
+                    'sod_completed'             =>  $request->sod_completed,
+                    'status'                    =>  'Cancelled',
+                    'updated_by_id'             =>  $request->updated_by_id??0,
+                ]);
                 FlightSequences::where('flight_id',$request->flight_id)->delete();
+                flightSequenceStore($flight->flight_datetime);
             }
-            flightSequenceStore($request->flight_datetime);
             $reply      =   1;
             $msg        =   "Flight cancel successfully";
         } catch (\Exception $e) {
@@ -1464,16 +1465,17 @@ class FlightWatchController extends Controller
         DB::beginTransaction();
         try {
             $flight = Flight::select('flight_datetime')->where('id',$request->flight_id)->first();
+            if (!empty($flight)) {
+                $result = Flight::where('id',$request->flight_id)->update([
+                    'removal_reason'            =>  $request->removal_reason,
+                    'status'                    =>  'Removed',
+                    'updated_by_id'             =>  $request->updated_by_id??0,
+                ]);
 
-            $result = Flight::where('id',$request->flight_id)->update([
-                'removal_reason'            =>  $request->removal_reason,
-                'status'                    =>  'Removed',
-                'updated_by_id'             =>  $request->updated_by_id??0,
-            ]);
+                FlightSequences::where('flight_id',$request->flight_id)->delete();
 
-            FlightSequences::where('flight_id',$request->flight_id)->delete();
-
-            flightSequenceStore($flight->flight_datetime);
+                flightSequenceStore($flight->flight_datetime);
+            }
             $reply      =   1;
             $msg        =   "Flight removed successfully";
         } catch (\Exception $e) {
@@ -1604,7 +1606,7 @@ class FlightWatchController extends Controller
             }
 
             $reply      =   1;
-            $msg        =   "Flights removed successfully";
+            $msg        =   "Flights restore successfully";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

@@ -2,12 +2,12 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
         <div class="width100">
             <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
-                <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectLiveAllCheckbox">Select All</label>
+                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox AutoCreated-selectAllCheckbox" flight-for="AutoCreated" type="checkbox" id="selectAutoCreatedAllCheckbox" aria-label="Select All">
+                <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectAutoCreatedAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-4">
-                <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="Live">Cancel selected flights</button>
-                <button type="button" class="blueBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Live">Remove selected flights</button>
+                <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="AutoCreated">Cancel selected flights</button>
+                <button type="button" class="blueBtn rounded fs-7 py-1 removeFlightMultiple" action-from="AutoCreated">Remove selected flights</button>
             </div>
 
         </div>
@@ -170,9 +170,6 @@
 
 @push('scripts')
 <script>
-    /*$(window).on('load', function() {
-        loadAutoCreatedlights();
-    });*/
 
     $(document).on('click','#autoCreatedFlightsTab',function(){
         loadAutoCreatedlights();

@@ -2,7 +2,7 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
         <div class="width100">
             <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
+                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Live-selectAllCheckbox" flight-for="Live" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
                 <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectLiveAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-4">
