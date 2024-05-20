@@ -3904,12 +3904,13 @@ if (!function_exists('decimalToTime')) {
                 }
                 if (count($records) > 0) {
                     foreach ($records as $flight) {
-                        // echo $flight->flight_info."===".$flight->row."===".$flight->col;
-                        //         echo "<br>";
                         $existFs = FlightSequences::where('id',$flight['id'])->first();
                         if (!empty($existFs)) {
+                        echo $flight->airline_id.'==='.$flight->flight_info."===".$flight->row."===".$flight->col;
+                                echo "<br>";
+                                
                             $existFs->update([
-                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                // 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
                                 'row'                           =>  $flight['row'],
                                 'column'                        =>  $flight['col'],
                                 'paired_id'                     =>  $flight['paired_id']?$flight['paired_id']:null,

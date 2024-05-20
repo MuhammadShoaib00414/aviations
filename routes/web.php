@@ -445,7 +445,7 @@ use App\Models\Admin\FlightSequences;
 use App\Models\Admin\Airport;
 Route::get('/flight_suquence_store',function(){
         FlightSequence::truncate();
-        $parseDate  =   Carbon::parse("2024-05-18");
+        $parseDate  =   Carbon::parse("2024-05-20");
         $startDate  =   $parseDate->startOfDay();
         $endDate    =   $parseDate->copy()->endOfDay();
 
@@ -573,7 +573,7 @@ Route::get('/flight_suquence_store',function(){
                 }
             }
 
-            flightSuquenceByAircraftNew("2024-05-18");
+            flightSuquenceByAircraftNew("2024-05-20");
             die();
         }
 
