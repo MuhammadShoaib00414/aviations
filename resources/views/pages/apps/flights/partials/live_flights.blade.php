@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-4 ps-1 mt-4">
                 <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="Live">Cancel selected flights</button>
-                <button type="button" class="blueBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Live">Remove selected flights</button>
+                <button type="button" class="editBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Live">Remove selected flights</button>
             </div>
         </div>
     </div>
@@ -206,9 +206,9 @@
             columns: [
                 { data: 'sel',class:'py-1', searchable: false, sortable: false },
                 { data: 'DT_RowIndex',class:'py-1', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',class:'py-1',searchable: false, sortable: false },
-                { data: 'flight',class:'py-1' },
-                { data: 'call_sign',class:'py-1' },
+                { data: 'actions',class:'py-1 text-start text-nowrap',searchable: false, sortable: false },
+                { data: 'flight',class:'py-1 text-start text-nowrap', },
+                { data: 'call_sign',class:'py-1 text-start text-nowrap', },
                 { data: 'staff_assigned',class:'py-1' },
                 { data: 'departure',class:'py-1' },
                 { data: 'arrival',class:'py-1' },

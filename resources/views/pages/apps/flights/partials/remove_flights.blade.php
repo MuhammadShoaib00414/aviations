@@ -202,9 +202,9 @@
             columns: [
                 { data: 'sel', searchable: false, sortable: false },
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',searchable: false, sortable: false },
-                { data: 'flight' },
-                { data: 'call_sign' },
+                { data: 'actions',searchable: false, sortable: false,class:'text-start text-nowrap' },
+                { data: 'flight',class:'text-start text-nowrap' },
+                { data: 'call_sign',class:'text-start text-nowrap' },
                 { data: 'staff_assigned' },
                 { data: 'departure' },
                 { data: 'arrival' },

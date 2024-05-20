@@ -512,8 +512,8 @@ Route::get('/flight_suquence_store',function(){
             }
 
             foreach ($records as $key => $flight) {
-                echo $flight['flight_info']."===".$flight->row."===".$flight->col;
-                echo "<br>";
+                // echo $flight['flight_info']."===".$flight->row."===".$flight->col;
+                // echo "<br>";
 
                 $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
                 $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
@@ -554,7 +554,7 @@ Route::get('/flight_suquence_store',function(){
                 }
             }
 
-            // flightSuquenceByAircraft("2024-05-18");
+            flightSuquenceByAircraftNew("2024-05-18");
             die();
         }
 
