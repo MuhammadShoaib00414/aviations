@@ -32,6 +32,18 @@
                     data-bs-toggle="tab" href="#VendorsTAb" aria-selected="false" role="tab" tabindex="-1">
                     Vendors/Suppliers</button>
             </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    data-bs-toggle="tab" href="#StaffTAb" aria-selected="false" role="tab" tabindex="-1">
+                    Staff</button>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    data-bs-toggle="tab" href="#AllTAb" aria-selected="false" role="tab" tabindex="-1">
+                    All</button>
+            </li>
         </ul>
     </div>
     <div class="row mt-2">
@@ -126,9 +138,9 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">IATA</th>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
                             <th class="text-center align-middle text-nowrap px-5">Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
@@ -141,7 +153,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -167,7 +179,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -193,7 +205,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -219,7 +231,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -245,7 +257,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -271,7 +283,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -297,7 +309,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -323,7 +335,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -349,7 +361,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -375,7 +387,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -401,7 +413,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -427,7 +439,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -453,7 +465,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -479,7 +491,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -505,7 +517,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -531,7 +543,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -557,7 +569,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -583,7 +595,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -609,7 +621,7 @@
                             <td>
                                 1
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Airbaltic
                             </td>
                             <td>
@@ -635,7 +647,7 @@
                             <td>
                                 2
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Finnair
                             </td>
                             <td>
@@ -661,7 +673,7 @@
                             <td>
                                 3
                             </td>
-                            <td>
+                            <td class="text-start">
                                 Iberia
                             </td>
                             <td>
@@ -687,7 +699,6 @@
                 </table>
             </div>
         </div>
-        <!-- ------------services tab----------- -->
         <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-lg-3 col-sm-6 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
@@ -700,9 +711,9 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">IATA</th>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">IATA</th>
                             <th class="text-center align-middle text-nowrap px-5">Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
@@ -868,7 +879,6 @@
                 </table>
             </div>
         </div>
-        <!-- ------------report tab----------- -->
         <div class="tab-pane fade tableStandard" id="VendorsTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-lg-3 col-sm-6 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
@@ -881,7 +891,51 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                            <th class="text-center align-middle text-nowrap px-5">Company Name</th>
+                            <th class="text-center align-middle text-nowrap px-5">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5">Loaction</th>
+                            <th class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                            <th class="text-center align-middle text-nowrap px-5">Email</th>
+                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                    </thead>
+
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade tableStandard" id="StaffTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="add-button  col-lg-3 col-sm-6 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                    data-bs-target="#addstaffNum" fdprocessedid="595jpq">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Staff Number
+                </button>
+            </div>
+            <div class="data-table table-responsive  ">
+                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                    <thead>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
+                            <th class="text-center align-middle text-nowrap px-5">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5">Loaction</th>
+                            <th class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th class="text-center align-middle text-nowrap px-5">Phone</th>
+                            <th class="text-center align-middle text-nowrap px-5">Email</th>
+                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                    </thead>
+
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade tableStandard" id="AllTAb" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="data-table table-responsive  ">
+                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                    <thead>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Loaction</th>
@@ -1039,6 +1093,65 @@
                                     class="input rounded" value="">
                             </div>
                         </div>
+                        <div class="col-sm-12 d-flex  mt-4">
+                            <label class="w-175px">Name</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex  mt-4">
+                            <label class="w-175px">Loaction</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex  mt-4">
+                            <label class="w-175px">Department</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex  mt-4">
+                            <label class="w-175px">Phone</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex  mt-4">
+                            <label class="w-175px">Email</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="submitButton w-100px">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="addstaffNum" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add Staff Number
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
                         <div class="col-sm-12 d-flex  mt-4">
                             <label class="w-175px">Name</label>
                             <div class="input-group">

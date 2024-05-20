@@ -268,7 +268,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::view('/Scm-report','pages.apps.occ.scm-report');
             //Monthly-Statics
             Route::view('/Monthly-Statics','pages.apps.occ.monthly-statics');
-            //SCM Report
+            //Pax-report
+            Route::view('/Pax-report','pages.apps.occ.pax-report');
+            //Pax-detail-report
+            Route::view('/Pax-detailed-report','pages.apps.occ.pax-detailed');
+            //Pax-report-detail
+            Route::view('/Pax-report-detail','pages.apps.occ.pax-report-detail');
+            //OPS-report
             Route::view('/OPS-report','pages.apps.occ.ops-report');
 
         //License-Approval
@@ -506,7 +512,7 @@ Route::get('/flight_suquence_store',function(){
                                     && $p->airline_id === $flights[$j]->airline_id
                                     && !array_key_exists($flights[$j]->id,$records)
                                 ) {
-                                    
+
                                     $records[$flights[$j]->id]  =   $flights[$j];
                                     if ($p['col'] % 2 !== 0) {
                                         $records[$flights[$j]->id]->paired_id = $p->id; // Set paired_id for the other flight
@@ -918,7 +924,7 @@ Route::get("spaces",function(){
                             $query->where('departure_airport_id', $h_airport)
                                   ->orWhere('arrival_airport_id', $h_airport);
                         })
-                        ->where('row',$row_num)                    
+                        ->where('row',$row_num)
                         ->update(['row' => $h_row]);
                         if ($r) {
                             echo $row_num;
@@ -927,7 +933,7 @@ Route::get("spaces",function(){
                     echo $row_num."==".$h_row;
                     echo "<br>";
                     $h_row++;
-                
+
                 }
                 // if ($row_num != $h_row ) {
                 // }
