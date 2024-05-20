@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-4 ps-1 mt-4">
                 <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="AutoCreated">Cancel selected flights</button>
-                <button type="button" class="blueBtn rounded fs-7 py-1 removeFlightMultiple" action-from="AutoCreated">Remove selected flights</button>
+                <button type="button" class="editBtn rounded fs-7 py-1 removeFlightMultiple" action-from="AutoCreated">Remove selected flights</button>
             </div>
 
         </div>
@@ -205,9 +205,9 @@
             columns: [
                 { data: 'sel', searchable: false, sortable: false },
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',searchable: false, sortable: false },
-                { data: 'flight' },
-                { data: 'call_sign' },
+                { data: 'actions',searchable: false, sortable: false ,class:'text-start text-nowrap'},
+                { data: 'flight',class:'text-start text-nowrap' },
+                { data: 'call_sign',class:'text-start text-nowrap' },
                 { data: 'staff_assigned' },
                 { data: 'departure' },
                 { data: 'arrival' },
@@ -215,12 +215,12 @@
                 { data: 'aircraft' },
                 { data: 'svc_type' },
                 { data: 'std',class: 'text-nowrap' },
-                { data: 'ptd',class: 'text-nowrap' },
+                // { data: 'ptd',class: 'text-nowrap' },
                 { data: 'etd',class: 'text-nowrap' },
                 { data: 'atd',class: 'text-nowrap' },
                 { data: 'abn',class: 'text-nowrap' },
                 { data: 'sta',class: 'text-nowrap' },
-                { data: 'pta',class: 'text-nowrap' },
+                // { data: 'pta',class: 'text-nowrap' },
                 { data: 'eta',class: 'text-nowrap' },
                 { data: 'tdn',class: 'text-nowrap' },
                 { data: 'ata',class: 'text-nowrap' },
@@ -229,8 +229,8 @@
                 { data: 'last_updated_user',class:'text-nowrap py-1' },
                 { data: 'last_updated_at',class:'text-nowrap py-1' },
                 { data: 'schedule',class:'text-nowrap py-1' },
-                // { data: 'created_by_user',class:'text-nowrap py-1' },
-                // { data: 'created_at',class:'text-nowrap py-1' },
+                { data: 'created_by_user',class:'text-nowrap py-1' },
+                { data: 'created_at',class:'text-nowrap py-1' },
             ]
         });
 

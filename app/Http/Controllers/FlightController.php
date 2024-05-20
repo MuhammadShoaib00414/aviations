@@ -65,14 +65,6 @@ class FlightController extends Controller
                           ->orWhereIn('arrival_airport_id', $h_airports);
                 });
 
-            // $from_date = date('Y-m-d').' 00:00:00';
-            // $to_date = date('Y-m-d').' 23:59:59';
-
-            // if (($request->has('from_date') && !empty($request->from_date)) && ($request->has('to_date') && !empty($request->to_date))) {
-            //     $from_date = $request->from_date.' 00:00:00';
-            //     $to_date = $request->to_date.' 23:59:59';
-            // }
-            // $query->whereBetween('flight_datetime', [$from_date, $to_date]);
             
             if ($request->flightsFor == 'Live') {
                 $query->where('status','Active');
@@ -140,19 +132,21 @@ class FlightController extends Controller
                     } else {
                         $actions    =   '<div class="btn-group btn-group-sx p-0" role="group">';
 
-                        $actions    .=  '<button type="button" class="py-1 greenBtn rounded-start editFlight" data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
+                        if ($row->status == "Removed" || $row->status == "Cancelled") {
+                            $actions .=     '<button type="button" class="blueBtn rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
+                        } else {
+
+                            $actions    .=  '<button type="button" class="py-1 greenBtn rounded-start editFlight" data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
+                        }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 deleteBtn rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {
                             $actions    .=  '<button type="button" class="py-1 removeFlight editBtn  rounded-end" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>';
                         }
 
-                        if ($row->status == "Removed" || $row->status == "Cancelled") {
-                            $actions .=     '<button type="button" class="blueBtn rounded-end restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
-                        }
 
                         $actions    .=    '</div>';
                     }

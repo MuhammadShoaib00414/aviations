@@ -962,7 +962,7 @@
                             } else {
                                 $("#cancelFlightModal").modal('hide');
                                 $("#cancel_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                toastr.success("", data.message, '');
                                 if (cancel_from == "Live") {
                                     loadLiveFlights();
                                 } else if(cancel_from == "Remove"){
