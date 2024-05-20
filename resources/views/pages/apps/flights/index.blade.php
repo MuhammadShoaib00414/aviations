@@ -54,7 +54,7 @@
                 <label class="w-50px me-1" for="from_date">From</label>
                 <div class="input-group">
                     <input  type="text" name="from_date" placeholder="YYYY-MM-DD" id="from_date" autocomplete="off"
-                        class="input rounded w-125px h-25px">
+                        class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
                 <label class="w-50px me-1" id="to_date">To</label>
                 <div class="input-group">
                     <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD" autocomplete="off"
-                        class="input rounded w-125px h-25px">
+                        class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
                 </div>
             </div>
 
@@ -510,25 +510,19 @@
                 });
             }
 
-            // $(document).on('click','.datetimepicker-view',function(){
-            //     var sl = $(this);
-            //     sl.css('display', 'none');
-            //     sl.addClass("active");
-            //     sl.parent().find('.datetimepicker-input').attr('type', 'text');
-            //     sl.parent().find('.datetimepicker-input').addClass("active");
-            //     sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
-            // });
-
             $(document).ready(function(){
                 $('.selectAllCheckbox').change(function(){
-                    $('.select-checkbox').prop('checked', $(this).prop('checked'));
+                    var flight_for = $(this).attr('flight-for');
+                    $('.'+flight_for+'-select-checkbox').prop('checked', $(this).prop('checked'));
                 });
 
-                $(document).change('.select-checkbox',function(){
-                    if($('.select-checkbox:checked').length == $('.select-checkbox').length){
-                        $('.selectAllCheckbox').prop('checked', true);
+                $(document).on('change', '.select-checkbox', function() {
+                    var flight_for = $(this).attr('flight-for');
+                    
+                    if ($('.' + flight_for + '-select-checkbox:checked').length === $('.' + flight_for + '-select-checkbox').length) {
+                        $("." + flight_for + "-selectAllCheckbox").prop('checked', true);
                     } else {
-                        $('.selectAllCheckbox').prop('checked', false);
+                        $("." + flight_for + "-selectAllCheckbox").prop('checked', false);
                     }
                 });
             });
@@ -647,14 +641,17 @@
                                 toastr.error("Error", data.message, '');
                             } else {
                                 $("#cancelMultipleFlightModal").modal('hide');
-                                $("#cancel_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("#cancel_multiple_flight_form")[0].reset();
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
                                     loadCancelFlights();
                                 } else if(action_from == "AutoCreated") {
                                     loadAutoCreatedlights();
+                                } else if(action_from == "Remove") {
+                                    loadRemoveFlights();
                                 }
                             }
                         },
@@ -707,12 +704,15 @@
                                 $("#removeMultipleFlightModal").modal('hide');
                                 $("#remove_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
                                     loadCancelFlights();
                                 } else if(action_from == "AutoCreated") {
                                     loadAutoCreatedlights();
+                                } else if(action_from == "Remove") {
+                                    loadRemoveFlights();
                                 }
                             }
                         },
@@ -729,7 +729,7 @@
                 $(document).on('click','.restoreFlightMultiple',function(){
                     var action_from = $(this).attr("action-from");
                     var checkedIds = []; // Array to store checked checkbox IDs
-                    $('.select-checkbox:checked').each(function(){
+                    $('.'+action_from+'-select-checkbox:checked').each(function(){
                         checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
                     });
 
@@ -749,7 +749,7 @@
                     var action_from             =   $("#restore_m_action_from").val()??"";
 
                     $.ajax({
-                        url: "{{route('flight-watch.remove_multiple_flights')}}",
+                        url: "{{route('flight-watch.restore_multiple_flights')}}",
                         method: 'POST',
                         data: {
                             'flight_ids': flight_ids,
@@ -762,6 +762,7 @@
                                 $("#restoreMultipleFlightModal").modal('hide');
                                 $("#restore_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
@@ -961,7 +962,7 @@
                             } else {
                                 $("#cancelFlightModal").modal('hide');
                                 $("#cancel_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                toastr.success("", data.message, '');
                                 if (cancel_from == "Live") {
                                     loadLiveFlights();
                                 } else if(cancel_from == "Remove"){

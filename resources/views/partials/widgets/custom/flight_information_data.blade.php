@@ -3699,8 +3699,7 @@
                 <button id="removeFlightBtn"
                     class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove
                     Flight</button>
-                <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal"
-                    class="submitButton-red w-150px mb-0 submitButton float-end me-0">Cancel
+                <button id="cancelFlightBtn" class="submitButton-red w-150px mb-0 submitButton float-end me-0">Cancel
                     Flight</button>
             </div>
         </div>
@@ -4948,7 +4947,7 @@
                 <button class="submitButton-yellow submitButton w-90px mx-0 mt-5 float-end">Reset</button>
             </div>
         </div>
-        <div class="row w-100 m-0 pt-3" id="cancel_flight_div">
+        {{-- <div class="row w-100 m-0 pt-3" id="cancel_flight_div">
             <div class="col-sm-5 ps-0">
                 <label class="pb-1 w-175px fw-semibold">Reason For Cancellation</label>
                 <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50"
@@ -4969,7 +4968,7 @@
                 <button class="submitButton-red w-150px mb-0 submitButton float-end">Cancel
                     Flight</button>
             </div>
-        </div>
+        </div> --}}
         <div class="row w-100 m-0 pt-3">
             <div class="col-sm-10 px-0">
                 <label class="pb-1 w-175px  fw-semibold">Reason For Removal</label>
@@ -5190,23 +5189,20 @@
             <form action="javascript:void(0)" id="cancel_flight_form" method="POST">
                 <div class="modal-body py-4">
                     <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
-                        {{-- <input type="text" name="flight_id" id="c_flight_id">
-                        <input type="text" name="flight_datetime" id="c_flight_datetime">
-                        <input type="text" name="cancel_from" id="cancel_from"> --}}
+                        <input type="hidden" name="flight_id" id="c_flight_id">
                         <div class="col-md-12 mb-2">
-                            <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation</label>
+                            <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
                             <input type="text"
                                 class="input rounded h-30px border border-dark fs-8 border-opacity-50"
                                 value="" name="cancellation_reason" id="cancellation_reason"
-                                placeholder="Reason for Cancellation">
+                                placeholder="Reason for Cancellation" required>
                         </div>
 
                         <div class="col-md-12 mb-2">
                             <label class="w-175px fw-semibold table-heading-conf mb-0">Cancellation Received
-                                At</label>
+                                At<span class="text-danger">*</span></label>
                             <input type="text" name="cancellation_received_at" id="cancellation_received_at"
-                                class="input rounded h-30px border border-dark fs-8 border-opacity-50"
-                                value="">
+                                class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
                         </div>
 
                         <div class="col-md-12 ">
@@ -5280,7 +5276,10 @@
                     next: 'fas fa-chevron-right'
                 }
             })
-
+            $(".cancellation_received_at").datetimepicker({
+                format:'Y-m-d H:i',
+                step:5,
+            });
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -5730,46 +5729,55 @@
                 $('#note_2').val('');
             });
             //Flight Notes End
+            $(document).on('click',"#cancelFlightBtn",function(){
+                var flight_id = $('#flight_id').val() ?? '';
+                $("#c_flight_id").val(flight_id)
+                $("#cancelFlightModal").modal("show");
+            })
 
-            $(document).on('click', '#cancelFlight', function() {
+            $('#cancel_flight_form').on('submit', function() {
                 var cancellation_reason = $('#cancellation_reason').val() ?? '';
                 var cancellation_received_at = $('#cancellation_received_at').val() ?? '';
                 var sod_completed = $('#sod_completed').prop('checked') ? 1 : '';;
                 var flight_id = $('#flight_id').val() ?? '';
-                var date = $('#input_date').val();
-                if (confirm('Are you sure you want to cancel flight?')) {
-                    $.ajax({
-                        url: "{{ route('flight-watch.cancel_flight') }}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime': date,
-                            'flight_id': flight_id,
-                            'cancellation_reason': cancellation_reason,
-                            'cancellation_received_at': cancellation_received_at,
-                            'sod_completed': sod_completed,
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                if (data.error_code == "error_exception") {
-                                    toastr.error("Error", data.message, MESSAGE_ERROR);
-                                } else {
-                                    $("#error_note_1").text(data.message);
-                                }
+                var date = $('.dateFilter').val();
+                $.ajax({
+                    url: "{{ route('flight-watch.cancel_flight') }}",
+                    method: 'POST',
+                    data: {
+                        // 'flight_datetime': date,
+                        'flight_id': flight_id,
+                        'cancellation_reason': cancellation_reason,
+                        'cancellation_received_at': cancellation_received_at,
+                        'sod_completed': sod_completed,
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            if (data.error_code == "error_exception") {
+                                toastr.error("Error", data.message, MESSAGE_ERROR);
                             } else {
-                                // $("#add_flight_no_form")[0].reset();
-                                customMethod(date)
-                                my_method(date)
-                                toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                                $("#error_note_1").text(data.message);
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr
-                                .responseJSON.message : "Failed to add Flight No ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        } else {
+                            $("#cancelFlightModal").modal("hide");
+                            $("#cancel_flight_form")[0].reset();
+                            jQuery('.flighInfoHtmlContent').html("");
+                            // jQuery('.flighInfoHtmlContent').empty();
+                            jQuery('.flighInfoHtmlContent2').show();
+                            $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+
+                            customMethod(date)
+                            my_method(date)
+                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
                         }
-                    });
-                }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                            xhr
+                            .responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });    
             });
 
             $(document).on('click',"#removeFlightBtn",function(){
@@ -5779,41 +5787,43 @@
             $('#removeFlight').on('click', function() {
                 var removal_reason = $('#removal_reason').val() ?? '';
                 var flight_id = $('#flight_id').val() ?? '';
-                var date = $('#input_date').val();
-                if (confirm('Are you sure you want to remove flight?')) {
-                    $.ajax({
-                        url: "{{ route('flight-watch.remove_flight') }}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime': date,
-                            'flight_id': flight_id,
-                            'removal_reason': removal_reason,
-                            'updated_by_id': "{{\Auth::user()->id??0}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                if (data.error_code == "error_exception") {
-                                    toastr.error("Error", data.message, MESSAGE_ERROR);
-                                } else {
-                                    $("#error_note_1").text(data.message);
-                                }
+                var date = $('.dateFilter').val();
+                $.ajax({
+                    url: "{{ route('flight-watch.remove_flight') }}",
+                    method: 'POST',
+                    data: {
+                        // 'flight_datetime': date,
+                        'flight_id': flight_id,
+                        'removal_reason': removal_reason,
+                        'updated_by_id': "{{\Auth::user()->id??0}}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            if (data.error_code == "error_exception") {
+                                toastr.error("Error", data.message, MESSAGE_ERROR);
                             } else {
-                                // $("#add_flight_no_form")[0].reset();
-                                $("#removeFlightModal").modal("hide");
-                                $('#removal_reason').val("");
-                                customMethod(date)
-                                my_method(date)
-                                toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                                $("#error_note_1").text(data.message);
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
-                                xhr
-                                .responseJSON.message : "Failed to add Flight No ";
-                            toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                        } else {
+                            // $("#add_flight_no_form")[0].reset();
+                            $("#removeFlightModal").modal("hide");
+                            jQuery('.flighInfoHtmlContent').empty();
+                            jQuery('.flighInfoHtmlContent2').show();
+                            $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+                            $("#removal_reason").val("");
+                            customMethod(date)
+                            my_method(date)
+                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
                         }
-                    });
-                }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                            xhr
+                            .responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+                
             });
             // $('#addRowBtn').click(function() {
 
@@ -5916,6 +5926,9 @@
                     data: formData,
                     success: function(data) {
                         toastr.success("", data.message, MESSAGE_SUCCESS);
+                        jQuery('.flighInfoHtmlContent').empty();
+                        jQuery('.flighInfoHtmlContent2').show();
+                        $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
                         // console.log(data);
                         customMethod(flight_datetime)
                         my_method(flight_datetime)
