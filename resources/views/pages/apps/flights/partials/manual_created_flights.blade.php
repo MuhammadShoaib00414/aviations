@@ -22,7 +22,7 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter ">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -98,7 +98,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle tableStandard mt-3">
+<div class="data-table table-responsive align-middle tableStandard mt-1">
     <table class="table dataTable align-middle" id="kt_table_manual_created_flights">
         <thead class="text-center">
             <tr class="align-middle">

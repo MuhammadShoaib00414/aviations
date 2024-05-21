@@ -16,7 +16,7 @@
         </ul>
 
     </div>
-            <div class="row  align-items-center mt-4">
+            <div class="row  align-items-center">
                 <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                     <label class="w-50px me-3">Airline</label>
                     <div class="input-group">
