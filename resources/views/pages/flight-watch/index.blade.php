@@ -32,6 +32,6 @@
                 }
             }
         });
-    </script>
+    </script>
     @endpush
 </x-fullscreen-layout>
