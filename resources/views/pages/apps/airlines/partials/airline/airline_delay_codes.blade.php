@@ -13,7 +13,7 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search Airline"/>
+            <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search "/>
         </div>
     </div>
     <div class="col-sm-3 mt-1 ">
@@ -63,7 +63,7 @@
                                 </select>
                             </div>
                         </section>
-    
+
                         <div class="d-flex justify-content-end">
                             <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
                             <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
@@ -73,7 +73,7 @@
             </div>
         </div>
     </div>
-     
+
 </div>
 <div class="delete-data fw-medium fs-5 mt-3 align-items-center dc-mob" style="
     /* display: inline-grid; */
@@ -216,7 +216,7 @@
 @push('scripts')
     <script>
         $('#delaycode').on('click', function () {
-           
+
             const TblCruddelecode = new Crud({
                 search: {
                     custom: true,

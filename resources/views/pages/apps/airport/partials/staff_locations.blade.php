@@ -15,7 +15,7 @@
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                class="input rounded py-2 w-250px ps-15" placeholder="Search ">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -88,7 +88,25 @@
         </div>
     </div>
 </div>
+<div class=" table-responsive">
+    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_stafflocations">
+        <thead>
+            <tr>
+        <th class="px-5 text-nowrap">No.</th>
+        <th class="px-5 text-nowrap">Name</th>
+        <th class="px-5 text-nowrap">IATA</th>
+        <th class="px-5 text-nowrap">ICAO</th>
+        <th class="px-5 text-nowrap">City</th>
 
+        <th class="px-5 text-nowrap">Country</th>
+        <th class="px-5 text-nowrap">Time-zone</th>
+        <th class="px-5 text-nowrap">Handling Airports</th>
+        <th class="px-5 text-nowrap">Email Forwarding</th>
+        <th class="no_export" class="px-5 text-nowrap">Actions</th>
+    </tr>
+    </thead>
+    <tbody></tbody>
+</table>
 
 <div class="modal fade" id="addStaffLocation" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -125,25 +143,7 @@
     </div>
 </div>
 
-<div class=" table-responsive">
-    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_stafflocations">
-        <thead>
-            <tr>
-        <th class="px-5 text-nowrap">No.</th>
-        <th class="px-5 text-nowrap">Name</th>
-        <th class="px-5 text-nowrap">IATA</th>
-        <th class="px-5 text-nowrap">ICAO</th>
-        <th class="px-5 text-nowrap">City</th>
 
-        <th class="px-5 text-nowrap">Country</th>
-        <th class="px-5 text-nowrap">Time-zone</th>
-        <th class="px-5 text-nowrap">Handling Airports</th>
-        <th class="px-5 text-nowrap">Email Forwarding</th>
-        <th class="no_export" class="px-5 text-nowrap">Actions</th>
-    </tr>
-    </thead>
-    <tbody></tbody>
-</table>
 </div>
 @push('scripts')
     <script>

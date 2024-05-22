@@ -715,7 +715,7 @@
             }
             var filterDAte  =   $('.dateFilter').val();
             var search      =   $('#search_flight').val().trim()??"";
-          
+
             var c_flight_id =   flight_id??"";
             var c_flight_id =   $("#c_flight_id").val()??"";
 

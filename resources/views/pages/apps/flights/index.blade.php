@@ -84,33 +84,33 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active" tabindex="-1">
+            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" tabindex="-1">
                 Live
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                 Cancelled
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                 Removed
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"  role="tab" aria-selected="false" id="manualCreatedFlightsTab"  href="#manualCreatedFlights" data-bs-toggle="tab" tabindex="-1">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"  role="tab" aria-selected="false" id="manualCreatedFlightsTab"  href="#manualCreatedFlights" data-bs-toggle="tab" tabindex="-1">
                 Manually Created
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
                 data-bs-toggle="tab" tabindex="-1">
                 Auto Created
             </a>

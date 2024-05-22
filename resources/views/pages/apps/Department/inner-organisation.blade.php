@@ -174,7 +174,7 @@
                 <li class="mt-5">
                     <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
                         <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                            FRA, John Albert
+                            John Albert | FRA
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -186,7 +186,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -198,7 +198,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -210,7 +210,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -222,7 +222,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -234,7 +234,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -247,7 +247,7 @@
                 <li class="mt-5">
                     <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
                         <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                            FRA, John Albert
+                            John Albert | FRA
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -259,7 +259,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -271,7 +271,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -283,7 +283,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -295,7 +295,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -308,7 +308,7 @@
                 <li class="mt-5">
                     <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
                         <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                            FRA, John Albert
+                            John Albert | FRA
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -320,7 +320,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -332,7 +332,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -344,7 +344,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -356,7 +356,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -368,7 +368,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -381,7 +381,7 @@
                 <li class="mt-5">
                     <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
                         <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                            FRA, John Albert
+                            John Albert | FRA
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -393,7 +393,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -405,7 +405,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -417,7 +417,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
@@ -429,7 +429,7 @@
                             <h4
                                 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
-                                    FRA, Henry William
+                                    Henry William | FRA
                                 </div>
                             <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
