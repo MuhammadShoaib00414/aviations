@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 
 class FlightSequences extends Command
 {
@@ -32,8 +33,9 @@ class FlightSequences extends Command
             return Command::FAILURE;
         }
 
-        if(function_exists('flightSequenceStore')) {
-            flightSequenceStore($dateArgument);
+        if(function_exists('flightSequenceStoreNew')) {
+            flightSequenceStoreNew($dateArgument);
+            Log::info("Update flight sequences : ".$dateArgument);
         }
         return Command::SUCCESS;
     }
