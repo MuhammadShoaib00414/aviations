@@ -453,12 +453,12 @@
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Punctuality</span>
+                            <span class="menu-title">OTP</span>
                             <span class="menu-arrow"></span>
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('By-station')}}">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>

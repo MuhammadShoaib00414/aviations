@@ -327,7 +327,7 @@
                     @include('pages.apps.flight-comms.partials.dsr_bottom')
                     {{-- DSR Eend --}}
 
-                    {{-- FHR Begin --}}                    
+                    {{-- FHR Begin --}}
                     @include('pages.apps.flight-comms.partials.fhr_bottom')
                     {{-- FHR End --}}
 

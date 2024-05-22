@@ -262,6 +262,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //OCC
             //Punctuality
             Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
+            Route::view('/By-station','pages.apps.occ.punctuality.by-station');
             //Uld Report
             Route::view('/Uld-report','pages.apps.occ.uld-report');
             //SCM Report

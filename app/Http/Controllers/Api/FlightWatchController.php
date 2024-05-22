@@ -252,7 +252,8 @@ class FlightWatchController extends Controller
                 'end_date'      => $end_datetime,
                 'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='#'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className'     => $className,
-                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item' onclick='openModal({$schedule->flight->id})'>
+                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='<div class=\"fs-8 pt-0\"><img src=" . asset('storage/airline_img/' . $airline_picture) . " class=\"w-60px mt-n1 mb-2\" /><br>{$airline->icao} | {$flight_info}<br>{$departureAirport}<img src=" . asset('assets/media/1.png') . " class=\"w-30px px-2\" />{$arrivalAirport}<br>ATD: 06:39 <br>ATA: 08:22  <br> {$aircraft_regisration} | {$aircraft_type_icao}</div>'>
+
                                     <div class='col-sm-12 flightStandard'>
                                         <span class='flight_number_box_left {$departure_class}'>$departureAirport</span>
                                         <span class='flight_number_box_center'>$flight_info<br/>
@@ -1015,22 +1016,22 @@ class FlightWatchController extends Controller
         $tdn = isset($request->tdn) ? Carbon::parse($request->tdn) : null;
         $eibt = isset($request->eibt) ? Carbon::parse($request->eibt) : null;
         if (
-            ($std !== null && $sta !== null && $std > $sta) || 
-            ($atd !== null && $ata !== null && $atd > $ata) || 
-            ($ata !== null && $ata > $flight_date_time) || 
-            ($atd !== null && $atd > $flight_date_time) || 
-            ($sta !== null && $sta > $flight_date_time) || 
-            ($std !== null && $std > $flight_date_time) || 
-            ($ptd !== null && $ptd > $flight_date_time) || 
-            ($etd !== null && $etd > $flight_date_time) || 
-            ($tsat !== null && $tsat > $flight_date_time) || 
-            ($tobt !== null && $tobt > $flight_date_time) || 
-            ($etot !== null && $etot > $flight_date_time) || 
-            ($ctot !== null && $ctot > $flight_date_time) || 
-            ($abn !== null && $abn > $flight_date_time) || 
-            ($pta !== null && $pta > $flight_date_time) || 
-            ($eta !== null && $eta > $flight_date_time) || 
-            ($tdn !== null && $tdn > $flight_date_time) || 
+            ($std !== null && $sta !== null && $std > $sta) ||
+            ($atd !== null && $ata !== null && $atd > $ata) ||
+            ($ata !== null && $ata > $flight_date_time) ||
+            ($atd !== null && $atd > $flight_date_time) ||
+            ($sta !== null && $sta > $flight_date_time) ||
+            ($std !== null && $std > $flight_date_time) ||
+            ($ptd !== null && $ptd > $flight_date_time) ||
+            ($etd !== null && $etd > $flight_date_time) ||
+            ($tsat !== null && $tsat > $flight_date_time) ||
+            ($tobt !== null && $tobt > $flight_date_time) ||
+            ($etot !== null && $etot > $flight_date_time) ||
+            ($ctot !== null && $ctot > $flight_date_time) ||
+            ($abn !== null && $abn > $flight_date_time) ||
+            ($pta !== null && $pta > $flight_date_time) ||
+            ($eta !== null && $eta > $flight_date_time) ||
+            ($tdn !== null && $tdn > $flight_date_time) ||
             ($eibt !== null && $eibt > $flight_date_time)
         )  {
             return response()->json(['message' => 'Wrong Date Select'], 500);
