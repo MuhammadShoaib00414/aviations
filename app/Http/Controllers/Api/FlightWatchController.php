@@ -230,15 +230,15 @@ class FlightWatchController extends Controller
             }elseif ($schedule->flight?->created_by_email == 6) {
                 $className = 'et_delayed'; // both delayed light_brown
             }elseif ($schedule->flight?->created_by_email == 7) {
-                $className = 'on_time_delayed'; // green - red
+                $className = 'on_time-delayed'; // green - red
             }elseif ($schedule->flight?->created_by_email == 8) {
-                $className = 'on_time_et_delayed'; // green - light_brown
+                $className = 'on_time-et_delayed'; // green - light_brown
             }elseif ($schedule->flight?->created_by_email == 9) {
-                $className = 'delayed_on_time'; // red - green
+                $className = 'delayed-on_time'; // red - green
             }elseif ($schedule->flight?->created_by_email == 10) {
-                $className = 'et_delayed_on_time'; // light_brown - green
-            }elseif ($schedule->flight?->created_by_email == 3) {
-                $className = 'edited'; // purple
+                $className = 'et_delayed-on_time'; // light_brown - green
+            }elseif ($schedule->flight?->status == 'Cancelled') {
+                $className = 'cancelled'; // light_brown - green
             }else {
                 $className = 'created_by_email';
             }
@@ -1012,22 +1012,22 @@ class FlightWatchController extends Controller
         $tdn = isset($request->tdn) ? Carbon::parse($request->tdn) : null;
         $eibt = isset($request->eibt) ? Carbon::parse($request->eibt) : null;
         if (
-            ($std !== null && $sta !== null && $std > $sta) || 
-            ($atd !== null && $ata !== null && $atd > $ata) || 
-            ($ata !== null && $ata > $flight_date_time) || 
-            ($atd !== null && $atd > $flight_date_time) || 
-            ($sta !== null && $sta > $flight_date_time) || 
-            ($std !== null && $std > $flight_date_time) || 
-            ($ptd !== null && $ptd > $flight_date_time) || 
-            ($etd !== null && $etd > $flight_date_time) || 
-            ($tsat !== null && $tsat > $flight_date_time) || 
-            ($tobt !== null && $tobt > $flight_date_time) || 
-            ($etot !== null && $etot > $flight_date_time) || 
-            ($ctot !== null && $ctot > $flight_date_time) || 
-            ($abn !== null && $abn > $flight_date_time) || 
-            ($pta !== null && $pta > $flight_date_time) || 
-            ($eta !== null && $eta > $flight_date_time) || 
-            ($tdn !== null && $tdn > $flight_date_time) || 
+            ($std !== null && $sta !== null && $std > $sta) ||
+            ($atd !== null && $ata !== null && $atd > $ata) ||
+            ($ata !== null && $ata > $flight_date_time) ||
+            ($atd !== null && $atd > $flight_date_time) ||
+            ($sta !== null && $sta > $flight_date_time) ||
+            ($std !== null && $std > $flight_date_time) ||
+            ($ptd !== null && $ptd > $flight_date_time) ||
+            ($etd !== null && $etd > $flight_date_time) ||
+            ($tsat !== null && $tsat > $flight_date_time) ||
+            ($tobt !== null && $tobt > $flight_date_time) ||
+            ($etot !== null && $etot > $flight_date_time) ||
+            ($ctot !== null && $ctot > $flight_date_time) ||
+            ($abn !== null && $abn > $flight_date_time) ||
+            ($pta !== null && $pta > $flight_date_time) ||
+            ($eta !== null && $eta > $flight_date_time) ||
+            ($tdn !== null && $tdn > $flight_date_time) ||
             ($eibt !== null && $eibt > $flight_date_time)
         )  {
             return response()->json(['message' => 'Wrong Date Select'], 500);
