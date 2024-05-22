@@ -3906,8 +3906,8 @@ if (!function_exists('decimalToTime')) {
                     foreach ($records as $flight) {
                         $existFs = FlightSequences::where('id',$flight['id'])->first();
                         if (!empty($existFs)) {
-                        echo $flight->airline_id.'==='.$flight->flight_info."===".$flight->row."===".$flight->col;
-                                echo "<br>";
+                        // echo $flight->airline_id.'==='.$flight->flight_info."===".$flight->row."===".$flight->col;
+                        //         echo "<br>";
                                 
                             $existFs->update([
                                 // 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
@@ -3918,7 +3918,7 @@ if (!function_exists('decimalToTime')) {
                         }
                     }
                 }
-                // spaces($date);
+                spaces($date);
             }
         }
     }
