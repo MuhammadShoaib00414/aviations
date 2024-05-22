@@ -185,11 +185,14 @@ class FlightWatchController extends Controller
             $departure_class        = '';
             $arrival_class          = '';
 
+            $HAFirstLetter  =   "";
             if ($schedule->departureAirport?->handling_airport === 1) {
                 $departure_class = 'handling_station';
+                $HAFirstLetter = $departureAirport;
             }
             if ($schedule->arrivalAirport?->handling_airport === 1) {
                 $arrival_class = 'handling_station';
+                $HAFirstLetter = $arrivalAirport;
             }
 
             $temp_airline = substr($flight_info, 0, 2);
@@ -243,7 +246,7 @@ class FlightWatchController extends Controller
                 $className = 'created_by_email';
             }
 
-            $sort_order = $schedule->row;
+            $sort_order = $HAFirstLetter.$schedule->row;
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
