@@ -22,14 +22,14 @@
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                 data-bs-toggle="tab" id="service_sla" href="#yearTab"
                 aria-selected="false" role="tab" tabindex="-1">
                 2023</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                 data-bs-toggle="tab" id="service_sla" href="#yearTab"
                 aria-selected="false" role="tab" tabindex="-1">
                 2023</button>

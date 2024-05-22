@@ -107,16 +107,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
-                            <span class="menu-bullet ms-8">
-								<span class="bullet bullet-dot"></span>
-							</span>
-                            <span class="menu-title">Airline Library</span>
-                        </a>
-                    </div>
-
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -207,7 +198,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Organisation')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -223,6 +214,14 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Telephone-Directory')}}" >
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Telephone Directory</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
@@ -231,7 +230,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -386,14 +385,14 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0"  href="{{ route('flight-watch') }}" target="_blank">
-                            <span class="menu-icon  {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
-								<span class="bullet bullet-dot"></span>
+                            <span class="menu-icon  ms-6 me-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
+								<span class="bullet bullet-dot "></span>
 							</span>
                             <span class="menu-title">Flight Watch</span>
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Monthly-Statics')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -409,7 +408,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('OPS-report')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -417,7 +416,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-report')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -425,7 +424,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-detailed-report')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -517,7 +516,7 @@
                 </div>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-envelope"></i>
                     </span>
@@ -525,7 +524,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-globe"></i>
                     </span>

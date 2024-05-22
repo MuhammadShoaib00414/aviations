@@ -22,7 +22,7 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -128,7 +128,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
-                </th> 
+                </th>
 
             </tr>
             <tr>
@@ -151,7 +151,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
                 </th>
-                <!-- 
+                <!--
                 <th nowrap="nowrap" class="px-13">F
                 </th>
                 <th nowrap="nowrap" class="px-13">C
@@ -186,7 +186,7 @@
             </tr>
         </thead>
         <tbody>
-     
+
         </tbody>
     </table>
 </div>
@@ -259,7 +259,7 @@
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
-            
+
             if (btn.is('.btn-filter-apply')) {
                 DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
             }

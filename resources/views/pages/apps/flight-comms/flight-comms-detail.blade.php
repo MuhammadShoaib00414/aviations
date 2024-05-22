@@ -28,63 +28,63 @@
             </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
                     role="tab">Chat</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false" role="tab"
                     tabindex="-1">TRC</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" role="tab"
                     tabindex="-1">CKIN</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
                     tabindex="-1">ARR</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab"
                     tabindex="-1">PIC</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
                     tabindex="-1">MVT</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
                     role="tab">LDM</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LIR') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
                     role="tab">LIR</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'LDS') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
                     role="tab">LDS</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'NOCTOC') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
                     role="tab">NOTOC</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'CPM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
                     role="tab" tabindex="-1">CPM</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
                     tabindex="-1" role="tab">PAL/CAL</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PSM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
                     tabindex="-1" role="tab">PSM</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'PTM') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
                     tabindex="-1" role="tab">PTM</a>
             </li>
-            <li class="nav-item px-1 mx-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'SOD') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false"
                     tabindex="-1" role="tab">SOD</a>
             </li>
@@ -198,48 +198,48 @@
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">
                         <div class="d-flex align-items-center mt-2">
                             <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                                         tabindex="-1">TRC</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">CHECK
                                         IN</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">SSR</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">ARR</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">PTS</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">DSR</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">FHR</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">STAFF</a>
                                 </li>
-                                <li class="nav-item-inner ps-1" role="presentation">
+                                <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
                                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                         tabindex="-1">OCC</a>
@@ -2009,8 +2009,7 @@
                         Catering
                     </h5>
 
-                    <button type="button" class="close w-40px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>

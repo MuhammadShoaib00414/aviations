@@ -19,8 +19,8 @@
                 From
             </div>
             <div class="input-group mt-2">
-                <input required="" type="date" name=""
-                    autocomplete="off" class="input rounded h-25px">
+                <input type="text" name=" " placeholder="YYYY-MM-DD" id=" " autocomplete="off"
+                    class="input rounded w-125px h-25px">
             </div>
         </div>
         <div class="col-lg-3 col-sm-6 d-flex">
@@ -28,8 +28,10 @@
                 To
             </div>
             <div class="input-group mt-2">
-                <input required="" type="date" name=""
-                    autocomplete="off" class="input rounded h-25px">
+                <div class="input-group">
+                    <input type="text" name=" " placeholder="YYYY-MM-DD" id=" " autocomplete="off"
+                        class="input rounded w-125px h-25px">
+                </div>
             </div>
         </div>
         <div class="col-lg-3 col-sm-6">
@@ -39,7 +41,8 @@
 </div>
 <div class="add-search row align-items-center mt-md-1">
     <div class="tab-content">
-        <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
+            aria-labelledby="flightsTab-tab">
             <div class="row">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -47,19 +50,23 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search ">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export Report
                         </button>
-                        <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                             </div>
@@ -75,14 +82,16 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 Filters
                             </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                id="kt-toolbar-filter">
                                 <div class="px-7 py-5">
                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
@@ -91,7 +100,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
@@ -99,8 +109,13 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
@@ -119,32 +134,32 @@
         <thead class="text-center">
             <tr class="align-middle">
 
-                <th rowspan="2">Date</th>
-                <th rowspan="2">Station</th>
-                <th rowspan="2">DEP FLT NO.</th>
+                <th rowspan="2" class="text-nowrap px-5">Date</th>
+                <th rowspan="2" class="text-nowrap px-5">Station</th>
+                <th rowspan="2" class="text-nowrap px-5">DEP FLT NO.</th>
 
 
-                <th rowspan="2">To</th>
-                <th rowspan="2">STD</th>
-                <th rowspan="2">ARR FLT NO.</th>
-                <th rowspan="2">From</th>
-                <th rowspan="2">STA</th>
-                <th rowspan="2">A/C Reg</th>
-                <th rowspan="2">A/C Type</th>
-                <th rowspan="2">ATA</th>
-                <th rowspan="2">ATD</th>
-                <th colspan="2" style="text-align: center;">DL Code</th>
-                <th colspan="6" style="text-align: center;">PAX</th>
-                <th rowspan="2">FHR</th>
+                <th rowspan="2" class="text-nowrap px-5">To</th>
+                <th rowspan="2" class="text-nowrap px-5">STD</th>
+                <th rowspan="2" class="text-nowrap px-5">ARR FLT NO.</th>
+                <th rowspan="2" class="text-nowrap px-5">From</th>
+                <th rowspan="2" class="text-nowrap px-5">STA</th>
+                <th rowspan="2" class="text-nowrap px-5">A/C Reg</th>
+                <th rowspan="2" class="text-nowrap px-5">A/C Type</th>
+                <th rowspan="2" class="text-nowrap px-5">ATA</th>
+                <th rowspan="2" class="text-nowrap px-5">ATD</th>
+                <th colspan="2" class="text-nowrap px-5">DL Code</th>
+                <th colspan="6" class="text-nowrap px-5">PAX</th>
+                <th rowspan="2" class="text-nowrap px-5">FHR</th>
             <tr>
-                <td>Code</td>
-                <td>Time</td>
-                <td>IN </td>
-                <td>INF</td>
-                <td>TRA</td>
-                <td>INF </td>
-                <td> OUT</td>
-                <td>INF</td>
+                <th class="px-5">Code</th>
+                <th class="px-5">Time</th>
+                <th class="px-5">IN </th>
+                <th class="px-5">INF</th>
+                <th class="px-5">TRA</th>
+                <th class="px-5">INF </th>
+                <th class="px-5"> OUT</th>
+                <th class="px-5">INF</th>
             </tr>
             </tr>
         </thead>
@@ -174,10 +189,30 @@
                 <td></td>
                 <td></td>
                 <td></td>
-                <td></td>
+                <td>
+                    <a href="{{url('/FHR-Report')}}">
+                        FHR
+                    </a>
+                </td>
 
             </tr>
 
         </tbody>
     </table>
 </div>
+@push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script>
+        jQuery(document).ready(function() {
+            // 'use strict';
+
+            jQuery('#from_date, #to_date').datetimepicker({
+                format: 'Y-m-d',
+                timepicker: true
+            });
+        });
+    </script>
+@endpush

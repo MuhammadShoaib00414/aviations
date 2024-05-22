@@ -7,21 +7,21 @@
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flights</button>
         </li>
-        <li class="nav-item-inner ps-1 px-0" role="presentation">
+        <li class="nav-item-inner" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="flightMessagesTab-tab" data-bs-toggle="tab" data-bs-target="#flightMessagesTab" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flight Messages</button>
         </li>
-        <li class="nav-item-inner ps-1 px-0" role="presentation">
+        <li class="nav-item-inner" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="flightInformationTab-tab" data-bs-toggle="tab" data-bs-target="#flightInformationTab" type="button"
                 role="tab" aria-controls="home" aria-selected="true"> Flight
                 Information</button>
         </li>
-        <li class="nav-item-inner ps-1 px-0" role="presentation">
+        <li class="nav-item-inner" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="mvtTab-tab" data-bs-toggle="tab" data-bs-target="#mvtTab" type="button" role="tab"
@@ -685,14 +685,15 @@
                 </li>
             </ul>
             <div class="tab-content mt-5">
-                <div class="tab-pane fade bg-color-white editable_div active show" id="depMVT" role="tabpanel">
-                    <div class="col-sm-12 padding-10 table-bordered">
+                <div class="tab-pane fade bg-color-white editable_div active show  " id="depMVT" role="tabpanel">
+                    <div class="border p-5">
                         <form method="POST" action="#" accept-charset="UTF-8" class="form-inline"
                             id="formMVTDeparture">
                             <input name="_token" type="hidden" value="RgOAzrqblkxIit23uBsnHDCmTVyCnvClYlPy3901">
-                            <div class="form-group width100">
+                            <div class="d-flex flex-column">
+                                <label><input type="checkbox">
+                                COR </label>
                                 <label class="margin-right-25" id="mvt_type">MVT</label>
-                                <label>COR </label>
                             </div>
                             <div class="form-group width100">
                                 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
@@ -715,337 +716,344 @@
                         <div class="tab-content mt-5">
                             <div class="tab-pane fade bg-color-white editable_div active show" id="adtab"
                                 role="tabpanel">
-                                <div class="col-sm-12 col-md-6 padding-10">
-                                    <div class="form-group d-flex">
-                                        <label id="mvt_flt_no">PC5036</label>
-                                        <label>/</label>
-                                        <label id="mvt_dep_date">18</label>
-                                        <label>.</label>
-                                        <div class="input-group ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded w-25">
-                                            <label class="user-label fs-8"id="mvt_dep_ap">HAM</label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group d-flex w-50" id="mvt_ad_container">
-                                        <div class="input-group w-50">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">AD</label>
-                                        </div>
-                                        <div class="input-group w-50 mx-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded ">
-                                            <label class="user-label fs-8">EA</label>
-                                        </div>
-                                        <div class="input-group w-50">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">SAW</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group d-flex">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">DL</label>
-                                        </div>
-                                        <div class="input-group mx-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">1</label>
-                                        </div>
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded me-5">
-                                            <label class="user-label fs-8">2</label>
-                                        </div>
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">3</label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group d-flex" id="mvt_pax_container">
-                                        <div class="input-group me-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">PX</label>
-                                        </div>
-                                        <div class="input-group mx-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">F</label>
-                                        </div>
-                                        <div class="input-group mx-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">C</label>
-                                        </div>
-                                        <div class="input-group mx-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">W</label>
-                                        </div>
-                                        <div class="input-group mx-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">Y</label>
-                                        </div>
-                                        <div class="input-group ms-3">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">INF</label>
-                                        </div>
-                                    </div>
-                                    <div class="form-group d-flex" id="mvt_baggage_container">
-
-                                        <div class="input-group ">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">C (Kgs)</label>
-                                        </div>
-                                        <div class="input-group ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">M (Kgs)</label>
-                                        </div>
-                                        <div class="input-group  mx-5 ">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">B</label>
-                                        </div>
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">T</label>
-                                        </div>
-                                        <div class="input-group ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">E (Kgs)</label>
-                                        </div>
-
-                                    </div>
-                                    <div class="form-group d-flex" id="mvt_fuel_container">
-                                        <div class="input-group w-50">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">FOB</label>
-                                        </div>
-                                        <div class="input-group w-50 mx-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">TOF (Kgs)</label>
-                                        </div>
-                                        <div class="d-flex">
-                                            <label class=" fs-8">EET</label>
-                                            <div class="input-group ms-4">
-                                                <input type="text"required="" name="text" autocomplete="off"
-                                                    class="input rounded flatpickr-input  kt_datepicker_8">
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-6 ">
+                                        <div class="form-group d-flex">
+                                            <label id="mvt_flt_no">PC5036</label>
+                                            <label>/</label>
+                                            <label id="mvt_dep_date">18</label>
+                                            <label>.</label>
+                                            <div class="input-group ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded w-25">
+                                                {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
                                             </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group d-flex" id="mvt_pic_container">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded ">
-                                            <label class="user-label fs-8">PIC</label>
+                                        <div class="form-group d-flex w-50" id="mvt_ad_container">
+                                            <div class="input-group mt-4 w-50">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">AD</label>
+                                            </div>
+                                            <div class="input-group mt-4 w-50 mx-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded ">
+                                                <label class="user-label fs-8">EA</label>
+                                            </div>
+                                            <div class="input-group mt-4 w-50">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">SAW</label>
+                                            </div>
                                         </div>
 
-                                    </div>
-                                    <div class="form-group ">
-                                        <div class="input-group">
-                                            <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                                class="input rounded"></textarea>
-                                            <label class="user-label fs-8">SI</label>
+                                        <div class="form-group d-flex">
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">DL</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">1</label>
+                                            </div>
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded me-5">
+                                                <label class="user-label fs-8">2</label>
+                                            </div>
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">3</label>
+                                            </div>
                                         </div>
+                                        <div class="form-group d-flex" id="mvt_pax_container">
+                                            <div class="input-group mt-4 me-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">PX</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">F</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">C</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">W</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">Y</label>
+                                            </div>
+                                            <div class="input-group mt-4 ms-3">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">INF</label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group d-flex" id="mvt_baggage_container">
 
+                                            <div class="input-group mt-4 ">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">C (Kgs)</label>
+                                            </div>
+                                            <div class="input-group mt-4 ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">M (Kgs)</label>
+                                            </div>
+                                            <div class="input-group mt-4  mx-5 ">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">B</label>
+                                            </div>
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">T</label>
+                                            </div>
+                                            <div class="input-group mt-4 ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">E (Kgs)</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group d-flex" id="mvt_fuel_container">
+                                            <div class="input-group mt-4 w-50">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">FOB</label>
+                                            </div>
+                                            <div class="input-group mt-4 w-50 mx-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">TOF (Kgs)</label>
+                                            </div>
+                                            <div class="d-flex">
+                                                <label class=" fs-8 mt-4">EET</label>
+                                                <div class="input-group mt-4 ms-4">
+                                                    <input type="text"required="" name="text" autocomplete="off"
+                                                        class="input rounded flatpickr-input  kt_datepicker_8">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group d-flex" id="mvt_pic_container">
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded ">
+                                                <label class="user-label fs-8">PIC</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group ">
+                                            <div class="input-group mt-4">
+                                                <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                                    class="input rounded"></textarea>
+                                                <label class="user-label fs-8">SI</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
+                                                value="7442">
+                                            <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary mt-4"
+                                                value="Send and Save Message">
+                                        </div>
                                     </div>
-                                    <div class="form-group">
-                                        <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
-                                            value="7442">
-                                        <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary"
-                                            value="Send and Save Message">
+                                    <div class="col-sm-12 col-md-6 ">
+                                        <h5>Departure Message</h5>
+                                        <p class="color-red">Required
+                                            fields: AC, Departure airport</p>
+                                        <textarea rows="10" class="input rounded">
+                                                    MVT
+                                                    PC996/26.TCRBI.FRA
+                                                    AD1509/1528 EA1755 SAW
+                                                    DL93/32/0006/0005
+                                                    EDL33/0008
+                                                    DLA32A///
+                                                    DLA33A///
+                                                    PX218
+                                                    SI LATE LOADING CREW - LACK OF LOADING BELT
+                                                    Source: fraltxh@dhs.avinetmail.net
+                                                    Received: 2024-01-26 16:47:28
+                                                    Updated: 2024-01-26 16:47:28</textarea>
                                     </div>
-                                </div>
-                                <div class="col-sm-12 col-md-6 padding-10">
-                                    <h5>Departure Message</h5>
-                                    <p class="color-red">Required
-                                        fields: AC, Departure airport</p>
-                                    <textarea rows="10" class="input rounded">
-                                                MVT
-                                                PC996/26.TCRBI.FRA
-                                                AD1509/1528 EA1755 SAW
-                                                DL93/32/0006/0005
-                                                EDL33/0008
-                                                DLA32A///
-                                                DLA33A///
-                                                PX218
-                                                SI LATE LOADING CREW - LACK OF LOADING BELT
-                                                Source: fraltxh@dhs.avinetmail.net
-                                                Received: 2024-01-26 16:47:28
-                                                Updated: 2024-01-26 16:47:28</textarea>
                                 </div>
                             </div>
 
                             <div class="tab-pane fade bg-color-white editable_div" id="edtab" role="tabpanel">
-                                <div class="col-sm-12 col-md-6 padding-10">
-                                    <div class="form-group d-flex">
-                                        <label id="mvt_flt_no">PC5036</label>
-                                        <label>/</label>
-                                        <label id="mvt_dep_date">18</label>
-                                        <label>.</label>
-                                        <div class="input-group ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded w-25">
-                                            <label class="user-label fs-8"id="mvt_dep_ap">HAM</label>
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-6 ">
+                                        <div class="form-group d-flex">
+                                            <label id="mvt_flt_no">PC5036</label>
+                                            <label>/</label>
+                                            <label id="mvt_dep_date">18</label>
+                                            <label>.</label>
+                                            <div class="input-group ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded w-25">
+                                                {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div class="form-group d-flex" id="mvt_ad_container">
-                                        <div class="input-group w-25">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded w-150px">
-                                            <label class="user-label fs-8">ED</label>
-                                        </div>
-                                        <div class="input-group w-25 ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded w-150px">
-                                            <label class="user-label fs-8">EA</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group d-flex">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">DL</label>
-                                        </div>
-                                        <div class="input-group mx-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">1</label>
-                                        </div>
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">2</label>
-                                        </div>
-                                        <div class="input-group ms-5">
-                                            <input required="" type="text" name="text" autocomplete="off"
-                                                class="input rounded">
-                                            <label class="user-label fs-8">3</label>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group ">
-                                        <div class="input-group">
-                                            <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                                class="input rounded"></textarea>
-                                            <label class="user-label fs-8">SI</label>
+                                        <div class="form-group d-flex" id="mvt_ad_container">
+                                            <div class="input-group mt-4 w-25">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded w-150px">
+                                                <label class="user-label fs-8">ED</label>
+                                            </div>
+                                            <div class="input-group mt-4 w-25 ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded w-150px">
+                                                <label class="user-label fs-8">EA</label>
+                                            </div>
                                         </div>
 
+                                        <div class="form-group d-flex">
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">DL</label>
+                                            </div>
+                                            <div class="input-group mt-4 mx-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">1</label>
+                                            </div>
+                                            <div class="input-group mt-4">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">2</label>
+                                            </div>
+                                            <div class="input-group mt-4 ms-5">
+                                                <input required="" type="text" name="text" autocomplete="off"
+                                                    class="input rounded">
+                                                <label class="user-label fs-8">3</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group ">
+                                            <div class="input-group mt-4">
+                                                <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                                    class="input rounded"></textarea>
+                                                <label class="user-label fs-8">SI</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="form-group">
+                                            <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
+                                                value="7442">
+                                            <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary mt-4"
+                                                value="Send and Save Message">
+                                        </div>
                                     </div>
-                                    <div class="form-group">
-                                        <input id="mvt_flight_id" name="mvt_flight_id" type="hidden"
-                                            value="7442">
-                                        <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary"
-                                            value="Send and Save Message">
+                                    <div class="col-sm-12 col-md-6 ">
+                                        <h5>Departure Message (Delay)</h5>
+                                        <p class="color-red">Required
+                                            fields: AC, Departure airport</p>
+                                        <textarea rows="10" class="input rounded">
+                                            MVT
+                                            PC996/26.TCRBI.FRA
+                                            AD1509/1528 EA1755 SAW
+                                            DL93/32/0006/0005
+                                            EDL33/0008
+                                            DLA32A///
+                                            DLA33A///
+                                            PX218
+                                            SI LATE LOADING CREW - LACK OF LOADING BELT
+                                            Source: fraltxh@dhs.avinetmail.net
+                                            Received: 2024-01-26 16:47:28
+                                            Updated: 2024-01-26 16:47:28</textarea>
+
                                     </div>
-                                </div>
-                                <div class="col-sm-12 col-md-6 padding-10">
-                                    <h5>Departure Message (Delay)</h5>
-                                    <p class="color-red">Required
-                                        fields: AC, Departure airport</p>
-                                    <textarea rows="10" class="input rounded">
-                                        MVT
-                                        PC996/26.TCRBI.FRA
-                                        AD1509/1528 EA1755 SAW
-                                        DL93/32/0006/0005
-                                        EDL33/0008
-                                        DLA32A///
-                                        DLA33A///
-                                        PX218
-                                        SI LATE LOADING CREW - LACK OF LOADING BELT
-                                        Source: fraltxh@dhs.avinetmail.net
-                                        Received: 2024-01-26 16:47:28
-                                        Updated: 2024-01-26 16:47:28</textarea>
 
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="tab-pane fade bg-color-white editable_div " id="arrMVT" role="tabpanel">
-                    <div class="col-sm-12 col-md-6 padding-10">
-                        <div class="form-group d-flex">
-                            <label id="mvt_flt_no">PC5036</label>
-                            <label>/</label>
-                            <label id="mvt_dep_date">18</label>
-                            <label>.</label>
-                            <div class="input-group ms-5">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded w-25">
-                                <label class="user-label fs-8"id="mvt_dep_ap">HAM</label>
+                <div class="tab-pane fade bg-color-white editable_div" id="arrMVT" role="tabpanel">
+                    <div class="row border p-5">
+                        <div class="col-sm-12 col-md-6 ">
+                            <div class="form-group d-flex">
+                                <label id="mvt_flt_no">PC5036</label>
+                                <label>/</label>
+                                <label id="mvt_dep_date">18</label>
+                                <label>.</label>
+                                <div class="input-group ms-5">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded w-25">
+                                    {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
+                                </div>
                             </div>
-                        </div>
-                        <div class="form-group d-flex w-50" id="mvt_ad_container">
-                            <label>AA</label>
-                            <div class="input-group ms-5">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded">
-                            </div>
-                            <div class="input-group mx-5">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded ">
-                            </div>
-                        </div>
-
-                        <div class="form-group d-flex">
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded">
-                                <label class="user-label fs-8">RIF</label>
-                            </div>
-                        </div>
-                        <div class="form-group " id="mvt_pic_container">
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded w-25">
-                                <label class="user-label fs-8">PIC</label>
-                            </div>
-                        </div>
-                        <div class="form-group ">
-                            <div class="input-group">
-                                <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
-                                    class="input rounded"></textarea>
-                                <label class="user-label fs-8">SI</label>
+                            <div class="form-group d-flex w-50" id="mvt_ad_container">
+                                <label class="mt-4">AA</label>
+                                <div class="input-group mt-4 ms-5">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded">
+                                </div>
+                                <div class="input-group mt-4 mx-5">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded ">
+                                </div>
                             </div>
 
+                            <div class="form-group d-flex">
+                                <div class="input-group mt-4">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded">
+                                    <label class="user-label fs-8">RIF</label>
+                                </div>
+                            </div>
+                            <div class="form-group " id="mvt_pic_container">
+                                <div class="input-group mt-4">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded w-25">
+                                    <label class="user-label fs-8">PIC</label>
+                                </div>
+                            </div>
+                            <div class="form-group ">
+                                <div class="input-group mt-4">
+                                    <textarea type="text" name="text" rows="4" id="mvt_si" name="mvt_si" cols="50"
+                                        class="input rounded"></textarea>
+                                    <label class="user-label fs-8">SI</label>
+                                </div>
+
+                            </div>
+                            <div class="form-group">
+                                <input id="mvt_flight_id" name="mvt_flight_id" type="hidden" value="7442">
+                                <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary mt-4"
+                                    value="Send and Save Message">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <input id="mvt_flight_id" name="mvt_flight_id" type="hidden" value="7442">
-                            <input type="submit" id="mvt-send-departure" class="btn-sm btn btn-primary"
-                                value="Send and Save Message">
+                        <div class="col-sm-12 col-md-6 ">
+                            <h5>Arrival Message</h5>
+                            <p class="color-red">Required
+                                fields: AC, Arrival airport</p>
+                            <textarea rows="10" class="input rounded">
+                                MVT PC996/26.TCRBI.FRA
+                                AD1509/1528 EA1755 SAW
+                                DL93/32/0006/0005
+                                EDL33/0008
+                                DLA32A///
+                                DLA33A///
+                                PX218
+                                SI LATE LOADING CREW - LACK OF LOADING BELT
+                                Source: fraltxh@dhs.avinetmail.net
+                                Received: 2024-01-26 16:47:28
+                                Updated: 2024-01-26 16:47:28</textarea>
                         </div>
-                    </div>
-                    <div class="col-sm-12 col-md-6 padding-10">
-                        <h5>Arrival Message</h5>
-                        <p class="color-red">Required
-                            fields: AC, Arrival airport</p>
-                        <textarea rows="10" class="input rounded">
-                            MVT PC996/26.TCRBI.FRA
-                            AD1509/1528 EA1755 SAW
-                            DL93/32/0006/0005
-                            EDL33/0008
-                            DLA32A///
-                            DLA33A///
-                            PX218
-                            SI LATE LOADING CREW - LACK OF LOADING BELT
-                            Source: fraltxh@dhs.avinetmail.net
-                            Received: 2024-01-26 16:47:28
-                            Updated: 2024-01-26 16:47:28</textarea>
                     </div>
                 </div>
             </div>

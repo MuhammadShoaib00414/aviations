@@ -4,52 +4,97 @@
     @section('title')
         Airlines Details
     @endsection
+    <style>
+        .steps [aria-current] {
+            display: flex;
+        }
+    </style>
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" aria-current="page">Airlines</a></li>
+                @php
+                    $id = request('id');
+
+                    $GLOBALS['airline'] = $airlines->where('id', $id)->first();
+
+                    $airlineName = $GLOBALS['airline']->name;
+                @endphp
+
+
+                @if ($airlineName)
+                    <li><a href="#">{{ $airlineName }}</a></li>
+                @endif
+            </ul>
+        </div>
+    </div>
     <div class="card">
         <div class="card-body">
             <div class="main">
-                <div class="row">
-                    <div class="col-md-1">
+                <div class="row justify-content-between">
+                    <div class="col-lg-2 col-sm-6">
                         @php
 
                             $id = request('id');
 
                             $GLOBALS['airline'] = $airlines->where('id', $id)->first();
 
-                            $imagePath = $GLOBALS['airline'] ? asset('storage/airline_img/' . $GLOBALS['airline']->picture) : null;
+                            $imagePath = $GLOBALS['airline']
+                                ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
+                                : null;
                         @endphp
 
 
                         @if ($imagePath)
-                            <img class="logo-img w-125px" src="{{ $imagePath }}"
-                                alt="">
+                            <img class="logo-img w-125px" src="{{ $imagePath }}" alt="">
                         @endif
                     </div>
-                    <div class="col-md-10 d-flex justify-content-center">
-                        <table class="general-table-desk2 border border-0">
-                            <tbody>
-                                <tr class=" border border-0 h-25px">
-                                    <td class=" border border-0 h-25px"><label class="text-center darkbluebg text-white w-100px ms-2 py-2 mb-0">ICAO</label>
-                                    </td>
-                                    <td class=" border border-0 h-25px"><label class="text-center darkbluebg text-white w-100px ms-2 py-2 mb-0">IATA</label>
-                                    </td>
-                                    <td class=" border border-0 h-25px"><label class="text-center darkbluebg text-white w-100px ms-2 py-2 mb-0">Callsign</label>
-                                    </td>
-                                </tr>
-                                <tr class=" border border-0 h-25px">
-                                    <td class=" border border-0 h-25px"><input type="text" class="input-field text-center bg-light py-1 w-100px ms-2 mt-n2"
-                                            value="{{ $airline_code->icao }}"></td>
-                                    <td class=" border border-0 h-25px"><input type="text" class="input-field text-center bg-light py-1 w-100px ms-2 mt-n2"
-                                            value="{{ $airline_code->iata }}"></td>
-                                    <td class=" border border-0 h-25px" ><input type="text" class="input-field text-center bg-light py-1 w-100px ms-2 mt-n2"
-                                            value="{{ $airline_code->callsign }}"></td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-
+                    <div class="col-lg-6 col-sm-12">
+                        <div class="row">
+                            <div class="col">
+                                <label
+                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">ICAO</label>
+                            </div>
+                            <div class="col">
+                                <label
+                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">IATA</label>
+                            </div>
+                            <div class="col">
+                                <label
+                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">IATA Form</label>
+                            </div>
+                            <div class="col">
+                                <label
+                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">Callsign</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col">
+                                <input type="text"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    value="{{ $airline_code->icao }}">
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    value="{{ $airline_code->iata }}">
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    value="123">
+                            </div>
+                            <div class="col">
+                                <input type="text"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    value="{{ $airline_code->callsign }}">
+                            </div>
+                        </div>
                     </div>
-                    <div class="col-md-1">
-                        <a  href="http://aviation.test/airline_setting/" class="btn darkbluebg text-white rounded setting py-1 px-3 mt-5 d-flex float-end" ><svg
+                    <div class="col-lg-2 col-sm-6">
+                        <a href="{{ url('/airline_setting') }}"
+                            class="btn darkbluebg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -61,50 +106,60 @@
                     </div>
                 </div>
 
-                <div class="navigation mt-5 border-bottom-0" >
+                <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
                         <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#tabgeneral" aria-selected="false"
-                                role="tab" tabindex="-1">General</a>
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                                data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
+                                tabindex="-1">General</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                                data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                 role="tab">SLA</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
                                 tabindex="-1">FHR</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tablicapproval" aria-selected="false"
-                                role="tab" tabindex="-1">
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" href="#tablicapproval" aria-selected="false" role="tab"
+                                tabindex="-1">
                                 Licenses Approvals
                             </a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#appstaff" aria-selected="false"
-                                role="tab" tabindex="-1">Approved Staff</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
+                                tabindex="-1">Approved Staff</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="aircraft" href="#tabaircraft"
-                                aria-selected="false" role="tab">Aircraft</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
+                                role="tab">Aircraft</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="delcode" href="#tabdc"
-                                aria-selected="false" tabindex="-1" role="tab">Delay Codes</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
+                                tabindex="-1" role="tab">Delay Codes</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="flnum" href="#tabflightno"
-                                aria-selected="false" tabindex="-1" role="tab">Flight Numbers</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
+                                tabindex="-1" role="tab">Flight Numbers</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#tabschedule" aria-selected="false"
-                                tabindex="-1" role="tab">Schedule</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
+                                role="tab">Schedule</a>
                         </li>
-                        <li class="nav-item-inner ms-1" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab" data-bs-toggle="tab" href="#tablibrary" aria-selected="false"
-                                tabindex="-1" role="tab">Library</a>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
+                                data-bs-toggle="tab" href="#tablibrary" aria-selected="false" tabindex="-1"
+                                role="tab">Library</a>
                         </li>
                     </ul>
 
@@ -378,17 +433,20 @@
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_general')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="tab-pane fade airlineDetailsTable" id="tabsla" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_sla')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="tab-pane fade airlineDetailsTable" id="tabfhr" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_fhr')
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tablicapproval" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_approval')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_approved_staff')
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tabflightno" role="tabpanel"
@@ -399,14 +457,16 @@
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_aircraft')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="tab-pane fade airlineDetailsTable" id="tabdc" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_delaycodes')
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tabschedule" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_schedule')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="tablibrary" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="tab-pane fade airlineDetailsTable" id="tablibrary" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_library')
                         </div>
                     </div>
@@ -414,21 +474,20 @@
             </div>
         </div>
     </div>
-@push('scripts')
-<script>
-    // Function to activate the tab if #libraryTab is present in the URL
-    function activateTabBasedOnURL() {
-        if (window.location.hash === '#libraryTab') {
-            $('.nav-link.libraryTab').tab('show');
-        }
-    }
+    @push('scripts')
+        <script>
+            // Function to activate the tab if #libraryTab is present in the URL
+            function activateTabBasedOnURL() {
+                if (window.location.hash === '#libraryTab') {
+                    $('.nav-link.libraryTab').tab('show');
+                }
+            }
 
-    // Call the function on page load
-    $(document).ready(function() {
+            // Call the function on page load
+            $(document).ready(function() {
 
-        activateTabBasedOnURL();
-    });
-</script>
-
-@endpush
+                activateTabBasedOnURL();
+            });
+        </script>
+    @endpush
 </x-default-layout>
