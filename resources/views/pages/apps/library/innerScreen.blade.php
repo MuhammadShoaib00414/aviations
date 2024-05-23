@@ -45,7 +45,7 @@
                             <div class="row mb-2 mt-4">
                                 <div class="col ms-0 searchCol">
                                     <div class="d-flex align-items-center position-relative my-1">
-                                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -157,7 +157,7 @@
                             <div class="row mb-2 mt-4">
                                 <div class="col ms-0 searchCol">
                                     <div class="d-flex align-items-center position-relative my-1">
-                                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -285,10 +285,10 @@ const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
     ],
     columnDefs: [
         { targets: [0], width: "5%" },
-      
+
     ],
     order: [[1, 'asc']],
-    rawColumns: [0], 
+    rawColumns: [0],
 });
 const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
     processing: true,
@@ -302,19 +302,19 @@ const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTab
         { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
         { data: 'users.name', name: 'users.name', class: 'text-nowrap' },
         { data: 'station', name: 'station', class: 'text-nowrap' },
-      
+
         { data: 'viewed_at', name: 'viewed_at', class: 'text-nowrap' },
         { data: 'signed_at', name: 'signed_at', class: 'text-nowrap' },
     ],
     columnDefs: [
         { targets: [0], width: "5%" },
         { targets: [1], width: "5%" },
-     
+
     ],
     order: [[1, 'asc']],
-    rawColumns: [0], 
+    rawColumns: [0],
 });
-</script>   
+</script>
 @endpush
 
 </x-default-layout>

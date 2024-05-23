@@ -23,8 +23,8 @@
 
     <div class="row  align-items-center">
         <form action="javascript:void(0)" id="searchForm" class="d-flex">
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center mt-4">
-                <label class="w-50px me-1" for="airline_id">Airline</label>
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                <label class="w-60px me-1" for="airline_id">Airline</label>
                 <div class="input-group">
                     <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
                         <option value=""></option>
@@ -39,7 +39,7 @@
             </div>
 
             <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-1" for="airport_id">Airport</label>
+                <label class="w-60px me-1" for="airport_id">Airport</label>
                 <div class="input-group">
                     <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport_id" name="airport_id">
                         <option value=""></option>
@@ -518,7 +518,7 @@
 
                 $(document).on('change', '.select-checkbox', function() {
                     var flight_for = $(this).attr('flight-for');
-                    
+
                     if ($('.' + flight_for + '-select-checkbox:checked').length === $('.' + flight_for + '-select-checkbox').length) {
                         $("." + flight_for + "-selectAllCheckbox").prop('checked', true);
                     } else {

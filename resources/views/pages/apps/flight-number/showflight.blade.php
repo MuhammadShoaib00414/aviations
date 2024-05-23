@@ -2,15 +2,15 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-    
-    @endsection
+
+        @endsection
 
     <button class="submitButton w-150px">Delete Flight Number</button>
 <h2 class="mt-2">Found: 5</h2>
     <div class="row exportBtnsRow">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
@@ -232,25 +232,25 @@
                     <td nowrap="nowrap">
                         <div>STA: 01/Apr/23 12:55</div>
                         <div>PTA: 01/Apr/23 12:55</div>
-                        
+
                     </td>
                     <td nowrap="nowrap">
                         <div>STA: 01/Apr/23 15:00</div>
                         <div>PTA: 01/Apr/23 15:00</div>
-                        
+
                     </td>
                     <td >
-                        
-                    </td>
+
+                                            </td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td></td>
+                                            <td></td>
 
                 </tr>
-                <tr>
+                                        <tr>
                     <td>484
                     </td>
                     <td nowrap="nowrap">4Y-404</td>
@@ -260,31 +260,31 @@
                     <td nowrap="nowrap">
                         <div>STA: 01/Apr/23 12:55</div>
                         <div>PTA: 01/Apr/23 12:55</div>
-                        
+
                     </td>
                     <td nowrap="nowrap">
-                        
+
                         <div>PTA: 01/Apr/23 15:00</div>
                         <div>ETA: 01/Apr/23 15:05</div>
                         <div>TDN: 01/Apr/23 15:00</div>
-                        <div>ATA: 01/Apr/23 15:06</div>
+                        <                        div>ATA: 01/Apr/23 15:06</div>
                     </td>
-                    <td >
+                                            <td >
                         <div class="d-flex">
-                            
+
                             <span class="py-1 w-50px label bg-color-blue">MVT A </span>
-                                    
+
                         </div>
                     </td>
                     <td></td>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td></td>
+                                                <td></td>
                     <td></td>
 
                 </tr>
-            </tbody>
+            </                                    tbody>
         </table>
     </div>
 

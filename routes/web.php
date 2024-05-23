@@ -262,6 +262,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //OCC
             //Punctuality
             Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
+            Route::view('/By-station','pages.apps.occ.punctuality.by-station');
             //Uld Report
             Route::view('/Uld-report','pages.apps.occ.uld-report');
             //SCM Report
@@ -274,6 +275,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::view('/Pax-detailed-report','pages.apps.occ.pax-detailed');
             //Pax-report-detail
             Route::view('/Pax-report-detail','pages.apps.occ.pax-report-detail');
+            //Pax-transfer-detail
+            Route::view('/Pax-transfer-report','pages.apps.occ.pax-transfer-report');
+            //PTS-report
+            Route::view('/PTS-report','pages.apps.occ.pts-report');
             //OPS-report
             Route::view('/OPS-report','pages.apps.occ.ops-report');
 
