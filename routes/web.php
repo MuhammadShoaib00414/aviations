@@ -348,7 +348,9 @@ Route::get('/ldm-testing', function() {
 });
 
 Route::get('/update-sequence/{date}', function ($date) {
-    dd(flightSequenceStore($date));
+    FlightSequence::truncate();
+    flightSequenceStoreNew($date);
+    return "Done";
 });
 
 Route::get('/update-flight-numbers', function () {
@@ -449,115 +451,9 @@ Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getF
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\Airport;
 Route::get('/flight_suquence_store',function(){
-    $date   =   "2024-05-21";
-    FlightSequence::truncate();
-    $parseDate  =   Carbon::parse($date);
-    $startDate  =   $parseDate->startOfDay();
-    $endDate    =   $parseDate->copy()->endOfDay();
-
-    $airlines = Flight::select('airline_id')
-        ->whereBetween('flight_datetime', [$startDate, $endDate])
-        ->whereNotNull('airline_id')
-        ->distinct()
-        ->pluck('airline_id');
-
-    $handlingAirports = Airport::where('handling_airport', 1)
-        ->orderBy('iata_code', 'ASC')
-        ->pluck('id');
-
-    if ($airlines->isNotEmpty()) {
-        $records = [];
-
-        foreach ($airlines as $airlineId) {
-            foreach ($handlingAirports as $airportId) {
-                $flights = Flight::select([
-                        'id', 'airline_id', 'flight_day', 'flight_datetime', 'flight_info',
-                        'scheduled_departure_time', 'scheduled_arrival_time', 'departure_airport_id',
-                        'arrival_airport_id', 'aircraft_id', 'aircraft_type_id', 'created_at'
-                    ])
-                    ->where('airline_id', $airlineId)
-                    ->where('status', 'Active')
-                    ->where(function ($query) use ($startDate, $endDate) {
-                        $query->whereBetween('flight_datetime', [$startDate, $endDate])
-                              ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
-                    })
-                    ->where(function ($query) use ($airportId) {
-                        $query->where('departure_airport_id', $airportId)
-                              ->orWhere('arrival_airport_id', $airportId);
-                    })
-                    ->orderBy('scheduled_departure_time', 'ASC')
-                    ->orderBy('flight_info', 'ASC')
-                    ->get();
-
-                $row = 0;
-                foreach ($flights as $i => $flight) {
-                    if (!isset($records[$flight->id])) {
-                        $row++;
-                        $col = 1;
-                        $records[$flight->id] = [
-                            'flight' => $flight,
-                            'row' => $row,
-                            'col' => $col,
-                            'paired_id' => null,
-                        ];
-                    }
-
-                    $p = $records[$flight->id]['flight'];
-                    for ($j = $i + 1; $j < count($flights); $j++) {
-                        $nextFlight = $flights[$j];
-
-                        if (isset($records[$nextFlight->id])) {
-                            continue;
-                        }
-
-                        if ($p->arrival_airport_id === $nextFlight->departure_airport_id &&
-                            $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time &&
-                            $p->departure_airport_id === $nextFlight->arrival_airport_id &&
-                            $p->airline_id === $nextFlight->airline_id) {
-
-                            $col++;
-                            $records[$nextFlight->id] = [
-                                'flight' => $nextFlight,
-                                'row' => $row,
-                                'col' => $col,
-                                'paired_id' => $flight->id,
-                            ];
-                            break; // Pair found, no need to continue inner loop
-                        }
-                    }
-                }
-            }
-        }
-
-        foreach ($records as $record) {
-            $flight = $record['flight'];
-            $flightDate = Carbon::parse($flight->scheduled_departure_time)->format('Y-m-d');
-            $flightSequenceData = [
-                'paired_id' => $record['paired_id'],
-                'airline_id' => $flight->airline_id,
-                'flight_date' => $flightDate,
-                'flight_day' => $flight->flight_day,
-                'flight_info' => $flight->flight_info,
-                'scheduled_departure_time' => $flight->scheduled_departure_time,
-                'scheduled_arrival_time' => $flight->scheduled_arrival_time,
-                'arrival_airport_id' => $flight->arrival_airport_id,
-                'departure_airport_id' => $flight->departure_airport_id,
-                'aircraft_type_id' => $flight->aircraft_type_id,
-                'aircraft_id' => $flight->aircraft_id,
-                'row' => $record['row'],
-                'column' => $record['col'],
-            ];
-
-            $existingFlightSequence = FlightSequences::where('flight_id', $flight->id)->first();
-            if ($existingFlightSequence) {
-                $existingFlightSequence->update($flightSequenceData);
-            } else {
-                FlightSequences::create(array_merge(['flight_id' => $flight->id], $flightSequenceData));
-            }
-        }
-
-        flightSuquenceByAircraftNew($date);
-    }   
+    $date   =   "2024-05-22";
+    // FlightSequence::truncate();
+       
 });
 
 Route::get('flight-sequences-show',function(){

@@ -37,6 +37,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:etd-adjust-flight-timings')->everyMinute();
 
         $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
+        $schedule->command('app:flight-colors-process')->everyMinute();
     }
 
     /**
