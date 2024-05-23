@@ -58,15 +58,15 @@ class FlightColorsProcess extends Command
                     $flight->created_by_email = 7; // on_time-delayed
                 }else if(!empty($eta) and !empty($etd) and empty($ata) and empty($atd)) {
                     $flight->created_by_email = 6;// et_delayed
-                }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) and $this->is_departure_delay($std, $etd, $abn, $atd)) {
+                }else if($this->is_arrival_delay($sta, $eta, $ata) and $this->is_departure_delay($std, $etd, $atd)) {
                     $flight->created_by_email = 5; // delayed
-                }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) === false and $this->is_departure_delay($std, $etd, $abn, $atd)) {
+                }else if($this->is_arrival_delay($sta, $eta, $ata) === false and $this->is_departure_delay($std, $etd, $atd)) {
                     $flight->created_by_email = 7; // on_time-delayed
-                }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) and $this->is_departure_delay($std, $etd, $abn, $atd) === false) {
+                }else if($this->is_arrival_delay($sta, $eta, $ata) and $this->is_departure_delay($std, $etd, $atd) === false) {
                     $flight->created_by_email = 9; // delayed-on_time
-                }else if(empty($this->is_arrival_delay($sta, $eta, $tdn, $ata)) and $this->is_departure_delay($std, $etd, $abn, $atd) and $flight->created_by_email == 0) {
+                }else if(empty($this->is_arrival_delay($sta, $eta, $ata)) and $this->is_departure_delay($std, $etd, $atd) and $flight->created_by_email == 0) {
                     $flight->created_by_email = 11; // et_delayed-available
-                }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) and empty($this->is_departure_delay($std, $etd, $abn, $atd)) and $flight->created_by_email == 0) {
+                }else if($this->is_arrival_delay($sta, $eta, $ata) and empty($this->is_departure_delay($std, $etd, $atd)) and $flight->created_by_email == 0) {
                     $flight->created_by_email = 12; // available-et_delayed
                 }
                 $flight->save();
@@ -74,14 +74,12 @@ class FlightColorsProcess extends Command
         }
     }
 
-    private function is_arrival_delay($sta, $eta, $tdn, $ata) {
+    private function is_arrival_delay($sta, $eta, $ata) {
         $first_arrival = null;
         $second_arrival = null;
 
         if (!empty($ata)) {
             $first_arrival = $ata;
-        } elseif (!empty($tdn)) {
-            $first_arrival = $tdn;
         } elseif (!empty($eta)) {
             $first_arrival = $eta;
         } elseif (!empty($sta)) {
@@ -90,8 +88,6 @@ class FlightColorsProcess extends Command
 
         if (!empty($ata) && $ata !== $first_arrival) {
             $second_arrival = $ata;
-        } elseif (!empty($tdn) && $tdn !== $first_arrival) {
-            $second_arrival = $tdn;
         } elseif (!empty($eta) && $eta !== $first_arrival) {
             $second_arrival = $eta;
         } elseif (!empty($sta) && $sta !== $first_arrival) {
@@ -107,14 +103,12 @@ class FlightColorsProcess extends Command
         }
         return null;
     }
-    private function is_departure_delay($std, $etd, $abn, $atd) {
+    private function is_departure_delay($std, $etd, $atd) {
         $first_departure    = null;
         $second_departure   = null;
 
         if (!empty($atd)) {
             $first_departure = $atd;
-        } elseif (!empty($abn)) {
-            $first_departure = $abn;
         } elseif (!empty($etd)) {
             $first_departure = $etd;
         } elseif (!empty($std)) {
@@ -123,8 +117,6 @@ class FlightColorsProcess extends Command
 
         if (!empty($atd) && $atd !== $first_departure) {
             $second_departure = $atd;
-        } elseif (!empty($abn) && $abn !== $first_departure) {
-            $second_departure = $abn;
         } elseif (!empty($etd) && $etd !== $first_departure) {
             $second_departure = $etd;
         } elseif (!empty($std) && $std !== $first_departure) {

@@ -251,12 +251,42 @@ class FlightWatchController extends Controller
             }
 
             $sort_order = $HAFirstLetter.$schedule->row;
+
+            $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+            $delays_html            = "";
+            if($flight_delays_master->isNotEmpty()) {
+                foreach ($flight_delays_master as $flight_delay) {
+                    $delays_html .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.'<br></div><br>';
+                }
+            }
+
+            $tooltip_html = '<div class="fs-8 pt-0">
+                                <img src="'.asset('storage/airline_img/' . $airline_picture).'" class="w-60px mt-n1 mb-2" alt="" />
+                                <br>
+                                <div class="w-150px ms-2">
+                                    '.$flight_info.' | '.($schedule->flight?->call_sign ?? '-').'
+                                </div>
+                                <div class="w-150px ms-2">
+                                    '.$departureAirport.'
+                                    <img src="'.asset('assets/media/1.png').'" class="w-25px mx-3" alt="" />
+                                    '.$arrivalAirport.'
+                                </div>
+                                ATD: '.(formatTimestamps($schedule->flight?->atd)['time'] ?? "--").'  ATA: '.(formatTimestamps($schedule->flight?->ata)['time'] ?? "--").'<br>
+                                    '.$delays_html.'
+                                    '.$aircraft_regisration.' | '.$aircraft_type_icao.'
+                                <br>
+                                <div class="text-nowrap">
+                                    PAX: 123+3INF<br>
+                                    BAGS: 150PC
+                                </div>
+                                SPCL : 1WCHS | 1VIP | 1UMNR
+                              </div>';
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
                 'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='#'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className'     => $className,
-                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='<div class=\"fs-8 pt-0\"><img src=" . asset('storage/airline_img/' . $airline_picture) . " class=\"w-60px mt-n1 mb-2\" /><br><div class=\"w-150px ms-2\">{$flight_info} | BTI83L</div><div class=\"w-150px ms-2\">{$departureAirport}<img src=" . asset('assets/media/1.png') . " class=\"w-25px mx-3\" />{$arrivalAirport}</div>ATD: 06:39  ATA: 08:22<div class=\"text-danger\">DL91/93/87</div> {$aircraft_regisration} | {$aircraft_type_icao}<br><div class=\"text-nowrap\">PAX: 123+3INF<br> BAGS: 150PC</div>SPCL : 1WCHS | 1VIP | 1UMNR</div>'>
+                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='".$tooltip_html."'>
                                     <div class='col-sm-12 flightStandard'>
                                         <span class='flight_number_box_left {$departure_class}'>$departureAirport</span>
                                         <span class='flight_number_box_center'>$flight_info<br/>
