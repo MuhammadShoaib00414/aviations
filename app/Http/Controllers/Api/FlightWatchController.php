@@ -240,6 +240,10 @@ class FlightWatchController extends Controller
                 $className = 'delayed-on_time'; // red - green
             }elseif ($schedule->flight?->created_by_email == 10) {
                 $className = 'et_delayed-on_time'; // light_brown - green
+            }elseif ($schedule->flight?->created_by_email == 11) {
+                $className = 'et_delayed-available'; // brown - black
+            }elseif ($schedule->flight?->created_by_email == 12) {
+                $className = 'available-et_delayed'; // black - brown
             }elseif ($schedule->flight?->status == 'Cancelled') {
                 $className = 'cancelled'; // light_brown - green
             }else {

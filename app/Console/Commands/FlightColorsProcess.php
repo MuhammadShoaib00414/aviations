@@ -28,6 +28,7 @@ class FlightColorsProcess extends Command
     public function handle()
     {
         $flights = Flight::whereNotNull('airline_id')
+                    //->whereId(11331)
                     ->whereDate('scheduled_arrival_time', Carbon::now()->format('Y-m-d'))
                     ->orderBy('scheduled_arrival_time','ASC')
                     ->get();
@@ -63,8 +64,11 @@ class FlightColorsProcess extends Command
                     $flight->created_by_email = 7; // on_time-delayed
                 }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) and $this->is_departure_delay($std, $etd, $abn, $atd) === false) {
                     $flight->created_by_email = 9; // delayed-on_time
+                }else if(empty($this->is_arrival_delay($sta, $eta, $tdn, $ata)) and $this->is_departure_delay($std, $etd, $abn, $atd) and $flight->created_by_email == 0) {
+                    $flight->created_by_email = 11; // et_delayed-available
+                }else if($this->is_arrival_delay($sta, $eta, $tdn, $ata) and empty($this->is_departure_delay($std, $etd, $abn, $atd)) and $flight->created_by_email == 0) {
+                    $flight->created_by_email = 12; // available-et_delayed
                 }
-
                 $flight->save();
             }
         }
