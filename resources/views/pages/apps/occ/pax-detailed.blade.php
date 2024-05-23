@@ -12,94 +12,199 @@
         </div>
     </div>
     <div class="row mt-4">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
-            <label class="w-75px">Airline</label>
-            <select class="input rounded h-25px">
+        <div class="col mt-4 d-flex px-1">
+            <label class="w-85px">Airline</label>
+            <select class=" w-125px input rounded h-25px">
                 <option value="" disabled="" selected="">Select Airline</option>
                 <option value="airline1">Airline 1</option>
                 <option value="airline2">Airline 2</option>
                 <option value="airline3">Airline 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Airport</label>
-            <select class="input rounded h-25px">
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-85px">Airport</label>
+            <select class="w-125px input rounded h-25px">
                 <option value="" disabled="" selected="">Select Airport</option>
                 <option value="airline1">Airport 1</option>
                 <option value="airline2">Airport 2</option>
                 <option value="airline3">Airport 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Type</label>
-            <select class="input rounded h-25px">
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-85px">Type</label>
+            <select class="w-125px input rounded h-25px">
                 <option value="" disabled="" selected="">Select Type</option>
                 <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">Sector</label>
-            <select class="input rounded h-25px">
+
+        <div class="col mt-4  d-flex px-1">
+            <input class="form-check-input w-15px h-15px mt-1" type="radio">
+            <label class="w-90px mt-4 fs-5">Sector</label>
+            <select class="w-125px input rounded h-25px">
                 <option value="" disabled="" selected="">Select Sector</option>
                 <option value="airline1">Sector 1</option>
                 <option value="airline2">Sector 2</option>
                 <option value="airline3">Sector 3</option>
             </select>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-175px mt-4 fs-5">Flight Number</label>
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">Select Flight Number</option>
+        <div class="col mt-4  d-flex px-1">
+            <input class="form-check-input w-15px h-15px mt-1" type="radio">
+            <label class="w-90px mt-4 fs-5">FLT Number</label>
+            <select class="w-125px input rounded h-25px">
+                <option value="" disabled="" selected="">Select</option>
                 <option value="airline1">Flight Number 1</option>
                 <option value="airline2">Flight Number 2</option>
                 <option value="airline3">Flight Number 3</option>
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex pe-2">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">From</label>
-            <input type="date" class=" input rounded h-25px" placeholder="">
-        </div>
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex  ">
-            <label class="w-75px">To </label>
-            <input type="date" placeholder="" class="input rounded h-25px" id="input4">
-        </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Month</label>
-
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">Jan</option>
-                <option value="flight2">Feb</option>
-                <option value="flight3">Mar</option>
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-85px">Transfer</label>
+            <select class="w-125px input rounded h-25px">
+                <option value="" disabled="" selected="">Select Transfer</option>
+                <option value="airline1">Transfer 1</option>
+                <option value="airline2">Transfer 2</option>
+                <option value="airline3">Transfer 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Year</label>
-
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
-                <option value="flight2">2022</option>
-                <option value="flight3">2021</option>
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-85px">SSR</label>
+            <select class="w-125px input rounded h-25px">
+                <option value="" disabled="" selected="">Select SSR</option>
+                <option value="airline1">SSR 1</option>
+                <option value="airline2">SSR 2</option>
+                <option value="airline3">SSR 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col mt-4  d-flex px-1">
+            <input class="form-check-input w-15px h-15px mt-1" type="radio">
+            <label class="w-65px mt-4 fs-5">From</label>
+            <input class="input rounded h-25px w-125px" type="date">
+
+        </div>
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-85px">To</label>
+            <input class="input rounded h-25px w-125px" type="date">
+
+        </div>
+        <div class="col mt-4  d-flex px-1">
+            <input class="form-check-input w-15px h-15px mt-1" type="radio">
+            <label class="w-90px mt-4 fs-5">Month</label>
+            <input class="input rounded h-25px w-125px" type="date">
+
+        </div>
+        <div class="col mt-4 d-flex px-1">
+            <label class="w-85px">Year</label>
+            <select class="input rounded w-125px h-25px">
+                <option value="" disabled="" selected="">Select Year</option>
+                <option value="Year1">Year 1</option>
+                <option value="Year2">Year 2</option>
+                <option value="Year3">Year 3</option>
+            </select>
+        </div>
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-90px">First Name</label>
+            <input class="input rounded w-125px h-25px" type="text">
+        </div>
+        <div class="col mt-4  d-flex px-1">
+            <label class="w-90px">Last Name</label>
+            <input class="input rounded w-125px h-25px" type="text">
+
+        </div>
+        <div class="col-5 mt-1 d-flex px-1 justify-content-end">
             <button type="submit" class="submitButton">
                 Submit
             </button>
         </div>
     </div>
+    <div class="row">
+        <h4>Add Details</h4>
+        <hr class="m-0">
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">SOURCE</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">GENDER</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="text-nowrap">TKT NO</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">CPN</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">GRP</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">PNR</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">FQTV</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">SPML</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">I/B</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">O/B</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="text-nowrap">Code-Share</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">SSR</label>
+        </div>
+        <div class="col d-flex mt-4">
+            <div class="input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            </div>
+            <label class="">BAGGAGE</label>
+        </div>
+    </div>
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>

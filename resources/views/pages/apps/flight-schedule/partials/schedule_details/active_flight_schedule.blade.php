@@ -20,7 +20,7 @@
     <div class="row mb-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
@@ -30,7 +30,7 @@
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-down fs-2">
+                    <i class="ki-solid ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
@@ -57,7 +57,7 @@
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
                     <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
+                        <i class="ki-solid ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
@@ -123,7 +123,7 @@
             </tr>
         </thead>
         <tbody>
-            {{-- 
+            {{--
             @if(isset($import_flight_schedule_details) && count($import_flight_schedule_details) > 0)
                 @foreach($import_flight_schedule_details AS $import_flight_schedule_detail)
 
@@ -136,15 +136,15 @@
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->Flight?$import_flight_schedule_detail->Flight->flight_info:'-'}}</td>
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->from_date}}</td>
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->to_date}}</td>
-                    
-                    
+
+
                     @for($i = 1; $i <= 7; $i++)
                         <td  nowrap="nowrap"><input type="checkbox" class="select-checkbox" name="{{$i}}" {{in_array($i, $schedule_days_arry)?'checked':''}}></td>
                     @endfor
 
 
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->temp_flight_schedules_count}}</td>
-                    
+
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->Origin?$import_flight_schedule_detail->Origin->iata_code:'-'}}</td>
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->departure_time}}</td>
                     <td  nowrap="nowrap">{{$import_flight_schedule_detail->Destination?$import_flight_schedule_detail->Destination->iata_code:'-'}}</td>
@@ -187,7 +187,7 @@
         if ($.fn.DataTable.isDataTable('#kt_table_handling_active_flights_schedules')) {
             $('#kt_table_handling_active_flights_schedules').DataTable().destroy();
         }
-            
+
         Operatortables = $('#kt_table_handling_active_flights_schedules').DataTable({
             processing: true,
             serverSide: true,
@@ -231,7 +231,7 @@
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
-            
+
             if (btn.is('.btn-filter-apply')) {
                 Operatortables.settings()[0].ajax.data.filter_status = filter_status.val();
             }

@@ -51,7 +51,7 @@
         </div>
         <div class="col-lg-3 col-sm-6 mt-4  d-flex">
             <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-175px mt-4 fs-5">Flight Number</label>
+            <label class="w-200px mt-4 fs-5">Flight Number</label>
             <select class="input rounded h-25px">
                 <option value="" disabled="" selected="">Select Flight Number</option>
                 <option value="airline1">Flight Number 1</option>
@@ -109,7 +109,7 @@
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>

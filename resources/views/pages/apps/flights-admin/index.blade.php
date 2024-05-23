@@ -16,7 +16,7 @@
         </ul>
 
     </div>
-            <div class="row  align-items-center mt-4">
+            <div class="row  align-items-center">
                 <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                     <label class="w-50px me-3">Airline</label>
                     <div class="input-group">
@@ -129,7 +129,7 @@
                 <div class="row mb-2 mt-4">
                     <div class="col ms-0 searchCol">
                         <div class="d-flex align-items-center position-relative my-1">
-                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -841,7 +841,7 @@
                 <div class="row mb-2 mt-4">
                     <div class="col ms-0 searchCol">
                         <div class="d-flex align-items-center position-relative my-1">
-                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -1348,7 +1348,7 @@
                 <div class="row mb-2 mt-4">
                     <div class="col ms-0 searchCol">
                         <div class="d-flex align-items-center position-relative my-1">
-                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>

@@ -15,7 +15,7 @@
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
@@ -152,7 +152,7 @@
                                                 {{ $airline->icao }} |
                                                 {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> {{ $name }}
                                             </option>
-                                        @endforeach                
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -173,7 +173,7 @@
                                                 {{ $master_aircraft_type->icao }} |
                                                 {{ empty($master_aircraft_type->iata) ? ' ' : $master_aircraft_type->iata }} |<br> {{ $name }}
                                             </option>
-                                        @endforeach                
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>
@@ -394,7 +394,7 @@
                                 $('#aircraftTypeTable').DataTable().ajax.reload();
                             },
                             error: function(xhr, status, error) {
-                             
+
                                 Swal.fire({
                                     icon: 'error',
                                     title: 'Error',
@@ -556,7 +556,7 @@
         }
 
         function Aircrafttype_save() {
-            const id = document.getElementById('editAircraftTypeId').value; 
+            const id = document.getElementById('editAircraftTypeId').value;
             const airline_id = document.getElementById('airline_id').value;
             const aircraft_type_master_id = document.getElementById('aircraft_type_master_id').value;
             const sub_fleet_id = document.getElementById('sub_fleet_id').value;
@@ -573,7 +573,7 @@
             const ccmPolicy = document.getElementById('ccmPolicyInput').value;
 
             const payload = {
-                id: id, 
+                id: id,
                 airline_id:airline_id,
                 aircraft_type_master_id:aircraft_type_master_id,
                 sub_fleet_id:sub_fleet_id,
@@ -606,7 +606,7 @@
                     $("#aircraft_type_master_id").val(null).trigger('change');
                     $("#sub_fleet_id").val(null).trigger('change');
 
-                  
+
                     $(this).find('input').val('');
                     Swal.fire({
                         icon: 'success',

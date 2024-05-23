@@ -486,7 +486,7 @@
 
                         <form class="w-100 position-relative" autocomplete="off">
                             <i
-                                class="ki-duotone ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
+                                class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
                                     class="path1"></span><span class="path2"></span></i>
 
                             <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
