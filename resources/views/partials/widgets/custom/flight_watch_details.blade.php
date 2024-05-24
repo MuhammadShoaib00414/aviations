@@ -992,8 +992,7 @@
                                 <label id="mvt_dep_date">18</label>
                                 <label>.</label>
                                 <div class="input-group ms-5">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded w-25">
+                                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-25">
                                     {{-- <label class="user-label fs-8"id="mvt_dep_ap">HAM</label> --}}
                                 </div>
                             </div>
@@ -1060,3 +1059,4 @@
             <div class="clearfix"></div>
         </div>
     </div>
+</div>

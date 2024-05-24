@@ -1088,6 +1088,10 @@ if (!function_exists('decimalToTime')) {
                 if($departure_date) {$flight_exist->departure_date                  = $departure_date;}
                 if($arrival_date) {$flight_exist->arrival_date                      = $arrival_date;}
 
+                if($flight_exist->created_by_email == 0) {
+                    $flight_exist->created_by_email = 13;
+                }
+
                 $flight_exist->save();
                 $flight = $flight_exist;
             } else {
@@ -1330,11 +1334,9 @@ if (!function_exists('decimalToTime')) {
                 if($destination_airport_id) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
-
                 if($flight_exist->created_by_email == 0) {
-                    $flight_exist->edited_by_email = 1;
+                    $flight_exist->created_by_email = 13;
                 }
-
                 $flight_exist->save();
                 $flight = $flight_exist;
             } else {
@@ -1474,7 +1476,7 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
-                    $flight_exist->edited_by_email = 1;
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -1615,7 +1617,7 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
-                    $flight_exist->edited_by_email = 1;
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -1756,7 +1758,7 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
-                    $flight_exist->edited_by_email = 1;
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -1897,7 +1899,7 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
-                    $flight_exist->edited_by_email = 1;
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -2734,7 +2736,7 @@ if (!function_exists('decimalToTime')) {
                             return $item;
                         });
                         $result     = $data->where('date', $date)->first();
-                        
+
                         if (isset($result) && count($result) > 0) {
                             $departure_airport_id   =   0;
                             $arrival_airport_id     =   0;
@@ -2787,7 +2789,7 @@ if (!function_exists('decimalToTime')) {
                             $tdn    =   $result['tdn'];
                             $etd    =   $result['etd'];
                             $eta    =   $result['eta'];
-                           
+
                             if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                                 $tdn = '';
                             }
@@ -2899,7 +2901,7 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('getFlightSDTThreeHoursData')) {
         function getFlightSDTThreeHoursData($flight_id) {
             $flight_q       = Flight::where('id',$flight_id)->first();
-     
+
             $update_data    = [];
 
             if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
@@ -3032,7 +3034,7 @@ if (!function_exists('decimalToTime')) {
                             $tdn    =   $result['tdn'];
                             $etd    =   $result['etd'];
                             $eta    =   $result['eta'];
-                           
+
                             if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                                 $tdn = '';
                             }
@@ -3750,7 +3752,7 @@ if (!function_exists('decimalToTime')) {
                             if (isset($rows[$j])) {
                                 $row2 = $rows[$j]->sortBy('column')->first();
 
-                                if ($row2 
+                                if ($row2
                                     && $row2->scheduled_departure_time > $row1->scheduled_arrival_time
                                     && $row2->departure_airport_id === $row1->arrival_airport_id
                                     && $row2->arrival_airport_id === $row1->departure_airport_id) {
@@ -3924,7 +3926,7 @@ if (!function_exists('decimalToTime')) {
 
     if (!function_exists('flightSuquenceByAircraftNew')) {
         function flightSuquenceByAircraftNew($date){
-            
+
             $airlines = FlightSequences::select('airline_id')
                 ->whereDate('flight_date', '=', $date)
                 ->distinct()
@@ -3965,7 +3967,7 @@ if (!function_exists('decimalToTime')) {
                                 $flight->col    =   $col;
                                 $p              =   $flight;
                                 $records[$flight->id]  = $flight;
-                                
+
                                 for ($j = $i+1; $j < $n; $j++) {
                                     if (
                                         !empty($p->aircraft_id) && $p->aircraft_id === $flights[$j]->aircraft_id
@@ -3993,7 +3995,7 @@ if (!function_exists('decimalToTime')) {
                         if (!empty($existFs)) {
                         // echo $flight->airline_id.'==='.$flight->flight_info."===".$flight->row."===".$flight->col;
                         //         echo "<br>";
-                                
+
                             $existFs->update([
                                 // 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
                                 'row'                           =>  $flight['row'],
