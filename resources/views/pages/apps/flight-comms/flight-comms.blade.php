@@ -9,6 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+
     <style>
         .flightCommsLowerTab {
             border-radius: 8px;
@@ -436,6 +437,8 @@
             background-color: #44e110 !important;
         }
     </style>
+
+    @endpush
     <div class="container-fluid">
         <div class="row pt-5">
             <div class="flex-column col-lg-4 col-sm-6 mb-10 mb-lg-1 pe-1">
