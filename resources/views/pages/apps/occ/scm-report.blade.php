@@ -52,7 +52,7 @@
                 </li>
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                         data-bs-toggle="tab" href="#tabcreate" aria-selected="false"
                         role="tab" tabindex="-1">
                         Create</button>
@@ -69,7 +69,7 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>

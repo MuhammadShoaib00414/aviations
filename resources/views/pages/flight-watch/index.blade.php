@@ -23,5 +23,15 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script>
+        document.addEventListener('mouseover', function (event) {
+            let tooltipTriggerEl = event.target.closest('[data-bs-toggle="tooltip"]');
+            if (tooltipTriggerEl) {
+                if (!bootstrap.Tooltip.getInstance(tooltipTriggerEl)) {
+                    new bootstrap.Tooltip(tooltipTriggerEl);
+                }
+            }
+        });
+    </script>
     @endpush
 </x-fullscreen-layout>

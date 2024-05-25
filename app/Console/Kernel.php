@@ -29,12 +29,15 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
         $schedule->command('app:update-missing-data')->everyMinute();
+        $schedule->command('app:update-schedule-missing-data')->everyMinute();
+        $schedule->command('app:update-std-three-hours-data')->everyFiveMinutes();
         $schedule->command('app:update-missing-two-sector-data '.date('Y-m-d'))->everyMinute();
         $schedule->command('app:adjust-flight-timings')->everyMinute();
         $schedule->command('app:update-missing-data-easyjet')->everyFiveMinutes();
         // $schedule->command('app:etd-adjust-flight-timings')->everyMinute();
 
         $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
+        $schedule->command('app:flight-colors-process')->everyMinute();
     }
 
     /**

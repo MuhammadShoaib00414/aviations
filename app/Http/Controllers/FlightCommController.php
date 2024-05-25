@@ -11,6 +11,8 @@ use App\Http\Resources\FlightCommModalResource;
 use App\Models\Admin\Messages;
 use App\Models\Admin\Flight;
 use App\Models\Chat;
+use App\Models\ChatRecipient;
+use App\Models\User;
 use App\Models\Arr;
 use App\Models\Fhr;
 use App\Models\Dsr;
@@ -20,30 +22,38 @@ use App\Models\Pts;
 use App\Models\TRC;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
-
+use App\Models\Admin\FlightNumber;
 use Auth;
 
 class FlightCommController extends Controller
 {
     public function index(Request $request ){
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
         $currentDate           = Carbon::now();
         $startDate             = $currentDate->startOfDay();
         $endDate               = $currentDate->copy()->endOfDay();
 
-        // $startDate  =   Carbon::today();
         $today      =   $currentDate->format('l, d F Y');
-        // $endDate    =   $startDate->copy()->addHours(23)->addMinutes(59)->addSeconds(59);
 
         $data       =   array();
         $flightSchedules    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao','flightDelays')
-            ->withCount('messages')
+            ->withCount(['chats' => function ($query)  {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id??0)
+                      ->where('chat_recipients.is_seen', 0);
+            }])
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             })
-            // ->whereBetween('created_at', [$startDate, $endDate])
+            ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                })
             ->whereNotNULL('airline_id')
-            ->orderBy('id','DESC')->get();
+            ->orderBy('id','DESC')
+            ->get();
 
             foreach($flightSchedules as $item){
 
@@ -57,7 +67,7 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
                 //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
-                
+
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -80,7 +90,7 @@ class FlightCommController extends Controller
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                            $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
                         }
                     }
                 }
@@ -94,7 +104,7 @@ class FlightCommController extends Controller
                     'departure_code' => $item->departureAirport->iata_code ?? '',
                     'arrival_code' => $item->arrivalAirport->iata_code ?? '',
                     'flight_delays' =>  $flight_delays,
-                    'messages_count'    =>  $item->messages_count,
+                    'chats_count'    =>  $item->chats_count,
                     'atd' => formatTimestamps($item->atd),
                     'std' => formatTimestamps($item->std),
                     'etd' => formatTimestamps($item->etd),
@@ -106,28 +116,37 @@ class FlightCommController extends Controller
                 ];
             }
             $total_count =  count($flightSchedules);
-          
+
         return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count'));
     }
 
     public function flightCommsFilter(Request $request)
     {
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
         $currentDate            =   Carbon::parse($request->date);
         $startDate              =   $currentDate->startOfDay();
         $endDate                =   $currentDate->copy()->endOfDay();
         $today                  =   $currentDate->format('l, d F Y');
         $data                   =   array();
         $tab                    =   $request->tab??'';
-        
+        $flight_id              =   $request->flight_id??'';
 
         $query    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             })
-            ->withCount('messages')
-            ->whereNotNULL('airline_id');
-        
+            ->withCount(['chats' => function ($query)  {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id??0)
+                      ->where('chat_recipients.is_seen', 0);
+            }])
+            ->whereNotNULL('airline_id')
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->orWhereIn('arrival_airport_id', $h_airports);
+            });
+
         if (!empty($tab) && $tab == "arrival_flights") {
             $query->whereNotNull('arrival_airport_id')
             ->whereNotNull('ata');
@@ -158,7 +177,7 @@ class FlightCommController extends Controller
                     })
                     ->orWhereHas('aircraft', function($q) use ($searchValue) {
                         $q->where('name', 'LIKE', "%$searchValue%");
-                    });                            
+                    });
             });
         }
 
@@ -177,7 +196,7 @@ class FlightCommController extends Controller
                 //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
                 //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
                 //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
-                
+
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -200,7 +219,7 @@ class FlightCommController extends Controller
                         }
                     } else {
                         foreach ($item->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type.'/'.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                            $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
                         }
                     }
                 }
@@ -214,7 +233,7 @@ class FlightCommController extends Controller
                     'departure_code' => $item->departureAirport->iata_code ?? '',
                     'arrival_code' => $item->arrivalAirport->iata_code ?? '',
                     'flight_delays' =>  $flight_delays,
-                    'messages_count'    =>  $item->messages_count,
+                    'chats_count'    =>  $item->chats_count,
                     'atd' => formatTimestamps($item->atd),
                     'std' => formatTimestamps($item->std),
                     'etd' => formatTimestamps($item->etd),
@@ -225,10 +244,10 @@ class FlightCommController extends Controller
                     'eta' => formatTimestamps($item->eta),
                 ];
             }
-        
+
         $total_count =  count($flightSchedules);
 
-        return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
+        return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count','flight_id'));
     }
 
     public function departure(Request $request ){
@@ -352,7 +371,8 @@ class FlightCommController extends Controller
                             ->where('airline_id',$flight_details['airline_id'])
                             ->get();
 
-        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts'));
+        $flight_numbers = FlightNumber::where('airline_id',$flight_details['airline_id'])->get();
+        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers'));
     }
 
     public function check_in_save(Request $request)
@@ -362,10 +382,97 @@ class FlightCommController extends Controller
 
         $checkin_exists = Flight::where('id', $flight_id)->first();
 
+        $capacity_a         =   "";
+        $capacity_c         =   "";
+        $capacity_w         =   "";
+        $capacity_y         =   "";
+        $capacity_j         =   "";
+        $capacity_s         =   "";
+        $capacity_m         =   "";
+
+        if (!is_null($request->cfg_capacity_a) &&  $request->cfg_capacity_a != '-') {
+            $capacity_a = $request->cfg_capacity_a;
+            $first='F';
+            $capacity_a= $first.$capacity_a;
+        }
+
+        if (!is_null($request->cfg_capacity_j) &&  $request->cfg_capacity_j != '-') {
+            $capacity_j = $request->cfg_capacity_j;
+            $first='J';
+            $capacity_j= $first.$capacity_j;
+        }
+
+        if (!is_null($request->cfg_capacity_s) &&  $request->cfg_capacity_s != '-') {
+            $capacity_s = $request->cfg_capacity_s;
+            $first='S';
+            $capacity_s= $first.$capacity_s;
+        }
+
+        if (!is_null($request->cfg_capacity_c) &&  $request->cfg_capacity_c != '-') {
+            $capacity_c = $request->cfg_capacity_c;
+            $first='C';
+            $capacity_c= $first.$capacity_c;
+        }
+
+        if (!is_null($request->cfg_capacity_w) &&  $request->cfg_capacity_w != '-') {
+            $capacity_w = $request->cfg_capacity_w;
+            $first='W';
+            $capacity_w= $first.$capacity_w;
+        }
+
+        if (!is_null($request->cfg_capacity_y) &&  $request->cfg_capacity_y != '-') {
+            $capacity_y = $request->cfg_capacity_y;
+            $first='Y';
+            $capacity_y= $first.$capacity_y;
+        }
+
+        if (!is_null($request->cfg_capacity_m) &&  $request->cfg_capacity_m != '-') {
+            $capacity_m = $request->cfg_capacity_m;
+            $first='M';
+            $capacity_m= $first.$capacity_m;
+        }
+
+        //Booked Pax Begin
+        $pax_a_booked   =   $request->pax_a_booked??null;
+        $pax_c_booked   =   $request->pax_c_booked??null;
+        $pax_w_booked   =   $request->pax_w_booked??null;
+        $pax_y_booked   =   $request->pax_y_booked??null;
+        $pax_inf_booked   =   $request->pax_inf_booked??null;
+        //Booked Pax End
+
         if ($checkin_exists) {
             if (!is_null($request->gate)) {
                 $checkin_exists->gate = $request->gate;
             }
+            if (!is_null($request->stand_ci)) {
+                $checkin_exists->stand = $request->stand_ci;
+            }
+            if (!is_null($request->baggage_belt_ci)) {
+                $checkin_exists->baggage_belt = $request->baggage_belt_ci;
+            }
+
+            if (!empty($capacity_a)) {
+                $checkin_exists->capacity_f = $capacity_a;
+            }
+            if (!empty($capacity_c)) {
+                $checkin_exists->capacity_c = $capacity_c;
+            }
+            if (!empty($capacity_w)) {
+                $checkin_exists->capacity_w = $capacity_w;
+            }
+            if (!empty($capacity_y)) {
+                $checkin_exists->capacity_y = $capacity_y;
+            }
+            if (!empty($capacity_j)) {
+                $checkin_exists->capacity_j = $capacity_j;
+            }
+            if (!empty($capacity_s)) {
+                $checkin_exists->capacity_s = $capacity_s;
+            }
+            if (!empty($capacity_m)) {
+                $checkin_exists->capacity_m = $capacity_m;
+            }
+
             if (!is_null($request->pos)) {
                 $checkin_exists->pos = $request->pos;
             }
@@ -392,8 +499,12 @@ class FlightCommController extends Controller
             if (!is_null($request->bdg_gate_started)) {
                 $checkin_exists->bdg_gate_started = $request->bdg_gate_started;
 
-            } if (!is_null($request->bdg_gate_completed)) {
+            } 
+            if (!is_null($request->bdg_gate_completed)) {
                 $checkin_exists->bdg_gate_completed = $request->bdg_gate_completed;
+            }
+            if (!is_null($request->bdg_gate_closed)) {
+                $checkin_exists->bdg_gate_closed = $request->bdg_gate_closed;
             }
             if (!is_null($request->ckin_staff)) {
                 $checkin_exists->ckin_staff = $request->ckin_staff;
@@ -426,12 +537,56 @@ class FlightCommController extends Controller
             if (!is_null($request->flight_special)) {
                 $checkin_exists->flight_special = $request->flight_special;
             }
+            if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
+                $checkin_exists->pax_a_booked = $request->pax_a_booked;
+            }
+            if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
+                $checkin_exists->pax_c_booked = $request->pax_c_booked;
+            }
+            if (!is_null($pax_w_booked) && $pax_w_booked != '-') {
+                $checkin_exists->pax_w_booked = $request->pax_w_booked;
+            }
+            if (!is_null($pax_y_booked) && $pax_y_booked != '-') {
+                $checkin_exists->pax_y_booked = $request->pax_y_booked;
+            }
+            if (!is_null($pax_inf_booked) && $pax_inf_booked != '-') {
+                $checkin_exists->pax_inf_booked = $request->pax_inf_booked;
+            }
             $checkin_exists->save();
         } else {
             $checkin = new Flight;
             if (!is_null($request->gate)) {
                 $checkin->gate = $request->gate;
             }
+            if (!is_null($request->stand_ci)) {
+                $checkin->stand = $request->stand_ci;
+            }
+            if (!is_null($request->baggage_belt_ci)) {
+                $checkin->baggage_belt_ci = $request->baggage_belt_ci;
+            }
+
+            if (!empty($capacity_a)) {
+                $checkin->capacity_f = $capacity_a;
+            }
+            if (!empty($capacity_c)) {
+                $checkin->capacity_c = $capacity_c;
+            }
+            if (!empty($capacity_w)) {
+                $checkin->capacity_w = $capacity_w;
+            }
+            if (!empty($capacity_y)) {
+                $checkin->capacity_y = $capacity_y;
+            }
+            if (!empty($capacity_j)) {
+                $checkin->capacity_j = $capacity_j;
+            }
+            if (!empty($capacity_s)) {
+                $checkin->capacity_s = $capacity_s;
+            }
+            if (!empty($capacity_m)) {
+                $checkin->capacity_m = $capacity_m;
+            }
+
             if (!is_null($request->pos)) {
                 $checkin->pos = $request->pos;
             }
@@ -458,8 +613,12 @@ class FlightCommController extends Controller
             if (!is_null($request->bdg_gate_started)) {
                 $checkin->bdg_gate_started = $request->bdg_gate_started;
 
-            } if (!is_null($request->bdg_gate_completed)) {
+            } 
+            if (!is_null($request->bdg_gate_completed)) {
                 $checkin->bdg_gate_completed = $request->bdg_gate_completed;
+            }
+            if (!is_null($request->bdg_gate_closed)) {
+                $checkin->bdg_gate_closed = $request->bdg_gate_closed;
             }
             if (!is_null($request->ckin_staff)) {
                 $checkin->ckin_staff = $request->ckin_staff;
@@ -492,12 +651,30 @@ class FlightCommController extends Controller
                 $checkin->flight_special = $request->flight_special;
             }
 
+            if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
+                $checkin->pax_a_booked = $request->pax_a_booked;
+            }
+            if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
+                $checkin->pax_c_booked = $request->pax_c_booked;
+            }
+            if (!is_null($pax_w_booked) && $pax_w_booked != '-') {
+                $checkin->pax_w_booked = $request->pax_w_booked;
+            }
+            if (!is_null($pax_y_booked) && $pax_y_booked != '-') {
+                $checkin->pax_y_booked = $request->pax_y_booked;
+            }
+            if (!is_null($pax_inf_booked) && $pax_inf_booked != '-') {
+                $checkin->pax_inf_booked = $request->pax_inf_booked;
+            }
+
             $checkin->id = $request->flight_id;
 
             $checkin->save();
         }
 
         $gate = isset($request->gate) ? ' ' . $request->gate : ' ';
+        $stand_ci = isset($request->stand_ci) ? ' ' . $request->stand_ci : ' ';
+        $baggage_belt_ci = isset($request->baggage_belt_ci) ? ' ' . $request->baggage_belt_ci : ' ';
         $pos = isset($request->pos) ? ' ' . $request->pos : ' ';
         $ckin_desk_no = isset($request->ckin_desk_no) ? ' ' . $request->ckin_desk_no : ' ';
         $ckin_secured = isset($request->ckin_secured) ? ' ' . $request->ckin_secured : ' ';
@@ -510,6 +687,7 @@ class FlightCommController extends Controller
         $bdg_gate_opened = isset($request->bdg_gate_opened) ? ' ' . $request->bdg_gate_opened : ' ';
         $bdg_gate_started = isset($request->bdg_gate_started) ? ' ' . $request->bdg_gate_started : ' ';
         $bdg_gate_completed = isset($request->bdg_gate_completed) ? ' ' . $request->bdg_gate_completed : ' ';
+        $bdg_gate_closed = isset($request->bdg_gate_closed) ? ' ' . $request->bdg_gate_closed : ' ';
         $ckin_staff = isset($request->ckin_staff) ? ' ' . $request->ckin_staff : ' ';
         $gate_staff = isset($request->gate_staff) ? ' ' . $request->gate_staff : ' ';
         $spvr_remarks = isset($request->spvr_remarks) ? ' ' . $request->spvr_remarks : ' ';
@@ -530,320 +708,544 @@ class FlightCommController extends Controller
         $user_name = "<div class='name text-end'> $name </div>";
 
         $my_gate = isset($request->gate) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        GATE
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $gate
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_stand_ci = isset($request->stand_ci) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        Stand
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $stand_ci
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_baggage_belt_ci = isset($request->baggage_belt_ci) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        Baggage Belt
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $baggage_belt_ci
+                    </div>
+                </div>
+            </div>
+        " : '';
+        
+        $my_capacity_a = !empty($capacity_a) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG F
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_a
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_j = !empty($capacity_j) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG J
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_j
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_s = !empty($capacity_s) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG S
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_s
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_c = !empty($capacity_c) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG C
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_c
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_w = !empty($capacity_w) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG W
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_w
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_y = !empty($capacity_y) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG Y
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_y
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_capacity_m = !empty($capacity_m) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CFG M
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $capacity_m
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_pos = isset($request->pos) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        POS
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pos
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_ckin_desk_no = isset($request->ckin_desk_no) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CKIN DESK NO
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $ckin_desk_no
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_ckin_secured = isset($request->ckin_secured) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CKIN SECURED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $ckin_secured
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_ckin_desk_used = isset($request->ckin_desk_used) ? "
         <div class='row'>
             <div class='col-4'>
                 <div class='lowerTabLabel fs-8'>
-                    GATE
+                    CKIN DESK USED
                 </div>
             </div>
             <div class='col-8'>
                 <div class='lowerTabValue fs-8'>
-                    $gate
+                    $ckin_desk_used
                 </div>
             </div>
         </div>
-    " : '';
+        " : '';
 
-    $my_pos = isset($request->pos) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    POS
+        $my_secured_gate = isset($request->secured_gate) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        SECURED GATE
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $secured_gate
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $pos
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_ckin_desk_no = isset($request->ckin_desk_no) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    CKIN DESK NO
+        $my_ckin_opened = isset($request->ckin_opened) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CKIN OPENED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $ckin_opened
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $ckin_desk_no
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_ckin_secured = isset($request->ckin_secured) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    CKIN SECURED
+        $my_ckin_closed = isset($request->ckin_closed) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CKIN CLOSED
+                    </div>
                 </div>
-            </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $ckin_secured
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $ckin_closed
+                    </div>
                 </div>
-            </div>
-        </div>
-    " : '';
-
-    $my_ckin_desk_used = isset($request->ckin_desk_used) ? "
-    <div class='row'>
-        <div class='col-4'>
-            <div class='lowerTabLabel fs-8'>
-                CKIN DESK USED
-            </div>
-        </div>
-        <div class='col-8'>
-            <div class='lowerTabValue fs-8'>
-                $ckin_desk_used
-            </div>
-        </div>
-    </div>
-" : '';
-
-    $my_secured_gate = isset($request->secured_gate) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    SECURED GATE
-                </div>
-            </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $secured_gate
-                </div>
-            </div>
-        </div>
-    " : '';
-
-    $my_ckin_opened = isset($request->ckin_opened) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    CKIN OPENED
-                </div>
-            </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $ckin_opened
-                </div>
-            </div>
-        </div>
-    " : '';
-
-    $my_ckin_closed = isset($request->ckin_closed) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    CKIN CLOSED
-                </div>
-            </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $ckin_closed
-                </div>
-            </div>
         </div>" : '';
 
-    $my_bdg_gate_opened = isset($request->bdg_gate_opened) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    BOARDING GATE OPENED
+        $my_bdg_gate_opened = isset($request->bdg_gate_opened) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOARDING GATE OPENED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $bdg_gate_opened
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $bdg_gate_opened
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_bdg_gate_started = isset($request->bdg_gate_started) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    BOARDING GATE STARTED
+        $my_bdg_gate_started = isset($request->bdg_gate_started) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOARDING GATE STARTED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $bdg_gate_started
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $bdg_gate_started
-                </div>
-            </div>
-        </div>
-    " : '';
-    $my_bdg_gate_completed = isset($request->bdg_gate_completed) ? "
-    <div class='row'>
-        <div class='col-4'>
-            <div class='lowerTabLabel fs-8'>
-                BOARDING GATE STARTED
-            </div>
-        </div>
-        <div class='col-8'>
-            <div class='lowerTabValue fs-8'>
-                $bdg_gate_completed
-            </div>
-        </div>
-    </div>
-" : '';
+        " : '';
 
-    $my_ckin_staff = isset($request->ckin_staff) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    CHECKIN STAFF
+        $my_bdg_gate_completed = isset($request->bdg_gate_completed) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOARDING GATE COMPLETED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $bdg_gate_completed
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $ckin_staff
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_gate_staff = isset($request->gate_staff) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    GATE STAFF
+        $my_bdg_gate_closed = isset($request->bdg_gate_closed) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOARDING GATE CLOSED
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $bdg_gate_closed
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $gate_staff
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
+        $my_ckin_staff = isset($request->ckin_staff) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        CHECKIN STAFF
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $ckin_staff
+                    </div>
+                </div>
+            </div>
+        " : '';
 
-    $my_spvr = isset($request->spvr) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    SPVR
+        $my_gate_staff = isset($request->gate_staff) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        GATE STAFF
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $gate_staff
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $spvr
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
+        $my_spvr = isset($request->spvr) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        SPVR
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $spvr
+                    </div>
+                </div>
+            </div>
+        " : '';
 
-    $my_spvr_remarks = isset($request->spvr_remarks) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    SPVR REMARKS
+        $my_spvr_remarks = isset($request->spvr_remarks) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        SPVR REMARKS
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $spvr_remarks
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $spvr_remarks
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_flight_other = isset($request->flight_other) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    OTHER
+        $my_pax_a_booked = (!empty($pax_a_booked) && ($pax_a_booked != '-')) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOOKED PAX A
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pax_a_booked
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_other
+        " : '';
+        
+        $my_pax_c_booked = (!empty($pax_c_booked) && ($pax_c_booked != '-')) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOOKED PAX C
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pax_c_booked
+                    </div>
                 </div>
             </div>
-        </div>
-    " : '';
+        " : '';
+        
+        $my_pax_w_booked = (!empty($pax_w_booked) && ($pax_w_booked != '-')) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOOKED PAX W
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pax_w_booked
+                    </div>
+                </div>
+            </div>
+        " : '';
+        
+        $my_pax_y_booked = (!empty($pax_y_booked) && ($pax_y_booked != '-')) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOOKED PAX Y
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pax_y_booked
+                    </div>
+                </div>
+            </div>
+        " : '';
 
-    $my_flight_ramp = isset($request->flight_ramp) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    RAMP
+        $my_pax_inf_booked = (!empty($pax_inf_booked) && ($pax_inf_booked != '-')) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        BOOKED PAX INF
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $pax_inf_booked
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_ramp
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_flight_docs_check = isset($request->flight_docs_check) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    DOCK
+        $my_flight_other = isset($request->flight_other) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        OTHER
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_other
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_docs_check
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_flight_schedule_info = isset($request->flight_schedule_info) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    SCHEDULE INFO
+        $my_flight_ramp = isset($request->flight_ramp) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        RAMP
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_ramp
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_schedule_info
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_flight_booking_status = isset($request->flight_booking_status) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    FLIGHT BOOKING STATUS
+        $my_flight_docs_check = isset($request->flight_docs_check) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        DOCK
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_docs_check
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_booking_status
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
-    $my_flight_special = isset($request->flight_special) ? "
-        <div class='row'>
-            <div class='col-4'>
-                <div class='lowerTabLabel fs-8'>
-                    FLIGHT SPECIAL
+        $my_flight_schedule_info = isset($request->flight_schedule_info) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        SCHEDULE INFO
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_schedule_info
+                    </div>
                 </div>
             </div>
-            <div class='col-8'>
-                <div class='lowerTabValue fs-8'>
-                    $flight_special
-                </div>
-            </div>
-        </div>
-    " : '';
+        " : '';
 
+        $my_flight_booking_status = isset($request->flight_booking_status) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        FLIGHT BOOKING STATUS
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_booking_status
+                    </div>
+                </div>
+            </div>
+        " : '';
+
+        $my_flight_special = isset($request->flight_special) ? "
+            <div class='row'>
+                <div class='col-4'>
+                    <div class='lowerTabLabel fs-8'>
+                        FLIGHT SPECIAL
+                    </div>
+                </div>
+                <div class='col-8'>
+                    <div class='lowerTabValue fs-8'>
+                        $flight_special
+                    </div>
+                </div>
+            </div>
+        " : '';
+        
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
@@ -852,6 +1254,15 @@ class FlightCommController extends Controller
                 $user_name
                 <div class='border border-secondary p-1 rounded mt-2'>
                $my_gate
+               $my_stand_ci
+               $my_baggage_belt_ci
+               $my_capacity_a
+               $my_capacity_j
+               $my_capacity_s
+               $my_capacity_c
+               $my_capacity_w
+               $my_capacity_y
+               $my_capacity_m
                $my_pos
                $my_ckin_desk_no
                $my_ckin_secured
@@ -862,10 +1273,16 @@ class FlightCommController extends Controller
                $my_bdg_gate_opened
                $my_bdg_gate_started
                $my_bdg_gate_completed
+               $my_bdg_gate_closed
                $my_ckin_staff
                $my_gate_staff
                $my_spvr
                $my_spvr_remarks
+               $my_pax_a_booked
+               $my_pax_c_booked
+               $my_pax_w_booked
+               $my_pax_y_booked
+               $my_pax_inf_booked
                $my_flight_other
                $my_flight_ramp
                $my_flight_docs_check
@@ -879,8 +1296,19 @@ class FlightCommController extends Controller
         ];
 
 
-        Chat::create($data);
-
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id'       =>  $chat->id,
+                        'recipient_id'  =>  $user->id,
+                    ]);
+                }
+            }
+        }
         return response()->json(['flight_id' => $flight_id]);
     }
 
@@ -908,16 +1336,27 @@ class FlightCommController extends Controller
     }
 
     public function chat_send(Request $request){
-
+        $chat_message = trim($request->chat_message)??"";
+        if (!empty($chat_message)) {
             $chat = new Chat;
             $chat->message = $request->chat_message;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
             $chat->save();
-
-
+            if (!empty($chat)) {
+                $users = User::select('id')->get();
+                foreach ($users as $key => $user) {
+                    // $is_seen    =   0;
+                    if (Auth::user()->id != $user->id) {
+                        ChatRecipient::create([
+                            'chat_id'       =>  $chat->id,
+                            'recipient_id'  =>  $user->id,
+                        ]);
+                    }
+                }
+            }
+        }
         return response()->json(['message' => 'Chat sent successfully']);
-
     }
 
     public function attach_send(Request $request){
@@ -2694,6 +3133,12 @@ $mhb_dhr
             if (!is_null($request->gate_trc)) {
                 $trc_exist->gate_trc = $request->gate_trc;
             }
+            if (!is_null($request->stand)) {
+                $trc_exist->stand = $request->stand;
+            }
+            if (!is_null($request->baggage_belt)) {
+                $trc_exist->baggage_belt = $request->baggage_belt;
+            }
             if (!is_null($request->pos_trc)) {
                 $trc_exist->pos_trc = $request->pos_trc;
             }
@@ -2728,6 +3173,10 @@ $mhb_dhr
             if (!is_null($request->taxi)) {
                 $trc_exist->taxi = $request->taxi;
             }
+            if (!is_null($request->tof_fuel)) {
+                $trc_exist->tof_fuel = $request->tof_fuel;
+            }
+            
             if (!is_null($request->block)) {
                 $trc_exist->block = $request->block;
             }
@@ -2784,6 +3233,12 @@ $mhb_dhr
             if (!is_null($request->gate_trc)) {
                 $trc->gate_trc = $request->gate_trc;
             }
+            if (!is_null($request->stand)) {
+                $trc->stand = $request->stand;
+            }
+            if (!is_null($request->baggage_belt)) {
+                $trc->baggage_belt = $request->baggage_belt;
+            }
             if (!is_null($request->pos_trc)) {
                 $trc->pos_trc = $request->pos_trc;
             }
@@ -2820,6 +3275,9 @@ $mhb_dhr
             }
             if (!is_null($request->taxi)) {
                 $trc->taxi = $request->taxi;
+            }
+            if (!is_null($request->tof_fuel)) {
+                $trc->tof_fuel = $request->tof_fuel;
             }
             if (!is_null($request->block)) {
                 $trc->block = $request->block;
@@ -2877,6 +3335,8 @@ $mhb_dhr
         }
 
         $gate_trc                  =  isset($request->gate_trc) ?  ' ' . $request->gate_trc  : ' ';
+        $stand                  =  isset($request->stand) ?  ' ' . $request->stand  : ' ';
+        $baggage_belt                  =  isset($request->baggage_belt) ?  ' ' . $request->baggage_belt  : ' ';
         $pos_trc                  =  isset($request->pos_trc) ?  ' ' . $request->pos_trc  : ' ';
         $trcname                  =  isset($request->name) ?  ' ' . $request->name  : ' ';
         $remarks               =  isset($request->remarks) ?  ' ' . $request->remarks  : ' ';
@@ -2889,6 +3349,7 @@ $mhb_dhr
         $mtow                  =  isset($request->mtow) ?  ' ' . $request->mtow  : ' ';
         $rtow               =  isset($request->rtow) ?  ' ' . $request->rtow  : ' ';
         $taxi               =  isset($request->taxi) ?  ' ' . $request->taxi  : ' ';
+        $tof_fuel               =  isset($request->tof_fuel) ?  ' ' . $request->tof_fuel  : ' ';
         $block =  isset($request->block) ?  ' ' . $request->block  : ' ';
         $altn     =  isset($request->altn) ?  ' ' . $request->altn  : ' ';
         $take_off                  =  isset($request->take_off) ?  ' ' . $request->take_off  : ' ';
@@ -2913,158 +3374,184 @@ $mhb_dhr
         $user_name = "<div class='name text-end'> $name </div>";
 
         $my_trcname = isset($request->name) ?  " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            NAME
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $trcname
-                            </div>
-                        </div>
-                    </div>" : '';
-
-                    $my_gate_trc = isset($request->gate_trc) ?  " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        Gate TRC
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $gate_trc
-                        </div>
-                    </div>
-                </div>" : '';
-
-                $my_pos_trc = isset($request->pos_trc) ?  " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                    POS TRC
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $pos_trc
-                    </div>
-                </div>
-            </div>" : '';
-
-        $my_remarks = isset($request->remarks) ?  " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                            REMARKS
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                            $remarks
-                                            </div>
-                                        </div>
-                                    </div>" : '';
-
-        $my_crew = isset($request->crew) ?  " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                    CREW
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $crew
-                                    </div>
-                                </div>
-                            </div>" : '';
-
-        $my_pantry = isset($request->pantry) ?  " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            PANTRY
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $pantry
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_uplifted = isset($request->uplifted) ?  " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        UPLIFITED
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $uplifted
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_captain = isset($request->captain) ?  " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        CAPTAIN
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $captain
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_dow = isset($request->dow) ?  " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                     DOW
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $dow
-                    </div>
-                </div>
-            </div>" : '';
-
-        $my_doi_trc = isset($request->doi_trc) ?  " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                    DOI TRC
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $doi_trc
-                    </div>
-                </div>
-            </div>" : '';
-        $my_mtow = isset($request->mtow) ?  " <div class='row'>
             <div class='col-4 '>
                 <div class='lowerTabLabel fs-8 '>
-                MTOW
+                NAME
                 </div>
             </div>
             <div class='col-8 '>
                 <div class='lowerTabValue fs-8'>
-                $mtow
+                $trcname
                 </div>
             </div>
         </div>" : '';
 
-        $my_rtow = isset($request->rtow) ?  " <div class='row'>
+        $my_gate_trc = isset($request->gate_trc) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                Gate TRC
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $gate_trc
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_stand_trc = isset($request->stand) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                Stand
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $stand
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_baggage_belt_trc = isset($request->baggage_belt) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                Baggage Belt
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $baggage_belt
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_pos_trc = isset($request->pos_trc) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                POS TRC
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $pos_trc
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_remarks = isset($request->remarks) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                REMARKS
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $remarks
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_crew = isset($request->crew) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                CREW
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $crew
+                </div>
+            </div>
+        </div>" : '';
+
+                    $my_pantry = isset($request->pantry) ?  " <div class='row'>
+                                    <div class='col-4 '>
+                                        <div class='lowerTabLabel fs-8 '>
+                                        PANTRY
+                                        </div>
+                                    </div>
+                                    <div class='col-8 '>
+                                        <div class='lowerTabValue fs-8'>
+                                        $pantry
+                                        </div>
+                                    </div>
+                                </div>" : '';
+
+                    $my_uplifted = isset($request->uplifted) ?  " <div class='row'>
+                                <div class='col-4 '>
+                                    <div class='lowerTabLabel fs-8 '>
+                                    UPLIFITED
+                                    </div>
+                                </div>
+                                <div class='col-8 '>
+                                    <div class='lowerTabValue fs-8'>
+                                    $uplifted
+                                    </div>
+                                </div>
+                            </div>" : '';
+
+                    $my_captain = isset($request->captain) ?  " <div class='row'>
+                                <div class='col-4 '>
+                                    <div class='lowerTabLabel fs-8 '>
+                                    CAPTAIN
+                                    </div>
+                                </div>
+                                <div class='col-8 '>
+                                    <div class='lowerTabValue fs-8'>
+                                    $captain
+                                    </div>
+                                </div>
+                            </div>" : '';
+
+                    $my_dow = isset($request->dow) ?  " <div class='row'>
                             <div class='col-4 '>
                                 <div class='lowerTabLabel fs-8 '>
-                     RTOW
+                                 DOW
                                 </div>
                             </div>
                             <div class='col-8 '>
                                 <div class='lowerTabValue fs-8'>
-                                $rtow
+                                $dow
                                 </div>
                             </div>
+                        </div>" : '';
+
+                    $my_doi_trc = isset($request->doi_trc) ?  " <div class='row'>
+                            <div class='col-4 '>
+                                <div class='lowerTabLabel fs-8 '>
+                                DOI TRC
+                                </div>
+                            </div>
+                            <div class='col-8 '>
+                                <div class='lowerTabValue fs-8'>
+                                $doi_trc
+                                </div>
+                            </div>
+                        </div>" : '';
+                    $my_mtow = isset($request->mtow) ?  " <div class='row'>
+                        <div class='col-4 '>
+                            <div class='lowerTabLabel fs-8 '>
+                            MTOW
+                            </div>
+                        </div>
+                        <div class='col-8 '>
+                            <div class='lowerTabValue fs-8'>
+                            $mtow
+                            </div>
+                        </div>
+                    </div>" : '';
+
+                    $my_rtow = isset($request->rtow) ?  " <div class='row'>
+                                        <div class='col-4 '>
+                                            <div class='lowerTabLabel fs-8 '>
+                                 RTOW
+                                            </div>
+                                        </div>
+                                        <div class='col-8 '>
+                                            <div class='lowerTabValue fs-8'>
+                                            $rtow
+                                            </div>
+                                        </div>
                         </div>" : '';
 
         $my_taxi = isset($request->taxi) ?  " <div class='row'>
@@ -3076,6 +3563,19 @@ $mhb_dhr
                     <div class='col-8 '>
                         <div class='lowerTabValue fs-8'>
                         $taxi
+                        </div>
+                    </div>
+                </div>" : '';
+
+        $my_tof_fuel = isset($request->tof_fuel) ?  " <div class='row'>
+                    <div class='col-4 '>
+                        <div class='lowerTabLabel fs-8 '>
+                        TOF
+                        </div>
+                    </div>
+                    <div class='col-8 '>
+                        <div class='lowerTabValue fs-8'>
+                        $tof_fuel
                         </div>
                     </div>
                 </div>" : '';
@@ -3294,18 +3794,21 @@ $mhb_dhr
                 $user_name
                 <div class='border border-secondary p-1 rounded mt-2'>
                 $my_gate_trc
+                $my_stand_trc
+                $my_baggage_belt_trc
                 $my_pos_trc
                 $my_trcname
-               $my_remarks
-               $my_crew
-               $my_pantry
-               $my_uplifted
-               $my_captain
-               $my_dow
-               $my_doi_trc
+                $my_remarks
+                $my_crew
+                $my_pantry
+                $my_uplifted
+                $my_captain
+                $my_dow
+                $my_doi_trc
                 $my_mtow
                 $my_rtow
                 $my_taxi
+                $my_tof_fuel
                 $my_block
                 $my_altn
                 $my_take_off
@@ -3329,8 +3832,19 @@ $mhb_dhr
         ];
 
 
-        Chat::create($data);
-
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id'       =>  $chat->id,
+                        'recipient_id'  =>  $user->id,
+                    ]);
+                }
+            }
+        }
         return response()->json($flight_id);
     }
 
@@ -3437,4 +3951,3 @@ $mhb_dhr
         return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
     }
 }
-

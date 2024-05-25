@@ -1,33 +1,30 @@
-<x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
-    @section('title')
-    Library
-    @endsection
-
-    <div class="navigation my-0 ">
-        <ul class="nav nav-tabs nav-line-tabs mb-5 " role="tablist">
-            <li class="nav-item" role="presentation">
-                <a class="nav-link active " data-bs-toggle="tab" aria-selected="true" role="tab" tabindex="-1">Home /
-                    Admin / Library</a>
-            </li>
-        </ul>
+    <x-default-layout>
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        @section('title')
+        Library
+        @endsection
+        <div class=" d-flex align-items-start">
+            <div aria-label="Breadcrumb" class="steps rounded">
+                <ul class="d-flex mb-0 list-style-none ps-0">
+                    <li><a href="#">Admin</a></li>
+                    <li><a href="#" class="secondStep">Library</a></li>
+                </ul>
+            </div>
+        </div>
         <ul class="nav nav-tabs nav-line-tabs " role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                    class="active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                  class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
                     DHS
                 </a>
             </li>
             <li class="nav-item-inner" role="presentation">
-                <a class=" nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                     role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
                     Airline
                 </a>
             </li>
         </ul>
-    </div>
-
     <div class="tab-content">
         <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabDhs">
 
@@ -46,7 +43,7 @@
                 <a href="{{ url('/Read&Sign') }}">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                         data-target="">
-                        Read & Sign 
+                        Read & Sign
                     </button></a>
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
@@ -85,7 +82,7 @@
                     <div class="row">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -182,7 +179,7 @@
                     <table class="table align-middle" id="kt_table_library">
                         <thead class="text-center">
                             <tr class="align-middle">
-                              
+
                                 <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
@@ -228,7 +225,7 @@
             <div class="row mb-4">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
@@ -469,7 +466,7 @@
                     type: "GET",
                 },
                 columns: [
-                 
+
                     { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
                     { data: 'name', name: 'name', class: 'text-nowrap' },
                     { data: 'abbr', name: 'abbr', class: 'text-nowrap' },

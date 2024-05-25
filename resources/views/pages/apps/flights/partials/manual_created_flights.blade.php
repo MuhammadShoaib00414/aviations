@@ -18,11 +18,11 @@
     <div class="row mb-2 mt-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                <input type="text" data-kt-docs-table-filter="search" id="manual-created-flight-search" name="manual-created-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter ">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -98,7 +98,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle tableStandard mt-3">
+<div class="data-table table-responsive align-middle tableStandard mt-1">
     <table class="table dataTable align-middle" id="kt_table_manual_created_flights">
         <thead class="text-center">
             <tr class="align-middle">
@@ -128,7 +128,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
-                </th> 
+                </th>
 
             </tr>
             <tr>
@@ -151,7 +151,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
                 </th>
-                <!-- 
+                <!--
                 <th nowrap="nowrap" class="px-13">F
                 </th>
                 <th nowrap="nowrap" class="px-13">C
@@ -186,7 +186,7 @@
             </tr>
         </thead>
         <tbody>
-     
+
         </tbody>
     </table>
 </div>
@@ -259,7 +259,7 @@
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
-            
+
             if (btn.is('.btn-filter-apply')) {
                 DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
             }

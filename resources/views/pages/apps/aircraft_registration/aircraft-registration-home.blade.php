@@ -11,7 +11,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#" >Admin</a></li>
-                <li><a href="#" class="secondStep">Aircraft Registration</a></li>
+                <li><a href="#" class="secondStep w-200px">Aircraft Registration</a></li>
             </ul>
         </div>
     </div>
@@ -24,13 +24,13 @@
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
                 Certificates</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ms-3 "
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
                 Engine</button>
         </li>
@@ -758,7 +758,7 @@
             <div class="row mt-2 mb-4">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>

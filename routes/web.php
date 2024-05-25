@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\DelayCodeController;
+use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\SlaController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\Occ\FlightScheduleController;
@@ -98,7 +99,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
-    
+
 
 
     Route::name('user-management.')->group(function () {
@@ -167,6 +168,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //     return view('pages.apps.airlines.partials.addService');
         // });
         // Route::resource('/admin/services', ServiceController::class);
+        Route::view('/FHR-Report','pages.apps.airlines.partials.airline.fhr-detail-report');
         Route::get('/admin/services', [ServiceController::class,'index'])->name('services.index');
         Route::get('/admin/services/create', [ServiceController::class,'create'])->name('services.create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
@@ -260,20 +262,42 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //OCC
             //Punctuality
             Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
+            Route::view('/By-station','pages.apps.occ.punctuality.by-station');
             //Uld Report
             Route::view('/Uld-report','pages.apps.occ.uld-report');
             //SCM Report
             Route::view('/Scm-report','pages.apps.occ.scm-report');
+            //Monthly-Statics
+            Route::view('/Monthly-Statics','pages.apps.occ.monthly-statics');
+            //Pax-report
+            Route::view('/Pax-report','pages.apps.occ.pax-report');
+            //Pax-detail-report
+            Route::view('/Pax-detailed-report','pages.apps.occ.pax-detailed');
+            //Pax-report-detail
+            Route::view('/Pax-report-detail','pages.apps.occ.pax-report-detail');
+            //Pax-transfer-detail
+            Route::view('/Pax-transfer-report','pages.apps.occ.pax-transfer-report');
+            //PTS-report
+            Route::view('/PTS-report','pages.apps.occ.pts-report');
+            //OPS-report
+            Route::view('/OPS-report','pages.apps.occ.ops-report');
 
         //License-Approval
         Route::view('/Licence-Approval','pages.apps.license-approval.index');
         //Modules
         Route::view('/Modules','pages.apps.modules.index');
+        //Organisation
+        Route::view('/Organisation','pages.apps.organisation.organisation');
+        //Telephone-Directory
+        Route::view('/Telephone-Directory','pages.apps.telephone-directory.index');
+        //User-Modules
+        Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         //Department
         Route::view('/Department','pages.apps.Department.index');
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
-
+        //Delay codes
+        Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });
@@ -291,6 +315,8 @@ Route::view('/ldm-parse', 'pages.custom.ldm_parse');
 Route::view('/pnl-parse', 'pages.custom.pnl_parse');
 Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
+Route::view('/cal-parse', 'pages.custom.cal_parse');
+Route::view('/psm-parse', 'pages.custom.psm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
@@ -322,7 +348,9 @@ Route::get('/ldm-testing', function() {
 });
 
 Route::get('/update-sequence/{date}', function ($date) {
-    dd(flightSequenceStore($date));
+    FlightSequence::truncate();
+    flightSequenceStoreNew($date);
+    return "Done";
 });
 
 Route::get('/update-flight-numbers', function () {
@@ -421,126 +449,11 @@ Route::get('getFlightPlaneFinder/{flight_id}', function ($flight_id) {
 Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getFlightData']);
 
 use App\Models\Admin\FlightSequences;
+use App\Models\Admin\Airport;
 Route::get('/flight_suquence_store',function(){
+    $date   =   "2024-05-22";
+    // FlightSequence::truncate();
        
-        $totalRows = FlightSequences::where('airline_id', 12)
-            ->whereDate('flight_date', '=', '2024-3-20')
-            ->distinct('row')
-            ->count('row');
-
-        for ($i=1; $i <= $totalRows ; $i++) {
-            $row1 = FlightSequences::where('airline_id', 12)
-                ->whereDate('flight_date', '=', '2024-3-20')
-                ->where('row',$i)
-                ->orderBy('id','desc')
-                ->first();
-            // echo $i;
-            // echo "<br>";
-            if (!empty($row1)) {
-                $col    =   $row1->column;
-                $row    =   $row1->row;
-                for ($j = $i+1; $j <= $totalRows; $j++) {
-                    $row2 = FlightSequences::where('airline_id', 12)
-                        ->whereDate('flight_date', '=', '2024-3-20')
-                        ->where('row',$j)
-                        ->orderBy('id','ASC')
-                        ->first();
-                    // echo !empty($row2)?$row2->flight_info:'-';
-                    // echo "<br>";
-                    if (!empty($row2) && $row2->scheduled_departure_time > $row1->scheduled_arrival_time) {
-                    // dd($row2);
-                        ++$col;
-                        $row2->update([
-                            'row'       =>  $row,
-                            'column'    =>  $col,
-                        ]);
-                        $row1 = $row2;
-                        $paired_flight = FlightSequences::where('airline_id', 12)
-                            ->whereDate('flight_date', '=', '2024-3-20')
-                            ->where('paired_id',$row2->flight_id)
-                            ->first();
-                        if (!empty($paired_flight)) {
-                            $row1 = $paired_flight;
-                            ++$col;
-                            $paired_flight->update([
-                                'row'       =>  $row,
-                                'column'    =>  $col,
-                            ]);
-                        }
-                    }
-                }
-            }
-        }
-        dd($totalRows);
-
-        // $is_exist = App\Models\FlightSequence::where('flight_day','02')->first();
-        // if(isset($is_exist)){
-        //     return "already inserted record for this date";
-        // }else{
-        //     $flights    =   App\Models\Admin\Flight::select(
-        //         'id',
-        //         'airline_id',
-        //         'flight_day',
-        //         'flight_info',
-        //         'scheduled_departure_time',
-        //         'scheduled_arrival_time',
-        //         'departure_airport_id',
-        //         'arrival_airport_id',
-        //     )
-        //     ->where([
-        //         'airline_id' => '22',
-        //         'flight_day' => '02',
-        //     ])
-        //     ->orderBy('flight_info', 'ASC')
-        //     ->orderBy('scheduled_arrival_time', 'ASC')
-        //     ->get();
-
-        //     $n      =   count($flights);
-        //     $row    =   1;
-
-        //     $records    =   [];
-
-        //     for ($i = 0; $i < $n - 1; $i++) {
-
-        //         if (array_key_exists($flights[$i]->id,$records))
-        //         {
-        //             continue;
-        //         } else {
-        //             $records[$flights[$i]->id] = $flights[$i];
-        //         }
-
-        //         for ($j = $i+1; $j < $n; $j++) {
-        //             if (
-        //                 $flights[$i]->arrival_airport_id == $flights[$j]->departure_airport_id
-        //                 && $flights[$j]->scheduled_departure_time > $flights[$i]->scheduled_arrival_time
-        //                 && $flights[$i]->departure_airport_id == $flights[$j]->arrival_airport_id
-        //             )
-        //             {
-        //                 $records[$flights[$j]->id]  =   $flights[$j];
-        //                 $records[$flights[$j]->id]->paired_id = $flights[$i]->id; // Set paired_id for the other flight
-        //                 break;
-        //             }
-        //         }
-        //     }
-
-        //     $jsonData =  json_encode($records);
-
-        //     $data = json_decode($jsonData, true);
-        //         foreach ($data as $flight) {
-        //             $flight_sequence = new App\Models\FlightSequence;
-        //             $flight_sequence->paired_id=$flight['paired_id'] ?? null;
-        //             $flight_sequence->flight_id=$flight['id'];
-        //             $flight_sequence->airline_id=$flight['airline_id'];
-        //             $flight_sequence->flight_day=$flight['flight_day'];
-        //             $flight_sequence->flight_info=$flight['flight_info'];
-        //             $flight_sequence->scheduled_departure_time=$flight['scheduled_departure_time'];
-        //             $flight_sequence->scheduled_arrival_time=$flight['scheduled_arrival_time'];
-        //             $flight_sequence->arrival_airport_id=$flight['arrival_airport_id'];
-        //             $flight_sequence->departure_airport_id=$flight['departure_airport_id'];
-        //             $flight_sequence->save();
-        //         }
-        // }
-        // return "record inserted";
 });
 
 Route::get('flight-sequences-show',function(){
@@ -726,6 +639,32 @@ Route::get('flight_sequences_set_cols_rows',function(){
 });
 
 Route::get('set-flight-numbers',function(){
+    $flights = Flight::whereNotNull('temp_flight_schedule_id')->get();
+
+    foreach ($flights as $key => $flight) {
+        $date = Carbon::parse($flight->scheduled_departure_time);
+        $flight_day    =   $date->day;
+        // $r = "N";
+        if ($flight_day != $flight->flight_day) {
+            $flight->update(['flight_day' => $flight_day]);
+            // $r = "N";
+            // echo $r."==".$flight->flight_day."==".$flight->scheduled_departure_time;
+            // echo "<br>";
+        }
+        // FlightNumber::where('id',$flight->master_id)->delete();
+        // FlightSequences::where('flight_id',$flight->id)->delete();
+        // $flight->forceDelete();
+    }
+    die();
+    // $flights = Flight::whereNotNull('temp_flight_schedule_id')->whereDate('flight_datetime', '>=', '2024-05-17')->get();
+
+    // foreach ($flights as $key => $flight) {
+    //     FlightNumber::where('id',$flight->master_id)->delete();
+    //     FlightSequences::where('flight_id',$flight->id)->delete();
+    //     $flight->forceDelete();
+    // }
+    // die();
+
     $flights = Flight::all();
     foreach ($flights as $key => $flight) {
         $flight_info = trim($flight->flight_info);
@@ -763,10 +702,58 @@ Route::get('set-flight-numbers',function(){
 });
 
 Route::get("spaces",function(){
-    $totalRows = FlightSequences::where('airline_id', 22)
-        ->whereDate('flight_date', '=', '2024-3-23')
-        ->distinct('row')
-        ->count('row');
+    $h_row = 1;
+    $rows_array = [];
+    $h_airports = App\Models\Admin\Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+    foreach ($h_airports as $key => $h_airport) {
+
+        $rows = FlightSequences::where('airline_id', 37)
+            ->whereDate('flight_date', '=', '2024-5-17')
+            ->where(function ($query) use ($h_airport) {
+                $query->where('departure_airport_id', $h_airport)
+                      ->orWhere('arrival_airport_id', $h_airport);
+            })
+        //     ->orderByRaw('FIELD(departure_airport_id, ' . implode(',', $h_airports) . ')')
+        //     ->orderByRaw('FIELD(arrival_airport_id, ' . implode(',', $h_airports) . ')')
+        //     ->orderBy('row','ASC')
+        //     ->get();
+        // dd($rows);
+
+            ->groupBy('row')
+            ->pluck('row')
+            ->toArray();
+        if (isset($rows) && count($rows) > 0) {
+            foreach ($rows as $key => $row_num) {
+                if (!in_array($row_num, $rows_array)) {
+                    $rows_array[]   =   $row_num;
+
+                    $r=  FlightSequences::where('airline_id', 37)
+                        ->whereDate('flight_date', '=', '2024-5-17')
+                        ->where(function ($query) use ($h_airport) {
+                            $query->where('departure_airport_id', $h_airport)
+                                  ->orWhere('arrival_airport_id', $h_airport);
+                        })
+                        ->where('row',$row_num)
+                        ->update(['row' => $h_row]);
+                        if ($r) {
+                            echo $row_num;
+                            echo "<br>";
+                        }
+                    echo $row_num."==".$h_row;
+                    echo "<br>";
+                    $h_row++;
+
+                }
+                // if ($row_num != $h_row ) {
+                // }
+            }
+        }
+            // ->orderBy('row', 'ASC')
+            // ->orderBy('column', 'ASC')
+            // ->get();
+    }
+    die();
+    dd($flights);
     for ($i=1; $i <= $totalRows ; $i++) {
         $row1 = FlightSequences::where('airline_id', 22)
             ->whereDate('flight_date', '=', '2024-3-23')

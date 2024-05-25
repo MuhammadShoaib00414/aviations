@@ -10,19 +10,19 @@
             <div class="row">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search ">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-solid ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -48,7 +48,7 @@
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
+                                <i class="ki-solid ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>

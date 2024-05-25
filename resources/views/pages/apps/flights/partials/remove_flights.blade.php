@@ -2,12 +2,12 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
         <div class="width100">
             <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox" type="checkbox" id="selectCancelAllCheckbox" aria-label="Select All">
-                <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectCancelAllCheckbox">Select All</label>
+                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Remove-selectAllCheckbox" flight-for="Remove" type="checkbox" id="selectRemoveAllCheckbox" aria-label="Select All">
+                <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectRemoveAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-4">
                 <button type="button" class="blueBtn rounded fs-7 py-1 restoreFlightMultiple" action-from="Remove">Restore selected flights</button>
-                <button type="button" class="deleteBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Remove">Cancel selected flights</button>
+                <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="Remove">Cancel selected flights</button>
             </div>
         </div>
     </div>
@@ -15,11 +15,11 @@
     <div class="row mb-2 mt-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="remove-flight-search" name="remove-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                <input type="text" data-kt-docs-table-filter="search" id="remove-flight-search" name="remove-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -95,7 +95,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle tableStandard mt-3">
+<div class="data-table table-responsive align-middle tableStandard mt-1">
     <table class="table dataTable align-middle" id="kt_table_remove_flights">
         <thead class="text-center">
             <tr class="align-middle">
@@ -125,7 +125,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="3">
                     Created
-                </th> 
+                </th>
 
             </tr>
             <tr>
@@ -160,7 +160,7 @@
             </tr>
         </thead>
         <tbody>
-     
+
         </tbody>
     </table>
 </div>
@@ -202,9 +202,9 @@
             columns: [
                 { data: 'sel', searchable: false, sortable: false },
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',searchable: false, sortable: false },
-                { data: 'flight' },
-                { data: 'call_sign' },
+                { data: 'actions',searchable: false, sortable: false,class:'text-start text-nowrap' },
+                { data: 'flight',class:'text-start text-nowrap' },
+                { data: 'call_sign',class:'text-start text-nowrap' },
                 { data: 'staff_assigned' },
                 { data: 'departure' },
                 { data: 'arrival' },
@@ -234,7 +234,7 @@
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
-            
+
             if (btn.is('.btn-filter-apply')) {
                 DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
             }
@@ -250,7 +250,7 @@
         $('#remove-flight-search').on('input', function () {
             DataTables.ajax.reload();
         });
-        
+
         $(document).on('submit','#searchForm',function(){
             if ($("#removeFlightsTab").hasClass("active")) {
                 DataTables.ajax.reload();

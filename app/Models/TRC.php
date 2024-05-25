@@ -45,6 +45,8 @@ class TRC extends Model
         'pos_trc',
         'gate_trc',
         'tof_fuel',
+        'stand',
+        'baggage_belt',
     ];
 
 

@@ -23,8 +23,8 @@
 
     <div class="row  align-items-center">
         <form action="javascript:void(0)" id="searchForm" class="d-flex">
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center mt-4">
-                <label class="w-50px me-1" for="airline_id">Airline</label>
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                <label class="w-60px me-1" for="airline_id">Airline</label>
                 <div class="input-group">
                     <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
                         <option value=""></option>
@@ -39,7 +39,7 @@
             </div>
 
             <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-1" for="airport_id">Airport</label>
+                <label class="w-60px me-1" for="airport_id">Airport</label>
                 <div class="input-group">
                     <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport_id" name="airport_id">
                         <option value=""></option>
@@ -54,7 +54,7 @@
                 <label class="w-50px me-1" for="from_date">From</label>
                 <div class="input-group">
                     <input  type="text" name="from_date" placeholder="YYYY-MM-DD" id="from_date" autocomplete="off"
-                        class="input rounded w-125px h-25px">
+                        class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
                 <label class="w-50px me-1" id="to_date">To</label>
                 <div class="input-group">
                     <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD" autocomplete="off"
-                        class="input rounded w-125px h-25px">
+                        class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
                 </div>
             </div>
 
@@ -84,33 +84,33 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active" tabindex="-1">
+            class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" tabindex="-1">
                 Live
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                 Cancelled
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                 Removed
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"  role="tab" aria-selected="false" id="manualCreatedFlightsTab"  href="#manualCreatedFlights" data-bs-toggle="tab" tabindex="-1">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"  role="tab" aria-selected="false" id="manualCreatedFlightsTab"  href="#manualCreatedFlights" data-bs-toggle="tab" tabindex="-1">
                 Manually Created
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
                 data-bs-toggle="tab" tabindex="-1">
                 Auto Created
             </a>
@@ -279,8 +279,8 @@
                             <input type="hidden" name="flight_datetime" id="r_flight_datetime">
                             <input type="hidden" name="remove_from" id="remove_from">
                             <div class="col-md-12 mb-2">
-                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal<span class="text-danger">*</span></label>
-                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="removal_reason" placeholder="Reason For Removal" required>
+                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Removal</label>
+                                <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50" value="" name="removal_reason" id="removal_reason" placeholder="Reason For Removal">
                             </div>
                         </div>
                     </div>
@@ -510,25 +510,19 @@
                 });
             }
 
-            // $(document).on('click','.datetimepicker-view',function(){
-            //     var sl = $(this);
-            //     sl.css('display', 'none');
-            //     sl.addClass("active");
-            //     sl.parent().find('.datetimepicker-input').attr('type', 'text');
-            //     sl.parent().find('.datetimepicker-input').addClass("active");
-            //     sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
-            // });
-
             $(document).ready(function(){
                 $('.selectAllCheckbox').change(function(){
-                    $('.select-checkbox').prop('checked', $(this).prop('checked'));
+                    var flight_for = $(this).attr('flight-for');
+                    $('.'+flight_for+'-select-checkbox').prop('checked', $(this).prop('checked'));
                 });
 
-                $(document).change('.select-checkbox',function(){
-                    if($('.select-checkbox:checked').length == $('.select-checkbox').length){
-                        $('.selectAllCheckbox').prop('checked', true);
+                $(document).on('change', '.select-checkbox', function() {
+                    var flight_for = $(this).attr('flight-for');
+
+                    if ($('.' + flight_for + '-select-checkbox:checked').length === $('.' + flight_for + '-select-checkbox').length) {
+                        $("." + flight_for + "-selectAllCheckbox").prop('checked', true);
                     } else {
-                        $('.selectAllCheckbox').prop('checked', false);
+                        $("." + flight_for + "-selectAllCheckbox").prop('checked', false);
                     }
                 });
             });
@@ -647,14 +641,17 @@
                                 toastr.error("Error", data.message, '');
                             } else {
                                 $("#cancelMultipleFlightModal").modal('hide');
-                                $("#cancel_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("#cancel_multiple_flight_form")[0].reset();
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
                                     loadCancelFlights();
                                 } else if(action_from == "AutoCreated") {
                                     loadAutoCreatedlights();
+                                } else if(action_from == "Remove") {
+                                    loadRemoveFlights();
                                 }
                             }
                         },
@@ -707,12 +704,15 @@
                                 $("#removeMultipleFlightModal").modal('hide');
                                 $("#remove_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
                                     loadCancelFlights();
                                 } else if(action_from == "AutoCreated") {
                                     loadAutoCreatedlights();
+                                } else if(action_from == "Remove") {
+                                    loadRemoveFlights();
                                 }
                             }
                         },
@@ -729,7 +729,7 @@
                 $(document).on('click','.restoreFlightMultiple',function(){
                     var action_from = $(this).attr("action-from");
                     var checkedIds = []; // Array to store checked checkbox IDs
-                    $('.select-checkbox:checked').each(function(){
+                    $('.'+action_from+'-select-checkbox:checked').each(function(){
                         checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
                     });
 
@@ -749,7 +749,7 @@
                     var action_from             =   $("#restore_m_action_from").val()??"";
 
                     $.ajax({
-                        url: "{{route('flight-watch.remove_multiple_flights')}}",
+                        url: "{{route('flight-watch.restore_multiple_flights')}}",
                         method: 'POST',
                         data: {
                             'flight_ids': flight_ids,
@@ -762,6 +762,7 @@
                                 $("#restoreMultipleFlightModal").modal('hide');
                                 $("#restore_multiple_flight_form")[0].reset();
                                 toastr.success("Success", data.message, '');
+                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
                                     loadLiveFlights();
                                 } else if(action_from == "Cancel"){
@@ -849,7 +850,7 @@
                     $('#removeFlightModal').modal('show');
                     if (remove_from == "Live") {
                         $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
-                        $("#removal_reason").attr('required', 'required');
+                        // $("#removal_reason").attr('required', 'required');
                     } else {
                         $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
                         $("#removal_reason").removeAttr('required');
@@ -961,7 +962,7 @@
                             } else {
                                 $("#cancelFlightModal").modal('hide');
                                 $("#cancel_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                toastr.success("", data.message, '');
                                 if (cancel_from == "Live") {
                                     loadLiveFlights();
                                 } else if(cancel_from == "Remove"){

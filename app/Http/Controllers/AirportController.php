@@ -92,14 +92,14 @@ class AirportController extends Controller
                 ->addColumn('actions', function ($row) {
                     if($row->status == "Active") {
                         return '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="btn btn-danger btn-disable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
-                                <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
+                                <button type="button" class="deleteBtn btn-disable p-2 text-nowrap rounded-start" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
+                                <button type="button" class="greenBtn p-2 text-nowrap rounded-end">Licenses Approvals</button>
                             </div>';
                     }else{
                         return '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="btn btn-info btn-enable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
-                                <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
-                                <button type="button" class="btn btn-warning btn-sm p-2">Edit</button>
+                                <button type="button" class="blueBtn btn-enable p-2 text-nowrap rounded-start" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
+                                <button type="button" class="greenBtn p-2 text-nowrap">Licenses Approvals</button>
+                                <button type="button" class="editBtn p-2 text-nowrap rounded-end">Edit</button>
 
                             </div>';
                     }
@@ -129,14 +129,14 @@ class AirportController extends Controller
         return view('pages.apps.airport.partials.airport_detail',['id' => $id]);
     }
     public function aircraft(Request $request,$id) {
-        
+
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-    
+
         if ($request->ajax()) {
             $instance = Aircraft::query()
             ->where('airport_id',$id)
-          
+
             ->orderBy('id', 'desc');
 
             // if ($request->has('filter_status')) {
@@ -211,7 +211,7 @@ class AirportController extends Controller
             })
             ->editColumn('min_ccm', function ($row){
                 return $row->min_ccm ? : '--';
-              
+
             })
 
             ->editColumn('poi_ccm', function ($row){
@@ -228,7 +228,7 @@ class AirportController extends Controller
                     <button type="button" class="deleteBtn">Delete</button>
                 </div>
             </td>';
-                
+
             })
 
             // ->filterColumn('country', function($query, $keyword) {
@@ -239,9 +239,9 @@ class AirportController extends Controller
             ->rawColumns(['id','actions'])
             ->make();
         }
-        
+
     }
-    
+
 
     // public function deleycode(Request $request) {
 
@@ -252,8 +252,8 @@ class AirportController extends Controller
     //         $instance = Delay::query()
     //         ->orderBy('id', 'ASC');
 
-        
-            
+
+
     //         return DataTables::of($instance)
     //             ->addIndexColumn()
     //             ->editColumn('delay_id', function ($row){
@@ -320,16 +320,16 @@ class AirportController extends Controller
     //             ->addColumn('actions', function ($row) {
     //                 if($row->status == "Active") {
     //                     return '<div class="btn-group btn-group-sm" role="group">
-    //                             <button type="button" class="btn btn-danger btn-disable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
-    //                             <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
-    //                             <a href="'.route('admin.airport-sla.index', ['id' => $row->id]).'" class="btn btn-warning btn-sm p-2" >Edit</a>
+    //                             <button type="button" class="deleteBtn btn-disable p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
+    //                             <button type="button" class="greenBtn p-2">Licenses Approvals</button>
+    //                             <a href="'.route('admin.airport-sla.index', ['id' => $row->id]).'" class="editBtn p-2" >Edit</a>
 
     //                         </div>';
     //                 }else{
     //                     return '<div class="btn-group btn-group-sm" role="group">
-    //                             <button type="button" class="btn btn-info btn-enable btn-sm p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
-    //                             <button type="button" class="btn btn-success btn-sm p-2">Licenses Approvals</button>
-    //                             <button type="button" class="btn btn-warning btn-sm p-2">Edit</button>
+    //                             <button type="button" class="blueBtn btn-enable p-2" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
+    //                             <button type="button" class="greenBtn p-2">Licenses Approvals</button>
+    //                             <button type="button" class="editBtn p-2">Edit</button>
 
     //                         </div>';
     //                 }
@@ -343,7 +343,7 @@ class AirportController extends Controller
     //             ->make();
     //     }
 
-        
+
     // }
     public function update_airport_status($status, Airport $airport) {
         try {

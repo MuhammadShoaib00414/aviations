@@ -46,7 +46,7 @@ class FlightCommModalResource extends JsonResource
         if(!empty($this->aircraftType?->icao)) {
             $aircraft_aircraft_gate .= "({$this->aircraftType?->icao})";
         }
-        
+
         if(!empty($capacityString)) {
             $aircraft_aircraft_gate .= " | {$capacityString}";
         }
@@ -76,11 +76,22 @@ class FlightCommModalResource extends JsonResource
             'aircraft' => [
                 'id' => $this->aircraft?->id,
                 'name' => $this->aircraft?->name,
+                'config_a' => $this->aircraft?->config_a ,
+                'config_c' => $this->aircraft?->config_c ,
+                'config_w' => $this->aircraft?->config_w ,
+                'config_y' => $this->aircraft?->config_y ,
                 'aircraftType' => [
                     'id' => $this->aircraft?->aircraftType?->id,
                     'icao' => $this->aircraft?->aircraftType?->icao,
-                    'iata' => $this->aircraft?->aircraftType?->iata_name
+                    'iata' => $this->aircraft?->aircraftType?->iata_name,
+                    'airline_id' => $this->aircraft?->aircraftType?->airline_id
                 ],
+            ],
+            'aircraftType' => [
+                'id' => $this->aircraftType?->id,
+                'icao' => $this->aircraftType?->icao,
+                'iata' => $this->aircraftType?->iata_name,
+                'airline_id' => $this->aircraftType?->airline_id
             ],
             'departure_airport' => [
                 'id' => $this->departureAirport?->id,
@@ -108,9 +119,14 @@ class FlightCommModalResource extends JsonResource
             ],
 
             'flight' => [
+                'aircraft_type_id'      => $this->aircraft_type_id ?? null,
+                'flight_number_id'      => $this->flight_number_id,
+                'master_id'             =>  $this->master_id,
                 'sector_ldm'            => $this->sector_ldm ,
                 'call_sign'         =>  $this->call_sign??'',
                 'gate'              =>   $this->gate ?? '',
+                'stand'              =>   $this->stand ?? '',
+                'baggage_belt'              =>   $this->baggage_belt ?? '',
                 'id'                => $this->id,
                 'flight_info'       => $this->flight_info,
                 'flight_no_icao'    => $flight_no_with_icao,
@@ -156,16 +172,23 @@ class FlightCommModalResource extends JsonResource
                 'crew'              => $this->crew ?? '-',
                 'baggage'           => $this->baggage ?? '-',
                 'baggage_pcs'       => $this->baggage_pcs ?? '-',
+                'transit'               => $this->transit ?? '-',
+                'transit_pcs'               => $this->transit_pcs ?? '-',
                 'cargo'             => $this->cargo ?? '-',
                 'cargo_pcs'         => $this->cargo_pcs ?? '-',
                 'mail'              => $this->mail ?? '-',
                 'mail_pcs'          => $this->mail_pcs ?? '-',
+                'eic'                   => $this->eic ?? '-',
+                'eic_pcs'                   => $this->eic_pcs ?? '-',
                 'total_bcem'        => $total_bcem ?? '-',
                 'fuel'              => '-',
-                'capacity_f'        => str_replace('F','', $this->capacity_f) ?? '-',
-                'capacity_c'        => str_replace('C','', $this->capacity_c) ?? '-',
-                'capacity_w'        => str_replace('W','', $this->capacity_w) ?? '-',
-                'capacity_y'        => str_replace('Y','', $this->capacity_y) ?? '-',
+                'capacity_f'            => str_replace('F','', $this->capacity_f) ?? '-',
+                'capacity_c'            => str_replace('C','', $this->capacity_c) ?? '-',
+                'capacity_j'            => str_replace('J','', $this->capacity_j) ?? '-',
+                'capacity_w'            => str_replace('W','', $this->capacity_w) ?? '-',
+                'capacity_y'            => str_replace('Y','', $this->capacity_y) ?? '-',
+                'capacity_s'            => str_replace('S','', $this->capacity_s) ?? '-',
+                'capacity_m'            => str_replace('M','', $this->capacity_m) ?? '-',
 
                 'gate_staff'           =>   $this->gate_staff ?? '',
                 'pos'                   =>   $this->pos ?? '',
@@ -226,6 +249,31 @@ class FlightCommModalResource extends JsonResource
                     'details' =>  $this->trcs->details ?? '',
                     'gate_trc' =>  $this->trcs->gate_trc ?? '',
                     'pos_trc' =>  $this->trcs->pos_trc ?? ''
+                ],
+                'zone_seating'=> [
+                    'oa' =>  $this->zone_seating->oa ?? '',
+                    'ob' =>  $this->zone_seating->ob ?? '',
+                    'oc' =>  $this->zone_seating->oc ?? '',
+                    'od' =>  $this->zone_seating->od ?? '',
+                    'oe' =>  $this->zone_seating->oe ?? '',
+                ],
+                'catering'=> [
+                    'catering_f' =>  $this->catering->catering_f ?? '',
+                    'catering_c' =>  $this->catering->catering_c ?? '',
+                    'catering_w' =>  $this->catering->catering_w ?? '',
+                    'catering_y' =>  $this->catering->catering_y ?? '',
+                    'catering_inf' =>  $this->catering->catering_inf ?? '',
+                    'std_meal_f' =>  $this->catering->std_meal_f ?? '',
+                    'std_meal_c' =>  $this->catering->std_meal_c ?? '',
+                    'std_meal_w' =>  $this->catering->std_meal_w ?? '',
+                    'std_meal_y' =>  $this->catering->std_meal_y ?? '',
+                    'std_meal_inf' =>  $this->catering->std_meal_inf ?? '',
+                    'spcl_meal_f' =>  $this->catering->spcl_meal_f ?? '',
+                    'spcl_meal_c' =>  $this->catering->spcl_meal_c ?? '',
+                    'spcl_meal_w' =>  $this->catering->spcl_meal_w ?? '',
+                    'spcl_meal_y' =>  $this->catering->spcl_meal_y ?? '',
+                    'spcl_meal_inf' =>  $this->catering->spcl_meal_inf ?? '',
+
                 ]
             ],
         ];

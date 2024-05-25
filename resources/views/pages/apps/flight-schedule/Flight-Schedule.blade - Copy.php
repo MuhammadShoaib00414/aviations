@@ -45,12 +45,12 @@
         <div class="row mb-4">
             <div class="col ms-0 searchCol">
                 <div class="d-flex align-items-center position-relative my-1">
-                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        class="input rounded py-2 w-250px ps-15" placeholder="Search ">
                 </div>
             </div>
             <div class="col-sm-5 mt-1 m-t-1">
@@ -153,7 +153,7 @@
                             </tr>
                             @endforeach
                         @endif
-                       
+
 
                     </tbody>
                 </table>
@@ -189,7 +189,7 @@
                                 <td>{{$loop->iteration}}</td>
                                 <td>{{$pending_flight_schedule->template_name}}</td>
                                 <td>
-                                    <a href="{{route('occ.singleFlight',$pending_flight_schedule->id)}}" target="_blank"> 
+                                    <a href="{{route('occ.singleFlight',$pending_flight_schedule->id)}}" target="_blank">
                                     @if(!empty($pending_flight_schedule->Airline))
                                         <?php
                                         $image_path = ($pending_flight_schedule->Airline->picture) ? asset('storage/airline_img/' . $pending_flight_schedule->Airline->picture) : asset('storage/airline_img/no_logo.png');
@@ -202,9 +202,9 @@
                                 </td>
                                 <td>{{$pending_flight_schedule->from_date}}</td>
                                 <td>{{$pending_flight_schedule->to_date}}</td>
-                                
+
                                 <td>{{$pending_flight_schedule->created_at}}</td>
-                                
+
                                     @if(!empty($pending_flight_schedule->UpdatedBy))
                                         <td>
                                             {{$pending_flight_schedule->UpdatedBy->name}}
@@ -221,14 +221,14 @@
                             </tr>
                             @endforeach
                         @endif
-                       
+
 
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-   
+
     <div class="modal fade" id="Create-Schedule" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
