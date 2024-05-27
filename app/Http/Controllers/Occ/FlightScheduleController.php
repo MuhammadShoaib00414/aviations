@@ -175,7 +175,7 @@ class FlightScheduleController extends Controller
                 }
                 if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
                     foreach ($flight_datetime_array as $key => $flight_datetime) {
-                        flightSequenceStore($flight_datetime);
+                        flightSequenceStoreNew($flight_datetime);
                     }
                 }
                 ImportFlightSchedule::where('id',$request->id)->update(['status'=>'Approved']);

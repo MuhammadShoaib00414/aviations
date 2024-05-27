@@ -76,6 +76,8 @@ class FlightSequences extends Model
         return $this->hasOne(SSR::class, 'flight_id');
     }
 
+    
+
     public function delay()
     {
         return $this->hasOne(Delay::class, 'flight_id');
