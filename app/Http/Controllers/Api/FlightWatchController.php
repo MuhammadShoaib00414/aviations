@@ -248,6 +248,22 @@ class FlightWatchController extends Controller
                 $className = 'available-on_time'; // black - green
             }elseif ($schedule->flight?->created_by_email == 15) {
                 $className = 'on_time-available'; // green - black
+            }elseif ($schedule->flight?->created_by_email == 16) {
+                $className = 'et_delayed-on_time';
+            }elseif ($schedule->flight?->created_by_email == 17) {
+                $className = 'on_time-et_delayed';
+            }elseif ($schedule->flight?->created_by_email == 18) {
+                $className = 'available-delayed';
+            }elseif ($schedule->flight?->created_by_email == 19) {
+                $className = 'delayed-available';
+            }elseif ($schedule->flight?->created_by_email == 20) {
+                $className = 'on_time-edited_by_email';
+            }elseif ($schedule->flight?->created_by_email == 21) {
+                $className = 'edited_by_email-on_time';
+            }elseif ($schedule->flight?->created_by_email == 22) {
+                $className = 'delayed-edited_by_email';
+            }elseif ($schedule->flight?->created_by_email == 23) {
+                $className = 'edited_by_email-delayed';
             }elseif ($schedule->flight?->status == 'Cancelled') {
                 $className = 'cancelled'; // light_brown - green
             }else {
