@@ -563,7 +563,7 @@
                                         @foreach ($flight_delays as $item)
                                             <div class="row ">
                                                 <div class="col-lg-6 col-sm-6 fs-8">
-                                                    Delay Code 
+                                                    Delay Code
                                                     <div class="d-flex">
                                                         <select type="text" class="input rounded mb-1 fs-8 h-25px delay_code" fdprocessedid="xwygei" id="delay_code_{{ $item->id }}">
                                                             @foreach ($flight_delays as $sub)
@@ -627,7 +627,7 @@
                                         </div>
                                     @endif
                                     </div>
-                                    
+
                                 </div>
 
                                 @php
@@ -658,7 +658,7 @@
                                         <button class="h-20px w-50px submitButton-green submitButton" id="addRowBtn">Add</button>
                                         <button class="h-20px w-65px mx-0 submitButton-red submitButton removeButton">Remove</button>
                                     </div>
-                                {{-- 
+                                {{--
                                 @if ($flight_delays_count > 0)
                                 @else
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
@@ -1752,10 +1752,11 @@
                             DIVERSION
                         </h5>
 
-                        <button type="button" class="close w-40px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+
                     </div>
                     <div class="modal-body py-4">
                         <div class="row">
@@ -1841,10 +1842,10 @@
                             RR.
                         </h5>
 
-                        <button type="button" class="close w-40px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                     </div>
                     <div class="modal-body py-4">
                         <div class="row">
@@ -1883,10 +1884,10 @@
                             FR.
                         </h5>
 
-                        <button type="button" class="close w-40px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                        data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                     </div>
                     <div class="modal-body py-4">
                         <div class="row">
@@ -5777,7 +5778,7 @@
                             .responseJSON.message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
-                });    
+                });
             });
 
             $(document).on('click',"#removeFlightBtn",function(){
@@ -5823,7 +5824,7 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-                
+
             });
             // $('#addRowBtn').click(function() {
 
@@ -5919,7 +5920,7 @@
                 formData.delay_data = delayData;
                 // formData.delay_data_create = delayData_create;
                 var flight_datetime = $("#flight_datetime").val();
-        
+
                 $.ajax({
                     url: "{{ route('update_flight') }}",
                     method: 'POST',
