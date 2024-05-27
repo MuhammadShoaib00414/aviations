@@ -28,7 +28,7 @@ class FlightColorsProcess extends Command
     public function handle()
     {
         $flights = Flight::whereNotNull('airline_id')
-                    //->whereId(11331)
+                    //->whereId(11332)
                     ->whereDate('scheduled_arrival_time', Carbon::now()->format('Y-m-d'))
                     ->orderBy('scheduled_arrival_time','ASC')
                     ->get();
@@ -50,9 +50,9 @@ class FlightColorsProcess extends Command
                 $tdn                        = $flight->tdn;
                 $ata                        = $flight->ata;
 
-                if(!empty($ata) and !empty($sta) and Carbon::parse($ata)->lt(Carbon::parse($sta))) {
-                    $flight->created_by_email = 4; // on_time
-                }else if(!empty($ata) and !empty($sta) and Carbon::parse($ata)->gt(Carbon::parse($sta))) {
+                if($this->is_arrival_delay($sta, $eta, $ata) === false and $this->is_departure_delay($std, $etd, $atd) === false) {
+                    $flight->created_by_email = 4;// on_time
+                }elseif(!empty($ata) and !empty($sta) and Carbon::parse($ata)->gt(Carbon::parse($sta))) {
                     $flight->created_by_email = 9; // delayed-on_time
                 }else if(!empty($atd) and !empty($std) and Carbon::parse($atd)->lt(Carbon::parse($std))) {
                     $flight->created_by_email = 7; // on_time-delayed
@@ -61,13 +61,17 @@ class FlightColorsProcess extends Command
                 }else if($this->is_arrival_delay($sta, $eta, $ata) and $this->is_departure_delay($std, $etd, $atd)) {
                     $flight->created_by_email = 5; // delayed
                 }else if($this->is_arrival_delay($sta, $eta, $ata) === false and $this->is_departure_delay($std, $etd, $atd)) {
-                    $flight->created_by_email = 7; // on_time-delayed
-                }else if($this->is_arrival_delay($sta, $eta, $ata) and $this->is_departure_delay($std, $etd, $atd) === false) {
                     $flight->created_by_email = 9; // delayed-on_time
+                }else if($this->is_arrival_delay($sta, $eta, $ata) and $this->is_departure_delay($std, $etd, $atd) === false) {
+                    $flight->created_by_email = 7; // on_time-delayed
                 }else if(empty($this->is_arrival_delay($sta, $eta, $ata)) and $this->is_departure_delay($std, $etd, $atd) and $flight->created_by_email == 0) {
                     $flight->created_by_email = 11; // et_delayed-available
                 }else if($this->is_arrival_delay($sta, $eta, $ata) and empty($this->is_departure_delay($std, $etd, $atd)) and $flight->created_by_email == 0) {
                     $flight->created_by_email = 12; // available-et_delayed
+                }else if($this->is_arrival_delay($sta, $eta, $ata) === false and $this->is_departure_delay($std, $etd, $atd) === null and $flight->created_by_email == 0) {
+                    $flight->created_by_email = 14; // available-on_time
+                }else if($this->is_arrival_delay($sta, $eta, $ata) === null and $this->is_departure_delay($std, $etd, $atd) === false and $flight->created_by_email == 0) {
+                    $flight->created_by_email = 15; // on_time-available
                 }
                 $flight->save();
             }
@@ -75,61 +79,38 @@ class FlightColorsProcess extends Command
     }
 
     private function is_arrival_delay($sta, $eta, $ata) {
-        $first_arrival = null;
-        $second_arrival = null;
+        $arrivals = [$ata, $eta, $sta];
+        $arrivals = array_values(array_filter($arrivals, function($value) { return !is_null($value); }));
 
-        if (!empty($ata)) {
-            $first_arrival = $ata;
-        } elseif (!empty($eta)) {
-            $first_arrival = $eta;
-        } elseif (!empty($sta)) {
-            $first_arrival = $sta;
-        }
+        if (count($arrivals) >= 2) {
+            $first_arrival  = $arrivals[0];
+            $second_arrival = $arrivals[1];
 
-        if (!empty($ata) && $ata !== $first_arrival) {
-            $second_arrival = $ata;
-        } elseif (!empty($eta) && $eta !== $first_arrival) {
-            $second_arrival = $eta;
-        } elseif (!empty($sta) && $sta !== $first_arrival) {
-            $second_arrival = $sta;
-        }
-
-        if ($first_arrival && $second_arrival) {
             if (Carbon::parse($first_arrival)->gt(Carbon::parse($second_arrival))) {
                 return true;
             } else {
                 return false;
             }
         }
+
         return null;
     }
+
     private function is_departure_delay($std, $etd, $atd) {
-        $first_departure    = null;
-        $second_departure   = null;
+        $departures = [$atd, $etd, $std];
+        $departures = array_values(array_filter($departures, function($value) { return !is_null($value); }));
 
-        if (!empty($atd)) {
-            $first_departure = $atd;
-        } elseif (!empty($etd)) {
-            $first_departure = $etd;
-        } elseif (!empty($std)) {
-            $first_departure = $std;
-        }
+        if (count($departures) >= 2) {
+            $first_departure = $departures[0];
+            $second_departure = $departures[1];
 
-        if (!empty($atd) && $atd !== $first_departure) {
-            $second_departure = $atd;
-        } elseif (!empty($etd) && $etd !== $first_departure) {
-            $second_departure = $etd;
-        } elseif (!empty($std) && $std !== $first_departure) {
-            $second_departure = $std;
-        }
-
-        if ($first_departure && $second_departure) {
             if (Carbon::parse($first_departure)->gt(Carbon::parse($second_departure))) {
                 return true;
             } else {
                 return false;
             }
         }
+
         return null;
     }
 }
