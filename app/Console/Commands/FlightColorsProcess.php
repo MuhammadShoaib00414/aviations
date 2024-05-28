@@ -20,7 +20,7 @@ class FlightColorsProcess extends Command
      *
      * @var string
      */
-    protected $description = 'Custom command for processing flight colors.';
+    protected $description = 'Custom command for processing flight colors';
 
     /**
      * Execute the console command.
@@ -28,7 +28,7 @@ class FlightColorsProcess extends Command
     public function handle()
     {
         $flights = Flight::whereNotNull('airline_id')
-                    //->whereId(11335)
+                    //->whereId(284)
                     ->whereDate('scheduled_arrival_time', Carbon::now()->format('Y-m-d'))
                     ->orderBy('scheduled_arrival_time','ASC')
                     ->get();
@@ -70,6 +70,10 @@ class FlightColorsProcess extends Command
                     $flight->created_by_email = 18; // available-delayed
                 }else if($this->is_departure_delay($std, null, $atd) === true and $this->is_arrival_delay($sta, null, $ata) === null and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13)) {
                     $flight->created_by_email = 19; // delayed-available
+                }else if($this->is_departure_delay($std, null, $atd) === true and $this->is_arrival_delay($sta, $eta, null) === true) {
+                    $flight->created_by_email = 24;// delayed-et_on_time
+                }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, null, $ata) === true) {
+                    $flight->created_by_email = 25;// et_on_time-delayed
                 }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, $eta, null) === true) {
                     $flight->created_by_email = 6;// et_delayed
                 }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, null, $ata) === null and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13)) {
@@ -85,7 +89,6 @@ class FlightColorsProcess extends Command
                 }else if($this->is_arrival_delay($sta, null, $ata) === true and $flight->created_by_email == 13) {
                     $flight->created_by_email = 23; // edited_by_email-delayed
                 }
-
                 $flight->save();
             }
         }
