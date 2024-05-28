@@ -28,6 +28,7 @@ use Symfony\Component\DomCrawler\Crawler;
 use App\libraries\PNLMessageParser;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\MessagesLog;
+use Illuminate\Support\Facades\Artisan;
 
 if (!function_exists('theme')) {
     function theme()
@@ -514,6 +515,7 @@ if (!function_exists('decimalToTime')) {
                         $parsedMessage = (new MVTMessageParser($message->message))->parse();
                         MVTHandler($parsedMessage, $message, $raw_msg);
                     }
+                    Artisan::call('app:flight-colors-process');
                 } catch (\Exception $exception) {
                     Log::error($exception);
                 }
@@ -3919,9 +3921,9 @@ if (!function_exists('decimalToTime')) {
                                     $p_aircraft_type_id     =   $p->aircraft_type_id??'';
                                     $n_aircraft_type_id     =   $flights[$j]->aircraft_type_id??'';
                                     if (
-                                        !empty($p_aircraft_type_id) && 
+                                        !empty($p_aircraft_type_id) &&
                                         !empty($n_aircraft_type_id) &&
-                                        $p_aircraft_type_id === $n_aircraft_type_id && 
+                                        $p_aircraft_type_id === $n_aircraft_type_id &&
                                         $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time &&
                                         $p->arrival_airport_id === $flights[$j]->departure_airport_id &&
                                         $p->departure_airport_id === $flights[$j]->arrival_airport_id &&
@@ -3946,9 +3948,9 @@ if (!function_exists('decimalToTime')) {
 
                                         $p = $flights[$j];
                                     } elseif (
-                                        !empty($p_aircraft_id) && 
+                                        !empty($p_aircraft_id) &&
                                         !empty($n_aircraft_id) &&
-                                        $p_aircraft_id === $n_aircraft_id && 
+                                        $p_aircraft_id === $n_aircraft_id &&
                                         $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time &&
                                         $p->arrival_airport_id === $flights[$j]->departure_airport_id &&
                                         $p->departure_airport_id === $flights[$j]->arrival_airport_id &&
@@ -3970,7 +3972,7 @@ if (!function_exists('decimalToTime')) {
 
                                         
                                         // echo "Pairing By Aircraft Reg : ".$p->flight_info.'=='.$flights[$j]->flight_info;
-                                        
+
                                         $p = $flights[$j];
                                     }
 
@@ -4123,7 +4125,7 @@ if (!function_exists('decimalToTime')) {
 
                                         $row1 = $paired_flight;
                                     }
-                                } 
+                                }
                                 // elseif (
                                 //     !empty($row2)
                                 //     && $row2->scheduled_departure_time > $row1->scheduled_arrival_time
@@ -4135,10 +4137,10 @@ if (!function_exists('decimalToTime')) {
                                 //         'column' => $col,
                                 //     ]);
 
-                                    
+
 
                                 //     $row1 = $row2;
-                                // }                             
+                                // }
                             }
                         }
                     }
