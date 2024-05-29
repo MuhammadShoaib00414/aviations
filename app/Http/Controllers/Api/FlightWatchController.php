@@ -320,11 +320,11 @@ class FlightWatchController extends Controller
                                 <img src="'.asset('storage/airline_img/' . $airline_picture).'" class="w-60px mt-n1 mb-2" alt="" /><br>
                                 <div class="w-150px ms-2">'.$flight_info.' | '.($schedule->flight?->call_sign ?? '-').'</div>
                                 <div class="w-150px ms-2">
-                                    '.$departureAirport.'<img src="'.asset('assets/media/1.png').'" class="w-25px mx-3" alt="" /> '.$arrivalAirport.'
+                                    '.$departureAirport.'<img src="'.asset('assets/media/1.png').'" class="w-20px mx-3" alt="" /> '.$arrivalAirport.'
                                 </div>
-                                '.$tooltip_timings_dep.' | '.$tooltip_timings_arr.'<br>'.$delays_html.'
                                 '.($aircraft_regisration ?? "--").' | '.(str_replace(['(',')'],['',''],$aircraft_type_icao)).'
                                 <br>
+                                <span class="ps-3">'.$tooltip_timings_dep.'</span> | '.$tooltip_timings_arr.'<br>'.$delays_html.'
                                 <div class="text-nowrap">
                                     '.$pax_tooltip.'<br>
                                     <!--PAX: 123+3INF-->
