@@ -173,7 +173,7 @@ class Flight extends Model
 
     public function flightNumber()
     {
-        return $this->belongsTo(FlightNumber::class, 'flight_number_id');
+        return $this->belongsTo(FlightNumber::class, 'master_id');
     }
 
     public function messages()

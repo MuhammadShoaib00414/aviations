@@ -3733,8 +3733,8 @@ if (!function_exists('decimalToTime')) {
         function flightSequenceStoreNew($date){
             $parseDate  =   Carbon::parse($date);
             $startDate  =   $parseDate->startOfDay();
-            $endDate    =   $parseDate->copy()->endOfDay()->addDays(3);
-
+            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
+            // dd($startDate,$endDate);
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
                 ->whereNotNull('airline_id')
