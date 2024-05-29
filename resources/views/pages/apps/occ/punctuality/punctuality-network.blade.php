@@ -3,6 +3,7 @@
     @section('title')
         OTP-Network
     @endsection
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -132,8 +133,8 @@
                             <thead>
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5" colspan="2">Time</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >No.</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >%</th>
+                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
+                                    <th class="text-center align-middle text-nowrap px-5">%</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -193,37 +194,48 @@
                     <div class="row mt-2">
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ztvpj">
+                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                    fdprocessedid="5ztvpj">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     Export Report
                                 </button>
-                                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                            clipboard</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                            Excel</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                            CSV</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                            PDF</a>
                                     </div>
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="sfj2f8">
+                                    <button type="button" class="btn btn-primary btn-sm"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="sfj2f8">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
                                         Filters
                                     </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -232,7 +244,8 @@
                                             <section class="mb-10">
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
 
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
@@ -241,8 +254,13 @@
                                             </section>
 
                                             <div class="d-flex justify-content-end">
-                                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -250,15 +268,16 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive  " >
-                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard" style="height: 146px">
+                    <div class="data-table table-responsive  ">
+                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard"
+                            style="height: 146px">
                             <thead>
                                 <tr>
-                                    <th class="text-center align-middle text-nowrap px-5" >Code</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >Reason</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >No.</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >Duration</th>
-                                    <th class="text-center align-middle text-nowrap px-5" >%</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Code</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Reason</th>
+                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Duration</th>
+                                    <th class="text-center align-middle text-nowrap px-5">%</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -298,7 +317,30 @@
             <div class="row">
                 <div class="col-6 mt-4">
                     <div class="darkbluebg px-2 py-1 text-light">Punctuality</div>
-                    <div id="kt_charts_widget_27_5"   class="min-h-auto mb-3 h-250px"></div>
+                    <div id="kt_charts_widget_27_5" class="min-h-auto mb-3 h-250px"></div>
+                </div>
+                <div class="col-6 mt-4">
+                    <div class="darkbluebg px-2 py-1 text-light">Reasons Of Delay</div>
+                    <div class="card-body pt-2 pb-4">
+                        <div class="d-flex justify-content-center w-100">
+                            <div class="d-flex fs-6 fw-semibold align-items-center">
+                                <div class="bullet w-8px h-6px rounded-2 bg-danger me-3"></div>
+                                <div class="text-gray-500 flex-grow-1 me-4">BA RA</div>
+                            </div>
+                            <div class="d-flex fs-6 fw-semibold align-items-center my-3">
+                                <div class="bullet w-8px h-6px rounded-2 bg-success me-3"></div>
+                                <div class="text-gray-500 flex-grow-1 me-4">BA GA</div>
+                            </div>
+                            <div class="d-flex fs-6 fw-semibold align-items-center">
+                                <div class="bullet w-8px h-6px rounded-2 me-3" style="background-color: #E4E6EF"></div>
+                                <div class="text-gray-500 flex-grow-1 me-4">Others</div>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-center me-5 pt-2">
+                            <div id="kt_card_widget_4_chart" style="min-width: 200px; min-height: 200px" data-kt-size="200" data-kt-line="50">
+                            <span></span><canvas height="20" width="10"></canvas></div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

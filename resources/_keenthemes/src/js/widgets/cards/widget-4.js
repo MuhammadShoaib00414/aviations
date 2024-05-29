@@ -4,22 +4,22 @@
 var KTCardsWidget4 = function () {
     // Private methods
     var initChart = function() {
-        var el = document.getElementById('kt_card_widget_4_chart'); 
+        var el = document.getElementById('kt_card_widget_4_chart');
 
         if (!el) {
             return;
         }
 
         var options = {
-            size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 70,
+            size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
             lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
-            rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,            
+            rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
             //percent:  el.getAttribute('data-kt-percent') ,
         }
 
         var canvas = document.createElement('canvas');
-        var span = document.createElement('span'); 
-            
+        var span = document.createElement('span');
+
         if (typeof(G_vmlCanvasManager) !== 'undefined') {
             G_vmlCanvasManager.initElement(canvas);
         }
@@ -41,22 +41,22 @@ var KTCardsWidget4 = function () {
             ctx.beginPath();
             ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
             ctx.strokeStyle = color;
-            ctx.lineCap = 'round'; // butt, round or square
+            ctx.lineCap = 'butt'; // butt, round or square
             ctx.lineWidth = lineWidth
             ctx.stroke();
         };
 
-        // Init 
-        drawCircle('#E4E6EF', options.lineWidth, 100 / 100); 
+        // Init
+        drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
         drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
-        drawCircle(KTUtil.getCssVariableValue('--bs-primary'), options.lineWidth, 100 / 250);   
+        drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
     }
 
     // Public methods
     return {
         init: function () {
             initChart();
-        }   
+        }
     }
 }();
 
@@ -69,8 +69,3 @@ if (typeof module !== 'undefined') {
 KTUtil.onDOMContentLoaded(function() {
     KTCardsWidget4.init();
 });
-   
-        
-        
-        
-           

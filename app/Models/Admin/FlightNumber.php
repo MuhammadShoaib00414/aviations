@@ -18,6 +18,7 @@ class FlightNumber extends Model
         'flight_route_id',
         'departure_airport_id',
         'arrival_airport_id',
+        'paired_id',
         'bound',
         'cs',
         'duration',
