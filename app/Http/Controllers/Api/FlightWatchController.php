@@ -248,6 +248,26 @@ class FlightWatchController extends Controller
                 $className = 'available-on_time'; // black - green
             }elseif ($schedule->flight?->created_by_email == 15) {
                 $className = 'on_time-available'; // green - black
+            }elseif ($schedule->flight?->created_by_email == 16) {
+                $className = 'et_delayed-on_time';
+            }elseif ($schedule->flight?->created_by_email == 17) {
+                $className = 'on_time-et_delayed';
+            }elseif ($schedule->flight?->created_by_email == 18) {
+                $className = 'available-delayed';
+            }elseif ($schedule->flight?->created_by_email == 19) {
+                $className = 'delayed-available';
+            }elseif ($schedule->flight?->created_by_email == 20) {
+                $className = 'on_time-edited_by_email';
+            }elseif ($schedule->flight?->created_by_email == 21) {
+                $className = 'edited_by_email-on_time';
+            }elseif ($schedule->flight?->created_by_email == 22) {
+                $className = 'delayed-edited_by_email';
+            }elseif ($schedule->flight?->created_by_email == 23) {
+                $className = 'edited_by_email-delayed';
+            }elseif ($schedule->flight?->created_by_email == 24) {
+                $className = 'delayed-et_on_time';
+            }elseif ($schedule->flight?->created_by_email == 25) {
+                $className = 'et_on_time-delayed';
             }elseif ($schedule->flight?->status == 'Cancelled') {
                 $className = 'cancelled'; // light_brown - green
             }else {
@@ -260,37 +280,64 @@ class FlightWatchController extends Controller
             $delays_html            = "";
             if($flight_delays_master->isNotEmpty()) {
                 foreach ($flight_delays_master as $flight_delay) {
-                    $delays_html .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.'<br></div><br>';
+                    $delays_html .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.'</div>';
+                }
+            }
+
+            $tooltip_timings_dep = '';
+            if(isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
+                $tooltip_timings_dep = 'ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
+                $tooltip_timings_dep = 'ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
+                $tooltip_timings_dep = 'PTD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->ptd)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                $tooltip_timings_dep = 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['time'] . '</span>';
+            }
+
+            $tooltip_timings_arr = '';
+            if(isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != "--") {
+                $tooltip_timings_arr = 'ATA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->ata)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != "--") {
+                $tooltip_timings_arr = 'ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
+                $tooltip_timings_arr = 'PTA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->pta)['time'] . '</span>';
+            }elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                $tooltip_timings_arr = 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['time'] . '</span>';
+            }
+
+            $pax_tooltip = '';
+            $pax_tooltip_total = floatval($schedule->flight?->pax_m_actual) + floatval($schedule->flight?->pax_f_actual) + floatval($schedule->flight?->pax_ch_actual);
+            $pax_tooltip_inf   = floatval($schedule->flight?->pax_inf_actual);
+            if($pax_tooltip_total) {
+                $pax_tooltip = 'PAX: '.$pax_tooltip_total;
+                if($pax_tooltip_inf) {
+                    $pax_tooltip .= ' + '.$pax_tooltip_inf.'INF';
                 }
             }
 
             $tooltip_html = '<div class="fs-8 pt-0">
-                                <img src="'.asset('storage/airline_img/' . $airline_picture).'" class="w-60px mt-n1 mb-2" alt="" />
-                                <br>
+                                <img src="'.asset('storage/airline_img/' . $airline_picture).'" class="w-60px mt-n1 mb-2" alt="" /><br>
+                                <div class="w-150px ms-2">'.$flight_info.' | '.($schedule->flight?->call_sign ?? '-').'</div>
                                 <div class="w-150px ms-2">
-                                    '.$flight_info.' | '.($schedule->flight?->call_sign ?? '-').'
+                                    '.$departureAirport.'<img src="'.asset('assets/media/1.png').'" class="w-25px mx-3" alt="" /> '.$arrivalAirport.'
                                 </div>
-                                <div class="w-150px ms-2">
-                                    '.$departureAirport.'
-                                    <img src="'.asset('assets/media/1.png').'" class="w-25px mx-3" alt="" />
-                                    '.$arrivalAirport.'
-                                </div>
-                                ATD: '.(formatTimestamps($schedule->flight?->atd)['time'] ?? "--").'  ATA: '.(formatTimestamps($schedule->flight?->ata)['time'] ?? "--").'<br>
-                                    '.$delays_html.'
-                                    '.$aircraft_regisration.' | '.$aircraft_type_icao.'
+                                '.$tooltip_timings_dep.' | '.$tooltip_timings_arr.'<br>'.$delays_html.'
+                                '.($aircraft_regisration ?? "--").' | '.(str_replace(['(',')'],['',''],$aircraft_type_icao)).'
                                 <br>
                                 <div class="text-nowrap">
-                                    PAX: 123+3INF<br>
-                                    BAGS: 150PC
+                                    '.$pax_tooltip.'<br>
+                                    <!--PAX: 123+3INF-->
+                                    '.(!empty($schedule->flight?->baggage) ? 'BAGS: '.$schedule->flight?->baggage.'PC' : '').'
                                 </div>
-                                SPCL : 1WCHS | 1VIP | 1UMNR
+                                <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                               </div>';
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
                 'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='#'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className'     => $className,
-                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='".$tooltip_html."'>
+                'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='".$tooltip_html."'>
                                     <div class='col-sm-12 flightStandard'>
                                         <span class='flight_number_box_left {$departure_class}'>$departureAirport</span>
                                         <span class='flight_number_box_center'>$flight_info<br/>
