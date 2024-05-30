@@ -3733,8 +3733,8 @@ if (!function_exists('decimalToTime')) {
         function flightSequenceStoreNew($date){
             $parseDate  =   Carbon::parse($date);
             $startDate  =   $parseDate->startOfDay();
-            $endDate    =   $parseDate->copy()->endOfDay();
-
+            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
+            // dd($startDate,$endDate);
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
                 ->whereNotNull('airline_id')
@@ -3743,7 +3743,8 @@ if (!function_exists('decimalToTime')) {
 
             $h_airports = Airport::where('handling_airport', 1)
                 ->orderBy('iata_code', 'ASC')
-                ->pluck('id');
+                ->pluck('id')
+                ->toArray();
 
             if ($airlines->isNotEmpty()) {
                 $records    = [];
@@ -3801,9 +3802,13 @@ if (!function_exists('decimalToTime')) {
                                         && $p->airline_id === $flights[$j]->airline_id
                                         && !array_key_exists($flights[$j]->id,$records)
                                     ) {
-
                                         $records[$flights[$j]->id]  =   $flights[$j];
-                                        if ($p['col'] % 2 !== 0) {
+                                        if (
+                                            // ($p['col'] % 2 != 0) 
+                                            // && 
+                                            ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
+                                            && (in_array($flights[$j]->departure_airport_id, $h_airports))
+                                        ) {
                                             $records[$flights[$j]->id]->paired_id = $p->id; // Set paired_id for the other flight
                                         }
 
@@ -3859,16 +3864,17 @@ if (!function_exists('decimalToTime')) {
                         ]);
                     }
                 }
-                flightSuquenceByAircraftNew($date);
+                // flightSuquenceByAircraftNew($startDate,$endDate);
             }
         }
     }
 
     if (!function_exists('flightSuquenceByAircraftNew')) {
-        function flightSuquenceByAircraftNew($date){
+        function flightSuquenceByAircraftNew($startDate,$endDate){
 
             $airlines = FlightSequences::select('airline_id')
-                ->whereDate('flight_date', '=', $date)
+                // ->whereDate('flight_date', '=', $date)
+                ->whereBetween('flight_date', [$startDate, $endDate])
                 ->distinct()
                 ->pluck('airline_id');
 
@@ -3881,7 +3887,8 @@ if (!function_exists('decimalToTime')) {
                     $col    =   1;
                     foreach ($h_airports as $key => $h_airport) {
                         $flights    =   FlightSequences::where('airline_id' , $airlineId)
-                            ->whereDate('flight_date', '=', $date)
+                            // ->whereDate('flight_date', '=', $date)
+                            ->whereBetween('flight_date', [$startDate, $endDate])
                             ->where(function ($query) use ($h_airport) {
                                 $query->where('departure_airport_id', $h_airport)
                                       ->orWhere('arrival_airport_id', $h_airport);
@@ -3927,8 +3934,15 @@ if (!function_exists('decimalToTime')) {
                                         $flights[$j]->row   =   $row;
                                         ++$col;
                                         $flights[$j]->col   =   $col;
-                                        $records[$flights[$i]->id]->paired_id = null;
-                                        $flights[$j]->paired_id   =   $p->flight_id;
+
+                                        if (
+                                            ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
+                                            && (in_array($flights[$j]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $records[$flights[$i]->id]->paired_id = null;
+                                            $flights[$j]->paired_id   =   $p->flight_id;
+                                        }
+
 
                                         // echo "Pairing By Aircraft Type : ".$p->flight_info.'=='.$flights[$j]->flight_info;
 
@@ -3947,9 +3961,16 @@ if (!function_exists('decimalToTime')) {
                                         $flights[$j]->row   =   $row;
                                         ++$col;
                                         $flights[$j]->col   =   $col;
-                                        $records[$flights[$i]->id]->paired_id = null;
-                                        $flights[$j]->paired_id   =   $p->flight_id;
 
+                                        if (
+                                            ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
+                                            && (in_array($flights[$j]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $records[$flights[$i]->id]->paired_id = null;
+                                            $flights[$j]->paired_id   =   $p->flight_id;
+                                        }
+
+                                        
                                         // echo "Pairing By Aircraft Reg : ".$p->flight_info.'=='.$flights[$j]->flight_info;
 
                                         $p = $flights[$j];
@@ -3976,15 +3997,82 @@ if (!function_exists('decimalToTime')) {
                         }
                     }
                 }
-                // spaces($date);
+                spaces($startDate,$endDate);
             }
         }
     }
 
     if (!function_exists('spaces')) {
-        function spaces($date) {
+        function spaces($startDate,$endDate){
+            $airlines = FlightSequences::select('airline_id')
+                ->whereBetween('flight_date', [$startDate, $endDate])
+                ->distinct()
+                ->get();
+            if (isset($airlines) && count($airlines) > 0) {
+                foreach ($airlines as $key => $airline) {
+                    $totalRows = FlightSequences::where('airline_id', $airline->airline_id)
+                        ->whereBetween('flight_date', [$startDate, $endDate])
+                        ->distinct('row')
+                        ->count('row');
+
+                    for ($i=1; $i <= $totalRows ; $i++) {
+                        $row1 = FlightSequences::where('airline_id', $airline->airline_id)
+                            ->whereBetween('flight_date', [$startDate, $endDate])
+                            ->where('row',$i)
+                            ->orderBy('flight_info','ASC')
+                            ->orderBy('column','desc')
+                            ->first();
+
+                        if (!empty($row1)) {
+                            $col    =   $row1->column;
+                            $row    =   $row1->row;
+                            for ($j = $i+1; $j <= $totalRows; $j++) {
+                                $row2 = FlightSequences::where('airline_id', $airline->airline_id)
+                                    ->whereBetween('flight_date', [$startDate, $endDate])
+                                    ->where('row',$j)
+                                    ->orderBy('flight_info','ASC')
+                                    ->orderBy('column','ASC')
+                                    ->first();
+
+                                if (!empty($row2)
+                                    && ($row2->scheduled_departure_time > $row1->scheduled_arrival_time)
+                                    // && ($row2->departure_airport_id === $row1->arrival_airport_id)
+                                ) {
+
+                                    ++$col;
+                                    $row2->update([
+                                        'row'       =>  $row,
+                                        'column'    =>  $col,
+                                    ]);
+
+                                    $row1 = $row2;
+                                    $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
+                                        ->whereBetween('flight_date', [$startDate, $endDate])
+                                        ->where('paired_id',$row2->flight_id)
+                                        ->first();
+                                    if (!empty($paired_flight)) {
+                                        $row1 = $paired_flight;
+                                        ++$col;
+                                        $paired_flight->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+
+                }
+            }
+        }
+    }
+
+    /*if (!function_exists('spaces')) {
+        function spaces($startDate,$endDate) {
             // Fetch all flights for the given date and group them by airline_id and row
-            $flightsByAirlineAndRow = FlightSequences::whereDate('flight_date', '=', $date)
+            $flightsByAirlineAndRow = FlightSequences::whereBetween('flight_date', [$startDate, $endDate])
                 ->orderBy('airline_id')
                 ->orderBy('row')
                 ->orderBy('column', 'desc')
@@ -4009,8 +4097,8 @@ if (!function_exists('decimalToTime')) {
                                 if (
                                     !empty($row2)
                                     && $row2->scheduled_departure_time > $row1->scheduled_arrival_time
-                                    && $row2->departure_airport_id === $row1->arrival_airport_id
-                                    && $row2->arrival_airport_id === $row1->departure_airport_id
+                                    // && $row2->departure_airport_id === $row1->arrival_airport_id
+                                    // && $row2->arrival_airport_id === $row1->departure_airport_id
                                 ) {
 
                                     $col++;
@@ -4023,7 +4111,8 @@ if (!function_exists('decimalToTime')) {
 
                                     // Check for a paired flight
                                     $paired_flight = FlightSequences::where('airline_id', $airlineId)
-                                        ->whereDate('flight_date', '=', $date)
+                                        // ->whereDate('flight_date', '=', $date)
+                                        ->whereBetween('flight_date', [$startDate, $endDate])
                                         ->where('paired_id', $row2->flight_id)
                                         ->first();
 
@@ -4058,7 +4147,7 @@ if (!function_exists('decimalToTime')) {
                 }
             }
         }
-    }
+    }*/
 
     if (!function_exists('_format_date')) {
         function _format_date($date, $format) {
