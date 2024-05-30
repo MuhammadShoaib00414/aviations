@@ -189,12 +189,24 @@ class FlightWatchController extends Controller
 
     public function index()
     {
-        addCssFile('assets/plugins/global/plugins.bundle.css');
         addCssFile('assets/js/custom/timeline/timeline.css');
         addCssFile('assets/js/custom/timeline/timeline-theme.css');
+        addCssFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css');
         addCssFile('assets/css/custom.mini.css');
 
-        addJavascriptFile('assets/plugins/global/plugins.bundle.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js');
+        addJavascriptFile('datetimepicker/jquery.datetimepicker.full.min.js');
+
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js');
+
+        addJavascriptFile('https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js');
+        addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/pdfmake.min.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/vfs_fonts.js');
+        addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js');
+
         addJavascriptFile('https://www.gstatic.com/charts/loader.js');
         addJavascriptFile('assets/js/custom/timeline/timeline_variables.js');
         addJavascriptFile('assets/js/custom/timeline/timeline.js');
@@ -205,40 +217,20 @@ class FlightWatchController extends Controller
         for ($i = 0; $i < 7; $i++) {
             $dates[] = date('d M y', strtotime("+$i days", $threeDaysAgo));
         }
-        $airlines = Airline::query()->select('id', 'name', 'icao',  'iata')
-                    ->where('active', '=', 'Y')
-                    ->orderBy('name', 'asc')
-                    ->get();
 
-        $airports = Airport::query()
-                    ->select('airports.id', 'airports.name','airports.icao_code', 'airports.iata_code')
-                    ->where('handling_airport', '=', '1')
-                    ->get();
+        $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
+        $airports               = collect($all_airport)->filter(function ($airport) {
+                                    return $airport->handling_airport == 1;
+                                });
+        $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
+                                ->where('active', '=', 'Y')
+                                ->orderBy('name', 'asc')->get();
+        $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
+        $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 
-        $flights = Flight::with('departureAirport','arrivalAirport')
-                    ->orderBy('flight_info', 'asc')
-                    ->get();
-        
-        $all_airport = Airport::select('id','iata_code','icao_code','name')->orderby('name')->get();
-
-        $airlines           = Airline::query()->select('id', 'name', 'icao', 'iata')
-        ->where('active', '=', 'Y')
-        ->orderBy('name', 'asc')
-        ->get();
-
-        $aircraftTypes      = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')
-        ->orderBy('name', 'asc')
-        ->get();
-        
-
-        $master_aircraftTypes      = AircraftType::select('id', 'name', 'iata_name', 'icao')
-        ->orderBy('name', 'asc')
-        ->get();
-
-        $aircrafts          = Aircraft::select('id', 'name', 'mvt_name')
-        ->orderBy('name', 'asc')
-        ->get();
-
-        return view('pages.flight-watch.index', compact('dates', 'airlines', 'airports','flights','aircrafts','master_aircraftTypes','aircraftTypes','all_airport'));
+        return view('pages.flight-watch.index', compact(
+            'dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes',
+            'aircraftTypes','all_airport'
+        ));
     }
 }

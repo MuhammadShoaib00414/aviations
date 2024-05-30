@@ -45,27 +45,27 @@
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
                     <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  active"
-                        data-bs-toggle="tab" href="#tabscm" aria-selected="true"
-                        role="tab" tabindex="-1">
-                        SCM</button>
-                </li>
-                <li class="nav-item-inner px-0" role="presentation">
-                    <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                         data-bs-toggle="tab" href="#tabcreate" aria-selected="false"
                         role="tab" tabindex="-1">
                         Create</button>
+                </li>
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#tabscm" aria-selected="true"
+                        role="tab" tabindex="-1">
+                        SCM</button>
                 </li>
             </ul>
         </div>
     </div>
     <div class="tab-content">
-        <div class="tab-pane fade show active " id="tabscm" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade  " id="tabscm" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  ">
             </div>
         </div>
-        <div class="tab-pane fade " id="tabcreate" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade show active" id="tabcreate" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -171,33 +171,33 @@
                                 </tr>
                                 <tr>
                                     <td>1</td>
-                                    <td><a class="text-danger" target="_blank" href="#">PAG3728AI</a></td>
+                                    <td><a class="text-danger" target="_blank" href="{{url('Report')}}">PAG3728AI</a></td>
                                     <td>
                                         <input type="checkbox" class="form-check-input" id="exampleCheck1">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>2</td>
-                                    <td><a class="text-danger" target="_blank" href="#">PAG3728AI</a></td>
+                                    <td><a class="text-danger" target="_blank" href="{{url('Report')}}">PAG3728AI</a></td>
                                     <td>
                                         <input type="checkbox" class="form-check-input" id="exampleCheck1">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>3</td>
-                                    <td><a class="text-danger" target="_blank" href="#">PAG3728AI</a></td>
+                                    <td><a class="text-danger" target="_blank" href="{{url('Report')}}">PAG3728AI</a></td>
                                     <td> <input type="checkbox" class="form-check-input" id="exampleCheck1">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>4</td>
-                                    <td><a class="text-danger" target="_blank" href="#">PAG3728AI</a></td>
+                                    <td><a class="text-danger" target="_blank" href="{{url('Report')}}">PAG3728AI</a></td>
                                     <td> <input type="checkbox" class="form-check-input" id="exampleCheck1">
                                     </td>
                                 </tr>
                                 <tr>
                                     <td>5</td>
-                                    <td><a class="text-danger" target="_blank" href="#">PAG3728AI</a></td>
+                                    <td><a class="text-danger" target="_blank" href="{{url('Report')}}">PAG3728AI</a></td>
                                     <td> <input type="checkbox" class="form-check-input" id="exampleCheck1">
                                     </td>
                                 </tr>

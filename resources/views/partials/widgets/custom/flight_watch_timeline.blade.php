@@ -1,83 +1,3 @@
-<style>
-    .ldm-body {
-        background-color: #FFF9CF;
-        min-height: 100px;
-        font-size: 0.8rem;
-    }
-
-    .pnl-body {
-        background-color: #FFF9CF;
-        min-height: 100px;
-        font-size: 0.8rem;
-    }
-
-    #input_date {
-        width: 135px;
-    }
-
-    #flightMessages_filter {
-        display: none;
-    }
-
-    .buttons-csv {
-        display: none;
-    }
-
-    .buttons-excel {
-        display: none;
-    }
-
-    .buttons-pdf {
-        display: none;
-    }
-
-    .buttons-copy {
-        display: none;
-    }
-
-    #departure_all_filter {
-        display: none;
-    }
-
-    #arrival_all_filter {
-        display: none;
-    }
-
-    .timeline-event.timeline-event-range.ui-widget.ui-state-default {
-        min-width: 80px !important;
-    }
-
-    .timeline-event.timeline-event-range {
-        border-radius: 5px !important;
-    }
-
-    .form-select {
-        --bs-form-select-bg-img: none !important;
-    }
-
-    .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
-        padding: 0.45rem 0.5rem !important;
-    }
-
-    .select2-container--bootstrap5 .select2-selection__clear {
-        right: 0.5rem !important;
-    }
-
-    .select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {
-        right: 0.75rem !important;
-    }
-
-    .user-label {
-        font-size: 0.8rem !important;
-        line-height: 2px;
-    }
-
-    @media (min-width: 992px) {
-        .w-lg-140px {
-            width: 138px;
-        }
-    }
-</style>
 <div class="flight_watch_container">
     <div id="form_and_time_container">
         <div id="time_container" class="text-center">
@@ -99,7 +19,7 @@
                             </span>
 
                             <input class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter" value="{{date('d-M-Y')}}" style="margin:0px;text-align: center;" type="text">
-                            
+
                             <span class="input-group-text rounded-end nextBtn">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
@@ -127,11 +47,9 @@
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6 ">
                 <label for="airport" class="form-label d-none">Airports</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false"
-                    data-placeholder="Select Airport" data-allow-clear="true" id="airport" multiple="multiple">
+                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport" multiple="multiple">
                     @foreach ($airports as $airport)
-                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} |
-                            {{ $airport->iata_code ?? 'X' }}</option>
+                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
                     @endforeach
                 </select>
             </div>
@@ -147,8 +65,7 @@
                             }
                         @endphp
                         <option value="{{ $airline->id }}">{{ $airline->icao }} |
-                            {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span
-                                class="airline-name">{{ $name }}</span>
+                            {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span class="airline-name">{{ $name }}</span>
                         </option>
                     @endforeach
                 </select>
@@ -181,7 +98,10 @@
 @include('partials.modals.flight_details_popup')
 @push('scripts')
     <script type="text/javascript">
-        $(document).ready(function() {
+        $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
+        var flight_with_icao = null;
+
+        $(function() {
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -191,73 +111,33 @@
 
             $('.datetimepicker').datetimepicker({
                 format:'Y-m-d',
-                // onShow:function( ct ){
-                //  this.setOptions({
-                //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
-                //  })
-                // },
                 timepicker:false
             });
 
             var utcMoment = moment.utc();
 
             $('.dateFilter').datetimepicker({
-                // value:  moment.utc().format('YYYY-MM-DD'),
                 format:'d-M-Y',
                 timepicker:false
             });
-        });
 
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            }
-        });
-        var flight_with_icao = null;
-        jQuery(function() {
             var inputDate = $(".dateFilter").val();
-
-            // var inputDate = document.getElementById('input_date').value;
 
             my_method(inputDate);
 
-            $("#flight_message_csv").on("click", function() {
-                $(".buttons-csv").trigger("click");
-            });
-            $("#flight_message_copy").on("click", function() {
-                $(".buttons-copy").trigger("click");
-            });
-            $("#flight_message_excel").on("click", function() {
-                $(".buttons-excel").trigger("click");
-            });
-            $("#flight_message_pdf").on("click", function() {
-                $(".buttons-pdf").trigger("click");
-            });
-            $("#flight_departure_csv").on("click", function() {
-                $(".buttons-csv").trigger("click");
-            });
-            $("#flight_departure_copy").on("click", function() {
-                $(".buttons-copy").trigger("click");
-            });
-            $("#flight_departure_excel").on("click", function() {
-                $(".buttons-excel").trigger("click");
-            });
-            $("#flight_departure_pdf").on("click", function() {
-                $(".buttons-pdf").trigger("click");
-            });
+            $("#flight_message_csv").on("click", function() {$(".buttons-csv").trigger("click");});
+            $("#flight_message_copy").on("click", function() {$(".buttons-copy").trigger("click");});
+            $("#flight_message_excel").on("click", function() {$(".buttons-excel").trigger("click");});
+            $("#flight_message_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
+            $("#flight_departure_csv").on("click", function() {$(".buttons-csv").trigger("click");});
+            $("#flight_departure_copy").on("click", function() {$(".buttons-copy").trigger("click");});
+            $("#flight_departure_excel").on("click", function() {$(".buttons-excel").trigger("click");});
+            $("#flight_departure_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
 
-            $("#flight_arrival_csv").on("click", function() {
-                $(".buttons-csv").trigger("click");
-            });
-            $("#flight_arrival_copy").on("click", function() {
-                $(".buttons-copy").trigger("click");
-            });
-            $("#flight_arrival_excel").on("click", function() {
-                $(".buttons-excel").trigger("click");
-            });
-            $("#flight_arrival_pdf").on("click", function() {
-                $(".buttons-pdf").trigger("click");
-            });
+            $("#flight_arrival_csv").on("click", function() {$(".buttons-csv").trigger("click");});
+            $("#flight_arrival_copy").on("click", function() {$(".buttons-copy").trigger("click");});
+            $("#flight_arrival_excel").on("click", function() {$(".buttons-excel").trigger("click");});
+            $("#flight_arrival_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
 
             jQuery('#airline').on('change', function() {
                 const $select = $(this);
@@ -267,8 +147,8 @@
                         return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
                     });
                 }
-
             });
+
             jQuery('#airport').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
@@ -281,14 +161,12 @@
 
             jQuery('#airline').on('change', function() {
                 var inputDate = $(".dateFilter").val();
-                // var inputDate = document.getElementById('input_date').value;
                 var airlines = jQuery(this).val();
                 customMethod(inputDate, airlines)
             });
 
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
-                // var inputDate = document.getElementById('input_date').value;
                 var airports = jQuery(this).val();
                 customMethod(inputDate, [], airports)
             });
@@ -296,7 +174,6 @@
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
-                // var inputDate = document.getElementById('input_date').value;
                 customMethod(inputDate)
                 my_method(inputDate)
             });
@@ -317,7 +194,6 @@
                 formatedDate = formatDate(currentDate)
 
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                // var inputDate = document.getElementById('input_date').value;
                 customMethod(formatedDate)
                 my_method(formatedDate)
             })
@@ -327,7 +203,6 @@
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                // var inputDate = document.getElementById('input_date').value;
                 customMethod(formatedDate)
                 my_method(formatedDate)
 
@@ -339,12 +214,8 @@
             $.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-popup',
-                data: {
-                    flightId: flightId
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                data: {flightId: flightId},
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 success: function(response) {
                     jQuery('.popupHtmlContent').html(response);
                 },
@@ -359,29 +230,17 @@
             $.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-flight-info',
-                data: {
-                    flightId: flightId
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
+                data: {flightId: flightId},
+                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 success: function(response) {
-                    jQuery('#flightInformationTab-tab').click();
-
-                    // jQuery('#flightInformationTab-tab').html('');  //update
+                    jQuery('#flightInformationTab-tab').trigger('click');
                     jQuery('.flighInfoHtmlContent').html(""); //update
                     jQuery('.flighInfoHtmlContent').html(response);
                     jQuery('.flighInfoHtmlContent').show();
                     jQuery('.flighInfoHtmlContent2').hide(); //create
                     $('.flighInfoHtmlContent select[data-control="select2"]').select2();
-                    $(".flightInfo-date").flatpickr({
-                        dateFormat: "d M y",
-                    });
-
-                    $(".fi-mvt-date").flatpickr({
-                        enableTime: true,
-                        dateFormat: "d H:i",
-                    });
+                    $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+                    $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
@@ -1197,7 +1056,6 @@
                             });
                             var year = startDate.getFullYear().toString().substr(-2);
                             var selected_date = day + ' ' + month + ' ' + year;
-                            // console.log(selected_date);
                             customMethod(selected_date)
                             my_method(selected_date)
                         }
@@ -1210,9 +1068,4 @@
             });
         });
     </script>
-    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js"></script>
 @endpush

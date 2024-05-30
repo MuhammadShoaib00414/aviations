@@ -289,33 +289,39 @@
                             </div>
                         </div>
                         {{-- all flight --}}
-                        <table class="table table-striped table-sm table-primary dataTable " id="all_flights"
+                        <table class="table table-striped table-sm table-primary dataTable tableStandard border-top" id="all_flights"
                             role="grid" aria-describedby="flightMessages_info">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="flightTh" rowspan="2">Airline</th>
-                                    <th class="flightTh" rowspan="2">Flt No</th>
-                                    <th class="flightTh" rowspan="2">Notes</th>
-                                    <th class="flightTh" rowspan="2">A/C REG (TYPE)</th>
-                                    <th class="flightTh" rowspan="2">ADEP</th>
-                                    <th class="flightTh" rowspan="2">STD.</th>
-                                    <th class="flightTh" rowspan="2">DEP</th>
-                                    <th class="flightTh" rowspan="2">ABN</th>
-                                    <th class="flightTh" rowspan="2">POS</th>
-                                    <th class="flightTh" rowspan="2">GATE</th>
-                                    <th class="flightTh" rowspan="2">CKIN CTRS</th>
-                                    <th class="flightTh" colspan="5">PAX</th>
-                                    <th class="flightTh" rowspan="2">ADES</th>
-                                    <th class="flightTh" rowspan="2">STA</th>
-                                    <th class="flightTh" rowspan="2">ARR</th>
-                                    <th class="flightTh" rowspan="2">FLT INFO</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">Airline
+                                    </th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">Flt No
+                                    </th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">Notes
+                                    </th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">A/C REG
+                                        (TYPE)</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">ADEP</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">STD.</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">DEP</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">ABN</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">POS</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">GATE</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">CKIN CTRS
+                                    </th>
+                                    <th class="text-center align-middle px-3 text-nowarp" colspan="5">PAX</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">ADES</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">STA</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">ARR</th>
+                                    <th class="text-center align-middle px-3 text-nowarp" rowspan="2">FLT INFO
+                                    </th>
                                 </tr>
                                 <tr>
-                                    <th class="flightTh">F</th>
-                                    <th class="flightTh">C</th>
-                                    <th class="flightTh">W</th>
-                                    <th class="flightTh">Y</th>
-                                    <th class="flightTh">INF</th>
+                                    <th class="text-center align-middle px-3 text-nowarp">F</th>
+                                    <th class="text-center align-middle px-3 text-nowarp">C</th>
+                                    <th class="text-center align-middle px-3 text-nowarp">W</th>
+                                    <th class="text-center align-middle px-3 text-nowarp">Y</th>
+                                    <th class="text-center align-middle px-3 text-nowarp">INF</th>
                                 </tr>
                             </thead>
                             <tbody>

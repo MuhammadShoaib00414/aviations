@@ -265,6 +265,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::view('/By-station','pages.apps.occ.punctuality.by-station');
             //Uld Report
             Route::view('/Uld-report','pages.apps.occ.uld-report');
+            //Uld Report
+            Route::view('/Report','pages.apps.occ.uld-inner');
             //SCM Report
             Route::view('/Scm-report','pages.apps.occ.scm-report');
             //Monthly-Statics

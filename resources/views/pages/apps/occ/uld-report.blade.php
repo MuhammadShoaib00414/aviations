@@ -215,7 +215,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -230,7 +230,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -245,7 +245,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -260,7 +260,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -275,7 +275,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -290,7 +290,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -305,7 +305,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -320,7 +320,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -335,7 +335,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -350,7 +350,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -365,7 +365,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="#">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
