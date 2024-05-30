@@ -4003,6 +4003,139 @@ if (!function_exists('decimalToTime')) {
     }
 
     if (!function_exists('spaces')) {
+        function spaces($date){
+            $airlines = FlightSequences::select('airline_id')
+                ->whereDate('flight_date', '=', $date)
+                ->distinct()
+                ->get();
+            if (isset($airlines) && count($airlines) > 0) {
+                foreach ($airlines as $key => $airline) {
+                    $totalRows = FlightSequences::where('airline_id', $airline->airline_id)
+                        ->whereDate('flight_date', '=', $date)
+                        ->distinct('row')
+                        ->count('row');
+
+                    for ($i=1; $i <= $totalRows ; $i++) {
+                        $row1 = FlightSequences::where('airline_id', $airline->airline_id)
+                            ->whereDate('flight_date', '=', $date)
+                            ->where('row',$i)
+                            ->orderBy('column','desc')
+                            ->first();
+
+                        if (!empty($row1)) {
+                            $col    =   $row1->column;
+                            $row    =   $row1->row;
+                            for ($j = $i+1; $j <= $totalRows; $j++) {
+                                $row2 = FlightSequences::where('airline_id', $airline->airline_id)
+                                    ->whereDate('flight_date', '=', $date)
+                                    ->where('row',$j)
+                                    ->orderBy('column','ASC')
+                                    ->first();
+
+                                if (!empty($row2)
+                                    && ($row2->scheduled_departure_time > $row1->scheduled_arrival_time
+                                    && $row2->departure_airport_id === $row1->arrival_airport_id)
+                                ) {
+
+                                    ++$col;
+                                    // $sat = Carbon::parse($row1->scheduled_arrival_time);
+                                    // $sdt = Carbon::parse($row2->scheduled_departure_time);
+                                    // $timeDifference = $sdt->diffInMinutes($sat);
+                                    // if ($timeDifference < 6) {
+                                    //     $sdt->addMinutes(6);
+                                    //     $row2->update([
+                                    //         'row'       =>  $row,
+                                    //         'column'    =>  $col,
+                                    //         'scheduled_departure_time' => $sdt,
+                                    //     ]);
+                                    // } else {
+                                    // }
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+
+                                    $row1 = $row2;
+                                    $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
+                                        ->whereDate('flight_date', '=', $date)
+                                        ->where('paired_id',$row2->flight_id)
+                                        ->first();
+                                    if (!empty($paired_flight)) {
+                                        $row1 = $paired_flight;
+                                        ++$col;
+                                        $paired_flight->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+
+                    for ($i=1; $i <= $totalRows ; $i++) {
+                        $row1 = FlightSequences::where('airline_id', $airline->airline_id)
+                            ->whereDate('flight_date', '=', $date)
+                            ->where('row',$i)
+                            ->orderBy('column','desc')
+                            ->first();
+
+                        if (!empty($row1)) {
+                            $col    =   $row1->column;
+                            $row    =   $row1->row;
+                            for ($j = $i+1; $j <= $totalRows; $j++) {
+                                $row2 = FlightSequences::where('airline_id', $airline->airline_id)
+                                    ->whereDate('flight_date', '=', $date)
+                                    ->where('row',$j)
+                                    ->orderBy('column','ASC')
+                                    ->first();
+
+                                if (!empty($row2)
+                                    && $row2->scheduled_departure_time > $row1->scheduled_arrival_time
+                                ) {
+
+                                    ++$col;
+                                    // $sat = Carbon::parse($row1->scheduled_arrival_time);
+                                    // $sdt = Carbon::parse($row2->scheduled_departure_time);
+                                    // $timeDifference = $sdt->diffInMinutes($sat);
+                                    // if ($timeDifference < 6) {
+                                    //     $sdt->addMinutes(6);
+                                    //     $row2->update([
+                                    //         'row'       =>  $row,
+                                    //         'column'    =>  $col,
+                                    //         'scheduled_departure_time' => $sdt,
+                                    //     ]);
+                                    // } else {
+                                    // }
+                                        $row2->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+
+                                    $row1 = $row2;
+                                    $paired_flight = FlightSequences::where('airline_id', $airline->airline_id)
+                                        ->whereDate('flight_date', '=', $date)
+                                        ->where('paired_id',$row2->flight_id)
+                                        ->first();
+                                    if (!empty($paired_flight)) {
+                                        $row1 = $paired_flight;
+                                        ++$col;
+                                        $paired_flight->update([
+                                            'row'       =>  $row,
+                                            'column'    =>  $col,
+                                        ]);
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                }
+            }
+        }
+    }
+    /*if (!function_exists('spaces')) {
         function spaces($startDate,$endDate){
             $airlines = FlightSequences::select('airline_id')
                 ->whereBetween('flight_date', [$startDate, $endDate])
@@ -4067,7 +4200,7 @@ if (!function_exists('decimalToTime')) {
                 }
             }
         }
-    }
+    }*/
 
     /*if (!function_exists('spaces')) {
         function spaces($startDate,$endDate) {
