@@ -452,11 +452,13 @@ Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getF
 
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\Airport;
-Route::get('/fn_sequences',function(){
-    $date       =   "2024-05-31";
+Route::get('/fn_sequences/{date}',function($date){
+    flightSequenceByFlightNumber($date);
+    die("Done");
+    // $date       =   "2024-05-28";
     $parseDate  =   Carbon::parse($date);
     $startDate  =   $parseDate->startOfDay();
-    $endDate    =   $parseDate->copy()->endOfDay();
+    $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
     // ->addDays(1)
     // dd($startDate,$endDate);
     $airlines = Flight::select('airline_id')
@@ -680,23 +682,31 @@ Route::get('/fn_sequences',function(){
                 ]);
             }
         }
-        spaces($date);
+        // spaces($startDate,$endDate);
     }
-
-    
 });
 
 Route::get('pairing_flight_numbers',function(){
-    // $flight_numbers = FlightNumber::all();
+    pairingFlightNumbers();
+    die("Done");
 
-    // foreach ($flight_numbers as $flight_number) {
-    //     $flight_numbers = FlightNumber::where('airline_id', $airlineId)
-    //         ->orderBy('flight_info', 'ASC')
-    //         ->get();
+    /*$flight_numbers = FlightNumber::whereNull('departure_airport_id')->orWhereNull('arrival_airport_id')->get();
+    foreach ($flight_numbers as $flight_number) {
+        $flights = Flight::where('master_id', $flight_number->id)->get();
+        foreach ($flights as $key => $flight) {
+            FlightSequences::where('flight_id',$flight->id)->delete();
+            $flight->delete();
+        }
+        $flight_number->delete();
+    }
+    die();*/
+    
+    $flight_numbers = FlightNumber::whereNull('flight_number')->get();
+    foreach ($flight_numbers as $flight_number) {
+        $fn = preg_replace('/[^0-9]/', '', $flight_number->flight_info);
+        $flight_number->update(['flight_number',$fn]);
+    }
 
-    // }
-
-    // die();
     $airlines = FlightNumber::select('airline_id')
                 // ->whereBetween('flight_datetime', [$startDate, $endDate])
                 ->whereNotNull('airline_id')
@@ -706,7 +716,7 @@ Route::get('pairing_flight_numbers',function(){
     $records    = [];
     foreach ($airlines as  $airlineId) {
         $flight_numbers = FlightNumber::where('airline_id',$airlineId)
-            ->orderBy('flight_info', 'ASC')
+            ->orderBy('flight_number', 'ASC')
             ->get();
         if (isset($flight_numbers) && count($flight_numbers) > 0) {
             foreach ($flight_numbers as $i => $flight_number) { //53
@@ -746,17 +756,17 @@ Route::get('pairing_flight_numbers',function(){
                     }
                 }
             }
-            $c = 1;
         }
     }
-
+    
+    $c = 1;
     foreach ($records as $key => $record) {
         FlightNumber::where('id',$record->id)->update([
             'paired_id' =>  $record->paired_id??null
         ]);
-        echo $c."====".$record->id."====".$record->flight_info."==Paired:".$record->paired_id."==".$record->departure_airport_id."==".$record->arrival_airport_id;
-        echo "<br>";
-        $c++;
+        // echo $c."====".$record->id."====".$record->flight_info."==Paired:".$record->paired_id."==".$record->departure_airport_id."==".$record->arrival_airport_id;
+        // echo "<br>";
+        // $c++;
     }
 });
 
