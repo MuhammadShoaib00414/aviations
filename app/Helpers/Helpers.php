@@ -4082,6 +4082,154 @@ if (!function_exists('decimalToTime')) {
         }
     }
 
+    if (!function_exists('pairingFlightNumbers')) {
+        function pairingFlightNumbers() {
+
+            $h_airports = Airport::where('handling_airport', 1)
+                ->orderBy('iata_code', 'ASC')
+                ->pluck('id')
+                ->toArray();
+
+            $airlines = FlightNumber::select('airline_id')
+                        ->whereNotNull('airline_id')
+                        ->distinct()
+                        ->pluck('airline_id');
+
+            if ($airlines->isNotEmpty()) {
+                $c = 1;
+                foreach ($airlines as  $airlineId) {
+                    foreach ($h_airports as $key => $h_airport) {
+                        $flight_numbers = FlightNumber::where('airline_id',$airlineId)
+                            ->where(function ($query) use ($h_airport) {
+                                $query->where('departure_airport_id', $h_airport)
+                                      ->orWhere('arrival_airport_id', $h_airport);
+                            })
+                            ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
+                            ->get();
+
+                        $records    =   [];
+                        if ($flight_numbers->isNotEmpty()) {
+                            foreach ($flight_numbers as $key => $flight_number) {
+                                if (array_key_exists($flight_number->id,$records)) {
+                                    continue;
+                                }
+
+                                $ptr                            =   $flight_number;
+                                $records[$flight_number->id]    =   $flight_number;
+
+                                for ($k = $key+1; $k < count($flight_numbers); $k++) {
+                                    if (
+                                        $ptr->arrival_airport_id === $flight_numbers[$k]->departure_airport_id
+                                        && $ptr->departure_airport_id === $flight_numbers[$k]->arrival_airport_id
+                                        && !array_key_exists($flight_numbers[$k]->id,$records)
+                                    ) {
+                                        // $records[$flight_numbers[$k]->id]->paired_id = null;
+                                        $flight_numbers[$k]->paired_id   =   $ptr->id;
+                                    }
+
+                                    $ptr = $flight_numbers[$k];
+                                }
+                            }
+
+                            
+                            foreach ($records as $key => $record) {
+                                FlightNumber::where('id',$record->id)->update([
+                                    'paired_id' =>  $record->paired_id??null
+                                ]);
+                                // echo $c.
+                                // "===".$record->id.
+                                // "===".$record->flight_info.
+                                // "==Paired:".$record->paired_id.
+                                // "==".$record->departure_airport_id.
+                                // "==".$record->arrival_airport_id;
+                                // echo "<br>";
+                                // $c++;
+                            }
+
+                        }
+                    }
+                }
+            }
+            /*$flight_numbers = FlightNumber::whereNull('departure_airport_id')->orWhereNull('arrival_airport_id')->get();
+            foreach ($flight_numbers as $flight_number) {
+                $flights = Flight::where('master_id', $flight_number->id)->get();
+                foreach ($flights as $key => $flight) {
+                    FlightSequences::where('flight_id',$flight->id)->delete();
+                    $flight->delete();
+                }
+                $flight_number->delete();
+            }
+            die();*/
+            
+            // $flight_numbers = FlightNumber::whereNull('flight_number')->get();
+            // foreach ($flight_numbers as $flight_number) {
+            //     $fn = preg_replace('/[^0-9]/', '', $flight_number->flight_info);
+            //     $flight_number->update(['flight_number',$fn]);
+            // }
+
+            /*$airlines = FlightNumber::select('airline_id')
+                        ->whereNotNull('airline_id')
+                        // ->where('airline_id',37)
+                        ->distinct()
+                        ->pluck('airline_id');
+            $records    = [];
+            foreach ($airlines as  $airlineId) {
+                $flight_numbers = FlightNumber::where('airline_id',$airlineId)
+                    ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
+                    ->get();
+                if (isset($flight_numbers) && count($flight_numbers) > 0) {
+                    foreach ($flight_numbers as $i => $flight_number) { //53
+                        if (array_key_exists($flight_number->id,$records)) {
+                            continue;
+                        }
+
+                        $p                              =   $flight_number;
+                        $records[$flight_number->id]    =   $flight_number;
+
+                        for ($j = 0; $j < count($flight_numbers); $j++) {
+                            if (
+                                $p->arrival_airport_id === $flight_numbers[$j]->departure_airport_id
+                                && $p->departure_airport_id === $flight_numbers[$j]->arrival_airport_id
+                                && !array_key_exists($flight_numbers[$j]->id,$records)
+                            ) 
+                            {
+                                $flight_numbers[$j]->paired_id = $p->id;
+
+                                $records[$flight_numbers[$j]->id]  =   $flight_numbers[$j];
+                                $p = $flight_numbers[$j];
+                                for ($k=0; $k < count($flight_numbers); $k++) { 
+                                    if (
+                                        $p->arrival_airport_id === $flight_numbers[$k]->departure_airport_id
+                                        && $p->departure_airport_id === $flight_numbers[$k]->arrival_airport_id
+                                        && $flight_numbers[$k]->flight_number < $p->flight_number
+                                        && !array_key_exists($flight_numbers[$k]->id,$records)
+                                    ) 
+                                    {
+                                        $flight_numbers[$k]->paired_id = $p->id;
+
+                                        $records[$flight_numbers[$k]->id]  =   $flight_numbers[$k];
+                                        $p = $flight_numbers[$k];
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            $c = 1;
+            foreach ($records as $key => $record) {
+                FlightNumber::where('id',$record->id)->update([
+                    'paired_id' =>  $record->paired_id??null
+                ]);
+                echo $c."====".$record->id."====".$record->flight_info."==Paired:".$record->paired_id."==".$record->departure_airport_id."==".$record->arrival_airport_id;
+                echo "<br>";
+                $c++;
+            }*/
+        }
+    }
+
     if (!function_exists('flightSequenceByFlightNumber')) {
         function flightSequenceByFlightNumber($date){
             $parseDate  =   Carbon::parse($date);
@@ -4090,7 +4238,7 @@ if (!function_exists('decimalToTime')) {
            
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
-                // ->where('airline_id',49)
+                // ->where('airline_id',49 )
                 ->whereNotNull('airline_id')
                 ->distinct()
                 ->pluck('airline_id');
@@ -4100,13 +4248,16 @@ if (!function_exists('decimalToTime')) {
                 ->pluck('id')
                 ->toArray();
             if ($airlines->isNotEmpty()) {
-                $records    = [];
+                
+                $finalArray = [];
                 $custom_index     = 0;
                 foreach ($airlines as  $airlineId) {
 
                     $row    =   0;
                     $col    =   1;
                     foreach ($h_airports as $key => $h_airport) {
+                        $records    = [];
+
                         $flights = Flight::select(
                                 'id',
                                 'airline_id',
@@ -4134,11 +4285,12 @@ if (!function_exists('decimalToTime')) {
                                       ->orWhere('arrival_airport_id', $h_airport);
                             })
                             ->orderBy('scheduled_departure_time', 'ASC')
-                            ->orderBy('flight_info', 'ASC')
+                            // ->orderBy('flight_info', 'ASC')
+                            ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
                             ->get();
                         $p          = [];
+                        // && $h_airport == 337
                         if (isset($flights) && count($flights) > 0) {
-                            // dd($flights);
                             $flightIds  =   $flights->pluck('master_id')->toArray();
 
                             foreach ($flights as $i => $flight) {
@@ -4156,6 +4308,12 @@ if (!function_exists('decimalToTime')) {
 
 
                                 for ($j = $i+1; $j < count($flights); $j++) {
+                                    $p_aircraft_id  =   $p->aircraft_id??'';
+                                    $n_aircraft_id  =   $flights[$j]->aircraft_id??'';
+
+                                    $p_aircraft_type_id     =   $p->aircraft_type_id??'';
+                                    $n_aircraft_type_id     =   $flights[$j]->aircraft_type_id??'';
+
                                     if (!empty($p->flightNumber)) {
                                         $paired     =   "";
                                         if ($p->flightNumber->paired_id == null) {
@@ -4165,82 +4323,542 @@ if (!function_exists('decimalToTime')) {
                                         }
 
                                         if ($paired != "") {
-                                            $paired_flight = $flights->where('master_id',$paired->id)
-                                                ->where('airline_id',$airlineId)
-                                                ->where('scheduled_departure_time','>',$p->scheduled_arrival_time)
+                                            $paired_flight = $flights->where('master_id', $paired->id)
+                                                ->where('airline_id', $airlineId)
+                                                ->where('scheduled_departure_time', '>', $p->scheduled_arrival_time)
+                                                ->where('departure_airport_id', $p->arrival_airport_id)
+                                                ->where('arrival_airport_id', $p->departure_airport_id)
                                                 ->first();
+
                                             if (
                                                 !empty($paired_flight) 
                                                 && !array_key_exists($paired_flight->id,$records)
                                             ) {
                                                 $records[$paired_flight->id]            =   $paired_flight;
-                                                $records[$paired_flight->id]->paired_id =   $p->id;
+                                                if (
+                                                    $p->arrival_airport_id == $paired_flight->departure_airport_id 
+                                                    && (in_array($p->arrival_airport_id,$h_airports))
+                                                ) {
+                                                    $records[$paired_flight->id]->paired_id =   $p->id;
+                                                }
                                                 
                                                 $paired_flight->row                     =   $row;
                                                 ++$col;
                                                 $paired_flight->col                     =   $col;
                                                 $p = $paired_flight;
-                                            }
+                                            } 
                                         } elseif (
+                                            !empty($p_aircraft_type_id) &&
+                                            !empty($n_aircraft_type_id) &&
+                                            $p_aircraft_type_id === $n_aircraft_type_id &&
                                             $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                            && $p->arrival_airport_id == $flights[$j]->departure_airport_id
+                                            && $p->departure_airport_id == $flights[$j]->arrival_airport_id
                                             && !array_key_exists($flights[$j]->id,$records)
                                         ) {
                                             $records[$flights[$j]->id]  =   $flights[$j];
-                                            $records[$flights[$j]->id]->custom_index  =   $custom_index;
 
                                             $flights[$j]->row   =   $row;
                                             ++$col;
                                             $flights[$j]->col   =   $col;
                                             $p = $flights[$j];
-                                        }
+                                        } elseif (
+                                            !empty($p_aircraft_id) &&
+                                            !empty($n_aircraft_id) &&
+                                            $p_aircraft_id === $n_aircraft_id &&
+                                            $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                            && $p->arrival_airport_id == $flights[$j]->departure_airport_id
+                                            && $p->departure_airport_id == $flights[$j]->arrival_airport_id
+                                            && !array_key_exists($flights[$j]->id,$records)
+                                        ) {
+                                            $records[$flights[$j]->id]  =   $flights[$j];
+
+                                            $flights[$j]->row   =   $row;
+                                            ++$col;
+                                            $flights[$j]->col   =   $col;
+                                            $p = $flights[$j];
+                                        } 
+                                        // elseif (
+                                        //     $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
+                                        //     && $p->arrival_airport_id == $flights[$j]->arrival_airport_id
+                                        //     && $p->departure_airport_id == $flights[$j]->departure_airport_id
+                                        //     && !array_key_exists($flights[$j]->id,$records)
+                                        // ) {
+                                        //     $records[$flights[$j]->id]  =   $flights[$j];
+
+                                        //     $flights[$j]->row   =   $row;
+                                        //     ++$col;
+                                        //     $flights[$j]->col   =   $col;
+                                        //     $p = $flights[$j];
+                                        // }
                                     }
                                 }
                             }
                         }
+                        
+
+                        if (isset($records) && count($records) > 0) {
+                            $index_records  =   [];
+                            foreach ($records as $key => $record) {
+                                $index_records[]    =   $record;   
+                            }
+                            
+                            $row = 0;
+                            foreach ($index_records as $key => $index_record) {
+                                if (array_key_exists($index_record->id,$finalArray)) {
+                                    continue;
+                                }
+
+                                ++$row;
+                                $col    =   1;
+
+                                $index_record->row          =   $row;
+                                $index_record->col          =   $col;
+                                $p                          =   $index_record;
+                                $finalArray[$index_record->id] =   $index_record;
+
+                                for ($k = $key+1; $k < count($index_records); $k++) {
+                                    //Aircraft Registation (Lock Flight)
+                                    $p_aircraft_id  =   $p->aircraft_id??'';
+                                    $n_aircraft_id  =   $index_records[$k]->aircraft_id??'';
+                                    
+                                    //Aircraft Type
+                                    $p_aircraft_type_id     =   $p->aircraft_type_id??'';
+                                    $n_aircraft_type_id     =   $index_records[$k]->aircraft_type_id??'';
+
+                                    if ( //Condition 1 Begin
+                                        !empty($p_aircraft_id) &&
+                                        !empty($n_aircraft_id) &&
+                                        $p_aircraft_id === $n_aircraft_id &&
+                                        $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $index_records[$k]->departure_airport_id
+                                    ) {
+                                        $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                        $index_records[$k]->row   =   $row;
+                                        ++$col;
+                                        $index_records[$k]->col   =   $col;
+                                        if (
+                                            ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                            && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]->paired_id = null;
+                                            $index_records[$k]->paired_id   =   $p->id;
+                                        }
+                                        $p = $index_records[$k];
+                                    } //Condition 1 End
+
+                                    elseif ( //Condition 2 Begin
+                                        !empty($p_aircraft_id) &&
+                                        !empty($n_aircraft_id) &&
+                                        $p_aircraft_id === $n_aircraft_id &&
+                                        $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $index_records[$k]->departure_airport_id &&
+                                        $p->departure_airport_id === $index_records[$k]->arrival_airport_id &&
+                                        !array_key_exists($index_records[$k]->id,$finalArray)
+                                    ) {
+                                        $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                        $index_records[$k]->row   =   $row;
+                                        ++$col;
+                                        $index_records[$k]->col   =   $col;
+                                        if (
+                                            ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                            && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]->paired_id = null;
+                                            $index_records[$k]->paired_id   =   $p->id;
+                                        }
+                                        $p = $index_records[$k];
+                                    } //Condition 2 End 
+
+                                    if ( //Condition 3 Begin
+                                        !empty($p_aircraft_id) &&
+                                        !empty($n_aircraft_id) &&
+                                        $p_aircraft_id === $n_aircraft_id &&
+                                        $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $index_records[$k]->arrival_airport_id &&
+                                        $p->departure_airport_id === $index_records[$k]->departure_airport_id
+                                    ) {
+                                        $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                        $index_records[$k]->row   =   $row;
+                                        ++$col;
+                                        $index_records[$k]->col   =   $col;
+                                        if (
+                                            ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                            && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]->paired_id = null;
+                                            $index_records[$k]->paired_id   =   $p->id;
+                                        }
+                                        $p = $index_records[$k];
+                                    } //Condition 3 End
+
+                                    /*
+                                    When no aircraft reg begin
+                                    */
+                                        if ( //Condition 1 Begin
+                                            empty($p_aircraft_id) &&
+                                            empty($n_aircraft_id) &&
+                                            !empty($p_aircraft_type_id) &&
+                                            !empty($n_aircraft_type_id) &&
+                                            $p_aircraft_type_id === $n_aircraft_type_id &&
+                                            $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                            $p->arrival_airport_id === $index_records[$k]->departure_airport_id
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                            $index_records[$k]->row   =   $row;
+                                            ++$col;
+                                            $index_records[$k]->col   =   $col;
+                                            if (
+                                                ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                                && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                            ) {
+                                                $finalArray[$index_records[$k]->id]->paired_id = null;
+                                                $index_records[$k]->paired_id   =   $p->id;
+                                            }
+                                            $p = $index_records[$k];
+                                        } //Condition 1 End
+
+
+                                        elseif ( //Condition 2 Begin
+                                            empty($p_aircraft_id) &&
+                                            empty($n_aircraft_id) &&
+                                            !empty($p_aircraft_type_id) &&
+                                            !empty($n_aircraft_type_id) &&
+                                            $p_aircraft_type_id === $n_aircraft_type_id &&
+                                            $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                            $p->arrival_airport_id === $index_records[$k]->departure_airport_id &&
+                                            $p->departure_airport_id === $index_records[$k]->arrival_airport_id &&
+                                            !array_key_exists($index_records[$k]->id,$finalArray)
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                            $index_records[$k]->row   =   $row;
+                                            ++$col;
+                                            $index_records[$k]->col   =   $col;
+                                            if (
+                                                ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                                && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                            ) {
+                                                $finalArray[$index_records[$k]->id]->paired_id = null;
+                                                $index_records[$k]->paired_id   =   $p->id;
+                                            }
+                                            $p = $index_records[$k];
+                                        } //Condition 2 End 
+
+                                        if ( //Condition 3 Begin
+                                            empty($p_aircraft_id) &&
+                                            empty($n_aircraft_id) &&
+                                            !empty($p_aircraft_type_id) &&
+                                            !empty($n_aircraft_type_id) &&
+                                            $p_aircraft_type_id === $n_aircraft_type_id &&
+                                            $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                            $p->arrival_airport_id === $index_records[$k]->arrival_airport_id &&
+                                            $p->departure_airport_id === $index_records[$k]->departure_airport_id
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                            $index_records[$k]->row   =   $row;
+                                            ++$col;
+                                            $index_records[$k]->col   =   $col;
+                                            if (
+                                                ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                                && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                            ) {
+                                                $finalArray[$index_records[$k]->id]->paired_id = null;
+                                                $index_records[$k]->paired_id   =   $p->id;
+                                            }
+                                            $p = $index_records[$k];
+                                        } //Condition 3 End
+                                    /*
+                                    When no aircraft reg end
+                                    */
+
+
+                                    elseif ( //Condition 4 Begin
+                                        $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $index_records[$k]->departure_airport_id &&
+                                        $p->departure_airport_id === $index_records[$k]->arrival_airport_id &&
+                                        !array_key_exists($index_records[$k]->id,$finalArray)  
+                                    ) {
+                                        $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                        $index_records[$k]->row   =   $row;
+                                        ++$col;
+                                        $index_records[$k]->col   =   $col;
+                                        if (
+                                            ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                            && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $finalArray[$index_records[$k]->id]->paired_id = null;
+                                            $index_records[$k]->paired_id   =   $p->id;
+                                        }
+                                        $p = $index_records[$k];
+                                    }  //Condition 4 Begin
+
+                                    // elseif ( //Condition 4 Begin
+                                    //     $index_records[$k]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                    //     $p->arrival_airport_id === $index_records[$k]->arrival_airport_id &&
+                                    //     $p->departure_airport_id === $index_records[$k]->departure_airport_id &&
+                                    //     !array_key_exists($index_records[$k]->id,$finalArray)  
+                                    // ) {
+                                    //     echo "Condition 4: ".$p->flight_info.'=='.$index_records[$k]->flight_info;
+                                    //     echo "<br>";
+                                    //    $finalArray[$index_records[$k]->id]  =   $index_records[$k];
+
+                                    //     $index_records[$k]->row   =   $row;
+                                    //     ++$col;
+                                    //     $index_records[$k]->col   =   $col;
+                                    //     if (
+                                    //         ($p->arrival_airport_id == $index_records[$k]->departure_airport_id)
+                                    //         && (in_array($index_records[$k]->departure_airport_id, $h_airports))
+                                    //     ) {
+                                    //         $finalArray[$index_records[$k]->id]->paired_id = null;
+                                    //         $index_records[$k]->paired_id   =   $p->id;
+                                    //     }
+                                    //     $p = $index_records[$k];
+                                    // } //Condition 4 Begin
+
+                                }
+                            }
+
+                            /*$r = "";
+                            $c = 1;
+                            foreach ($finalArray as $key => $record) { 
+                                if ($record->row != $r) {
+                                    $r = $record->row;
+                                    echo "<br>";
+                                    echo "<br>";
+
+                                }
+                                    // CUSTOM_ROW: ".$record->custom_index."
+                                echo $c."=="."
+                                    ID: ".$record->id."
+                                    =="." Airline:".$record->airline_id."
+                                    =="." Master ID:".$record->master_id."
+                                    == Flight: ".$record->flight_info."
+                                    == SDT: ".$record->scheduled_departure_time."
+                                    == SAT: ".$record->scheduled_arrival_time."
+                                    == DA: ".$record->departure_airport_id."
+                                    == AA: ".$record->arrival_airport_id." 
+                                    == Row: ".$record->row."
+                                    == Col: ".$record->col." 
+                                    == Paired: ".$record->paired_id; echo "<br>";
+                                $c++; 
+                            }*/ 
+                            // die();
+                        }
 
                     } 
                 }
-                
-                foreach ($records as $key => $flight) {
-                    $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
-                    $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-                    if (!empty($existFs)) {
-                        $existFs->update([
-                            'paired_id'                     =>  $flight['paired_id']??null,
-                            'airline_id'                    =>  $flight['airline_id'],
-                            'flight_date'                   =>  $flight_date,
-                            'flight_day'                    =>  $flight['flight_day'],
-                            'flight_info'                   =>  $flight['flight_info'],
-                            'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
-                            'arrival_airport_id'            =>  $flight['arrival_airport_id'],
-                            'departure_airport_id'          =>  $flight['departure_airport_id'],
-                            'aircraft_type_id'              =>  $flight['aircraft_type_id'],
-                            'aircraft_id'                   =>  $flight['aircraft_id'],
-                            'row'                           =>  $flight['row'],
-                            'column'                        =>  $flight['col'],
-                        ]);
-                    } else {
+                // die();
+                //Listing Begin
+                    /*$r = "";
+                    $c = 1;
+                    foreach ($finalArray as $key => $record) { 
+                        if ($record->row != $r) {
+                            $r = $record->row;
+                            echo "<br>";
+                            echo "<br>";
 
-                        FlightSequences::create([
-                            'flight_id'                     =>  $flight['id'],
-                            'paired_id'                     =>  $flight['paired_id']??null,
-                            'airline_id'                    =>  $flight['airline_id'],
-                            'flight_date'                   =>  $flight_date,
-                            'flight_day'                    =>  $flight['flight_day'],
-                            'flight_info'                   =>  $flight['flight_info'],
-                            'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
-                            'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
-                            'arrival_airport_id'            =>  $flight['arrival_airport_id'],
-                            'departure_airport_id'          =>  $flight['departure_airport_id'],
-                            'aircraft_type_id'              =>  $flight['aircraft_type_id'],
-                            'aircraft_id'                   =>  $flight['aircraft_id'],
-                            'row'                           =>  $flight['row'],
-                            'column'                        =>  $flight['col'],
-                        ]);
+                        }
+                            // CUSTOM_ROW: ".$record->custom_index."
+                        echo $c."=="."
+                            ID: ".$record->id."
+                            =="." Airline:".$record->airline_id."
+                            =="." Master ID:".$record->master_id."
+                            == Flight: ".$record->flight_info."
+                            == SDT: ".$record->scheduled_departure_time."
+                            == SAT: ".$record->scheduled_arrival_time."
+                            == DA: ".$record->departure_airport_id."
+                            == AA: ".$record->arrival_airport_id." 
+                            == Row: ".$record->row."
+                            == Col: ".$record->col." 
+                            == Paired: ".$record->paired_id; echo "<br>";
+                        $c++; 
+                    }*/ 
+                    // die();
+                //Listing Begin
+                
+                //Insert Or Update in Flight Sequence Begin
+                    foreach ($finalArray as $key => $flight) {
+                        $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
+                        $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
+                        if (!empty($existFs)) {
+                            $existFs->update([
+                                'paired_id'                     =>  $flight['paired_id']??null,
+                                'airline_id'                    =>  $flight['airline_id'],
+                                'flight_date'                   =>  $flight_date,
+                                'flight_day'                    =>  $flight['flight_day'],
+                                'flight_info'                   =>  $flight['flight_info'],
+                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                                'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                                'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_type_id'              =>  $flight['aircraft_type_id'],
+                                'aircraft_id'                   =>  $flight['aircraft_id'],
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                            ]);
+                        } else {
+
+                            FlightSequences::create([
+                                'flight_id'                     =>  $flight['id'],
+                                'paired_id'                     =>  $flight['paired_id']??null,
+                                'airline_id'                    =>  $flight['airline_id'],
+                                'flight_date'                   =>  $flight_date,
+                                'flight_day'                    =>  $flight['flight_day'],
+                                'flight_info'                   =>  $flight['flight_info'],
+                                'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                'scheduled_arrival_time'        =>  $flight['scheduled_arrival_time'],
+                                'arrival_airport_id'            =>  $flight['arrival_airport_id'],
+                                'departure_airport_id'          =>  $flight['departure_airport_id'],
+                                'aircraft_type_id'              =>  $flight['aircraft_type_id'],
+                                'aircraft_id'                   =>  $flight['aircraft_id'],
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                            ]);
+                        }
+                    }
+                //Insert Or Update in Flight Sequence Begin
+
+                // flightSuquenceByAircraftNew2($startDate,$endDate);
+            }
+        }
+    }
+
+    if (!function_exists('flightSuquenceByAircraftNew2')) {
+        function flightSuquenceByAircraftNew2($startDate,$endDate){
+
+            $airlines = FlightSequences::select('airline_id')
+                // ->whereDate('flight_date', '=', $date)
+                ->whereBetween('flight_date', [$startDate, $endDate])
+                ->distinct()
+                ->pluck('airline_id');
+
+            $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+
+            if (isset($airlines) && count($airlines) > 0) {
+                $records    = [];
+                foreach ($airlines as  $airlineId) {
+                    $row    =   0;
+                    $col    =   1;
+                    foreach ($h_airports as $key => $h_airport) {
+                        $flights    =   FlightSequences::where('airline_id' , $airlineId)
+                            // ->whereDate('flight_date', '=', $date)
+                            ->whereBetween('flight_date', [$startDate, $endDate])
+                            ->where(function ($query) use ($h_airport) {
+                                $query->where('departure_airport_id', $h_airport)
+                                      ->orWhere('arrival_airport_id', $h_airport);
+                            })
+                            ->orderBy('scheduled_departure_time', 'ASC')
+                            ->orderBy('flight_info', 'ASC')
+                            ->orderBy('row', 'ASC')
+                            ->orderBy('column', 'ASC')
+                            ->get();
+                        $n          =   count($flights);
+                        if (isset($flights) && $n > 0) {
+                            $p          =   [];
+                            foreach ($flights as $i => $flight) {
+                                if (array_key_exists($flight->id,$records)) {
+                                    continue;
+                                }
+
+                                ++$row;
+                                $col    =   1;
+
+                                $flight->row    =   $row;
+                                $flight->col    =   $col;
+                                $p              =   $flight;
+                                $records[$flight->id]  = $flight;
+
+                                for ($j = $i+1; $j < $n; $j++) {
+                                    $p_aircraft_id  =   $p->aircraft_id??'';
+                                    $n_aircraft_id  =   $flights[$j]->aircraft_id??'';
+
+                                    $p_aircraft_type_id     =   $p->aircraft_type_id??'';
+                                    $n_aircraft_type_id     =   $flights[$j]->aircraft_type_id??'';
+                                    if (
+                                        !empty($p_aircraft_type_id) &&
+                                        !empty($n_aircraft_type_id) &&
+                                        $p_aircraft_type_id === $n_aircraft_type_id &&
+                                        $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $flights[$j]->departure_airport_id &&
+                                        $p->departure_airport_id === $flights[$j]->arrival_airport_id &&
+                                        !array_key_exists($flights[$j]->id,$records)
+                                    ) { //For Aircraft Type
+                                        $records[$flights[$j]->id]  =   $flights[$j];
+
+                                        $flights[$j]->row   =   $row;
+                                        ++$col;
+                                        $flights[$j]->col   =   $col;
+
+                                        if (
+                                            ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
+                                            && (in_array($flights[$j]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $records[$flights[$i]->id]->paired_id = null;
+                                            $flights[$j]->paired_id   =   $p->flight_id;
+                                        }
+
+
+                                        // echo "Pairing By Aircraft Type : ".$p->flight_info.'=='.$flights[$j]->flight_info;
+
+                                        $p = $flights[$j];
+                                    } elseif (
+                                        !empty($p_aircraft_id) &&
+                                        !empty($n_aircraft_id) &&
+                                        $p_aircraft_id === $n_aircraft_id &&
+                                        $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                        $p->arrival_airport_id === $flights[$j]->departure_airport_id &&
+                                        $p->departure_airport_id === $flights[$j]->arrival_airport_id &&
+                                        !array_key_exists($flights[$j]->id,$records)
+                                    ) { //For Aircraft Registration
+                                        $records[$flights[$j]->id]  =   $flights[$j];
+
+                                        $flights[$j]->row   =   $row;
+                                        ++$col;
+                                        $flights[$j]->col   =   $col;
+
+                                        if (
+                                            ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
+                                            && (in_array($flights[$j]->departure_airport_id, $h_airports))
+                                        ) {
+                                            $records[$flights[$i]->id]->paired_id = null;
+                                            $flights[$j]->paired_id   =   $p->flight_id;
+                                        }
+
+                                        
+                                        // echo "Pairing By Aircraft Reg : ".$p->flight_info.'=='.$flights[$j]->flight_info;
+
+                                        $p = $flights[$j];
+                                    }
+
+                                }
+                            }
+                        }
                     }
                 }
-                // spacesNew($startDate,$endDate);
+                if (count($records) > 0) {
+                    foreach ($records as $flight) {
+                        $existFs = FlightSequences::where('id',$flight['id'])->first();
+                        if (!empty($existFs)) {
+                        // echo $flight->airline_id.'==='.$flight->flight_info."===".$flight->row."===".$flight->col;
+                        //         echo "<br>";
+
+                            $existFs->update([
+                                // 'scheduled_departure_time'      =>  $flight['scheduled_departure_time'],
+                                'row'                           =>  $flight['row'],
+                                'column'                        =>  $flight['col'],
+                                'paired_id'                     =>  $flight['paired_id']?$flight['paired_id']:null,
+                            ]);
+                        }
+                    }
+                }
+                // spaces($startDate,$endDate);
             }
         }
     }
@@ -4312,88 +4930,7 @@ if (!function_exists('decimalToTime')) {
         }
     }
 
-    if (!function_exists('pairingFlightNumbers')) {
-        function pairingFlightNumbers() {
-            /*$flight_numbers = FlightNumber::whereNull('departure_airport_id')->orWhereNull('arrival_airport_id')->get();
-            foreach ($flight_numbers as $flight_number) {
-                $flights = Flight::where('master_id', $flight_number->id)->get();
-                foreach ($flights as $key => $flight) {
-                    FlightSequences::where('flight_id',$flight->id)->delete();
-                    $flight->delete();
-                }
-                $flight_number->delete();
-            }
-            die();*/
-            
-            $flight_numbers = FlightNumber::whereNull('flight_number')->get();
-            foreach ($flight_numbers as $flight_number) {
-                $fn = preg_replace('/[^0-9]/', '', $flight_number->flight_info);
-                $flight_number->update(['flight_number',$fn]);
-            }
-
-            $airlines = FlightNumber::select('airline_id')
-                        // ->whereBetween('flight_datetime', [$startDate, $endDate])
-                        ->whereNotNull('airline_id')
-                        // ->where('airline_id',37)
-                        ->distinct()
-                        ->pluck('airline_id');
-            $records    = [];
-            foreach ($airlines as  $airlineId) {
-                $flight_numbers = FlightNumber::where('airline_id',$airlineId)
-                    ->orderBy('flight_number', 'ASC')
-                    ->get();
-                if (isset($flight_numbers) && count($flight_numbers) > 0) {
-                    foreach ($flight_numbers as $i => $flight_number) { //53
-                        if (array_key_exists($flight_number->id,$records)) {
-                            continue;
-                        }
-
-                        $p                              =   $flight_number;
-                        $records[$flight_number->id]    =   $flight_number;
-
-                        for ($j = 0; $j < count($flight_numbers); $j++) {
-                            if (
-                                $p->arrival_airport_id === $flight_numbers[$j]->departure_airport_id
-                                && $p->departure_airport_id === $flight_numbers[$j]->arrival_airport_id
-                                && !array_key_exists($flight_numbers[$j]->id,$records)
-                            ) 
-                            {
-                                $flight_numbers[$j]->paired_id = $p->id;
-
-                                $records[$flight_numbers[$j]->id]  =   $flight_numbers[$j];
-                                $p = $flight_numbers[$j];
-                                for ($k=0; $k < count($flight_numbers); $k++) { 
-                                    if (
-                                        $p->arrival_airport_id === $flight_numbers[$k]->departure_airport_id
-                                        && $p->departure_airport_id === $flight_numbers[$k]->arrival_airport_id
-                                        && $flight_numbers[$k]->flight_number < $p->flight_number
-                                        && !array_key_exists($flight_numbers[$k]->id,$records)
-                                    ) 
-                                    {
-                                        $flight_numbers[$k]->paired_id = $p->id;
-
-                                        $records[$flight_numbers[$k]->id]  =   $flight_numbers[$k];
-                                        $p = $flight_numbers[$k];
-                                        break;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            
-            $c = 1;
-            foreach ($records as $key => $record) {
-                FlightNumber::where('id',$record->id)->update([
-                    'paired_id' =>  $record->paired_id??null
-                ]);
-                // echo $c."====".$record->id."====".$record->flight_info."==Paired:".$record->paired_id."==".$record->departure_airport_id."==".$record->arrival_airport_id;
-                // echo "<br>";
-                // $c++;
-            }
-        }
-    }
+    
 
     if (!function_exists('_format_date')) {
         function _format_date($date, $format) {
