@@ -175,7 +175,7 @@ class FlightScheduleController extends Controller
                 }
                 if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
                     foreach ($flight_datetime_array as $key => $flight_datetime) {
-                        flightSequenceStoreNew($flight_datetime);
+                        flightSequenceByFlightNumber($flight_datetime);
                     }
                 }
                 ImportFlightSchedule::where('id',$request->id)->update(['status'=>'Approved']);
@@ -532,6 +532,7 @@ class FlightScheduleController extends Controller
                     ]);
                 }
                 $reply = 1;
+                pairingFlightNumbers();
             } else {
                 $msg    =   "File has no record";
             }
