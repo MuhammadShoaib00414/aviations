@@ -388,12 +388,10 @@ class LDMMessageParser
         $flight_date        = "";
 
         if($flight_day) {
-            $flight_date    = date('Y-m-') .$flight_day;
-            $utcDate        = Carbon::createFromFormat('Y-m-d', $flight_date, 'UTC');
+            $flight_date    = checkDayValidity($flight_day);
             $currentUtcDate = Carbon::now('UTC');
-            if ($utcDate->gt($currentUtcDate)) {
-                $utcDate->subMonth();
-                $flight_date = $utcDate->toDateString();
+            if ($flight_date->gt($currentUtcDate)) {
+                $flight_date->subMonth();
             }
         }
         $code_counter = 2;
@@ -409,7 +407,7 @@ class LDMMessageParser
                 'airline_code'      => trim(substr($flight[0], 0, $code_counter)),
                 'flight_number'     => trim(substr($flight[0], $code_counter)),
                 'date'              => $flight_day,
-                'flight_date'       => $flight_date,
+                'flight_date'       => $flight_date->toDateString() ?? "",
                 'aircraft_reg'      => $parts[1],
                 'aircraft_config'   => $parts[2],
                 'class_info'        => $classInfo,
@@ -473,12 +471,10 @@ class LDMMessageParser
         $flight_date        = "";
 
         if($flight_day) {
-            $flight_date    = date('Y-m-') .$flight_day;
-            $utcDate        = Carbon::createFromFormat('Y-m-d', $flight_date, 'UTC');
+            $flight_date    = checkDayValidity($flight_day);
             $currentUtcDate = Carbon::now('UTC');
-            if ($utcDate->gt($currentUtcDate)) {
-                $utcDate->subMonth();
-                $flight_date = $utcDate->toDateString();
+            if ($flight_date->gt($currentUtcDate)) {
+                $flight_date->subMonth();
             }
         }
         $code_counter = 2;
@@ -493,7 +489,7 @@ class LDMMessageParser
             'airline_code'      => trim(substr($flight[0], 0, $code_counter)),
             'flight_number'     => trim(substr($flight[0], $code_counter)),
             'date'              => $flight_day,
-            'flight_date'       => $flight_date,
+            'flight_date'       => $flight_date->toDateString() ?? "",
             'aircraft_reg'      => $parts[1],
             'aircraft_config'   => $aircraft[0] ?? null,
             'aircraft_type'     => $aircraft[1] ?? null,

@@ -3804,8 +3804,8 @@ if (!function_exists('decimalToTime')) {
                                     ) {
                                         $records[$flights[$j]->id]  =   $flights[$j];
                                         if (
-                                            // ($p['col'] % 2 != 0) 
-                                            // && 
+                                            // ($p['col'] % 2 != 0)
+                                            // &&
                                             ($p->arrival_airport_id === $flights[$j]->departure_airport_id)
                                             && (in_array($flights[$j]->departure_airport_id, $h_airports))
                                         ) {
@@ -3970,7 +3970,7 @@ if (!function_exists('decimalToTime')) {
                                             $flights[$j]->paired_id   =   $p->flight_id;
                                         }
 
-                                        
+
                                         // echo "Pairing By Aircraft Reg : ".$p->flight_info.'=='.$flights[$j]->flight_info;
 
                                         $p = $flights[$j];
@@ -4287,5 +4287,151 @@ if (!function_exists('decimalToTime')) {
                     return $hours . 'h ' . $remainingMinutes . 'm';
                 }
             }
+        }
+    }
+
+    if (!function_exists('insertCRFFlight')) {
+        function insertCRFFlight($flight_identifier){
+
+            $is_single          = false;
+            $my_date            = Carbon::now()->format('d');
+            $flight_identifier  = explode('/', $flight_identifier);
+            if(isset($flight_identifier[0]) and !empty($flight_identifier[0])) {
+                $flight = $flight_identifier[0];
+            }
+            if(isset($flight_identifier[1]) and !empty($flight_identifier[1]) and is_numeric($flight_identifier[1])) {
+                $my_date    = $flight_identifier[1];
+                $is_single  = true;
+            }
+
+            $currentMonth   = Carbon::now()->month;
+            $currentYear    = Carbon::now()->year;
+            $dateParameter  = Carbon::create($currentYear, $currentMonth, $my_date)->format('Y-m-d');
+            try {
+                $client = new Client(['verify' => false ]);
+                $userAgents = [
+                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                    'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0',
+                    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1 Safari/605.1.15'
+                ];
+                $randomUserAgent    = $userAgents[array_rand($userAgents)];
+                $headers            = ['headers' => ['User-Agent' => $randomUserAgent]];
+                $client_response    = $client->get("https://www.flightradar24.com/data/flights/".$flight,$headers);
+                $htmlContent        = $client_response->getBody()->getContents();
+                $crawler            = new Crawler($htmlContent);
+                $table              = $crawler->filter('#tbl-datatable');
+                $data = [];
+                if ($table->count() > 0) {
+                    $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
+                        if ($tr->filter('td')->count() > 0) {
+                            $rowData = $tr->filter('td')->each(function (Crawler $td, $j) {
+                                return trim($td->text());
+                            });
+                            if ($rowData[2] !== "" &&  $rowData[2] !== " " && $rowData[2] != null && $rowData[2] !== "\u{A0}") {
+                                $data[] = [
+                                    'date' => $rowData[2] ?? '-',
+                                    'from' => $rowData[3] ?? '-',
+                                    'to' => $rowData[4] ?? '-',
+                                    'aircraft' => $rowData[5] ?? '',//aircraft_type
+                                    'aircraft_reg' => $rowData[5] ?? '',//aircraft
+                                    'std' => str_replace('—', '', ($rowData[7] ?? null)),
+                                    'abn' => str_replace('—', '', ($rowData[8] ?? null)), // atd
+                                    'sta' => str_replace('—', '', ($rowData[9] ?? null)),
+                                    'tdn' => str_replace('—', '', ($rowData[11] ?? null)), // ata
+                                ];
+                            }
+                        }
+                    });
+                }
+                $dateParameterEnd = Carbon::parse($dateParameter)->addDays(6)->format('Y-m-d');
+
+                if($is_single) {
+                    $data       = collect($data)->filter(function ($value, $key) use($dateParameter) {
+                                    $valueDate = Carbon::parse($value['date'])->format('Y-m-d');
+                                    echo "$valueDate == $dateParameter <br>";
+                                    return $valueDate === $dateParameter;
+                                });
+                }else{
+                    $data       = collect($data)->filter(function ($value, $key) use($dateParameter, $dateParameterEnd) {
+                                    $valueDate = Carbon::parse($value['date'])->format('Y-m-d');
+                                    return $valueDate >= $dateParameter && $valueDate <= $dateParameterEnd;
+                                });
+                }
+
+                if($data->isNotEmpty()) {
+                    $pattern    = '/\((.*?)\)/';
+                    $data       = $data->map(function ($item) use ($pattern) {
+                        $item['date'] = Carbon::parse($item['date'])->format('Y-m-d');
+                        preg_match($pattern, $item['from'], $matches) ? $item['from'] = $matches[1] : $item['from'] = $item['from'];
+                        preg_match($pattern, $item['to'], $matches) ? $item['to'] = $matches[1] : $item['to'] = $item['to'];
+                        $item['aircraft'] = trim(preg_replace('/\((.*?)\)/', '', $item['aircraft']));
+                        preg_match($pattern, $item['aircraft_reg'], $matches) ? $item['aircraft_reg'] = $matches[1] : $item['aircraft_reg'] = $item['aircraft_reg'];
+
+                        if(is_numeric($item['aircraft_reg'])) {
+                            $item['aircraft_reg'] = "";
+                        }
+                        $new_etd    =   "";
+                        $new_tdn    =   "";
+                        $new_eta    =   "";
+                        if (stripos($item['tdn'], 'Estimated departure') !== false) {
+                            $new_etd    =   preg_replace('/\s*(Estimated departure)\s*/i', '', $item['tdn']);
+                            $new_tdn    =   '';
+                        }else if (stripos($item['tdn'], 'Estimated') !== false) {
+                            $new_tdn    =   '';
+                            $new_eta    =   preg_replace('/\s*(Estimated)\s*/i', '', $item['tdn']);
+                        }else if (stripos($item['tdn'], 'Scheduled') !== false) {
+                            $new_tdn = '';
+                        }else if (stripos($item['tdn'], 'Unknown') !== false) {
+                            $new_tdn = '';
+                        }else if (stripos($item['tdn'], 'Canceled') !== false) {
+                            $new_tdn = 'cancelled';
+                        }else {
+                            $new_tdn = preg_replace('/\s*(Landed|Delayed)\s*/i', '', $item['tdn']);
+                        }
+                        $item['tdn']    =   $new_tdn;
+                        $item['etd']    =   $new_etd;
+                        $item['eta']    =   $new_eta;
+                        return $item;
+                    });
+
+                    $flight_date        = Carbon::parse($data[0]['date'])->format('Y-m-d');
+                    $std                = $flight_date . ' ' . $data[0]['std'];
+                    $sta                = $flight_date . ' ' . $data[0]['sta'];
+                    $flight_datetime    = $flight_date;
+                    $iata               = substr($flight, 0, 2);
+                    $flight_info        = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
+                    $airline            = Airline::where('iata',$iata)->first();
+                    $is_exist           = Flight::where("flight_info",$flight_info)->where('flight_day',$my_date)->count();
+                    if($is_exist === 0) {
+                        Flight::create([
+                            'std' => $std,
+                            'sta' => $sta,
+                            'flight_datetime' => $flight_datetime,
+                            'flight_info' => $flight_info,
+                            'airline_id' => $airline->id,
+                            'flight_day' => $my_date,
+                        ]);
+                        flightSequenceStore($flight_datetime);
+                    }
+                }
+            }
+            catch (Exception $e) {
+                Log::error('Error occurred in insertCRFFlight: ' . $e->getMessage());
+            }
+        }
+    }
+
+    if (!function_exists('checkDayValidity')) {
+        function checkDayValidity($day) {
+            $currentYear        = Carbon::now()->year;
+            $currentMonth       = Carbon::now()->month;
+            $firstDayOfMonth    = Carbon::create($currentYear, $currentMonth, 1);
+            $lastDayOfMonth     = $firstDayOfMonth->endOfMonth()->day;
+            if ($day >= 1 && $day <= $lastDayOfMonth) {
+                $date = Carbon::create($currentYear, $currentMonth, $day);
+                return $date->format('Y-m-d');
+            }
+            $previousMonth = $currentMonth - 1;
+            return Carbon::create($currentYear, $previousMonth, $day);
         }
     }
