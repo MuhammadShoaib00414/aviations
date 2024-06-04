@@ -389,9 +389,11 @@ class LDMMessageParser
 
         if($flight_day) {
             $flight_date    = checkDayValidity($flight_day);
-            $currentUtcDate = Carbon::now('UTC');
-            if ($flight_date->gt($currentUtcDate)) {
-                $flight_date->subMonth();
+            if($flight_date) {
+                $currentUtcDate = Carbon::now('UTC');
+                if ($flight_date->gt($currentUtcDate)) {
+                    $flight_date->subMonth();
+                }
             }
         }
         $code_counter = 2;
@@ -472,9 +474,11 @@ class LDMMessageParser
 
         if($flight_day) {
             $flight_date    = checkDayValidity($flight_day);
-            $currentUtcDate = Carbon::now('UTC');
-            if ($flight_date->gt($currentUtcDate)) {
-                $flight_date->subMonth();
+            if($flight_date) {
+                $currentUtcDate = Carbon::now('UTC');
+                if ($flight_date->gt($currentUtcDate)) {
+                    $flight_date->subMonth();
+                }
             }
         }
         $code_counter = 2;

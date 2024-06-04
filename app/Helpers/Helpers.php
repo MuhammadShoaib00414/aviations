@@ -537,7 +537,7 @@ if (!function_exists('decimalToTime')) {
             $loading_details            = $parsed_LDM['load_details'] ?? [];
             $airline_iata               = $parsed_LDM['flight_details']['airline_code'] ?? '';
             $flight_number              = $parsed_LDM['flight_details']['flight_number'] ?? '';
-            $flight_day                 = $parsed_LDM['flight_details']['date'] ?? '';
+            $flight_day                 = (int) $parsed_LDM['flight_details']['date'] ?? '';
             $flight_date                = $parsed_LDM['flight_details']['flight_date'] ?? date('Y-m-d');
 
             $received_time              = Carbon::parse($message->received_datetime)->format('H:i:s');
@@ -959,7 +959,7 @@ if (!function_exists('decimalToTime')) {
 
             $aFlight                            = explode("/", $parsedMessage['flight_info']);
             $flightInfo                         = $aFlight[0];
-            $flightDay                          = str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
+            $flightDay                          = (int) str_pad($aFlight[1], 2, "0", STR_PAD_LEFT);
             $flightDate                         = $parsedMessage['flight_date'];
             $airline_iata                       = substr($flightInfo, 0, 2);
             $airline_icao                       = substr($flightInfo, 0, 3) ?? null;
@@ -1268,7 +1268,7 @@ if (!function_exists('decimalToTime')) {
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
             $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
             $aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
-            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
             $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
             $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
             $airline_iata                       = substr($flight_number, 0, 2);
@@ -1409,7 +1409,7 @@ if (!function_exists('decimalToTime')) {
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
             $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
             $aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
-            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
             $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
             $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
             $airline_iata                       = substr($flight_number, 0, 2);
@@ -1550,7 +1550,7 @@ if (!function_exists('decimalToTime')) {
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
             $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
             //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
-            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
             $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
             $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
             $airline_iata                       = substr($flight_number, 0, 2);
@@ -1691,7 +1691,7 @@ if (!function_exists('decimalToTime')) {
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
             $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
             //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
-            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
             $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
             $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
             $airline_iata                       = substr($flight_number, 0, 2);
@@ -1832,7 +1832,7 @@ if (!function_exists('decimalToTime')) {
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
             $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
             //$aircraft_config                    = $parsedMessage['flight_details']['aircraft_config'] ?? '';
-            $flightDay                          = $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
             $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
             $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
             $airline_iata                       = substr($flight_number, 0, 2);
@@ -5144,7 +5144,6 @@ if (!function_exists('decimalToTime')) {
                 if($is_single) {
                     $data       = collect($data)->filter(function ($value, $key) use($dateParameter) {
                                     $valueDate = Carbon::parse($value['date'])->format('Y-m-d');
-                                    echo "$valueDate == $dateParameter <br>";
                                     return $valueDate === $dateParameter;
                                 });
                 }else{
@@ -5163,7 +5162,7 @@ if (!function_exists('decimalToTime')) {
                         $item['aircraft'] = trim(preg_replace('/\((.*?)\)/', '', $item['aircraft']));
                         preg_match($pattern, $item['aircraft_reg'], $matches) ? $item['aircraft_reg'] = $matches[1] : $item['aircraft_reg'] = $item['aircraft_reg'];
 
-                        if(is_numeric($item['aircraft_reg'])) {
+                        if($item['aircraft_reg'] == $item['aircraft']) {
                             $item['aircraft_reg'] = "";
                         }
                         $new_etd    =   "";
@@ -5190,24 +5189,29 @@ if (!function_exists('decimalToTime')) {
                         return $item;
                     });
 
-                    $flight_date        = Carbon::parse($data[0]['date'])->format('Y-m-d');
-                    $std                = $flight_date . ' ' . $data[0]['std'];
-                    $sta                = $flight_date . ' ' . $data[0]['sta'];
-                    $flight_datetime    = $flight_date;
-                    $iata               = substr($flight, 0, 2);
-                    $flight_info        = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
-                    $airline            = Airline::where('iata',$iata)->first();
-                    $is_exist           = Flight::where("flight_info",$flight_info)->where('flight_day',$my_date)->count();
-                    if($is_exist === 0) {
-                        Flight::create([
-                            'std' => $std,
-                            'sta' => $sta,
-                            'flight_datetime' => $flight_datetime,
-                            'flight_info' => $flight_info,
-                            'airline_id' => $airline->id,
-                            'flight_day' => $my_date,
-                        ]);
-                        flightSequenceStore($flight_datetime);
+                    if($data) {
+                        foreach ($data as $datum) {
+                            $flight_date        = Carbon::parse($datum['date'])->format('Y-m-d');
+                            $std                = $flight_date . ' ' . $datum['std'];
+                            $sta                = $flight_date . ' ' . $datum['sta'];
+                            $flight_datetime    = $flight_date;
+                            $iata               = substr($flight, 0, 2);
+                            $flight_info        = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
+                            $airline            = Airline::where('iata',$iata)->first();
+                            $is_exist           = Flight::where("flight_info",$flight_info)->where('flight_day',$my_date)->count();
+                            die;
+                            if($is_exist === 0) {
+                                Flight::create([
+                                    'std' => $std,
+                                    'sta' => $sta,
+                                    'flight_datetime' => $flight_datetime,
+                                    'flight_info' => $flight_info,
+                                    'airline_id' => $airline->id,
+                                    'flight_day' => $my_date,
+                                ]);
+                                flightSequenceStore($flight_datetime);
+                            }
+                        }
                     }
                 }
             }
@@ -5224,8 +5228,7 @@ if (!function_exists('decimalToTime')) {
             $firstDayOfMonth    = Carbon::create($currentYear, $currentMonth, 1);
             $lastDayOfMonth     = $firstDayOfMonth->endOfMonth()->day;
             if ($day >= 1 && $day <= $lastDayOfMonth) {
-                $date = Carbon::create($currentYear, $currentMonth, $day);
-                return $date->format('Y-m-d');
+                return Carbon::create($currentYear, $currentMonth, $day);
             }
             $previousMonth = $currentMonth - 1;
             return Carbon::create($currentYear, $previousMonth, $day);

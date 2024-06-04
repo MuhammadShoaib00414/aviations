@@ -33,11 +33,13 @@ class MVTMessageParser
                     $flight_day = explode('/', $data['flight_info'])[1] ?? null;
                     if ($flight_day) {
                         $flight_date    = checkDayValidity($flight_day);
-                        $currentUtcDate = Carbon::now('UTC');
-                        if ($flight_date->gt($currentUtcDate)) {
-                            $flight_date->subMonth();
+                        if($flight_date) {
+                            $currentUtcDate = Carbon::now('UTC');
+                            if ($flight_date->gt($currentUtcDate)) {
+                                $flight_date->subMonth();
+                            }
                         }
-                        $data['flight_date'] = $flight_date->toDateString() ?? "";
+                        $data['flight_date'] = ($flight_date) ? $flight_date->toDateString() : "";
                     }
                 }
             } elseif (preg_match('/^AD(\d{4,6})\/(\d{4,6}) EA(\d{4,6}) (\w+)$/', $line, $matches)) {

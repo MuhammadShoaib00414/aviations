@@ -32,9 +32,10 @@ use App\Http\Controllers\FlightController;
 use App\Models\Admin\Flight;
 use App\Models\FlightSequence;
 use App\Models\Admin\FlightNumber;
-use GuzzleHttp\Client;
-use Symfony\Component\DomCrawler\Crawler;
 use App\Models\Admin\Airline;
+use App\Models\Admin\FlightSequences;
+use App\Models\Admin\Airport;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -56,8 +57,6 @@ Route::get('/clear-cache', function () {
     return '<div style="text-align:center;">
                 <h1 style="text-align:center;">Cache , Config  Cache are cleared.</h1>
                 <h4 style="text-align:center;"><a href="' . url("/") . '" style="text-align:center;">Go Back</a></h4>
-                <div style="display:inline-block;width:500px;height:400px;background:#615dfa">
-                </div>
             </div>';
 });
 
@@ -100,8 +99,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
-
-
     Route::name('user-management.')->group(function () {
         Route::resource('/user-management/users', UserManagementController::class);
         Route::resource('/user-management/roles', RoleManagementController::class);
@@ -111,9 +108,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Flight-Number
     Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
     Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
+
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
-
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::post('/admin/airports/aircraft/store', [AirportController::class, 'store'])->name('airport-aircraft.store');
         Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
@@ -148,7 +145,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/emailNotificationGroups/{id}/edit', [EmailNotificationGroupController::class, 'edit'])->name('emailNotificationGroups.edit');
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
         Route::delete('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'destroy'])->name('emailNotificationGroups.destroy');
-
 
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
@@ -216,17 +212,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Read&Sign',[LibraryController::class, 'ReadAndSign_index'])->name('ReadAndSign.index');
         Route::get('/read-and-sign-filter',[LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
 
-
-        //Master Aircraft Type Begin
+        //Master Aircraft Type
         Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index');
         Route::post('/master-aircraft-type/add', [MasterAircraftTypeController::class, 'save'])->name('master-aircraft-type.save');
         Route::get('/master-aircraft-type/edit/{id}', [MasterAircraftTypeController::class, 'edit'])->name('master-aircraft-type.edit');
         Route::put('/master-aircraft-type/update/{id}', [MasterAircraftTypeController::class, 'update'])->name('master-aircraft-type.update');
         Route::delete('/master-aircraft-type/delete/{id}', [MasterAircraftTypeController::class, 'delete'])->name('master-aircraft-type.delete');
-        //Master Aircraft Type End
 
-
-        //Aircraft Type Begin
+        //Aircraft Type
         Route::get('/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         Route::get('/airline-sub-fleets', [AircraftTypeController::class, 'airlineSubFleets'])->name('airlineSubFleets');
         Route::get('/master-aircraft-type-details', [AircraftTypeController::class, 'masterAircraftTypeDetails'])->name('masterAircraftTypeDetails');
@@ -235,7 +228,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type.edit');
         Route::put('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update');
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete');
-        //Aircraft Type End
 
         // Aircraft Registration
         // Route::view('/aircraft_registration','pages.apps.aircraft_registration.aircraft-registration-home');
@@ -245,7 +237,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update');
 
         //Airline-Library
-
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');
         Route::post('admin/airline/library/airline_folder_save', [AirlineLibraryController::class, 'airline_folder_save'])->name('airline.airline_folder_save');
         Route::post('admin/airline/library/library_save', [AirlineLibraryController::class, 'library_save'])->name('airline.airline_library_save');
@@ -253,52 +244,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}',[AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}',[AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
-        // Public Holiday
         Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
-
-        //Finance
         Route::view('/billingreport','pages.apps.Finance.billingreport');
-
-        //OCC
-            //Punctuality
-            Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
-            Route::view('/By-station','pages.apps.occ.punctuality.by-station');
-            //Uld Report
-            Route::view('/Uld-report','pages.apps.occ.uld-report');
-            //Uld Report
-            Route::view('/Report','pages.apps.occ.uld-inner');
-            //SCM Report
-            Route::view('/Scm-report','pages.apps.occ.scm-report');
-            //Monthly-Statics
-            Route::view('/Monthly-Statics','pages.apps.occ.monthly-statics');
-            //Pax-report
-            Route::view('/Pax-report','pages.apps.occ.pax-report');
-            //Pax-detail-report
-            Route::view('/Pax-detailed-report','pages.apps.occ.pax-detailed');
-            //Pax-report-detail
-            Route::view('/Pax-report-detail','pages.apps.occ.pax-report-detail');
-            //Pax-transfer-detail
-            Route::view('/Pax-transfer-report','pages.apps.occ.pax-transfer-report');
-            //PTS-report
-            Route::view('/PTS-report','pages.apps.occ.pts-report');
-            //OPS-report
-            Route::view('/OPS-report','pages.apps.occ.ops-report');
-
-        //License-Approval
+        Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
+        Route::view('/By-station','pages.apps.occ.punctuality.by-station');
+        Route::view('/Uld-report','pages.apps.occ.uld-report');
+        Route::view('/Report','pages.apps.occ.uld-inner');
+        Route::view('/Scm-report','pages.apps.occ.scm-report');
+        Route::view('/Monthly-Statics','pages.apps.occ.monthly-statics');
+        Route::view('/Pax-report','pages.apps.occ.pax-report');
+        Route::view('/Pax-detailed-report','pages.apps.occ.pax-detailed');
+        Route::view('/Pax-report-detail','pages.apps.occ.pax-report-detail');
+        Route::view('/Pax-transfer-report','pages.apps.occ.pax-transfer-report');
+        Route::view('/PTS-report','pages.apps.occ.pts-report');
+        Route::view('/OPS-report','pages.apps.occ.ops-report');
         Route::view('/Licence-Approval','pages.apps.license-approval.index');
-        //Modules
         Route::view('/Modules','pages.apps.modules.index');
-        //Organisation
         Route::view('/Organisation','pages.apps.organisation.organisation');
-        //Telephone-Directory
         Route::view('/Telephone-Directory','pages.apps.telephone-directory.index');
-        //User-Modules
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
-        //Department
         Route::view('/Department','pages.apps.Department.index');
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
-        //Delay codes
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
@@ -307,7 +274,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/error', function () {
     abort(500);
 });
-
 
 Route::get('/auth/redirect/{provider}', [SocialiteController::class, 'redirect']);
 require __DIR__ . '/auth.php';
@@ -341,13 +307,6 @@ Route::get('/flight-comms/departure', [FlightCommController::class, 'departure']
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
 Route::get('/flight-comms/search_flight', [FlightCommController::class, 'search_flight'])->name('flight.search_flight');
-
-Route::get('/ldm-testing', function() {
-    $message = \App\Models\Admin\IMAPMsgs::whereMessageType('PNL')->latest()->first();
-    $raw_msg    = $message->message ?? null;
-    $parsed = (new \App\libraries\PNLMessageParser($raw_msg))->parse();
-    PNLHandler($parsed, $message, $raw_msg);
-});
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();
@@ -445,13 +404,8 @@ Route::get('getFlightPlaneFinder/{flight_id}', function ($flight_id) {
     }
 });
 
-// flihgt_radar////
-// Route::get('/get_flight', [FlightWatchController::class, 'getFlightData']);
-
 Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getFlightData']);
 
-use App\Models\Admin\FlightSequences;
-use App\Models\Admin\Airport;
 Route::get('/fn_sequences/{date}',function($date){
     flightSequenceByFlightNumber($date);
     die("Done");
@@ -515,7 +469,7 @@ Route::get('/fn_sequences/{date}',function($date){
                     $flightIds  =   $flights->pluck('master_id')->toArray();
 
                     foreach ($flights as $i => $flight) {
-                                                 
+
                         if (array_key_exists($flight->id,$records)) {
                             continue;
                         }
@@ -543,12 +497,12 @@ Route::get('/fn_sequences/{date}',function($date){
                                         ->where('scheduled_departure_time','>',$p->scheduled_arrival_time)
                                         ->first();
                                     if (
-                                        !empty($paired_flight) 
+                                        !empty($paired_flight)
                                         && !array_key_exists($paired_flight->id,$records)
                                     ) {
                                         $records[$paired_flight->id]            =   $paired_flight;
                                         $records[$paired_flight->id]->paired_id =   $p->id;
-                                        
+
                                         $paired_flight->row                     =   $row;
                                         ++$col;
                                         $paired_flight->col                     =   $col;
@@ -571,20 +525,20 @@ Route::get('/fn_sequences/{date}',function($date){
                     }
                 }
 
-            } 
+            }
 
             /*$index_records  =   [];
             foreach ($records as $key => $record) {
-                $index_records[]    =   $record;   
+                $index_records[]    =   $record;
             }
 
             $row    =   1;
             $col    =   1;
-            for ($i=0; $i < (count($index_records)-1); $i++) { 
+            for ($i=0; $i < (count($index_records)-1); $i++) {
                 if (
                     $index_records[$i]->departure_airport_id == $index_records[$i+1]->arrival_airport_id &&
-                    $index_records[$i]->arrival_airport_id == $index_records[$i+1]->departure_airport_id 
-                   
+                    $index_records[$i]->arrival_airport_id == $index_records[$i+1]->departure_airport_id
+
                 ) {
                     if($index_records[$i+1]->scheduled_departure_time > $index_records[$i]->scheduled_arrival_time)
                     {
@@ -615,11 +569,11 @@ Route::get('/fn_sequences/{date}',function($date){
                 }
             }*/
         }
-        
+
 
         $r = "";
         $c = 1;
-        foreach ($records as $key => $record) { 
+        foreach ($records as $key => $record) {
             if ($record->row != $r) {
                 $r = $record->row;
                 echo "<br>";
@@ -635,12 +589,12 @@ Route::get('/fn_sequences/{date}',function($date){
                 == SDT: ".$record->scheduled_departure_time."
                 == SAT: ".$record->scheduled_arrival_time."
                 == DA: ".$record->departure_airport_id."
-                == AA: ".$record->arrival_airport_id." 
+                == AA: ".$record->arrival_airport_id."
                 == Row: ".$record->row."
-                == Col: ".$record->col." 
+                == Col: ".$record->col."
                 == Paired: ".$record->paired_id; echo "<br>";
-            $c++; 
-        } 
+            $c++;
+        }
         // die();
 
         foreach ($records as $key => $flight) {
@@ -689,90 +643,6 @@ Route::get('/fn_sequences/{date}',function($date){
 Route::get('pairing_flight_numbers',function(){
     pairingFlightNumbers();
     die("Done");
-
-    /*$flight_numbers = FlightNumber::whereNull('departure_airport_id')->orWhereNull('arrival_airport_id')->get();
-    foreach ($flight_numbers as $flight_number) {
-        $flights = Flight::where('master_id', $flight_number->id)->get();
-        foreach ($flights as $key => $flight) {
-            FlightSequences::where('flight_id',$flight->id)->delete();
-            $flight->delete();
-        }
-        $flight_number->delete();
-    }
-    die();*/
-    
-    /*$flight_numbers = FlightNumber::whereNull('flight_number')->get();
-    foreach ($flight_numbers as $flight_number) {
-        $fn = preg_replace('/[^0-9]/', '', $flight_number->flight_info);
-        $flight_number->update(['flight_number',$fn]);
-    }*/
-
-    $h_airports = Airport::where('handling_airport', 1)
-                ->orderBy('iata_code', 'ASC')
-                ->pluck('id')
-                ->toArray();
-
-    $airlines = FlightNumber::select('airline_id')
-                ->whereNotNull('airline_id')
-                ->distinct()
-                ->pluck('airline_id');
-
-    if ($airlines->isNotEmpty()) {
-        $c = 1;
-        foreach ($airlines as  $airlineId) {
-            foreach ($h_airports as $key => $h_airport) {
-                $flight_numbers = FlightNumber::where('airline_id',$airlineId)
-                    ->where(function ($query) use ($h_airport) {
-                        $query->where('departure_airport_id', $h_airport)
-                              ->orWhere('arrival_airport_id', $h_airport);
-                    })
-                    ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
-                    ->get();
-
-                $records    =   [];
-                if ($flight_numbers->isNotEmpty()) {
-                    foreach ($flight_numbers as $key => $flight_number) {
-                        if (array_key_exists($flight_number->id,$records)) {
-                            continue;
-                        }
-
-                        $ptr                            =   $flight_number;
-                        $records[$flight_number->id]    =   $flight_number;
-
-                        for ($k = $key+1; $k < count($flight_numbers); $k++) {
-                            if (
-                                $ptr->arrival_airport_id === $flight_numbers[$k]->departure_airport_id
-                                && $ptr->departure_airport_id === $flight_numbers[$k]->arrival_airport_id
-                                && !array_key_exists($flight_numbers[$k]->id,$records)
-                            ) {
-                                // $records[$flight_numbers[$k]->id]->paired_id = null;
-                                $flight_numbers[$k]->paired_id   =   $ptr->id;
-                            }
-
-                            $ptr = $flight_numbers[$k];
-                        }
-                    }
-
-                    
-                    foreach ($records as $key => $record) {
-                        FlightNumber::where('id',$record->id)->update([
-                            'paired_id' =>  $record->paired_id??null
-                        ]);
-                        // echo $c.
-                        // "===".$record->id.
-                        // "===".$record->flight_info.
-                        // "==Paired:".$record->paired_id.
-                        // "==".$record->departure_airport_id.
-                        // "==".$record->arrival_airport_id;
-                        // echo "<br>";
-                        // $c++;
-                    }
-
-                }
-            }
-        }
-    }
-
 });
 
 Route::get('flight-sequences-show',function(){
@@ -1267,35 +1137,10 @@ Route::get("spaces",function(){
         }
     }
 });
-// test
-
-
-Route::get('/mvt-testing', function() {
-    $message = \App\Models\Admin\IMAPMsgs::where('id','125')->first();
-    $raw_msg    = $message->message ?? null;
-    $parsed = (new \App\libraries\MVTMessageParser($raw_msg))->parse();
-    MVTHandler($parsed, $message, $raw_msg);
-});
-
-
-
-Route::get('/ldm-testing-uk', function() {
-    $message = \App\Models\Admin\IMAPMsgs::where('id','16')->first();
-    $raw_msg    = $message->message ?? null;
-    $parsed = (new \App\libraries\LDMMessageParser($raw_msg))->parse();
-    dd($parsed);
-    LDMHandler($parsed, $message, $raw_msg);
-});
-
-
-
 
 Route::get('/radar', function() {
-    dd(insertCRFFlight('ba901/30'));
+    dd(insertCRFFlight('ba901'));
 });
-
-
-
 
 Route::get('test_flight',function(){
 
