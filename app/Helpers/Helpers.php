@@ -2813,14 +2813,14 @@ if (!function_exists('decimalToTime')) {
                             $abn    =   $result['abn'];
                             $sta    =   $result['sta'];
                             $tdn    =   $result['tdn'];
-                            $etd    =   $result['etd'];
-                            $eta    =   $result['eta'];
+                            //$etd    =   $result['etd'];
+                            //$eta    =   $result['eta'];
 
                             if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                                 $tdn = '';
                             }
 
-                            if (!empty($etd) && ($flight_q->etd === "" || $flight_q->etd === null)) {
+                            /*if (!empty($etd) && ($flight_q->etd === "" || $flight_q->etd === null)) {
                                 $etd = $result['date']." ".$etd;
                                 $update_data['etd'] = $etd;
                             }
@@ -2828,7 +2828,7 @@ if (!function_exists('decimalToTime')) {
                             if (!empty($eta) && ($flight_q->eta === "" || $flight_q->eta === null)) {
                                 $eta = $result['date']." ".$eta;
                                 $update_data['eta'] = $eta;
-                            }
+                            }*/
 
                             if(!empty($tdn) && $tdn === "cancelled") {
                                 $tdn                                = "";
@@ -5120,6 +5120,7 @@ if (!function_exists('decimalToTime')) {
                 $flight = $flight_identifier[0];
             }
             if(isset($flight_identifier[1]) and !empty($flight_identifier[1]) and is_numeric($flight_identifier[1])) {
+                $flight = $flight_identifier[0];
                 $my_date    = $flight_identifier[1];
                 $is_single  = true;
             }
@@ -5219,6 +5220,7 @@ if (!function_exists('decimalToTime')) {
                             $arrival_airport_id     = 0;
                             $da_timezone            = "";
                             $aa_timezone            = "";
+                            $my_date                = Carbon::parse($datum['date'])->format('d');
 
                             $departure_airport      = Airport::where('iata_code',$datum['from'])
                                                     ->orWhere('icao_code',$datum['from'])
@@ -5239,36 +5241,38 @@ if (!function_exists('decimalToTime')) {
                             $std                    = $flight_date . ' ' . $datum['std'];
                             $sta                    = $flight_date . ' ' . $datum['sta'];
                             $flight_datetime        = $flight_date;
-                            $iata                   = substr($flight, 0, 2);
+                            $iata                   = substr($flight, 0, 2) ?? null;
+                            $icao                   = substr($flight, 0, 3) ?? null;
                             $flight_info            = strtoupper(substr($flight, 0, 2)) . ' ' . substr($flight, 2);
-                            $airline                = Airline::where('iata',$iata)->first();
+                            $airline                = Airline::where('iata', $iata)->orWhere('icao', $icao)->first();
                             $is_exist               = Flight::where("flight_info",$flight_info)
                                                     ->where('flight_day',intval($my_date))
                                                     ->whereDate('flight_datetime', $flight_date)
                                                     ->count();
+                            $airline_id             = $airline->id ?? 0;
 
-                            if($is_exist === 0) {
+                            if(empty($is_exist)) {
 
                                 $update_data = [
-                                    'std'                   => $std,
-                                    'sta'                   => $sta,
+                                    'std'                   => $std ?? null,
+                                    'sta'                   => $sta ?? null,
                                     'flight_datetime'       => $flight_datetime,
                                     'flight_info'           => $flight_info,
-                                    'airline_id'            => $airline->id,
-                                    'flight_day'            => $my_date,
-                                    'departure_airport_id'  => $departure_airport_id,
-                                    'arrival_airport_id'    => $arrival_airport_id
+                                    'airline_id'            => $airline_id,
+                                    'flight_day'            => intval($my_date),
+                                    'departure_airport_id'  => $departure_airport_id ?? 0,
+                                    'arrival_airport_id'    => $arrival_airport_id ?? 0
                                 ];
 
                                 if(!empty($datum['aircraft_reg'])) {
-                                    $aircraft = registerAircraft(str_replace('-','',$datum['aircraft_reg']), $airline->id);
+                                    $aircraft = registerAircraft(str_replace('-','',$datum['aircraft_reg']), $airline_id);
                                     if($aircraft && !empty($aircraft->id) ) {
                                         $update_data['aircraft_id'] = $aircraft->id;
                                     }
                                 }
 
                                 if(!empty($datum['aircraft'])) {
-                                    $aircraft_type = AircraftType::where('airline_id', $airline->id)
+                                    $aircraft_type = AircraftType::where('airline_id', $airline_id)
                                                     ->where(function($q) use ($datum){
                                                         $q->where('icao', $datum['aircraft'])
                                                             ->orWhere('iata_name', $datum['aircraft']);
@@ -5278,22 +5282,22 @@ if (!function_exists('decimalToTime')) {
                                         $update_data['aircraft_type_id'] = $aircraft_type->id;
                                     }else {
                                         $aircraft_type = AircraftType::create([
-                                            'airline_id'    => $airline->id,
+                                            'airline_id'    => $airline_id,
                                             'icao'          => $datum['aircraft'],
                                         ]);
                                         $update_data['aircraft_type_id'] = $aircraft_type->id;
                                     }
                                 }
 
-                                $flight = Flight::create($update_data);
-                                $master_id = __get_flight_number($flight);
-                                $flight->master_id = $master_id;
-                                $flight->save();
+                                $flight_new = Flight::create($update_data);
+                                $master_id = __get_flight_number($flight_new);
+                                $flight_new->master_id = $master_id;
+                                $flight_new->save();
 
-                                flightSequenceByFlightNumber($flight->flight_datetime);
+                                //flightSequenceByFlightNumber($flight_new->flight_datetime);
 
                                 $attribute_message  = [
-                                    'flight_id'         => $flight->id,
+                                    'flight_id'         => $flight_new->id,
                                     'message_type'      => $message->message_type ?? '',
                                     'message_id'        => $message->id,
                                     'message'           => $raw_msg,
@@ -5316,7 +5320,7 @@ if (!function_exists('decimalToTime')) {
                 }
             }
             catch (Exception $e) {
-                Log::error('Error occurred in insertCRFFlight: ' . $e->getMessage());
+                Log::error('Error occurred in insertCRFFlight: ' . $e->getMessage() . " Line: " . $e->getLine());
             }
         }
     }
