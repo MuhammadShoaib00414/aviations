@@ -17,7 +17,7 @@ class IMAPMsgs extends Model
         'RQM', 'L O A D S H E E T', 'CAL', 'PDM', 'MVT', 'MVA', 'CPM', 'LDM', 'ADL', 'PSM', 'PTM', 'CGO', 'SSM',
         'RFI', 'PRL', 'PML', 'TPM' , 'PNL', 'FLT', 'PNL', 'PAL', 'TPM', 'ASM', 'ACH', 'LIR',
         'LDS', 'UCM', 'CREW', 'OTHS', 'SOD', 'SRM', 'DES', 'FLS', 'SAM', 'ACTION FILE', 'TVG', 'FOH', 'SLS',
-        'COR', 'NOTIFICATION TO CAPTAIN', 'LOADING INSTRUCTION'
+        'COR', 'NOTIFICATION TO CAPTAIN', 'LOADING INSTRUCTION','CRF'
     ];
 
     static function getMsgType($message) {
