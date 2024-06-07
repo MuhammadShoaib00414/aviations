@@ -162,7 +162,7 @@ class FlightWatchController extends Controller
             $arrivalAirport         = $schedule->arrivalAirport?->iata_code ?? '';
             $flight_info            = $schedule->flight_info;
             $aircraft_regisration   = $schedule->flight->aircraft?->name;
-            $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+            $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '&nbsp;';
             $departure_class        = '';
             $arrival_class          = '';
             $HAFirstLetter          = '';
