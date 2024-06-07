@@ -1138,10 +1138,6 @@ Route::get("spaces",function(){
     }
 });
 
-Route::get('/radar', function() {
-    dd(insertCRFFlight('ba901'));
-});
-
 Route::get('test_flight',function(){
 
     $flight = Flight::where(function($query) {

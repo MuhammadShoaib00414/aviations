@@ -285,13 +285,43 @@ class FlightWatchController extends Controller
                 $tooltip_timings_arr = 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['time'] . '</span>';
             }
 
-            $pax_tooltip = '';
-            $pax_tooltip_total = floatval($schedule->flight?->pax_m_actual) + floatval($schedule->flight?->pax_f_actual) + floatval($schedule->flight?->pax_ch_actual);
-            $pax_tooltip_inf   = floatval($schedule->flight?->pax_inf_actual);
-            if($pax_tooltip_total) {
-                $pax_tooltip = 'PAX: '.$pax_tooltip_total;
-                if($pax_tooltip_inf) {
-                    $pax_tooltip .= ' + '.$pax_tooltip_inf.'INF';
+            $pax_tooltip    = '';
+            $total_value    = 0;
+            $total_bags     = 0;
+            if (!empty($schedule->flight?->sector_ldm) && $schedule->flight?->sector_ldm != '-') {
+                foreach ($schedule->flight?->sector_ldm as $item) {
+                    $total_value += is_numeric($item->pax_a_actual) ? $item->pax_a_actual : 0;
+                    $total_value += is_numeric($item->pax_c_actual) ? $item->pax_c_actual : 0;
+                    $total_value += is_numeric($item->pax_w_actual) ? $item->pax_w_actual : 0;
+                    $total_value += is_numeric($item->pax_y_actual) ? $item->pax_y_actual : 0;
+                    $total_bags += is_numeric($item->baggage_pcs) ? $item->baggage_pcs : 0;
+                }
+            }
+            $total_value += is_numeric($schedule->flight?->pax_a_actual) ? $schedule->flight?->pax_a_actual : 0;
+            $total_value += is_numeric($schedule->flight?->pax_c_actual) ? $schedule->flight?->pax_c_actual : 0;
+            $total_value += is_numeric($schedule->flight?->pax_w_actual) ? $schedule->flight?->pax_w_actual : 0;
+            $total_value += is_numeric($schedule->flight?->pax_y_actual) ? $schedule->flight?->pax_y_actual : 0;
+            $total_bags += is_numeric($schedule->flight?->baggage_pcs) ? $schedule->flight?->baggage_pcs : 0;
+
+            $total_value_inf = 0;
+            if (!empty($schedule->flight?->sector_ldm) && $schedule->flight?->sector_ldm != '-') {
+                foreach ($schedule->flight?->sector_ldm as $item) {
+                    $total_value_inf += is_numeric($item->pax_inf_actual) ? $item->pax_inf_actual : 0;
+                }
+            }
+            $total_value_inf += is_numeric($schedule->flight?->pax_inf_actual) ? $schedule->flight?->pax_inf_actual : 0;
+
+            if($schedule->flight?->airline?->flag_mvt_ldm == 1) {
+                $pax_tooltip = 'PAX: ' . $schedule->flight?->pax_mvt_total . ' + ' . $schedule->flight?->pax_inf_actual . 'INF';
+            }else {
+                if($total_value == 0 AND $total_value_inf == 0) {
+                }else{
+                    $pax_tooltip = 'PAX: ' . $total_value;
+                    if($total_value_inf) {
+                        $pax_tooltip .= ' + ' . $total_value_inf . ' INF';
+                    }else{
+                        $pax_tooltip .= ' + 0 INF';
+                    }
                 }
             }
 
@@ -301,7 +331,7 @@ class FlightWatchController extends Controller
                                 '.($aircraft_regisration ?? "--").' | '.(str_replace(['(',')'],['',''],$aircraft_type_icao)).'
                                 <br>
                                 <span class="ps-3">'.$tooltip_timings_dep.'</span> | '.$tooltip_timings_arr.'<br>'.$delays_html.'
-                                <div class="text-nowrap">'.$pax_tooltip.'<br>'.(!empty($schedule->flight?->baggage) ? 'BAGS: '.$schedule->flight?->baggage.'PC' : '').'</div>
+                                <div class="text-nowrap">'.$pax_tooltip.'<br>'.(!empty($total_bags) ? 'BAGS: '.$total_bags.' PCs' : '').'</div>
                                 <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                               </div>';
             $data[] = [
