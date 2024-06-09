@@ -143,8 +143,7 @@ class FlightWatchController extends Controller
                                 ->get();
 
         foreach ($flightSchedules as $schedule) {
-            /*if(empty($schedule?->departureAirport?->iata_code))
-            continue;*/
+
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
             $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
@@ -364,9 +363,9 @@ class FlightWatchController extends Controller
         $arrival_flights = $arrival_flights->filter(function($schedule) {
                                 return !empty($schedule->flight->ata);
                            });
-        $arrival_flights = $arrival_flights->filter(function ($schedule) use ($h_airports) {
-                                return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
-                            });
+        // $arrival_flights = $arrival_flights->filter(function ($schedule) use ($h_airports) {
+        //                         return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
+        //                     });
 
         foreach ($arrival_flights as $schedule) {
 
@@ -456,9 +455,9 @@ class FlightWatchController extends Controller
         $departure_flights = $departure_flights->filter(function($schedule) {
                                 return !empty($schedule->flight->atd);
                             });
-        $departure_flights = $departure_flights->filter(function ($schedule) use ($h_airports) {
-                                return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
-                            });
+        // $departure_flights = $departure_flights->filter(function ($schedule) use ($h_airports) {
+        //                         return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
+        //                     });
 
         foreach ($departure_flights as $schedule) {
 
@@ -544,9 +543,10 @@ class FlightWatchController extends Controller
             ];
         }
 
-        $all_flights = collect($flightSchedules)->filter(function ($schedule) use ($h_airports) {
-                        return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
-                     });
+        $all_flights = collect($flightSchedules);
+                    // ->filter(function ($schedule) use ($h_airports) {
+                    //     return in_array($schedule->departure_airport_id, $h_airports) || in_array($schedule->arrival_airport_id, $h_airports);
+                    //  });
 
         foreach ($all_flights as $schedule) {
 
