@@ -30,7 +30,15 @@
         </a>
     </li>
 
+    <li class="nav-item-inner ms-3" role="presentation">
+        <a role="tab" aria-selected="false" href="#airline_handling_airports_tab" data-bs-toggle="tab" id="airline_handling_airports"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
+            Airline Handling Airports
+            <span class="underline"></span>
+        </a>
+    </li>
 </ul>
+
 <div class="row mt-2">
     <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
@@ -109,6 +117,7 @@
         </div>
     </div>
 </div>
+
 <div class="tab-content mb-2">
     <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         @include('pages.apps.airlines.partials.airline.airline_operator')
@@ -120,7 +129,9 @@
         @include('pages.apps.airlines.partials.airline.airline_service')
     </div>
 
-
+    <div class="tab-pane fade" id="airline_handling_airports_tab" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @include('pages.apps.airlines.partials.airline.airline_handling_airports')
+    </div>
 </div>
 
 <div class="modal fade" id="addairline" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
