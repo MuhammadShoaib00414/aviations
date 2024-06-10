@@ -51,10 +51,16 @@ class Airline extends Model
         'updated_by',
     ];
 
+    public function airlineHandlingAirports()
+    {
+        return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id');
+    }
+
     public function airlineSlas()
     {
         return $this->hasMany(Sla::class, 'airline_id');
     }
+
     public function sla()
     {
         return $this->hasMany(Sla::class, 'airline_id');
