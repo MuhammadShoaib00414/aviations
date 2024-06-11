@@ -52,7 +52,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="row d-flex">
-                        <div class="col-sm-12 col-lg-6">
+                        <div class="col-sm-12 col-lg-5">
                             <div class="row">
                                 <div class="col-sm-10 d-flex mt-4">
                                 <input type="hidden" id="editAcreg">
@@ -208,7 +208,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-sm-12 col-lg-6">
+                        <div class="col-sm-12 col-lg-7">
                             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="true" href="#firstclass" data-bs-toggle="tab" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
@@ -265,7 +265,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-375px">Seat Letters</label>
+                                            <label class=" w-225px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -310,7 +310,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-200px">Flexi Config
+                                            <label class=" w-225px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -370,7 +370,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-375px">Seat Letters</label>
+                                            <label class=" w-225px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -415,7 +415,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-200px">Flexi Config
+                                            <label class=" w-225px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -475,7 +475,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-375px">Seat Letters</label>
+                                            <label class=" w-225px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -520,7 +520,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-200px">Flexi Config
+                                            <label class=" w-225px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -580,7 +580,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-375px">Seat Letters</label>
+                                            <label class=" w-225px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -625,7 +625,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-200px">Flexi Config
+                                            <label class=" w-225px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -755,7 +755,7 @@
                 <!-- </a> -->
             </div>
 
-            <div class="row mt-2 mb-4">
+            <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -846,7 +846,7 @@
                             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Line Number</th>
                             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
                             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
-                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarrding</th>
+                            <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
                             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
 
 

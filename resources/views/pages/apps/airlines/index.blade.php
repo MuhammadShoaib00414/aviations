@@ -14,23 +14,19 @@
         <div class="navigation my-1 ">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    <button  class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
                         data-bs-toggle="tab" href="#handlingairport" aria-selected="true"
                         role="tab" tabindex="-1">
                         Airlines</button>
                 </li>
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                         data-bs-toggle="tab" id="service_sla" href="#tabstaffloc"
                         aria-selected="false" role="tab" tabindex="-1">
                         Services</button>
                 </li>
                 <li class="nav-item-inner px-0" role="presentation">
-                    <button
-                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                        data-bs-toggle="tab" href="#tabreports"
+                    <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " data-bs-toggle="tab" href="#tabreports"
                         aria-selected="false" role="tab" tabindex="-1">
                         Reports</button>
                 </li>
@@ -64,12 +60,6 @@
                 }
             });
         </script>
-
-
-
-
-
-
 
 
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
@@ -230,13 +220,3 @@
     </script>
 @endpush
 </x-default-layout>
-
-
-    <!-- ----------------copy--------------- -->
-
-
-
-
-
-
-
