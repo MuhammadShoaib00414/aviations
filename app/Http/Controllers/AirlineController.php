@@ -91,45 +91,52 @@ class AirlineController extends Controller
 
     public function destroy($id)
     {
-        Airline::where('id',$id)->delete();
+        $result = Airline::where('id',$id)->delete();
+        if ($result) {
+            return 1;
+        } else {
+            return 0;
+        }
     }
 
     public function airline_handling_airports(Request $request)
     {
         if ($request->ajax()) {
-            $instance = Airline::query()->orderBy('picture', 'desc');
+            $instance = Airline::query()->orderBy('name', 'asc');
 
-            if ($request->has('filter_status')) {
-                $instance->whereActive($request->get('filter_status'));
-            } else {
-                $instance->whereActive('Y');
-            }
+            // if ($request->has('filter_status')) {
+            //     $instance->whereActive($request->get('filter_status'));
+            // } else {
+            //     $instance->whereActive('Y');
+            // }
 
             $h_airports = Airport::select('id', 'iata_code')->where('handling_airport',1)->get();
 
             return DataTables::of($instance)
-                ->addIndexColumn()
-                ->addColumn('picture', function ($row) {
-                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
-                            </div>';
+                ->addIndexColumn() 
+                
+                ->addColumn('name', function ($row) {
+                    $iata   =   !empty($row->iata) ?$row->iata.' | ':'';
+                    $icao   =   !empty($row->icao) ?$row->icao.' | ':'';
+                    $name   =   $row->name ?$row->name: '--';
+                    
+                    $name   =   $iata.$icao.$name;
+
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
                 })
-                ->editColumn('name', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-                })
-                ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-                })
-                ->editColumn('iata', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-                })
+                // ->editColumn('icao', function ($row) {
+                //     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                // })
+                // ->editColumn('iata', function ($row) {
+                //     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                // })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
 
                     $hAirports = $row->airlineHandlingAirports;
 
                     foreach ($h_airports as $h_airport) {
+                        // $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
                         $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
 
                         $isChecked = $airportAssigned ? 'checked' : '';
@@ -137,7 +144,20 @@ class AirlineController extends Controller
                         $checkedStyle = $airportAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
                         $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
 
-                        $handling_airports[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"></div>';
+                        $chkboxes = '<div class="checkbox-container">';
+                        $chkboxes .= '<input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+
+                        $chkboxes   .=  "<div class='terminalsChkBox' style='margin-top:5px;'>";
+                        for ($i=1; $i <= 4; $i++) { 
+
+                            $chkboxes .= '<div class="form-check form-check-inline" style="margin-right: 4px;padding-left:5px;">
+                              <label class="form-check-label" style="font-size:15px;" for="inlineCheckbox1">T'.$i.'</label>
+                              <input class="" type="checkbox" id="inlineCheckbox1" value="option1">
+                            </div>';
+                        }
+                        $chkboxes   .=  "</div>";
+                        
+                        $handling_airports[]    =   $chkboxes;
                     }
 
                     return $handling_airports;
@@ -148,7 +168,7 @@ class AirlineController extends Controller
                 //         $q->where("name", $keyword);
                 //     });
                 // })
-                ->rawColumns(['picture', 'name', 'icao', 'iata','h_airports'])
+                ->rawColumns(['name','h_airports'])
                 ->make(true);
         }
     }
