@@ -77,13 +77,85 @@ class AirlineController extends Controller
                     });
                     })
                 ->addColumn('actions', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn" style="border-radius: 5px; padding:3px 8px">view</a>';
+                    $actions = '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn" style="border-radius: 5px; padding:3px 8px">view</a>';
+                    // ' . route('admin.airlines.destroy', ['id' => $row->id]) . '
+                    $actions .='<a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn" style="border-radius: 5px; padding:3px 8px;color:white;margin-left:2px;">Delete</a>';
+                    return $actions;
                 })
                 ->rawColumns(['picture', 'name', 'actions', 'icao', 'iata'])
                 ->make(true);
         }
 
         return view('pages.apps.airlines.index');
+    }
+
+    public function destroy($id)
+    {
+        Airline::where('id',$id)->delete();
+    }
+
+    public function airline_handling_airports(Request $request)
+    {
+        if ($request->ajax()) {
+            $instance = Airline::query()->orderBy('picture', 'desc');
+
+            if ($request->has('filter_status')) {
+                $instance->whereActive($request->get('filter_status'));
+            } else {
+                $instance->whereActive('Y');
+            }
+
+            $h_airports = Airport::select('id', 'iata_code')->where('handling_airport',1)->get();
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+                ->addColumn('picture', function ($row) {
+                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    return '<div class="btn-group btn-group-sm my-2" role="group">
+                                <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                            </div>';
+                })
+                ->editColumn('name', function ($row) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                })
+                ->editColumn('icao', function ($row) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                })
+                ->editColumn('iata', function ($row) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                })
+                ->addColumn('h_airports', function ($row) use ($h_airports) {
+                    $handling_airports = [];
+
+                    $hAirports = $row->airlineHandlingAirports;
+
+                    foreach ($h_airports as $h_airport) {
+                        $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
+
+                        $isChecked = $airportAssigned ? 'checked' : '';
+
+                        $checkedStyle = $airportAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
+                        $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
+
+                        $handling_airports[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"></div>';
+                    }
+
+                    return $handling_airports;
+                })
+
+                // ->filterColumn('country', function ($query, $keyword) {
+                //     $query->whereHas("country", function ($q) use ($keyword) {
+                //         $q->where("name", $keyword);
+                //     });
+                // })
+                ->rawColumns(['picture', 'name', 'icao', 'iata','h_airports'])
+                ->make(true);
+        }
+    }
+
+    public function airline_handling_airports_submit(Request $request)
+    {
+        dd($request->all());
     }
 
     public function show(Request $request)

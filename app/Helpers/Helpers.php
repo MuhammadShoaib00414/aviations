@@ -3058,22 +3058,22 @@ if (!function_exists('decimalToTime')) {
                             $abn    =   $result['abn'];
                             $sta    =   $result['sta'];
                             $tdn    =   $result['tdn'];
-                            $etd    =   $result['etd'];
-                            $eta    =   $result['eta'];
+                            // $etd    =   $result['etd'];
+                            // $eta    =   $result['eta'];
 
                             if (!empty($tdn) && Str::contains($tdn, ['Diverted to'])) {
                                 $tdn = '';
                             }
 
-                            if (!empty($etd) && ($flight_q->etd === "" || $flight_q->etd === null)) {
-                                $etd = $result['date']." ".$etd;
-                                $update_data['etd'] = $etd;
-                            }
+                            // if (!empty($etd) && ($flight_q->etd === "" || $flight_q->etd === null)) {
+                            //     $etd = $result['date']." ".$etd;
+                            //     $update_data['etd'] = $etd;
+                            // }
 
-                            if (!empty($eta) && ($flight_q->eta === "" || $flight_q->eta === null)) {
-                                $eta = $result['date']." ".$eta;
-                                $update_data['eta'] = $eta;
-                            }
+                            // if (!empty($eta) && ($flight_q->eta === "" || $flight_q->eta === null)) {
+                            //     $eta = $result['date']." ".$eta;
+                            //     $update_data['eta'] = $eta;
+                            // }
 
                             if(!empty($tdn) && $tdn === "cancelled") {
                                 $tdn                                = "";
@@ -4257,8 +4257,8 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('flightSequenceByFlightNumber')) {
         function flightSequenceByFlightNumber($date){
             $parseDate  =   Carbon::parse($date);
-            $startDate  =   $parseDate->startOfDay(); // Subtract three days from the start date
-            $endDate    =   $parseDate->copy()->endOfDay()->addDay(); // Add three days to the end date
+            $startDate  =   $parseDate->copy()->startOfDay()->subDay(1); // Subtract three days from the start date
+            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1); // Add three days to the end date
             // dd($startDate,$endDate);
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
@@ -4300,11 +4300,11 @@ if (!function_exists('decimalToTime')) {
                             ->with('flightNumber')
                             ->where('airline_id', $airlineId)
                             ->where('status', 'Active')
-                            // ->whereBetween('flight_datetime', [$startDate, $endDate])
-                            ->where(function ($query) use ($startDate, $endDate) {
-                                $query->whereBetween('flight_datetime', [$startDate, $endDate])
-                                      ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
-                            })
+                            ->whereBetween('flight_datetime', [$startDate, $endDate])
+                            // ->where(function ($query) use ($startDate, $endDate) {
+                            //     $query->whereBetween('flight_datetime', [$startDate, $endDate])
+                            //           ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                            // })
                             ->where(function ($query) use ($h_airport) {
                                 $query->where('departure_airport_id', $h_airport)
                                       ->orWhere('arrival_airport_id', $h_airport);
@@ -4351,8 +4351,8 @@ if (!function_exists('decimalToTime')) {
                                             $paired_flight = $flights->where('master_id', $paired->id)
                                                 ->where('airline_id', $airlineId)
                                                 ->where('scheduled_departure_time', '>', $p->scheduled_arrival_time)
-                                                // ->where('departure_airport_id', $p->arrival_airport_id)
-                                                // ->where('arrival_airport_id', $p->departure_airport_id)
+                                                ->where('departure_airport_id', $p->arrival_airport_id)
+                                                ->where('arrival_airport_id', $p->departure_airport_id)
                                                 ->first();
                                             if (
                                                 !empty($paired_flight)
