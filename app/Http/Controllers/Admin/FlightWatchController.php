@@ -189,6 +189,7 @@ class FlightWatchController extends Controller
 
     public function index()
     {
+        addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/timeline/timeline.css');
         addCssFile('assets/js/custom/timeline/timeline-theme.css');
         addCssFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css');

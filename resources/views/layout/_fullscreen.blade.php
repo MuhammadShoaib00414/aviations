@@ -1,4 +1,4 @@
-@extends('layout.master')
+@extends('layout.flight_master')
 
 @section('content')
     <div class="d-flex flex-column flex-root app-root" id="kt_app_root">

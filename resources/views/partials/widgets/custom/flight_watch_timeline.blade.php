@@ -210,20 +210,24 @@
         });
 
         function openModal(flightId) {
-            jQuery('.popupHtmlContent').empty();
-            $.ajax({
-                type: 'POST',
-                url: 'api/flight-watch/ajax-get-popup',
-                data: {flightId: flightId},
-                headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
-                success: function(response) {
-                    jQuery('.popupHtmlContent').html(response);
+            jQuery(".popupHtmlContent").empty();
+            fetch("api/flight-watch/ajax-get-popup", {
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    "Content-Type": "application/json"
                 },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
+                method: "POST",
+                body: JSON.stringify({ flightId })
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.text();
+            }).then(htmlContent => {
+                jQuery(".popupHtmlContent").html(htmlContent);
+            }).catch(error => {
+                console.error("There has been a problem with your fetch operation:", error);
             });
-            flightInfo(flightId)
         }
 
         function flightInfo(flightId) {
