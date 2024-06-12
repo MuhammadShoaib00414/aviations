@@ -117,7 +117,7 @@
 @include('partials.modals.flight_details_popup')
 @push('scripts')
     <script type="text/javascript">
-        
+
 
         /*function sticky_relocate() {
             var window_top = $(window).scrollTop();
@@ -139,7 +139,7 @@
             $(window).scroll(sticky_relocate);
             sticky_relocate();
         });*/
-        
+
         $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
         var flight_with_icao = null;
 
@@ -267,12 +267,13 @@
                 return response.text();
             }).then(htmlContent => {
                 jQuery(".popupHtmlContent").html(htmlContent);
+                flightInfo(flightId);
             }).catch(error => {
                 console.error("There has been a problem with your fetch operation:", error);
             });
         }
 
-        function flightInfo(flightId) {
+        async function flightInfo(flightId) {
             $.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-flight-info',

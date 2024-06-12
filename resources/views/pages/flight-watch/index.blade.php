@@ -48,8 +48,6 @@
                     }
                 },
                 items: {
-                    "details": {name: "Flight Details", icon: "edit"},
-                    "sep1": "---------",
                     "cancel": {name: "Cancel Flight", icon: "quit"},
                     "remove": {name: "Remove Flight", icon: "delete"},
                     "sep2": "---------",

@@ -747,18 +747,15 @@ class FlightWatchController extends Controller
     {
         $id                 = $request->get('flightId');
         $flightSchedules    = Flight::with(
-                            'catering',
-                            'zone_seating',
-                            'chat_ssr',
-                            'sector_ldm',
+                            'catering', 'zone_seating', 'chat_ssr', 'sector_ldm',
                             'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
                             'departureAirport:id,country_id,name,city,icao_code,iata_code',
                             'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
                             'aircraft:id,name,aircraft_type_id,config_a,config_c,config_w,config_y',
                             'aircraft.aircraftType:id,icao,iata_name,airline_id',
-                            'departureAirport.country:id,name',
-                            'arrivalAirport.country:id,name',
-                            'aircraftType:id,icao,iata_name,airline_id')
+                            'departureAirport.country:id,name', 'arrivalAirport.country:id,name',
+                            'aircraftType:id,icao,iata_name,airline_id'
+                            )
                             ->where('id', $id)
                             ->first([
                                 'id','id AS flight_id', 'aircraft_id','aircraft_type_id', 'airline_id', 'flight_datetime', 'departure_airport_id','flight_number_id','master_id', 'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time',
@@ -771,69 +768,48 @@ class FlightWatchController extends Controller
                                 ,'ptd','ctot','tobt','eibt','tsat','flight_special','flight_booking_status','flight_schedule_info','flight_docs_check',
                                 'flight_ramp','flight_other','ckin_desk_used','ckin_desk_no','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked','pax_inf_booked','note_1','note_2',
                                 'capacity_s','capacity_m','capacity_j'
-
                             ]);
-                            // return $flightSchedules;
 
-                            $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-                            // return $flight_details['aircraft'];
-                            $airlines           = Airline::query()->select('id', 'name', 'icao', 'iata')
-                            ->where('active', '=', 'Y')
-                            ->orderBy('name', 'asc')
-                            ->get();
-
-                            $aircraftTypes      = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')
-                            ->orderBy('name', 'asc')
-                            ->where('airline_id',$flight_details['airline_id'])
-                            ->get();
-
-
-                            $master_aircraftTypes      = AircraftType::select('id', 'name', 'iata_name', 'icao')
+        $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+        $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
+                                ->where('active', '=', 'Y')
                                 ->orderBy('name', 'asc')
-                                ->whereNot('airline_id',$flight_details['airline_id'])
                                 ->get();
 
-                            // A/C Regn
-                            $aircrafts          = Aircraft::select('id', 'name', 'mvt_name')
+        $aircraftTypes          = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')
                                 ->orderBy('name', 'asc')
                                 ->where('airline_id',$flight_details['airline_id'])
                                 ->get();
 
-                            $trc = TRC::where('flight_id',$flight_details['id'])->first();
+        $master_aircraftTypes   = AircraftType::select('id', 'name', 'iata_name', 'icao')
+                                ->orderBy('name', 'asc')
+                                ->whereNot('airline_id',$flight_details['airline_id'])
+                                ->get();
 
-                            // $flight_no = substr($flight_details['flight']['flight_info'], 0, 2);
+        $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')
+                                ->orderBy('name', 'asc')
+                                ->where('airline_id',$flight_details['airline_id'])
+                                ->get();
 
-                            // $flights = Flight::with('departureAirport','arrivalAirport')
-                            //     ->where('flight_info', 'like', '%' . $flight_no . '%')
-                            //     ->orderBy('flight_info', 'asc')
-                            //     // ->distinct()
-                            //     ->get();
+        $trc                    = TRC::where('flight_id',$flight_details['id'])->first();
+        $flight_numbers         = FlightNumber::where('airline_id',$flight_details['airline_id'])->get();
+        $flight_delays_master   = FlightDelays::where('flight_id', '=', $id)->get();
 
-                            $flight_numbers = FlightNumber::where('airline_id',$flight_details['airline_id'])->get();
-
-                            // $flight_delays      = FlightDelays::where('flight_id', '=', $id)->get();
-
-                            $flight_delays_master      = FlightDelays::where('flight_id', '=', $id)->get();
-
-
-
-                            $flight_delays = [];
-
-                            foreach ($flight_delays_master as $flight_delay) {
-                                if (isset($flight_delays[$flight_delay->delay_code])) {
-                                    if ($flight_delays[$flight_delay->delay_code]->created_at < $flight_delay->created_at) {
-                                        $flight_delays[$flight_delay->delay_code] = $flight_delay;
-                                    }
-                                } else {
-                                    $flight_delays[$flight_delay->delay_code] = $flight_delay;
-                                }
-                            }
-
-
-
-                            $airport = Airport::get();
-
-        return view('partials.widgets.custom.flight_information_data', compact('flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers','master_aircraftTypes','flight_delays','trc','airport'));
+        $flight_delays = [];
+        foreach ($flight_delays_master as $flight_delay) {
+            if (isset($flight_delays[$flight_delay->delay_code])) {
+                if ($flight_delays[$flight_delay->delay_code]->created_at < $flight_delay->created_at) {
+                    $flight_delays[$flight_delay->delay_code] = $flight_delay;
+                }
+            } else {
+                $flight_delays[$flight_delay->delay_code] = $flight_delay;
+            }
+        }
+        $airport                = Airport::select('id','iata_code','icao_code')->get();
+        return view('partials.widgets.custom.flight_information_data', compact(
+            'flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers',
+            'master_aircraftTypes','flight_delays','trc','airport'
+        ));
     }
 
 
