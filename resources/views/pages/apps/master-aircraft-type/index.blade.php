@@ -11,7 +11,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#" >Admin</a></li>
-                <li><a href="#" class="secondStep">Aircraft Type</a></li>
+                <li><a href="#" class="secondStep w-200px" >Master Aircraft Type</a></li>
             </ul>
         </div>
     </div>
@@ -22,7 +22,7 @@
         </button>
     </div>
 
-    <div class="row mt-2 mb-4">
+    <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -197,7 +197,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button>
+                         
                         <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
                     </div>
                 </div>

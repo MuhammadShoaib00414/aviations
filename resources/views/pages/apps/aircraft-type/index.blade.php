@@ -4,7 +4,14 @@
     @section('title')
         Aircraft Type
     @endsection
-
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Aircraft Type</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addAircraftType" >
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -12,7 +19,7 @@
         </button>
     </div>
 
-    <div class="row mt-2 mb-4">
+    <div class="row mt-2 ">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -272,8 +279,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button>
-                        <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
+                         <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
                     </div>
                 </div>
             </div>
