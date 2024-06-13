@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Admin\Sla;
+use App\Models\AirportTerminal;
 class Airport extends Model
 {
     use HasFactory;
@@ -69,6 +70,11 @@ class Airport extends Model
     public function departureAirport()
     {
         return $this->hasMany(FlightSchedule::class, 'departure_airport_id');
+    }
+
+    public function airportTerminals()
+    {
+        return $this->hasMany(AirportTerminal::class, 'airport_id');
     }
 
     public function arrivalAirport()
