@@ -1,3 +1,12 @@
+@push('styles')
+<style>
+    .terminalsTable td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: left;
+    }
+</style>
+@endpush
 <div class="add-button  col-11  col-lg-2  text-md-start mt-4">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
         data-bs-target="#addairport">
@@ -13,7 +22,7 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+            <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch" name="datatables-search"
                 class="input rounded py-2 w-250px ps-15" placeholder="Search ">
         </div>
     </div>
@@ -96,6 +105,7 @@
                 <th class="text-nowrap px-5">Country</th>
                 <th class="text-nowrap px-5">Time-zone</th>
                 <th class="text-nowrap px-5">Handling Airports</th>
+                <th class="text-nowrap px-5">Terminals</th>
                 <th class="text-nowrap px-5">Staff Locations</th>
                 <th class="text-nowrap px-5">Flight Watch</th>
                 <th class="text-nowrap px-5">Email Forwarding</th>
@@ -146,29 +156,75 @@
     </div>
 </div>
 
+<div class="modal fade" id="addTerminalModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <form action="{{route('admin.airport.terminal.store')}}" id="submitAirportTerminal">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="addTerminalTitle">Add New Terminal</span>
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <input type="hidden" name="terminal_airport_id" id="terminal_airport_id">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex my-2">
+
+                            <label class="w-100px">Terminal:</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
+                            </div>
+                            <button type="button" class="close rounded-circle deleteBtn removeTerminal" style="margin-left: 10px;width: 25px !important;height: 25px;display: flex;justify-content: center!important;align-items: center!important;display: none;"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+
+                        </div>
+                    </div>
+                    <a href="javascript:void(0)" class="blueBtn rounded fs-7 py-1 px-2 addMoreTerminal" style="float:right;">Add More</a>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit" class="submitButton w-100px">Save Changes</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
 @push('scripts')
     <script>
         $(window).on('load', function() {
 
-           airporTtables = $('#kt_table_handling_airports').DataTable({
-                search: {
-                    custom: true,
-                    selector: $('[name="datatables-search"]')
-                },
-                data: {
-                    filter_status: 'Active',
-                },
+           handlingAirportTable = $('#kt_table_handling_airports').DataTable({
+                // search: {
+                //     custom: true,
+                //     selector: $('[name="datatables-search"]')
+                // },
+                // data: {
+                //     filter_status: 'Active',
+                // },
                 processing: true,
-                serverSide: true,
-                searching: false,
+                serverSide: false,
+                searching: true,
                 enableExport: true,
                 paging: false,
                 reportName: "Export Handling Airports",
                 pageLength: 50,
-                columns: [{
+                ajax: {
+                    type: "GET",
+                    url: "{{ route('admin.airports.index') }}",
+                    // data: function (d) {
+                    //     d.filter_status = $('[name="filter_status"]').val();
+                    // }
+                },
+                columns: [
+                    {
                         data: 'DT_RowIndex',
                         searchable: false,
-                        sortable: false,
+                        sortable: true,
                         class: 'fw-bold'
                     },
                     {
@@ -195,6 +251,12 @@
                         class: 'text-center'
                     },
                     {
+                        orderable: false,
+                        searchable: false,
+                        data: 'terminals',
+                        class: 'text-center'
+                    },
+                    {
                         data: 'staff_locations',
                         class: 'text-center'
                     },
@@ -213,25 +275,95 @@
                         sortable: false
                     },
                 ],
-                routes: {
-                    index: "{{ route('admin.airports.index') }}",
-                },
-                order: [
-                    [1, 'ASC']
-                ]
+                // routes: {
+                //     index: "{{ route('admin.airports.index') }}",
+                // },
+                // order: [
+                //     [1, 'DESC']
+                // ]
             });
+
+           
+            $('#handlingAirportSearch').on('keyup', function() {
+                handlingAirportTable.search($('#handlingAirportSearch').val()).draw();
+            });
+
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
                 const btn = $(e.currentTarget);
                 const filter_status = $('[name="filter_status"]');
                 if (btn.is('.btn-filter-apply')) {
-                    airporTtables.data.filter_status = filter_status.val();
+                    handlingAirportTable.data.filter_status = filter_status.val();
                 }
                 if (btn.is('.btn-filter-reset')) {
-                    airporTtables.data.filter_status = 'Active';
+                    handlingAirportTable.data.filter_status = 'Active';
                     filter_status.eq(1).prop('selected', true);
                 }
-                airporTtables.refreshTable();
+                handlingAirportTable.refreshTable();
             });
         });
+
+
+        $(document).ready(function(){
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            $(document).on('click','.airportTerminal',function(){
+                var airport_id = $(this).attr('data-id');
+                var airport_name = $(this).attr('airport-name');
+                $("#terminal_airport_id").val(airport_id);
+                $("#addTerminalTitle").text(airport_name+" Terminal");
+                $("#addTerminalModal").modal('show');
+            });
+
+            $(document).on('click','.addMoreTerminal',function(){
+                var row = $(this).closest('.modal-body').find('.row').last();
+                var row_clone = row.clone();
+                row_clone.find('input').val('');
+                row.after(row_clone);
+                if($('.terminals').length > 1){
+                    $('.removeTerminal').css('display','block');
+                }
+            });
+
+            $(document).on('click','.removeTerminal',function(){
+                $(this).closest('.row').remove();
+                if($('.terminals').length < 2){
+                    $('.removeTerminal').css('display','none');
+                }
+            });
+
+            $("#submitAirportTerminal").submit(function(e){
+                e.preventDefault();
+                var url = $(this).attr('action');
+                var form_data = $(this).serialize();
+                $.ajax({
+                    url: url, // Route to handle the form submission
+                    type: 'POST',
+                    data: form_data, // Serialize the form data
+                    success: function(response) {
+                        if (response.status == false) {
+                            toastr.error(response.message);
+                        } else {
+                            toastr.success(response.message);
+                            handlingAirportTable.ajax.reload();
+                            // HideLoader();
+                            // $("#createModal").modal('hide');
+                            
+                            // table.draw();
+                            // ShowNotification(data.message,'success');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle the error response
+                        console.error(error);
+                        toastr.error(error);
+                    }
+                });
+            });
+            
+        })
     </script>
 @endpush

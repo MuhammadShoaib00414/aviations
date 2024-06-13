@@ -36,8 +36,11 @@
         <div class="tab-pane fade show active" id="kt_tab_handling_airports" role="tabpanel">
             @include('pages.apps.airport.partials.handling_airports')
         </div>
+
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
+            {{-- 
             @include('pages.apps.airport.partials.handling_airlines')
+            --}}
         </div>
         <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
             @include('pages.apps.airport.partials.staff_locations')

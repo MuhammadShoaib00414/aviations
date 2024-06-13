@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
+use App\Models\AirportTerminal;
+
+use Validator,DB,Auth;
+
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use function Laravel\Prompts\select;
@@ -18,12 +22,13 @@ class AirportController extends Controller
 
         if ($request->ajax()) {
             $instance = Airport::query()
-            ->orderBy('staff_locations', 'ASC');
+            ->with('airportTerminals')
+            ->orderBy('name', 'ASC');
 
             if ($request->has('filter_status')) {
                 $instance->whereStatus($request->get('filter_status'));
             }else {
-                $instance->whereStatus('Active');
+                $instance->where('handling_airport',1);
             }
 
             return DataTables::of($instance)
@@ -50,6 +55,10 @@ class AirportController extends Controller
                 ->addColumn('country', function ($row){
                     return $row?->country?->name ?: '--';
                 })
+                ->addColumn('terminals', function($row) {
+                    $airportTerminals = $row->airportTerminals; // Adjust this based on your actual data source
+                    return view('pages.apps.airport.partials.airport_terminsal', compact('airportTerminals'))->render();
+                })
                 ->addColumn('handling_airports',function($row) {
                     return '<div class="text-center">
                                 <i class="fa-solid fa-xmark" style="color: #ff0000;">
@@ -64,7 +73,7 @@ class AirportController extends Controller
                                 <i class="fa-solid fa-check" style="color: #00ff00;"> </i>
                             </div>';
                     }else{
-                    return '<div class="text-center">
+                        return '<div class="text-center">
                                 <i class="fa-solid fa-xmark" style="color: #ff0000;">
                                     <span class="d-none">x</span>
                                 </i>
@@ -90,32 +99,79 @@ class AirportController extends Controller
                             </div>';
                 })
                 ->addColumn('actions', function ($row) {
+                    $actions    =   "";
                     if($row->status == "Active") {
-                        return '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="deleteBtn btn-disable p-2 text-nowrap rounded-start" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
+                        $actions .= '<div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Terminal</button>
+                                <button type="button" class="deleteBtn btn-disable p-2 text-nowrap " data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
                                 <button type="button" class="greenBtn p-2 text-nowrap rounded-end">Licenses Approvals</button>
                             </div>';
                     }else{
-                        return '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="blueBtn btn-enable p-2 text-nowrap rounded-start" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
+                        $actions .= '<div class="btn-group btn-group-sm" role="group">
+                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Terminal</button>
+                                <button type="button" class="blueBtn btn-enable p-2 text-nowrap" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
                                 <button type="button" class="greenBtn p-2 text-nowrap">Licenses Approvals</button>
                                 <button type="button" class="editBtn p-2 text-nowrap rounded-end">Edit</button>
 
                             </div>';
                     }
+                    return $actions;
                 })
                ->filterColumn('country', function($query, $keyword) {
                     $query->whereHas("country",function ($q) use ($keyword){
                         $q->where("name", $keyword);
                     });
                 })
-                ->rawColumns(['handling_airports', 'staff_locations','flight_watch','email_fordwarding','actions'])
+                ->rawColumns(['terminals','handling_airports', 'staff_locations','flight_watch','email_fordwarding','actions'])
                 ->make();
         }
 
         $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
 
         return view('pages.apps.airport.index' , compact('airports'));
+    }
+
+    public function airportTerminalStore(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'terminal_airport_id'        =>  ['required', 'integer'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            if (isset($request->terminals) && count($request->terminals) > 0) {
+                foreach ($request->terminals as $key => $terminal) {
+                    AirportTerminal::create([
+                        'airport_id'    =>  $request->terminal_airport_id,
+                        'terminal_name' =>  $terminal,
+                        'created_by_id' =>  Auth::user()->id??0,
+                    ]);
+                }
+                $reply  =   1;
+                $msg    =   "Airport terminals added.";
+            }
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
     }
 
     public function store(Request $request,Airport $airport){
