@@ -321,7 +321,7 @@
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
-            let end_date = date + " 23:59:59";
+            let end_date = date + " 11:59:59";
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
@@ -930,8 +930,10 @@
 
         function my_method(date, airline = [], airport = []) {
 
+           /* let start_date = date + " 00:00:00";
+            let end_date = date + " 23:59:59";*/
             let start_date = date + " 00:00:00";
-            let end_date = date + " 23:59:59";
+            let end_date = date + " 11:59:59";
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             var request;

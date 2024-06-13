@@ -136,13 +136,13 @@ links.Timeline = function(container, options) {
         'zoomMax': 1000 * 60 * 60 * 24 * 365 * 10000, // milliseconds
 
         'moveable': true,
-        'zoomable': true,
-        'selectable': true,
+        'zoomable': false,
+        'selectable': false,
         'unselectable': true,
         'editable': false,
         'snapEvents': true,
-        'groupChangeable': true,
-        'timeChangeable': true,
+        'groupChangeable': false,
+        'timeChangeable': false,
 
         'showCurrentTime': true, // show a red bar displaying the current time
         'showCustomTime': false, // show a blue, draggable bar displaying a custom time
@@ -155,7 +155,7 @@ links.Timeline = function(container, options) {
         'axisOnTop': false,
         'stackEvents': true,
         'animate': true,
-        'animateZoom': true,
+        'animateZoom': false,
         'cluster': false,
         'clusterMaxItems': 5,
         'style': 'box',
@@ -2791,7 +2791,7 @@ links.Timeline.prototype.onMouseMove = function (event) {
                 left = right;
                 item.start = this.screenToTime(left);
             }
-          this.trigger('change');
+            this.trigger('change');
         }
         else if (params.itemDragRight && options.timeChangeable) {
             // move the end of the item
@@ -2808,7 +2808,7 @@ links.Timeline.prototype.onMouseMove = function (event) {
                 right = left;
                 item.end = this.screenToTime(right);
             }
-          this.trigger('change');
+            this.trigger('change');
         }
         else if (options.timeChangeable) {
             // move the item
@@ -3696,9 +3696,9 @@ links.Timeline.ItemBox.prototype.reflow = function () {
         lineWidth = dom.line.offsetWidth,
         resized = (
             (this.dotHeight != dotHeight) ||
-                (this.dotWidth != dotWidth) ||
-                (this.lineWidth != lineWidth)
-            );
+            (this.dotWidth != dotWidth) ||
+            (this.lineWidth != lineWidth)
+        );
 
     this.dotHeight = dotHeight;
     this.dotWidth = dotWidth;
@@ -4353,13 +4353,13 @@ links.Timeline.ItemFloatingRange.prototype.isVisible = function (start, end) {
         return false;
     }
 
-	// NH check for no end value
-	if (this.end && this.start) {
-		return (this.end > start)
-			&& (this.start < end);
-	} else if (this.start) {
-		return (this.start < end);
-	} else if (this.end) {
+    // NH check for no end value
+    if (this.end && this.start) {
+        return (this.end > start)
+            && (this.start < end);
+    } else if (this.start) {
+        return (this.start < end);
+    } else if (this.end) {
         return (this.end > start);
     } else {return true;}
 };
@@ -4390,11 +4390,11 @@ links.Timeline.ItemFloatingRange.prototype.setPosition = function (left, right) 
  */
 links.Timeline.ItemFloatingRange.prototype.getLeft = function (timeline) {
     // NH check for no start value
-	if (this.start) {
-		return timeline.timeToScreen(this.start);
-	} else {
-		return 0;
-	}
+    if (this.start) {
+        return timeline.timeToScreen(this.start);
+    } else {
+        return 0;
+    }
 };
 
 /**
@@ -4405,11 +4405,11 @@ links.Timeline.ItemFloatingRange.prototype.getLeft = function (timeline) {
  */
 links.Timeline.ItemFloatingRange.prototype.getRight = function (timeline) {
     // NH check for no end value
-	if (this.end) {
-		return timeline.timeToScreen(this.end);
-	} else {
-		return timeline.size.contentWidth;
-	}
+    if (this.end) {
+        return timeline.timeToScreen(this.end);
+    } else {
+        return timeline.size.contentWidth;
+    }
 };
 
 /**
@@ -4451,9 +4451,9 @@ links.Timeline.ItemDot.prototype.reflow = function () {
         contentHeight = dom.content.offsetHeight,
         resized = (
             (this.dotHeight != dotHeight) ||
-                (this.dotWidth != dotWidth) ||
-                (this.contentHeight != contentHeight)
-            );
+            (this.dotWidth != dotWidth) ||
+            (this.contentHeight != contentHeight)
+        );
 
     this.dotHeight = dotHeight;
     this.dotWidth = dotWidth;
@@ -4938,14 +4938,14 @@ links.Timeline.prototype.getGroup = function (groupName) {
             groups = groups.sort(function (a, b) {
                 if (a.content > b.content) {
                     return 1;
-		        }
-		        if (a.content < b.content) {
-		            return -1;
-		        }
-		        return 0;
-        	});
+                }
+                if (a.content < b.content) {
+                    return -1;
+                }
+                return 0;
+            });
         } else if (typeof(this.options.groupsOrder) == "function") {
-        	groups = groups.sort(this.options.groupsOrder)
+            groups = groups.sort(this.options.groupsOrder)
         }
 
         // rebuilt the groupIndexes
@@ -5265,8 +5265,8 @@ links.Timeline.prototype.stackCalculateFinal = function(items) {
         eventMargin = options.eventMargin,
         eventMarginAxis = options.eventMarginAxis,
         groupBase = (axisOnTop)
-                  ? size.axis.height + eventMarginAxis + eventMargin/2
-                  : size.contentHeight - eventMarginAxis - eventMargin/2,
+            ? size.axis.height + eventMarginAxis + eventMargin/2
+            : size.contentHeight - eventMarginAxis - eventMargin/2,
         groupedItems, groupFinalItems, finalItems = [];
 
     groupedItems = this.getItemsByGroup(items);
@@ -5291,7 +5291,7 @@ links.Timeline.prototype.stackCalculateFinal = function(items) {
         // initialize final positions and fill finalItems
         groupFinalItems = this.finalItemsPosition(groupedItems[group.content], groupBase, group);
         groupFinalItems.forEach(function(item) {
-           finalItems.push(item);
+            finalItems.push(item);
         });
 
         if (axisOnTop) {
@@ -5308,7 +5308,7 @@ links.Timeline.prototype.stackCalculateFinal = function(items) {
         // initialize final positions and fill finalItems
         groupFinalItems = this.finalItemsPosition(groupedItems["undefined"], groupBase);
         groupFinalItems.forEach(function(item) {
-           finalItems.push(item);
+            finalItems.push(item);
         });
     }
 
@@ -5352,12 +5352,12 @@ links.Timeline.prototype.finalItemsPosition = function(items, groupBase, group) 
         if (group) {
             if (axisOnTop) {
                 group.itemsHeight = (group.itemsHeight)
-                                  ? Math.max(group.itemsHeight, finalItem.bottom - groupBase)
-                                  : finalItem.height + eventMargin;
+                    ? Math.max(group.itemsHeight, finalItem.bottom - groupBase)
+                    : finalItem.height + eventMargin;
             } else {
                 group.itemsHeight = (group.itemsHeight)
-                                  ? Math.max(group.itemsHeight, groupBase - finalItem.top)
-                                  : finalItem.height + eventMargin;
+                    ? Math.max(group.itemsHeight, groupBase - finalItem.top)
+                    : finalItem.height + eventMargin;
             }
         }
     }
@@ -5380,7 +5380,7 @@ links.Timeline.prototype.initialItemsPosition = function(items, groupBase) {
             left = right - width;
 
         top = (axisOnTop) ? groupBase
-                          : groupBase - height;
+            : groupBase - height;
 
         bottom = top + height;
 
@@ -6947,7 +6947,7 @@ links.Timeline.parseJSONDate = function (date) {
 
         return new Date(
             (1 * m[1]) // ticks
-                + offset
+            + offset
         );
     }
 

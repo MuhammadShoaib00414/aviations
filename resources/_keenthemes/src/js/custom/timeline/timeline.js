@@ -58,10 +58,10 @@ try {
     google.load("visualization", "1");
 }
 catch(e){
-    // Nothing
+    console.log("Google Visualization API is not loaded");
 }
 
-$(document).ready(function(){
+$(function() {
     google.setOnLoadCallback(drawVisualization);
 });
 
@@ -80,8 +80,8 @@ function drawVisualization() {
     }
 
     var today = new Date(), date = new Date(), date2 = new Date(),
-        start_time = date.setHours(date.getHours() - 12),
-        end_time = date2.setHours(date2.getHours() + 12);
+        start_time = date.setHours(date.getHours() - 6),
+        end_time = date2.setHours(date2.getHours() + 6);
 
     start_time = moment(start_time).utc();
     end_time = moment(end_time).utc();
@@ -131,11 +131,11 @@ function drawVisualization() {
         stackEvents: true,
         //start: start_time,
         //end: end_time,
-        editable: true,
+        editable: false,
         animate: true,
         eventMargin: 5,
         eventMarginAxis: 5,
-        cluster: true,
+        cluster: false,
         axisOnTop: true,
         snapEvents: false,
         dragAreaWidth: 10,
@@ -143,6 +143,8 @@ function drawVisualization() {
         groupsWidth: $groupsWidth,
         min: new Date(2013, 1, 1),
         max: new Date(visibleYear, visibleMonth, visibleDay),     // upper limit of visible range
+        scale: 3,
+        step: 30,
         zoomable: false,
         zoomMin: 1000 * 60 * 60 * $timelinePeriod,     // 4 hours in milliseconds
         zoomMax: 1000 * 60 * 60 * $timelinePeriod,     // 7 days in milliseconds
@@ -153,23 +155,23 @@ function drawVisualization() {
         height: "auto",
         layout: "box",
         /* Have disabled on Nov 15, 19 */
-        groupsChangeable: true,
+        groupsChangeable: false,
         groupsOrder: function (a, b) {
             if (a.content == b.content) {
                 return 0;
             }
             return (a.content < b.content) ? -1 : 1;
-        }
+        },
     };
 
     // Instantiate our timeline object
     timeline = new links.Timeline(document.getElementById("mytimeline"));
 
     // Draw our timeline with the created data and options
-    timeline.setOptions(options);
+    //timeline.setOptions(options);
 
-    timeline.draw(data);
-    //timeline.draw(data, options);
+    //timeline.draw(data);
+    timeline.draw(data, options);
 
     //new Date(year, month, day, hours, minutes, seconds, milliseconds)
     var start = new Date(
