@@ -110,7 +110,7 @@ class AirlineController extends Controller
             //     $instance->whereActive('Y');
             // }
 
-            $h_airports = Airport::select('id', 'iata_code')->where('handling_airport',1)->get();
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn() 
@@ -133,31 +133,33 @@ class AirlineController extends Controller
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
 
-                    $hAirports = $row->airlineHandlingAirports;
 
                     foreach ($h_airports as $h_airport) {
-                        // $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
-                        $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
+                        $chkboxes = "";
+                        if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals) > 0) {
+                            foreach ($h_airport->airportTerminals as $key => $airportTerminal) {
+                                // $chkboxes .= '<table class="terminalsTable">';
+                                // $chkboxes .= '</table>';
+                                $chkboxes .= '<div class="checkbox-container">';
+                                $chkboxes .= '<input class="disableInput" type="checkbox"  aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+                                
+                                $handling_airports[]    =   $chkboxes;
+                            }
+                        } else {
+                            $hAirports = $row->airlineHandlingAirports;
 
-                        $isChecked = $airportAssigned ? 'checked' : '';
+                            $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
 
-                        $checkedStyle = $airportAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
-                        $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
+                            $isChecked = $airportAssigned ? 'checked' : '';
 
-                        $chkboxes = '<div class="checkbox-container">';
-                        $chkboxes .= '<input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+                            $checkedStyle = $airportAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
+                            $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
 
-                        $chkboxes   .=  "<div class='terminalsChkBox' style='margin-top:5px;'>";
-                        for ($i=1; $i <= 4; $i++) { 
-
-                            $chkboxes .= '<div class="form-check form-check-inline" style="margin-right: 4px;padding-left:5px;">
-                              <label class="form-check-label" style="font-size:15px;" for="inlineCheckbox1">T'.$i.'</label>
-                              <input class="" type="checkbox" id="inlineCheckbox1" value="option1">
-                            </div>';
+                            $chkboxes .= '<div class="checkbox-container">';
+                            $chkboxes .= '<input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+                            
+                            $handling_airports[]    =   $chkboxes;
                         }
-                        $chkboxes   .=  "</div>";
-                        
-                        $handling_airports[]    =   $chkboxes;
                     }
 
                     return $handling_airports;
