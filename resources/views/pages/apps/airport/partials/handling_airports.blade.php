@@ -1,9 +1,15 @@
 @push('styles')
 <style>
-    .terminalsTable td {
+    /*.terminalsTable td {
         border: 1px solid #000;
         padding: 8px;
         text-align: left;
+    }*/
+
+    table.terminalsTable tr td {
+        white-space: nowrap;
+        border: 1px solid #ddd !important;
+        padding: 8px;
     }
 </style>
 @endpush
@@ -172,12 +178,13 @@
                 </div>
                 <div class="modal-body py-2">
                     <input type="hidden" name="terminal_airport_id" id="terminal_airport_id">
+                    <div id="oldAirportTerminals"></div>
                     <div class="row">
                         <div class="col-sm-12 d-flex my-2">
 
                             <label class="w-100px">Terminal:</label>
                             <div class="input-group">
-                                <input required="" type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
+                                <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
                             </div>
                             <button type="button" class="close rounded-circle deleteBtn removeTerminal" style="margin-left: 10px;width: 25px !important;height: 25px;display: flex;justify-content: center!important;align-items: center!important;display: none;"><span class="fs-3 pt-0" aria-hidden="true">×</span>
                             </button>
@@ -238,10 +245,12 @@
                         data: 'icao_code'
                     },
                     {
-                        data: 'city'
+                        data: 'city',
+                        class: 'text-start'
                     },
                     {
-                        data: 'country'
+                        data: 'country',
+                        class: 'text-start'
                     },
                     {
                         data: 'timezone'
@@ -313,9 +322,39 @@
             $(document).on('click','.airportTerminal',function(){
                 var airport_id = $(this).attr('data-id');
                 var airport_name = $(this).attr('airport-name');
-                $("#terminal_airport_id").val(airport_id);
-                $("#addTerminalTitle").text(airport_name+" Terminal");
-                $("#addTerminalModal").modal('show');
+
+                $.ajax({
+                    url: "{{url('admin/airport/terminals/')}}/"+airport_id, // Route to handle the form submission
+                    type: 'GET',
+                    success: function(response) {
+                        $("#oldAirportTerminals").empty();
+                        $("#oldAirportTerminals").html(response);
+                        if($('.terminals').length > 1){
+                            $('.removeTerminal').css('display','block');
+                        }
+                        $("#terminal_airport_id").val(airport_id);
+                        $("#addTerminalTitle").text(airport_name+" Terminal");
+                        $("#addTerminalModal").modal('show');
+                        // if (response.status == false) {
+                        //     toastr.error(response.message);
+                        // } else {
+                        //     toastr.success(response.message);
+                        //     handlingAirportTable.ajax.reload();
+                        //     // HideLoader();
+                        //     // $("#createModal").modal('hide');
+                            
+                        //     // table.draw();
+                        //     // ShowNotification(data.message,'success');
+                        // }
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle the error response
+                        console.error(error);
+                        toastr.error(error);
+                    }
+                });
+
+                
             });
 
             $(document).on('click','.addMoreTerminal',function(){
@@ -329,6 +368,23 @@
             });
 
             $(document).on('click','.removeTerminal',function(){
+                var id = $(this).attr('data-id');
+                if(id != undefined){
+                    $.ajax({
+                        url: "{{route('admin.airport.terminal.airportTerminalDelete')}}",
+                        type: 'POST',
+                        data: {id:id},
+                        success: function(response) {
+                            console.log(response);
+                            handlingAirportTable.ajax.reload();
+                        },
+                        error: function(xhr, status, error) {
+                            // Handle the error response
+                            console.error(error);
+                            toastr.error(error);
+                        }
+                    });
+                }
                 $(this).closest('.row').remove();
                 if($('.terminals').length < 2){
                     $('.removeTerminal').css('display','none');
@@ -347,6 +403,7 @@
                         if (response.status == false) {
                             toastr.error(response.message);
                         } else {
+                            $("#addTerminalModal").modal('hide');
                             toastr.success(response.message);
                             handlingAirportTable.ajax.reload();
                             // HideLoader();

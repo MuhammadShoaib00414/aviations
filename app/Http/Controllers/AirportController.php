@@ -25,11 +25,11 @@ class AirportController extends Controller
             ->with('airportTerminals')
             ->orderBy('name', 'ASC');
 
-            if ($request->has('filter_status')) {
-                $instance->whereStatus($request->get('filter_status'));
-            }else {
+            // if ($request->has('filter_status')) {
+            //     $instance->whereStatus($request->get('filter_status'));
+            // }else {
+            // }
                 $instance->where('handling_airport',1);
-            }
 
             return DataTables::of($instance)
                 ->addIndexColumn()
@@ -100,21 +100,22 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
-                    if($row->status == "Active") {
+                    // if($row->status == "Active") {
                         $actions .= '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Terminal</button>
-                                <button type="button" class="deleteBtn btn-disable p-2 text-nowrap " data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Make Offline</button>
-                                <button type="button" class="greenBtn p-2 text-nowrap rounded-end">Licenses Approvals</button>
+                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                                <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
+                                <button type="button" class="editBtn btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Remove</button>
                             </div>';
-                    }else{
-                        $actions .= '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Terminal</button>
-                                <button type="button" class="blueBtn btn-enable p-2 text-nowrap" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Make Online</button>
-                                <button type="button" class="greenBtn p-2 text-nowrap">Licenses Approvals</button>
-                                <button type="button" class="editBtn p-2 text-nowrap rounded-end">Edit</button>
+                    // }
+                    // else{
+                    //     $actions .= '<div class="btn-group btn-group-sm" role="group">
+                    //             <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                    //             <button type="button" class="greenBtn p-2 text-nowrap">Licenses Approvals</button>
+                    //             <button type="button" class="editBtn btn-enable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Remove</button>
+                    //             <button type="button" class="editBtn p-2 text-nowrap rounded-end">Edit</button>
 
-                            </div>';
-                    }
+                    //         </div>';
+                    // }
                     return $actions;
                 })
                ->filterColumn('country', function($query, $keyword) {
@@ -149,17 +150,90 @@ class AirportController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
+            if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
+                foreach ($request->old_terminals as $id => $old_terminal) {
+                    if (!empty($old_terminal)) {
+                        AirportTerminal::where('id',$id)->update([
+                            'terminal_name' =>  'T-'.$old_terminal,
+                        ]);
+                    } else {
+                        AirportTerminal::where('id',$id)->delete();
+                    }
+                }
+            }
+            
             if (isset($request->terminals) && count($request->terminals) > 0) {
                 foreach ($request->terminals as $key => $terminal) {
-                    AirportTerminal::create([
-                        'airport_id'    =>  $request->terminal_airport_id,
-                        'terminal_name' =>  $terminal,
-                        'created_by_id' =>  Auth::user()->id??0,
-                    ]);
+                    if (!empty($terminal)) {
+                        AirportTerminal::create([
+                            'airport_id'    =>  $request->terminal_airport_id,
+                            'terminal_name' =>  'T-'.$terminal,
+                            'created_by_id' =>  Auth::user()->id??0,
+                        ]);
+                    }
                 }
-                $reply  =   1;
-                $msg    =   "Airport terminals added.";
             }
+            $reply  =   1;
+            $msg    =   "Airport terminals added.";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+    }
+
+    public function allAirportTerminals($id)
+    {
+        $airportTerminals = AirportTerminal::where('airport_id',$id)->get();
+        $result = "";
+        if (isset($airportTerminals) &&  count($airportTerminals) > 0) {
+            foreach ($airportTerminals as $key => $airportTerminal) {
+                $terminal_name = ltrim($airportTerminal->terminal_name,'T-');
+                $result .= '<div class="row">
+                    <div class="col-sm-12 d-flex my-2">
+
+                        <label class="w-100px">Terminal:</label>
+                        <div class="input-group">
+                            <input type="text" name="old_terminals['.$airportTerminal->id.']" autocomplete="off" class="input rounded terminals" value="'.$terminal_name.'">
+                        </div>
+                        <button type="button" data-id="'.$airportTerminal->id.'" class="close rounded-circle deleteBtn removeTerminal" style="margin-left: 10px;width: 25px !important;height: 25px;display: flex;justify-content: center!important;align-items: center!important;display: none;"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+
+                    </div>
+                </div>';
+            }
+        }
+        return $result;
+    }
+
+    public function airportTerminalDelete(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'id'        =>  ['required', 'integer'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            AirportTerminal::where('id',$request->id)->delete();
+            $reply  =   1;
+            $msg    =   "Airport terminals delete.";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
