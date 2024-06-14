@@ -100,7 +100,7 @@
                 </div>
                 @endforeach
             </div>
-            <ul class="nav nav-tabs nav-line-tabs mb-1 py-1  fs-6 popupNav w-100 px-0 pt-1" id="popupNav_id" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs mb-0 fs-6 popupNav w-100 px-0 pt-1" id="popupNav_id" role="tablist">
                 <li class="nav-item" role="presentation">
                     <a class="nav-link active" data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true" role="tab">FLT</a>
                 </li>
@@ -145,6 +145,9 @@
                 </li>
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'CREW') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false" role="tab" tabindex="-1" id="crew_tab">CREW</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_17" aria-selected="false" role="tab" tabindex="-1" id="acdm_tab">ACDM</a>
                 </li>
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'OTHS') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_15" aria-selected="false" tabindex="-1" role="tab" id="oths_tab">OTHS</a>
@@ -1336,6 +1339,20 @@
                             </div>
                         @empty
                             <div class=" mt-2 sod-body p-3 mb-2">No SOD data available</div>
+                        @endforelse
+                    </div>
+                    <div class="tab-pane fade" id="kt_tab_pane_17" role="tabpanel">
+                        {{--SOD--}}
+                        @forelse($flight_messages->where('message_type','ACDM') as $message)
+                            <div class="arrivalBody p-3 mb-2">
+                                {!! nl2br($message['message']) !!}
+                                <hr>
+                                Source: {{$message['source']}}<br>
+                                Received: {{$message['received_datetime']}}<br>
+                                Updated: {{_format_date($message['updated_at'], 'Y-m-d H:i:s')}}
+                            </div>
+                        @empty
+                            <div class=" mt-2 acdm-body p-3 mb-2">No ACDM data available</div>
                         @endforelse
                     </div>
                 </div>
