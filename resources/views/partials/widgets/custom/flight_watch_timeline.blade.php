@@ -93,7 +93,9 @@
 
     </div>
     <div id="fleetwatch_message_block" style="clear: both"></div>
-    <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%; margin-bottom: 20px;"></div>
+    <div id="timeline-container">
+        <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%; margin-bottom: 20px;"></div>
+    </div>
     <div class="col-sm-12">
         <span class="color_item"><span class="flight_color available"></span> - Scheduled</span>
         <span class="color_item"><span class="flight_color on_time"></span> - On Time</span>
@@ -117,8 +119,6 @@
 @include('partials.modals.flight_details_popup')
 @push('scripts')
     <script type="text/javascript">
-
-
         /*function sticky_relocate() {
             var window_top = $(window).scrollTop();
             var $timelineContent = $('.timeline-content');
@@ -321,7 +321,7 @@
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
-            let end_date = date + " 11:59:59";
+            let end_date = date + " 15:59:59";
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
@@ -933,7 +933,7 @@
            /* let start_date = date + " 00:00:00";
             let end_date = date + " 23:59:59";*/
             let start_date = date + " 00:00:00";
-            let end_date = date + " 11:59:59";
+            let end_date = date + " 15:59:59";
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             var request;

@@ -80,8 +80,8 @@ function drawVisualization() {
     }
 
     var today = new Date(), date = new Date(), date2 = new Date(),
-        start_time = date.setHours(date.getHours() - 6),
-        end_time = date2.setHours(date2.getHours() + 6);
+        start_time = date.setHours(date.getHours() - 8),
+        end_time = date2.setHours(date2.getHours() + 8);
 
     start_time = moment(start_time).utc();
     end_time = moment(end_time).utc();
@@ -97,8 +97,8 @@ function drawVisualization() {
         start_time = date.setHours(0, 0, 0);
         end_time = date2.setHours(23, 59, 59);
         var d = date, d2 = date2,
-            start_visible_time = moment(d.setHours(today.getHours() - 12)).format("YYYY-MM-DD HH:mm:ss"),
-            end_visible_time = moment(d2.setHours(today.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
+            start_visible_time = moment(d.setHours(today.getHours() - 8)).format("YYYY-MM-DD HH:mm:ss"),
+            end_visible_time = moment(d2.setHours(today.getHours() + 8)).format("YYYY-MM-DD HH:mm:ss");
 
 
         $("#start_visible_period").val(start_visible_time);
