@@ -115,8 +115,8 @@ class FlightScheduleController extends Controller
                                     'airline_id'        =>  $temp_flight_schedule->airline_id,
                                     'master_id'         =>  $temp_flight_schedule->flight_number_id,
                                 ])
-                                ->whereDate('departure_date', '>=', $temp_flight_schedule->departure_date)
-                                ->whereDate('arrival_date', '<=', $temp_flight_schedule->arrival_date)
+                                ->whereDate('scheduled_departure_time', '>=', $temp_flight_schedule->departure_date)
+                                ->whereDate('scheduled_arrival_time', '<=', $temp_flight_schedule->arrival_date)
                                 ->first();
 
                             $scheduled_departure_time   =   $temp_flight_schedule->departure_date.' '.$temp_flight_schedule->departure_time;

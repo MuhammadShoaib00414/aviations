@@ -137,14 +137,16 @@ class AirlineController extends Controller
                     foreach ($h_airports as $h_airport) {
                         $chkboxes = "";
                         if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals) > 0) {
+                            $chkboxes_array = [];
                             foreach ($h_airport->airportTerminals as $key => $airportTerminal) {
                                 // $chkboxes .= '<table class="terminalsTable">';
                                 // $chkboxes .= '</table>';
                                 $chkboxes .= '<div class="checkbox-container">';
                                 $chkboxes .= '<input class="disableInput" type="checkbox"  aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+                                $chkboxes_array[]   = $chkboxes;
                                 
-                                $handling_airports[]    =   $chkboxes;
                             }
+                                $handling_airports[]    =   $chkboxes_array;
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 

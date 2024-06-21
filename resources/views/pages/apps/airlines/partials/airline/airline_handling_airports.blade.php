@@ -1,6 +1,6 @@
 
 @php
-$h_airports = \App\Models\Admin\Airport::select('id', 'iata_code')->where('handling_airport',1)->get();
+$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
 @endphp
 
 <div class="data-table table-responsive align-middle">
