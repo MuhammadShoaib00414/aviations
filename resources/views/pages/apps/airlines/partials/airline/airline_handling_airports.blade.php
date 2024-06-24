@@ -2,7 +2,44 @@
 @php
 $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
 @endphp
+@push('styles')
+<style>
+    /*.terminalsTable td {
+        border: 1px solid #000;
+        padding: 8px;
+        text-align: left;
+    }*/
 
+    table.terminalsTable tr td {
+        white-space: nowrap;
+        /*border: 1px solid #ddd !important;*/
+        padding:4px;
+    }
+    
+    .form-check-input[type=checkbox] {
+        border-radius: 0.25em;
+    }
+
+    .form-check-input {
+        --bs-form-check-bg: transparent;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin-top: 0.2rem;
+        vertical-align: top;
+        background-color: var(--bs-form-check-bg);
+        background-image: var(--bs-form-check-bg-image);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        border: 1px solid var(--bs-gray-300);
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+</style>
+@endpush
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_airline_handling_airports">
         <thead>
@@ -45,29 +82,42 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 type: "GET",
             },
             columns: [
-                    { data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
-                        // render: function(data, type, row, meta) {
-                        //     return meta.row + meta.settings._iDisplayStart + 1;
-                        // }
+                    { 
+                        data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
                     },
                     { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
-                    // { data: 'icao' },
-                    // { data: 'iata' },
-                    @forelse($h_airports as $h_airport)
-                        {
-                            data: 'h_airports.{{ $loop->index }}',
-                            name: 'h_airports.{{ $loop->index }}',
-                            searchable: false,
-                            sortable: false,
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<div/>').html(data).text();
-                                }
-                                return data;
+                
+                     @foreach($h_airports as $h_airport)
+                @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
+                    {
+                        orderable: false,
+                        searchable: false,
+                        data: 'h_airports.{{ $loop->index }}',
+                        class: 'text-center',
+                        render: function(data, type, row) {
+                            if (type === 'display') {
+                                return $('<span/>').html(data).text();
                             }
-                        },
-                    @empty
-                    @endforelse
+                            return data;
+                            return data ? data : '';
+                        }
+                    },
+                @else
+                    {
+                        data: 'h_airports.{{ $loop->index }}',
+                        name: 'h_airports.{{ $loop->index }}',
+                        searchable: false,
+                        orderable: false,
+                        render: function(data, type, row) {
+                            if (type === 'display') {
+                                return $('<span/>').html(data).text();
+                            }
+                            return data; 
+                            return data ? data : '';
+                        }
+                    },
+                @endif
+            @endforeach
                 ],
             //     columnDefs: [
             //     {
@@ -98,6 +148,48 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
 
         //     DataTable.ajax.reload();
         // });
+            
     });
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        
+        $(document).on('change','.form-check-input',function(){
+
+            var is_checked = 0;
+            if($(this).is(':checked')) {
+                var is_checked = 1;
+            } 
+            var airline_id = $(this).attr('airline');
+            var terminal = $(this).attr('terminal')?$(this).attr('terminal'):0;
+            var airport_id = $(this).val();
+
+            $.ajax({
+                    url: "{{route('admin.airline.airline_handling_airports.submit')}}",
+                    method: 'POST',
+                    data: {
+                        is_checked:is_checked,
+                        airline_id:airline_id,
+                        terminal:terminal,
+                        airport_id:airport_id
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("", data.message, '');
+                        } else {
+                            DataTable.ajax.reload();
+                            toastr.success("", data.message, '');
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("", errorMessage, '');
+                    }
+                });
+        });
 </script>
 @endpush

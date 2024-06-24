@@ -16,9 +16,13 @@ use App\Models\Admin\Sla;
 use App\Models\User;
 use App\Models\Admin\Service;
 use App\Models\Admin\General;
+use App\Models\Admin\ClientAirportAirlineMapping;
+use App\Models\AirlineAirportTerminal;
+
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
+use Validator,DB,Auth;
 
 class AirlineController extends Controller
 {
@@ -124,12 +128,6 @@ class AirlineController extends Controller
 
                     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
                 })
-                // ->editColumn('icao', function ($row) {
-                //     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-                // })
-                // ->editColumn('iata', function ($row) {
-                //     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-                // })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
 
@@ -137,16 +135,10 @@ class AirlineController extends Controller
                     foreach ($h_airports as $h_airport) {
                         $chkboxes = "";
                         if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals) > 0) {
-                            $chkboxes_array = [];
-                            foreach ($h_airport->airportTerminals as $key => $airportTerminal) {
-                                // $chkboxes .= '<table class="terminalsTable">';
-                                // $chkboxes .= '</table>';
-                                $chkboxes .= '<div class="checkbox-container">';
-                                $chkboxes .= '<input class="disableInput" type="checkbox"  aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
-                                $chkboxes_array[]   = $chkboxes;
-                                
-                            }
-                                $handling_airports[]    =   $chkboxes_array;
+                            $airline = $row;
+                            $airportTerminals = $h_airport->airportTerminals;
+                            $handling_airports[] = view('pages.apps.airlines.partials.airline.airport_terminals_checkboxes', compact('h_airport','airportTerminals','airline'))->render();
+                            
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 
@@ -154,11 +146,11 @@ class AirlineController extends Controller
 
                             $isChecked = $airportAssigned ? 'checked' : '';
 
-                            $checkedStyle = $airportAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
-                            $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
+                            $chkboxes .= '<div style="margin-bottom: 0px;">';
 
-                            $chkboxes .= '<div class="checkbox-container">';
-                            $chkboxes .= '<input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" name="airports['.$row->id.'][]" value="'.$h_airport->id.'"><div>';
+                            $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="form-check-input" airline="'.$row->id.'" value="'.$h_airport->id.'">';
+
+                            $chkboxes .= '</div>';
                             
                             $handling_airports[]    =   $chkboxes;
                         }
@@ -179,7 +171,89 @@ class AirlineController extends Controller
 
     public function airline_handling_airports_submit(Request $request)
     {
-        dd($request->all());
+        $validator = Validator::make($request->all(),[
+            'airline_id'        =>  ['required', 'integer'],
+            'airport_id'        =>  ['required', 'integer'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            if ($request->terminal == 0) {
+                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id,'airline_id'=>$request->airline_id])->first();
+                if (empty($caam)) {
+                    ClientAirportAirlineMapping::create([
+                        'airport_id'    =>  $request->airport_id,
+                        'airline_id'    =>  $request->airline_id,
+                        'client_id'     =>  1,
+                        'created_by'    =>  Auth::user()->id??0
+                    ]);
+                    $reply  =   1;
+                    $msg    =   "Airline handling airport added successfully.";
+                } else {
+                    $reply  =   1;
+                    $msg    =   "Airline handling airport remove successfully.";
+                    $caam->delete();
+                }
+            } else {
+                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id,'airline_id'=>$request->airline_id])->first();
+                if ($request->is_checked == 1) {
+                    if (empty($caam)) {
+                        $caam = ClientAirportAirlineMapping::create([
+                            'airport_id'    =>  $request->airport_id,
+                            'airline_id'    =>  $request->airline_id,
+                            'client_id'     =>  1,
+                            'created_by'    =>  Auth::user()->id??0
+                        ]);
+                    }
+
+                    if (!empty($caam)) {
+                        AirlineAirportTerminal::create([
+                            'client_airport_airline_mapping_id' =>  $caam->id,
+                            'airport_terminal_id'               =>  $request->terminal,
+                        ]);
+                        $reply  =   1;
+                        $msg    =   "Terminal added successfully.";
+                    }
+                } else {
+                    if (!empty($caam)) {
+                        AirlineAirportTerminal::where([
+                            'client_airport_airline_mapping_id' =>  $caam->id,
+                            'airport_terminal_id'               =>  $request->terminal
+                        ])->delete();
+
+                        $c = AirlineAirportTerminal::where('client_airport_airline_mapping_id',$caam->id)->count();
+                        if ($c == 0) {
+                            $caam->delete();    
+                        }
+
+                        $reply  =   1;
+                        $msg    =   "Terminal remove successfully.";
+                    }
+                }
+            }
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
     }
 
     public function show(Request $request)
