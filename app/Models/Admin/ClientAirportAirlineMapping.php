@@ -4,7 +4,7 @@ namespace App\Models\Admin;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\AirlineAirportTerminal;
 class ClientAirportAirlineMapping extends Model
 {
     use HasFactory;
@@ -20,5 +20,10 @@ class ClientAirportAirlineMapping extends Model
         'created_ip',
         'updated_ip'
     ];
+
+    public function airlineAirportTerminals()
+    {
+        return $this->hasMany(AirlineAirportTerminal::class, 'client_airport_airline_mapping_id');
+    }
 
 }
