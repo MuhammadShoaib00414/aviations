@@ -1,22 +1,3 @@
-@push('styles')
-<style>
-    /*.timeline-content > div:first-of-type {
-        position: -webkit-sticky !important;
-        position: sticky !important;
-        top: 0;
-        background-color: white;
-        padding: 10px;
-      }*/
-    /*.sticky > .sticky-div {
-        position: fixed !important;
-        margin-left:161px!important;
-        top: 0;
-        left: 0;
-        width: 100%;
-        z-index: 1000;
-    }*/
-</style>
-@endpush
 <div class="flight_watch_container">
     <div id="form_and_time_container">
         <div id="time_container" class="text-center">
@@ -24,6 +5,15 @@
             <h4 class="timeNow redTime">
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
+        </div>
+        <div class="row align-items-center align-self-center">
+            <div class="col">
+                <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
+                    <option value="12">12 Hours</option>
+                    <option value="16" selected>16 Hours</option>
+                    <option value="24">24 Hours</option>
+                </select>
+            </div>
         </div>
         <div class="row justify-content-end my-3 rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
@@ -119,31 +109,11 @@
 @include('partials.modals.flight_details_popup')
 @push('scripts')
     <script type="text/javascript">
-        /*function sticky_relocate() {
-            var window_top = $(window).scrollTop();
-            var $timelineContent = $('.timeline-content');
-            if ($timelineContent.length === 0) {
-                console.error('Element with class .timeline-content not found');
-                return;
-            }
-            var div_top = $timelineContent.offset().top;
-            if (window_top > div_top) {
-                $('.timeline-content').addClass('sticky');
-                $('.sticky > div:first-of-type').addClass("sticky-div");
-            } else {
-                $('.timeline-content').removeClass('sticky');
-            }
-        }
-
-        $(function() {
-            $(window).scroll(sticky_relocate);
-            sticky_relocate();
-        });*/
-
         $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
         var flight_with_icao = null;
 
         $(function() {
+            document.getElementById('timeline_range').value = timeline_range;
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -321,7 +291,16 @@
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
-            let end_date = date + " 15:59:59";
+            let end_date = date + " 23:59:59";
+
+            if(timeline_range === 12) {
+                start_date = date + " 00:00:00";
+                end_date = date + " 11:59:59";
+            }else if(timeline_range === 16){
+                start_date = date + " 00:00:00";
+                end_date = date + " 15:59:59";
+            }
+
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
@@ -1082,7 +1061,40 @@
             });
         }
 
+        function _date_format(dateString) {
+            const date  = new Date(dateString);
+            const year  = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day   = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         $(function() {
+            $('#timeline_range').on('change', function () {
+                var timelineRangeValueNew = parseInt($(this).val());
+                timeline_range = timelineRangeValueNew;
+                document.cookie = "timelineRange=" + timelineRangeValueNew + ";path=/";
+
+                let start_date  = _date_format(timeline.start);
+                let end_date    = _date_format(timeline.end);
+
+                if(timelineRangeValueNew === 12) {
+                    timeline.setScale(3,30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 11:59:59";
+                }else if(timelineRangeValueNew === 16){
+                    timeline.setScale(3,30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 15:59:59";
+                }else if(timelineRangeValueNew === 24){
+                    timeline.setScale(4,1);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 23:59:59";
+                }
+
+                timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
+                timeline.redraw();
+            });
             $(document).on('click', '#manual_entry', function(e) {
                 e.preventDefault();
                 $(this).attr('disabled', true);

@@ -8,7 +8,29 @@
     <meta name="description" content=""/>
     <meta name="keywords" content=""/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <script> var baseUrl = "{{url('/')}}"; </script>
+    <script>
+        var timeline_range = 16;
+        var $timelinePeriod = 16;
+        function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            if (match) { return match[2]; }
+            else { return null; }
+        }
+        var timelineRangeCookie = getCookie('timelineRange');
+        if (timelineRangeCookie !== null && timelineRangeCookie !== '') {
+            timeline_range = parseInt(timelineRangeCookie);
+        }
+
+        if(timeline_range === 12) {
+            $timelinePeriod = 12;
+        }else if(timeline_range === 16){
+            $timelinePeriod = 16;
+        }else if(timeline_range === 24){
+            $timelinePeriod = 24;
+        }
+
+        var baseUrl = "{{url('/')}}";
+    </script>
     {!! includeFavicon() !!}
     {!! includeFonts() !!}
     @foreach(getGlobalAssets('css') as $path)
