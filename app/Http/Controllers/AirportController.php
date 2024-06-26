@@ -6,7 +6,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
 use App\Models\AirportTerminal;
-
+use App\Models\Admin\Airline;
 use Validator,DB,Auth;
 
 use Illuminate\Http\Request;
@@ -130,6 +130,73 @@ class AirportController extends Controller
         $airports = Airport::query()->select('id', 'name')->where('staff_locations', 'Inactive')->where('status', 'Active')->limit(59)->get();
 
         return view('pages.apps.airport.index' , compact('airports'));
+    }
+
+    public function handling_airline(Request $request)
+    {
+        if ($request->ajax()) {
+            $instance = Airline::query()->orderBy('name', 'asc');
+
+            // if ($request->has('filter_status')) {
+            //     $instance->whereActive($request->get('filter_status'));
+            // } else {
+            //     $instance->whereActive('Y');
+            // }
+
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
+
+            return DataTables::of($instance)
+                ->addIndexColumn() 
+                
+                ->addColumn('name', function ($row) {
+                    $iata   =   !empty($row->iata) ?$row->iata.' | ':'';
+                    $icao   =   !empty($row->icao) ?$row->icao.' | ':'';
+                    $name   =   $row->name ?$row->name: '--';
+                    
+                    $name   =   $iata.$icao.$name;
+
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
+                })
+                ->addColumn('h_airports', function ($row) use ($h_airports) {
+                    $handling_airports = [];
+
+
+                    foreach ($h_airports as $h_airport) {
+                        $chkboxes = "";
+                        if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals) > 0) {
+                            $airline = $row;
+                            $airportTerminals = $h_airport->airportTerminals;
+                            $handling_airports[] = view('pages.apps.airport.partials.airport_terminals_checkboxes', compact('h_airport','airportTerminals','airline'))->render();
+                            
+                        } else {
+                            $hAirports = $row->airlineHandlingAirports;
+
+                            $airportAssigned = $hAirports->contains('airport_id', $h_airport->id);
+
+                            $isChecked = $airportAssigned ? 'checked' : '';
+                            if($isChecked == "checked"){
+                                $chkboxes .= '<div style="margin-bottom: 0px;">';
+
+                                $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="form-check-input" airline="'.$row->id.'" readonly value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
+
+                                $chkboxes .= '</div>';
+                            }
+                            
+                            $handling_airports[]    =   $chkboxes;
+                        }
+                    }
+
+                    return $handling_airports;
+                })
+
+                // ->filterColumn('country', function ($query, $keyword) {
+                //     $query->whereHas("country", function ($q) use ($keyword) {
+                //         $q->where("name", $keyword);
+                //     });
+                // })
+                ->rawColumns(['name','h_airports'])
+                ->make(true);
+        }
     }
 
     public function airportTerminalStore(Request $request)

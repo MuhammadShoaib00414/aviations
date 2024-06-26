@@ -111,6 +111,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
+        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline'); 
+
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
         Route::post('/admin/airport/terminal/store', [AirportController::class, 'airportTerminalStore'])->name('airport.terminal.store');

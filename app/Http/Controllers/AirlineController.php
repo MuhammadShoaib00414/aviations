@@ -35,7 +35,7 @@ class AirlineController extends Controller
         // dd($s);
         if ($request->ajax()) {
             $query = Airline::with('country')
-                ->orderByDesc('picture');
+                ->orderBy('name','ASC');
 
             if ($request->has('filter_status')) {
                 $query->whereActive($request->get('filter_status'));
@@ -148,7 +148,7 @@ class AirlineController extends Controller
 
                             $chkboxes .= '<div style="margin-bottom: 0px;">';
 
-                            $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="form-check-input" airline="'.$row->id.'" value="'.$h_airport->id.'">';
+                            $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="formCheckInput" airline="'.$row->id.'" value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
 
                             $chkboxes .= '</div>';
                             

@@ -1,18 +1,13 @@
 
 @php
-$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
+$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 @endphp
 @push('styles')
 <style>
-    /*.terminalsTable td {
-        border: 1px solid #000;
-        padding: 8px;
-        text-align: left;
-    }*/
-
+    
     table.terminalsTable tr td {
         white-space: nowrap;
-        /*border: 1px solid #ddd !important;*/
+        border: 1px solid #ddd !important;
         padding:4px;
     }
     
@@ -37,6 +32,13 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         appearance: none;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
+    }
+
+    .form-check {
+        margin-bottom: 0px !important;
+        padding-left: 0 !important;
+        margin-right: 8px !important;
+/*        border-right: 1px solid #ddd !important;*/
     }
 </style>
 @endpush
@@ -157,7 +159,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             }
         });
         
-        $(document).on('change','.form-check-input',function(){
+        $(document).on('change','.formCheckInput',function(){
 
             var is_checked = 0;
             if($(this).is(':checked')) {
@@ -181,7 +183,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                             toastr.error("", data.message, '');
                         } else {
                             DataTable.ajax.reload();
-                            toastr.success("", data.message, '');
+                            // toastr.success("", data.message, '');
                         }
                     },
                     error: function(xhr, status, error) {
