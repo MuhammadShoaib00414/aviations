@@ -179,7 +179,7 @@
                 <div class="modal-body py-2">
                     <input type="hidden" name="terminal_airport_id" id="terminal_airport_id">
                     <div id="oldAirportTerminals"></div>
-                    <div class="row">
+                    <div class="row newAirports">
                         <div class="col-sm-12 d-flex my-2">
 
                             <label class="w-100px">Terminal:</label>
@@ -333,6 +333,8 @@
                             $('.removeTerminal').css('display','block');
                         }
                         $("#terminal_airport_id").val(airport_id);
+                        $('.newAirports').not(':first').remove();
+                        $('.newAirports input').val('');                        
                         $("#addTerminalTitle").text(airport_name+" Terminal");
                         $("#addTerminalModal").modal('show');
                         // if (response.status == false) {

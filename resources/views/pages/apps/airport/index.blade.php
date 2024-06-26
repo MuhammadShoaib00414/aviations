@@ -20,8 +20,8 @@
                 Handling Airports</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                data-bs-toggle="tab" href="#kt_tab_handling_airlines" aria-selected="false" role="tab"
+            <button class="nav-link top-button pt-0 pb-1 kt_tab_handling_airlines px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                data-bs-toggle="tab" href="#kt_tab_handling_airlines" id="handlingAirlines" aria-selected="false" role="tab"
                 tabindex="-1">
                 Handling Airlines</button>
         </li>
@@ -38,9 +38,7 @@
         </div>
 
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
-            {{-- 
             @include('pages.apps.airport.partials.handling_airlines')
-            --}}
         </div>
         <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
             @include('pages.apps.airport.partials.staff_locations')
