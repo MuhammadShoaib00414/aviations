@@ -243,7 +243,7 @@
             });
         }
 
-        async function flightInfo(flightId) {
+        function flightInfo(flightId) {
             $.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-flight-info',

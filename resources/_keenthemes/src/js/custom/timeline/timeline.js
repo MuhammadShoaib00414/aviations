@@ -79,9 +79,24 @@ function drawVisualization() {
         return;
     }
 
-    var today = new Date(), date = new Date(), date2 = new Date(),
-        start_time = date.setHours(date.getHours() - 8),
+    var today = new Date();
+    var date = new Date();
+    var date2 = new Date();
+
+    var start_time = '';
+    var end_time = '';
+
+
+    if(timeline_range === 12) {
+        start_time = date.setHours(date.getHours() - 6);
+        end_time = date2.setHours(date2.getHours() + 6);
+    }else if(timeline_range === 16){
+        start_time = date.setHours(date.getHours() - 8);
         end_time = date2.setHours(date2.getHours() + 8);
+    }else if(timeline_range === 24){
+        start_time = date.setHours(date.getHours() - 12);
+        end_time = date2.setHours(date2.getHours() + 12);
+    }
 
     start_time = moment(start_time).utc();
     end_time = moment(end_time).utc();
@@ -97,8 +112,19 @@ function drawVisualization() {
         start_time = date.setHours(0, 0, 0);
         end_time = date2.setHours(23, 59, 59);
         var d = date, d2 = date2,
-            start_visible_time = moment(d.setHours(today.getHours() - 8)).format("YYYY-MM-DD HH:mm:ss"),
+            start_visible_time = '',
+            end_visible_time = '';
+
+        if(timeline_range === 12) {
+            start_visible_time = moment(d.setHours(today.getHours() - 6)).format("YYYY-MM-DD HH:mm:ss");
+            end_visible_time = moment(d2.setHours(today.getHours() + 6)).format("YYYY-MM-DD HH:mm:ss");
+        }else if(timeline_range === 16){
+            start_visible_time = moment(d.setHours(today.getHours() - 8)).format("YYYY-MM-DD HH:mm:ss");
             end_visible_time = moment(d2.setHours(today.getHours() + 8)).format("YYYY-MM-DD HH:mm:ss");
+        }else if(timeline_range === 24){
+            start_visible_time = moment(d.setHours(today.getHours() - 12)).format("YYYY-MM-DD HH:mm:ss");
+            end_visible_time = moment(d2.setHours(today.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
+        }
 
 
         $("#start_visible_period").val(start_visible_time);
@@ -126,6 +152,14 @@ function drawVisualization() {
         data.addRows(flights);
     }
 
+    var dynamicScale = 4;
+    var dynamicStep = 1;
+
+    if(timeline_range === 12 || timeline_range === 16){
+        dynamicScale = 3;
+        dynamicStep = 30;
+    }
+
     // specify options
     var options = {
         stackEvents: true,
@@ -143,8 +177,8 @@ function drawVisualization() {
         groupsWidth: $groupsWidth,
         min: new Date(2013, 1, 1),
         max: new Date(visibleYear, visibleMonth, visibleDay),     // upper limit of visible range
-        scale: 3,
-        step: 30,
+        scale: dynamicScale,
+        step: dynamicStep,
         zoomable: false,
         zoomMin: 1000 * 60 * 60 * $timelinePeriod,     // 4 hours in milliseconds
         zoomMax: 1000 * 60 * 60 * $timelinePeriod,     // 7 days in milliseconds
@@ -168,10 +202,9 @@ function drawVisualization() {
     timeline = new links.Timeline(document.getElementById("mytimeline"));
 
     // Draw our timeline with the created data and options
-    //timeline.setOptions(options);
-
-    //timeline.draw(data);
-    timeline.draw(data, options);
+    timeline.setOptions(options);
+    timeline.draw(data);
+    //timeline.draw(data, options);
 
     //new Date(year, month, day, hours, minutes, seconds, milliseconds)
     var start = new Date(

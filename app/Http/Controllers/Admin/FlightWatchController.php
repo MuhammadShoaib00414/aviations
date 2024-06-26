@@ -203,10 +203,10 @@ class FlightWatchController extends Controller
         addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js');
 
         addJavascriptFile('https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js');
-        addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js');
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/pdfmake.min.js');
-        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/vfs_fonts.js');
-        addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js');
+        //addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js');
+        //addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/pdfmake.min.js');
+        //addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.70/vfs_fonts.js');
+        //addJavascriptFile('https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js');
 
         addJavascriptFile('https://www.gstatic.com/charts/loader.js');
         addJavascriptFile('assets/js/custom/timeline/timeline_variables.js');

@@ -1629,12 +1629,9 @@
             </div>
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                 <div class="col d-flex justify-content-end align-items-end pe-0">
-                    <button data-bs-toggle="modal" data-bs-target="#removeFlightModal"
-                        class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove
-                        Flight</button>
-                    <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal"
-                        class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel
-                        Flight</button>
+                    <button class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
+                    <button data-bs-toggle="modal" data-bs-target="#removeFlightModal" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
+                    <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal" class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel Flight</button>
                 </div>
             </div>
             <div class="clearfix"></div>

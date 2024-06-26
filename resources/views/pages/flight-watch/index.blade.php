@@ -48,6 +48,8 @@
                     }
                 },
                 items: {
+                    "new": {name: "New Flight", icon: "add"},
+                    "sep1": "---------",
                     "cancel": {name: "Cancel Flight", icon: "quit"},
                     "remove": {name: "Remove Flight", icon: "delete"},
                     "sep2": "---------",

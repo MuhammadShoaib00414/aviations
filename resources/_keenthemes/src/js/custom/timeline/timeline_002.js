@@ -1367,11 +1367,24 @@ links.Timeline.prototype.repaintAxisMinorLine = function (x) {
         line = minorLines[index];
     }
     else {
+        let cur_dtime = new Date(this.screenToTime(0));
+        let formattedDate2 = cur_dtime.toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
         // create vertical line
         line = document.createElement("DIV");
-        line.className = "timeline-axis-grid timeline-axis-grid-minor";
+        line.className = "timeline-axis-grid timeline-axis-grid-minor 1";
         line.style.position = "absolute";
         line.style.width = "0px";
+        //line.title = "Current Time: " + formattedDate2;
+        let date = this.screenToTime(x);
+        line.title = date.toLocaleString();
 
         frame.appendChild(line);
         minorLines.push(line);
@@ -1874,7 +1887,7 @@ links.Timeline.prototype.repaintGroups = function() {
 
         // create the grid line between the group labels
         var labelLine = document.createElement("DIV");
-        labelLine.className = "timeline-axis-grid timeline-axis-grid-minor";
+        labelLine.className = "timeline-axis-grid timeline-axis-grid-minor 2";
         labelLine.style.position = "absolute";
         labelLine.style.left = "0px";
         labelLine.style.width = "100%";
@@ -1885,7 +1898,7 @@ links.Timeline.prototype.repaintGroups = function() {
 
         // create the grid line between the items
         var itemLine = document.createElement("DIV");
-        itemLine.className = "timeline-axis-grid timeline-axis-grid-minor";
+        itemLine.className = "timeline-axis-grid timeline-axis-grid-minor 3";
         itemLine.style.position = "absolute";
         itemLine.style.left = "0px";
         itemLine.style.width = "100%";
@@ -2003,11 +2016,20 @@ links.Timeline.prototype.repaintCurrentTime = function() {
     var now = new Date();
     var nowOffset = new Date(now.valueOf() + this.clientTimeOffset);
     var x = this.timeToScreen(nowOffset);
+    let formattedDate = nowOffset.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
 
     var visible = (x > -size.contentWidth && x < 2 * size.contentWidth);
     dom.currentTime.style.display = visible ? '' : 'none';
     dom.currentTime.style.left = x + "px";
-    dom.currentTime.title = "Current time: " + nowOffset;
+    dom.currentTime.title = "Current time: " + formattedDate;
 
     // start a timer to adjust for the new time
     if (this.currentTimeTimer != undefined) {
@@ -2365,7 +2387,8 @@ links.Timeline.prototype.setCurrentTime = function(time) {
  */
 links.Timeline.prototype.getCurrentTime = function() {
     var now = new Date();
-    return new Date(now.valueOf() + this.clientTimeOffset);
+    //return new Date(now.valueOf() + this.clientTimeOffset);
+    return new Date(now.valueOf() + this.clientTimeOffset).toUTCString();
 };
 
 

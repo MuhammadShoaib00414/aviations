@@ -805,11 +805,11 @@ class FlightWatchController extends Controller
                 $flight_delays[$flight_delay->delay_code] = $flight_delay;
             }
         }
-        $airport                = Airport::select('id','iata_code','icao_code')->get();
-        return view('partials.widgets.custom.flight_information_data', compact(
-            'flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers',
-            'master_aircraftTypes','flight_delays','trc','airport'
-        ));
+        $airport = Airport::select('id','iata_code','icao_code')->get();
+        return view('partials.widgets.custom.flight_information_data',
+            compact(
+            'flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers', 'master_aircraftTypes','flight_delays','trc','airport'
+            ));
     }
 
 
