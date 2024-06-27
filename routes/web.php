@@ -35,6 +35,15 @@ use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Airline;
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\Airport;
+use App\Http\Controllers\HRM\StaffController;
+use App\Http\Controllers\HRM\LocationController;
+use App\Http\Controllers\HRM\CompanyController;
+
+use App\Http\Controllers\HRM\DepartmentController;
+use App\Http\Controllers\HRM\DesignationController;
+use App\Http\Controllers\HRM\DocumentController;
+use App\Http\Controllers\HRM\WorkinghourConroller;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -108,9 +117,36 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Flight-Number
     Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
     Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
+    Route::name('hr.')->group(function () {
+        Route::resource('/hr/staff', StaffController::class);
+        Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
+        Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
+        Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
+        Route::get('import/employee/file', [StaffController::class, 'importFile'])->name('employee.file.import');
+        Route::post('import/employee', [StaffController::class, 'import'])->name('employee.import');
+        Route::get('export/employee', [StaffController::class, 'export'])->name('employee.export');
+
+
+
+        Route::resource('/hr/location', LocationController::class);
+        Route::resource('/hr/companies', CompanyController::class);
+
+        Route::resource('/hr/department', DepartmentController::class);
+        Route::resource('/hr/designation', DesignationController::class);
+        Route::resource('/hr/document', DocumentController::class);
+        Route::resource('/hr/leavetype', DocumentController::class);
+
+
+        Route::resource('/hr/working-hours', WorkinghourConroller::class);
+
+
+    });
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
+       // Route::resource('/admin/staff', StaffController::class);
+       // Route::get('/admin/json', [StaffController::class, 'json'])->name('json');
+
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::post('/admin/airports/aircraft/store', [AirportController::class, 'store'])->name('airport-aircraft.store');
         Route::post('/admin/airports/{status}/{airport}', [AirportController::class, 'update_airport_status'])->name('airport.update_airport_status');
@@ -118,9 +154,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
-        
-        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports'); 
-        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit'); 
+
+        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
+        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
@@ -272,6 +308,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+
+
+
+
+
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });

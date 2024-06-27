@@ -59,6 +59,23 @@ class User extends Authenticatable
         'last_login_at',
         'last_login_ip',
         'profile_photo_path',
+        'name',
+        'company_name',
+        'email',
+        'password',
+        'type',
+        'avatar',
+        'lang',
+        'plan',
+        'storage_limit',
+        'trial_expire_date',
+        'is_trial_done',
+        'is_login_enable',
+        'created_by',
+        'email_verified_at',
+        'max_hours',
+        'min_hours',
+        'airport_id'
     ];
 
     /**
@@ -88,5 +105,21 @@ class User extends Authenticatable
         }
 
         return $this->profile_photo_path;
+    }
+
+    public function creatorId()
+    {
+
+        if ($this->type == 'company' || $this->type == 'super admin') {
+            return $this->id;
+        } else {
+            return $this->created_by;
+        }
+    }
+    public static function employeeIdFormat($number)
+    {
+        $settings = Utility::settings();
+
+        return $settings["employee_prefix"] . sprintf("%05d", $number);
     }
 }

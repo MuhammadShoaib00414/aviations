@@ -268,7 +268,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.staff.create') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -292,7 +292,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.staff.index') }}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -508,6 +508,19 @@
                         <i class="fa fa-lg fa-fw fa fa-user-check"></i>
                     </span>
                     <span class="menu-title">Staff Watch</span>
+                </a>
+            </div>
+            <div class="menu-item pt-1 pe-1 pt-5">
+                <div class="menu-content border-bottom border-light">
+                    <span class="menu-heading fw-bold text-uppercase fs-7">HRM System Setup</span>
+                </div>
+            </div>
+            <div class="menu-item pt-1 pe-1">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.location.index') }}">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa fa-envelope"></i>
+                    </span>
+                    <span class="menu-title">HRM Setting</span>
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1 pt-5">
