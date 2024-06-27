@@ -774,7 +774,7 @@
                         actions +=
                             '<a href="#" class="editBtn-sla px-2 py-1 rounded-start" data-id="' +
                             row.id + '">Edit</a>';
-                        var deleteUrl = "{{ route('admin.airline.delete', ':id') }}".replace(':id',
+                        var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}".replace(':id',
                             row.id);
                         actions += '<a href="#" class="deleteBtn-sla px-2 py-1 rounded-end" data-url="' + deleteUrl +
                             '">Delete</a>';

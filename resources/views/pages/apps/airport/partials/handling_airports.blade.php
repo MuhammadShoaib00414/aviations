@@ -423,6 +423,37 @@
                 });
             });
             
+            $(document).on('click','.removeHandlingAirport',function(){
+                var id  =   $(this).attr('data-id');
+                var url =   $(this).attr('data-url');
+                if(confirm('Are you sure you to remove?')){
+                    $.ajax({
+                        url: url, // Route to handle the form submission
+                        type: 'POST',
+                        data: {id:id}, // Serialize the form data
+                        success: function(response) {
+                            if (response.status == false) {
+                                toastr.error(response.message);
+                            } else {
+                                $("#addTerminalModal").modal('hide');
+                                toastr.success(response.message);
+                                handlingAirportTable.ajax.reload();
+                                // HideLoader();
+                                // $("#createModal").modal('hide');
+                                
+                                // table.draw();
+                                // ShowNotification(data.message,'success');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            // Handle the error response
+                            console.error(error);
+                            toastr.error(error);
+                        }
+                    });
+                }
+            });
+
         })
     </script>
 @endpush

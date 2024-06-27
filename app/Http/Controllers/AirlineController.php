@@ -114,7 +114,7 @@ class AirlineController extends Controller
             //     $instance->whereActive('Y');
             // }
 
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn() 
