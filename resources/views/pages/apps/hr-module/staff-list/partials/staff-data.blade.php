@@ -63,13 +63,13 @@
                     </td>
                     <td class="text-start">
                         @if ($employee->contractor && isset($employee->staffcompany))
-                            {{ isset($employee->staffcompany) ? $employee->staffcompany->name : '' }}
+
                         @else
                             {{ $employee->company }}
                         @endif
                     </td>
                     <td class="text-start">
-                        {{ !empty($employee->department_id) ? $employee->department->name : '-' }}
+
                     </td>
                     <td class="text-start">
                         Passenger Handling - Passenger Services Agent
