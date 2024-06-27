@@ -3557,7 +3557,6 @@
 </div>
 <!-- Cancel Flight modal -->
 @push('scripts')
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.47/js/bootstrap-datetimepicker.min.js"></script> -->
 <script>
     $(document).ready(function() {
         $('.dmyDatepicker').datetimepicker({
@@ -3565,17 +3564,6 @@
             timepicker:false
         });
 
-        // $('.datetime').datetimepicker({
-        //     format: 'DD HH:mm',
-        //     locale: 'en',
-        //     sideBySide: true,
-        //     icons: {
-        //         up: 'fas fa-chevron-up',
-        //         down: 'fas fa-chevron-down',
-        //         previous: 'fas fa-chevron-left',
-        //         next: 'fas fa-chevron-right'
-        //     }
-        // });
         initDateTimePicker();
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
