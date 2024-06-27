@@ -1,4 +1,3 @@
-
 @php
 $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 @endphp
@@ -68,88 +67,53 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         DataTable = $('#kt_table_airline_handling_airports').DataTable({
             processing: true,
             serverSide: false,
-            // search: {
-            //     custom: true,
-            //     selector: $('[name="datatables-search"]')
-            // },
             enableExport: true,
             paging: false,
             reportName: "Export Airline Handling Airports",
             lengthChange: false,
             ajax: {
                 url: "{{ route('admin.airline.airline_handling_airports') }}",
-                // data: {
-                //     filter_status: 'Y',
-                // },
                 type: "GET",
             },
             columns: [
-                    { 
-                        data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
-                    },
-                    { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
-                
-                     @foreach($h_airports as $h_airport)
-                @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
-                    {
-                        orderable: false,
-                        searchable: false,
-                        data: 'h_airports.{{ $loop->index }}',
-                        class: 'text-center',
-                        render: function(data, type, row) {
-                            if (type === 'display') {
-                                return $('<span/>').html(data).text();
+                { 
+                    data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
+                },
+                { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+            
+                 @foreach($h_airports as $h_airport)
+                    @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
+                        {
+                            orderable: false,
+                            searchable: false,
+                            data: 'h_airports.{{ $loop->index }}',
+                            class: 'text-center',
+                            render: function(data, type, row) {
+                                if (type === 'display') {
+                                    return $('<span/>').html(data).text();
+                                }
+                                return data;
+                                return data ? data : '';
                             }
-                            return data;
-                            return data ? data : '';
-                        }
-                    },
-                @else
-                    {
-                        data: 'h_airports.{{ $loop->index }}',
-                        name: 'h_airports.{{ $loop->index }}',
-                        searchable: false,
-                        orderable: false,
-                        render: function(data, type, row) {
-                            if (type === 'display') {
-                                return $('<span/>').html(data).text();
+                        },
+                    @else
+                        {
+                            data: 'h_airports.{{ $loop->index }}',
+                            name: 'h_airports.{{ $loop->index }}',
+                            searchable: false,
+                            orderable: false,
+                            render: function(data, type, row) {
+                                if (type === 'display') {
+                                    return $('<span/>').html(data).text();
+                                }
+                                return data; 
+                                return data ? data : '';
                             }
-                            return data; 
-                            return data ? data : '';
-                        }
-                    },
-                @endif
-            @endforeach
-                ],
-            //     columnDefs: [
-            //     {
-            //         targets: [1,2],
-            //         render: function(data, type, row, meta) {
-            //             if (type === 'display') {
-            //                 return $('<div/>').html(data).text();
-            //             }
-            //             return data;
-            //         }
-            //     }
-            // ],
-            // order: [[0, 'ASC']]
+                        },
+                    @endif
+                @endforeach
+            ],
         });
-
-        // $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
-        //     const btn = $(e.currentTarget);
-        //     const filter_status = $('[name="filter_status"]');
-
-        //     if (btn.is('.btn-filter-apply')) {
-        //         DataTable.settings()[0].ajax.data.filter_status = filter_status.val();
-        //     }
-
-        //     if (btn.is('.btn-filter-reset')) {
-        //         DataTable.settings()[0].ajax.data.filter_status = 'Y';
-        //         filter_status.eq(1).prop('selected', true);
-        //     }
-
-        //     DataTable.ajax.reload();
-        // });
             
     });
 
