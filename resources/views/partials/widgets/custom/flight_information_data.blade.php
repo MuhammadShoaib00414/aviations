@@ -3317,11 +3317,9 @@
         </div>
         <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
             <div class="col d-flex justify-content-end align-items-end pe-0">
-                <button id="removeFlightBtn"
-                    class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove
-                    Flight</button>
-                <button id="cancelFlightBtn" class="submitButton-red w-150px mb-0 submitButton float-end me-0">Cancel
-                    Flight</button>
+                <button class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
+                <button id="removeFlightBtn" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
+                <button id="cancelFlightBtn" class="submitButton-red w-150px mb-0 submitButton float-end me-0">Cancel Flight</button>
             </div>
         </div>
         <div class="clearfix"></div>
@@ -4850,7 +4848,7 @@
 </div>
 <!-- Cancel Flight modal -->
 
-@push('scripts')
+{{--@push('scripts')--}}
     <script>
         $(function() {
             $('.dmyDatepicker').datetimepicker({
@@ -5547,4 +5545,4 @@
             });
         })
     </script>
-@endpush
+{{--@endpush--}}
