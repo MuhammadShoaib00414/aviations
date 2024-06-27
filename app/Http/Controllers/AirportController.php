@@ -104,7 +104,7 @@ class AirportController extends Controller
                         $actions .= '<div class="btn-group btn-group-sm" role="group">
                                 <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
                                 <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
-                                <button type="button" class="editBtn btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Inactive','airport' => $row->id]).'">Remove</button>
+                                <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
                             </div>';
                     // }
                     // else{
@@ -143,7 +143,7 @@ class AirportController extends Controller
             //     $instance->whereActive('Y');
             // }
 
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->get();
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn() 
@@ -177,7 +177,7 @@ class AirportController extends Controller
                             if($isChecked == "checked"){
                                 $chkboxes .= '<div style="margin-bottom: 0px;">';
 
-                                $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="form-check-input" airline="'.$row->id.'" readonly value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
+                                $chkboxes .= '<input type="checkbox" ' . $isChecked . ' disabled class="form-check-input" airline="'.$row->id.'" readonly value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
 
                                 $chkboxes .= '</div>';
                             }
@@ -188,14 +188,90 @@ class AirportController extends Controller
 
                     return $handling_airports;
                 })
-
-                // ->filterColumn('country', function ($query, $keyword) {
-                //     $query->whereHas("country", function ($q) use ($keyword) {
-                //         $q->where("name", $keyword);
-                //     });
-                // })
                 ->rawColumns(['name','h_airports'])
                 ->make(true);
+        }
+    }
+
+    public function all_airports(Request $request)
+    {
+        if ($request->ajax()) {
+            $instance = Airport::query()->with('airportTerminals')->orderBy('name', 'ASC');
+
+            return DataTables::of($instance)
+                ->addIndexColumn() 
+                
+                ->addColumn('name', function ($row) {
+                    $iata   =   !empty($row->iata_code) ?$row->iata_code.' | ':'';
+                    $icao   =   !empty($row->icao_code) ?$row->icao_code.' | ':'';
+                    $name   =   $row->name ?$row->name: '--';
+                    
+                    return $name   =   $iata.$icao.$name;
+
+                    // return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
+                })
+                ->editColumn('city', function ($row){
+                    return $row->city ?: '--';
+                })
+                ->editColumn('timezone', function ($row){
+                    $timezone = "--";
+                    if($row->timezone) {
+                        $timezone = "UTC " . decimalToTime($row->timezone);
+                    }
+                    return $timezone;
+                })
+                ->addColumn('country', function ($row){
+                    return $row?->country?->name ?: '--';
+                })
+                ->addColumn('terminals', function($row) {
+                    $airportTerminals = $row->airportTerminals; // Adjust this based on your actual data source
+                    return view('pages.apps.airport.partials.airport_terminsal', compact('airportTerminals'))->render();
+                })
+                ->addColumn('actions', function ($row) {
+                    $actions    =   "";
+                  
+                    $actions .= '<div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start allAirportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button></div>';
+                    
+                    return $actions;
+                })
+                ->rawColumns(['name','city','timezone','country','terminals','actions'])
+                ->make(true);
+        }
+    }
+
+    public function remove_handling(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'id'        =>  ['required', 'integer'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            Airport::where('id',$request->id)->update(['handling_airport' => 0]);
+            $reply  =   1;
+            $msg    =   "Airport remove from handling airports.";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 

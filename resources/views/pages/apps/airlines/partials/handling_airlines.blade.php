@@ -52,7 +52,16 @@
     </div>
 
     <div class="tab-pane fade" id="airline_handling_airports_tab" role="tabpanel" aria-labelledby="flightsTab-tab">
-        @include('pages.apps.airlines.partials.airline.airline_handling_airports')
+        <div class="form-check form-switch d-flex align-items-center" style="margin-top: 6px;">
+            <label class="form-check-label" for="ahaSwitch fw-medium" style="width: 230px;color: var(--bs-body-color);" >Edit Airline Handling Airport</label>
+            <input class="form-check-input" type="checkbox" role="switch" id="ahaSwitch">
+        </div>
+        <div id="viewAHA">
+            Edit
+        </div>
+        <div id="editAHA" style="display: none;">
+            @include('pages.apps.airlines.partials.airline.airline_handling_airports')
+        </div>
     </div>
 </div>
 
@@ -95,3 +104,18 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+
+    $(document).on('change','#ahaSwitch',function(){
+        if($(this).is(':checked')) {
+            $("#viewAHA").css('display','none');
+            $('#editAHA').css('display','block');
+        } else {
+            $("#editAHA").css('display','none');
+            $('#viewAHA').css('display','block');
+        } 
+    })
+</script>
+@endpush
