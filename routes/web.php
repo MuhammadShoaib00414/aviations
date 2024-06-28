@@ -38,6 +38,7 @@ use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\Admin\TurnAroundController;
+use App\Http\Controllers\HRM\AssetController;
 
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\MasterAircraftTypeController;
@@ -148,8 +149,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
         Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
         Route::post('/hr/employee/json', [EmployeeController::class, 'json'])->name('employee.json');
-            
-
+        Route::resource('/hr/account-assets', AssetController::class);
+        Route::post('/hr/change-password', [UserController::class, 'updatePassword'])->name('update.password');
+        Route::post('/hr/employee/getdepartment', [EmployeeController::class, 'getdepartment'])->name('employee.getdepartment');
 
     });
     Route::name('admin.')->group(function () {

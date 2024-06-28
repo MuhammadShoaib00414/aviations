@@ -191,7 +191,7 @@
                             <small> {{ __('Details about your account password change') }}</small>
                         </div> --}}
                             <div class="card-body">
-                                {{ Form::model($userDetail, ['route' => ['update.password', $userDetail->id], 'method' => 'post']) }}
+                                {{ Form::model($userDetail, ['route' => ['hr.update.password', $userDetail->id], 'method' => 'post']) }}
 
                                 <div class="row">
                                     <div class="col-md-4">
@@ -260,7 +260,7 @@
         function getDesignation(did) {
 
             $.ajax({
-                url: '{{ route('employee.json') }}',
+                url: '{{ route('hr.employee.json') }}',
                 type: 'POST',
                 data: {
                     "department_id": did,
@@ -295,7 +295,7 @@
         function getdepartment(bid) {
 
             $.ajax({
-                url: '{{ route('employee.getdepartment') }}',
+                url: '{{ route('hr.employee.getdepartment') }}',
                 type: 'POST',
                 data: {
                     "branch_id": bid,

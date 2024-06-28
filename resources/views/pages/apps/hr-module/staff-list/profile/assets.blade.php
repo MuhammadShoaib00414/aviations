@@ -1,6 +1,6 @@
 @php
-    $employees = \App\Models\Employee::where('created_by', '=', \Auth::user()->id)->first();
-    $leavetypes = \App\Models\LeaveType::get();
+    $employees = \App\Models\HRM\Employee::where('created_by', '=', \Auth::user()->id)->first();
+    $leavetypes = \App\Models\HRM\LeaveType::get();
 @endphp
 {{-- <div class="card-header">
         <h5 class="mb-0">{{ __('Manage Assets') }}</h5>
@@ -9,7 +9,7 @@
 <div class="card-body pt-2">
     <div class="row">
         <div class="col">
-            <a data-url="{{ route('account-assets.create') }}" data-ajax-popup="true"
+            <a data-url="{{ route('hr.account-assets.create') }}" data-ajax-popup="true"
             data-title="{{ __('Create Assets') }}" data-size="lg" data-bs-toggle="tooltip" title=""
             class="rounded border-0 py-2 mt-1 px-3 fw-semibold text-dark bg-body-secondary" data-bs-original-title="{{ __('Create') }}">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -18,12 +18,12 @@
         </div>
         <div class="col pb-1">
             <div class="d-flex justify-content-end">
-                <a href="{{ route('employee.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
+                <a href="{{ route('hr.employee.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
                     data-bs-original-title="{{ __('Export') }}" class="btn btn-sm btn-primary">
                     <i class="ti ti-file-export"></i> Export Report
                 </a>
 
-                <a href="#" data-url="{{ route('employee.file.import') }}" data-ajax-popup="true"
+                <a href="#" data-url="{{ route('hr.employee.file.import') }}" data-ajax-popup="true"
                     data-title="{{ __('Import  Employee CSV File') }}" data-bs-toggle="tooltip" title=""
                     class="btn btn-sm btn-primary ms-2" data-bs-original-title="{{ __('Import') }}">
                     <i class="ti ti-file"></i> Import Report
