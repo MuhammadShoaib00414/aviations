@@ -100,22 +100,11 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
-                    // if($row->status == "Active") {
-                        $actions .= '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                                <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
-                                <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
-                            </div>';
-                    // }
-                    // else{
-                    //     $actions .= '<div class="btn-group btn-group-sm" role="group">
-                    //             <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                    //             <button type="button" class="greenBtn p-2 text-nowrap">Licenses Approvals</button>
-                    //             <button type="button" class="editBtn btn-enable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.update_airport_status', ['status'=> 'Active','airport' => $row->id]).'">Remove</button>
-                    //             <button type="button" class="editBtn p-2 text-nowrap rounded-end">Edit</button>
-
-                    //         </div>';
-                    // }
+                    $actions .= '<div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                            <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
+                            <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
+                        </div>';
                     return $actions;
                 })
                ->filterColumn('country', function($query, $keyword) {
@@ -137,25 +126,23 @@ class AirportController extends Controller
         if ($request->ajax()) {
             $instance = Airline::query()->orderBy('name', 'asc');
 
-            // if ($request->has('filter_status')) {
-            //     $instance->whereActive($request->get('filter_status'));
-            // } else {
-            //     $instance->whereActive('Y');
-            // }
-
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn() 
                 
                 ->addColumn('name', function ($row) {
-                    $iata   =   !empty($row->iata) ?$row->iata.' | ':'';
-                    $icao   =   !empty($row->icao) ?$row->icao.' | ':'';
-                    $name   =   $row->name ?$row->name: '--';
-                    
-                    $name   =   $iata.$icao.$name;
+                    $icao = !empty($row->icao) ? $row->icao :' ';
+                    $iata = !empty($row->iata) ? $row->iata :' ';
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
+                    $icao = '<div style="width:30px!important">'.$icao.'</div>|&nbsp;';
+                    $iata = '<div style="width:20px!important">'.$iata.'</div>|&nbsp;';
+
+                    $name = !empty($row->name) ? $row->name : '--';
+
+                    $name =  $icao. $iata . $name;
+
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
@@ -201,15 +188,6 @@ class AirportController extends Controller
             return DataTables::of($instance)
                 ->addIndexColumn() 
                 
-                ->addColumn('name', function ($row) {
-                    $iata   =   !empty($row->iata_code) ?$row->iata_code.' | ':'';
-                    $icao   =   !empty($row->icao_code) ?$row->icao_code.' | ':'';
-                    $name   =   $row->name ?$row->name: '--';
-                    
-                    return $name   =   $iata.$icao.$name;
-
-                    // return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
-                })
                 ->editColumn('city', function ($row){
                     return $row->city ?: '--';
                 })
@@ -230,13 +208,56 @@ class AirportController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
                   
+                  
                     $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start allAirportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button></div>';
-                    
+                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start allAirportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                                <button type="button" data-id="'.$row->id.'" class="greenBtn p-2 text-nowrap editAirport">Edit</button>
+                                <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                            </div>';
+
                     return $actions;
                 })
                 ->rawColumns(['name','city','timezone','country','terminals','actions'])
                 ->make(true);
+        }
+    }
+
+    public function deleteAirport(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'id'        =>  ['required', 'integer'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $airport = Airport::where('id',$request->id)->first();
+            if (!empty($airport)) {
+                $airport->delete();
+                $msg = "Airport delete successfully.";
+                $reply = 1;
+            } 
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 

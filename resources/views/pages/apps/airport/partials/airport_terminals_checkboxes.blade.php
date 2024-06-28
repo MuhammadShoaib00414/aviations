@@ -26,13 +26,11 @@
                         <label class="form-check-label" style="font-size: 14px; margin-bottom: 0px;" for="terminal_{{$airline->id.$airportTerminal->airport_id.$airportTerminal->id}}">
                             {{ $airportTerminal->terminal_name }}
                         </label>
-                        {{-- 
-                        <input type="checkbox" {{$isChecked}} disabled id="terminal_{{$airline->id.$airportTerminal->airport_id.$airportTerminal->id}}" class="formCheckInput" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;" terminal="{{$airportTerminal->id}}" airline="{{$airline->id}}" value="{{$airportTerminal->airport_id}}">
-                        --}}
+                        
                     @endif
+                    </div>
                 	
 				</td>
-                    </div>
         @endforeach
         </tr>
     </table>
