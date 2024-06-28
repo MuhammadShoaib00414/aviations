@@ -99,6 +99,9 @@
             <tr>
                 <th class="text-nowrap px-5" style="width: 15px!important;">No.</th>
                 <th class="text-nowrap px-5">Name</th>
+                <th class="text-nowrap px-5">IATA</th>
+                <th class="text-nowrap px-5">ICAO</th>
+                <th class="text-nowrap px-5">LID</th>
                 <th class="text-nowrap px-5">City</th>
                 <th class="text-nowrap px-5">Country</th>
                 <th class="text-nowrap px-5">Time-zone</th>
@@ -209,7 +212,7 @@
                 enableExport: true,
                 paging: true,
                 reportName: "Export All Airports",
-                pageLength: 100,
+                pageLength: 500,
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airport.all_airports') }}",
@@ -224,6 +227,15 @@
                     {
                         data: 'name',
                         class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'iata_code'
+                    },
+                    {
+                        data: 'icao_code'
+                    },
+                    {
+                        data: 'local_code'
                     },
                     {
                         data: 'city',
@@ -294,6 +306,10 @@
                 }
             });
 
+            $(document).on('click','.editAirport',function(){
+                alert("Wrok");
+            });
+
             $(document).on('click','.allAirportTerminal',function(){
                 var airport_id = $(this).attr('data-id');
                 var airport_name = $(this).attr('airport-name');
@@ -318,99 +334,90 @@
                         toastr.error(error);
                     }
                 });
+            });
 
-                $(document).on('click','.addMoreTerminal2',function(){
-                    var row = $(this).closest('.modal-body').find('.row').last();
-                    var row_clone = row.clone();
-                    row_clone.find('input').val('');
-                    row.after(row_clone);
-                    if($('.terminals2').length > 1){
-                        $('.removeTerminal2').css('display','block');
-                    }
-                });
-                
-                $(document).on('click','.removeTerminal2',function(){
-                    var id = $(this).attr('data-id');
-                    if(id != undefined){
-                        $.ajax({
-                            url: "{{route('admin.airport.terminal.airportTerminalDelete')}}",
-                            type: 'POST',
-                            data: {id:id},
-                            success: function(response) {
-                                allAirportTable.ajax.reload();
-                            },
-                            error: function(xhr, status, error) {
-                                // Handle the error response
-                                console.error(error);
-                                toastr.error(error);
-                            }
-                        });
-                    }
-                    $(this).closest('.row').remove();
-                    if($('.terminals2').length < 2){
-                        $('.removeTerminal2').css('display','none');
-                    }
-                });
-
-                $('#submitAirportTerminal2').off('submit').on('submit', function(e) {
-                    e.preventDefault(); // Prevent default form submission
-
-                    var url = $(this).attr('action');
-                    var form_data = $(this).serialize();
-
+            $(document).on('click','.addMoreTerminal2',function(){
+                var row = $(this).closest('.modal-body').find('.row').last();
+                var row_clone = row.clone();
+                row_clone.find('input').val('');
+                row.after(row_clone);
+                if($('.terminals2').length > 1){
+                    $('.removeTerminal2').css('display','block');
+                }
+            });
+            
+            $(document).on('click','.removeTerminal2',function(){
+                var id = $(this).attr('data-id');
+                if(id != undefined){
                     $.ajax({
-                        url: url, // Route to handle the form submission
-                        type: 'POST', // Ensure POST method
-                        data: form_data, // Serialize the form data
+                        url: "{{route('admin.airport.terminal.airportTerminalDelete')}}",
+                        type: 'POST',
+                        data: {id:id},
                         success: function(response) {
-                            if (response.status === false) {
-                                toastr.error(response.message);
-                            } else {
-                                $("#addAllTerminalModal").modal('hide');
-                                $('#submitAirportTerminal2')[0].reset();
-                                toastr.success(response.message);
-                                allAirportTable.ajax.reload(); // Reload the DataTable
-                            }
+                            allAirportTable.ajax.reload();
                         },
                         error: function(xhr, status, error) {
+                            // Handle the error response
                             console.error(error);
                             toastr.error(error);
                         }
                     });
-                });
-
-
-                // $("#submitAirportTerminal2").submit(function(e){
-                //     e.preventDefault();
-                //     var url = $(this).attr('action');
-                //     var form_data = $(this).serialize();
-                //     $.ajax({
-                //         url: url, // Route to handle the form submission
-                //         type: 'POST',
-                //         data: form_data, // Serialize the form data
-                //         success: function(response) {
-                //             if (response.status == false) {
-                //                 toastr.error(response.message);
-                //             } else {
-                //                 $("#submitAirportTerminal2")[0].reset();
-                //                 // $("#addAllTerminalModal").modal('hide');
-                //                 toastr.success(response.message);
-                //                 allAirportTable.ajax.reload();
-                //                 // HideLoader();
-                //                 // $("#createModal").modal('hide');
-                                
-                //                 // table.draw();
-                //                 // ShowNotification(data.message,'success');
-                //             }
-                //         },
-                //         error: function(xhr, status, error) {
-                //             // Handle the error response
-                //             console.error(error);
-                //             toastr.error(error);
-                //         }
-                //     });
-                // });
+                }
+                $(this).closest('.row').remove();
+                if($('.terminals2').length < 2){
+                    $('.removeTerminal2').css('display','none');
+                }
             });
+
+            $('#submitAirportTerminal2').off('submit').on('submit', function(e) {
+                e.preventDefault(); // Prevent default form submission
+
+                var url = $(this).attr('action');
+                var form_data = $(this).serialize();
+
+                $.ajax({
+                    url: url, // Route to handle the form submission
+                    type: 'POST', // Ensure POST method
+                    data: form_data, // Serialize the form data
+                    success: function(response) {
+                        if (response.status === false) {
+                            toastr.error(response.message);
+                        } else {
+                            $("#addAllTerminalModal").modal('hide');
+                            $('#submitAirportTerminal2')[0].reset();
+                            toastr.success(response.message);
+                            allAirportTable.ajax.reload(); // Reload the DataTable
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error(error);
+                        toastr.error(error);
+                    }
+                });
+            });
+
+            $(document).on('click','.deleteAirport',function(){
+                var id = $(this).attr('data-id');
+                var url = $(this).attr('data-url');
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: {id:id},
+                    success: function(response) {
+                        if (response.status == false) {
+                            toastr.error(response.message);
+                        } else {
+                            toastr.success(response.message);
+                            allAirportTable.ajax.reload();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle the error response
+                        console.error(error);
+                        toastr.error(error);
+                    }
+                });
+            })
         })
     </script>
 @endpush

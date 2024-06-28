@@ -37,7 +37,25 @@
         </div>
 
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
+
+            <div class="d-flex justify-content-end" >
+                <div class="form-check form-switch d-flex align-items-center" style="position: absolute;top: 185px;">
+                    <label class="form-check-label fw-medium" for="ahaSwitch" style="color: var(--bs-body-color); margin-right: 55px;">
+                        Edit Airline Handling Airport
+                    </label>
+                    <input class="form-check-input" style="margin-bottom: 7px;" type="checkbox" role="switch" id="ahaSwitch">
+                </div>
+            </div>
+
+            <div id="viewAHA">
+                @include('pages.apps.airport.partials.handling_airlines')
+            </div>
+            <div id="editAHA" style="display: none;">
+                @include('pages.apps.airport.partials.edit_handling_airlines')
+            </div>
+            {{-- 
             @include('pages.apps.airport.partials.handling_airlines')
+            --}}
         </div>
 
         <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
@@ -48,4 +66,22 @@
             @include('pages.apps.airport.partials.all_airports')
         </div>
     </div>
+
+    @push('scripts')
+<script>
+
+    $(document).on('change','#ahaSwitch',function(){
+        if($(this).is(':checked')) {
+            edit_airline_handling_airports();
+            $("#edit_airline_handling_airports").click();
+            $("#viewAHA").css('display','none');
+            $('#editAHA').css('display','block');
+        } else {
+            airline_handling_airports();
+            $("#editAHA").css('display','none');
+            $('#viewAHA').css('display','block');
+        } 
+    })
+</script>
+@endpush
 </x-default-layout>

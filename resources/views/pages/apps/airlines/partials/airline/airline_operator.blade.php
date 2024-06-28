@@ -131,7 +131,7 @@
             ]
         });
 
-         $('#airlineOperatorSearch').on('keyup', function() {
+        $('#airlineOperatorSearch').on('keyup', function() {
             Operatortables.search($('#airlineOperatorSearch').val()).draw();
         });
 
