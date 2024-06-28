@@ -1,6 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <!-- Bootstrap CSS -->
 <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">

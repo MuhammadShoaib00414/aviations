@@ -1,13 +1,24 @@
 @php
-    $allAirports = \App\Models\Airport::where('handling_airport', 1)->get();
+    $allAirports = \App\Models\HRM\Airport::where('handling_airport', 1)->get();
 @endphp
 @php
-    use Illuminate\Support\Facades\DB;
-    $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
-    $reported_to_airport = DB::table('airport_employee')
-        ->where('employee_id', $report_user->id)
-        ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-    $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
+    // use Illuminate\Support\Facades\DB;
+    // $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
+    // $reported_to_airport = DB::table('airport_employee')
+    //     ->where('employee_id', $report_user->id)
+    //     ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+    // $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
+    $reported_airport  = [];
+    if(!empty($userDetail->report_id))
+    {
+        $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
+
+        $reported_to_airport = DB::table('airport_employee')
+            ->where('employee_id', $report_user->id)
+            ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+        $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
+
+    }
 @endphp
 <div class="card">
     <div class="card-header pb-2">
@@ -108,12 +119,14 @@
                             {{ $report_user->email ?? '' }}</h5>
 
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            @if($reported_airport)
                             @forelse ($reported_airport as $row)
                                 <span class="badge badge-primary text-muted">{{ $row->iata_code }}</span>
 
                             @empty
                                 <span class="badge badge-secondary text-muted">No Airports found</span>
                             @endforelse
+                            @endif
                         </h5>
                     </div>
 

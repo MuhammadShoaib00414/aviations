@@ -30,12 +30,12 @@ border: 0px !important
 }
 </style>
 @php
-    use Illuminate\Support\Facades\DB;
-    $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
-    $reported_to_airport = DB::table('airport_employee')
-        ->where('employee_id', $report_user->id)
-        ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-    $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
+    // use Illuminate\Support\Facades\DB;
+    // $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
+    // $reported_to_airport = DB::table('airport_employee')
+    //     ->where('employee_id', $report_user->id)
+    //     ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+    // $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
 @endphp
 <!-- Bootstrap CSS -->
 {{-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"> --}}
@@ -53,7 +53,7 @@ border: 0px !important
 
 <div class="card-body">
     <div class="d-flex flex-wrap flex-sm-nowrap">
-        {{ Form::model($userDetail, ['route' => ['update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
+        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
         <div class="row">
 
@@ -234,7 +234,7 @@ border: 0px !important
                 {{-- <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            
+
                         </div>
                         <label class="text-nowrap text-dark" for="phone">{{ __('Phone') }}</label>
                         <input class="input rounded h-25px" name="phone" type="text" id="phone"
@@ -246,7 +246,7 @@ border: 0px !important
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            
+
                         </div>
                         <label class="text-nowrap text-dark"
                             for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
@@ -258,7 +258,7 @@ border: 0px !important
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            
+
                         </div>
                         <label class="text-nowrap text-dark"
                             for="mobile_company">{{ __('Mobile (Company)') }}</label>
@@ -329,7 +329,7 @@ border: 0px !important
                                             {{ $userDetail->branche_id === $branche->id ? 'selected' : '' }}>
                                             {{ $branche->name }}</option>
                                     @endforeach
-        
+
                                 </select> --}}
                             </div>
                         </div>
@@ -429,7 +429,7 @@ border: 0px !important
                                             {{ $userDetail->company_id == $company->id ? 'selected' : '' }}>
                                             {{ $company->name }}</option>
                                     @endforeach
-    
+
                                 </select>
                                 {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input rounded h-25px airports_id', 'required' => 'required', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id', 'required' => 'required']) }} --}}
                             </div>
@@ -672,7 +672,7 @@ border: 0px !important
     // function getDepartment(bid) {
 
     //     $.ajax({
-    //         url: '{{ route('monthly.getdepartment') }}',
+    //         url: '{{ route('hr.monthly.getdepartment') }}',
     //         type: 'POST',
     //         data: {
     //             "branch_id": bid,
@@ -711,7 +711,7 @@ border: 0px !important
     function getDesignation(did) {
 
         $.ajax({
-            url: '{{ route('employee.json') }}',
+            url: '{{ route('hr.employee.json') }}',
             type: 'POST',
             data: {
                 "department_id": did,

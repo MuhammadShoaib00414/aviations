@@ -4,7 +4,7 @@
         <h5 class="mb-0">{{ __('Not Available') }}</h5>
     </div> --}}
 
-    {{ Form::model($userDetail, ['route' => ['update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
     @csrf
 
     {{-- <div class="row">

@@ -50,16 +50,20 @@
             }
         </style>
         <?php
-            use Illuminate\Support\Facades\DB;
+
+            // use Illuminate\Support\Facades\DB;
             // $profile = asset(Storage::url('uploads/avatar/'));
             // $airport = \App\Models\Airport::where('id', $userDetail->user->airport_id)->first();
-            // dd($userDetail->report_id);
-            $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
+            // if(!empty($userDetail->report_id))
+            // {
+            //     $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
 
-            $reported_to_airport = DB::table('airport_employee')
-                ->where('employee_id', $report_user->id)
-                ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-            $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
+            //     $reported_to_airport = DB::table('airport_employee')
+            //         ->where('employee_id', $report_user->id)
+            //         ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+            //     $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
+
+            // }
       ?>
         <div class="row">
             <div class="col-xl-12">
@@ -179,7 +183,7 @@
                             </div>
                         </div>
                         <div class="tab-pane fade" id="assets">
-                            @include('user.profile.assets')
+                            @include('pages.apps.hr-module.staff-list.profile.assets')
                         </div>
                         <div class="tab-pane fade" id="useradd-2">
                             {{-- <div class="card-header">

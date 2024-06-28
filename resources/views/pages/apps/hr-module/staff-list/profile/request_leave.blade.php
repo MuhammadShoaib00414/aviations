@@ -15,12 +15,12 @@
             </div>
             <div class="col">
                 <div class="d-flex justify-content-end">
-                    <a href="{{ route('employee.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
+                    <a href="{{ route('hr.employee.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-original-title="{{ __('Export') }}" class="btn btn-sm btn-primary">
                         <i class="ti ti-file-export"></i> Export Report
                     </a>
     
-                    <a href="#" data-url="{{ route('employee.file.import') }}" data-ajax-popup="true"
+                    <a href="#" data-url="{{ route('hr.employee.file.import') }}" data-ajax-popup="true"
                         data-title="{{ __('Import  Employee CSV File') }}" data-bs-toggle="tooltip" title=""
                         class="btn btn-sm btn-primary ms-2" data-bs-original-title="{{ __('Import') }}">
                         <i class="ti ti-file"></i> Import Report

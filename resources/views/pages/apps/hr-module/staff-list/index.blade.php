@@ -1,11 +1,5 @@
 <x-default-layout>
-
-
-    <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/style.css') }}">
-
-    <style>
-
-    </style>
+   <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @php
     // $profile = asset(Storage::url('uploads/avatar/'));
     $profile = \App\Models\Utility::get_file('uploads/avatar/');
