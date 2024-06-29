@@ -2,39 +2,53 @@
 
 use Carbon\Carbon;
 use Illuminate\Support\Str;
-use App\Http\Controllers\Admin\FlightWatchController;
-use App\Http\Controllers\AircraftController;
-use App\Http\Controllers\FlightNumberController;
-use App\Http\Controllers\AircraftTypeController;
-use App\Http\Controllers\MasterAircraftTypeController;
-use App\Http\Controllers\AirlineController;
-use App\Http\Controllers\AirportController;
-use App\Http\Controllers\Apps\PermissionManagementController;
-use App\Http\Controllers\Apps\RoleManagementController;
-use App\Http\Controllers\Apps\UserManagementController;
-use App\Http\Controllers\Auth\SocialiteController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\LibraryController;
-use App\Http\Controllers\StaffLocationController;
-use App\Http\Controllers\FlightCommController;
-use App\Http\Controllers\ServiceController;
-use Illuminate\Support\Facades\Artisan;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EmailNotificationGroupController;
-use App\Http\Controllers\Admin\TurnAroundController;
-use App\Http\Controllers\DelayCodeController;
-use App\Http\Controllers\AdminDelayCodeController;
-use App\Http\Controllers\SlaController;
-use App\Http\Controllers\GeneralController;
-use App\Http\Controllers\Occ\FlightScheduleController;
-use App\Http\Controllers\AirlineLibraryController;
-use App\Http\Controllers\FlightController;
 use App\Models\Admin\Flight;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
 use App\Models\FlightSequence;
 use App\Models\Admin\FlightNumber;
-use App\Models\Admin\Airline;
 use App\Models\Admin\FlightSequences;
-use App\Models\Admin\Airport;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SlaController;
+use Illuminate\Support\Facades\Artisan;
+use App\Http\Controllers\FlightController;
+use App\Http\Controllers\AirlineController;
+use App\Http\Controllers\AirportController;
+use App\Http\Controllers\GeneralController;
+use App\Http\Controllers\LibraryController;
+use App\Http\Controllers\ServiceController;
+use App\Http\Controllers\AircraftController;
+use App\Http\Controllers\HRM\UserController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DelayCodeController;
+use App\Http\Controllers\HRM\StaffController;
+use App\Http\Controllers\FlightCommController;
+use App\Http\Controllers\HRM\ReportController;
+use App\Http\Controllers\HRM\CompanyController;
+use App\Http\Controllers\AircraftTypeController;
+use App\Http\Controllers\FlightNumberController;
+use App\Http\Controllers\HRM\DocumentController;
+use App\Http\Controllers\HRM\EmployeeController;
+use App\Http\Controllers\HRM\LocationController;
+use App\Http\Controllers\StaffLocationController;
+use App\Http\Controllers\AdminDelayCodeController;
+use App\Http\Controllers\AirlineLibraryController;
+use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\HRM\DepartmentController;
+use App\Http\Controllers\HRM\WorkinghourConroller;
+use App\Http\Controllers\HRM\DesignationController;
+use App\Http\Controllers\Admin\TurnAroundController;
+use App\Http\Controllers\HRM\AssetController;
+
+use App\Http\Controllers\Admin\FlightWatchController;
+use App\Http\Controllers\MasterAircraftTypeController;
+use App\Http\Controllers\Occ\FlightScheduleController;
+use App\Http\Controllers\Apps\RoleManagementController;
+use App\Http\Controllers\Apps\UserManagementController;
+use App\Http\Controllers\EmailNotificationGroupController;
+use App\Http\Controllers\Apps\PermissionManagementController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -108,13 +122,42 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Flight-Number
     Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
     Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
+    Route::name('hr.')->group(function () {
+        Route::resource('/hr/staff', StaffController::class);
+        Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
+        Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
+        Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
+        Route::get('/hr/import/employee/file', [StaffController::class, 'importFile'])->name('employee.file.import');
+        Route::post('import/employee', [StaffController::class, 'import'])->name('employee.import');
+        Route::get('export/employee', [StaffController::class, 'export'])->name('employee.export');
+
+
+
+        Route::resource('/hr/location', LocationController::class);
+        Route::resource('/hr/companies', CompanyController::class);
+
+        Route::resource('/hr/department', DepartmentController::class);
+        Route::resource('/hr/designation', DesignationController::class);
+        Route::resource('/hr/document', DocumentController::class);
+        Route::resource('/hr/leavetype', DocumentController::class);
+
+
+        Route::resource('/hr/working-hours', WorkinghourConroller::class);
+
+        Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
+        Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
+        Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
+        Route::post('/hr/employee/json', [EmployeeController::class, 'json'])->name('employee.json');
+        Route::resource('/hr/account-assets', AssetController::class);
+        Route::post('/hr/change-password', [UserController::class, 'updatePassword'])->name('update.password');
+        Route::post('/hr/employee/getdepartment', [EmployeeController::class, 'getdepartment'])->name('employee.getdepartment');
+
+    });
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
-        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline'); 
-        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports'); 
-        Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport'); 
-        Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
+       // Route::resource('/admin/staff', StaffController::class);
+       // Route::get('/admin/json', [StaffController::class, 'json'])->name('json');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
@@ -127,9 +170,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
-        
-        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports'); 
-        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit'); 
+
+        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
+        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
@@ -281,6 +324,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+
+
+
+
+
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });

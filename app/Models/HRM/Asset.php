@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models\HRM;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Asset extends Model
+{
+    protected $table = 'hrm_assets';
+
+    protected $fillable = [
+        'name',
+        'employee_id',
+        'purchase_date',
+        'supported_date',
+        'amount',
+        'description',
+        'created_by',
+        'asset_id',
+        'category',
+        'location',
+        'warranty',
+        'vendor',
+    ];
+
+    public function users($users)
+    {
+        $userArr = explode(',', $users);
+        $emp = Employee::whereIn('id', $userArr);
+        $employees = $emp->get()->pluck('id');
+        $users  = [];
+        foreach($employees as $user)
+        {
+            $emp=Employee::find($user);
+            $users[] = User::where('id',$emp->user_id)->first();
+        }
+
+        return $users;
+    }
+}
