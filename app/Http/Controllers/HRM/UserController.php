@@ -265,6 +265,7 @@ class UserController extends Controller
                 'last_name' => 'required',
                 'name' => 'required',
                 'dob' => 'required',
+                'gender' => 'required',
                 'company_doj' => 'required',
                 // 'email' => 'required|unique:users',
                 // 'password' => 'required',

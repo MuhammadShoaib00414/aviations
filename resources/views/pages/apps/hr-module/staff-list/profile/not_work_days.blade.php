@@ -1,4 +1,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://example.com/fontawesome/v6.5.2/js/fontawesome.js" data-auto-replace-svg="nest"></script>
+<script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
+<script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
 
     {{-- <div class="card-header">
         <h5 class="mb-0">{{ __('Not Available') }}</h5>
@@ -113,10 +116,10 @@
                 <div class="col-lg-4 col-sm-12">
                     @if ($availability->time_index == 0)
                         <button type="button" class="btn btn-sm btn-primary add-time-range"><i
-                                class="ti ti-plus"></i></button>
+                                class="fa fa-plus"></i></button>
                     @else
                         <button type="button" class="btn btn-sm btn-danger remove-time-range"><i
-                                class="ti ti-trash"></i></button>
+                                class="fa fa-trash"></i></button>
                     @endif
                 </div>
             </div>
@@ -171,7 +174,7 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12">
-                            <button type="button" class="btn btn-sm btn-danger remove-time-range"><i class="ti ti-trash text-white"></i></button>
+                            <button type="button" class="btn btn-sm btn-danger remove-time-range"><i class="fa fa-trash text-white"></i></button>
                         </div>
                     </div>
                 `;

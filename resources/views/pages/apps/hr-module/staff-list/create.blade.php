@@ -349,14 +349,14 @@
                                     <div class="form-group col-md-6">
                                         {{ Form::label('branch_id', __('Select Location'), ['class' => 'form-label']) }}
                                         <div class="form-icon-user">
-                                            {{ Form::select('branch_id', $branches, null, ['class' => 'select2 form-control branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
+                                            {{ Form::select('branch_id', $branches, null, ['class' => 'form-control branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
                                         </div>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         {{ Form::label('department_id', __('Select Department*'), ['class' => 'form-label']) }}
                                         <div class="form-icon-user">
-                                            {{ Form::select('department_id', $departments, null, ['class' => 'select2 form-control department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                            {{ Form::select('department_id', $departments, null, ['class' => 'form-control department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
                                         </div>
                                     </div>
 
@@ -366,7 +366,7 @@
                                         {{ Form::label('designation_id', __('Select Position'), ['class' => 'form-label']) }}
 
                                         <div class="form-icon-user designation_div">
-                                            {{ Form::select('designation_id', $designations, null, ['class' => 'select2 form-control', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                            {{ Form::select('designation_id', $designations, null, ['class' => 'form-control', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
                                         </div>
                                     </div>
 
@@ -388,7 +388,7 @@
                                         {{ Form::label('airports_id', __('Reports To'), ['class' => 'form-label']) }}
 
                                         <div class="form-icon-user">
-                                            <select name="report_id" id="report_id" class="form-control select2">
+                                            <select name="report_id" id="report_id" class="form-control">
                                                 @foreach ($users as $user)
                                                     <option value="{{ $user->id }}">
                                                         {{ $user->name ?? '' }} - {{ $user->designation->name ?? '' }} -
@@ -1231,7 +1231,7 @@
                 var emp_selct = ` <select class="form-control designation_id" name="designation_id" id="choices-multiple"
                                    placeholder="Select Position" >
                                      </select>`;
-                var emp_selct = `<select class="select2 form-control designation_id" name="designation_id"
+                var emp_selct = `<select class="form-control designation_id" name="designation_id"
                                         placeholder="Select Position">
                                         </select>`;
                 $('.designation_div').html(emp_selct);

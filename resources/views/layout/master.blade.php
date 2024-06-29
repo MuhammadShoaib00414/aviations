@@ -9,8 +9,7 @@
     <meta name="keywords" content=""/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <script> var baseUrl = "{{url('/')}}"; </script>
-    {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
-    {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     {!! includeFavicon() !!}
     {!! includeFonts() !!}
     @foreach(getGlobalAssets('css') as $path)
@@ -40,6 +39,7 @@
 @stack('scripts')
 <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
 <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script>
     document.addEventListener('livewire:load', () => {
         Livewire.on('success', (message) => {
@@ -66,8 +66,16 @@
             });
         });
     });
-    jQuery(document).ready(function() {
-        jQuery('.select2').select2();
+    // jQuery(document).ready(function() {
+    //     jQuery('.select2').select2();
+    // });
+
+    $(document).ready(function() {
+        $('.select2').select2();
+        $('#designation_id').select2();
+        $('#report_id').select2();
+        $('#department_id').select2();
+        $('#branch_id').select2();
     });
 
     jQuery(document).ready(function() {
