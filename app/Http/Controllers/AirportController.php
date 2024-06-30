@@ -6,6 +6,7 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
 use App\Models\AirportTerminal;
+use App\Models\TimeZone;
 use App\Models\Admin\Airline;
 use Validator,DB,Auth;
 
@@ -16,7 +17,35 @@ use function Laravel\Prompts\select;
 class AirportController extends Controller
 {
     public function index(Request $request) {
+        // $countries = \App\Models\Admin\Country::all();
+        // foreach ($countries as $key => $country) {
+        //     $temp_timezones = DB::table('temp_timezone')
+        //             ->where('country_code', $country->iso_code)
+        //             ->get();
+        //     if (isset($temp_timezones) && count($temp_timezones) > 0) {
+        //         foreach ($temp_timezones as $key => $temp_timezone) {
+        //             TimeZone::create([
+        //                 'country_id'    =>  $country->id,
+        //                 'timezone'      =>  $temp_timezone->timezone,
+        //                 'gmt_offset'    =>  $temp_timezone->gmt_offset,
+        //                 'dst_offset'    =>  $temp_timezone->dst_offset,
+        //                 'raw_offset'    =>  $temp_timezone->raw_offset
+        //             ]);
+        //         }
+        //     }
+        // }
 
+        // $airports = Airport::all();
+        // foreach ($airports as $key => $airport) {
+        //     $tz = TimeZone::where('timezone',$airport->tz_database_time_zone)->first();
+        //     if (!empty($tz)) {
+        //         $airport->update([
+        //             'timezone_id'   =>  $tz->id,
+        //         ]);
+        //     }
+        // }
+
+        // die();
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
@@ -183,42 +212,272 @@ class AirportController extends Controller
     public function all_airports(Request $request)
     {
         if ($request->ajax()) {
-            $instance = Airport::query()->with('airportTerminals')->orderBy('name', 'ASC');
+            $columns = [
+                0 => 'id', // Assuming the primary key is 'id'
+                1 => 'name',
+                2 => 'iata_code',
+                3 => 'icao_code',
+                4 => 'local_code',
+                5 => 'elevation_ft',
+                6 => 'city',
+                7 => 'country', // Assuming you have a relation for country
+                8 => 'timezone',
+            ];
+
+            $instance = Airport::query();
+
+            // Apply search filter if any
+            if ($search = $request->input('search.value')) {
+                $instance->where(function($query) use ($search) {
+                    $query->where('name', 'like', "%{$search}%")
+                          ->orWhere('iata_code', 'like', "%{$search}%")
+                          ->orWhere('icao_code', 'like', "%{$search}%")
+                          ->orWhere('local_code', 'like', "%{$search}%")
+                          ->orWhere('city', 'like', "%{$search}%")
+                          ->orWhereHas('country', function($q) use ($search) {
+                              $q->where('name', 'like', "%{$search}%");
+                          })
+                          ->orWhere('timezone', 'like', "%{$search}%");
+                });
+            }
+
+            // Apply ordering
+            if ($request->has('order')) {
+                $orderColumnIndex = $request->input('order.0.column');
+                $orderDirection = $request->input('order.0.dir');
+                $orderColumn = $columns[$orderColumnIndex];
+
+                $instance->orderBy($orderColumn, $orderDirection);
+            }
 
             return DataTables::of($instance)
-                ->addIndexColumn() 
-                
-                ->editColumn('city', function ($row){
+                ->addIndexColumn()
+                ->editColumn('city', function ($row) {
                     return $row->city ?: '--';
                 })
-                ->editColumn('timezone', function ($row){
+                ->editColumn('timezone', function ($row) {
                     $timezone = "--";
-                    if($row->timezone) {
+                    if ($row->timezone) {
                         $timezone = "UTC " . decimalToTime($row->timezone);
                     }
                     return $timezone;
                 })
-                ->addColumn('country', function ($row){
-                    return $row?->country?->name ?: '--';
-                })
-                ->addColumn('terminals', function($row) {
-                    $airportTerminals = $row->airportTerminals; // Adjust this based on your actual data source
-                    return view('pages.apps.airport.partials.airport_terminsal', compact('airportTerminals'))->render();
+                ->addColumn('country', function ($row) {
+                    return $row->country?->name ?: '--';
                 })
                 ->addColumn('actions', function ($row) {
-                    $actions    =   "";
-                  
-                  
-                    $actions .= '<div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="blueBtn p-2 text-nowrap rounded-start allAirportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                                <button type="button" data-id="'.$row->id.'" class="greenBtn p-2 text-nowrap editAirport">Edit</button>
-                                <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
-                            </div>';
+                    $actions = '<div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start greenBtn p-2 text-nowrap editAirport">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                </div>';
 
                     return $actions;
                 })
-                ->rawColumns(['name','city','timezone','country','terminals','actions'])
+                ->rawColumns(['name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
+        }
+    }
+
+
+    public function editAirportForm($id)
+    {
+        $airport    =   Airport::where('id',$id)->first();
+        $countries  =   \App\Models\Admin\Country::all();
+        $timezones  =   TimeZone::all();
+        $data   =   [
+            'airport'   =>  $airport,
+            'countries' =>  $countries,
+            'timezones' =>  $timezones,
+        ];
+        return view('pages.apps.airport.partials.edit_airport_form',$data);
+    }
+
+    public function updateAirport(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'id'        =>  ['required', 'integer'],
+            'name'      =>  ['required'],
+        ]);
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $airport = Airport::where('id',$request->id)->first();
+            if (!empty($airport)) {
+                $tz_database_time_zone  =   $airport->tz_database_time_zone;
+                $timezone               =   $airport->timezone;
+                if($request->timezone_id != ""){
+                    $tz = TimeZone::where('id',$request->timezone_id)->first();
+                    if (!empty($tz)) {
+                        $tz_database_time_zone  =   $tz->timezone;
+                        $timezone               =   $tz->gmt_offset;
+                    }
+                }
+                $airport->update([
+                    'name'          =>  $request->name,
+                    'iata_code'     =>  $request->iata_code,
+                    'icao_code'     =>  $request->icao_code,
+                    'local_code'    =>  $request->local_code,
+                    'elevation_ft'  =>  $request->elevation_ft,
+                    'country_id'    =>  $request->country_id,
+                    'city'          =>  $request->city,
+                    'longitude'     =>  $request->longitude,
+                    'latitude'      =>  $request->latitude,
+                    'timezone_id'   =>  $request->timezone_id,
+                    'tz_database_time_zone' =>   $tz_database_time_zone,
+                    'timezone'      =>  $timezone,
+                    'handling_airport'=>  $request->handling_airport? 1 :NULL,
+                    'operated'      =>  $request->operated? 1 :NULL,
+                    'flight_watch'  =>  $request->flight_watch? 1 : NULL,
+                    'email_hub'     =>  $request->email_hub? 1 : NULL,
+                    'stop_emails'   =>  $request->stop_emails?1:NULL,
+                ]);
+
+                if (isset($request->old_terminals) && count($request->old_terminals) > 0) {
+                    $old_terminal_ids = [];
+                    foreach ($request->old_terminals as $id => $old_terminal) {
+                        $old_terminal_ids[] =   $id;
+                        if (!empty($old_terminal)) {
+                            AirportTerminal::where('id',$id)->update([
+                                'terminal_name' =>  'T-'.$old_terminal,
+                            ]);
+                        } else {
+                            AirportTerminal::where('id',$id)->delete();
+                        }
+                    }
+                    $existing_at_ids = AirportTerminal::where('airport_id',$request->id)->pluck('id')->toArray();
+                    AirportTerminal::whereIn('id',array_diff($existing_at_ids, $old_terminal_ids))->delete();
+                }
+
+                 if (isset($request->terminals) && count($request->terminals) > 0) {
+                    foreach ($request->terminals as $key => $terminal) {
+                        if (!empty($terminal)) {
+                            AirportTerminal::create([
+                                'airport_id'    =>  $request->id,
+                                'terminal_name' =>  'T-'.$terminal,
+                                'created_by_id' =>  Auth::user()->id??0,
+                            ]);
+                        }
+                    }
+                }
+
+                $msg = "Airport update successfully.";
+                $reply = 1;
+            } else {
+                $msg = "No airport found.";
+            }
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+    }
+
+    public function addAirportForm()
+    {
+        $countries  =   \App\Models\Admin\Country::all();
+        $timezones  =   TimeZone::all();
+        $data   =   [
+            'countries' =>  $countries,
+            'timezones' =>  $timezones,
+        ];
+        return view('pages.apps.airport.partials.add_airport_form',$data);
+    }
+
+    public function saveAirport(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'name'      =>  ['required'],
+        ]);
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            
+            $tz_database_time_zone  =   NULL;
+            $timezone               =   NULL;
+            if($request->timezone_id != ""){
+                $tz = TimeZone::where('id',$request->timezone_id)->first();
+                if (!empty($tz)) {
+                    $tz_database_time_zone  =   $tz->timezone;
+                    $timezone               =   $tz->gmt_offset;
+                }
+            }
+            $l_airport = Airport::select('openflight_id')->orderBy('id','DESC')->first();
+            $airport = Airport::create([
+                'name'          =>  $request->name,
+                'iata_code'     =>  $request->iata_code,
+                'icao_code'     =>  $request->icao_code,
+                'local_code'    =>  $request->local_code,
+                'elevation_ft'  =>  $request->elevation_ft,
+                'country_id'    =>  $request->country_id,
+                'city'          =>  $request->city,
+                'longitude'     =>  $request->longitude,
+                'latitude'      =>  $request->latitude,
+                'timezone_id'   =>  $request->timezone_id,
+                'tz_database_time_zone' =>   $tz_database_time_zone,
+                'timezone'      =>  $timezone,
+                'handling_airport'=>  $request->handling_airport? 1 :NULL,
+                'operated'      =>  $request->operated? 1 :NULL,
+                'flight_watch'  =>  $request->flight_watch? 1 : NULL,
+                'email_hub'     =>  $request->email_hub? 1 : NULL,
+                'stop_emails'   =>  $request->stop_emails?1:NULL,
+                'openflight_id' =>  ($l_airport?->openflight_id + 1),
+            ]);
+            if (!empty($airport)) {
+                if (isset($request->terminals) && count($request->terminals) > 0) {
+                    foreach ($request->terminals as $key => $terminal) {
+                        if (!empty($terminal)) {
+                            AirportTerminal::create([
+                                'airport_id'    =>  $airport->id,
+                                'terminal_name' =>  'T-'.$terminal,
+                                'created_by_id' =>  Auth::user()->id??0,
+                            ]);
+                        }
+                    }
+                }
+
+                $msg = "Airport added successfully.";
+                $reply = 1;
+            } else {
+                $msg = "Airport not added.";
+            }
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -260,6 +519,8 @@ class AirportController extends Controller
             return ajax_form_response($msg, false, 'error_exception');
         }
     }
+
+
 
     public function remove_handling(Request $request)
     {
