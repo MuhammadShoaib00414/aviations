@@ -2372,7 +2372,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function creatorId()
     {
-        dd('sdf');
+
 
         if ($this->type == 'company' || $this->type == 'super admin' || $this->type == 'hr') {
             return $this->id;
