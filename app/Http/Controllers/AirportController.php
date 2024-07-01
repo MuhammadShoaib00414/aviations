@@ -281,8 +281,8 @@ class AirportController extends Controller
     public function all_airports(Request $request)
     {
         if ($request->ajax()) {
-           
-            $instance = Airport::query();
+            // Use eager loading to reduce the number of queries
+            $instance = Airport::with('country')->newQuery();
 
             return DataTables::of($instance)
                 ->addColumn('sel', function ($row) {
@@ -309,14 +309,16 @@ class AirportController extends Controller
                 ->filter(function ($query) use ($request) {
                     if ($request->has('search') && !empty($request->input('search')['value'])) {
                         $search = $request->input('search')['value'];
-                        $query->where('name', 'like', "%{$search}%")
-                              ->orWhere('iata_code', 'like', "%{$search}%")
-                              ->orWhere('icao_code', 'like', "%{$search}%")
-                              ->orWhere('local_code', 'like', "%{$search}%")
-                              ->orWhere('city', 'like', "%{$search}%")
-                              ->orWhere('timezone', 'like', "%{$search}%")
-                              ->orWhereHas('country', function ($q) use ($search) {
-                            $q->where('name', 'like', '%' . $search . '%');
+                        $query->where(function($q) use ($search) {
+                            $q->where('name', 'like', "%{$search}%")
+                            ->orWhere('iata_code', 'like', "%{$search}%")
+                            ->orWhere('icao_code', 'like', "%{$search}%")
+                            ->orWhere('local_code', 'like', "%{$search}%")
+                            ->orWhere('city', 'like', "%{$search}%")
+                            ->orWhere('timezone', 'like', "%{$search}%")
+                            ->orWhereHas('country', function ($q) use ($search) {
+                                $q->where('name', 'like', '%' . $search . '%');
+                            });
                         });
                     }
                 })
@@ -328,9 +330,10 @@ class AirportController extends Controller
 
                     return $actions;
                 })
-                ->rawColumns(['sel','name', 'city', 'timezone', 'country', 'actions'])
+                ->rawColumns(['sel', 'name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
         }
+
     }
 
     public function editAirportForm($id)
