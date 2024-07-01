@@ -12,6 +12,14 @@
         border: 1px solid #ddd !important;
         padding: 8px;
     }
+
+    #kt_table_all_airports_processing {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1050; /* Ensures it is above other elements */
+    }
 </style>
 @endpush
 
@@ -38,10 +46,7 @@
 <div class="row mt-2">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
+            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
             <input type="text" data-kt-docs-table-filter="search" id="allAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
         </div>
     </div>
@@ -159,8 +164,7 @@
 @push('scripts')
     <script>
         
-        var serverSideProcessing = true;
-        var allAirportTable; // Global variable to hold DataTable instance
+        var allAirportTable;
 
         function initializeAllAirportDataTable() {
             if ($.fn.DataTable.isDataTable('#kt_table_all_airports')) {
@@ -169,17 +173,18 @@
 
             allAirportTable = $('#kt_table_all_airports').DataTable({
                 processing: true,
-                serverSide: serverSideProcessing,
+                serverSide: true,
                 searching: true,
                 enableExport: true,
-                paging: true, // Enable pagination
-                pageLength: 500, // Default page length
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]], // Include "All" for displaying all records
+                paging: true,
+                pageLength: 500, 
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                dom: '<"top"l>rt<"bottom"ip><"clear">',
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airport.all_airports') }}",
                 },
-                order: [[2, 'asc']], // Default order by the 'name' column
+                order: [[2, 'asc']],
                 columns: [
                     { data: 'sel',class:'w-12', searchable: false, sortable: false },
                     {
@@ -222,23 +227,12 @@
                         searchable: false,
                         sortable: false
                     },
-                ],
-                // Callback to handle processing after DataTable initialization
-                initComplete: function () {
-                    // Event listener for changing page length
-                    $('#kt_table_all_airports').on('length.dt', function (e, settings, len) {
-                        // If "All" option is selected, load all records
-                        if (len === "All") {
-                            allAirportTable.page.len(allAirportTable.rows().count()).draw();
-                            allAirportTable.search('').draw();
-                        }
-                    });
-                }
+                ]
             });
         }
 
         $(document).ready(function(){
-            $('#allAirportSearch').on('focusout', function() {
+            $('#allAirportSearch').on('keyup', function() {
                 allAirportTable.search($('#allAirportSearch').val()).draw();
             });
 
@@ -247,26 +241,6 @@
                 initializeAllAirportDataTable();
             });
 
-
-            $(document).on('click', '.listingApply, .listingReset', function(e) {
-                const btn = $(e.currentTarget);
-                const listing = $('[name="listing"]');
-                
-                if (btn.hasClass('listingApply')) {
-                    if (listing.val() == 'Paginated') {
-                        serverSideProcessing = true;
-                    } else {
-                        serverSideProcessing = false;
-                    }
-                    initializeAllAirportDataTable();
-                }
-                
-                if (btn.hasClass('listingReset')) {
-                    serverSideProcessing = true;
-                    initializeAllAirportDataTable();
-                    listing.eq(1).prop('selected', true);
-                }
-            });
 
             $.ajaxSetup({
                 headers: {

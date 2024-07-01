@@ -25,6 +25,7 @@ Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTi
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
+Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
 Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
 Route::post('/flight-watch/add_aircraft_type', [FlightWatchController::class, 'add_aircraft_type'])->name('add_aircraft_type');

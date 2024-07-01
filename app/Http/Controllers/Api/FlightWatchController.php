@@ -812,6 +812,36 @@ class FlightWatchController extends Controller
             ));
     }
 
+    public function flightDetail(Request $request)
+    {
+        $id                 = $request->get('flight_id');
+        $flightSchedules    = Flight::with(
+                            'catering', 'zone_seating', 'chat_ssr', 'sector_ldm',
+                            'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
+                            'departureAirport:id,country_id,name,city,icao_code,iata_code',
+                            'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
+                            'aircraft:id,name,aircraft_type_id,config_a,config_c,config_w,config_y',
+                            'aircraft.aircraftType:id,icao,iata_name,airline_id',
+                            'departureAirport.country:id,name', 'arrivalAirport.country:id,name',
+                            'aircraftType:id,icao,iata_name,airline_id'
+                            )
+                            ->where('id', $id)
+                            ->first([
+                                'id','id AS flight_id', 'aircraft_id','aircraft_type_id', 'airline_id', 'flight_datetime', 'departure_airport_id','flight_number_id','master_id', 'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time',
+                                'flight_info','flight_day','std','pta','etd','atd','abn','sta','pta','eta','tdn','ata',
+                                'pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_mvt_total',
+                                'pax_mvt_inf','pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual',
+                                'pax_ch_actual','cmp_total_wt','cmp_1_wt','cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt',
+                                'baggage','baggage_pcs','cargo','cargo_pcs','mail','mail_pcs', 'eic_pcs','transit_pcs','transit','eic','fuel','capacity_f',
+                                'capacity_w','capacity_y','capacity_c','crew','deadhead_crew','cargo_in_cabin','call_sign','gate','pos','etot'
+                                ,'ptd','ctot','tobt','eibt','tsat','flight_special','flight_booking_status','flight_schedule_info','flight_docs_check',
+                                'flight_ramp','flight_other','ckin_desk_used','ckin_desk_no','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked','pax_inf_booked','note_1','note_2',
+                                'capacity_s','capacity_m','capacity_j'
+                            ]);
+
+        $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+        return $flight_details;
+    }
 
     public function getMvt(Request $request)
     {
