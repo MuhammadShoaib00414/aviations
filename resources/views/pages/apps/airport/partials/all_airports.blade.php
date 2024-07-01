@@ -1,7 +1,7 @@
 @push('styles')
 <style>
-    .w-15 {
-        width:15px !important;
+    .w-12 {
+        width:12px !important;
     }
 
     .w-183px {
@@ -14,11 +14,25 @@
     }
 </style>
 @endpush
+
+
+
 <div class="add-button  col-11  col-lg-2  text-md-start mt-4">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airport
     </button>
+</div>
+<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
+    <div class="width100 d-flex ">
+        <div class="col-sm-1 w-125px ps-1 d-flex">
+            <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox" flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
+            <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="aaSelectAllCheckbox">Select All</label>
+        </div>
+        <div class="col-sm-4 ps-1 mt-4">
+            <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox" action-from="Live">Delete selected airports</button>
+        </div>
+    </div>
 </div>
 
 <div class="row mt-2">
@@ -98,7 +112,8 @@
     <table class="table mt-4 align-middle tableStandard" id="kt_table_all_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5" style="width: 15px!important;">No.</th>
+                <th class="text-nowrap px-5 w-12">Sel</th>
+                <th class="text-nowrap px-5 w-12">No</th>
                 <th class="text-nowrap px-5">Name</th>
                 <th class="text-nowrap px-5">IATA</th>
                 <th class="text-nowrap px-5">ICAO</th>
@@ -145,31 +160,33 @@
     <script>
         
         var serverSideProcessing = true;
-        function initializeAllAirportDataTable(){
-            console.log(serverSideProcessing);
+        var allAirportTable; // Global variable to hold DataTable instance
+
+        function initializeAllAirportDataTable() {
             if ($.fn.DataTable.isDataTable('#kt_table_all_airports')) {
                 $('#kt_table_all_airports').DataTable().destroy();
             }
+
             allAirportTable = $('#kt_table_all_airports').DataTable({
                 processing: true,
                 serverSide: serverSideProcessing,
                 searching: true,
                 enableExport: true,
-                paging: serverSideProcessing,
-                reportName: "Export All Airports",
-                pageLength: 500,
-                lengthMenu: [10, 25, 50, 100, 500],
+                paging: true, // Enable pagination
+                pageLength: 500, // Default page length
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]], // Include "All" for displaying all records
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airport.all_airports') }}",
                 },
-                order: [[1, 'asc']], // Default order by the 'name' column
+                order: [[2, 'asc']], // Default order by the 'name' column
                 columns: [
+                    { data: 'sel',class:'w-12', searchable: false, sortable: false },
                     {
                         data: 'DT_RowIndex',
                         searchable: false,
-                        sortable: false, // Disable sorting on this column
-                        class: 'fw-bold w-15'
+                        sortable: false,
+                        class: 'fw-bold w-12'
                     },
                     {
                         data: 'name',
@@ -205,15 +222,23 @@
                         searchable: false,
                         sortable: false
                     },
-                ]
+                ],
+                // Callback to handle processing after DataTable initialization
+                initComplete: function () {
+                    // Event listener for changing page length
+                    $('#kt_table_all_airports').on('length.dt', function (e, settings, len) {
+                        // If "All" option is selected, load all records
+                        if (len === "All") {
+                            allAirportTable.page.len(allAirportTable.rows().count()).draw();
+                            allAirportTable.search('').draw();
+                        }
+                    });
+                }
             });
-
         }
 
-
-
         $(document).ready(function(){
-            $('#allAirportSearch').on('keyup', function() {
+            $('#allAirportSearch').on('focusout', function() {
                 allAirportTable.search($('#allAirportSearch').val()).draw();
             });
 
@@ -421,7 +446,55 @@
                         toastr.error(error);
                     }
                 });
-            })
+            });
+
+            $('.aaSelectAllCheckbox').change(function(){
+                $('.aa-select-checkbox').prop('checked', $(this).prop('checked'));
+            });
+
+            $(document).on('change', '.select-checkbox', function() {
+                var flight_for = $(this).attr('flight-for');
+
+                if ($('.aa-select-checkbox:checked').length === $('.aa-select-checkbox').length) {
+                    $(".aaSelectAllCheckbox").prop('checked', true);
+                } else {
+                    $(".aaSelectAllCheckbox").prop('checked', false);
+                }
+            });
+
+            $(document).on('click','.aaDeleteSelectAllCheckbox',function(){
+                var checkedIds = [];
+                $('.aa-select-checkbox:checked').each(function(){
+                    checkedIds.push($(this).val());
+                });
+                if(checkedIds.length > 0) {
+                    if(confirm('Are you sure you want to delete?')){
+                        $.ajax({
+                            url: "{{route('admin.airport.deleteMultipleAirport')}}",
+                            method: 'POST',
+                            data: {
+                                'airport_ids': checkedIds
+                            },
+                            success: function(data) {
+                                if (data.status == false) {
+                                    toastr.error(data.message);
+                                } else {
+                                    toastr.success(data.message);
+                                    $(".aaSelectAllCheckbox").prop('checked', false);
+                                    allAirportTable.ajax.reload();
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to remove flight";
+                                toastr.error("Error", errorMessage, '');
+                            }
+                        });
+                    }
+                } else {
+                    toastr.error("Please checked the checkbox first");
+                }
+            });
         })
     </script>
 @endpush

@@ -118,6 +118,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airport/edit-form/{id}', [AirportController::class, 'editAirportForm'])->name('airport.editAirportForm'); 
         Route::post('/admin/airport/update', [AirportController::class, 'updateAirport'])->name('airport.updateAirport'); 
         Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport'); 
+        Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport'); 
         Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');

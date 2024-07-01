@@ -209,7 +209,7 @@ class AirportController extends Controller
         }
     }
 
-    public function all_airports(Request $request)
+    /*public function all_airports(Request $request)
     {
         if ($request->ajax()) {
             $columns = [
@@ -276,8 +276,62 @@ class AirportController extends Controller
                 ->rawColumns(['name', 'city', 'timezone', 'country', 'actions'])
                 ->make(true);
         }
-    }
+    }*/
 
+    public function all_airports(Request $request)
+    {
+        if ($request->ajax()) {
+           
+            $instance = Airport::query();
+
+            return DataTables::of($instance)
+                ->addColumn('sel', function ($row) {
+                    return '<input type="checkbox" class="aa-select-checkbox" value="' . $row->id . '">';
+                })
+                ->addIndexColumn()
+                ->editColumn('city', function ($row) {
+                    return $row->city ?: '--';
+                })
+                ->editColumn('timezone', function ($row) {
+                    $timezone = "--";
+                    if ($row->timezone) {
+                        $timezone = decimalToTime($row->timezone);
+                        if ($timezone > 0) {
+                            $timezone = '+'.$timezone;
+                        }
+                        $timezone = "UTC " . $timezone;
+                    }
+                    return $timezone;
+                })
+                ->addColumn('country', function ($row) {
+                    return $row->country?->name ?: '--';
+                })
+                ->filter(function ($query) use ($request) {
+                    if ($request->has('search') && !empty($request->input('search')['value'])) {
+                        $search = $request->input('search')['value'];
+                        $query->where('name', 'like', "%{$search}%")
+                              ->orWhere('iata_code', 'like', "%{$search}%")
+                              ->orWhere('icao_code', 'like', "%{$search}%")
+                              ->orWhere('local_code', 'like', "%{$search}%")
+                              ->orWhere('city', 'like', "%{$search}%")
+                              ->orWhere('timezone', 'like', "%{$search}%")
+                              ->orWhereHas('country', function ($q) use ($search) {
+                            $q->where('name', 'like', '%' . $search . '%');
+                        });
+                    }
+                })
+                ->addColumn('actions', function ($row) {
+                    $actions = '<div class="btn-group btn-group-sm" role="group">
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start greenBtn p-2 text-nowrap editAirport">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                </div>';
+
+                    return $actions;
+                })
+                ->rawColumns(['sel','name', 'city', 'timezone', 'country', 'actions'])
+                ->make(true);
+        }
+    }
 
     public function editAirportForm($id)
     {
@@ -520,7 +574,41 @@ class AirportController extends Controller
         }
     }
 
+    public function deleteMultipleAirport(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'airport_ids'        =>  ['required'],
+        ]);
+        
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
 
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            Airport::whereIn('id',$request->airport_ids)->delete();
+            $msg = "Airports deleted successfully.";
+            $reply = 1;
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($data, true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+    }
 
     public function remove_handling(Request $request)
     {
