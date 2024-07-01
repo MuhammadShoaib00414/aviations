@@ -17,6 +17,50 @@
             </div>
         </div>
     </div>
+
+    <!--  Remove Flight Modal Begin -->
+    <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Remove Flight
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-4">
+                    <div class="row">
+                        <input type="hidden" value="" id="addAircraftType_airline_id" name="airline_id">
+
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class=" w-lg-225px">Reason For Removal (optional)</label>
+                            <div class="input-group ms-6">
+                                <textarea cols="50" rows="4" type="text"
+                                    class="input rounded border border-dark fs-8 border-opacity-50" value="" name="removal_reason"
+                                    id="removal_reason" placeholder="Reason for Removal"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer py-1">
+                    <div class=" d-flex">
+                        <button type="submit" id="removeFlightBtnMain"
+                            class="submitButton lh-lg text-center">Remove</button>
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            data-bs-dismiss="modal" aria-label="Close">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--  Remove Flight Modal End -->
     @push('scripts')
     <script>
         function extractFlightID(inputString) {
@@ -42,8 +86,12 @@
             $.contextMenu({
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {
+                    console.log(key,opt.$trigger[0].id);
+                    if(key === "remove"){
+                        let flightid = extractFlightID(opt.$trigger[0].id);
+                        $("#removeFlightModalMain").modal("show");
+                    }
                     if(key === "details"){
-                       let flightid = extractFlightID(opt.$trigger[0].id);
                         flightInfo(flightid);
                     }
                 },
