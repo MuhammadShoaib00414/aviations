@@ -29,7 +29,7 @@
 
     </style>
     @section('title')
-        Create Staff
+        Edit Staff
     @endsection
 
     <div class=" d-flex align-items-start">

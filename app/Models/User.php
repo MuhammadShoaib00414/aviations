@@ -122,4 +122,8 @@ class User extends Authenticatable
 
         return $settings["employee_prefix"] . sprintf("%05d", $number);
     }
+    public function countEmployees()
+    {
+        return Employee::where('created_by', '=', $this->creatorId())->count();
+    }
 }

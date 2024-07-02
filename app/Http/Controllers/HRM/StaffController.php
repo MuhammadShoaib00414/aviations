@@ -4,7 +4,6 @@ namespace App\Http\Controllers\HRM;
 
 use File;
 use App\Models\NOC;
-use App\Models\Plan;
 use App\Models\User;
 use App\Models\HRM\Asset;
 use App\Models\Branch;
@@ -17,6 +16,7 @@ use App\Models\Utility;
 use App\Mail\UserCreate;
 use App\Models\Contract;
 use App\Models\HRM\Document;
+use App\Models\HRM\Plan;
 use App\Models\HRM\Employee;
 use App\Models\HRM\LeaveType;
 use App\Models\HRM\Department;
@@ -70,11 +70,11 @@ class StaffController extends Controller
         // dd('sa');
         if (\Auth::user()->can('Create Employee')) {
             $company_settings = Utility::settings();
-            $documents        = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches         = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments      = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $designations     = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $employees        = User::where('created_by', \Auth::user()->creatorId())->get();
+            $documents        = Document::where('created_by', \Auth::user()->id)->get();
+            $branches         = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments      = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $designations     = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $employees        = User::where('created_by', \Auth::user()->id)->get();
             $employeesId      = \Auth::user()->employeeIdFormat($this->employeeNumber());
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
 
@@ -92,6 +92,7 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
+
         if (\Auth::user()->can('Create Employee')) {
             $validator = \Validator::make(
                 $request->all(),
@@ -120,9 +121,11 @@ class StaffController extends Controller
                 return redirect()->back()->withInput()->with('error', $messages->first());
             }
 
-            $objUser        = User::find(\Auth::user()->creatorId());
+            $objUser        = User::find(\Auth::user()->id);
+
             $total_employee = $objUser->countEmployees();
-            $plan           = Plan::find($objUser->plan);
+            $plan           = 1;
+            // dd($plan);
             $date = date("Y-m-d H:i:s");
             $default_language = DB::table('settings')->select('value')->where('name', 'default_language')->where('created_by', \Auth::user()->creatorId())->first();
 
@@ -157,7 +160,7 @@ class StaffController extends Controller
                     }
                 }
             }
-            if ($total_employee < $plan->max_employees || $plan->max_employees == -1) {
+            // if ($total_employee < $plan->max_employees || $plan->max_employees == -1) {
                 $user = User::create(
                     [
                         'name' => $request['name'],
@@ -167,7 +170,7 @@ class StaffController extends Controller
                         'password' => Hash::make($request['password']),
                         'type' => 'employee',
                         'lang' => !empty($default_language) ? $default_language->value : 'en',
-                        'created_by' => \Auth::user()->creatorId(),
+                        'created_by' => \Auth::user()->id,
                         'email_verified_at' => $date,
                         'max_hours' => $request['max_hours'],
                         'min_hours' => $request['min_hours'],
@@ -176,9 +179,9 @@ class StaffController extends Controller
                 );
                 $user->save();
                 $user->assignRole('Employee');
-            } else {
-                return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
-            }
+            // } else {
+            //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
+            // }
 
 
             if (!empty($request->document) && !is_null($request->document)) {
@@ -186,7 +189,7 @@ class StaffController extends Controller
             } else {
                 $document_implode = null;
             }
-
+// dd($this->employeeNumber());
             $request['contractor'] = $request['contractor'] == 'yes' ? 1 : 0;
             $employee = Employee::create(
                 [
@@ -252,7 +255,7 @@ class StaffController extends Controller
                 foreach ($request->document as $key => $document) {
 
                     $image_size = $request->file('document')[$key]->getSize();
-                    $result = Utility::updateStorageLimit(\Auth::user()->creatorId(), $image_size);
+                    $result = Utility::updateStorageLimit(\Auth::user()->id, $image_size);
 
                     if ($result == 1) {
                         $filenameWithExt = $request->file('document')[$key]->getClientOriginalName();
@@ -295,7 +298,7 @@ class StaffController extends Controller
                     'department_id' => !empty($department->name) ? $department->name : '',
                     'designation_id' => !empty($designation->name) ? $designation->name : '',
                 ];
-                $resp = \App\Models\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
+                $resp = \App\Models\HRM\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
 
                 return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             }

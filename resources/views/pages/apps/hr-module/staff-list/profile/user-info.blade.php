@@ -124,7 +124,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::text('dob', null, ['class' => 'input rounded h-25px d_week current_date', 'autocomplete' => 'off']) }}
+                                {{ Form::text('dob', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
                         </div>
                     </div>
@@ -137,7 +137,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::text('company_doj', null, ['class' => 'input rounded h-25px d_week current_date', 'autocomplete' => 'off']) }}
+                                {{ Form::text('company_doj', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
                         </div>
                     </div>
@@ -299,7 +299,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                <select name="report_id" id="report_id" class="input rounded h-25px select2">
+                                <select name="report_id" id="report_id" class="input rounded h-25px">
                                     @foreach ($users as $user)
                                         <option value="{{ $user->id }}">
                                             {{ $user->name }} - {{ $user->designation->name ?? ' ' }} -
@@ -321,7 +321,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('branch_id', $branches, null, ['class' => 'select2 input rounded h-25px branch_id', 'required' => 'required', 'placeholder' => 'Select Location', 'id' => 'branch_id', 'required' => 'required']) }}
+                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id', 'required' => 'required', 'placeholder' => 'Select Location', 'id' => 'branch_id', 'required' => 'required']) }}
 
                                 {{-- <select name="branch_id" id="branch_id" class="input rounded h-25px">
                                     @foreach ($branches as $branche)
@@ -344,7 +344,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('department_id', $departments, null, ['class' => 'select2 input rounded h-25px department_id', 'required' => 'required', 'placeholder' => 'Select Department', 'id' => 'department_id', 'required' => 'required']) }}
+                                {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id', 'required' => 'required', 'placeholder' => 'Select Department', 'id' => 'department_id', 'required' => 'required']) }}
                             </div>
                         </div>
                     </div>
@@ -353,14 +353,28 @@ border: 0px !important
                     <div class="row w-100">
                         <div class="col-5 pe-0">
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
+                            <span
+                                class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
-                            <div class="form-icon-user designation_div h-25px ">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'select2 input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation', 'required' => 'required']) }}
+                            <div class="form-icon-user">
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id', 'required' => 'required', 'placeholder' => 'Select Department', 'id' => 'designation_id', 'required' => 'required']) }}
                             </div>
                         </div>
                     </div>
                 </div>
+                {{-- <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row w-100">
+                        <div class="col-5 pe-0">
+                            {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
+                        </div>
+                        <div class="col-7 px-0">
+                            <div class="form-icon-user designation_div h-25px ">
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation', 'required' => 'required']) }}
+                            </div>
+                        </div>
+                    </div>
+                </div> --}}
                 {{-- <div class="form-group col-md-6">
                     {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'text-dark']) }}
                     <div class="form-icon-user">
@@ -526,7 +540,7 @@ border: 0px !important
 
 </div>
 <!-- jQuery -->
-{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> --}}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
     $(document).ready(function() {
@@ -723,7 +737,7 @@ border: 0px !important
                 var emp_selct = ` <select class="input rounded h-25px designation_id" name="designation_id" id="choices-multiple"
                                    placeholder="Select Position" >
                                      </select>`;
-                var emp_selct = `<select class="select2 input rounded h-25px designation_id" name="designation_id"
+                var emp_selct = `<select class="input rounded h-25px designation_id" name="designation_id"
                                         placeholder="Select Position">
                                         </select>`;
                 $('.designation_div').html(emp_selct);
