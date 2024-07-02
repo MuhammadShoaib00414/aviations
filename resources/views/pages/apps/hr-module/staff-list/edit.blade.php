@@ -67,7 +67,8 @@
       ?>
         <div class="row">
             <div class="col-xl-12">
-
+                {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
+                @csrf
                 @include('pages.apps.hr-module.staff-list.profile.employee-header')
                 <div class="card">
                     <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">

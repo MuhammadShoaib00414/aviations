@@ -39,7 +39,7 @@
                                 class="text-white rounded-start ps-2 pe-1"
                                 data-bs-original-title="{{ __('Edit') }}">
                                 <img id="blah" width="35"
-                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? $profile . $employee->user->avatar : $profile . 'avatar.png' }}" />
+                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/'.$employee->user->avatar)  : $profile . 'avatar.png' }}" />
                         </span>
                         </a>
                     </td>

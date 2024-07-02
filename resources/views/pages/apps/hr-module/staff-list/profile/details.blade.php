@@ -1,8 +1,8 @@
 {{-- <div class="card-header">
     <h5 class="mb-0">{{ __('Profile Details') }}</h5>
 </div> --}}
-{{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-@csrf
+{{-- {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+@csrf --}}
 <div class="card-body">
     <div class="row">
         <div class="col-lg-6 col-sm-6">
