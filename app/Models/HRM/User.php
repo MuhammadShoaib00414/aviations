@@ -2674,7 +2674,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function airport()
     {
-        return $this->hasOne('App\Models\Airport', 'id', 'airport_id');
+        return $this->hasOne('App\Models\HRM\Airport', 'id', 'airport_id');
     }
 
 

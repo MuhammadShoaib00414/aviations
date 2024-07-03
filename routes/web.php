@@ -74,10 +74,6 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
-
-
-Route::view('/test', 'pages.apps.hr-module.staff-list.staff-list');
-
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
@@ -137,6 +133,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('export/employee', [StaffController::class, 'export'])->name('employee.export');
 
 
+
+        Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
+
+        Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
+
+        Route::post('/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
 
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);
