@@ -12,7 +12,7 @@ use App\Models\Company;
 use App\Models\PaySlip;
 use App\Models\HRM\Service;
 use App\Models\HRM\Setting;
-use App\Models\Utility;
+use App\Models\HRM\Utility;
 use App\Mail\UserCreate;
 use App\Models\Contract;
 use App\Models\HRM\Document;
@@ -311,7 +311,6 @@ class StaffController extends Controller
 
     public function edit($id)
     {
-
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
@@ -321,8 +320,7 @@ class StaffController extends Controller
             $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('created_by', '=', \Auth::user()->id)->get();
-            // dd($assets );
+            $assets =    Asset::where('employee_id', '=', $id)->get();
             $userDetail =  Employee::with('user', 'airports')->find($id);
 
             $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
@@ -341,7 +339,7 @@ class StaffController extends Controller
             })->with('airports')->get();
             $allAirports = Airport::where('handling_airport', 1)->get();
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-            $employeeassets   = Employee::where('created_by', '=', \Auth::user()->id)->get()->pluck('name', 'id');
+            $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
             return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets','users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {

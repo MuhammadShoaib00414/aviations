@@ -62,7 +62,7 @@ border: 0px !important
                 <div class=" col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            <label class="text-nowrap text-dark">{{ __('First Nameee') }}</label><span
+                            <label class="text-nowrap text-dark">{{ __('First Name') }}</label><span
                                 class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
