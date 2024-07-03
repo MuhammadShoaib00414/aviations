@@ -458,13 +458,16 @@ td {
     font-size: 21px !important;
     color: grey !important;
 }
+.tableStandard th a{
+    color: #000000 !important;
+}
 .tableStandard th,
 #tabgeneral th,
 .airlineDetailsTable th {
     font-size: 0.9rem;
     text-align: center !important;
     font-weight: 500 !important;
-    color: black;
+    color: black ;
     width: 61px;
     padding: 0;
     border: 1px solid #ddd !important;
