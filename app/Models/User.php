@@ -126,4 +126,12 @@ class User extends Authenticatable
     {
         return Employee::where('created_by', '=', $this->creatorId())->count();
     }
+    public function airport()
+    {
+        return $this->hasOne('App\Models\HRM\Airport', 'id', 'airport_id');
+    }
+    public function staffAirlineServices()
+    {
+        return $this->hasMany('App\Models\HRM\StaffAirlineSla', 'staff_id');
+    }
 }

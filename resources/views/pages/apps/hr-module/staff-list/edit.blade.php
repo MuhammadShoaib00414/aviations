@@ -183,8 +183,9 @@
                                 <strong>Coming soon page</strong>
                             </div>
                         </div>
+
                         <div class="tab-pane fade" id="assets">
-                            @include('pages.apps.hr-module.staff-list.profile.assets')
+                            @include('pages.apps.hr-module.staff-list.profile.assets',['assets' => $assets])
                         </div>
                         <div class="tab-pane fade" id="useradd-2">
                             {{-- <div class="card-header">

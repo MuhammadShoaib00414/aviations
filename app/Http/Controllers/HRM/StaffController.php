@@ -7,10 +7,10 @@ use App\Models\NOC;
 use App\Models\User;
 use App\Models\HRM\Asset;
 use App\Models\Branch;
-use App\Models\Airline;
+use App\Models\HRM\Airline;
 use App\Models\Company;
 use App\Models\PaySlip;
-use App\Models\Service;
+use App\Models\HRM\Service;
 use App\Models\HRM\Setting;
 use App\Models\Utility;
 use App\Mail\UserCreate;
@@ -25,7 +25,7 @@ use App\Models\LoginDetail;
 use App\Models\Termination;
 use Illuminate\Http\Request;
 use App\Models\JoiningLetter;
-use App\Models\StaffAirlineSla;
+use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
@@ -417,7 +417,7 @@ class StaffController extends Controller
                 ->orderByDesc('picture')->get();
 
             // return view('assets.index', compact('assets'));
-            return view('employee.staff-services', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('pages.apps.hr-module.staff-list.staff-services', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
