@@ -1,27 +1,26 @@
 
 <div class="data-table table-responsive  ">
-
-        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports">
-        <thead>
+    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"  id="kt_table_handling_airports">
+        {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
+        <thead class="text-center">
             <tr>
-                <th>{{ __('No') }}</th>
-                <th>{{ __('Picture') }}</th>
-                <th>{{ __('First Name') }}</th>
-                <th>{{ __('Last Name') }}</th>
-                <th>{{ __('Station') }}</th>
-                <th>{{ __('Company') }}</th>
-                <th>{{ __('Department') }}</th>
-                <th>{{ __('Position') }}</th>
-                <th>{{ __('Staff No') }}</th>
-                <th>{{ __('Email') }}</th>
-                <th>{{ __('Date Of Joining') }}</th>
-                <th>{{ __('Min Hrs') }}</th>
-                <th>{{ __('Max Hrs') }}</th>
-                <th>{{ __('Annual Leave') }}</th>
-                @if (Gate::check('Edit Employee') || Gate::check('Delete Employee'))
-                <th>{{ __('Action') }}</th>
-                @endif
+                <th class="px-5">No</th>
+                <th class="px-5">Picture</th>
+                <th class="px-5" nowrap="nowrap">First Name</th>
+                <th nowrap="nowrap" class="px-5">Last Name</th>
+                <th class="px-5">Station</th>
+                <th class="px-5">Company</th>
+                <th class="px-5">Department</th>
+                <th class="px-5">Position</th>
+                <th nowrap="nowrap" class="px-5">Staff No</th>
+                <th class="px-5">Email</th>
+                <th class="px-5">DOJ</th>
+                <th nowrap="nowrap" class="px-5">Min Hrs</th>
+                <th nowrap="nowrap" class="px-5">Max Hrs</th>
+                <th nowrap="nowrap" class="px-5">Annual Leave</th>
+                <th class="px-5">Actions</th>
             </tr>
+
         </thead>
         <tbody>
             @php
@@ -39,7 +38,7 @@
                                 class="text-white rounded-start ps-2 pe-1"
                                 data-bs-original-title="{{ __('Edit') }}">
                                 <img id="blah" width="35"
-                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? $profile . $employee->user->avatar : $profile . 'avatar.png' }}" />
+                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/'.$employee->user->avatar)  : $profile . 'avatar.png' }}" />
                         </span>
                         </a>
                     </td>

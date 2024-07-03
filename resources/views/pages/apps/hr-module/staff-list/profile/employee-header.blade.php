@@ -12,11 +12,13 @@
     if(!empty($userDetail->report_id))
     {
         $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
+        if($report_user){
+            $reported_to_airport = DB::table('airport_employee')
+                ->where('employee_id', $report_user->id)
+                ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+            $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
 
-        $reported_to_airport = DB::table('airport_employee')
-            ->where('employee_id', $report_user->id)
-            ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-        $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
+        }
 
     }
 @endphp
@@ -29,7 +31,7 @@
                 <div class="me-7 mb-4">
                     <div class="symbol symbol-100px symbol-lg-160px symbol-fixed position-relative">
                         <img id="blah" width="100"
-                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? $profile . $userDetail->user->avatar : $profile . 'avatar.png' }}" />
+                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ?  asset('uploads/avatar/'.$userDetail->user->avatar) : $profile . 'avatar.png' }}" />
                         <div class="form-group">
                             {{-- {{ Form::label('Profile', __('avatar'), ['class' => 'col-form-label']) }} --}}
                             <div class="choose-files p-0 pt-2 ">

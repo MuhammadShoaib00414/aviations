@@ -311,16 +311,17 @@ class StaffController extends Controller
 
     public function edit($id)
     {
+
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $documents    = Document::where('created_by', \Auth::user()->id)->get();
+            $branches     = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments  = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
+            $assets =    Asset::where('created_by', '=', \Auth::user()->id)->get();
             // dd($assets );
             $userDetail =  Employee::with('user', 'airports')->find($id);
 
@@ -340,7 +341,9 @@ class StaffController extends Controller
             })->with('airports')->get();
             $allAirports = Airport::where('handling_airport', 1)->get();
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-            return view('pages.apps.hr-module.staff-list.edit', compact('users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $employeeassets   = Employee::where('created_by', '=', \Auth::user()->id)->get()->pluck('name', 'id');
+
+            return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets','users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

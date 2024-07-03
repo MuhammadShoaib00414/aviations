@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\EmployeeNotAvailability;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller
 {
@@ -252,7 +253,6 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-
         $employee = Employee::where('email',$request->email)->first();
         $id = $employee['id'];
         $userDetail = \Auth::user();
@@ -282,7 +282,7 @@ class UserController extends Controller
             $dir = 'uploads/avatar';
 
             // Get the current avatar path
-            $oldImagePath = public_path('storage/'.$dir . '/' . $employeeUser->avatar);
+            $oldImagePath = public_path($dir . '/' . $employeeUser->avatar);
 
             // Delete old file if it exists
             if (File::exists($oldImagePath)) {
@@ -290,12 +290,21 @@ class UserController extends Controller
             }
 
             // Upload the new file
-            $filenameWithExt = $request->file('profile')->getClientOriginalName();
+            // $filenameWithExt = $request->file('profile')->getClientOriginalName();
+            // $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            // $extension = $request->file('profile')->getClientOriginalExtension();
+            // $fileNameToStore = $filename . '_' . time() . '.' . $extension;
+            // $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
+            
+            $file = $request->file('profile');
+            $filenameWithExt = $file->getClientOriginalName();
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-            $extension = $request->file('profile')->getClientOriginalExtension();
+            $extension = $file->getClientOriginalExtension();
             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
+            $path = public_path($dir . '/' . $fileNameToStore);
 
-            $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
+            // Move the file to the specified directory
+            $file->move(public_path($dir), $fileNameToStore);
 
         }
         if (!empty($request->profile)) {

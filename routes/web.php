@@ -74,6 +74,10 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
+
+
+Route::view('/test', 'pages.apps.hr-module.staff-list.staff-list');
+
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');

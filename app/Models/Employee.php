@@ -332,6 +332,6 @@ class Employee extends Model
     }
     public function airports()
     {
-        return $this->belongsToMany(Airport::class, 'airport_employee');
+        return $this->belongsToMany(\App\Models\HRM\Airport::class, 'airport_employee');
     }
 }
