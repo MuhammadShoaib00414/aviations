@@ -4,7 +4,7 @@ namespace App\Http\Controllers\HRM;
 
 use App\Exports\AssetsExport;
 use App\Imports\AssetsImport;
-use App\Models\Asset;
+use App\Models\HRM\Asset;
 use App\Models\Employee;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -18,7 +18,9 @@ class AssetController extends Controller
     {
         if (\Auth::user()->can('Manage Assets')) {
             $assets = Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
-            return view('assets.index', compact('assets'));
+            $employee   = Employee::where('created_by', '=', \Auth::user()->id)->get()->pluck('name', 'id');
+
+            return view('assets.index', compact('assets','employee'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -70,9 +72,9 @@ class AssetController extends Controller
             $assets->location    = $request->location;
             $assets->vendor  = $request->vendor;
             $assets->description    = $request->description;
-            $assets->created_by     = \Auth::user()->creatorId();
+            $assets->created_by     = \Auth::user()->id;
             $assets->save();
-            return redirect()->route('account-assets.index')->with('success', __('Assets successfully created.'));
+            return  redirect()->back()->with('success', __('Assets successfully created.'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

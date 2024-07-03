@@ -311,6 +311,7 @@ class StaffController extends Controller
 
     public function edit($id)
     {
+
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
@@ -340,7 +341,9 @@ class StaffController extends Controller
             })->with('airports')->get();
             $allAirports = Airport::where('handling_airport', 1)->get();
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-            return view('pages.apps.hr-module.staff-list.edit', compact('users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $employeeassets   = Employee::where('created_by', '=', \Auth::user()->id)->get()->pluck('name', 'id');
+
+            return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets','users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
