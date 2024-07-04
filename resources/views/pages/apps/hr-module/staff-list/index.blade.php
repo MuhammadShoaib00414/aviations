@@ -6,7 +6,33 @@
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
-
+<style>
+    input.dataTable-input {
+    outline: none;
+    border: 1.5px solid #032e66;
+    width: 17%;
+    /* border: solid 1.5px #9e9e9e; */
+    border-radius: 8px;
+    background: none;
+    padding-left: 5px;
+    font-size: 1rem;
+    color: #050505;
+    transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    float: right;
+    height: 34px;
+    position: relative;
+    top: -15px;
+}
+.dataTable-dropdown {
+    position: relative;
+    top: 12px;
+}
+ul.dataTable-pagination-list {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+</style>
     @section('title')
         Home
     @endsection
@@ -22,24 +48,20 @@
 
     <div class="row mt-2">
         <div class="col searchCol">
-            <a href="{{ route('hr.staff.create') }}">
-                <button  class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
-                data-target="#addStaff">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Staff
-            
-            </button>
-            </a>
+
         </div>
     </div>
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                <a href="{{ route('hr.staff.create') }}">
+                    <button  class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
+                    data-target="#addStaff">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Staff
+
+                </button>
+                </a>
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
