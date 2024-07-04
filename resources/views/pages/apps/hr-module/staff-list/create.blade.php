@@ -20,7 +20,6 @@
     @section('title')
     Create Staff
     @endsection
-
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -30,238 +29,325 @@
             </ul>
         </div>
     </div>
+    <style>
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .invalid {
+            border-color: #bf0707;
+        }
+    </style>
+
 
     <div class="row">
         <div class="">
             <div class="">
+                <div class="row">
+
+                </div>
                 {{ Form::open(['route' => ['hr.staff.store'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
                 @csrf
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card em-card">
-                            <div class="card-header">
+                        <div class="card em-card mt-4">
+                            <div class="card-header py-3">
                                 <h5>{{ __('Personal Detail') }}</h5>
                             </div>
-                            <div class="card-body">
+                            <div class="card-body pt-4">
                                 <div class="row">
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('name', __('First Name'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                       <div class="new_dev">
-                                        {!! Form::text('first_name', old('first_name'), [
-                                            'class' => 'form-control new_class',
-                                            'placeholder' => 'Enter employee first name',
-                                        ]) !!}
-                                       </div>
+                                    <div class=" col-md-12">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('name', __('First Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="new_dev">
+                                                    {!! Form::text('first_name', old('first_name'), [
+                                                        'class' => 'input h-25px rounded new_class',
+                                                        'placeholder' => 'Enter employee first name',
+                                                    ]) !!}
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('name', __('Last Name'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                        {!! Form::text('last_name', old('last_name'), [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter employee last name',
-                                        ]) !!}
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('name', __('Last Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('last_name', old('last_name'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter employee last name',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-12">
-                                        {!! Form::label('name', __('Full Name'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                        {!! Form::text('name', old('name'), [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter employee name',
-                                        ]) !!}
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('name', __('Full Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('name', old('name'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter employee name',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    {{-- <div class="col-md-6">
-                                        <div class="form-group">
-                                            {!! Form::label('dob', __('Date of Birth'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                            {{ Form::date('dob', null, ['class' => 'form-control current_date', 'autocomplete' => 'off', 'placeholder' => 'Select Date of Birth']) }}
+                                    {{-- <div class="col-md-12 mt-4">
+                                        <div class="">
+                                            {!! Form::label('dob', __('Date of Birth'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            {{ Form::date('dob', null, ['class' => 'input h-25px rounded current_date', 'autocomplete' => 'off', 'placeholder' => 'Select Date of Birth']) }}
                                         </div>
                                     </div> --}}
 
-                                    <div class="col-lg-6 col-sm-6">
-
-                                        <div class="form-group">
-                                            {{ Form::label('dob', __('Date of Birth'), ['class' => 'col-form-label']) }}<span
-                                                class="text-danger pl-1"> *</span>
-                                            <div class="form-icon-user">
-                                                {{ Form::text('dob', null, ['class' => 'form-control d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('dob', __('Date of Birth'), ['class' => 'col-text-dark']) }}<span
+                                                    class="text-danger pl-1"> *</span>
                                             </div>
-
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 col-sm-6">
-
-                                        <div class="form-group">
-                                            {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'col-form-label']) }}<span
-                                                class="text-danger pl-1"> *</span>
-                                            <div class="form-icon-user">
-                                                {{ Form::text('company_doj', null, ['class' => 'form-control d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'col-text-dark']) }}<span
+                                                    class="text-danger pl-1"> *</span>
                                             </div>
-
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::text('company_doj', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('email', __('Email'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                        {!! Form::email('email', old('email'), [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter employee email',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('email', __('Email'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::email('email', old('email'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter employee email',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('password', __('Password'), ['class' => 'form-label']) !!}<span class="text-danger pl-1"> *</span>
-                                        {!! Form::password('password', [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter employee password',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::password('password', [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter employee password',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
 
-                                    {{-- <div class="form-group col-md-6">
-                                        {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'form-label']) }}
+                                    {{-- <div class=" col-12 mt-4">
+                                             <div class="row">
+                                            <div class="col-5">
+
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                
+                                            </div>
+                                        </div>
+                                        {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'text-dark']) }}
                                         <div class="form-icon-user">
 
-                                            {{ Form::number('unpaid_leave', $leaveType[0]['days'], ['class' => 'form-control', 'placeholder' => __('Enter Unpaid Leave'), 'step' => '0.01']) }}
+                                            {{ Form::number('unpaid_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Unpaid Leave'), 'step' => '0.01']) }}
 
                                         </div>
                                     </div> --}}
 
-                                    <div class="form-group col-md-12">
-                                        {{ Form::label('annual_leave', __('Annual Leave'), ['class' => 'form-label']) }}
-                                        <div class="form-icon-user">
-
-
-                                            {{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'form-control', 'placeholder' => __('Enter Annual Leave'), 'step' => '0.01']) }}
-
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-6">
-                                        {{ Form::label('max_hours', __('Max Hours'), ['class' => 'form-label']) }}
-                                        <div class="form-icon-user">
-
-                                            {{ Form::number('max_hours', $maxHour, ['class' => 'form-control', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-6">
-                                        {{ Form::label('min_hours', __('Min Hours'), ['class' => 'form-label']) }}
-                                        <div class="form-icon-user">
-
-                                            {{ Form::number('min_hours', $minHours, ['class' => 'form-control', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
-
-                                        </div>
-                                    </div>
-
-
-
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {!! Form::label('gender', __('Gender'), ['class' => 'form-label']) !!}
-                                            <div class="d-flex radio-check">
-                                                <div class="custom-control custom-radio custom-control-inline">
-                                                    <input type="radio" id="g_male" value="Male" name="gender"
-                                                        class="form-check-input">
-                                                    <label class="form-check-label "
-                                                        for="g_male">{{ __('Male') }}</label>
-                                                </div>
-                                                <div class="custom-control custom-radio ms-1 custom-control-inline">
-                                                    <input type="radio" id="g_female" value="Female" name="gender"
-                                                        class="form-check-input">
-                                                    <label class="form-check-label "
-                                                        for="g_female">{{ __('Female') }}</label>
-                                                </div>
-
-                                                <div class="custom-control custom-radio ms-1 custom-control-inline">
-                                                    <input type="radio" id="g_diver" value="Diver" name="gender"
-                                                        class="form-check-input">
-                                                    <label class="form-check-label "
-                                                        for="g_diver">{{ __('Diver') }}</label>
-                                                </div>
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('annual_leave', __('Annual Leave'), ['class' => 'text-dark']) }}
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'form-label']) !!}
-                                            <div class="d-flex" style="gap:15px;">
-                                                <div class="form-check">
-                                                    {!! Form::radio('designated_approver', '1', [
-                                                        'class' => 'form-check-input',
-                                                        'id' => 'designated_approver_yes',
-                                                    ]) !!}
-                                                    {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label']) !!}
-                                                </div>
-                                                <div class="form-check">
-                                                    {!! Form::radio('designated_approver', '0', [
-                                                        'class' => 'form-check-input',
-                                                        'id' => 'designated_approver_no',
-                                                    ]) !!}
-                                                    {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label']) !!}
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Annual Leave'), 'step' => '0.01']) }}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="form-group col-md-6">
-                                        <br>
-                                        {!! Form::label('name', __('ID Card Number'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('id_card', old('id_card'), [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter id card number',
-                                        ]) !!}
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        {{-- <div class="form-group">
-                                            {!! Form::label('Date Of ', __('Id Card Expiry'), ['class' => '  form-label']) !!}
-
-                                            {{ Form::date('id_card_expiry', null, ['class' => 'form-control d_week current_date', 'autocomplete' => 'off', 'placeholder' => 'Select company date of joining']) }}
-                                        </div> --}}
-                                        <div class="form-group">
-                                            {{ Form::label('id_card_expiry', __('ID Card Expiry'), ['class' => 'col-form-label pt-3']) }}
-                                            <div class="form-icon-user">
-                                                {{ Form::text('id_card_expiry', null, ['class' => 'form-control d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('max_hours', __('Max Hours'), ['class' => 'text-dark']) }}
                                             </div>
-
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::number('max_hours', $maxHour, ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="form-group">
-                                    {!! Form::label('address', __('Address'), ['class' => 'form-label']) !!}
-                                    {!! Form::textarea('address', old('address'), [
-                                        'class' => 'form-control',
-                                        'rows' => 3,
-                                        'placeholder' => 'Enter employee address',
-                                    ]) !!}
+
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('min_hours', __('Min Hours'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+
+                                                    {{ Form::number('min_hours', $minHours, ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="d-flex">
+                                                    <div class="form-check d-flex">
+                                                        <input type="radio" id="g_male" value="Male" name="gender"
+                                                            class=" ">
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
+                                                            for="g_male">{{ __('Male') }}</label>
+                                                    </div>
+                                                    <div class="form-check d-flex">
+                                                        <input type="radio" id="g_female" value="Female" name="gender"
+                                                            class=" ">
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
+                                                            for="g_female">{{ __('Female') }}</label>
+                                                    </div>
+
+                                                    <div class="form-check d-flex">
+                                                        <input type="radio" id="g_diver" value="Diver" name="gender"
+                                                            class=" ">
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
+                                                            for="g_diver">{{ __('Diver') }}</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="d-flex" style="gap:15px;">
+                                                    <div class="form-check d-flex">
+                                                        {!! Form::radio('designated_approver', '1', [
+                                                            'class' => 'form-check-input',
+                                                            'id' => 'designated_approver_yes',
+                                                        ]) !!}
+                                                        {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                    </div>
+                                                    <div class="form-check d-flex">
+                                                        {!! Form::radio('designated_approver', '0', [
+                                                            'class' => 'form-check-input',
+                                                            'id' => 'designated_approver_no',
+                                                        ]) !!}
+                                                        {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('name', __('ID Card Number'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('id_card', old('id_card'), [
+                                                    'class' => 'input h-25px rounded',
+                                                
+                                                    'placeholder' => 'Enter id card number',
+                                                ]) !!}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('id_card_expiry', __('ID Card Expiry'), ['class' => 'col-text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::text('id_card_expiry', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('address', __('Address'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::textarea('address', old('address'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'rows' => 3,
+                                                    'placeholder' => 'Enter employee address',
+                                                ]) !!}
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="card em-card">
-                            <div class="card-header">
+                        <div class="card em-card mt-4">
+                            <div class="card-header py-3">
                                 <h5>{{ __('Company Detail') }}</h5>
                             </div>
-                            <div class="card-body employee-detail-create-body">
+                            <div class="card-body pt-4 employee-detail-create-body">
                                 <div class="row">
                                     @csrf
                                     {{-- $employeesId --}}
-                                    <div class="form-group ">
-                                        {!! Form::label('employee_id', __('Employee ID'), ['class' => 'form-label']) !!}
-
-                                        {!! Form::text('employee_id', old('employee_id'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter employee ID',
-                                        ]) !!}
+                                    <div class="col-12">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('employee_id', __('Employee ID'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('employee_id', old('employee_id'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter employee ID',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
 
 
 
-                                    {{-- <div class="form-group col-md-12">
-                                        {!! Form::label('phone', __('Phone'), ['class' => 'form-label']) !!}
+                                    {{-- <div class=" col-md-12 mt-4">
+                                        {!! Form::label('phone', __('Phone'), ['class' => 'text-dark']) !!}
                                         {!! Form::text('phone', old('phone'), [
-                                            'class' => 'form-control',
+                                            'class' => 'input h-25px rounded',
                                             'id' => 'phonenumber',
                                             'maxlength' => '12',
                                             'pattern' => '\d{1,12}',
@@ -272,11 +358,11 @@
                                         ]) !!}
                                     </div>
 
-                                    <div class="col-lg-6 col-sm-6 col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-form-label text-dark"
+                                    <div class="col-12 mt-4 col-md-12 mt-4">
+                                        <div class="">
+                                            <label class="col-text-dark text-dark"
                                                 for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
-                                            <input class="form-control" name="personal_mobile" type="text"
+                                            <input class="input h-25px rounded" name="personal_mobile" type="text"
                                                 id="personal_mobile" value="" autocomplete="off" maxlength="12"
                                              inputmode="numeric"
                                                 title="Please enter a valid phone number"
@@ -285,185 +371,260 @@
                                         </div>
                                     </div> --}}
 
-                                    <div class="form-group col-md-12">
-                                        {!! Form::label('phone', __('Phone'), ['class' => 'form-label']) !!}
-                                        <input type="tel" id="phone" class="form-control" maxlength="15" value="{{ old('phone') }}"
-                                               title="Please enter a valid phone number with country code"
-                                               oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
-                                               onkeypress="">
-                                               <input type="hidden" id="phoneHidden" name="phone">
-                                    </div>
-
-                                    <div class="col-lg-6 col-sm-6 col-md-12">
-                                        <div class="form-group">
-                                            <label class="col-form-label text-dark" for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
-                                            <input type="tel" class="form-control" id="personal_mobile" value="{{ old('personal_mobile') }}" autocomplete="off"
-                                                   maxlength="15" title="Please enter a valid phone number with country code"
-                                                   oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
-                                                   onkeypress="">
-                                                   <input type="hidden" id="personalMobileHidden" name="personal_mobile">
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('phone', __('Phone'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <input type="tel" id="phone" class="input h-25px rounded"
+                                                    maxlength="15" value="{{ old('phone') }}"
+                                                    title="Please enter a valid phone number with country code"
+                                                    oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+                                                    onkeypress="">
+                                                <input type="hidden" id="phoneHidden" name="phone">
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-6 col-sm-6">
-                                        <div class="form-group">
-                                            <label class="col-form-label text-dark"
-                                                for="mobile_company">{{ __('Mobile (Company)') }}</label>
-                                            <input class="form-control" type="text"
-                                                id="mobile_company" value="{{ old('mobile_company') }}" autocomplete="off" maxlength="12" inputmode="numeric"
-                                                title="Please enter a valid phone number"
-                                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                                onkeypress="">
+                                    <div class="col-12 mt-4 col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                <label class="col-text-dark text-dark"
+                                                    for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <input type="tel" class="input h-25px rounded" id="personal_mobile"
+                                                    value="{{ old('personal_mobile') }}" autocomplete="off"
+                                                    maxlength="15"
+                                                    title="Please enter a valid phone number with country code"
+                                                    oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+                                                    onkeypress="">
+                                                <input type="hidden" id="personalMobileHidden" name="personal_mobile">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                <label class="col-text-dark text-dark"
+                                                    for="mobile_company">{{ __('Mobile (Company)') }}</label>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <input class="input h-25px rounded" type="text" id="mobile_company"
+                                                    value="{{ old('mobile_company') }}" autocomplete="off"
+                                                    maxlength="12" inputmode="numeric"
+                                                    title="Please enter a valid phone number"
+                                                    oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+                                                    onkeypress="">
                                                 <input type="hidden" id="mobileCompanyHidden" name="mobile_company">
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-6 col-sm-6">
-                                        <div class="form-group">
-                                            <label class="col-form-label text-dark"
-                                                for="emergency_contact_name">{{ __('Emergency Contact Name') }}</label>
-                                            <input class="form-control" name="emergency_contact_name" type="text"
-                                                id="emergency_contact_name" value="" autocomplete="off">
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                <label class="col-text-dark text-dark"
+                                                    for="emergency_contact_name">{{ __('Emergency Contact Name') }}</label>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <input class="input h-25px rounded" name="emergency_contact_name"
+                                                    type="text" id="emergency_contact_name" value=""
+                                                    autocomplete="off">
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="col-lg-6 col-sm-6">
-                                        <div class="form-group">
-                                            <label class="col-form-label text-dark"
-                                                for="emergency_contact_number">{{ __('Emergency Contact Number') }}</label>
-                                            {{-- <input class="form-control" name="emergency_contact_number" type="tel"
-                                                id="emergency_contact_numbers" value="" autocomplete="off"
-                                                maxlength="12" inputmode="numeric"
-                                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                                onkeypress=""> --}}
+                                    <div class="col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                <label class="col-text-dark text-dark"
+                                                    for="emergency_contact_number">{{ __('Emergency Contact Number') }}</label>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <input type="tel" class="input h-25px rounded"
+                                                    id="emergency_contact_number"
+                                                    value="{{ old('emergency_contact_number') }}" autocomplete="off"
+                                                    maxlength="15"
+                                                    title="Please enter a valid phone number with country code"
+                                                    oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
+                                                    onkeypress="">
+                                                <input type="hidden" id="emergencyContactNumberHidden"
+                                                    name="emergency_contact_number">
 
-                                            <input type="tel" class="form-control" id="emergency_contact_number" value="{{ old('emergency_contact_number') }}" autocomplete="off"
-                                                maxlength="15" title="Please enter a valid phone number with country code"
-                                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')"
-                                                onkeypress="">
-                                                <input type="hidden" id="emergencyContactNumberHidden" name="emergency_contact_number">
-                                        </div>
-                                    </div>
-
-
-
-                                    <div class="form-group col-md-6">
-                                        {{ Form::label('branch_id', __('Select Location'), ['class' => 'form-label']) }}
-                                        <div class="form-icon-user">
-                                            {{ Form::select('branch_id', $branches, null, ['class' => 'form-control branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-6">
-                                        {{ Form::label('department_id', __('Select Department*'), ['class' => 'form-label']) }}
-                                        <div class="form-icon-user">
-                                            {{ Form::select('department_id', $departments, null, ['class' => 'form-control department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                            </div>
                                         </div>
                                     </div>
 
 
 
-                                    <div class="form-group col-md-12">
-                                        {{ Form::label('designation_id', __('Select Position'), ['class' => 'form-label']) }}
-
-                                        <div class="form-icon-user designation_div">
-                                            {{ Form::select('designation_id', $designations, null, ['class' => 'form-control', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('branch_id', __('Select Location'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::select('branch_id', $branches, null, ['class' => 'select2 input h-25px rounded branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="form-group col-md-6 d-none">
-                                        {{-- {{ Form::label('department_id', __('Select Department*'), ['class' => 'form-label']) }}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('department_id', __('Select Department*'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::select('department_id', $departments, null, ['class' => 'select2 input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user designation_div">
+                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'select2 input h-25px rounded', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" col-md-6 d-none">
+                                        {{-- {{ Form::label('department_id', __('Select Department*'), ['class' => 'text-dark']) }}
                                         <div class="form-icon-user department_div">
-                                            {{ Form::select('department_id', $departments, null, ['class' => 'form-control select2 department_id', 'id' => 'department_id', 'placeholder' => 'Select Department']) }}
+                                            {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded select2 department_id', 'id' => 'department_id', 'placeholder' => 'Select Department']) }}
                                         </div> --}}
 
-                                        {{-- <div class="form-icon-user form-group col-md-6" id="department_id">
-                                            {{ Form::label('department_id', __('Department'), ['class' => 'form-label']) }}
-                                            <select class="form-control select department_id" name="department_id"
+                                        {{-- <div class="form-icon-user  col-12 mt-4" id="department_id">
+                                            {{ Form::label('department_id', __('Department'), ['class' => 'text-dark']) }}
+                                            <select class="input h-25px rounded select department_id" name="department_id"
                                                 id="department_id" placeholder="Select Department" required>
                                             </select>
                                         </div> --}}
 
                                     </div>
-                                    <div class="form-group col-md-12">
-                                        {{ Form::label('airports_id', __('Reports To'), ['class' => 'form-label']) }}
-
-                                        <div class="form-icon-user">
-                                            <select name="report_id" id="report_id" class="form-control">
-                                                @foreach ($users as $user)
-                                                    <option value="{{ $user->id }}">
-                                                        {{ $user->name ?? '' }} - {{ $user->designation->name ?? '' }} -
-                                                        {{ $user->branch->name }}
-                                                    </option>
-                                                @endforeach
-
-                                            </select>
-                                            {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'form-control airports_id', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-12">
-                                        {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'form-label']) }}<span
-                                            class="text-danger pl-1"> *</span>
-                                        <div class="form-icon-user">
-                                            <select name="airports_id[]" id="airports_id" class="form-control select2"
-                                                multiple="multiple">
-                                                @foreach ($airports as $airport)
-                                                    <option value="{{ $airport->id }}"> {{ $airport->iata_code }}
-                                                    </option>
-                                                @endforeach
-
-                                            </select>
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-6" id="companyInput">
-                                        {!! Form::label('company', __('Company'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('company', 'DHS', [
-                                            'class' => 'form-control',
-
-                                            'placeholder' => 'Enter Company',
-                                        ]) !!}
-                                    </div>
-
-
-                                    <div class="form-group col-lg-6 col-sm-6" id="companySelect" style="display:none;">
-                                        {{ Form::label('company_id', __('Select Company'), ['class' => 'col-form-label text-dark']) }}
-                                        <div class="form-icon-user">
-                                            <select name="company_id" id="company_id" class="form-control select2">
-                                                @foreach ($companies as $company)
-                                                    <option value="{{ $company->id }}"> {{ $company->name }}</option>
-                                                @endforeach
-
-                                            </select>
-                                            {{-- {{ Form::select('company_id', $airports, null, ['class' => 'form-control airports_id', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
-                                        </div>
-                                    </div>
-
-                                    <div class="form-group col-md-6 pb-2">
-                                        {!! Form::label('contractor', __('Contractor'), ['class' => 'form-label']) !!}
-                                        <div class="d-flex" style="gap:15px;">
-                                            <div class="form-check">
-                                                {!! Form::radio('contractor', 'yes', old('contractor') === 'yes', [
-                                                    'class' => 'form-check-input',
-                                                    'id' => 'contractor_yes',
-                                                ]) !!}
-                                                {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label']) !!}
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}
                                             </div>
-                                            <div class="form-check">
-                                                {!! Form::radio('contractor', 'no', old('contractor') === 'no', [
-                                                    'class' => 'form-check-input',
-                                                    'id' => 'contractor_no',
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    <select name="report_id" id="report_id"
+                                                        class="input h-25px rounded select2">
+                                                        @foreach ($users as $user)
+                                                            <option value="{{ $user->id }}">
+                                                                {{ $user->name ?? '' }} -
+                                                                {{ $user->designation->name ?? '' }} -
+                                                                {{ $user->branch->name }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                    {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input h-25px rounded airports_id', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
+                                                    class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    <select name="airports_id[]" id="airports_id"
+                                                        class="input h-25px rounded select2" multiple="multiple">
+                                                        @foreach ($airports as $airport)
+                                                            <option value="{{ $airport->id }}">
+                                                                {{ $airport->iata_code }}
+                                                            </option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-12 mt-4" id="companyInput">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('company', __('Company'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('company', 'DHS', [
+                                                    'class' => 'input h-25px rounded',
+                                                
+                                                    'placeholder' => 'Enter Company',
                                                 ]) !!}
-                                                {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label']) !!}
                                             </div>
                                         </div>
                                     </div>
 
 
+                                    <div class=" col-12 mt-4" id="companySelect" style="display:none;">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('company_id', __('Select Company'), ['class' => 'col-text-dark text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    <select name="company_id" id="company_id"
+                                                        class="input h-25px rounded select2">
+                                                        @foreach ($companies as $company)
+                                                            <option value="{{ $company->id }}"> {{ $company->name }}
+                                                            </option>
+                                                        @endforeach
 
-                                    {{-- <div class="form-group">
-                                        {!! Form::label('company_doj', __('Company Date Of Joining'), ['class' => '  form-label']) !!}
-                                        {{ Form::date('company_doj', null, ['class' => 'form-control current_date', 'autocomplete' => 'off', 'placeholder' => 'Select company date of joining']) }}
+                                                    </select>
+                                                    {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input h-25px rounded airports_id', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-md-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="d-flex" style="gap:15px;">
+                                                    <div class="form-check">
+                                                        {!! Form::radio('contractor', 'yes', old('contractor') === 'yes', [
+                                                            'class' => 'form-check-input',
+                                                            'id' => 'contractor_yes',
+                                                        ]) !!}
+                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                                    </div>
+                                                    <div class="form-check">
+                                                        {!! Form::radio('contractor', 'no', old('contractor') === 'no', [
+                                                            'class' => 'form-check-input',
+                                                            'id' => 'contractor_no',
+                                                        ]) !!}
+                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    {{-- <div class="">
+                                        {!! Form::label('company_doj', __('Company Date Of Joining'), ['class' => '  text-dark']) !!}
+                                        {{ Form::date('company_doj', null, ['class' => 'input h-25px rounded current_date', 'autocomplete' => 'off', 'placeholder' => 'Select company date of joining']) }}
                                     </div> --}}
                                 </div>
                             </div>
@@ -479,38 +640,46 @@
                             <div class="card-body employee-detail-create-body">
                                 @foreach ($documents as $key => $document)
                                     <div class="row">
-                                        <div class="form-group col-12 d-flex">
-                                            <div class="float-left col-4">
-                                                <label for="document"
-                                                    class="float-left pt-1 form-label">{{ $document->name }} @if ($document->is_required == 1)
-                                                        <span class="text-danger">*</span>
-                                                    @endif
-                                                </label>
-                                            </div>
-                                            <div class="float-right col-8">
-                                                <input type="hidden" name="emp_doc_id[{{ $document->id }}]"
-                                                    id="" value="{{ $document->id }}">
-                                                <div class="choose-files">
-                                                    <label for="document[{{ $document->id }}]">
-                                                        <div class=" bg-primary document cursor-pointer"> <i
-                                                                class="ti ti-upload "></i>{{ __('Choose file here') }}
-                                                        </div>
-                                                        <input type="file"
-                                                            class="form-control file @error('document') is-invalid @enderror"
-                                                            @if ($document->is_required == 1)  @endif
-                                                            name="document[{{ $document->id }}]"
-                                                            id="document[{{ $document->id }}]"
-                                                            data-filename="{{ $document->id . '_filename' }}"
-                                                            onchange="document.getElementById('{{ 'blah' . $key }}').src = window.URL.createObjectURL(this.files[0])">
-                                                    </label>
-                                                    <img id="{{ 'blah' . $key }}" src="" width="50%" />
-                                                    {{-- <a><p class="{{ $document->id . '_filename' }} "></p></a> --}}
-                                                    {{-- <span style="color: black" id="fileName" class="{{ $document->id . '_filename' }} "></span> --}}
+                                        <div class=" col-12 mt-4 d-flex">
+                                            <div class="row">
+                                                <div class="col-5">
+                                                    <div class="float-left">
+                                                        <label for="document"
+                                                            class="float-left pt-1 text-dark">{{ $document->name }}
+                                                            @if ($document->is_required == 1)
+                                                                <span class="text-danger">*</span>
+                                                            @endif
+                                                        </label>
+                                                    </div>
 
                                                 </div>
+                                                <div class="col-7 px-0">
+                                                    <div class="float-right">
+                                                        <input type="hidden" name="emp_doc_id[{{ $document->id }}]"
+                                                            id="" value="{{ $document->id }}">
+                                                        <div class="choose-files">
+                                                            <label for="document[{{ $document->id }}]">
+                                                                <div class=" bg-primary document cursor-pointer"> <i
+                                                                        class="ti ti-upload "></i>{{ __('Choose file here') }}
+                                                                </div>
+                                                                <input type="file"
+                                                                    class="input h-25px rounded file @error('document') is-invalid @enderror"
+                                                                    @if ($document->is_required == 1)  @endif
+                                                                    name="document[{{ $document->id }}]"
+                                                                    id="document[{{ $document->id }}]"
+                                                                    data-filename="{{ $document->id . '_filename' }}"
+                                                                    onchange="document.getElementById('{{ 'blah' . $key }}').src = window.URL.createObjectURL(this.files[0])">
+                                                            </label>
+                                                            <img id="{{ 'blah' . $key }}" src=""
+                                                                width="50%" />
+                                                            {{-- <a><p class="{{ $document->id . '_filename' }} "></p></a> --}}
+                                                            {{-- <span style="color: black" id="fileName" class="{{ $document->id . '_filename' }} "></span> --}}
 
+                                                        </div>
+
+                                                    </div>
+                                                </div>
                                             </div>
-
                                         </div>
                                     </div>
                                 @endforeach
@@ -524,47 +693,86 @@
                             </div>
                             <div class="card-body employee-detail-create-body">
                                 <div class="row">
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('account_holder_name', __('Account Holder Name'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('account_holder_name', old('account_holder_name'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter account holder name',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('account_holder_name', __('Account Holder Name'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('account_holder_name', old('account_holder_name'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter account holder name',
+                                                ]) !!}
+                                            </div>
+                                        </div>
 
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('account_number', __('Account Number'), ['class' => 'form-label']) !!}
-                                        {!! Form::number('account_number', old('account_number'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter account number',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('account_number', __('Account Number'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::number('account_number', old('account_number'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter account number',
+                                                ]) !!}
+                                            </div>
+                                        </div>
 
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('bank_name', __('Bank Name'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('bank_name', old('bank_name'), ['class' => 'form-control', 'placeholder' => 'Enter bank name']) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('bank_name', __('Bank Name'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('bank_name', old('bank_name'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter bank name',
+                                                ]) !!}
+                                            </div>
+                                        </div>
 
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('bank_identifier_code', __('Bank Identifier Code'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('bank_identifier_code', old('bank_identifier_code'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter bank identifier code',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('bank_identifier_code', __('Bank Identifier Code'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('bank_identifier_code', old('bank_identifier_code'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter bank identifier code',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('branch_location', __('station'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('branch_location', old('branch_location'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter branch station',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('branch_location', __('station'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('branch_location', old('branch_location'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter branch station',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-6">
-                                        {!! Form::label('tax_payer_id', __('Tax Payer Id'), ['class' => 'form-label']) !!}
-                                        {!! Form::text('tax_payer_id', old('tax_payer_id'), [
-                                            'class' => 'form-control',
-                                            'placeholder' => 'Enter tax payer id',
-                                        ]) !!}
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {!! Form::label('tax_payer_id', __('Tax Payer Id'), ['class' => 'text-dark']) !!}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                {!! Form::text('tax_payer_id', old('tax_payer_id'), [
+                                                    'class' => 'input h-25px rounded',
+                                                    'placeholder' => 'Enter tax payer id',
+                                                ]) !!}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -573,39 +781,45 @@
                 </div>
             </div>
             <div class="float-end">
-                <button type="button"  id="validateAndSubmitBtn" class="btn  btn-primary">{{ 'Create' }}</button>
+                <button type="button" id="validateAndSubmitBtn" class="submitButton">{{ 'Create' }}</button>
             </div>
             </form>
         </div>
     </div>
 </x-default-layout>
+
+<!-- jQuery -->
+{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> --}}
+<!-- libphonenumber JS (for validation) -->
+{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/google-libphonenumber/8.12.25/libphonenumber.js"></script> --}}
+
 @push('scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
 
     <script src="{{ asset('hrm/datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script>
-        jQuery(document).ready(function () {
+        jQuery(document).ready(function() {
             // 'use strict';
 
             jQuery('#from_date').datetimepicker({
-                format:'Y-m-d',
+                format: 'Y-m-d',
                 // onShow:function( ct ){
                 //  this.setOptions({
                 //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
                 //  })
                 // },
-                timepicker:false
+                timepicker: false
             });
 
             jQuery(".cancellation_received_at").datetimepicker({
-                format:'Y-m-d H:i',
-                step:5,
+                format: 'Y-m-d H:i',
+                step: 5,
             });
 
             function initDateTimePicker() {
                 jQuery(".datetimepicker-input").datetimepicker({
-                    format:'Y-m-d H:i',
+                    format: 'Y-m-d H:i',
                     step: 5,
                     closeOnDateSelect: true,
                     // onChangeDateTime: function(ct, $i) {
@@ -620,16 +834,18 @@
                 });
             }
 
-            jQuery(document).ready(function(){
-                jQuery('.selectAllCheckbox').change(function(){
+            jQuery(document).ready(function() {
+                jQuery('.selectAllCheckbox').change(function() {
                     var flight_for = jQuery(this).attr('flight-for');
-                    jQuery('.'+flight_for+'-select-checkbox').prop('checked', jQuery(this).prop('checked'));
+                    jQuery('.' + flight_for + '-select-checkbox').prop('checked', jQuery(this).prop(
+                        'checked'));
                 });
 
                 jQuery(document).on('change', '.select-checkbox', function() {
                     var flight_for = jQuery(this).attr('flight-for');
 
-                    if (jQuery('.' + flight_for + '-select-checkbox:checked').length === jQuery('.' + flight_for + '-select-checkbox').length) {
+                    if (jQuery('.' + flight_for + '-select-checkbox:checked').length === jQuery(
+                            '.' + flight_for + '-select-checkbox').length) {
                         jQuery("." + flight_for + "-selectAllCheckbox").prop('checked', true);
                     } else {
                         jQuery("." + flight_for + "-selectAllCheckbox").prop('checked', false);
@@ -638,16 +854,16 @@
             });
 
             //Edit Flight Begin
-            $(document).on('click','.editFlight',function(){
+            $(document).on('click', '.editFlight', function() {
                 var flight_id = $(this).attr('data-id');
                 var edit_from = $(this).attr('edit-from');
                 var flight_info = $(this).attr('flight-info');
-                $("#edit_heading").text('Edit Flight ('+flight_info+')')
+                $("#edit_heading").text('Edit Flight (' + flight_info + ')')
                 $("#edit_flight_id").val(flight_id);
                 $("#eidt_action_from").val(edit_from);
 
                 $.ajax({
-                    url: "{{route('flights.editFlight')}}",
+                    url: "{{ route('flights.editFlight') }}",
                     method: 'GET',
                     data: {
                         'flight_id': flight_id,
@@ -655,7 +871,9 @@
                     success: function(data) {
                         $("#editReponseBody").empty();
                         $("#editReponseBody").html(data);
-                        $('[data-control="select2"]').select2({ dropdownParent: "#edit_flight_form" })
+                        $('[data-control="select2"]').select2({
+                            dropdownParent: "#edit_flight_form"
+                        })
                         initDateTimePicker();
                     },
                     error: function(xhr, status, error) {
@@ -669,15 +887,18 @@
 
             });
 
-            $("#edit_flight_form").submit(function(e){
+            $("#edit_flight_form").submit(function(e) {
                 e.preventDefault();
-                var form_fields =   $(this).serializeArray();
+                var form_fields = $(this).serializeArray();
                 var manualFlightNoValue = $('#manualFlightNo').is(':checked') ? '1' : '';
-                form_fields.push({ name: 'manualFlightNo', value: manualFlightNoValue });
+                form_fields.push({
+                    name: 'manualFlightNo',
+                    value: manualFlightNoValue
+                });
 
-                var action_from                 =   $("#eidt_action_from").val()??"";
+                var action_from = $("#eidt_action_from").val() ?? "";
                 $.ajax({
-                    url: "{{route('flights.updateFlight')}}",
+                    url: "{{ route('flights.updateFlight') }}",
                     method: 'POST',
                     data: form_fields,
                     success: function(data) {
@@ -689,9 +910,9 @@
                             toastr.success("Success", data.message, '');
                             if (action_from == "Live") {
                                 loadLiveFlights();
-                            } else if(action_from == "Cancel"){
+                            } else if (action_from == "Cancel") {
                                 loadCancelFlights();
-                            } else if(action_from == "AutoCreated") {
+                            } else if (action_from == "AutoCreated") {
                                 loadAutoCreatedlights();
                             }
                         }
@@ -704,397 +925,399 @@
                 });
             });
 
-            $(document).on('click','#manualFlightNo',function() {
+            $(document).on('click', '#manualFlightNo', function() {
                 $("#toggleInput").slideToggle(500);
             });
             //Edit Flight End
 
             //Cancel Multiple Flight Begin
-                $(document).on('click','.cancelFlightMultiple',function(){
-                    var action_from = $(this).attr("action-from");
-                    var checkedIds = []; // Array to store checked checkbox IDs
-                    $('.select-checkbox:checked').each(function(){
-                        checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
-                    });
+            $(document).on('click', '.cancelFlightMultiple', function() {
+                var action_from = $(this).attr("action-from");
+                var checkedIds = []; // Array to store checked checkbox IDs
+                $('.select-checkbox:checked').each(function() {
+                    checkedIds.push($(this)
+                .val()); // Push the value (ID) of checked checkboxes into the array
+                });
 
-                    if(checkedIds.length > 0) {
-                        $('#cancelMultipleFlightModal').modal("show");
-                        $("#cm_action_from").val(action_from);
-                        $("#cm_flight_ids").val(checkedIds);
+                if (checkedIds.length > 0) {
+                    $('#cancelMultipleFlightModal').modal("show");
+                    $("#cm_action_from").val(action_from);
+                    $("#cm_flight_ids").val(checkedIds);
 
-                    } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                } else {
+                    toastr.error("Error", "Please checked the checkbox first", '');
+                }
+            });
+
+            $("#cancel_multiple_flight_form").submit(function(e) {
+                e.preventDefault();
+
+                var cancellation_reason = $('#cm_cancellation_reason').val() ?? '';
+                var cancellation_received_at = $('#cm_cancellation_received_at').val() ?? '';
+                var sod_completed = $('#cm_sod_completed').prop('checked') ? 1 : '';;
+                var flight_ids = $('#cm_flight_ids').val() ?? '';
+                var action_from = $("#cm_action_from").val() ?? "";
+
+                $.ajax({
+                    url: "{{ route('flight-watch.cancel_multiple_flights') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_ids': flight_ids,
+                        'cancellation_reason': cancellation_reason,
+                        'cancellation_received_at': cancellation_received_at,
+                        'sod_completed': sod_completed,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                        } else {
+                            $("#cancelMultipleFlightModal").modal('hide');
+                            toastr.success("Success", data.message, '');
+                            $("#cancel_multiple_flight_form")[0].reset();
+                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                            if (action_from == "Live") {
+                                loadLiveFlights();
+                            } else if (action_from == "Cancel") {
+                                loadCancelFlights();
+                            } else if (action_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            } else if (action_from == "Remove") {
+                                loadRemoveFlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
                     }
                 });
-
-                $("#cancel_multiple_flight_form").submit(function(e){
-                    e.preventDefault();
-
-                    var cancellation_reason         =   $('#cm_cancellation_reason').val()??'';
-                    var cancellation_received_at    =   $('#cm_cancellation_received_at').val()??'';
-                    var sod_completed               =   $('#cm_sod_completed').prop('checked')?1:'';;
-                    var flight_ids                  =   $('#cm_flight_ids').val()??'';
-                    var action_from                 =   $("#cm_action_from").val()??"";
-
-                    $.ajax({
-                        url: "{{route('flight-watch.cancel_multiple_flights')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_ids': flight_ids,
-                            'cancellation_reason': cancellation_reason,
-                            'cancellation_received_at': cancellation_received_at,
-                            'sod_completed': sod_completed,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
-                                $("#cancelMultipleFlightModal").modal('hide');
-                                toastr.success("Success", data.message, '');
-                                $("#cancel_multiple_flight_form")[0].reset();
-                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                                if (action_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(action_from == "Cancel"){
-                                    loadCancelFlights();
-                                } else if(action_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                } else if(action_from == "Remove") {
-                                    loadRemoveFlights();
-                                }
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
-                        }
-                    });
-                });
+            });
             //Cancel Multiple Flight End
 
             //Remove Multiple Flights Begin
-                $(document).on('click','.removeFlightMultiple',function(){
-                    var action_from = $(this).attr("action-from");
-                    var checkedIds = []; // Array to store checked checkbox IDs
-                    $('.select-checkbox:checked').each(function(){
-                        checkedIds.push($(this).val());
-                    });
+            $(document).on('click', '.removeFlightMultiple', function() {
+                var action_from = $(this).attr("action-from");
+                var checkedIds = []; // Array to store checked checkbox IDs
+                $('.select-checkbox:checked').each(function() {
+                    checkedIds.push($(this).val());
+                });
 
-                    if(checkedIds.length > 0) {
-                        $('#removeMultipleFlightModal').modal("show");
-                        $("#rm_action_from").val(action_from);
-                        $("#rm_flight_ids").val(checkedIds);
+                if (checkedIds.length > 0) {
+                    $('#removeMultipleFlightModal').modal("show");
+                    $("#rm_action_from").val(action_from);
+                    $("#rm_flight_ids").val(checkedIds);
 
-                    } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                } else {
+                    toastr.error("Error", "Please checked the checkbox first", '');
+                }
+            });
+
+            $("#remove_multiple_flight_form").submit(function(e) {
+                e.preventDefault();
+
+                var removal_reason = $('#rm_removal_reason').val() ?? '';
+                var flight_ids = $('#rm_flight_ids').val() ?? '';
+                var action_from = $("#rm_action_from").val() ?? "";
+
+                $.ajax({
+                    url: "{{ route('flight-watch.remove_multiple_flights') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_ids': flight_ids,
+                        'removal_reason': removal_reason,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                        } else {
+                            $("#removeMultipleFlightModal").modal('hide');
+                            $("#remove_multiple_flight_form")[0].reset();
+                            toastr.success("Success", data.message, '');
+                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                            if (action_from == "Live") {
+                                loadLiveFlights();
+                            } else if (action_from == "Cancel") {
+                                loadCancelFlights();
+                            } else if (action_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            } else if (action_from == "Remove") {
+                                loadRemoveFlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
                     }
                 });
-
-                $("#remove_multiple_flight_form").submit(function(e){
-                    e.preventDefault();
-
-                    var removal_reason          =   $('#rm_removal_reason').val()??'';
-                    var flight_ids              =   $('#rm_flight_ids').val()??'';
-                    var action_from             =   $("#rm_action_from").val()??"";
-
-                    $.ajax({
-                        url: "{{route('flight-watch.remove_multiple_flights')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_ids': flight_ids,
-                            'removal_reason': removal_reason,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
-                                $("#removeMultipleFlightModal").modal('hide');
-                                $("#remove_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
-                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                                if (action_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(action_from == "Cancel"){
-                                    loadCancelFlights();
-                                } else if(action_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                } else if(action_from == "Remove") {
-                                    loadRemoveFlights();
-                                }
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
-                        }
-                    });
-                });
+            });
             //Remove Multiple Flights Begin
 
             //Restore Multiple Flights Begin
-                $(document).on('click','.restoreFlightMultiple',function(){
-                    var action_from = $(this).attr("action-from");
-                    var checkedIds = []; // Array to store checked checkbox IDs
-                    $('.'+action_from+'-select-checkbox:checked').each(function(){
-                        checkedIds.push($(this).val()); // Push the value (ID) of checked checkboxes into the array
-                    });
+            $(document).on('click', '.restoreFlightMultiple', function() {
+                var action_from = $(this).attr("action-from");
+                var checkedIds = []; // Array to store checked checkbox IDs
+                $('.' + action_from + '-select-checkbox:checked').each(function() {
+                    checkedIds.push($(this)
+                .val()); // Push the value (ID) of checked checkboxes into the array
+                });
 
-                    if(checkedIds.length > 0) {
-                        $('#restoreMultipleFlightModal').modal("show");
-                        $("#restore_m_action_from").val(action_from);
-                        $("#restore_m_flight_ids").val(checkedIds);
+                if (checkedIds.length > 0) {
+                    $('#restoreMultipleFlightModal').modal("show");
+                    $("#restore_m_action_from").val(action_from);
+                    $("#restore_m_flight_ids").val(checkedIds);
 
-                    } else {
-                        toastr.error("Error", "Please checked the checkbox first", '');
+                } else {
+                    toastr.error("Error", "Please checked the checkbox first", '');
+                }
+            });
+
+            $("#restore_multiple_flight_form").submit(function(e) {
+                e.preventDefault();
+                var flight_ids = $('#restore_m_flight_ids').val() ?? '';
+                var action_from = $("#restore_m_action_from").val() ?? "";
+
+                $.ajax({
+                    url: "{{ route('flight-watch.restore_multiple_flights') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_ids': flight_ids,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                        } else {
+                            $("#restoreMultipleFlightModal").modal('hide');
+                            $("#restore_multiple_flight_form")[0].reset();
+                            toastr.success("Success", data.message, '');
+                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                            if (action_from == "Live") {
+                                loadLiveFlights();
+                            } else if (action_from == "Cancel") {
+                                loadCancelFlights();
+                            } else if (action_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            } else if (action_from == "Remove") {
+                                loadRemoveFlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
                     }
                 });
-
-                $("#restore_multiple_flight_form").submit(function(e){
-                    e.preventDefault();
-                    var flight_ids              =   $('#restore_m_flight_ids').val()??'';
-                    var action_from             =   $("#restore_m_action_from").val()??"";
-
-                    $.ajax({
-                        url: "{{route('flight-watch.restore_multiple_flights')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_ids': flight_ids,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
-                                $("#restoreMultipleFlightModal").modal('hide');
-                                $("#restore_multiple_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
-                                $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                                if (action_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(action_from == "Cancel"){
-                                    loadCancelFlights();
-                                } else if(action_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                } else if(action_from == "Remove") {
-                                    loadRemoveFlights();
-                                }
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
-                        }
-                    });
-                });
+            });
             //Restore Multiple Flights End
 
             //Restore Flight Begin
-                $(document).on('click','.restoreFlight',function(){
-                    var flight_id = $(this).attr('data-id');
-                    var flight_datetime = $(this).attr('data-date');
-                    var restore_from = $(this).attr('restore-from');
-                    var flight_info = $(this).attr('flight-info');
-                    $("#restore_heading").text('Restore Flight ('+flight_info+')')
-                    $("#r_flight_id").val(flight_id);
-                    $("#r_flight_datetime").val(flight_datetime);
-                    $("#restore_from").val(restore_from);
-                    $('#restoreFlightModal').modal('show');
-                });
+            $(document).on('click', '.restoreFlight', function() {
+                var flight_id = $(this).attr('data-id');
+                var flight_datetime = $(this).attr('data-date');
+                var restore_from = $(this).attr('restore-from');
+                var flight_info = $(this).attr('flight-info');
+                $("#restore_heading").text('Restore Flight (' + flight_info + ')')
+                $("#r_flight_id").val(flight_id);
+                $("#r_flight_datetime").val(flight_datetime);
+                $("#restore_from").val(restore_from);
+                $('#restoreFlightModal').modal('show');
+            });
 
-                $("#restore_flight_form").submit(function(e){
-                    e.preventDefault();
-                    var flight_id           =   $('#r_flight_id').val()??'';
-                    var flight_datetime     =   $('#r_flight_datetime').val()??'';
-                    var restore_from        =   $("#restore_from").val()??"";
+            $("#restore_flight_form").submit(function(e) {
+                e.preventDefault();
+                var flight_id = $('#r_flight_id').val() ?? '';
+                var flight_datetime = $('#r_flight_datetime').val() ?? '';
+                var restore_from = $("#restore_from").val() ?? "";
 
-                    $.ajax({
-                        url: "{{route('flight-watch.restore_flight')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime':flight_datetime,
-                            'flight_id': flight_id,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
-                                $("#restoreFlightModal").modal('hide');
-                                $("#restore_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
-                                if (restore_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(restore_from == "Cancel"){
-                                    loadCancelFlights();
-                                } else if(restore_from == "Remove"){
-                                    loadRemoveFlights();
-                                } else if(restore_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                }
+                $.ajax({
+                    url: "{{ route('flight-watch.restore_flight') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_datetime': flight_datetime,
+                        'flight_id': flight_id,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                        } else {
+                            $("#restoreFlightModal").modal('hide');
+                            $("#restore_flight_form")[0].reset();
+                            toastr.success("Success", data.message, '');
+                            if (restore_from == "Live") {
+                                loadLiveFlights();
+                            } else if (restore_from == "Cancel") {
+                                loadCancelFlights();
+                            } else if (restore_from == "Remove") {
+                                loadRemoveFlights();
+                            } else if (restore_from == "AutoCreated") {
+                                loadAutoCreatedlights();
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
                         }
-                    });
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
+                    }
                 });
+            });
             //Restore Flight End
 
             //Remove Flight Begin
-                $(document).on('click','.removeFlight',function(){
-                    var flight_id = $(this).attr('data-id');
-                    var flight_datetime = $(this).attr('data-date');
-                    var remove_from = $(this).attr('remove-from');
-                    var flight_info = $(this).attr('flight-info');
-                    $("#remove_heading").text('Remove Flight ('+flight_info+')')
-                    $("#r_flight_id").val(flight_id);
-                    $("#r_flight_datetime").val(flight_datetime);
-                    $("#remove_from").val(remove_from);
-                    $('#removeFlightModal').modal('show');
-                    if (remove_from == "Live") {
-                        $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
-                        // $("#removal_reason").attr('required', 'required');
-                    } else {
-                        $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
-                        $("#removal_reason").removeAttr('required');
+            $(document).on('click', '.removeFlight', function() {
+                var flight_id = $(this).attr('data-id');
+                var flight_datetime = $(this).attr('data-date');
+                var remove_from = $(this).attr('remove-from');
+                var flight_info = $(this).attr('flight-info');
+                $("#remove_heading").text('Remove Flight (' + flight_info + ')')
+                $("#r_flight_id").val(flight_id);
+                $("#r_flight_datetime").val(flight_datetime);
+                $("#remove_from").val(remove_from);
+                $('#removeFlightModal').modal('show');
+                if (remove_from == "Live") {
+                    $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
+                    // $("#removal_reason").attr('required', 'required');
+                } else {
+                    $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
+                    $("#removal_reason").removeAttr('required');
+                }
+            });
+
+            $("#remove_flight_form").submit(function(e) {
+                e.preventDefault();
+                var removal_reason = $('#removal_reason').val() ?? '';
+                var flight_id = $('#r_flight_id').val() ?? '';
+                var flight_datetime = $('#r_flight_datetime').val() ?? '';
+                var remove_from = $("#remove_from").val() ?? "";
+
+                $.ajax({
+                    url: "{{ route('flight-watch.remove_flight') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_datetime': flight_datetime,
+                        'flight_id': flight_id,
+                        'removal_reason': removal_reason,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                            // if (data.error_code == "error_exception") {
+                            // } else {
+                            //     $("#error_note_1").text(data.message);
+                            // }
+                        } else {
+                            $("#removeFlightModal").modal('hide');
+                            $("#remove_flight_form")[0].reset();
+                            toastr.success("Success", data.message, '');
+                            if (remove_from == "Live") {
+                                loadLiveFlights();
+                            } else if (remove_from == "Cancel") {
+                                loadCancelFlights();
+                            } else if (remove_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to remove flight";
+                        toastr.error("Error", errorMessage, '');
                     }
                 });
 
-                $("#remove_flight_form").submit(function(e){
-                    e.preventDefault();
-                    var removal_reason = $('#removal_reason').val()??'';
-                    var flight_id   =   $('#r_flight_id').val()??'';
-                    var flight_datetime   =   $('#r_flight_datetime').val()??'';
-                    var remove_from = $("#remove_from").val()??"";
-
-                    $.ajax({
-                        url: "{{route('flight-watch.remove_flight')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime':flight_datetime,
-                            'flight_id': flight_id,
-                            'removal_reason': removal_reason,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                                // if (data.error_code == "error_exception") {
-                                // } else {
-                                //     $("#error_note_1").text(data.message);
-                                // }
-                            } else {
-                                $("#removeFlightModal").modal('hide');
-                                $("#remove_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
-                                if (remove_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(remove_from == "Cancel"){
-                                    loadCancelFlights();
-                                } else if(remove_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                }
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
-                        }
-                    });
-
-                });
+            });
             //Remove Flight End
 
             //Cancel Flight Begin
-                $(document).on('click','.cancelFlight',function(){
-                    var flight_id = $(this).attr('data-id');
-                    var flight_datetime = $(this).attr('data-date');
-                    var cancel_from = $(this).attr('cancel-from');
-                    var flight_info = $(this).attr('flight-info');
-                    $("#heading").text('Cancel Flight ('+flight_info+')')
-                    $("#c_flight_id").val(flight_id);
-                    $("#c_flight_datetime").val(flight_datetime);
-                    $("#cancel_from").val(cancel_from);
-                    $('#cancelFlightModal').modal('show');
-                    if (cancel_from == "Live") {
-                        $("#cancellation_reason").closest('.col-md-12').find('.text-danger').show();
-                        $("#cancellation_reason").attr('required', 'required');
+            $(document).on('click', '.cancelFlight', function() {
+                var flight_id = $(this).attr('data-id');
+                var flight_datetime = $(this).attr('data-date');
+                var cancel_from = $(this).attr('cancel-from');
+                var flight_info = $(this).attr('flight-info');
+                $("#heading").text('Cancel Flight (' + flight_info + ')')
+                $("#c_flight_id").val(flight_id);
+                $("#c_flight_datetime").val(flight_datetime);
+                $("#cancel_from").val(cancel_from);
+                $('#cancelFlightModal').modal('show');
+                if (cancel_from == "Live") {
+                    $("#cancellation_reason").closest('.col-md-12').find('.text-danger').show();
+                    $("#cancellation_reason").attr('required', 'required');
 
-                        $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').show();
-                        $("#cancellation_received_at").attr('required', 'required');
-                    } else {
-                        $("#cancellation_reason").closest('.col-md-12').find('.text-danger').hide();
-                        $("#cancellation_reason").removeAttr('required');
+                    $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').show();
+                    $("#cancellation_received_at").attr('required', 'required');
+                } else {
+                    $("#cancellation_reason").closest('.col-md-12').find('.text-danger').hide();
+                    $("#cancellation_reason").removeAttr('required');
 
-                        $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').hide();
-                        $("#cancellation_received_at").removeAttr('required');
+                    $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').hide();
+                    $("#cancellation_received_at").removeAttr('required');
+                }
+            });
+
+            $("#cancel_flight_form").submit(function(e) {
+                e.preventDefault();
+                // var form_fields =   $(this).serializeArray();
+                // console.log(form_fields);
+
+                var cancellation_reason = $('#cancellation_reason').val() ?? '';
+                var cancellation_received_at = $('#cancellation_received_at').val() ?? '';
+                var sod_completed = $('#sod_completed').prop('checked') ? 1 : '';;
+                var flight_id = $('#c_flight_id').val() ?? '';
+                var flight_datetime = $('#c_flight_datetime').val() ?? '';
+                var cancel_from = $("#cancel_from").val() ?? "";
+
+                $.ajax({
+                    url: "{{ route('flight-watch.cancel_flight') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_datetime': flight_datetime,
+                        'flight_id': flight_id,
+                        'cancellation_reason': cancellation_reason,
+                        'cancellation_received_at': cancellation_received_at,
+                        'sod_completed': sod_completed,
+                        'updated_by_id': "{{ \Auth::user()->id }}"
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            toastr.error("Error", data.message, '');
+                            // if (data.error_code == "error_exception") {
+                            // } else {
+                            //     $("#error_note_1").text(data.message);
+                            // }
+                        } else {
+                            $("#cancelFlightModal").modal('hide');
+                            $("#cancel_flight_form")[0].reset();
+                            toastr.success("", data.message, '');
+                            if (cancel_from == "Live") {
+                                loadLiveFlights();
+                            } else if (cancel_from == "Remove") {
+                                loadRemoveFlights();
+                            } else if (cancel_from == "AutoCreated") {
+                                loadAutoCreatedlights();
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to cancel flight";
+                        toastr.error("Error", errorMessage, '');
                     }
                 });
 
-                $("#cancel_flight_form").submit(function(e){
-                    e.preventDefault();
-                    // var form_fields =   $(this).serializeArray();
-                    // console.log(form_fields);
-
-                    var cancellation_reason = $('#cancellation_reason').val()??'';
-                    var cancellation_received_at = $('#cancellation_received_at').val()??'';
-                    var sod_completed = $('#sod_completed').prop('checked')?1:'';;
-                    var flight_id   =   $('#c_flight_id').val()??'';
-                    var flight_datetime   =   $('#c_flight_datetime').val()??'';
-                    var cancel_from = $("#cancel_from").val()??"";
-
-                    $.ajax({
-                        url: "{{route('flight-watch.cancel_flight')}}",
-                        method: 'POST',
-                        data: {
-                            'flight_datetime':flight_datetime,
-                            'flight_id': flight_id,
-                            'cancellation_reason': cancellation_reason,
-                            'cancellation_received_at':cancellation_received_at,
-                            'sod_completed': sod_completed,
-                            'updated_by_id': "{{\Auth::user()->id}}"
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                                // if (data.error_code == "error_exception") {
-                                // } else {
-                                //     $("#error_note_1").text(data.message);
-                                // }
-                            } else {
-                                $("#cancelFlightModal").modal('hide');
-                                $("#cancel_flight_form")[0].reset();
-                                toastr.success("", data.message, '');
-                                if (cancel_from == "Live") {
-                                    loadLiveFlights();
-                                } else if(cancel_from == "Remove"){
-                                    loadRemoveFlights();
-                                } else if(cancel_from == "AutoCreated") {
-                                    loadAutoCreatedlights();
-                                }
-                            }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to cancel flight";
-                            toastr.error("Error", errorMessage, '');
-                        }
-                    });
-
-                });
+            });
             //Cancel Flight End
 
         });
     </script>
-    @endpush
+@endpush
 <script>
     // Function to initialize intlTelInput for a given input element and hidden input
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
@@ -1277,7 +1500,7 @@
 </script>
 
 <style>
-.iti.iti--allow-dropdown.iti--separate-dial-code {
-    width: 100% !important;
-}
+    .iti.iti--allow-dropdown.iti--separate-dial-code {
+        width: 100% !important;
+    }
 </style>
