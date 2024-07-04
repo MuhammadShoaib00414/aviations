@@ -12,6 +12,7 @@ class Airport extends Model
     use HasFactory;
 
     protected $fillable = [
+        'openflight_id',
         'ident',
         'airport_type_id',
         'name',
@@ -26,6 +27,7 @@ class Airport extends Model
         'elevation_ft',
         'timezone',
         'dst',
+        'timezone_id',
         'tz_database_time_zone',
         'continent',
         'municipality',

@@ -120,13 +120,17 @@ class AirlineController extends Controller
                 ->addIndexColumn() 
                 
                 ->addColumn('name', function ($row) {
-                    $iata   =   !empty($row->iata) ?$row->iata.' | ':'';
-                    $icao   =   !empty($row->icao) ?$row->icao.' | ':'';
-                    $name   =   $row->name ?$row->name: '--';
-                    
-                    $name   =   $iata.$icao.$name;
+                    $icao = !empty($row->icao) ? $row->icao :' ';
+                    $iata = !empty($row->iata) ? $row->iata :' ';
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . $name. '</a>';
+                    $icao = '<div style="width:30px!important">'.$icao.'</div>|&nbsp;';
+                    $iata = '<div style="width:20px!important">'.$iata.'</div>|&nbsp;';
+
+                    $name = !empty($row->name) ? $row->name : '--';
+
+                    $name =  $icao. $iata . $name;
+
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];

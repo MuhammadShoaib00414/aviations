@@ -480,10 +480,24 @@
                                     if ($atd !== '--' && $std !== '--') {
                                         $time1 = new DateTime($atd);
                                         $time2 = new DateTime($std);
-                                        $interval = $time1->diff($time2);
-                                        $hours = $interval->format('%h');
-                                        $minutes = $interval->format('%i');
-                                        $total_minutes = $hours * 60 + $minutes;
+
+                                        // Check if $atd is less than $std
+                                        if ($time1 < $time2) {
+                                            $interval = $time2->diff($time1);  // Reverse the order to get a positive interval
+                                            $hours = $interval->format('%h');
+                                            $minutes = $interval->format('%i');
+                                            $total_minutes = -($hours * 60 + $minutes);  // Negate the result
+                                        } else {
+                                            $interval = $time1->diff($time2);
+                                            $hours = $interval->format('%h');
+                                            $minutes = $interval->format('%i');
+                                            $total_minutes = $hours * 60 + $minutes;
+                                        }
+
+                                        // Check if the result is negative and display '--' if it is
+                                        if ($total_minutes < 0) {
+                                            $total_minutes = '--';
+                                        }
                                     } else {
                                         $total_minutes = '--';
                                     }
@@ -939,9 +953,7 @@
                                 </td>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text"
-                                        value="{{ $flight_details['flight']['pax_a_actual'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        id="pax_a_actual">
+                                        value="{{ $flight_details['flight']['pax_a_actual'] }}" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_a_actual">
                                 </td>
                                 <td class="border-0 text-center">
 
@@ -960,24 +972,37 @@
 
                                 </td>
                                 <td class="border-0 text-center">
-
+                                   
                                     @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
-                                    <input type="text" name="text"
-                                    value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                    id="pax_y_actual">
-
-                                    @else
-
-                                    <input type="text" name="text"
-                                        value="{{ $flight_details['flight']['pax_y_actual'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
+                                        <input type="text" name="text"
+                                        value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
                                         id="pax_y_actual">
+                                    @else
+                                        <input type="text" name="text"
+                                            value="{{ $flight_details['flight']['pax_y_actual'] }}" autocomplete="off"
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
+                                            id="pax_y_actual">
                                     @endif
 
                                 </td>
                                 <td class="border-0 text-center">
-                                    <input type="text" name="text" value="" autocomplete="off"
+                                    <?php 
+                                    $actual_pax_row1_total = 0;
+
+                                    $actual_pax_row1_total += ($flight_details['flight']['pax_a_actual'] != "" && $flight_details['flight']['pax_a_actual'] != "-")?$flight_details['flight']['pax_a_actual']:0;
+
+                                    $actual_pax_row1_total += ($flight_details['flight']['pax_c_actual'] != "" && $flight_details['flight']['pax_c_actual'] != "-")?$flight_details['flight']['pax_c_actual']:0;
+    
+                                    $actual_pax_row1_total += ($flight_details['flight']['pax_w_actual'] != "" && $flight_details['flight']['pax_w_actual'] != "-")?$flight_details['flight']['pax_w_actual']:0;
+
+                                    if($flight_details['airline']['flag_mvt_ldm'] == 1){
+                                        $actual_pax_row1_total += ($flight_details['flight']['pax_mvt_total'] != "" && $flight_details['flight']['pax_mvt_total'] != "-")?$flight_details['flight']['pax_mvt_total']:0;
+                                    } else {
+                                        $actual_pax_row1_total += ($flight_details['flight']['pax_y_actual'] != "" && $flight_details['flight']['pax_y_actual'] != "-")?$flight_details['flight']['pax_y_actual']:0;
+
+                                    }
+                                    ?>
+                                    <input type="text" name="text" value="{{$actual_pax_row1_total}}" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                                 </td>
                                 <td class="border-0 text-center">
@@ -4763,11 +4788,33 @@
             <div class="modal-body py-4">
                 <div class="row">
                     <input type="hidden" value="" id="addAircraftType_airline_id" name="airline_id">
+                    <?php
+                    // $tooltip_timings_dep = '';
+                    //     if(isset($flight_details['flight']['atd']['time']) and !empty($flight_details['flight']['atd']['time']) and $flight_details['flight']['atd']['time'] != "--") {
+                    //         $tooltip_timings_dep = 'ATD <span style="color: black; font-size: 10px">' .$flight_details['flight']['atd']['time'] . '</span>';
+                    //     }elseif(isset($flight_details['flight']['etd']['time']) and !empty($flight_details['flight']['etd']['time']) and $flight_details['flight']['etd']['time'] != "--") {
+                    //         $tooltip_timings_dep = 'ETD <span style="color: black; font-size: 10px">' .$flight_details['flight']['etd']['time'] . '</span>';
+                    //     }elseif(isset($flight_details['flight']['ptd']['time']) and !empty($flight_details['flight']['ptd']['time']) and $flight_details['flight']['ptd']['time'] != "--") {
+                    //         $tooltip_timings_dep = 'PTD <span style="color: black; font-size: 10px">' . $flight_details['flight']['ptd']['time'] . '</span>';
+                    //     }elseif(isset($flight_details['flight']['std']['time']) and !empty($flight_details['flight']['std']['time']) and $flight_details['flight']['std']['time'] != "--") {
+                    //         $tooltip_timings_dep = 'STD <span style="color: black; font-size: 10px">' . $flight_details['flight']['std']['time']. '</span>';
+                    //     }
+
+                    ?>
+                    <div class="col-sm-12  mt-4">
+                        <h6 class="removeCancelHeading">
+                            {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}  
+                            {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}} 
+                            {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} | 
+                            {{$flight_details['aircraft']['name']?$flight_details['aircraft']['name'].' | ':''}}
+                        {{$flight_details['aircraftType']['icao']?$flight_details['aircraftType']['icao'].' | ':''}}
+                        {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>                        
+                    </div>
 
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-lg-225px">Reason For Removal (optional)</label>
                         <div class="input-group ms-6">
-                            <textarea cols="50" rows="4" type="text"
+                            <textarea cols="50" rows="2" type="text"
                                 class="input rounded border border-dark fs-8 border-opacity-50" value="" name="removal_reason"
                                 id="removal_reason" placeholder="Reason for Removal"></textarea>
                         </div>
@@ -4809,6 +4856,15 @@
                 <div class="modal-body py-4">
                     <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                         <input type="hidden" name="flight_id" id="c_flight_id">
+                        <div class="col-sm-12  mt-4">
+                            <h6 class="removeCancelHeading">
+                                {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}  
+                                {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}} 
+                                {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} | 
+                                {{$flight_details['aircraft']['name']?$flight_details['aircraft']['name'].' | ':''}}
+                            {{$flight_details['aircraftType']['icao']?$flight_details['aircraftType']['icao'].' | ':''}}
+                            {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>                        
+                        </div>
                         <div class="col-md-12 mb-2">
                             <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
                             <input type="text"

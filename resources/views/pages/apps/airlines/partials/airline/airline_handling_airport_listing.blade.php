@@ -1,0 +1,230 @@
+
+@php
+$h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
+@endphp
+@push('styles')
+<style>
+    table.terminalsTable {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    table.terminalsTable tr td {
+        white-space: nowrap;
+        border: 1px solid #ddd !important;
+        padding: 2px!important;
+    }
+    
+    .form-check-input:checked {
+        background-color: #0075ff!important;
+        border-color: #0075ff!important;
+    }
+
+    .form-check {
+        margin-bottom: 0px !important;
+        padding-left: 0 !important;
+        margin-right: 8px !important;
+        margin-left: 8px !important;
+    }
+</style>
+@endpush
+
+<div class="row mt-2">
+    <div class="col searchCol ">
+        <div class="d-flex align-items-center position-relative">
+            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <span class="path1"></span>
+                <span class="path2"></span>
+            </i>
+            <input type="text" data-kt-docs-table-filter="search" id="airlineHandlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+        </div>
+    </div>
+    <div class="col-sm-5 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns">
+            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-down fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                Export Report
+            </button>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                </div>
+            </div>
+            <div id="kt_datatable_export_buttons" class="d-none"></div>
+            <div data-kt-docs-table-toolbar="base">
+                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-filter fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Filters
+                </button>
+                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                    id="kt-toolbar-filter">
+                    <div class="px-7 py-5">
+                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                    </div>
+                    <div class="separator border-gray-200"></div>
+                    <div class="px-7 py-5">
+                        <section class="mb-10">
+                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                    id="filter_status">
+
+                                    <option selected="" value="Y">Online</option>
+                                    <option value="N">Offline</option>&gt;
+                                </select>
+                            </div>
+                        </section>
+
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                data-kt-docs-table-filter="filter">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class=" table-responsive">
+    <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_listing">
+        <thead>
+            <tr>
+                <th class="text-center align-middle" style="width: 15px!important;">No</th>
+                <th class="text-center align-middle py-3 px-5">Airline</th>
+                @forelse($h_airports as $h_airport)
+                    <th class="text-center align-middle px-5 text-nowrap">{{ $h_airport->iata_code }}</th>
+                @empty
+                @endforelse              
+            </tr>
+
+        </thead>
+    </table>
+</div>
+
+@push('scripts')
+<script>
+    function airline_handling_airports(){
+
+        if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_listing')) {
+            $('#kt_table_handling_airline_listing').DataTable().destroy();
+        }
+
+        DataTable = $('#kt_table_handling_airline_listing').DataTable({
+            processing: true,
+            serverSide: false,
+            // search: {
+            //     custom: true,
+            //     selector: $('[name="datatables-search"]')
+            // },
+            enableExport: true,
+            paging: false,
+            reportName: "Export Airline Handling Airports",
+            lengthChange: false,
+            ajax: {
+                url: "{{ route('admin.airport.handling_airline') }}",
+                // data: {
+                //     filter_status: 'Y',
+                // },
+                type: "GET",
+            },
+            columns: [
+                    { 
+                        data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
+                    },
+                    { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+                
+                     @foreach($h_airports as $h_airport)
+                        @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
+                            {
+                                orderable: false,
+                                searchable: false,
+                                data: 'h_airports.{{ $loop->index }}',
+                                class: 'text-center',
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data;
+                                    return data ? data : '';
+                                }
+                            },
+                        @else
+                            {
+                                data: 'h_airports.{{ $loop->index }}',
+                                name: 'h_airports.{{ $loop->index }}',
+                                class: 'text-center',
+                                searchable: false,
+                                orderable: false,
+                                render: function(data, type, row) {
+                                    if (type === 'display') {
+                                        return $('<span/>').html(data).text();
+                                    }
+                                    return data; 
+                                    return data ? data : '';
+                                }
+                            },
+                        @endif
+                    @endforeach
+                ],
+            //     columnDefs: [
+            //     {
+            //         targets: [1,2],
+            //         render: function(data, type, row, meta) {
+            //             if (type === 'display') {
+            //                 return $('<div/>').html(data).text();
+            //             }
+            //             return data;
+            //         }
+            //     }
+            // ],
+            // order: [[0, 'ASC']]
+        });
+
+        $('#airlineHandlingAirportSearch').on('keyup', function() {
+            DataTable.search($('#airlineHandlingAirportSearch').val()).draw();
+        });
+
+        // $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
+        //     const btn = $(e.currentTarget);
+        //     const filter_status = $('[name="filter_status"]');
+
+        //     if (btn.is('.btn-filter-apply')) {
+        //         DataTable.settings()[0].ajax.data.filter_status = filter_status.val();
+        //     }
+
+        //     if (btn.is('.btn-filter-reset')) {
+        //         DataTable.settings()[0].ajax.data.filter_status = 'Y';
+        //         filter_status.eq(1).prop('selected', true);
+        //     }
+
+        //     DataTable.ajax.reload();
+        // });
+            
+    };
+
+    $('#airline_handling_airports').on('click', function () {
+        airline_handling_airports();
+    });
+</script>
+@endpush

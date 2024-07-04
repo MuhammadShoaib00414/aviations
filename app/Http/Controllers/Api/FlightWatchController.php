@@ -742,6 +742,120 @@ class FlightWatchController extends Controller
         return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays'));
     }
 
+    public function addNewFormPopup(Request $request)
+    {
+        $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
+                                ->where('active', '=', 'Y')
+                                ->orderBy('name', 'asc')
+                                ->get();
+
+        $flight_numbers         = FlightNumber::with('departureAirport')->with('arrivalAirport')->get();
+        $airports = Airport::select('id','iata_code','icao_code')->where('handling_airport',1)->get();
+        $aircrafts = Aircraft::select('id', 'name', 'mvt_name')
+                                ->orderBy('name', 'asc')
+                                // ->where('airline_id',$flight_details['airline_id'])
+                                ->get();
+        return view('partials.modals.add_flight_form_popup',compact('airlines','flight_numbers','airports','aircrafts'));
+    }
+
+    public function addFlightFromPopup(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'airline_id_main'        =>  ['required'],
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $airline = Airline::where('id',$request->airline_id_main)->first();
+
+            $flight_number = $request->flight_number_main;
+            $parts = preg_split("/[\s-]+/", $flight_number, 2); 
+            if (count($parts) > 1) {
+                $fn     =   trim($parts[1]);
+            } else {
+                $fn     =   $flight_number;
+            }
+
+            $flight_info    =   $fn;
+            if (!empty($airline)) {
+                if (!empty($airline->iata)) {
+                    $flight_info    =   $airline->iata.' '.$fn;
+                } elseif (!empty($airline->icao)) {
+                    $flight_info    =   $airline->icao.' '.$fn;
+                }
+            }
+
+            $flight_number  =   FlightNumber::where([
+                    'flight_info'               =>  $flight_info,
+                    'airline_id'                =>  $airline->id,
+                    'departure_airport_id'      =>  $request->departure_airport_id_main,
+                    'arrival_airport_id'        =>  $request->arrival_airport_id_main,
+                ])->first();
+
+            if (empty($flight_number)) {
+                $flight_number     =   FlightNumber::create([
+                    'flight_number'         =>  $fn,
+                    'flight_info'           =>  $flight_info,
+                    'airline_id'            =>  $airline->id,
+                    'departure_airport_id'  =>  $request->departure_airport_id_main,
+                    'arrival_airport_id'    =>  $request->arrival_airport_id_main,
+                ]);            
+            } 
+
+            if (!empty($flight_number)) {
+                $date = Carbon::parse($request->flight_datetime_main);
+                $flight_day    =   $date->day;
+                $flight_datetime = $date->format("Y-m-d");
+                
+                $flight = Flight::create([
+                    'airline_id'                =>  $airline->id,
+                    'master_id'                 =>  $flight_number->id,
+                    'flight_info'               =>  $flight_number->flight_info,
+                    'flight_day'                =>  $flight_day,
+                    'aircraft_type_id'          =>  $request->aircraft_type_id??NULL,
+                    'aircraft_type_id'          =>  $request->aircraft_id??NULL,
+                    'departure_airport_id'      =>  $request->departure_airport_id_main,
+                    'arrival_airport_id'        =>  $request->arrival_airport_id_main,
+                    'flight_datetime'           =>  $flight_datetime,
+                    'departure_date'            =>  $request->std_main,
+                    'arrival_date'              =>  $request->sta_main,
+                    'std'                       =>  $request->std_main,
+                    'sta'                       =>  $request->sta_main,
+                    'create_type'               =>  'Manual',
+                    'created_by_email'          =>  2,
+                ]);
+                if (!empty($flight)) {
+                    flightSequenceByFlightNumber($flight_datetime);
+                    $reply = 1;
+                    $msg = "Flight created successfully.";
+                }
+            } else {
+                $msg = "Flight number not created.";
+            }
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response([], true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+    }
 
     public function getFlightInfo(Request $request)
     {
@@ -812,6 +926,36 @@ class FlightWatchController extends Controller
             ));
     }
 
+    public function flightDetail(Request $request)
+    {
+        $id                 = $request->get('flight_id');
+        $flightSchedules    = Flight::with(
+                            'catering', 'zone_seating', 'chat_ssr', 'sector_ldm',
+                            'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
+                            'departureAirport:id,country_id,name,city,icao_code,iata_code',
+                            'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
+                            'aircraft:id,name,aircraft_type_id,config_a,config_c,config_w,config_y',
+                            'aircraft.aircraftType:id,icao,iata_name,airline_id',
+                            'departureAirport.country:id,name', 'arrivalAirport.country:id,name',
+                            'aircraftType:id,icao,iata_name,airline_id'
+                            )
+                            ->where('id', $id)
+                            ->first([
+                                'id','id AS flight_id', 'aircraft_id','aircraft_type_id', 'airline_id', 'flight_datetime', 'departure_airport_id','flight_number_id','master_id', 'arrival_airport_id', 'scheduled_departure_time', 'scheduled_arrival_time',
+                                'flight_info','flight_day','std','pta','etd','atd','abn','sta','pta','eta','tdn','ata',
+                                'pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_mvt_total',
+                                'pax_mvt_inf','pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual',
+                                'pax_ch_actual','cmp_total_wt','cmp_1_wt','cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt',
+                                'baggage','baggage_pcs','cargo','cargo_pcs','mail','mail_pcs', 'eic_pcs','transit_pcs','transit','eic','fuel','capacity_f',
+                                'capacity_w','capacity_y','capacity_c','crew','deadhead_crew','cargo_in_cabin','call_sign','gate','pos','etot'
+                                ,'ptd','ctot','tobt','eibt','tsat','flight_special','flight_booking_status','flight_schedule_info','flight_docs_check',
+                                'flight_ramp','flight_other','ckin_desk_used','ckin_desk_no','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked','pax_inf_booked','note_1','note_2',
+                                'capacity_s','capacity_m','capacity_j'
+                            ]);
+
+        $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+        return $flight_details;
+    }
 
     public function getMvt(Request $request)
     {

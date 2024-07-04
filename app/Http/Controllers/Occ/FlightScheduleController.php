@@ -368,7 +368,7 @@ class FlightScheduleController extends Controller
 
                             // $flight_number = FlightNumber::where('flight_info',$flt_no)->first();
                             $flight_number  =   FlightNumber::where([
-                                'flight_info'             =>  $flight_info,
+                                'flight_info'               =>  $flight_info,
                                 'airline_id'                =>  $airline->id,
                                 'departure_airport_id'      =>  $origin_airport->id,
                                 'arrival_airport_id'        =>  $destination_airport->id,
