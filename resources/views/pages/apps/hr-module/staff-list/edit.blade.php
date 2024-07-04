@@ -26,6 +26,12 @@
         </script>
     @endpush
     <style>
+ .cursor-pointer {
+        cursor: pointer;
+    }
+    .invalid {
+        border-color: #bf0707!important;
+    }
 
     </style>
     @section('title')

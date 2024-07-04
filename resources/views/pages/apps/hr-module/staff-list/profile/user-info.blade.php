@@ -186,11 +186,11 @@ border: 0px !important
                 </div>
                 <div class="mt-4 col-lg-12 col-sm-12 col-md-12">
                     <div class="row w-100">
-                        <div class="col-2">
+                        <div class="col-2 pe-0">
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
-                        <div class="col-10 ps-6 pe-0">
+                        <div class="col-10 ps-12 pe-0">
                             <input class="input rounded h-25px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
