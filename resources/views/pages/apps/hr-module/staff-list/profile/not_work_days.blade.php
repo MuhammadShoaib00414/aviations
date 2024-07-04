@@ -133,7 +133,7 @@
 <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
 <input type="hidden" name="user_profile" value="not_work_availability">
 <div class="col-lg-12 text-end">
-    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 6.5rem !important">
+    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 7rem !important">
 </div>
 </div>
 
