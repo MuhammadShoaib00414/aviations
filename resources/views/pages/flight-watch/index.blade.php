@@ -64,7 +64,7 @@
     </div>
     <!--  Remove Flight Modal End -->
 
-    <!-- Cancel Flight modal -->
+    <!-- Cancel Flight modal Begin -->
     <div class="modal fade" id="cancelFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
         <div class="modal-dialog" role="document">
@@ -124,7 +124,32 @@
             </div>
         </div>
     </div>
-    <!-- Cancel Flight modal -->
+    <!-- Cancel Flight modal End -->
+
+    <!-- Add new flight modal Begin -->
+    <div class="modal fade" id="addNewFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Add New Flight</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 addNewFlightFormBody" id="addNewFlightFormBody">
+                    
+                </div>
+                    
+            </div>
+        </div>
+    </div>
+    <!-- Add new flight modal End -->
 
     @push('scripts')
     <script>
@@ -137,6 +162,11 @@
             $(".cancellation_received_at").datetimepicker({
                 format:'Y-m-d H:i',
                 step:5,
+            });
+
+            $('.dmyDatepicker').datetimepicker({
+                format:'d-M-Y',
+                timepicker:false
             });
 
             document.addEventListener('mouseover', function (event) {
@@ -221,16 +251,46 @@
                             }
                         });
                         
+                    } else if(key === "new"){
+                        let flightid = extractFlightID(opt.$trigger[0].id);
+                        $.ajax({
+                            url: "{{url('api/flight-watch/add-new-form-popup')}}",
+                            method: 'GET',
+                            data: {
+                                'flight_id': flightid
+                            },
+                            success: function(data) {
+                                $("#addNewFlightFormBody").html(data);
+                                $("#addNewFlightModalMain").modal('show');
+
+                                $('#manualCreatedFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
+                                
+                                $('.dmyDatepicker').datetimepicker({
+                                    format:'d-M-Y',
+                                    timepicker:false
+                                });
+                                $(".datetimepicker-input").datetimepicker({
+                                    format:'Y-m-d H:i',
+                                    step: 5,
+                                    closeOnDateSelect: true
+                                });
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
                     }
                     if(key === "details"){
                         flightInfo(flightid);
                     }
                 },
                 items: {
-                    "new": {name: "New Flight", icon: "add"},
+                    "new": {name: "Add New Flight", icon: "add"},
                     "sep1": "---------",
                     "cancel": {name: "Cancel Flight", icon: "quit"},
                     "remove": {name: "Remove Flight", icon: "delete"},
+                    "edit": {name: "Edit Flight", icon: "edit"},
                     "sep2": "---------",
                     "merge": {name: "Merge Flights", icon: "paste"}
                 }
@@ -310,6 +370,92 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
+            });
+
+            $(document).on('click', '#manual_entry_main', function(e) {
+                e.preventDefault();
+                $(this).attr('disabled', true);
+                $(this).html('Adding...');
+                let message = $("#message_main").val();
+                if (message) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('manual_entry') }}",
+                        data: {
+                            message: message,
+                            user_email: "{{ auth()->user()->email }}"
+                        },
+                        success: function(data) {
+                            toastr.success("", "Manual  Entry Added !", "");
+                            var startDate = timeline.start;
+                            var day = startDate.getDate();
+                            var month = startDate.toLocaleString('default', {
+                                month: 'short'
+                            });
+                            var year = startDate.getFullYear().toString().substr(-2);
+                            var selected_date = day + ' ' + month + ' ' + year;
+                            customMethod(selected_date)
+                            my_method(selected_date);
+                            $("#addNewFlightModalMain").modal('hide');
+                        }
+                    });
+                } else {
+                    toastr.error("", "Please provide Message!", "");
+                }
+                $(this).removeAttr('disabled');
+                $(this).html('Submit');
+            });
+
+            $(document).on('submit','#manualCreatedFormMain',function(e){
+                e.preventDefault();
+                $(".manualCreatedMainSubmitBtn").attr('disabled', true);
+                $(".manualCreatedMainSubmitBtn").text('Please wait...');
+                var form_fields = $(this).serializeArray();
+                var airline_id = $("#airline_id_main").val()??'';
+                var flight_number = $("#flight_number_main").val();
+                var departure_airport_id = $("#departure_airport_id_main").val();
+                var arrival_airport_id = $("#arrival_airport_id_main").val();
+                var flight_datetime = $("#flight_datetime_main").val();
+                var aircraft_type_id = $("#aircraft_type_id_main").val();
+                var std = $("#std_main").val();
+                var sta = $("#sta_main").val();
+
+                let flag = true;
+                if(airline_id == "") {
+                    toastr.error("", "Airline is required!", "");
+                    flag = false;
+                }
+
+                if (flag) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.addFlightFromPopup') }}",
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    toastr.error("", data.message, "");
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#addNewFlightModalMain").modal('hide');
+                                $("#manualCreatedFormMain")[0].reset();
+                                customMethod(flight_datetime)
+                                my_method(flight_datetime)
+                                toastr.success("", data.message, "");
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                } 
+                $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                $(".manualCreatedMainSubmitBtn").text('Submit');
             });
         });
     </script>
