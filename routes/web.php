@@ -111,8 +111,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
-        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline'); 
-        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports'); 
+        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');
+        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports');
         Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
@@ -126,9 +126,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
-        
-        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports'); 
-        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit'); 
+
+        Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
+        Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
@@ -298,6 +298,7 @@ Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
 Route::view('/cal-parse', 'pages.custom.cal_parse');
 Route::view('/psm-parse', 'pages.custom.psm_parse');
+Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');

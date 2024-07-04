@@ -1,6 +1,7 @@
 <?php
 
 use App\libraries\CALMessageParser;
+use App\libraries\DIVMessageParser;
 use App\libraries\LDMMessageParser;
 use App\libraries\MVTMessageParser;
 use App\libraries\PALMessageParser;
@@ -513,6 +514,10 @@ if (!function_exists('decimalToTime')) {
                     }else if (trim($message->message_type) === 'CRF') {
                         $raw_msg    = $message->message ?? null;
                         CRFHandler($message, $raw_msg);
+                    }else if (trim($message->message_type) === 'DIV') {
+                        $raw_msg    = $message->message ?? null;
+                        $parsed_div = (new DIVMessageParser($raw_msg))->parse();
+                        DIVHandler($parsed_div, $message, $raw_msg);
                     }else {
                         $raw_msg = $message->message;
                         $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -1975,6 +1980,113 @@ if (!function_exists('decimalToTime')) {
             $lines = explode("\n", $raw_msg);
             if(isset($lines[1]) and !empty($lines[1]) ) {
                 insertCRFFlight($lines[1], $message, $raw_msg);
+            }
+            return true;
+        }
+    }
+
+    if (!function_exists('DIVHandler'))
+    {
+        function DIVHandler($parsedMessage, $message, $raw_msg): bool
+        {
+            if(!isset($parsedMessage['flight_details']) || empty($parsedMessage['flight_details']) || empty($parsedMessage['message_type'])) {
+                return true;
+            }
+
+            $flight_details                     = $parsedMessage['flight_details'] ?? [];
+            $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
+            $flightDate                         = $parsedMessage['flight_details']['flight_date'] ?? date('Y-m-d');
+            $flightDay                          = (int) $parsedMessage['flight_details']['flight_day'] ?? date('d');
+            $destination_airport_code           = $parsedMessage['flight_details']['destination'] ?? '';
+            $final_destination_airport_code     = $parsedMessage['flight_details']['final_destination'] ?? '';
+            $airline_iata                       = substr($flight_number, 0, 2);
+            $airline_icao                       = substr($flight_number, 0, 3) ?? null;
+            $airline                            = Airline::where('iata', $airline_iata)->orWhere('icao', $airline_icao)->first();
+            $airline_id                         = $airline ? $airline->id : null;
+            $airline_iata                       = $airline ? $airline->iata : null;
+            $db_airline_icao                    = $airline ? $airline->icao : null;
+            $charCount                          = 2;
+            $desiredDate                        = $flightDate;
+            if($airline_icao === $db_airline_icao) {
+                $charCount = 3;
+            }
+
+            $received_time                      = Carbon::parse($message->received_datetime)->format('H:i:s');
+            $flightDateTime                     = Carbon::parse($flightDate)->setTimeFromTimeString($received_time)->format('Y-m-d H:i:s');
+            $flight_info_new                    = trim( $airline_iata . ' ' . ltrim(substr($flight_number, $charCount),0));
+
+            $destination_airport_id             = null;
+            $final_destination_airport_id       = null;
+            $parsedMessage['received_datetime'] = $message->received_datetime;
+            $estimated_arrival                  = $parsedMessage["estimated_arrival"] ?? null;
+            $estimated_arrival_day              = empty($parsedMessage["estimated_arrival_day"]) ? $flightDay : $parsedMessage["estimated_arrival_day"];
+            $arrival_date                       = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day, $flightDate) : null;
+            $eta                                = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival, $flightDate) : null;
+
+            if($destination_airport_code) {
+                $destination_airport_id = Airport::where('iata_code', $destination_airport_code)
+                    ->orWhere('icao_code', $destination_airport_code)
+                    ->orWhere('local_code', $destination_airport_code)
+                    ->value('id');
+            }
+
+            if($final_destination_airport_code) {
+                $final_destination_airport_id = Airport::where('iata_code', $final_destination_airport_code)
+                    ->orWhere('icao_code', $final_destination_airport_code)
+                    ->orWhere('local_code', $final_destination_airport_code)
+                    ->value('id');
+            }
+
+            if($destination_airport_id ===  $final_destination_airport_id) {
+                $destination_airport_id = null;
+            }
+
+            $flight_exist   = Flight::where('flight_info', $flight_info_new)
+                            ->where('flight_day', $flightDay)
+                            ->whereDate('flight_datetime', $flightDate)
+                            ->where(function ($query) use ($destination_airport_id) {
+                                if($destination_airport_id) {
+                                    $query->where('departure_airport_id', $destination_airport_id)
+                                        ->orWhere('departure_airport_id', 0)
+                                        ->orWhereNull('departure_airport_id');
+                                }
+                            })
+                            ->where(function ($query) use ($final_destination_airport_id) {
+                                if($final_destination_airport_id) {
+                                    $query->where('arrival_airport_id', $final_destination_airport_id)
+                                        ->orWhere('arrival_airport_id', 0)
+                                        ->orWhereNull('arrival_airport_id');
+                                }
+                            })
+                            ->first();
+
+            if (!$flight_exist) {
+                $flight_exist2   = Flight::where('flight_info', $flight_info_new)
+                    ->where('flight_day', $flightDay)
+                    ->whereDate('flight_datetime', $flightDate)
+                    ->where(function ($query) use ($destination_airport_id) {
+                        if($destination_airport_id) {
+                            $query->where('departure_airport_id', $destination_airport_id)
+                                ->orWhere('departure_airport_id', 0)
+                                ->orWhereNull('departure_airport_id');
+                        }
+                    })
+                    ->first();
+                if ($flight_exist2) {
+                    $duplicate = $flight_exist2->replicate();
+                    $duplicate->created_at = Carbon::now()->toDateTimeString();
+                    $duplicate->created_by_email = 1;
+                    $duplicate->arrival_airport_id = $final_destination_airport_id;
+                    $duplicate->arrival_date = $arrival_date;
+                    $duplicate->eta = $eta;
+                    $duplicate->save();
+
+                    $newId = $duplicate->id;
+
+                    $master_id = __get_flight_number($duplicate);
+                    $duplicate->master_id = $master_id;
+                    $duplicate->save();
+                }
             }
             return true;
         }
