@@ -3,7 +3,7 @@
 namespace App\Models\HRM;
 
 use Illuminate\Database\Eloquent\Model;
-
+use Carbon\Carbon;
 class Asset extends Model
 {
     protected $table = 'hrm_assets';
@@ -36,5 +36,22 @@ class Asset extends Model
         }
 
         return $users;
+    }
+
+    public function user()
+    {
+        return $this->belongsTo('App\Models\User', 'employee_id', 'id');
+    }
+
+    // Mutator for purchase_date
+    public function setPurchaseDateAttribute($value)
+    {
+        $this->attributes['purchase_date'] = Carbon::parse($value)->format('Y-m-d');
+    }
+
+    // Mutator for supported_date
+    public function setSupportedDateAttribute($value)
+    {
+        $this->attributes['supported_date'] = Carbon::parse($value)->format('Y-m-d');
     }
 }

@@ -9,7 +9,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">{{ __('Create New Leave') }}</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{ __('Create New Asset') }}</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
@@ -62,7 +62,8 @@
                         <div class="form-group">
                             {{ Form::label('purchase_date', __('Assigned Date'), ['class' => 'form-label']) }}
                             <div class="form-icon-user">
-                                {{ Form::text('purchase_date', null, ['class' => 'form-control d_week current_date', 'required' => 'required', 'autocomplete' => 'off']) }}
+                                {{-- {{ Form::text('purchase_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
+                                {{ Form::text('purchase_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
 
                         </div>
@@ -72,7 +73,8 @@
                         <div class="form-group">
                             {{ Form::label('supported_date', __('Support Until'), ['class' => 'form-label']) }}
                             <div class="form-icon-user">
-                                {{ Form::text('supported_date', null, ['class' => 'form-control d_week current_date', 'required' => 'required', 'autocomplete' => 'off']) }}
+                                {{-- {{ Form::text('supported_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
+                                {{ Form::text('supported_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
 
                         </div>
@@ -172,7 +174,6 @@
                 </div>
             </div>
         </div>
-
         <div class="row">
             <div class="col-xl-12">
 
@@ -183,7 +184,7 @@
                             <thead>
                                 <tr>
                                     <th class="px-4 py-1"> {{ __('Name') }}</th>
-                                    <th class="px-4 py-1">{{ __('Name') }}</th>
+                                    {{-- <th class="px-4 py-1">{{ __('Name') }}</th> --}}
                                     <th class="px-4 py-1"> {{ __('Assigned Date') }}</th>
                                     <th class="px-4 py-1"> {{ __('Support Until') }}</th>
                                     <th class="px-4 py-1"> {{ __('Asset ID') }}</th>
@@ -195,7 +196,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($leaves as $leave)
+                                {{-- @foreach ($leaves as $leave)
                                     @if ($leave->status == 'Pending')
                                         <tr>
                                             <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
@@ -203,7 +204,7 @@
 
 
                                             <td>0</td>
-                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}</td>
                                             <td>{{ $leave->total_leave_days }}</td>
                                             <td>0</td>
                                             <td>{{ $leave->leaveType->days }}</td>
@@ -211,7 +212,63 @@
 
                                         </tr>
                                     @endif
-                                @endforeach
+                                @endforeach --}}
+                                
+                                
+                                @foreach ($assets as $asset)
+                                <tr>
+                                    <td>{{ $asset->name }}</td>
+                                    {{-- <td>
+                                        <div class="avatar-group">
+                                            @foreach($asset->users($asset->employee_id) as $user)
+                                                <a href="#" class="avatar rounded-circle avatar-sm avatar-group">
+                                                    <img alt="" @if(!empty($user->avatar)) src="{{$profile.'/'.$user->avatar}}" @else src="{{asset('/storage/uploads/avatar/avatar.png')}}" @endif data-original-title="{{(!empty($user)?$user->name:'')}}" data-bs-toggle="tooltip" height="30px" width="30px" style="border-radius:50%                " data-original-title="{{(!empty($user)?$user->name:'')}}" class="">
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                        <div class="avatar-group">
+                                                <a href="#" class="avatar rounded-circle avatar-sm avatar-group">
+                                                    <img alt="" src="{{!empty($asset->employee->user->avatar) ? $profile.'/'.$user->avatar : asset('/storage/uploads/avatar/avatar.png')}}" data-original-title="{{(!empty($user)?$user->name:'')}}" data-bs-toggle="tooltip" height="30px" width="30px" style="border-radius:50%">
+                                                </a>
+                                        </div>
+
+                                    </td> --}}
+                                    {{--  <td><img src="{{ $profile .'avatar.png' }}" alt="" height="30px" width="30px"></td>  --}}
+                                    <td>{{ \Auth::user()->dateFormat($asset->purchase_date) }}
+                                    </td>
+                                    <td>
+                                        {{ \Auth::user()->dateFormat($asset->supported_date)  }}</td>
+                                        <td>{{$asset->asset_id}}</td>
+                                    <td>{{ \Auth::user()->priceFormat($asset->amount) }}</td>
+                                    <td>{{ $asset->description }}</td>
+                                    <td class="Action">
+                                        <span>
+                                            @can('Edit Assets')
+                                                <div class="action-btn bg-info ms-2">
+                                                    <a href="#" data-size="lg" class="mx-3 btn btn-sm  align-items-center"
+                                                        data-url="{{ route('hr.account-assets.edit', $asset->id) }}"
+                                                        data-ajax-popup="true" data-size="md" data-bs-toggle="tooltip" title=""
+                                                        data-title="{{ __('Edit Assets') }}"
+                                                        data-bs-original-title="{{ __('Edit') }}">
+                                                        <i class="fa fa-pencil text-white"></i>
+                                                    </a>
+                                                </div>
+                                            @endcan
+
+                                            @can('Delete Assets')
+                                                
+                                                <div class="action-btn bg-danger ms-2">
+                                                    {{ Form::open(['method' => 'DELETE', 'route' => ['hr.account-assets.destroy', $asset->id], 'id' => 'delete-form-' . $asset->id]) }}
+                                                    <a href="#" class="mx-3 btn btn-sm align-items-center bs-pass-para" data-bs-toggle="tooltip" title="{{ __('Delete') }}" onclick="event.preventDefault(); if(confirm('Are you sure you want to delete this asset?')) document.getElementById('delete-form-{{ $asset->id }}').submit();">
+                                                        <i class="fa fa-trash text-white"></i>
+                                                    </a>
+                                                    {{ Form::close() }}
+                                                </div>
+                                            @endcan
+                                        </span>
+                                    </td>
+                                </tr>
+                            @endforeach
                             </tbody>
                         </table>
                     </div>

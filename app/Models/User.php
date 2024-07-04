@@ -134,4 +134,18 @@ class User extends Authenticatable
     {
         return $this->hasMany('App\Models\HRM\StaffAirlineSla', 'staff_id');
     }
+
+    public function priceFormat($price)
+    {
+        $settings = Utility::settings();
+
+        return (($settings['site_currency_symbol_position'] == "pre") ? $settings['site_currency_symbol'] : '') . number_format($price, 2) . (($settings['site_currency_symbol_position'] == "post") ? $settings['site_currency_symbol'] : '');
+    }
+
+    public function dateFormat($date)
+    {
+        $settings = Utility::settings();
+
+        return date($settings['site_date_format'], strtotime($date));
+    }
 }

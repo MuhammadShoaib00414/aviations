@@ -138,7 +138,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
-        Route::post('/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
+        Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
 
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);

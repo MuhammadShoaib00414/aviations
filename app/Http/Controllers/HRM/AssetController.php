@@ -144,10 +144,10 @@ class AssetController extends Controller
     {
         if (\Auth::user()->can('Delete Assets')) {
             $asset = Asset::find($id);
-            if ($asset->created_by == \Auth::user()->creatorId()) {
+            if ($asset->created_by == \Auth::user()->id) {
                 $asset->delete();
 
-                return redirect()->route('account-assets.index')->with('success', __('Assets successfully deleted.'));
+                return redirect()->back()->with('success', __('Assets successfully deleted.'));
             } else {
                 return redirect()->back()->with('error', __('Permission denied.'));
             }

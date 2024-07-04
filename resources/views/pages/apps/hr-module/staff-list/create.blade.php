@@ -14,9 +14,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
 
-    <style>
-
-    </style>
+<style>
+    .cursor-pointer {
+        cursor: pointer;
+    }
+    .invalid {
+        border-color: #bf0707!important;
+    }
+</style>
     @section('title')
     Create Staff
     @endsection

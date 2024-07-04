@@ -198,7 +198,6 @@ $isChecked = $serviceMarked ? 'checked' : '';
     </div>
 
 </x-default-layout>
-@push('script-page')
     <script type="text/javascript">
         $(document).ready(function() {
             const options = {
@@ -366,14 +365,16 @@ $isChecked = $serviceMarked ? 'checked' : '';
                         _token: '{{ csrf_token() }}'
                     },
                     success: function(response) {
-                        show_toastr('Success', response.message, 'success');
+                        // show_toastr('Success', response.message, 'success');
+                        toastr.success(response.message);
                     },
                     error: function(xhr, status, error) {
                         var errors = JSON.parse(xhr.responseText).errors;
                         var airportErrors = errors && errors.airport_id ? errors.airport_id :
                     [];
                         airportErrors.forEach(function(message) {
-                            show_toastr('Error', message, 'error');
+                            // show_toastr('Error', message, 'error');
+                            toastr.error('Error', message, 'error');
                         });
                     }
                 });
@@ -408,7 +409,8 @@ $isChecked = $serviceMarked ? 'checked' : '';
                         _token: '{{ csrf_token() }}'
                     }),
                     success: function(response) {
-                        show_toastr('Success', response.message, 'success');
+                        // show_toastr('Success', response.message, 'success');
+                        toastr.success(response.message);
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = 'Error updating service.';
@@ -418,6 +420,7 @@ $isChecked = $serviceMarked ? 'checked' : '';
                                 errorMessage = errors.join(', ');
                             }
                         } catch (e) {}
+                        toastr.error(errorMessage);
                         console.error('Error:', errorMessage);
                     }
                 });
@@ -443,7 +446,6 @@ $isChecked = $serviceMarked ? 'checked' : '';
             });
         });
     </script>
-@endpush
 <style>
     .dataTable-sorter::before,
     .dataTable-sorter::after {
