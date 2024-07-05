@@ -2066,19 +2066,23 @@ if (!function_exists('decimalToTime')) {
                     ->whereDate('flight_datetime', $flightDate)
                     ->where(function ($query) use ($destination_airport_id) {
                         if($destination_airport_id) {
-                            $query->where('departure_airport_id', $destination_airport_id)
-                                ->orWhere('departure_airport_id', 0)
-                                ->orWhereNull('departure_airport_id');
+                            $query->where('arrival_airport_id', $destination_airport_id)
+                                ->orWhere('arrival_airport_id', 0)
+                                ->orWhereNull('arrival_airport_id');
                         }
                     })
                     ->first();
                 if ($flight_exist2) {
+                    $original_flight = $flight_exist2;
                     $duplicate = $flight_exist2->replicate();
                     $duplicate->created_at = Carbon::now()->toDateTimeString();
-                    $duplicate->created_by_email = 1;
-                    $duplicate->arrival_airport_id = $final_destination_airport_id;
+                    $duplicate->created_by_email = 26;
+                    $duplicate->departure_airport_id = $final_destination_airport_id;
+                    $duplicate->arrival_airport_id = $destination_airport_id;
                     $duplicate->arrival_date = $arrival_date;
-                    $duplicate->eta = $eta;
+                    if($eta) {
+                        $duplicate->eta = $eta;
+                    }
                     $duplicate->save();
 
                     $newId = $duplicate->id;
@@ -2086,6 +2090,33 @@ if (!function_exists('decimalToTime')) {
                     $master_id = __get_flight_number($duplicate);
                     $duplicate->master_id = $master_id;
                     $duplicate->save();
+
+                    flightSequenceByFlightNumber($duplicate->flight_datetime);
+
+                    $attribute_message  = [
+                        'flight_id'         => $duplicate->id,
+                        'message_type'      => $parsedMessage['message_type'] ?? '',
+                        'message_id'        => $message->id,
+                        'message'           => $raw_msg,
+                        'is_arrival'        => 0,
+                        'subject'           => $message->subject ?? '',
+                        'source'            => $message->source ?? '',
+                        'received_datetime' => $message->received_datetime,
+                        'created_at'        => Carbon::now()->toDateTimeString(),
+                        'updated_at'        => Carbon::now()->toDateTimeString()
+                    ];
+
+                    Messages::updateOrCreate(
+                        ['message' => $message->message, 'received_datetime' => $message->received_datetime],
+                        $attribute_message
+                    );
+
+                    $original_flight->original_arrival_id = $original_flight->arrival_airport_id;
+                    $original_flight->arrival_airport_id = $final_destination_airport_id;
+                    $original_flight->created_by_email = 26;
+                    $original_flight->save();
+
+                    return true;
                 }
             }
             return true;
