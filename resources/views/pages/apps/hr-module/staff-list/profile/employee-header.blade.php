@@ -143,8 +143,8 @@
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a href="/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                    <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                       class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Read & Sign') }}
                     </a>
                 </li>

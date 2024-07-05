@@ -492,7 +492,8 @@ class StaffController extends Controller
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
             // dd( $leaves);
             // return view('assets.index', compact('assets'));
-            return view('employee.readsign', compact('leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+
+            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

@@ -6,33 +6,36 @@
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
-<style>
-    input.dataTable-input {
-    outline: none;
-    border: 1.5px solid #032e66;
-    width: 17%;
-    /* border: solid 1.5px #9e9e9e; */
-    border-radius: 8px;
-    background: none;
-    padding-left: 5px;
-    font-size: 1rem;
-    color: #050505;
-    transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    float: right;
-    height: 34px;
-    position: relative;
-    top: -15px;
-}
-.dataTable-dropdown {
-    position: relative;
-    top: 12px;
-}
-ul.dataTable-pagination-list {
-    list-style: none;
-    display: flex;
-    gap: 15px;
-}
-</style>
+    <style>
+        input.dataTable-input {
+            outline: none;
+            border: 1.5px solid #032e66;
+            width: 17%;
+            /* border: solid 1.5px #9e9e9e; */
+            border-radius: 8px;
+            background: none;
+            padding-left: 5px;
+            font-size: 1rem;
+            color: #050505;
+            transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            float: right;
+            height: 34px;
+            position: relative;
+            top: -15px;
+            display: none;
+        }
+
+        .dataTable-dropdown {
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        ul.dataTable-pagination-list {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+    </style>
     @section('title')
         Home
     @endsection
@@ -47,33 +50,46 @@ ul.dataTable-pagination-list {
     </div>
 
     <div class="row mt-2">
-        <div class="col searchCol">
-
+        <div class="col ms-0 searchCol">
+            <div class="d-flex align-items-center position-relative my-1">
+                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+                <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+            </div>
         </div>
+
+  
     </div>
+
+    
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <a href="{{ route('hr.staff.create') }}">
-                    <button  class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
-                    data-target="#addStaff">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Staff
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
+                        data-target="#addStaff">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Staff
 
-                </button>
+                    </button>
                 </a>
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export Report
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                             clipboard</a>
@@ -93,14 +109,16 @@ ul.dataTable-pagination-list {
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         Filters
                     </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                        id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -109,7 +127,8 @@ ul.dataTable-pagination-list {
                             <section class="mb-10">
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -117,8 +136,10 @@ ul.dataTable-pagination-list {
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                    data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
                     </div>
@@ -142,4 +163,19 @@ ul.dataTable-pagination-list {
 <script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
 <script>
     const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
+</script>
+<script>
+    $(document).ready(function() {
+        // Handle the search functionality
+        $('#search-input').on('keyup', function() {
+            var value = $(this).val().toLowerCase();
+            $('#kt_table_handling_airports tbody tr').filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
+
+
+
+
+    });
 </script>

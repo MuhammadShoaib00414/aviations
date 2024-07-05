@@ -33,23 +33,6 @@
             </div>
         </div>
 
-        {{-- <div class="col-lg-6 col-sm-6 mt-4">
-            <div class="row">
-                <div class="col-5">
-                    name="passport_doi" type="date" id="passport_doi"
-                </div>
-                <div class="col-7 px-0">
-                    <label for="passport_doi"
-                    <input class="input rounded h-25px current_dates"
-
-                </div>
-                class="text-dark">{{ __('Passport DOI') }}</label>
-              value="{{ $userDetail->passport_doi }}"
-                    autocomplete="passport_doi">
-
-            </div>
-        </div> --}}
-
         <div class="col-lg-6 col-sm-6 mt-4">
 
             <div class="row">

@@ -140,6 +140,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
 
+
+        Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+
+        Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
+
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);
 
@@ -158,6 +163,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/account-assets', AssetController::class);
         Route::post('/hr/change-password', [UserController::class, 'updatePassword'])->name('update.password');
         Route::post('/hr/employee/getdepartment', [EmployeeController::class, 'getdepartment'])->name('employee.getdepartment');
+
+
 
     });
     Route::name('admin.')->group(function () {
