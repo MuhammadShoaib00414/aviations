@@ -7,32 +7,8 @@
         <h5 class="mb-0">{{ __('Not Available') }}</h5>
     </div> --}}
 
-    {{-- {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-    @csrf --}}
-
-    {{-- <div class="row">
-        <div class="col-lg-4 col-sm-12">
-            <div class="form-group">
-                <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-12">
-            <div class="form-group">
-                <input class="form-control" name="to_{{ $availability->days }}" type="time"
-                    id="to_{{ $availability->days }}"
-                    value="{{ $availability->to ? date('H:i', strtotime($availability->to)) : '' }}"
-                    autocomplete="off">
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-12">
-            <div class="form-group">
-                <input class="form-control" name="from_{{ $availability->days }}" type="time"
-                    id="from_{{ $availability->days }}"
-                    value="{{ $availability->from ? date('H:i', strtotime($availability->from)) : '' }}"
-                    autocomplete="off">
-            </div>
-        </div>
-    </div> --}}
+    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+    @csrf
     <div class="card-body">
         <div class="row">
             <div class="col-lg-3 col-sm-12">
@@ -54,34 +30,7 @@
             </div>
         </div>
 
-        {{-- @foreach ($employeenotavailability as $availability)
-        <div class="row main-container">
-            <div class="col-lg-3 col-sm-12">
-                <div class="form-group">
-                    <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
-                </div>
-            </div>
-            <div class="col-lg-9 col-sm-12">
-                <div class="row time-range">
-                    <div class="col-lg-4 col-sm-12">
-                        <div class="form-group">
-                            <input class="form-control" name="days[{{ $availability->days }}][0][to_time]" type="time"
-                                value="{{ old("days.{$availability->days}.0.to") }}" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12">
-                        <div class="form-group">
-                            <input class="form-control" name="days[{{ $availability->days }}][0][from_time]" type="time"
-                                value="{{ old("days.{$availability->days}.0.from") }}" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12">
-                        <button type="button" class="btn btn-sm btn-primary add-time-range"><i class="ti ti-plus"></i></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        @endforeach --}}
+      
 
         @php $currentDay = null; @endphp
         @foreach ($employeenotavailability as $availability)

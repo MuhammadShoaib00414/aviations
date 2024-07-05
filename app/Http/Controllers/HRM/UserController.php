@@ -253,31 +253,32 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
+
         $employee = Employee::where('email',$request->email)->first();
         $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
 
-        // $validator = \Validator::make(
-        //     $request->all(),
-        //     [
-        //         'first_name' => 'required',
-        //         'last_name' => 'required',
-        //         'name' => 'required',
-        //         'dob' => 'required',
-        //         'gender' => 'required',
-        //         'company_doj' => 'required',
-        //         // 'email' => 'required|unique:users',
-        //         // 'password' => 'required',
-        //         'report_id' => 'required',
-        //         'airports_id'=> 'required|array'
-        //     ]
-        // );
-        // if ($validator->fails()) {
-        //     $messages = $validator->getMessageBag();
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'first_name' => 'required',
+                'last_name' => 'required',
+                'name' => 'required',
+                'dob' => 'required',
+                'gender' => 'required',
+                'company_doj' => 'required',
+                // 'email' => 'required|unique:users',
+                // 'password' => 'required',
+                'report_id' => 'required',
+                'airports_id'=> 'required|array'
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
 
-        //     return redirect()->back()->with('error', $messages->first());
-        // }
+            return redirect()->back()->with('error', $messages->first());
+        }
         if ($request->hasFile('profile')) {
             $dir = 'uploads/avatar';
 
@@ -295,7 +296,7 @@ class UserController extends Controller
             // $extension = $request->file('profile')->getClientOriginalExtension();
             // $fileNameToStore = $filename . '_' . time() . '.' . $extension;
             // $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
-            
+
             $file = $request->file('profile');
             $filenameWithExt = $file->getClientOriginalName();
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);

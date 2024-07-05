@@ -53,7 +53,7 @@ border: 0px !important
 
 <div class="card-body">
     <div class="d-flex flex-wrap flex-sm-nowrap">
-        {{-- {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }} --}}
+        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
         <div class="row">
 
@@ -286,7 +286,7 @@ border: 0px !important
                                     @endforelse
                                 </select>
 
-                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id', 'required' => 'required', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id', 'required' => 'required']) }} --}}
+                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
                             </div>
                         </div>
                     </div>
@@ -308,7 +308,7 @@ border: 0px !important
                                     @endforeach
 
                                 </select>
-                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id', 'required' => 'required', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id', 'required' => 'required']) }} --}}
+                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
                             </div>
                         </div>
                     </div>
@@ -321,7 +321,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id', 'required' => 'required', 'placeholder' => 'Select Location', 'id' => 'branch_id', 'required' => 'required']) }}
+                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id',  'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
 
                                 {{-- <select name="branch_id" id="branch_id" class="input rounded h-25px">
                                     @foreach ($branches as $branche)
@@ -344,7 +344,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id', 'required' => 'required', 'placeholder' => 'Select Department', 'id' => 'department_id', 'required' => 'required']) }}
+                                {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id',  'placeholder' => 'Select Department', 'id' => 'department_id']) }}
                             </div>
                         </div>
                     </div>
@@ -358,7 +358,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id', 'required' => 'required', 'placeholder' => 'Select Department', 'id' => 'designation_id', 'required' => 'required']) }}
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id',  'placeholder' => 'Select Department', 'id' => 'designation_id']) }}
                             </div>
                         </div>
                     </div>
@@ -370,7 +370,7 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user designation_div h-25px ">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation', 'required' => 'required']) }}
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation']) }}
                             </div>
                         </div>
                     </div>
@@ -445,7 +445,7 @@ border: 0px !important
                                     @endforeach
 
                                 </select>
-                                {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input rounded h-25px airports_id', 'required' => 'required', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id', 'required' => 'required']) }} --}}
+                                {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
                             </div>
                         </div>
                     </div>
@@ -525,6 +525,7 @@ border: 0px !important
                 </div>
 
             </div>
+
 
             <input type="hidden" name="user_profile" value="profile_info">
 
