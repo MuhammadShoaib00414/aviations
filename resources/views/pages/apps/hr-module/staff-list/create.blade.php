@@ -599,26 +599,26 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-md-12 mt-4">
+                                    <div class=" col-md-12 mt-2">
                                         <div class="row">
                                             <div class="col-5">
-                                                {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark']) !!}
+                                                {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="d-flex" style="gap:15px;">
-                                                    <div class="form-check">
+                                                    <div class="d-flex">
                                                         {!! Form::radio('contractor', 'yes', old('contractor') === 'yes', [
-                                                            'class' => 'form-check-input',
+                                                            'class' => '',
                                                             'id' => 'contractor_yes',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
-                                                    <div class="form-check">
+                                                    <div class="d-flex">
                                                         {!! Form::radio('contractor', 'no', old('contractor') === 'no', [
-                                                            'class' => 'form-check-input',
+                                                            'class' => '',
                                                             'id' => 'contractor_no',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
                                                 </div>
                                             </div>
