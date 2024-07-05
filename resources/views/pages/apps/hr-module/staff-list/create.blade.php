@@ -72,7 +72,7 @@
                                                     {!! Form::text('first_name', old('first_name'), [
                                                         'class' => 'input h-25px rounded new_class',
                                                         'placeholder' => 'Enter employee first name',
-                                                        'required' => 'required',
+
                                                     ]) !!}
                                                 </div>
                                             </div>
@@ -87,7 +87,7 @@
                                                 {!! Form::text('last_name', old('last_name'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee last name',
-                                                    'required' => 'required',
+
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -101,7 +101,7 @@
                                                 {!! Form::text('name', old('name'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee name',
-                                                    'required' => 'required',
+
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -163,7 +163,7 @@
                                                 {!! Form::password('password', [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee password',
-                                                    'required' => 'required',
+
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -237,7 +237,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="d-flex">
                                                     <div class="form-check d-flex">
-                                                        <input type="radio" id="g_male" value="Male" name="gender" class=" " required>
+                                                        <input type="radio" id="g_male" value="Male" name="gender" class=" " >
                                                         <label class="form-check-label bg-transparent mt-6 fs-5" for="g_male">{{ __('Male') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex">
@@ -513,7 +513,7 @@
                                         {{-- <div class="form-icon-user  col-12 mt-4" id="department_id">
                                             {{ Form::label('department_id', __('Department'), ['class' => 'text-dark']) }}
                                             <select class="input h-25px rounded select department_id" name="department_id"
-                                                id="department_id" placeholder="Select Department" required>
+                                                id="department_id" placeholder="Select Department" >
                                             </select>
                                         </div> --}}
 
@@ -550,7 +550,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="airports_id[]" id="airports_id"
-                                                        class="input h-25px rounded select2" multiple="multiple" required>
+                                                        class="input h-25px rounded select2" multiple="multiple" >
                                                         @foreach ($airports as $airport)
                                                             <option value="{{ $airport->id }}">
                                                                 {{ $airport->iata_code }}
@@ -651,7 +651,7 @@
                                                     <div class="float-left">
                                                         <label for="document"
                                                             class="float-left pt-1 text-dark">{{ $document->name }}
-                                                            @if ($document->is_required == 1)
+                                                            @if ($document->is_ == 1)
                                                                 <span class="text-danger">*</span>
                                                             @endif
                                                         </label>
@@ -669,7 +669,7 @@
                                                                 </div>
                                                                 <input type="file"
                                                                     class="input h-25px rounded file @error('document') is-invalid @enderror"
-                                                                    @if ($document->is_required == 1)  @endif
+                                                                    @if ($document->is_ == 1)  @endif
                                                                     name="document[{{ $document->id }}]"
                                                                     id="document[{{ $document->id }}]"
                                                                     data-filename="{{ $document->id . '_filename' }}"
@@ -1188,10 +1188,10 @@
                 $('#removeFlightModal').modal('show');
                 if (remove_from == "Live") {
                     $("#removal_reason").closest('.col-md-12').find('.text-danger').show();
-                    // $("#removal_reason").attr('required', 'required');
+                    // $("#removal_reason").attr('', '');
                 } else {
                     $("#removal_reason").closest('.col-md-12').find('.text-danger').hide();
-                    $("#removal_reason").removeAttr('required');
+                    $("#removal_reason").removeAttr('');
                 }
             });
 
@@ -1254,16 +1254,16 @@
                 $('#cancelFlightModal').modal('show');
                 if (cancel_from == "Live") {
                     $("#cancellation_reason").closest('.col-md-12').find('.text-danger').show();
-                    $("#cancellation_reason").attr('required', 'required');
+                    $("#cancellation_reason").attr('', '');
 
                     $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').show();
-                    $("#cancellation_received_at").attr('required', 'required');
+                    $("#cancellation_received_at").attr('', '');
                 } else {
                     $("#cancellation_reason").closest('.col-md-12').find('.text-danger').hide();
-                    $("#cancellation_reason").removeAttr('required');
+                    $("#cancellation_reason").removeAttr('');
 
                     $("#cancellation_received_at").closest('.col-md-12').find('.text-danger').hide();
-                    $("#cancellation_received_at").removeAttr('required');
+                    $("#cancellation_received_at").removeAttr('');
                 }
             });
 

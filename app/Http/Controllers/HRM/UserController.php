@@ -253,6 +253,7 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
+
         $employee = Employee::where('email',$request->email)->first();
         $id = $employee['id'];
         $userDetail = \Auth::user();
@@ -295,7 +296,7 @@ class UserController extends Controller
             // $extension = $request->file('profile')->getClientOriginalExtension();
             // $fileNameToStore = $filename . '_' . time() . '.' . $extension;
             // $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
-            
+
             $file = $request->file('profile');
             $filenameWithExt = $file->getClientOriginalName();
             $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
