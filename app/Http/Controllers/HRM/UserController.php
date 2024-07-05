@@ -259,26 +259,26 @@ class UserController extends Controller
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
 
-        // $validator = \Validator::make(
-        //     $request->all(),
-        //     [
-        //         'first_name' => 'required',
-        //         'last_name' => 'required',
-        //         'name' => 'required',
-        //         'dob' => 'required',
-        //         'gender' => 'required',
-        //         'company_doj' => 'required',
-        //         // 'email' => 'required|unique:users',
-        //         // 'password' => 'required',
-        //         'report_id' => 'required',
-        //         'airports_id'=> 'required|array'
-        //     ]
-        // );
-        // if ($validator->fails()) {
-        //     $messages = $validator->getMessageBag();
+        $validator = \Validator::make(
+            $request->all(),
+            [
+                'first_name' => 'required',
+                'last_name' => 'required',
+                'name' => 'required',
+                'dob' => 'required',
+                'gender' => 'required',
+                'company_doj' => 'required',
+                // 'email' => 'required|unique:users',
+                // 'password' => 'required',
+                'report_id' => 'required',
+                'airports_id'=> 'required|array'
+            ]
+        );
+        if ($validator->fails()) {
+            $messages = $validator->getMessageBag();
 
-        //     return redirect()->back()->with('error', $messages->first());
-        // }
+            return redirect()->back()->with('error', $messages->first());
+        }
         if ($request->hasFile('profile')) {
             $dir = 'uploads/avatar';
 
