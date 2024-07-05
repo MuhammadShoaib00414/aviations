@@ -21,6 +21,7 @@
     .invalid {
         border-color: #bf0707!important;
     }
+
 </style>
     @section('title')
     Create Staff
@@ -71,6 +72,7 @@
                                                     {!! Form::text('first_name', old('first_name'), [
                                                         'class' => 'input h-25px rounded new_class',
                                                         'placeholder' => 'Enter employee first name',
+                                                        'required' => 'required',
                                                     ]) !!}
                                                 </div>
                                             </div>
@@ -85,6 +87,7 @@
                                                 {!! Form::text('last_name', old('last_name'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee last name',
+                                                    'required' => 'required',
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -98,6 +101,7 @@
                                                 {!! Form::text('name', old('name'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee name',
+                                                    'required' => 'required',
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -118,7 +122,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -131,7 +135,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('company_doj', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('company_doj', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -159,6 +163,7 @@
                                                 {!! Form::password('password', [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => 'Enter employee password',
+                                                    'required' => 'required',
                                                 ]) !!}
                                             </div>
                                         </div>
@@ -170,7 +175,7 @@
 
                                             </div>
                                             <div class="col-7 px-0">
-                                                
+
                                             </div>
                                         </div>
                                         {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'text-dark']) }}
@@ -232,28 +237,23 @@
                                             <div class="col-7 px-0">
                                                 <div class="d-flex">
                                                     <div class="form-check d-flex">
-                                                        <input type="radio" id="g_male" value="Male" name="gender"
-                                                            class=" ">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
-                                                            for="g_male">{{ __('Male') }}</label>
+                                                        <input type="radio" id="g_male" value="Male" name="gender" class=" " required>
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5" for="g_male">{{ __('Male') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex">
-                                                        <input type="radio" id="g_female" value="Female" name="gender"
-                                                            class=" ">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
-                                                            for="g_female">{{ __('Female') }}</label>
+                                                        <input type="radio" id="g_female" value="Female" name="gender" class=" ">
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5" for="g_female">{{ __('Female') }}</label>
                                                     </div>
-
                                                     <div class="form-check d-flex">
-                                                        <input type="radio" id="g_diver" value="Diver" name="gender"
-                                                            class=" ">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5 "
-                                                            for="g_diver">{{ __('Diver') }}</label>
+                                                        <input type="radio" id="g_diver" value="Diver" name="gender" class=" ">
+                                                        <label class="form-check-label bg-transparent mt-6 fs-5" for="g_diver">{{ __('Diver') }}</label>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
+
+
                                     <div class="col-12 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -288,7 +288,7 @@
                                             <div class="col-7 px-0">
                                                 {!! Form::text('id_card', old('id_card'), [
                                                     'class' => 'input h-25px rounded',
-                                                
+
                                                     'placeholder' => 'Enter id card number',
                                                 ]) !!}
                                             </div>
@@ -301,7 +301,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('id_card_expiry', null, ['class' => 'input h-25px rounded d_week current_date', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('id_card_expiry', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -471,7 +471,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::select('branch_id', $branches, null, ['class' => 'select2 input h-25px rounded branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
+                                                    {{ Form::select('branch_id', $branches, null, ['class' => 'input h-25px rounded branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -484,7 +484,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::select('department_id', $departments, null, ['class' => 'select2 input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                                    {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -499,7 +499,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user designation_div">
-                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'select2 input h-25px rounded', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -526,7 +526,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="report_id" id="report_id"
-                                                        class="input h-25px rounded select2">
+                                                        class="input h-25px rounded ">
                                                         @foreach ($users as $user)
                                                             <option value="{{ $user->id }}">
                                                                 {{ $user->name ?? '' }} -
@@ -550,7 +550,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="airports_id[]" id="airports_id"
-                                                        class="input h-25px rounded select2" multiple="multiple">
+                                                        class="input h-25px rounded select2" multiple="multiple" required>
                                                         @foreach ($airports as $airport)
                                                             <option value="{{ $airport->id }}">
                                                                 {{ $airport->iata_code }}
@@ -570,7 +570,7 @@
                                             <div class="col-7 px-0">
                                                 {!! Form::text('company', 'DHS', [
                                                     'class' => 'input h-25px rounded',
-                                                
+
                                                     'placeholder' => 'Enter Company',
                                                 ]) !!}
                                             </div>
@@ -586,7 +586,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="company_id" id="company_id"
-                                                        class="input h-25px rounded select2">
+                                                        class="input h-25px rounded select2" >
                                                         @foreach ($companies as $company)
                                                             <option value="{{ $company->id }}"> {{ $company->name }}
                                                             </option>

@@ -2,7 +2,22 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-
+input.dataTable-input {
+    outline: none;
+    border: 1.5px solid #032e66;
+    width: 17%;
+    /* border: solid 1.5px #9e9e9e; */
+    border-radius: 8px;
+    background: none;
+    padding-left: 5px;
+    font-size: 1rem;
+    color: #050505;
+    transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    float: right;
+    height: 34px;
+    position: relative;
+    top: -15px;
+}
     </style>
     @section('title')
     Home

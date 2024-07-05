@@ -186,7 +186,7 @@ border: 0px !important
                 </div>
                 <div class="mt-4 col-lg-12 col-sm-12 col-md-12">
                     <div class="row w-100">
-                        <div class="col-2">
+                        <div class="col-2 pe-0">
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>

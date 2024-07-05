@@ -8,13 +8,13 @@ use App\Models\User;
 use App\Models\HRM\Asset;
 use App\Models\Branch;
 use App\Models\HRM\Airline;
-use App\Models\Company;
-use App\Models\PaySlip;
+use App\Models\HRM\Company;
+use App\Models\HRM\PaySlip;
 use App\Models\HRM\Service;
 use App\Models\HRM\Setting;
 use App\Models\HRM\Utility;
 use App\Mail\UserCreate;
-use App\Models\Contract;
+use App\Models\HRM\Contract;
 use App\Models\HRM\Document;
 use App\Models\HRM\Plan;
 use App\Models\HRM\Employee;
@@ -29,7 +29,7 @@ use App\Models\HRM\StaffAirlineSla;
 use Illuminate\Validation\Rule;
 use App\Exports\EmployeesExport;
 use App\Imports\EmployeesImport;
-use App\Models\EmployeeDocument;
+use App\Models\HRM\EmployeeDocument;
 use Illuminate\Support\Facades\DB;
 use App\Models\HRM\Leave as LocalLeave;
 use Illuminate\Support\Facades\Auth;
@@ -102,7 +102,7 @@ class StaffController extends Controller
                     'name' => 'required',
                     'dob' => 'required',
                     'company_doj' => 'required',
-                    // 'gender' => 'required',
+                    'gender' => 'required',
                     // 'phone' => 'required',
                     // 'address' => 'required',
                     'email' => 'required|unique:users',
@@ -300,9 +300,9 @@ class StaffController extends Controller
                 ];
                 $resp = \App\Models\HRM\Utility::sendEmailTemplate('new_employee', [$user->id => $user->email], $uArr);
 
-                return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
+                return redirect('/hr/staff')->with('success', __('Employee successfully created.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : '') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             }
-            return redirect()->route('employee.index')->with('success', __('Employee successfully created.'));
+            return redirect('/hr/staff')->with('success', __('Employee successfully created.'));
             // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
@@ -637,7 +637,7 @@ class StaffController extends Controller
                 }
             }
 
-            return redirect()->route('employee.index')->with('success', 'Employee successfully deleted.');
+            return redirect('/hr/staff')->with('success', 'Employee successfully deleted.');
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

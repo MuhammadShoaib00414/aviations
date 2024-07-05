@@ -113,7 +113,6 @@
                                     <div class="btn-group btn-group-sx p-0" role="group"
                                         aria-label="Basic example">
                                         @can('Edit Employee')
-                                        {{$employee->id}}
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
                                                 class="editBtn text-white rounded-start ps-2 pe-1"
                                                 data-bs-original-title="{{ __('Edit') }}">Edit
@@ -132,18 +131,16 @@
                                                 data-bs-original-title="Delete" aria-label="Delete">Delete</a>
                                             </form> --}}
 
-                                            <div class="">
+                                            <div>
                                                 {!! Form::open([
                                                     'method' => 'DELETE',
                                                     'route' => ['hr.staff.destroy', $employee->id],
                                                     'id' => 'delete-form-' . $employee->id,
                                                 ]) !!}
-                                                <button href="#"
-                                                    class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 "
-                                                    data-bs-toggle="tooltip" title=""
-                                                    data-bs-original-title="Delete"
-                                                    aria-label="Delete">Delete</button>
-                                                </form>
+                                                <button type="button" class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $employee->id }}"
+                                                    data-bs-original-title="Delete" aria-label="Delete">Delete</button>
+                                                {!! Form::close() !!}
                                             </div>
                                         @endcan
                                     </div>
@@ -159,4 +156,38 @@
         </tbody>
     </table>
 </div>
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmDeleteModalLabel">Are you sure?</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                This action cannot be undone. Do you want to continue?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteButton">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const confirmDeleteModal = document.getElementById('confirmDeleteModal');
+        const confirmDeleteButton = document.getElementById('confirmDeleteButton');
+        let formId;
+
+        confirmDeleteModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            formId = button.getAttribute('data-form-id');
+        });
+
+        confirmDeleteButton.addEventListener('click', function () {
+            document.getElementById('delete-form-' + formId).submit();
+        });
+    });
+    </script>
