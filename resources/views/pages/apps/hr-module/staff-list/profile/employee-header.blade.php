@@ -37,11 +37,11 @@
                             <div class="choose-files p-0 pt-2 ">
 
                                 <label for="profile pb-3">
-                                    <div class="bg-primary profile text-xs " onclick="triggerFileInput(event)"> <i
+                                    {{-- <div class="bg-primary profile text-xs " onclick="triggerFileInput(event)"> <i
                                             class="ti ti-upload px-1"></i>{{ __('Choose file here') }}
-                                    </div>
+                                    </div> --}}
 
-                                    <input type="file" class="form-control file p-0" name="profile" id="profile"
+                                    <input type="file" class="form-control file p-0 h-25px" name="profile" id="profile"
                                         onchange="document.getElementById('blah').src = window.URL.createObjectURL(this.files[0])">
 
                                     <span
