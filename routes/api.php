@@ -48,7 +48,10 @@ Route::get('/flight-watch/ajax-get-flight/{id}', function () {
 });
 
 Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFlight'])->name('flight-watch.addFlight');
+
 Route::post('/flight-watch/add-flight-from-popup', [FlightWatchController::class, 'addFlightFromPopup'])->name('flight-watch.addFlightFromPopup');
+Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flightExist'])->name('flight-watch.flightExist');
+
 Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
 Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');
 Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');
