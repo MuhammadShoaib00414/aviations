@@ -12,9 +12,10 @@ class FlightSequence extends Model
     protected $table="flight_sequences";
 
     protected $fillable = [
+        'id',
+        'flight_id',
         'paired_id',
         'airline_id',
-        'flight_id',
         'flight_date',
         'flight_day',
         'flight_info',
@@ -22,10 +23,11 @@ class FlightSequence extends Model
         'scheduled_arrival_time',
         'arrival_airport_id',
         'departure_airport_id',
-        'flight_datetime',
         'aircraft_type_id',
         'aircraft_id',
+        'column',
         'row',
-        'column'
+        'created_at',
+        'updated_at'
     ];
 }

@@ -5,9 +5,15 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('flight-watch') }}
     @endsection
+
+    @push('styles')
     <style>
         .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+    .showAddFlightFields{
+        display:flex !important;
+    }
     </style>
+    @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
             <div class="card">
@@ -372,12 +378,14 @@
                 });
             });
 
-            $(document).on('click', '#manual_entry_main', function(e) {
+            $(document).on('click', '#auto_create_entry_main', function(e) {
                 e.preventDefault();
                 $(this).attr('disabled', true);
                 $(this).html('Adding...');
                 let message = $("#message_main").val();
+
                 if (message) {
+                    message = "CRF\n"+message;
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('manual_entry') }}",
@@ -412,9 +420,13 @@
                 $(".manualCreatedMainSubmitBtn").text('Please wait...');
                 var form_fields = $(this).serializeArray();
                 var airline_id = $("#airline_id_main").val()??'';
-                var flight_number = $("#flight_number_main").val();
-                var departure_airport_id = $("#departure_airport_id_main").val();
-                var arrival_airport_id = $("#arrival_airport_id_main").val();
+                
+                var flight_number_id = $("#flight_number_id_main").val()??'';
+
+                var flight_number = $("#flight_number_main").val()??'';
+                var departure_airport_id = $("#departure_airport_id_main").val()??'';
+                var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
+
                 var flight_datetime = $("#flight_datetime_main").val();
                 var aircraft_type_id = $("#aircraft_type_id_main").val();
                 var std = $("#std_main").val();
@@ -424,6 +436,13 @@
                 if(airline_id == "") {
                     toastr.error("", "Airline is required!", "");
                     flag = false;
+                }
+
+                if(flight_number_id == ""){
+                    if(flight_number == ""){
+                        toastr.error("", "Flight no is required!", "");
+                        flag = false;
+                    }
                 }
 
                 if (flag) {
@@ -456,6 +475,50 @@
                 } 
                 $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                 $(".manualCreatedMainSubmitBtn").text('Submit');
+            });
+
+            $(document).on('click','#showAddFlightFieldsBtn',function(){
+                $('.addFlightNumberFields').toggleClass('showAddFlightFields');
+            });
+
+            $(document).on('change','#flight_number_id_main,#flight_datetime_main',function(){
+                
+                var flight_number_id = $("#flight_number_id_main").val()??'';
+
+                var flight_number = $("#flight_number_main").val()??'';
+                var departure_airport_id = $("#departure_airport_id_main").val()??'';
+                var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
+
+                var flight_datetime = $("#flight_datetime_main").val();
+                if(flight_number_id != "" && flight_datetime != ""){
+                    $(".manualCreatedMainSubmitBtn").attr('disabled', true);
+                    $(".manualCreatedMainSubmitBtn").text('Please wait...');
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.flightExist') }}",
+                        data: {
+                            flight_number_id: flight_number_id,
+                            flight_datetime: flight_datetime
+                        },
+                        success: function(response) {
+                            if(response != 0){
+                                $(".manualCreatedMainSubmitBtn").text('Stop');
+                                $(".manualCreatedMainSubmitBtn").attr('disabled', true);
+                                $("#flightAlreadyExistMain").text(response)
+                            } else {
+                                $("#flightAlreadyExistMain").text("");
+                                $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                                $(".manualCreatedMainSubmitBtn").text('Submit');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                }
             });
         });
     </script>

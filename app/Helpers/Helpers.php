@@ -4369,9 +4369,8 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('flightSequenceByFlightNumber')) {
         function flightSequenceByFlightNumber($date){
             $parseDate  =   Carbon::parse($date);
-            $startDate  =   $parseDate->copy()->startOfDay()->subDay(1); // Subtract three days from the start date
-            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1); // Add three days to the end date
-            // dd($startDate,$endDate);
+            $startDate  =   $parseDate->copy()->startOfDay()->subDay(1);
+            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
                 // ->where('airline_id',37 )
@@ -4862,7 +4861,6 @@ if (!function_exists('decimalToTime')) {
                     }*/
                     // die();
                 //Listing Begin
-
                 //Insert Or Update in Flight Sequence Begin
                     foreach ($finalArray as $key => $flight) {
                         $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
@@ -4884,7 +4882,6 @@ if (!function_exists('decimalToTime')) {
                                 'column'                        =>  $flight['col'],
                             ]);
                         } else {
-
                             FlightSequences::create([
                                 'flight_id'                     =>  $flight['id'],
                                 'paired_id'                     =>  $flight['paired_id']??null,
