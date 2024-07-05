@@ -247,7 +247,7 @@
         <input type="hidden" name="user_profile" value="profile_detail">
         <div class="col-lg-12 text-end mt-4">
             <input type="submit" value="{{ __('Save Changes') }}"
-            class="submitButton" style="width: 6.5rem !important">
+            class="submitButton" style="width: 7rem !important">
         </div>
     </div>
 

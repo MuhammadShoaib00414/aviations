@@ -24,12 +24,12 @@
 @endphp
 <div class="card">
     <div class="card-header pb-2">
-        <h5 class="mb-0">{{ __('General Information') }}</h5>
+        {{-- <h5 class="mb-0">{{ __('General Information') }}</h5> --}}
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row">
-            <div class="col-md-2">
-                <div class="me-7 mb-4">
-                    <div class="symbol symbol-100px symbol-lg-160px symbol-fixed position-relative">
+            <div class="col-lg-2 col-sm-6">
+                <div class="my-3">
+                    <div class="symbol symbol-100px symbol-lg-130px symbol-fixed position-relative">
                         <img id="blah" width="100"
                             src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ?  asset('uploads/avatar/'.$userDetail->user->avatar) : $profile . 'avatar.png' }}" />
                         <div class="form-group">
@@ -59,8 +59,8 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-5">
-                <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
+            <div class="col-lg-5 col-sm-6 ps-lg-20">
+                <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 ">
 
                     <div class="d-flex flex-column">
                         <h2 class="mb-0 p-2"> <strong>{{ $userDetail->name }}</strong></h2>
@@ -71,10 +71,10 @@
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-map-marker" aria-hidden="true"></i>
                             @forelse ($allAirports as $row)
                                 @if (in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())))
-                                    <span class="badge badge-primary text-muted">{{ $row->iata_code }}</span>
+                                    <span class="badge text-muted">{{ $row->iata_code }}</span>
                                 @endif
                             @empty
-                                <span class="badge badge-secondary text-muted">No Airports found</span>
+                                <span class="badge text-muted">No Airports found</span>
                             @endforelse
 
 
@@ -109,7 +109,7 @@
 
 
             </div>
-            <div class="col-md-5">
+            <div class="col-lg-5 col-sm-6 border-start" >
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
 
                     <div class="d-flex flex-column">
@@ -123,10 +123,10 @@
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-map-marker" aria-hidden="true"></i>
                             @if($reported_airport)
                             @forelse ($reported_airport as $row)
-                                <span class="badge badge-primary text-muted">{{ $row->iata_code }}</span>
+                                <span class="badge text-muted">{{ $row->iata_code }}</span>
 
                             @empty
-                                <span class="badge badge-secondary text-muted">No Airports found</span>
+                                <span class="badge text-muted">No Airports found</span>
                             @endforelse
                             @endif
                         </h5>
@@ -137,44 +137,44 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('General Info') }}
                     </a>
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Read & Sign') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Services') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#licenseapprovals"
-                       class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('License Approvals') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Modules Permissions') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Rosters / Hours') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         Office Duties / Training
                     </a>
                 </li>

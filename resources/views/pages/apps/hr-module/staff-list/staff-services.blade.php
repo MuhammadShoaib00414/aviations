@@ -73,8 +73,8 @@
             <div class="card ">
 
                 <div class="">
-                    <div class="row card">
-                        <div class="col-xl-12">
+                    <div class="row">
+                        <div class="col-12">
 
                             <div class="card-header card-body table-border-style">
                                 {{-- <h5></h5> --}}
@@ -89,9 +89,9 @@
                                                 {{-- <th  class="px-4 py-1">Airport</th> --}}
                                                 {{-- <th  class="px-4 py-1">ICAO</th> --}}
                                                 {{-- <th  class="px-4 py-1">IATA</th> --}}
-                                                <th class="px-4 py-1">Select All</th>
+                                                <th class="px-4 py-1 text-nowrap">Select All</th>
                                                 @foreach ($services as $service)
-                                                    <th class="text-danger px-4 py-1">{{ $service->abbr }}</th>
+                                                    <th class="text-danger px-4 py-1 text-nowrap">{{ $service->abbr }}</th>
                                                 @endforeach
 
                                             </tr>
@@ -103,7 +103,7 @@
                                             @forelse($airlineData as $row)
                                                 <tr>
 
-                                                    <td class="text-start text-nowrap">{{ $i++ }}</td>
+                                                    <td class="text-center text-nowrap">{{ $i++ }}</td>
 
                                                     <td class="text-start text-nowrap d-none">
                                                         <?php

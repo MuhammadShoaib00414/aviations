@@ -190,7 +190,7 @@ border: 0px !important
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
-                        <div class="col-10 ps-12 pe-0">
+                        <div class="col-10 ps-10 pe-0">
                             <input class="input rounded h-25px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
@@ -452,72 +452,72 @@ border: 0px !important
                 </div>
 
 
-                <div class="col-md-6 mt-4">
+                <div class="col-md-6 mt-2">
                     <div class="row">
                         <div class="col-5">
-                            {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark']) !!}
+                            {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                         </div>
                         <div class="d-flex col-7 px-0" style="gap:15px;">
-                            <div class="form-check">
+                            <div class="d-flex">
                                 {!! Form::radio('contractor', '1', $userDetail->contractor == 1, [
-                                    'class' => 'form-check-input',
+                                    'class' => ' ',
                                     'id' => 'contractor_yes',
                                 ]) !!}
-                                {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                             </div>
-                            <div class="form-check">
+                            <div class="d-flex">
                                 {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
-                                    'class' => 'form-check-input',
+                                    'class' => ' ',
                                     'id' => 'contractor_no',
                                 ]) !!}
-                                {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mt-4">
+                <div class="col-md-6 mt-2">
                     <div class="row">
-                        <div class="col-5">
-                            {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
+                        <div class="col-5 ">
+                            {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark mt-3']) !!}
                         </div>
                         <div class="d-flex col-7 px-0" style="gap:15px;">
-                            <div class="form-check">
+                            <div class="d-flex">
                                 {!! Form::radio('designated_approver', '1', $userDetail->designated_approver == 1, [
-                                    'class' => 'form-check-input',
+                                    'class' => '',
                                     'id' => 'designated_approver_yes',
                                 ]) !!}
-                                {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                             </div>
-                            <div class="form-check">
+                            <div class="d-flex">
                                 {!! Form::radio('designated_approver', '0', $userDetail->designated_approver == 0, [
-                                    'class' => 'form-check-input',
+                                    'class' => '',
                                     'id' => 'designated_approver_no',
                                 ]) !!}
-                                {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
+                                {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mt-4">
+                <div class="col-md-6 mt-2">
                     <div class="row">
                         <div class="col-5">
-                            {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
+                            {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}<span class="text-danger pl-1 "> *</span>
                         </div>
                         <div class="d-flex col-7 px-0" style="gap:15px;">
-                            <div class="custom-control custom-radio custom-control-inline">
+                            <div class="d-flex">
                                 <input type="radio" id="g_male" value="Male" name="gender"
-                                    class="form-check-input" {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-2 fs-5" for="g_male">{{ __('Male') }}</label>
+                                    class="" {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_male">{{ __('Male') }}</label>
                             </div>
-                            <div class="custom-control custom-radio ms-1 custom-control-inline">
+                            <div class="d-flex">
                                 <input type="radio" id="g_female" value="Female" name="gender"
-                                    class="form-check-input" {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-2 fs-5" for="g_female">{{ __('Female') }}</label>
+                                    class="" {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_female">{{ __('Female') }}</label>
                             </div>
-                            <div class="custom-control custom-radio ms-1 custom-control-inline">
+                            <div class="d-flex">
                                 <input type="radio" id="g_diver" value="Diver" name="gender"
-                                    class="form-check-input" {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-2 fs-5" for="g_diver">{{ __('Diver') }}</label>
+                                    class="" {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_diver">{{ __('Diver') }}</label>
                             </div>
 
                         </div>
@@ -531,7 +531,7 @@ border: 0px !important
             <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
             <div class="col-lg-12 text-end">
                 <input type="button" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
-                    class="submitButton" style="width: 6.5rem !important">
+                    class="submitButton" style="width: 7rem !important">
             </div>
         </div>
         </form>
