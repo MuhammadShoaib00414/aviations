@@ -54,6 +54,11 @@ Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFligh
 Route::post('/flight-watch/add-flight-from-popup', [FlightWatchController::class, 'addFlightFromPopup'])->name('flight-watch.addFlightFromPopup');
 Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flightExist'])->name('flight-watch.flightExist');
 
+Route::post('/flight-watch/merge-flight-popup-form', [FlightWatchController::class, 'mergeFlightPopupForm'])->name('flight-watch.mergeFlightPopupForm');
+Route::get('/flight-watch/merge-flight-messages', [FlightWatchController::class, 'mergeFlightMessages'])->name('flight-watch.mergeFlightMessages');
+
+
+
 Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
 Route::post('/flight-watch/update-flight-popup-form', [FlightWatchController::class, 'updateFlightPopupForm'])->name('flight-watch.updateFlightPopupForm');
 

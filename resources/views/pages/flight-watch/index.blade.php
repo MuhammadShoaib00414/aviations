@@ -12,6 +12,27 @@
     .showAddFlightFields{
         display:flex !important;
     }
+    
+    .checkbox-group input[type="checkbox"] {
+        display: none;
+    }
+
+    .checkbox-group label {
+        display: inline-block;
+        padding: 0.1em 0.4em!important;
+        cursor: pointer;
+        border: 1px solid #999999;
+        border-radius: 5px;
+        transform: none !important
+    }
+    .checkbox-group label:not(:first-child) {
+        margin: 0.2em;
+    }
+    .checkbox-group input[type="checkbox"]:checked + label {
+        background-color: #6bf106;
+        color: #000000;
+        border-color: #6bf106;
+    }
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -181,6 +202,31 @@
         </div>
     </div>
     <!-- Edit new flight modal End -->
+
+    <!-- Merge flight modal Begin -->
+    <div class="modal fade" id="mergeFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Merge Flight</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
+                    
+                </div>
+                    
+            </div>
+        </div>
+    </div>
+    <!-- Merge flight modal End -->
 
     @push('scripts')
     <script>
@@ -373,6 +419,35 @@
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    } else if(key === "merge") {
+                        let flightid = extractFlightID(opt.$trigger[0].id);
+                        $.ajax({
+                            url: "{{url('api/flight-watch/merge-flight-popup-form')}}",
+                            method: 'POST',
+                            data: {
+                                'flight_id': flightid
+                            },
+                            success: function(data) {
+                                if(data != 0){
+                                    $("#mergeFlightPopupBody").html(data);
+                                    $("#mergeFlightPopupModal").modal('show');
+
+                                    $('#mergeFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#mergeFlightPopupModal" });
+                                    
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
+                                } else {
+                                    toastr.error("", "No flight found.", "");
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
+                                toastr.error("", errorMessage, "");
                             }
                         });
                     }
@@ -818,6 +893,32 @@
                     }
                 });
             });
+
+            //Merge Flights Begin
+            $(document).on('change','#m__merge_flight_id_main',function(){
+                var merge_flight_id = $(this).val()??'';
+                var flight_id   =   $("#m_flight_id_main").val()??'';
+                var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
+
+                $.ajax({
+                    url: "{{route('flight-watch.mergeFlightMessages')}}",
+                    method: 'GET',
+                    data: {
+                        'merge_flight_id': merge_flight_id,
+                        'flight_id': flight_id,
+                        'flight_number_id': flight_number_id,
+                    },
+                    success: function(response) {
+                        $("#messagesBody").empty();
+                        $("#messagesBody").html(response);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+            //Merge Flights End
         });
     </script>
     @endpush
