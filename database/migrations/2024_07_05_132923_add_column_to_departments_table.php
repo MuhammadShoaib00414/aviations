@@ -14,8 +14,7 @@ return new class extends Migration
         Schema::table('departments', function (Blueprint $table) {
             $table->boolean('library')->after('name')->default(false);
             $table->boolean('sub_department')->after('library')->default(false);
-            $table->string('sub_department_name')->after('sub_department')->nullable();
-           
+            $table->softDeletes();
         });
     }
 
@@ -27,8 +26,7 @@ return new class extends Migration
         Schema::table('departments', function (Blueprint $table) {
             $table->dropColumn('library'); 
             $table->dropColumn('sub_department'); 
-            $table->dropColumn('sub_department_name'); 
-        
+            $table->dropSoftDeletes();
         });
     }
 };
