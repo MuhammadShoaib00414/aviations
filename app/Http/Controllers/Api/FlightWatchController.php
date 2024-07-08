@@ -910,8 +910,8 @@ class FlightWatchController extends Controller
         $date = Carbon::parse($request->flight_datetime);
         $flight_datetime = $date->format("Y-m-d");
         $master_id  =   $request->flight_number_id;
-        
-        $flight_q   =   Flight::query(); 
+
+        $flight_q   =   Flight::query();
 
         if (!empty($flight_id)) {
             $flight_q->where('id','!=',$flight_id);
@@ -920,7 +920,7 @@ class FlightWatchController extends Controller
         $flight     =   $flight_q->where('master_id',$master_id)
                         ->whereDate('flight_datetime',$flight_datetime)
                         ->first();
-        
+
         if(!empty($flight)){
             return $flight->flight_info." is already exist on date: ".$flight_datetime;
         } else {
@@ -996,7 +996,7 @@ class FlightWatchController extends Controller
 
                 if (!empty($flight_number_id)) {
                     $flight_number      =   FlightNumber::where('id',$flight_number_id)->first();
-                } 
+                }
                 /*elseif(!empty($flight_number) && !empty($arrival_airport_id) && !empty($departure_airport_id))
                 {
                     $parts = preg_split("/[\s-]+/", $flight_number, 2);
@@ -1076,7 +1076,7 @@ class FlightWatchController extends Controller
             } else {
                 $msg = "Flight not found.";
             }
-            
+
 
         } catch (\Exception $e) {
             DB::rollback();
@@ -1156,7 +1156,7 @@ class FlightWatchController extends Controller
                                     ->first();
 
             $selected_flight_numbersQ   =  FlightNumber::with('departureAirport')->with('arrivalAirport');
-                                $selected_flight_numbersQ->where('id',$flight->master_id);   
+                                $selected_flight_numbersQ->where('id',$flight->master_id);
                                 if ($airline_id != "") {
                                     $selected_flight_numbersQ->where('airline_id',$airline_id);
                                 }
@@ -1188,7 +1188,7 @@ class FlightWatchController extends Controller
         $messages = Messages::where('flight_id',$request->merge_flight_id)->get();
         if (isset($messages) && count($messages) > 0) {
             $response .='<div class="col-md-12"><div class="checkbox-group" style="position: relative;top: 10px!important;">';
-                    
+
             foreach ($messages as $key => $msg) {
                 $response .= '<input type="checkbox" id="checkbox1"><label for="checkbox1">'.$msg->message_type.'</label>';
             }
@@ -2501,19 +2501,18 @@ class FlightWatchController extends Controller
 
             $duplicate->save();
 
-            $newId = $duplicate->id;
-
             $master_id = __get_flight_number($duplicate);
             $duplicate->master_id = $master_id;
             $duplicate->save();
-
-            flightSequenceByFlightNumber($duplicate->flight_datetime);
 
             $original_flight = Flight::find($original_flight_id);
             $original_flight->original_arrival_id = $original_flight->arrival_airport_id;
             $original_flight->arrival_airport_id = $final_destination_airport_id;
             $original_flight->created_by_email = 26;
             $original_flight->save();
+
+            flightSequenceByFlightNumber($duplicate->flight_datetime);
+
             return ajax_form_response('DIV created successfully', true, 'DIV created successfully');
         }
         return ajax_form_response('Unable to create the DIV flight', false, 'Unable to create the DIV flight');
