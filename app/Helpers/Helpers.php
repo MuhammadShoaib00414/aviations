@@ -2092,8 +2092,6 @@ if (!function_exists('decimalToTime')) {
                     $duplicate->master_id = $master_id;
                     $duplicate->save();
 
-                    flightSequenceByFlightNumber($original_flight_datetime);
-
                     $attribute_message  = [
                         'flight_id'         => $duplicate->id,
                         'message_type'      => $parsedMessage['message_type'] ?? '',
@@ -2117,6 +2115,8 @@ if (!function_exists('decimalToTime')) {
                     $original_flight->arrival_airport_id = $final_destination_airport_id;
                     $original_flight->created_by_email = 26;
                     $original_flight->save();
+
+                    flightSequenceByFlightNumber($original_flight_datetime);
 
                     return true;
                 }
