@@ -2160,4 +2160,81 @@ class FlightWatchController extends Controller
             return ajax_form_response($msg, false, 'error_exception');
         }
     }
+
+    public function update_diversion(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'div_airport'        =>  ['required'],
+            'flight_id'          =>  ['required', 'numeric'],
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $final_destination_airport_id = 0;
+
+        if($request->has('div_airport') && $request->get('div_airport')) {
+            $final_destination_airport_id = Airport::where('iata_code', $request->get('div_airport'))
+                ->orWhere('icao_code', $request->get('div_airport'))
+                ->orWhere('local_code', $request->get('div_airport'))
+                ->value('id');
+        }
+
+        $flight = Flight::find($request->get('flight_id'));
+
+        if($flight and $final_destination_airport_id) {
+            $original_flight_id = $flight->id;
+            $duplicate = $flight->replicate();
+            $duplicate->created_at = Carbon::now()->toDateTimeString();
+            $duplicate->created_by_email = 26;
+            $duplicate->departure_airport_id = $final_destination_airport_id;
+
+            if($request->get('ptd_airport')) {
+                $duplicate->ptd = $request->get('ptd_airport');
+            }
+            if($request->get('etd_airport')) {
+                $duplicate->etd = $request->get('etd_airport');
+            }
+            if($request->get('atd_airport')) {
+                $duplicate->atd = $request->get('atd_airport');
+            }
+            if($request->get('tdn_airport')) {
+                $duplicate->tdn = $request->get('tdn_airport');
+            }
+            if($request->get('pta_airport')) {
+                $duplicate->pta = $request->get('pta_airport');
+            }
+            if($request->get('eta_airport')) {
+                $duplicate->eta = $request->get('eta_airport');
+            }
+            if($request->get('ata_airport')) {
+                $duplicate->ata = $request->get('ata_airport');
+            }
+            if($request->get('abn_airport')) {
+                $duplicate->abn = $request->get('abn_airport');
+            }
+
+            $duplicate->save();
+
+            $newId = $duplicate->id;
+
+            $master_id = __get_flight_number($duplicate);
+            $duplicate->master_id = $master_id;
+            $duplicate->save();
+
+            flightSequenceByFlightNumber($duplicate->flight_datetime);
+
+            $original_flight = Flight::find($original_flight_id);
+            $original_flight->original_arrival_id = $original_flight->arrival_airport_id;
+            $original_flight->arrival_airport_id = $final_destination_airport_id;
+            $original_flight->created_by_email = 26;
+            $original_flight->save();
+            return ajax_form_response('DIV created successfully', true, 'DIV created successfully');
+        }
+        return ajax_form_response('Unable to create the DIV flight', false, 'Unable to create the DIV flight');
+    }
 }

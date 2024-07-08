@@ -2073,7 +2073,8 @@ if (!function_exists('decimalToTime')) {
                     })
                     ->first();
                 if ($flight_exist2) {
-                    $original_flight = $flight_exist2;
+                    $original_flight_id = $flight_exist2->id;
+                    $original_flight_datetime = $flight_exist2->flight_datetime;
                     $duplicate = $flight_exist2->replicate();
                     $duplicate->created_at = Carbon::now()->toDateTimeString();
                     $duplicate->created_by_email = 26;
@@ -2091,7 +2092,7 @@ if (!function_exists('decimalToTime')) {
                     $duplicate->master_id = $master_id;
                     $duplicate->save();
 
-                    flightSequenceByFlightNumber($duplicate->flight_datetime);
+                    flightSequenceByFlightNumber($original_flight_datetime);
 
                     $attribute_message  = [
                         'flight_id'         => $duplicate->id,
@@ -2111,6 +2112,7 @@ if (!function_exists('decimalToTime')) {
                         $attribute_message
                     );
 
+                    $original_flight = Flight::find($original_flight_id);
                     $original_flight->original_arrival_id = $original_flight->arrival_airport_id;
                     $original_flight->arrival_airport_id = $final_destination_airport_id;
                     $original_flight->created_by_email = 26;
