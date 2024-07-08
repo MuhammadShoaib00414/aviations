@@ -21,6 +21,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class, 'airlineFilterChange'])->name('flight-watch.airlineFilterChange');
+
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
@@ -51,6 +53,14 @@ Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFligh
 
 Route::post('/flight-watch/add-flight-from-popup', [FlightWatchController::class, 'addFlightFromPopup'])->name('flight-watch.addFlightFromPopup');
 Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flightExist'])->name('flight-watch.flightExist');
+
+Route::post('/flight-watch/merge-flight-popup-form', [FlightWatchController::class, 'mergeFlightPopupForm'])->name('flight-watch.mergeFlightPopupForm');
+Route::get('/flight-watch/merge-flight-messages', [FlightWatchController::class, 'mergeFlightMessages'])->name('flight-watch.mergeFlightMessages');
+
+
+
+Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
+Route::post('/flight-watch/update-flight-popup-form', [FlightWatchController::class, 'updateFlightPopupForm'])->name('flight-watch.updateFlightPopupForm');
 
 Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
 Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');

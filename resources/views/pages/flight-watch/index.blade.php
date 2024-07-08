@@ -12,6 +12,27 @@
     .showAddFlightFields{
         display:flex !important;
     }
+    
+    .checkbox-group input[type="checkbox"] {
+        display: none;
+    }
+
+    .checkbox-group label {
+        display: inline-block;
+        padding: 0.1em 0.4em!important;
+        cursor: pointer;
+        border: 1px solid #999999;
+        border-radius: 5px;
+        transform: none !important
+    }
+    .checkbox-group label:not(:first-child) {
+        margin: 0.2em;
+    }
+    .checkbox-group input[type="checkbox"]:checked + label {
+        background-color: #6bf106;
+        color: #000000;
+        border-color: #6bf106;
+    }
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -157,6 +178,56 @@
     </div>
     <!-- Add new flight modal End -->
 
+    <!-- Edit new flight modal Begin -->
+    <div class="modal fade" id="editFlightPopupFormModal" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Edit Flight</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 editFlightPopupFormBody" id="editFlightPopupFormBody">
+                    
+                </div>
+                    
+            </div>
+        </div>
+    </div>
+    <!-- Edit new flight modal End -->
+
+    <!-- Merge flight modal Begin -->
+    <div class="modal fade" id="mergeFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Merge Flight</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
+                    
+                </div>
+                    
+            </div>
+        </div>
+    </div>
+    <!-- Merge flight modal End -->
+
     @push('scripts')
     <script>
         function extractFlightID(inputString) {
@@ -174,6 +245,45 @@
                 format:'d-M-Y',
                 timepicker:false
             });
+
+            $(document).on('click','.datetimepicker-view',function(){
+                var sl = $(this);
+                sl.css('display', 'none');
+                sl.addClass("active");
+                sl.parent().find('.datetimepicker-input').attr('type', 'text');
+                sl.parent().find('.datetimepicker-input').addClass("active");
+                sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
+            });
+
+            function initDateTimePicker() {
+                $(".datetimepicker-input").datetimepicker({
+                    format:'Y-m-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    onChangeDateTime: function(ct, $i) {
+                        var formattedDate = moment(ct).format("DD H:mm");
+                        if (formattedDate !== "Invalid date") {
+                            $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                        }
+                        $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                        $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                        $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                    }
+                });
+            }
+            initDateTimePicker();
+
+            $('.datetime').datetimepicker({
+                format: 'DD HH:mm',
+                locale: 'en',
+                sideBySide: true,
+                icons: {
+                    up: 'fas fa-chevron-up',
+                    down: 'fas fa-chevron-down',
+                    previous: 'fas fa-chevron-left',
+                    next: 'fas fa-chevron-right'
+                }
+            })
 
             document.addEventListener('mouseover', function (event) {
                 let tooltipTriggerEl = event.target.closest('[data-bs-toggle="tooltip"]');
@@ -275,15 +385,69 @@
                                     format:'d-M-Y',
                                     timepicker:false
                                 });
-                                $(".datetimepicker-input").datetimepicker({
-                                    format:'Y-m-d H:i',
-                                    step: 5,
-                                    closeOnDateSelect: true
-                                });
+                                initDateTimePicker();
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    } else if(key === "edit") {
+                        let flightid = extractFlightID(opt.$trigger[0].id);
+                        $.ajax({
+                            url: "{{url('api/flight-watch/edit-flight-popup-form')}}",
+                            method: 'POST',
+                            data: {
+                                'flight_id': flightid
+                            },
+                            success: function(data) {
+                                if(data != 0){
+                                    $("#editFlightPopupFormBody").html(data);
+                                    $("#editFlightPopupFormModal").modal('show');
+
+                                    $('#editFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#editFlightPopupFormModal" });
+                                    
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
+                                } else {
+                                    toastr.error("", "No flight found.", "");
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    } else if(key === "merge") {
+                        let flightid = extractFlightID(opt.$trigger[0].id);
+                        $.ajax({
+                            url: "{{url('api/flight-watch/merge-flight-popup-form')}}",
+                            method: 'POST',
+                            data: {
+                                'flight_id': flightid
+                            },
+                            success: function(data) {
+                                if(data != 0){
+                                    $("#mergeFlightPopupBody").html(data);
+                                    $("#mergeFlightPopupModal").modal('show');
+
+                                    $('#mergeFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#mergeFlightPopupModal" });
+                                    
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
+                                } else {
+                                    toastr.error("", "No flight found.", "");
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
+                                toastr.error("", errorMessage, "");
                             }
                         });
                     }
@@ -434,15 +598,51 @@
 
                 let flag = true;
                 if(airline_id == "") {
-                    toastr.error("", "Airline is required!", "");
+                    $("#error_airline_id_main").text("Airline is required.");
                     flag = false;
+                } else {
+                    $("#error_airline_id_main").text("");
                 }
+
+                // $.each(form_fields, function(index, field) {
+                //     var f_name = field.name;
+                //     var f_value = field.value;
+                //     if ($("#" + f_name).hasClass('required') && f_value == '') {
+                //         flag = false;
+                //         $("#error_" + f_name).html(f_name + " is required.");
+                //     } else {
+                //         $("#error_" + f_name).html("");
+                //     }
+                // });
 
                 if(flight_number_id == ""){
                     if(flight_number == ""){
-                        toastr.error("", "Flight no is required!", "");
+                        $("#error_flight_number_id_main").text("Flight no is required.");
                         flag = false;
                     }
+                } else {
+                    $("#error_flight_number_id_main").text("");
+                }
+
+                if(flight_datetime == "") {
+                    $("#error_flight_datetime_main").text("Date is required.");
+                    flag = false;
+                } else {
+                    $("#error_flight_datetime_main").text("");
+                }
+
+                if(std == "") {
+                    $("#error_std_main").text("STD is required.");
+                    flag = false;
+                } else {
+                    $("#error_std_main").text("");
+                }
+                
+                if(sta == "") {
+                    $("#error_sta_main").text("STA is required.");
+                    flag = false;
+                } else {
+                    $("#error_sta_main").text("");
                 }
 
                 if (flag) {
@@ -520,6 +720,205 @@
                     });
                 }
             });
+
+            $(document).on('change','#e_flight_number_id_main,#e_flight_datetime_main',function(){
+                
+                var flight_number_id = $("#e_flight_number_id_main").val()??'';
+                var flight_id = $("#e_flight_id_main").val()??'';
+                // var flight_number = $("#flight_number_main").val()??'';
+                // var departure_airport_id = $("#departure_airport_id_main").val()??'';
+                // var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
+
+                var flight_datetime = $("#e_flight_datetime_main").val();
+                if(flight_number_id != "" && flight_datetime != ""){
+                    $(".editFlightPopupFormBtn").attr('disabled', true);
+                    $(".editFlightPopupFormBtn").text('Please wait...');
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.flightExist') }}",
+                        data: {
+                            flight_id: flight_id,
+                            flight_number_id: flight_number_id,
+                            flight_datetime: flight_datetime
+                        },
+                        success: function(response) {
+                            if(response != 0){
+                                $(".editFlightPopupFormBtn").text('Stop');
+                                $(".editFlightPopupFormBtn").attr('disabled', true);
+                                $("#editFlightAlreadyExistMain").text(response)
+                            } else {
+                                $("#editFlightAlreadyExistMain").text("");
+                                $(".editFlightPopupFormBtn").removeAttr('disabled');
+                                $(".editFlightPopupFormBtn").text('Submit');
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to update Flight No ";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                }
+            });
+
+            $(document).on('submit','#editFlightPopupForm',function(e){
+                e.preventDefault();
+                $(".editFlightPopupFormBtn").attr('disabled', true);
+                $(".editFlightPopupFormBtn").text('Please wait...');
+
+                var form_fields = $(this).serializeArray();
+                var airline_id = $("#e_airline_id_main").val()??'';
+                var flight_number_id = $("#e_flight_number_id_main").val()??'';
+
+                // var flight_number = $("#flight_number_main").val()??'';
+                // var departure_airport_id = $("#departure_airport_id_main").val()??'';
+                // var arrival_airport_id = $("#arrival_airport_id_main").val()??'';
+
+                var flight_datetime = $("#e_flight_datetime_main").val()??'';
+                var aircraft_type_id = $("#e_aircraft_type_id_main").val()??'';
+                var std = $("#e_std_main").val()??'';
+                var sta = $("#e_sta_main").val()??'';
+
+                let flag = true;
+                if(airline_id == "") {
+                    $("#error_e_airline_id_main").text("Airline is required.");
+                    flag = false;
+                } else {
+                    $("#error_e_airline_id_main").text("");
+                }
+
+                if(flight_number_id == ""){
+                    // if(flight_number == ""){
+                    // }
+                    $("#error_e_flight_number_id_main").text("Flight no is required.");
+                    flag = false;
+                } else {
+                    $("#error_e_flight_number_id_main").text("");
+                }
+
+                if(flight_datetime == "") {
+                    $("#error_e_flight_datetime_main").text("Date is required.");
+                    flag = false;
+                } else {
+                    $("#error_e_flight_datetime_main").text("");
+                }
+
+                if(std == "") {
+                    $("#error_e_std_main").text("STD is required.");
+                    flag = false;
+                } else {
+                    $("#error_e_std_main").text("");
+                }
+                
+                if(sta == "") {
+                    $("#error_e_sta_main").text("STA is required.");
+                    flag = false;
+                } else {
+                    $("#error_e_sta_main").text("");
+                }
+
+                if (flag) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.updateFlightPopupForm') }}",
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    toastr.error("", data.message, "");
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#editFlightPopupFormModal").modal('hide');
+                                $("#editFlightPopupForm")[0].reset();
+                                customMethod(flight_datetime)
+                                my_method(flight_datetime)
+                                toastr.success("", data.message, "");
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to add Flight No ";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                } 
+                $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
+                $(".manualCreatedMainSubmitBtn").text('Submit');
+            });
+
+            $(document).on('change','#airline_id_main,#e_airline_id_main',function(){
+                var airline_id = $(this).val();
+                $.ajax({
+                    url: "{{route('flight-watch.airlineFilterChange')}}",
+                    method: 'GET',
+                    data: {
+                        'airline_id': airline_id
+                    },
+                    success: function(response) {
+                        var flight_number = $('#flight_number_id_main');
+                        flight_number.empty();
+                        flight_number.append(response.flight_number_options);
+
+                        var e_flight_number = $('#e_flight_number_id_main');
+                        e_flight_number.empty();
+                        e_flight_number.append(response.flight_number_options);
+
+                        var aircraft_type = $('#aircraft_type_id_main');
+                        aircraft_type.empty();
+                        aircraft_type.append(response.aircraft_type_options);
+
+                        var e_aircraft_type = $('#e_aircraft_type_id_main');
+                        e_aircraft_type.empty();
+                        e_aircraft_type.append(response.aircraft_type_options);
+                        
+
+                        var aircraft_reg = $('#aircraft_id_main');
+                        aircraft_reg.empty();
+                        aircraft_reg.append(response.aircraft_reg_options);
+
+                        var e_aircraft_reg = $('#e_aircraft_id_main');
+                        e_aircraft_reg.empty();
+                        e_aircraft_reg.append(response.aircraft_reg_options);
+
+                        // $('#manualCreatedFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
+                        
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+
+            //Merge Flights Begin
+            $(document).on('change','#m__merge_flight_id_main',function(){
+                var merge_flight_id = $(this).val()??'';
+                var flight_id   =   $("#m_flight_id_main").val()??'';
+                var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
+
+                $.ajax({
+                    url: "{{route('flight-watch.mergeFlightMessages')}}",
+                    method: 'GET',
+                    data: {
+                        'merge_flight_id': merge_flight_id,
+                        'flight_id': flight_id,
+                        'flight_number_id': flight_number_id,
+                    },
+                    success: function(response) {
+                        $("#messagesBody").empty();
+                        $("#messagesBody").html(response);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+            //Merge Flights End
         });
     </script>
     @endpush
