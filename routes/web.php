@@ -36,6 +36,7 @@ use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\Auth\SocialiteController;
 // use App\Http\Controllers\HRM\DepartmentController;
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\PositionController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\Admin\TurnAroundController;
@@ -335,7 +336,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Telephone-Directory','pages.apps.telephone-directory.index');
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         // Route::view('/Department','pages.apps.Department.index');
-        Route::view('/Department-position','pages.apps.Department.inner-position');
+        // Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
 
@@ -349,9 +350,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         Route::post('/sub-departments/{id}', [DepartmentController::class, 'destroySubdepartment'])->name('departments.destroySubdepartment');
-
-        
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
+
+
+        Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
+
+        // Route::view('/Department-position','pages.apps.Department.inner-position');
+
+        // positions
+
+        // Route::get('/position', [PositionController::class, 'index'])->name('positions.index');
+
+        // Route::post('/positions', [PositionController::class, 'store'])->name('positions.store');
+        Route::resource('positions', PositionController::class);
+
+
 
 
 

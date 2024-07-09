@@ -52,13 +52,14 @@
                 </button>
             </div>
             <div class="row mt-2">
-                <div class="col searchCol">
+               
+                <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                        <input type="text" id="search-input"
                             class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
@@ -133,7 +134,7 @@
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5">No</th>
@@ -1816,23 +1817,25 @@
             </div>
         </div>
     </form>
-
-
-
-
     @push('scripts')
         <script type="text/javascript">
-            // $(document).ready(function() {
-            //     $("#toggleInput").hide();
+            $(document).ready(function() {
+                // $("#toggleInput").hide();
 
-            //     $("#toggleInputButton").click(function() {
-            //         $("#toggleInput").slideToggle(500);
-            //     });
-            // });
+                // $("#toggleInputButton").click(function() {
+                //     $("#toggleInput").slideToggle(500);
+                // });
+                $('#search-input').on('keyup', function() {
+            var value = $(this).val().toLowerCase();
+            $('#example tbody tr').filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
+
+            });
             document.addEventListener('DOMContentLoaded', function() {
                 const subDepartmentCheckbox = document.getElementById('sub_department');
                 const subDepartmentNameGroup = document.getElementById('sub_department_name_group');
-
                 subDepartmentCheckbox.addEventListener('change', function() {
                     if (this.checked) {
                         subDepartmentNameGroup.style.display = 'block';

@@ -1,0 +1,84 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Department;
+use App\Models\Position;
+use Illuminate\Http\Request;
+
+class PositionController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+   
+    public function index()
+    {
+        $positions = Position::with('department')->get();
+        $departments = Department::all(); // Assuming you need to pass departments for the dropdown
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'department' => 'required|integer',
+            'type' => 'required|string|max:255',
+            'is_head' => 'nullable|boolean',
+        ]);
+
+        $position = new Position();
+        $position->name = $request->input('name');
+        $position->department_id = $request->input('department');
+        $position->type = $request->input('type');
+        $position->is_head = $request->has('is_head');
+        $position->save();
+
+        return redirect()->back()->with('success', 'Position added successfully.');
+    }
+    /**
+     * Display the specified resource.
+     */
+    public function show(Position $position)
+    {
+        return response()->json($position);
+    }
+
+    public function update(Request $request, Position $position)
+    {
+        
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'department_id' => 'nullable|exists:departments,id',
+            'type' => 'required|string',
+            'is_head' => 'nullable|boolean',
+        ]);
+
+         // Set default value of 'is_head' to 0 if not present in request
+         $data = $request->only('name', 'department_id', 'type');
+         $data['is_head'] = $request->has('is_head') ? $request->input('is_head') : 0;
+ 
+         $position->update($data);
+ 
+        return redirect()->back()->with('success', 'Position updated successfully');
+    }
+
+    public function destroy(Position $position)
+    {
+        $position->delete();
+
+        return redirect()->back()->with('success', 'Position deleted successfully');
+    }
+}
