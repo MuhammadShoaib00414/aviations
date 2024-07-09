@@ -125,6 +125,7 @@ class DepartmentController extends Controller
             return [
                 'id' => $subDepartment->id,
                 'name' => $subDepartment->name,
+                'position' => $subDepartment->position,
                 'updated_at' => $subDepartment->updated_at,
             ];
         }));
@@ -159,4 +160,22 @@ class DepartmentController extends Controller
             $subDepartment->delete();
             return redirect()->back()->with('success', 'Sub-department deleted successfully');
     }
+    public function updatesubdepartment(Request $request, $id)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'position' => 'required|string|max:255',
+        ]);
+
+        $subDepartment = SubDepartment::findOrFail($id);
+        // dd($subDepartment);
+       
+        $subDepartment->name = $request->input('name');
+        $subDepartment->position = $request->input('position');
+        $subDepartment->save();
+
+        return redirect()->back()->with('success', 'Sub-department updated successfully.');
+
+    }
+
 }

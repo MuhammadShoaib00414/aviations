@@ -138,7 +138,10 @@ class DepartmentController extends Controller
 
             $department->delete();
 
+            // return redirect()->route('hr.department.index')->with('success', __('Department successfully deleted'));
+
             return response()->json(['success' => __('Department successfully deleted')]);
 
     }
+    
 }

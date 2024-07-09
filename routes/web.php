@@ -348,9 +348,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/department/{id}/sub-departments', [DepartmentController::class, 'getSubDepartments'])->name('departments.sub_departments');
 
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
-        Route::delete('/sub-departments/{id}', [DepartmentController::class, 'destroySubdepartment'])->name('departments.destroySubdepartment');
+        Route::post('/sub-departments/{id}', [DepartmentController::class, 'destroySubdepartment'])->name('departments.destroySubdepartment');
 
-       
+        
+        Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
+
 
 
     });

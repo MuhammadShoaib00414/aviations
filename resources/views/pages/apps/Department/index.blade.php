@@ -374,6 +374,48 @@
                                         </div>
                                     </div>
                                 </form>
+                                {{-- edit sub department --}}
+                                <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog" aria-hidden="true">
+                                    <div class="modal-dialog" role="document">
+                                        <div class="modal-content bg-light">
+                                            <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                <h5 class="modal-title fs-6 text-white fw-light">
+                                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                    Edit Sub Department
+                                                </h5>
+                                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body py-2">
+                                                <form id="editSubdepartmentForm" method="POST">
+                                                    @csrf
+                                                    @method('PUT')
+                                                    <input type="hidden" name="subdepartment_id" value="">
+                                                    <div class="row">
+                                                        <div class="col-sm-12 d-flex mt-4">
+                                                            <label class="w-175px">Name</label>
+                                                            <div class="input-group w-75">
+                                                                <input required="" type="text" name="name" autocomplete="off" class="input rounded " value="">
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-sm-12 d-flex mt-4">
+                                                            <label class="w-225px">Position</label>
+                                                            <div class="input-group w-75">
+                                                                <input required="" type="text" name="position" autocomplete="off" class="input rounded w-225px" value="">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer pt-0">
+                                                        <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Back</button>
+                                                        <button type="submit" class="submitButton">Save</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
                             </tr>
                         @endforeach
                     </tbody>
@@ -1617,69 +1659,16 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton">Save</button>
+                    {{-- <button class="submitButton">Save</button> --}}
                 </div>
             </div>
         </div>
     </div>
 
 
-    <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Edit Sub Department
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Name</label>
-                            <div class="input-group w-75">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-225px">Position</label>
-                            <div class="input-group w-75">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded w-225px" value="">
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <button class="button border-0 bg-transparent " fdprocessedid="2038ev">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path
-                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </button>
-                                <button class="button border-0 bg-transparent px-0" fdprocessedid="2cxc8a">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button class="submitButton submitButton-red" data-bs-toggle="modal"
-                        data-bs-target="#subDepartment">Back</button>
-                    <button class="submitButton">Add</button>
-                </div>
-            </div>
-        </div>
-    </div>
+    
+ 
+    
 
 
     {{-- <div class="modal fade" id="addsubdepartposition" tabindex="-1" role="dialog" aria-hidden="true">
@@ -1880,18 +1869,26 @@
                                     <tr>
                                         <td>${index + 1}</td>
                                         <td>${subDepartment.name}</td>
-                                        <td>${subDepartment.position}</td>
+                                        <td>${subDepartment.position }</td>
                                         <td class="text-start">${formattedDate}</td>
-                                        <td>
-                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editSubdepartment">Edit</button>
-                                              <button type="button" class="deleteBtn deleteBtnsub rounded-end"
-                                                    data-bs-toggle="modal"
-                                                    data-bs-target="#confirmDeletesubDepartment${subDepartment.id}">
-                                                Delete
-                                            </button>
-                                            </div>
-                                        </td>
+                                       <td>
+                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                      <button type="button" class="editBtn rounded-start"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editSubdepartment"
+                                            data-subdepartment-id="${subDepartment.id}"
+                                            data-subdepartment-name="${subDepartment.name}"
+                                            data-subdepartment-position="${subDepartment.position}">
+                                            Edit
+                                        </button>
+                                        
+                                        <button type="button" class="deleteBtn deleteBtnsub rounded-end"
+                                            data-subdepartment-id="${subDepartment.id}"
+                                            data-name="${subDepartment.name}">
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
                                     </tr>
                                 `;
                                     tbody.append(row);
@@ -1903,43 +1900,50 @@
                         }
                     });
                 });
-            });
-            document.addEventListener('DOMContentLoaded', function() {
-                // Event listener for delete buttons
-                $(document).on('click', '.deleteBtnsub', function(event) {
-                    var subDepartmentId = $(this).data('subdepartment-id');
-                    var subDepartmentName = $(this).data(); // If you need to display the name in the alert
+                $('#editSubdepartment').on('show.bs.modal', function(event) {
+                    var button = $(event.relatedTarget);
+                    var subDepartmentId = button.data('subdepartment-id');
+                    var subDepartmentName = button.data('subdepartment-name');
+                    var subDepartmentPosition = button.data('subdepartment-position');
 
-                    // Use a JavaScript confirmation dialog
-                    var confirmDelete = confirm(
-                        `Are you sure you want to delete sub-department?`);
+                    var modal = $(this);
+                    modal.find('input[name="subdepartment_id"]').val(subDepartmentId);
+                    modal.find('input[name="name"]').val(subDepartmentName);
+                    modal.find('input[name="position"]').val(subDepartmentPosition);
 
-                    if (confirmDelete) {
-                        // Perform delete operation via AJAX or redirect to delete route
-                        $.ajax({
-                            url: '/admin/sub-departments/' + subDepartmentId,
-                            method: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function(response) {
-                                // Handle success, e.g., remove the row from the table
-                                // Optionally, reload or update the table data
-                                console.log('Sub-department deleted successfully.');
-                                // Example: Remove the row from the table
-                                // $(this).closest('tr').remove();
-                            },
-                            error: function(xhr, status, error) {
-                                // Handle error
-                                console.error('Error deleting sub-department:', error);
-                            }
-                        });
-                    } else {
-                        // User clicked Cancel in the confirmation dialog
-                        console.log('Delete operation canceled.');
-                    }
+                    var form = modal.find('form');
+                    form.attr('action', '/sub-departments/' + subDepartmentId);
                 });
             });
+            $(document).on('click', '.deleteBtnsub', function(event) {
+                var subDepartmentId = $(this).data('subdepartment-id');
+                var subDepartmentName = $(this).data('name');
+
+                var confirmDelete = confirm(`Are you sure you want to delete sub-department "${subDepartmentName}"?`);
+
+                if (confirmDelete) {
+                    $.ajax({
+                        url: '/sub-departments/' + subDepartmentId,
+                        type: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            $('button[data-subdepartment-id="' + subDepartmentId + '"]').closest('tr')
+                                .remove();
+                            setTimeout(function() {
+                                location.reload();
+                            }, 3000);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error deleting sub-department:', error);
+                        }
+                    });
+                } else {
+                    console.log('Delete operation canceled.');
+                }
+            });
+            
         </script>
     @endpush
 </x-default-layout>

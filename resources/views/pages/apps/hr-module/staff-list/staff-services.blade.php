@@ -410,7 +410,7 @@ $isChecked = $serviceMarked ? 'checked' : '';
                     }),
                     success: function(response) {
                         // show_toastr('Success', response.message, 'success');
-                        toastr.success(response.message);
+                        toastr.success(response.success);
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = 'Error updating service.';

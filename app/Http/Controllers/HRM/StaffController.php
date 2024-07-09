@@ -468,7 +468,7 @@ class StaffController extends Controller
             }
         }
 
-        return response()->json(['message' => 'Service updated successfully'], 200);
+        return response()->json(['success' => 'Service updated successfully'], 200);
     }
 
     public function readsign($id)
