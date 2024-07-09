@@ -362,7 +362,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::get('/position', [PositionController::class, 'index'])->name('positions.index');
 
         // Route::post('/positions', [PositionController::class, 'store'])->name('positions.store');
-        Route::resource('positions', PositionController::class);
+        Route::resource('department-positions', PositionController::class);
 
 
 

@@ -233,7 +233,7 @@
                         </button>
                     </div>
                     <div class="modal-body py-2">
-                        <form id="addNewPositionForm" method="POST" action="{{ route('admin.positions.store') }}">
+                        <form id="addNewPositionForm" method="POST" action="{{ route('admin.department-positions.store') }}">
                             @csrf
                             <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">
@@ -347,10 +347,10 @@
             var positionId = $(this).data('id');
             // Fetch the position details using AJAX or preload them in the blade template
             $.ajax({
-                url: '/positions/' + positionId,
+                url: '/department-positions/' + positionId,
                 method: 'GET',
                 success: function(position) {
-                    $('#editPositionForm').attr('action', '/positions/' + positionId);
+                    $('#editPositionForm').attr('action', '/department-positions/' + positionId);
                     $('#editPositionForm [name="name"]').val(position.name);
                     $('#editPositionForm [name="department_id"]').val(position
                         .department_id);
@@ -367,7 +367,7 @@
         // Handle the delete button click event
         $(document).on('click', '.deleteBtns', function() {
             var positionId = $(this).data('id');
-            $('#deletePositionForm').attr('action', '/positions/' + positionId);
+            $('#deletePositionForm').attr('action', '/department-positions/' + positionId);
             $('#deleteConfirmationModal').modal('show');
         });
 
