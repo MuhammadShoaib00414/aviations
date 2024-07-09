@@ -111,7 +111,7 @@
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PNL') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" role="tab" tabindex="-1" id="pnl_tab">PNL</a>
                 </li>
-                <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, ['MVT', 'MVA']) !!}>
+                <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, ['MVT', 'MVA', 'DIV']) !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab" tabindex="-1" id="mvt_tab">MVT</a>
                 </li>
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'LDM') !!}>
@@ -588,7 +588,7 @@
                                         @else
                                             <td class="y-row text-start ps-2 pax-ldm-capacity-w"></td>
                                         @endif
-                                    
+
                                         @php
                                         $total_value = 0;
                                             if (!empty($flight_details['flight']['sector_ldm']) && $flight_details['flight']['sector_ldm'] != '-') {
@@ -1160,7 +1160,7 @@
                                     <div class="square2 mt-1"></div>&nbsp; - Arrival
                                 </div>
                                 <div id="arrival-msg">
-                                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
+                                    @forelse($flight_messages->whereIn('message_type',['MVT','MVA','DIV'])->where('is_arrival',1) as $mvt_message)
                                         <div class="arrivalBody p-3 mb-2">
                                             {!! nl2br($mvt_message['message']) !!}
                                             <hr>

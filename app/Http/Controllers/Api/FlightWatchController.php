@@ -2469,7 +2469,22 @@ class FlightWatchController extends Controller
 
         if($flight and $final_destination_airport_id) {
             $original_flight_id = $flight->id;
-            $duplicate = $flight->replicate();
+            $duplicate = $flight->replicate([
+                    'ldm','pnl','edited_by_email','std','ptd','etd','atd','abn','etot',
+                    'sta','pta','eta','tdn','ata','capacity_f','capacity_c','capacity_j','capacity_w','capacity_s',
+                    'capacity_y','capacity_m','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked',
+                    'pax_inf_booked','pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_jmp_actual',
+                    'pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual',
+                    'pax_mvt_total','pax_mvt_inf','baggage','baggage_pcs','cargo','cargo_pcs','eic','mail',
+                    'mail_pcs','fuel','crew','deadhead_crew','cargo_in_cabin','cmp_total_wt','cmp_1_wt',
+                    'cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt','taxi','trip','eet','remark','gate','gate_dep',
+                    'hex','pos','ckin_desk_no','ckin_secured','ckin_desk_used','secured_gate','ckin_opened',
+                    'ckin_closed','bdg_gate_opened','bdg_gate_started','bdg_gate_completed','ckin_staff',
+                    'gate_staff','spvr','spvr_remarks','flight_other','flight_ramp','flight_docs_check',
+                    'flight_schedule_info','flight_booking_status','flight_special','create_type','transit','ctot',
+                    'tobt','eibt','tsat','eic_pcs','transit_pcs','scrapper_failed','sdt_three_hours','note_1',
+                    'note_2','cancellation_reason','cancellation_received_at','sod_completed','removal_reason'
+                ]);
             $duplicate->created_at = Carbon::now()->toDateTimeString();
             $duplicate->created_by_email = 26;
             $duplicate->departure_airport_id = $final_destination_airport_id;
