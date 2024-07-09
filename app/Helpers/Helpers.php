@@ -2018,8 +2018,8 @@ if (!function_exists('decimalToTime')) {
             $destination_airport_id             = null;
             $final_destination_airport_id       = null;
             $parsedMessage['received_datetime'] = $message->received_datetime;
-            $estimated_arrival                  = $parsedMessage["estimated_arrival"] ?? null;
-            $estimated_arrival_day              = empty($parsedMessage["estimated_arrival_day"]) ? $flightDay : $parsedMessage["estimated_arrival_day"];
+            $estimated_arrival                  = $flight_details["estimated_arrival"] ?? null;
+            $estimated_arrival_day              = empty($flight_details["estimated_arrival_day"]) ? $flightDay : $flight_details["estimated_arrival_day"];
             $arrival_date                       = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day, $flightDate) : null;
             $eta                                = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival, $flightDate) : null;
 
