@@ -51,27 +51,31 @@ class PositionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Position $position)
+    public function show(Request $request,Position $position ,$id)
     {
+        // dd( $id);
+        $position =  Position::find($id);
+
         return response()->json($position);
     }
 
-    public function update(Request $request, Position $position)
+    public function update(Request $request, Position $position,$id)
     {
-        
+
+        $position =  Position::find($id);
         $request->validate([
             'name' => 'required|string|max:255',
             'department_id' => 'nullable|exists:departments,id',
             'type' => 'required|string',
             'is_head' => 'nullable|boolean',
         ]);
-
-         // Set default value of 'is_head' to 0 if not present in request
-         $data = $request->only('name', 'department_id', 'type');
-         $data['is_head'] = $request->has('is_head') ? $request->input('is_head') : 0;
- 
-         $position->update($data);
- 
+    
+        // Set default value of 'is_head' to 0 if not present in request
+        $data = $request->only('name', 'department_id', 'type');
+        $data['is_head'] = $request->input('is_head', 0);
+    
+        $position->update($data);
+    
         return redirect()->back()->with('success', 'Position updated successfully');
     }
 

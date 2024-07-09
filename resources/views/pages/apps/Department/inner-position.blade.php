@@ -151,6 +151,7 @@
                     </tr>
                 @endforeach
             </tbody>
+            
         </table>
 
         <!-- Edit Position Modal -->
@@ -173,6 +174,8 @@
                         <form id="editPositionForm" method="POST">
                             @csrf
                             @method('PUT')
+                            <input  type="hidden" name="id" autocomplete="off"
+                                            class="input rounded" value="">
                             <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-175px">Name</label>
@@ -315,11 +318,17 @@
 </x-default-layout>
 <script>
     $(document).ready(function() {
-        // $("#toggleInput").hide();
+        $('.dropdown-toggle').on('click', function(e) {
+            e.stopPropagation(); // Prevent default action of hiding dropdown on button click
+            $(this).next('.dropdown-menu').toggle();
+        });
 
-        // $("#toggleInputButton").click(function() {
-        //     $("#toggleInput").slideToggle(500);
-        // });
+        // Close dropdown on outside click
+        $(document).on('click', function(e) {
+            if (!$(e.target).closest('.dropdown').length) {
+                $('.dropdown-menu').hide();
+            }
+        });
         $('#search-input').on('keyup', function() {
             var value = $(this).val().toLowerCase();
             $('#example tbody tr').filter(function() {
@@ -333,8 +342,9 @@
         $(document).on('click', '.editBtn', function() {
             var positionId = $(this).data('id');
             // Fetch the position details using AJAX or preload them in a data attribute
-            $.get('/positions/' + positionId, function(data) {
-                $('#editPositionForm').attr('action', '/positions/' + positionId);
+            $.get('/department-positions/' + positionId, function(data) {
+                $('#editPositionForm').attr('action', '/department-positions/' + positionId);
+                $('#editPositionForm input[name="id"]').val(positionId);
                 $('#editPositionForm input[name="name"]').val(data.name);
                 $('#editPositionForm select[name="department_id"]').val(data.department_id);
                 $('#editPositionForm select[name="type"]').val(data.type);
@@ -343,27 +353,7 @@
             });
         });
 
-        $(document).on('click', '.editBtn', function() {
-            var positionId = $(this).data('id');
-            // Fetch the position details using AJAX or preload them in the blade template
-            $.ajax({
-                url: '/department-positions/' + positionId,
-                method: 'GET',
-                success: function(position) {
-                    $('#editPositionForm').attr('action', '/department-positions/' + positionId);
-                    $('#editPositionForm [name="name"]').val(position.name);
-                    $('#editPositionForm [name="department_id"]').val(position
-                        .department_id);
-                    $('#editPositionForm [name="type"]').val(position.type);
-                    $('#editIsHead').prop('checked', position.is_head);
-                    $('#editPositionModal').modal('show');
-                },
-                error: function(xhr) {
-                    console.error(xhr.responseText);
-                }
-            });
-        });
-
+        
         // Handle the delete button click event
         $(document).on('click', '.deleteBtns', function() {
             var positionId = $(this).data('id');
