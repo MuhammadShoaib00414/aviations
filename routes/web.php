@@ -35,8 +35,10 @@ use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\Auth\SocialiteController;
 // use App\Http\Controllers\HRM\DepartmentController;
-use App\Http\Controllers\DepartmentController;
-use App\Http\Controllers\PositionController;
+use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\PositionController;
+use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\Admin\TurnAroundController;
@@ -49,8 +51,7 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Apps\PermissionManagementController;
-
-
+use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 /*
 |--------------------------------------------------------------------------
@@ -150,7 +151,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);
 
-        Route::resource('/hr/department', DepartmentController::class);
+        Route::resource('/hr/department', MainDepartmentController::class);
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
         Route::resource('/hr/leavetype', DocumentController::class);
@@ -337,7 +338,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
-        Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
+        // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
 
         //department
@@ -351,18 +352,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         Route::post('/sub-departments/{id}', [DepartmentController::class, 'destroySubdepartment'])->name('departments.destroySubdepartment');
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
-
-
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
-
-        // Route::view('/Department-position','pages.apps.Department.inner-position');
-
         // positions
-
-        // Route::get('/position', [PositionController::class, 'index'])->name('positions.index');
-
-        // Route::post('/positions', [PositionController::class, 'store'])->name('positions.store');
         Route::resource('department-positions', PositionController::class);
+        Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
+
+        // department-Organization
+        Route::resource('department-organisation', OrganizationController::class);
+
+        // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
+
+
 
 
 
