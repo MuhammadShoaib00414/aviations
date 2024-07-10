@@ -1144,7 +1144,7 @@
                                 </div>
                                 <div id="departure-msg">
                                     @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
-                                        <div class="departureBody p-3 mb-2">
+                                        <div class="departureBody p-3 mb-2" style="position: relative;">
                                             {!! nl2br($mvt_message['message']) !!}
                                             <hr>
                                             Source: {{$mvt_message['source']}}<br>
@@ -1161,7 +1161,7 @@
                                 </div>
                                 <div id="arrival-msg">
                                     @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
-                                        <div class="arrivalBody p-3 mb-2">
+                                        <div class="arrivalBody p-3 mb-2" style="position: relative;">
                                             {!! nl2br($mvt_message['message']) !!}
                                             <hr>
                                             Source: {{$mvt_message['source']}}<br>
