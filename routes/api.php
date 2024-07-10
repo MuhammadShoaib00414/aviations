@@ -21,10 +21,14 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class, 'airlineFilterChange'])->name('flight-watch.airlineFilterChange');
+
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
+Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
+Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
 Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
 Route::post('/flight-watch/add_aircraft_type', [FlightWatchController::class, 'add_aircraft_type'])->name('add_aircraft_type');
@@ -46,11 +50,24 @@ Route::get('/flight-watch/ajax-get-flight/{id}', function () {
 });
 
 Route::post('/flight-watch/add-flight', [FlightWatchController::class, 'addFlight'])->name('flight-watch.addFlight');
+
+Route::post('/flight-watch/add-flight-from-popup', [FlightWatchController::class, 'addFlightFromPopup'])->name('flight-watch.addFlightFromPopup');
+Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flightExist'])->name('flight-watch.flightExist');
+
+Route::post('/flight-watch/merge-flight-popup-form', [FlightWatchController::class, 'mergeFlightPopupForm'])->name('flight-watch.mergeFlightPopupForm');
+Route::get('/flight-watch/merge-flight-messages', [FlightWatchController::class, 'mergeFlightMessages'])->name('flight-watch.mergeFlightMessages');
+
+
+
+Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
+Route::post('/flight-watch/update-flight-popup-form', [FlightWatchController::class, 'updateFlightPopupForm'])->name('flight-watch.updateFlightPopupForm');
+
 Route::get('/flight-watch/get-airline-flights', [FlightWatchController::class, 'getAirlineFlights'])->name('flight-watch.getAirlineFlights');
 Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::class, 'getAirlineAircraftType'])->name('flight-watch.getAirlineAircraftType');
 Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');
 
 Route::post('/manual-entry', [FlightWatchController::class, 'manual_entry'])->name('manual_entry');
+Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_diversion'])->name('update_diversion');
 /*
  * ======================
  * Turn Around Controller
