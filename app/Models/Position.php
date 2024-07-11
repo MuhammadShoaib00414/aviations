@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Position extends Model
 {
-    use HasFactory;
+    // use HasFactory;
     use SoftDeletes;
     protected $fillable = [
-        'name','report_to' ,'department_id', 'type', 'is_head',
+        'name','report_to','alternate_report_to' ,'department_id', 'type', 'is_head',
         // Add any other fields here that you want to allow mass assignment for
     ];
     public function department()

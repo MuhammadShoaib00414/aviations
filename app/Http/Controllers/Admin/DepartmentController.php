@@ -13,7 +13,9 @@ class DepartmentController extends Controller
      */
     public function index()
     {
-        $departments = Department::all();
+        // $departments = Department::all();
+        $departments = Department::with('employees')->get();
+        // dd($departments->employee->count());
         return view('pages.apps.Department.index', compact('departments'));
     }
 

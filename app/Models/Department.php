@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Models;
+
+use App\Models\HRM\Employee;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,4 +22,8 @@ class Department extends Model
     {
         return $this->hasMany(SubDepartment::class);
     }
+    public function employees()
+{
+    return $this->hasMany(Employee::class, 'department_id');
+}
 }

@@ -108,6 +108,7 @@
                     <th class="text-center align-middle text-nowrap px-5">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Name</th>
                     <th class="text-center align-middle text-nowrap px-5">Reports To</th>
+                    <th class="text-center align-middle text-nowrap px-5">Alternate Reports To</th>
                     <th class="text-center align-middle text-nowrap px-5">Department </th>
                     <th class="text-center align-middle text-nowrap px-5">Head</th>
                     <th class="text-center align-middle text-nowrap px-5">Type</th>
@@ -128,6 +129,20 @@
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </td>
+
+                        <td class="text-start text-nowrap alternate-report-to-cell" data-id="{{ $position->id }}"
+                            style="cursor:pointer;">
+                            <input type="hidden" name="alternate_report" value="alternate_report" id="alternate_report">
+                            <span class="alternate-report-to-text">{{ $position->alternate_report_to ?? 'N/A' }}</span>
+                            <select class="form-control alternate-report-to-dropdown d-none">
+
+                                @foreach ($positions as $pos)
+                                    <option value="{{ $pos->name }}"
+                                        {{ $pos->id == $position->alternate_report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -337,14 +352,10 @@
             $cell.find('.report-to-text').addClass('d-none');
             $cell.find('.report-to-dropdown').removeClass('d-none').focus();
         });
-
-        // Handle dropdown change event to save the new value
         $(document).on('change', '.report-to-dropdown', function() {
             var $dropdown = $(this);
             var newReportToId = $dropdown.val();
             var positionId = $dropdown.closest('.report-to-cell').data('id');
-
-            // Send AJAX request to update the report_to value
             $.ajax({
                 url: '/positions-update/' + positionId,
                 method: 'POST',
@@ -353,11 +364,54 @@
                     report_to: newReportToId
                 },
                 success: function(response) {
-
-                    // Update the cell display
                     var newReportToName = $dropdown.find('option:selected').text();
                     $dropdown.addClass('d-none');
                     $dropdown.siblings('.report-to-text').text(newReportToName).removeClass(
+                        'd-none');
+                        window.location.reload();
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error updating report_to:', error);
+                }
+            });
+        });
+
+        // Handle click outside the dropdown to save and hide it
+        $(document).on('click', function(event) {
+            if (!$(event.target).closest('.report-to-cell').length) {
+                $('.report-to-dropdown').each(function() {
+                    var $dropdown = $(this);
+                    if (!$dropdown.hasClass('d-none')) {
+                        $dropdown.addClass('d-none');
+                        $dropdown.siblings('.report-to-text').removeClass('d-none');
+                    }
+                });
+            }
+        });
+
+
+        $(document).on('click', '.alternate-report-to-cell', function() {
+            var $cell = $(this);
+            $cell.find('.alternate-report-to-text').addClass('d-none');
+            $cell.find('.alternate-report-to-dropdown').removeClass('d-none').focus();
+        });
+        $(document).on('change', '.alternate-report-to-dropdown', function() {
+            var $dropdown = $(this);
+            // var $alternate_report = $('#alternate_report').val();
+
+            var newReportToId = $dropdown.val();
+            var positionId = $dropdown.closest('.alternate-report-to-cell').data('id');
+            $.ajax({
+                url: '/positions-update/' + positionId,
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    alternate_report_to: newReportToId
+                },
+                success: function(response) {
+                    var newReportToName = $dropdown.find('option:selected').text();
+                    $dropdown.addClass('d-none');
+                    $dropdown.siblings('.alternate-report-to-text').text(newReportToName).removeClass(
                         'd-none');
                         window.location.reload();
                 },

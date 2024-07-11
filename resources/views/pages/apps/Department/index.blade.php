@@ -156,7 +156,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td class="text-nowrap text-start">{{ $department->name }}</td>
-                                <td>{{ $department->staff_no }}</td>
+                                <td>{{ $department->employees->count() }}</td>
                                 <td>
                                     @if ($department->sub_department)
                                         <i class="fa-solid fa-check" style="color: #00cc00;">

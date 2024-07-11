@@ -19,8 +19,9 @@ use App\Models\HRM\Document;
 use App\Models\HRM\Plan;
 use App\Models\HRM\Employee;
 use App\Models\HRM\LeaveType;
-use App\Models\HRM\Department;
-use App\Models\HRM\Designation;
+use App\Models\Department;
+use App\Models\Designation;
+use App\Models\Position;
 use App\Models\LoginDetail;
 use App\Models\Termination;
 use Illuminate\Http\Request;
@@ -72,8 +73,10 @@ class StaffController extends Controller
             $company_settings = Utility::settings();
             $documents        = Document::where('created_by', \Auth::user()->id)->get();
             $branches         = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments      = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $designations     = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments      = Department::get()->pluck('name', 'id');
+            // $designations     = Designation::get()->pluck('name', 'id');
+            $designations     = Position::get()->pluck('name', 'id');
+
             $employees        = User::where('created_by', \Auth::user()->id)->get();
             $employeesId      = \Auth::user()->employeeIdFormat($this->employeeNumber());
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -316,13 +319,14 @@ class StaffController extends Controller
         if (\Auth::user()->can('Edit Employee')) {
             $documents    = Document::where('created_by', \Auth::user()->id)->get();
             $branches     = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments  = Department::get()->pluck('name', 'id');
+            // $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
             $assets =    Asset::where('employee_id', '=', $id)->get();
             $userDetail =  Employee::with('user', 'airports')->find($id);
-
+            $designations     = Position::get()->pluck('name', 'id');
+            // dd($designations);
             $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
             $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)
@@ -506,11 +510,11 @@ class StaffController extends Controller
             $validator = \Validator::make(
                 $request->all(),
                 [
-                    // 'name' => 'required',
-                    // 'dob' => 'required',
-                    // // 'gender' => 'required',
-                    // // 'phone' => 'required|numeric',
-                    // 'address' => 'required',
+                    'name' => 'required',
+                    'dob' => 'required',
+                    // 'gender' => 'required',
+                    // 'phone' => 'required|numeric',
+                    'address' => 'required',
                 ]
             );
             if ($validator->fails()) {

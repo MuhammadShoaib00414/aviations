@@ -81,27 +81,33 @@ class PositionController extends Controller
         return redirect()->back()->with('success', 'Position updated successfully');
     }
 
-    public function destroy(Position $position)
+    public function destroy(Position $position,$id)
     {
-        $position->delete();
+        // $position->delete();
+        $department = Position::findOrFail($id);
+        $department->delete();
+
 
         return redirect()->back()->with('success', 'Position deleted successfully');
     }
     public function updateReportTo(Request $request, $id)
     {
-        $request->validate([
-            'report_to' => 'required|exists:positions,name',
-        ]);
+
+        // $request->validate([
+        //     'report_to' => 'nullable|exists:positions,name',
+        //     'alternate_report_to' => 'nullable|exists:positions,name',
+        // ]);
         $position = Position::find($id);
         if (!$position) {
             return redirect()->back()->with('error', 'Position not found');
         }
-        $position->report_to = $request->report_to;
+        if($request->alternate_report_to){
+            $position->alternate_report_to = $request->alternate_report_to;
+        }else{
+            $position->report_to = $request->report_to;
+        }
         $position->save();
-         // Return a JavaScript snippet to reload the window
-    return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
-
-        // return redirect()->back()->with('success', 'Position updated successfully');
+         return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
     }
 
 }

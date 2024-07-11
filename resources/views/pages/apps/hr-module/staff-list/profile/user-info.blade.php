@@ -190,7 +190,7 @@ border: 0px !important
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
-                        <div class="col-10 ps-10 pe-0">
+                        <div class="col-10 ps-12 pe-0">
                             <input class="input rounded h-25px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
@@ -713,47 +713,47 @@ border: 0px !important
     //     });
     // }
 
-    $(document).ready(function() {
-        var d_id = $('.department_id').val();
-        getDesignation(d_id);
-    });
+    // $(document).ready(function() {
+    //     var d_id = $('.department_id').val();
+    //     getDesignation(d_id);
+    // });
 
-    $(document).on('change', 'select[name=department_id]', function() {
-        var department_id = $(this).val();
-        getDesignation(department_id);
-    });
+    // $(document).on('change', 'select[name=department_id]', function() {
+    //     var department_id = $(this).val();
+    //     // getDesignation(department_id);
+    // });
 
-    function getDesignation(did) {
+    // function getDesignation(did) {
 
-        $.ajax({
-            url: '{{ route('hr.employee.json') }}',
-            type: 'POST',
-            data: {
-                "department_id": did,
-                "_token": "{{ csrf_token() }}",
-            },
-            success: function(data) {
+    //     $.ajax({
+    //         url: '{{ route('hr.employee.json') }}',
+    //         type: 'POST',
+    //         data: {
+    //             "department_id": did,
+    //             "_token": "{{ csrf_token() }}",
+    //         },
+    //         success: function(data) {
 
-                $('.designation_id').empty();
-                var emp_selct = ` <select class="input rounded h-25px designation_id" name="designation_id" id="choices-multiple"
-                                   placeholder="Select Position" >
-                                     </select>`;
-                var emp_selct = `<select class="input rounded h-25px designation_id" name="designation_id"
-                                        placeholder="Select Position">
-                                        </select>`;
-                $('.designation_div').html(emp_selct);
+    //             $('.designation_id').empty();
+    //             var emp_selct = ` <select class="input rounded h-25px designation_id" name="designation_id" id="choices-multiple"
+    //                                placeholder="Select Position" >
+    //                                  </select>`;
+    //             var emp_selct = `<select class="input rounded h-25px designation_id" name="designation_id"
+    //                                     placeholder="Select Position">
+    //                                     </select>`;
+    //             $('.designation_div').html(emp_selct);
 
-                $('.designation_id').append('<option value=""> {{ __('Select Position') }} </option>');
-                $.each(data, function(key, value) {
-                    $('.designation_id').append('<option value="' + key + '">' + value +
-                        '</option>');
-                });
-                new Choices('#choices-multiple', {
-                    removeItemButton: true,
-                });
-            }
-        });
-    }
+    //             $('.designation_id').append('<option value=""> {{ __('Select Position') }} </option>');
+    //             $.each(data, function(key, value) {
+    //                 $('.designation_id').append('<option value="' + key + '">' + value +
+    //                     '</option>');
+    //             });
+    //             new Choices('#choices-multiple', {
+    //                 removeItemButton: true,
+    //             });
+    //         }
+    //     });
+    // }
 </script>
 <style scoped>
     .flatpickr-calendar.hasTime.noCalendar.animate.open.arrowTop.arrowLeft {
