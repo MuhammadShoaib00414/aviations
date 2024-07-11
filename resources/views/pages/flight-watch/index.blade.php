@@ -12,8 +12,8 @@
     .showAddFlightFields{
         display:flex !important;
     }
-
-    .checkbox-group input[type="checkbox"] {
+    
+    /*.checkbox-group input[type="checkbox"] {
         display: none;
     }
 
@@ -32,6 +32,10 @@
         background-color: #6bf106;
         color: #000000;
         border-color: #6bf106;
+    }*/
+    div#mergeFlightPopupModal .fade:not(.show) {
+        display: none!important;
+        opacity: 0;
     }
     </style>
     @endpush
@@ -211,7 +215,35 @@
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <span id="heading">Merge Flight</span>
+                        <span id="heading">Merge Flight </span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <form id="mergeFlightPopupForm">
+                    <input type="hidden" name="user_email" value="{{auth()->user()->email}}">
+
+                    <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
+                        
+                    </div>
+                </form>
+                    
+            </div>
+        </div>
+    </div>
+    <!-- Merge flight modal End -->
+
+    <!-- Copy flight modal Begin -->
+    <div class="modal fade" id="copyFlightPopupModal" role="dialog" aria-labelledby="toddlersLabel"
+        aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Copy Flight Message</span>
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
@@ -219,14 +251,46 @@
                     </button>
                 </div>
 
-                <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
+                <div class="modal-body py-4 ">
+                    <form accept-charset="UTF-8" class="form-horizontal" id="copyFlightPopupForm">
+                        @csrf
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <label class="control-label">Input Flight No.<span class="text-danger">*</span></label>
+                            </div>
+                        </div>
+                        <div class="form-group mb-2">
+                            {{-- CRF --}}
+                            <div class="col-md-12">
+                                <textarea class="form-control input rounded" rows="10" placeholder="BA1234" required="required" name="message" id="copy_message_main"></textarea>
+                            </div>
+                        </div>
+                        
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                    <label class="w-175px fw-semibold table-heading-conf mb-0" for="received_datetime_main">Date<span class="text-danger" >*</span></label>
 
+                                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 cancellation_received_at " value="" name="received_datetime_main" id="received_datetime_main" type="text" />
+
+                                    <div class="text-danger" id="error_received_datetime_main"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6" style="text-align: right;">
+                            <div class="form-group" style="margin-top: 10px;">
+                                <button type="submit" class="btn btn-sm btn-primary" id="copy_flight_msg_btn">
+                                    <span class="indicator-label">Copy</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    </form>
                 </div>
-
+                    
             </div>
         </div>
     </div>
-    <!-- Merge flight modal End -->
+    <!-- Copy flight modal End -->
 
     @push('scripts')
     <script>
@@ -236,6 +300,199 @@
             return match ? match[1] : null;
         }
         $(function() {
+            //Merge Flights Begin
+            $(document).on('submit','#mergeFlightPopupForm',function(e){
+                e.preventDefault();
+                $(".mergeFlightSubmitBtn").attr('disabled', true);
+                $(".mergeFlightSubmitBtn").text('Please wait...');
+
+                var form_fields = $(this).serializeArray();
+                var airline_id = $("#m_airline_id_main").val()??'';
+                var flight_id = $("#m_airline_id_main").val()??'';
+                var flight_number_id = $("#m_flight_number_id_main").val()??'';
+
+                var flight_datetime = $("#m_flight_datetime_main").val()??'';
+                var merge_flight_id = $("#merge_flight_id").val()??'';
+              
+                let flag = true;
+                if(airline_id == "") {
+                    $("#error_m_airline_id_main").text("Airline is required.");
+                    flag = false;
+                } else {
+                    $("#error_m_airline_id_main").text("");
+                }
+
+                if(flight_number_id == ""){
+                    $("#error_m_flight_number_id_main").text("Flight no is required.");
+                    flag = false;
+                } else {
+                    $("#error_m_flight_number_id_main").text("");
+                }
+
+                if(flight_datetime == "") {
+                    $("#error_m_flight_datetime_main").text("Date is required.");
+                    flag = false;
+                } else {
+                    $("#error_m_flight_datetime_main").text("");
+                }
+
+
+                if (flag) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.mergeFlightSubmit') }}",
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    toastr.error("", data.message, "");
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#mergeFlightPopupModal").modal('hide');
+                                $("#mergeFlightPopupForm")[0].reset();
+                                customMethod(flight_datetime)
+                                my_method(flight_datetime)
+                                toastr.success("", data.message, "");
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to merge flights.";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                } 
+                $(".mergeFlightSubmitBtn").removeAttr('disabled');
+                $(".mergeFlightSubmitBtn").text('Submit');
+            });
+
+            $(document).on('change','.compyMsg',function(){
+                let checkedValues = [];
+                $('input.compyMsg:checked').each(function() {
+                    checkedValues.push($(this).val());
+                });
+
+                $.ajax({
+                    url: "{{route('flight-watch.mergeFlightCheckedMessages')}}",
+                    method: 'GET',
+                    data: {
+                        'selected_msgs': checkedValues
+                    },
+                    success: function(response) {
+                        $("#messagesBody").empty();
+                        $("#messagesBody").html(response);
+                        $(".cancellation_received_at").datetimepicker({
+                            format:'Y-m-d H:i:s',
+                            step:5,
+                        });
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+            $(document).on('change','#m_merge_flight_id_main',function(){
+                var merge_flight_id = $(this).val()??'';
+                var flight_id   =   $("#m_flight_id_main").val()??'';
+                var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
+
+                $.ajax({
+                    url: "{{route('flight-watch.mergeFlightMessages')}}",
+                    method: 'GET',
+                    data: {
+                        'merge_flight_id': merge_flight_id,
+                        'flight_id': flight_id,
+                        'flight_number_id': flight_number_id,
+                    },
+                    success: function(response) {
+                        $("#messagesTabsBody").empty();
+                        $("#messagesTabsBody").html(response);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+            //Merge Flights End
+
+            //Copy Message Begin 
+            /*$(document).on('click','.compyMsg',function(){
+                var message_id = $(this).attr('data-id');
+                var flight_id = $(this).attr('flight-id');
+                $.ajax({
+                    type: 'GET',
+                    url: "{{-- route('flight-watch.flightMessageDetail') --}}",
+                    data: {
+                        message_id: message_id,
+                        flight_id: flight_id
+                    },
+                    success: function(response) {
+                        $("#received_datetime_main").val(response.message.received_datetime);
+                        $("#copy_message_main").val(response.message.message);
+                        $('#kt_modal_scrollable_2').modal('hide');
+                        $("#copyFlightPopupModal").modal('show');
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                            xhr
+                            .responseJSON.message : "Failed to update Flight No ";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+
+            $(document).on('submit','#copyFlightPopupForm',function(e){
+                e.preventDefault();
+                
+                $('#copy_flight_msg_btn').attr('disabled', true);
+                $('#copy_flight_msg_btn').html('Wait...');
+                var flag = true;
+
+                var message = $("#copy_message_main").val()??'';
+                var received_datetime = $("#received_datetime_main").val()??'';
+                if(message == ""){
+                    flag = false;
+                    toastr.error("", "Please provide Message!", "");
+                } else if(received_datetime == ""){
+                    flag = false;
+                    toastr.error("", "Please provide Received Datetime!", "");
+                }
+
+                if (flag) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{-- route('copy_manual_entry') --}}",
+                        data: {
+                            message: message,
+                            received_datetime: received_datetime,
+                            user_email: "{{ auth()->user()->email }}"
+                        },
+                        success: function(data) {
+                            console.log(data);
+                            // toastr.success("", "Manual  Entry Added !", "");
+                            // var startDate = timeline.start;
+                            // var day = startDate.getDate();
+                            // var month = startDate.toLocaleString('default', {
+                            //     month: 'short'
+                            // });
+                            // var year = startDate.getFullYear().toString().substr(-2);
+                            // var selected_date = day + ' ' + month + ' ' + year;
+                            // customMethod(selected_date)
+                            // my_method(selected_date);
+                            // $("#addNewFlightModalMain").modal('hide');
+                        }
+                    });
+                } 
+                $("#copy_flight_msg_btn").removeAttr('disabled');
+                $("#copy_flight_msg_btn").html('Copy');
+            });*/
+            //Copy Message End
+
             $(".cancellation_received_at").datetimepicker({
                 format:'Y-m-d H:i',
                 step:5,
@@ -475,7 +732,8 @@
                     "remove": {name: "Remove Flight", icon: "delete"},
                     "edit": {name: "Edit Flight", icon: "edit"},
                     "sep2": "---------",
-                    "merge": {name: "Merge Flights", icon: "paste"}
+                    "merge": {name: "Merge Flights", icon: "paste"},
+                    "paired": {name: "Pair/Un-pair Flights", icon: "paste"}
                 }
             });
             $('.context-menu-one').on('click', function(e){
@@ -907,31 +1165,7 @@
                 });
             });
 
-            //Merge Flights Begin
-            $(document).on('change','#m__merge_flight_id_main',function(){
-                var merge_flight_id = $(this).val()??'';
-                var flight_id   =   $("#m_flight_id_main").val()??'';
-                var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
-
-                $.ajax({
-                    url: "{{route('flight-watch.mergeFlightMessages')}}",
-                    method: 'GET',
-                    data: {
-                        'merge_flight_id': merge_flight_id,
-                        'flight_id': flight_id,
-                        'flight_number_id': flight_number_id,
-                    },
-                    success: function(response) {
-                        $("#messagesBody").empty();
-                        $("#messagesBody").html(response);
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
-                        toastr.error("", errorMessage, "");
-                    }
-                });
-            });
-            //Merge Flights End
+            
         });
     </script>
     @endpush

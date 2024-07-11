@@ -1,10 +1,9 @@
 
-<form id="mergeFlightPopupForm">
     <div class=" w-100 m-0 pt-0">
         <input type="hidden" name="flight_id" id="m_flight_id_main" value="{{$flight->id}}">
         <div class="row mb-2">
-            <div class="col-md-3 ">
-                <label class="w-175px fw-semibold table-heading-conf mb-0" for="m_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
+            <div class="col ">
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
                 <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="m_airline_id_main" name="airline_id">
                     @if (!empty($airline))
@@ -14,18 +13,18 @@
                 <div class="text-danger" id="error_m_airline_id_main"></div>
             </div>
 
-            <div class="col-md-3">
-                <label class="w-175px fw-semibold table-heading-conf mb-0" for="m_flight_datetime_main">Date<span class="text-danger" >*</span></label>
+            <div class="col">
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_flight_datetime_main">Date<span class="text-danger" >*</span></label>
                 @php 
                     $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
                 @endphp
-                <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="{{$flight_datetime}}" name="datetime_main" id="m_flight_datetime_main" type="text" />
+                <input autocomplete="off" readonly class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="{{$flight_datetime}}" name="datetime_main" id="m_flight_datetime_main" type="text" />
 
                 <div class="text-danger" id="error_m_flight_datetime_main"></div>
             </div>
 
-            <div class="col-md-3">
-                <label class="w-175px fw-semibold table-heading-conf mb-0" for="m_flight_number_id_main">Flight No.</label>
+            <div class="col">
+                <label class="fw-semibold table-heading-conf mb-0" for="m_flight_number_id_main">Flight No.</label>
 
                 <div class="d-flex">
                     <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="m_flight_number_id_main" name="flight_number_id">
@@ -42,11 +41,11 @@
                 <div class="text-danger" id="error_m_flight_number_id_main"></div>
             </div>
 
-            <div class="col-md-3">
-                <label class="w-175px fw-semibold table-heading-conf mb-0" for="m__merge_flight_id_main">Merge Flight No.<span class="text-danger" >*</span></label>
+            <div class="col">
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_merge_flight_id_main">Merge Flight No.<span class="text-danger" >*</span></label>
 
                 <div class="d-flex">
-                    <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m__merge_flight_id_main" name="merge_flight__id">
+                    <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m_merge_flight_id_main" name="merge_flight_id">
                         <option value="">Select</option>
                         @foreach ($merging_flights as $merging_flight)
                             @php
@@ -65,32 +64,28 @@
                 </div>
                 <div class="text-danger" id="error_m_merge_flight__id_main"></div>
             </div>
-        </div>
-        <div class="row mb-2" id="messagesBody">
-            {{-- <div class="col-md-12">
-                <div class="checkbox-group" style="position: relative;top: 10px!important;">
-                    <input type="checkbox" id="checkbox1">
-                    <label for="checkbox1">Checkbox 1</label>
 
-                    <input type="checkbox" id="checkbox2">
-                    <label for="checkbox2">Checkbox 2</label>
-
-                    <input type="checkbox" id="checkbox3">
-                    <label for="checkbox3">Checkbox 3</label>
+            <div class="col">
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_flight_cancel_main">Copy And Cancel</label>
+                <div class="d-flex">
+                <input type="checkbox" id="m_flight_cancel_main" name="flight_cancel" value="1">
                 </div>
-            </div> --}}
+                <div class="text-danger" id="error_m_flight_cancel_main"></div>
+            </div>
         </div>
 
+        <div class="row mb-2" id="messagesBody">
+        </div>
+        
+        <div class="row mb-2" id="messagesTabsBody">
+        </div>
+
+        
         <div class="col-md-12"  style="text-align: right;">
-            <button type="submit" class="btn btn-sm btn-primary editFlightPopupFormBtn">
-                <span class="indicator-label ">Update</span>
+            <button type="submit" class="btn btn-sm btn-primary mergeFlightSubmitBtn">
+                <span class="indicator-label ">Submit</span>
             </button>
         </div>
 
-        <div class="col-md-12">
-            <p class="text-danger" id="editFlightAlreadyExistMain"></p>
-        </div>
-
     </div>
-</form>
         
