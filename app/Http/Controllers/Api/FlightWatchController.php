@@ -1438,6 +1438,7 @@ class FlightWatchController extends Controller
             $merge_flight_id    =   $request->merge_flight_id;
             $messages   =   $request->messages;
             $received_datetimes   =   $request->received_datetimes;
+            $flight_cancel = $request->flight_cancel??"";
             foreach ($messages as $m_key => $message) {
 
                 $message_body       = trim($message);
@@ -1482,6 +1483,13 @@ class FlightWatchController extends Controller
                     }
 
                 }
+            }
+            if (isset($flight_cancel) && !empty($flight_cancel)) {
+                $result = Flight::where('id',$merge_flight_id)->update([
+                    'status'                    =>  'Cancelled',
+                ]);
+                FlightSequences::where('flight_id',$merge_flight_id)->delete();
+                flightSequenceStore($datetime_main);
             }
             $reply = 1;
             $msg = "Merge flight successfully.";

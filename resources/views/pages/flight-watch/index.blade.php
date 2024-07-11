@@ -338,13 +338,11 @@
 
 
                 if (flag) {
-                    console.log(form_fields)
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('flight-watch.mergeFlightSubmit') }}",
                         data: form_fields,
                         success: function(data) {
-                            console.log(data);
                             if (data.status == false) {
                                 if (data.error_code == "error_exception") {
                                     toastr.error("", data.message, "");
@@ -428,7 +426,7 @@
                 var flight_id = $(this).attr('flight-id');
                 $.ajax({
                     type: 'GET',
-                    url: "{{ route('flight-watch.flightMessageDetail') }}",
+                    url: "{{-- route('flight-watch.flightMessageDetail') --}}",
                     data: {
                         message_id: message_id,
                         flight_id: flight_id
@@ -468,7 +466,7 @@
                 if (flag) {
                     $.ajax({
                         type: 'POST',
-                        url: "{{ route('copy_manual_entry') }}",
+                        url: "{{-- route('copy_manual_entry') --}}",
                         data: {
                             message: message,
                             received_datetime: received_datetime,
