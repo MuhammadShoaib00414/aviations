@@ -69,7 +69,7 @@
                         <input type="hidden" value="" id="remove_flight_id_main" name="remove_flight_id">
                         <input type="hidden" value="" id="datetime_main" name="datetime_main">
                         <div class="col-sm-12  mt-4">
-                            <h6 class="removeCancelHeadingMain"></h6>                        
+                            <h6 class="removeCancelHeadingMain"></h6>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-lg-225px">Reason For Removal (optional)</label>
@@ -116,12 +116,12 @@
                     <div class="modal-body py-4">
                         <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                             <input type="hidden" name="flight_id" id="c_flight_id">
-                            
+
                             <input type="hidden" value="" id="c_flight_id" name="remove_flight_id">
                             <input type="hidden" value="" id="c_datetime_main" name="datetime_main">
 
                             <div class="col-sm-12  mt-4">
-                                <h6 class="removeCancelHeadingMain"></h6>                        
+                                <h6 class="removeCancelHeadingMain"></h6>
                             </div>
                             <div class="col-md-12 mb-2">
                                 <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
@@ -174,9 +174,9 @@
                 </div>
 
                 <div class="modal-body py-4 addNewFlightFormBody" id="addNewFlightFormBody">
-                    
+
                 </div>
-                    
+
             </div>
         </div>
     </div>
@@ -199,9 +199,9 @@
                 </div>
 
                 <div class="modal-body py-4 editFlightPopupFormBody" id="editFlightPopupFormBody">
-                    
+
                 </div>
-                    
+
             </div>
         </div>
     </div>
@@ -542,7 +542,7 @@
                 }
             })
 
-            document.addEventListener('mouseover', function (event) {
+            document.addEventListener('mouseover', function(event) {
                 let tooltipTriggerEl = event.target.closest('[data-bs-toggle="tooltip"]');
                 if (tooltipTriggerEl) {
                     document.querySelectorAll('.tooltip.show').forEach(function(tooltipEl) {
@@ -551,11 +551,24 @@
                             tooltipInstance.hide();
                         }
                     });
-                    if (!bootstrap.Tooltip.getInstance(tooltipTriggerEl)) {
-                        new bootstrap.Tooltip(tooltipTriggerEl);
+                    let tooltipInstance = bootstrap.Tooltip.getInstance(tooltipTriggerEl);
+                    if (!tooltipInstance) {
+                        tooltipInstance = new bootstrap.Tooltip(tooltipTriggerEl);
+                    }
+                    tooltipInstance.show();
+                }
+            });
+
+            document.addEventListener('mouseout', function(event) {
+                let tooltipTriggerEl = event.target.closest('[data-bs-toggle="tooltip"]');
+                if (tooltipTriggerEl) {
+                    let tooltipInstance = bootstrap.Tooltip.getInstance(tooltipTriggerEl);
+                    if (tooltipInstance) {
+                        tooltipInstance.hide();
                     }
                 }
             });
+
             $.contextMenu({
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {
@@ -569,7 +582,7 @@
                             },
                             success: function(data) {
                                 var heading = "";
-                                
+
                                 var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'--';
                                 var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'--';
 
@@ -584,7 +597,7 @@
                                 $("#datetime_main").val(data.scheduled_departure_date_format);
                                 $(".removeCancelHeadingMain").html(heading);
                                 $("#removeFlightModalMain").modal("show");
-                                
+
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
@@ -601,7 +614,7 @@
                             },
                             success: function(data) {
                                 var heading = "";
-                                
+
                                 var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'--';
                                 var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'--';
 
@@ -616,14 +629,14 @@
                                 $("#c_datetime_main").val(data.scheduled_departure_date_format);
                                 $(".removeCancelHeadingMain").html(heading);
                                 $("#cancelFlightModalMain").modal("show");
-                                
+
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
                             }
                         });
-                        
+
                     } else if(key === "new"){
                         let flightid = extractFlightID(opt.$trigger[0].id);
                         $.ajax({
@@ -637,7 +650,7 @@
                                 $("#addNewFlightModalMain").modal('show');
 
                                 $('#manualCreatedFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
-                                
+
                                 $('.dmyDatepicker').datetimepicker({
                                     format:'d-M-Y',
                                     timepicker:false
@@ -663,7 +676,7 @@
                                     $("#editFlightPopupFormModal").modal('show');
 
                                     $('#editFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#editFlightPopupFormModal" });
-                                    
+
                                     $('.dmyDatepicker').datetimepicker({
                                         format:'d-M-Y',
                                         timepicker:false
@@ -692,7 +705,7 @@
                                     $("#mergeFlightPopupModal").modal('show');
 
                                     $('#mergeFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#mergeFlightPopupModal" });
-                                    
+
                                     $('.dmyDatepicker').datetimepicker({
                                         format:'d-M-Y',
                                         timepicker:false
@@ -842,7 +855,7 @@
                 $(".manualCreatedMainSubmitBtn").text('Please wait...');
                 var form_fields = $(this).serializeArray();
                 var airline_id = $("#airline_id_main").val()??'';
-                
+
                 var flight_number_id = $("#flight_number_id_main").val()??'';
 
                 var flight_number = $("#flight_number_main").val()??'';
@@ -895,7 +908,7 @@
                 } else {
                     $("#error_std_main").text("");
                 }
-                
+
                 if(sta == "") {
                     $("#error_sta_main").text("STA is required.");
                     flag = false;
@@ -930,7 +943,7 @@
                             toastr.error("", errorMessage, "");
                         }
                     });
-                } 
+                }
                 $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                 $(".manualCreatedMainSubmitBtn").text('Submit');
             });
@@ -940,7 +953,7 @@
             });
 
             $(document).on('change','#flight_number_id_main,#flight_datetime_main',function(){
-                
+
                 var flight_number_id = $("#flight_number_id_main").val()??'';
 
                 var flight_number = $("#flight_number_main").val()??'';
@@ -980,7 +993,7 @@
             });
 
             $(document).on('change','#e_flight_number_id_main,#e_flight_datetime_main',function(){
-                
+
                 var flight_number_id = $("#e_flight_number_id_main").val()??'';
                 var flight_id = $("#e_flight_id_main").val()??'';
                 // var flight_number = $("#flight_number_main").val()??'';
@@ -1068,7 +1081,7 @@
                 } else {
                     $("#error_e_std_main").text("");
                 }
-                
+
                 if(sta == "") {
                     $("#error_e_sta_main").text("STA is required.");
                     flag = false;
@@ -1103,7 +1116,7 @@
                             toastr.error("", errorMessage, "");
                         }
                     });
-                } 
+                }
                 $(".manualCreatedMainSubmitBtn").removeAttr('disabled');
                 $(".manualCreatedMainSubmitBtn").text('Submit');
             });
@@ -1132,7 +1145,7 @@
                         var e_aircraft_type = $('#e_aircraft_type_id_main');
                         e_aircraft_type.empty();
                         e_aircraft_type.append(response.aircraft_type_options);
-                        
+
 
                         var aircraft_reg = $('#aircraft_id_main');
                         aircraft_reg.empty();
@@ -1143,7 +1156,7 @@
                         e_aircraft_reg.append(response.aircraft_reg_options);
 
                         // $('#manualCreatedFormMain [data-control="select2"]').select2({ dropdownParent: "#addNewFlightModalMain" });
-                        
+
                     },
                     error: function(xhr, status, error) {
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";

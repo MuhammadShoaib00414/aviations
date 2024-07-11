@@ -2018,8 +2018,8 @@ if (!function_exists('decimalToTime')) {
             $destination_airport_id             = null;
             $final_destination_airport_id       = null;
             $parsedMessage['received_datetime'] = $message->received_datetime;
-            $estimated_arrival                  = $parsedMessage["estimated_arrival"] ?? null;
-            $estimated_arrival_day              = empty($parsedMessage["estimated_arrival_day"]) ? $flightDay : $parsedMessage["estimated_arrival_day"];
+            $estimated_arrival                  = $flight_details["estimated_arrival"] ?? null;
+            $estimated_arrival_day              = empty($flight_details["estimated_arrival_day"]) ? $flightDay : $flight_details["estimated_arrival_day"];
             $arrival_date                       = !is_null($final_destination_airport_id) ? dateFlight($estimated_arrival_day, $flightDate) : null;
             $eta                                = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival, $flightDate) : null;
 
@@ -2073,8 +2073,24 @@ if (!function_exists('decimalToTime')) {
                     })
                     ->first();
                 if ($flight_exist2) {
-                    $original_flight = $flight_exist2;
-                    $duplicate = $flight_exist2->replicate();
+                    $original_flight_id = $flight_exist2->id;
+                    $original_flight_datetime = $flight_exist2->flight_datetime;
+                    $duplicate = $flight_exist2->replicate([
+                        'ldm','pnl','edited_by_email','std','ptd','etd','atd','abn','etot',
+                        'sta','pta','eta','tdn','ata','capacity_f','capacity_c','capacity_j','capacity_w','capacity_s',
+                        'capacity_y','capacity_m','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked',
+                        'pax_inf_booked','pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_jmp_actual',
+                        'pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual',
+                        'pax_mvt_total','pax_mvt_inf','baggage','baggage_pcs','cargo','cargo_pcs','eic','mail',
+                        'mail_pcs','fuel','crew','deadhead_crew','cargo_in_cabin','cmp_total_wt','cmp_1_wt',
+                        'cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt','taxi','trip','eet','remark','gate','gate_dep',
+                        'hex','pos','ckin_desk_no','ckin_secured','ckin_desk_used','secured_gate','ckin_opened',
+                        'ckin_closed','bdg_gate_opened','bdg_gate_started','bdg_gate_completed','ckin_staff',
+                        'gate_staff','spvr','spvr_remarks','flight_other','flight_ramp','flight_docs_check',
+                        'flight_schedule_info','flight_booking_status','flight_special','create_type','transit','ctot',
+                        'tobt','eibt','tsat','eic_pcs','transit_pcs','scrapper_failed','sdt_three_hours','note_1',
+                        'note_2','cancellation_reason','cancellation_received_at','sod_completed','removal_reason'
+                    ]);
                     $duplicate->created_at = Carbon::now()->toDateTimeString();
                     $duplicate->created_by_email = 26;
                     $duplicate->departure_airport_id = $final_destination_airport_id;
@@ -2091,14 +2107,12 @@ if (!function_exists('decimalToTime')) {
                     $duplicate->master_id = $master_id;
                     $duplicate->save();
 
-                    flightSequenceByFlightNumber($duplicate->flight_datetime);
-
-                    $attribute_message  = [
+                    $attribute_message_new  = [
                         'flight_id'         => $duplicate->id,
                         'message_type'      => $parsedMessage['message_type'] ?? '',
                         'message_id'        => $message->id,
                         'message'           => $raw_msg,
-                        'is_arrival'        => 0,
+                        'is_arrival'        => 1,
                         'subject'           => $message->subject ?? '',
                         'source'            => $message->source ?? '',
                         'received_datetime' => $message->received_datetime,
@@ -2106,15 +2120,29 @@ if (!function_exists('decimalToTime')) {
                         'updated_at'        => Carbon::now()->toDateTimeString()
                     ];
 
-                    Messages::updateOrCreate(
-                        ['message' => $message->message, 'received_datetime' => $message->received_datetime],
-                        $attribute_message
-                    );
+                    Messages::create($attribute_message_new);
 
+                    $original_flight = Flight::find($original_flight_id);
                     $original_flight->original_arrival_id = $original_flight->arrival_airport_id;
                     $original_flight->arrival_airport_id = $final_destination_airport_id;
                     $original_flight->created_by_email = 26;
                     $original_flight->save();
+
+                    $attribute_message_old  = [
+                        'flight_id'         => $original_flight->id,
+                        'message_type'      => $parsedMessage['message_type'] ?? '',
+                        'message_id'        => $message->id,
+                        'message'           => $raw_msg,
+                        'is_arrival'        => 1,
+                        'subject'           => $message->subject ?? '',
+                        'source'            => $message->source ?? '',
+                        'received_datetime' => $message->received_datetime,
+                        'created_at'        => Carbon::now()->toDateTimeString(),
+                        'updated_at'        => Carbon::now()->toDateTimeString()
+                    ];
+                    Messages::create($attribute_message_old);
+
+                    flightSequenceByFlightNumber($original_flight_datetime);
 
                     return true;
                 }

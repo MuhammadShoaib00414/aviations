@@ -972,7 +972,7 @@
 
                                 </td>
                                 <td class="border-0 text-center">
-                                   
+
                                     @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
                                         <input type="text" name="text"
                                         value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
@@ -986,13 +986,13 @@
 
                                 </td>
                                 <td class="border-0 text-center">
-                                    <?php 
+                                    <?php
                                     $actual_pax_row1_total = 0;
 
                                     $actual_pax_row1_total += ($flight_details['flight']['pax_a_actual'] != "" && $flight_details['flight']['pax_a_actual'] != "-")?$flight_details['flight']['pax_a_actual']:0;
 
                                     $actual_pax_row1_total += ($flight_details['flight']['pax_c_actual'] != "" && $flight_details['flight']['pax_c_actual'] != "-")?$flight_details['flight']['pax_c_actual']:0;
-    
+
                                     $actual_pax_row1_total += ($flight_details['flight']['pax_w_actual'] != "" && $flight_details['flight']['pax_w_actual'] != "-")?$flight_details['flight']['pax_w_actual']:0;
 
                                     if($flight_details['airline']['flag_mvt_ldm'] == 1){
@@ -1423,81 +1423,82 @@
             </div>
 
         </div>
-        <div class="modal fade" id="diversionmodal" tabindex="-1" aria-labelledby="toddlersLabel"
-            aria-hidden="true">
+        <div class="modal fade" id="diversionmodal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                height="35px">
-                            DIVERSION
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> DIVERSION
                         </h5>
-
-                        <button type="button" class="close w-30px rounded-circle deleteBtn"
-                        data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
                     </div>
                     <div class="modal-body py-4">
                         <div class="row">
                             <div class="col-sm-6 d-flex mt-2">
-                                <label class="  w-125px">Airport</label>
+                                <label class="  w-125px">Airport <span class="required"></span></label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <input type="text" name="div_airport" id="div_airport" required class="rounded input">
                                 </div>
                             </div>
                             <div class="col-sm-12">
-                                <label class="mt-2">Flight to Original
-                                    Destination</label>
+                                <label class="mt-2">Flight to Original Destination</label>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">PTD</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input  type="hidden" name="ptd_airport" id="ptd_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">PTA</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="pta_airport" id="pta_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">ETD</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="etd_airport" id="etd_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">ETA</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="eta_airport" id="eta_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">ATD</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="atd_airport" id="atd_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">ATA</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="ata_airport" id="ata_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">TDN</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="tdn_airport" id="tdn_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
                             <div class="col-sm-6 d-flex mt-2">
                                 <label class=" w-125px">ABN</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input">
+                                    <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
+                                    <input type="hidden" name="abn_airport" id="abn_airport" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input">
                                 </div>
                             </div>
 
@@ -1505,9 +1506,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button class="submitButton">Update</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Back</button>
+                            <button id="div_update" class="submitButton">Update</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
                     </div>
                 </div>
@@ -4840,12 +4840,12 @@
                     ?>
                     <div class="col-sm-12  mt-4">
                         <h6 class="removeCancelHeading">
-                            {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}  
-                            {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}} 
-                            {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} | 
+                            {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}
+                            {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}}
+                            {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} |
                             {{$flight_details['aircraft']['name']?$flight_details['aircraft']['name'].' | ':''}}
                         {{$flight_details['aircraftType']['icao']?$flight_details['aircraftType']['icao'].' | ':''}}
-                        {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>                        
+                        {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>
                     </div>
 
                     <div class="col-sm-12 d-flex mt-4">
@@ -4895,12 +4895,12 @@
                         <input type="hidden" name="flight_id" id="c_flight_id">
                         <div class="col-sm-12  mt-4">
                             <h6 class="removeCancelHeading">
-                                {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}  
-                                {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}} 
-                                {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} | 
+                                {{$flight_details['airline']['name']?$flight_details['airline']['name'].' | ':''}}
+                                {{$flight_details['flight']['flight_info']?$flight_details['flight']['flight_info'].' | ':''}}
+                                {{$flight_details['departure_airport']['iata_code']}} <img src={{asset('assets/media/1.png')}} class="w-20px mx-3"/> {{$flight_details['arrival_airport']['iata_code']}} |
                                 {{$flight_details['aircraft']['name']?$flight_details['aircraft']['name'].' | ':''}}
                             {{$flight_details['aircraftType']['icao']?$flight_details['aircraftType']['icao'].' | ':''}}
-                            {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>                        
+                            {{\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('Y-m-d')}}</h6>
                         </div>
                         <div class="col-md-12 mb-2">
                             <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
@@ -5415,6 +5415,52 @@
                     toastr.error("", errorMessage, MESSAGE_ERROR);
                 }
             });
+        });
+
+        $('#div_update').on('click', function() {
+            let div_airport = $('#div_airport').val();
+            let ptd_airport = $('#ptd_airport').val();
+            let etd_airport = $('#etd_airport').val();
+            let atd_airport = $('#atd_airport').val();
+            let tdn_airport = $('#tdn_airport').val();
+            let pta_airport = $('#pta_airport').val();
+            let eta_airport = $('#eta_airport').val();
+            let ata_airport = $('#ata_airport').val();
+            let abn_airport = $('#abn_airport').val();
+
+            if(div_airport) {
+                $.ajax({
+                    url: "{{ route('update_diversion') }}",
+                    method: 'POST',
+                    data: {
+                        flight_id: $('#flight_id').val(),
+                        div_airport: div_airport,
+                        ptd_airport: ptd_airport,
+                        etd_airport: etd_airport,
+                        atd_airport: atd_airport,
+                        tdn_airport: tdn_airport,
+                        pta_airport: pta_airport,
+                        eta_airport: eta_airport,
+                        ata_airport: ata_airport,
+                        abn_airport: abn_airport
+                    },
+                    success: function(data) {
+                        toastr.success("", data.message, MESSAGE_SUCCESS);
+                        $('.flighInfoHtmlContent').empty();
+                        $('.flighInfoHtmlContent2').show();
+                        $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+                        var inputDate = $(".dateFilter").val();
+                        customMethod(inputDate);
+                        my_method(inputDate);
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add the diversion ";
+                        toastr.error("", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            } else {
+                toastr.error("", "Please select diversion airport", MESSAGE_ERROR);
+            }
         });
     });
 

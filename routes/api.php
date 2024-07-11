@@ -72,7 +72,7 @@ Route::get('/flight-watch/get-airline-aircraft-type', [FlightWatchController::cl
 Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 'getAirlineAircraft'])->name('flight-watch.getAirlineAircraft');
 
 Route::post('/manual-entry', [FlightWatchController::class, 'manual_entry'])->name('manual_entry');
-Route::post('/copy-manual-entry', [FlightWatchController::class, 'copy_manual_entry'])->name('copy_manual_entry');
+Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_diversion'])->name('update_diversion');
 /*
  * ======================
  * Turn Around Controller
