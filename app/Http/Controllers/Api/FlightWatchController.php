@@ -1241,6 +1241,82 @@ class FlightWatchController extends Controller
         return $response;
     }
 
+    public function mergeFlightSubmit(Request $request)
+    {
+        
+
+        
+    }
+
+    public function pairedFlightPopup(Request $request)
+    {
+        $flight     =   Flight::where('id',$request->flight_id)->first();
+        if (!empty($flight)) {
+            $airline_id =   !empty($flight)?$flight->airline_id:'';
+
+            $airline               = Airline::query()->select('id', 'name', 'icao', 'iata')
+                                    ->where('id', $airline_id)
+                                    ->first();
+
+            $selected_flight_numbersQ   =  FlightNumber::with('departureAirport')->with('arrivalAirport');
+                                $selected_flight_numbersQ->where('id',$flight->master_id);
+                                if ($airline_id != "") {
+                                    $selected_flight_numbersQ->where('airline_id',$airline_id);
+                                }
+            $selected_flight_number     =   $selected_flight_numbersQ->first();
+
+
+            $startDate              =   Carbon::parse($flight->flight_datetime)->startOfDay();
+            $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
+            $pairedFlights     =   Flight::with('flightNumber');
+                                   $pairedFlights->where('id','<>',$flight->id)
+                                   ->where(function ($query) use ($startDate, $endDate) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDate)
+                                            ->where('scheduled_departure_time', '<=', $endDate);
+                                    });
+                                    if ($airline_id != "") {
+                                        $pairedFlights->where('airline_id',$airline_id);
+                                    }
+            $paired_flights     =   $pairedFlights->whereNotNull('airline_id')->orderBy('scheduled_departure_time')->get();
+
+
+            return view('partials.modals.paired_flight_form_popup',compact('airline','flight','selected_flight_number','paired_flights'));
+        } else {
+            return 0;
+        }
+    }
+
+    public function pairedFlightSubmit(Request $request)
+    {
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            
+            $inbound_flight = Flight::select('master_id','id')->where('id',$request->flight_id)->first();
+            $outbound_flight = Flight::select('master_id','id')->where('id',$request->p_paired_flight_id)->first();
+            FlightNumber::where('id',$outbound_flight->master_id)->update([
+                'paired_id' =>  $inbound_flight->master_id,
+            ]);
+
+            flightSequenceByFlightNumber($request->datetime_main);
+            $reply = 1;
+            $msg = "Paired flight successfully.";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response([], true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+        
+    }
 
     public function getFlightInfo(Request $request)
     {
@@ -1425,89 +1501,7 @@ class FlightWatchController extends Controller
         }
     }
 
-    public function mergeFlightSubmit(Request $request)
-    {
-        $msg    =   "";
-        $reply  =   0;
-        $data   =   [];
-        DB::beginTransaction();
-        try {
-            $airline_id    =   $request->airline_id;
-            $datetime_main    =   $request->datetime_main;
-            $flight_id    =   $request->flight_id;
-            $merge_flight_id    =   $request->merge_flight_id;
-            $messages   =   $request->messages;
-            $received_datetimes   =   $request->received_datetimes;
-            $flight_cancel = $request->flight_cancel??"";
-            foreach ($messages as $m_key => $message) {
-
-                $message_body       = trim($message);
-                $message_id         = '000';
-                $message_subject    = 'copy message entry';
-                $message_source     = trim($request->get('user_email'));
-                $message_received   = $received_datetimes[$m_key];
-                if ($message_body) {
-                    $message_type = IMAPMsgs::getMsgType($message_body);
-                    if (empty($message_type)) {
-                        $message_type = Str::before($message_body, "\n");
-                    }
-                    $exist = Messages::where('flight_id',$request->flight_id)->where('received_datetime','>',$received_datetimes[$m_key])->first();
-
-                    $new_message    = IMAPMsgs::create([
-                        'message_type'      => trim($message_type),
-                        'message_no'        => $message_id,
-                        'message'           => $message_body,
-                        'source'            => $message_source,
-                        'subject'           => $message_subject,
-                        'attachment'        => "",
-                        'received_datetime' => $message_received,
-                        'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                    ]);
-                    
-                    if (empty($exist)) {
-                        createFlightSchedule($new_message);
-                    } else {
-                        $attribute_message  = [
-                            'flight_id'         => $flight_id,
-                            'message_type'      => $new_message->message_type,
-                            'message_id'        => $new_message->id,
-                            'message'           => $new_message->message,
-                            'is_arrival'        => 0,
-                            'subject'           => $new_message->subject ?? '',
-                            'source'            => $new_message->source ?? '',
-                            'received_datetime' => $new_message->received_datetime,
-                            'created_at'        => Carbon::now()->toDateTimeString(),
-                            'updated_at'        => Carbon::now()->toDateTimeString()
-                        ];
-                        Messages::create($attribute_message);
-                    }
-
-                }
-            }
-            if (isset($flight_cancel) && !empty($flight_cancel)) {
-                $result = Flight::where('id',$merge_flight_id)->update([
-                    'status'                    =>  'Cancelled',
-                ]);
-                FlightSequences::where('flight_id',$merge_flight_id)->delete();
-                flightSequenceStore($datetime_main);
-            }
-            $reply = 1;
-            $msg = "Merge flight successfully.";
-        } catch (\Exception $e) {
-            DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
-        }
-
-        if ($reply == 1) {
-            DB::commit();
-            return ajax_form_response([], true, $msg);
-        } else {
-            DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
-        }
-
-        
-    }
+    
 
     public function copy_manual_entry(Request $request)
     {

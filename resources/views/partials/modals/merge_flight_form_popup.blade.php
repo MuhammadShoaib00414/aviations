@@ -24,7 +24,7 @@
             </div>
 
             <div class="col">
-                <label class="fw-semibold table-heading-conf mb-0" for="m_flight_number_id_main">Flight No.</label>
+                <label class="fw-semibold table-heading-conf mb-0" for="m_flight_number_id_main">Merge To.</label>
 
                 <div class="d-flex">
                     <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="m_flight_number_id_main" name="flight_number_id">
@@ -42,7 +42,7 @@
             </div>
 
             <div class="col">
-                <label class=" fw-semibold table-heading-conf mb-0" for="m_merge_flight_id_main">Merge Flight No.<span class="text-danger" >*</span></label>
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_merge_flight_id_main">Merge From.<span class="text-danger" >*</span></label>
 
                 <div class="d-flex">
                     <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m_merge_flight_id_main" name="merge_flight_id">
@@ -66,7 +66,7 @@
             </div>
 
             <div class="col">
-                <label class=" fw-semibold table-heading-conf mb-0" for="m_flight_cancel_main">Copy And Cancel</label>
+                <label class=" fw-semibold table-heading-conf mb-0" for="m_flight_cancel_main">Copy & Remove Flight</label>
                 <div class="d-flex">
                 <input type="checkbox" id="m_flight_cancel_main" name="flight_cancel" value="1">
                 </div>
