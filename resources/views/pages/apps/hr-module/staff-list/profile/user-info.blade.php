@@ -291,28 +291,7 @@ border: 0px !important
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-                            {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}<span
-                                class="text-danger pl-1"> *</span>
-                        </div>
-                        <div class="col-7 px-0">
-                            <div class="form-icon-user">
-                                <select name="report_id" id="report_id" class="input rounded h-25px">
-                                    @foreach ($users as $user)
-                                        <option value="{{ $user->id }}">
-                                            {{ $user->name }} - {{ $user->designation->name ?? ' ' }} -
-                                            {{ $user->branch->name }}
-                                        </option>
-                                    @endforeach
 
-                                </select>
-                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
-                            </div>
-                        </div>
-                    </div>
-                </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
@@ -363,6 +342,57 @@ border: 0px !important
                         </div>
                     </div>
                 </div>
+
+
+                <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row w-100">
+                        <div class="col-5">
+                            {{ Form::label('report_id', __('Reports To'), ['class' => 'text-dark']) }}
+                        </div>
+                        <div class="col-7 px-0">
+                            <div class="form-icon-user">
+                                <select name="report_id" id="report_id" class="form-control input h-30px rounded p-3">
+                                    <option value=""> {{ __('Select Report To') }} </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row w-100">
+                        <div class="col-5">
+                            {{ Form::label('alternate_report_to', __('Alternate Report To'), ['class' => 'text-dark']) }}
+                        </div>
+                        <div class="col-7 px-0">
+                            <div class="form-icon-user">
+                                <select name="alternate_report_to" id="alternate_report_to" class="form-control input h-35px rounded p-2">
+                                    <option value=""> {{ __('Select Alternate Reports To') }} </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{-- <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row w-100">
+                        <div class="col-5 pe-0">
+                            {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}<span
+                                class="text-danger pl-1"> *</span>
+                        </div>
+                        <div class="col-7 px-0">
+                            <div class="form-icon-user">
+                                <select name="report_id" id="report_id" class="input rounded h-25px">
+                                    @foreach ($users as $user)
+                                        <option value="{{ $user->id }}">
+                                            {{ $user->name }} - {{ $user->designation->name ?? ' ' }} -
+                                            {{ $user->branch->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div> --}}
                 {{-- <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
@@ -544,6 +574,51 @@ border: 0px !important
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
+     $(document).on('change', 'select[name=branch_id]', function() {
+        var branch_id = $(this).val();
+    });
+    $(document).ready(function() {
+
+        var d_id = $('.designation_id').val();
+        getReportsto(d_id);
+    });
+    $(document).on('change', 'select[name=designation_id]', function() {
+        var designation_id = $(this).val();
+        getReportsto(designation_id);
+    });
+
+    function getReportsto(did) {
+      console.log(did);
+        $.ajax({
+            url: '{{ route('hr.getreportouser') }}',
+            type: 'GET',
+            data: {
+                "designation_id": did,
+                "_token": "{{ csrf_token() }}",
+            },
+            success: function(data) {
+                $('#report_id').empty();
+                $('#report_id').append(
+                    '<option value="" disabled selected>{{ __('Select Report To') }}</option>');
+                $('#alternate_report_to').empty();
+                $('#alternate_report_to').append(
+                    '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
+                    );
+
+                $.each(data, function(key, value) {
+                    $('#report_id').append('<option value="' + value.id + '">' + value
+                        .name_position + '</option>');
+                    if (value.alternate_name_position) {
+                        $('#alternate_report_to').append('<option value="' + value.id + '">' + value
+                            .alternate_name_position + '</option>');
+                    }
+                });
+            },
+            error: function(xhr, status, error) {
+                console.error('Error fetching report to users:', error);
+            }
+        });
+    }
     $(document).ready(function() {
         // Function to initialize intlTelInput for a given input element and hidden input
         function initializeIntlTelInput(inputElement, hiddenInputElement) {
@@ -674,86 +749,21 @@ border: 0px !important
         });
     });
 
-    $(document).ready(function() {
-        var b_id = $('#branch_id').val();
-        // getDepartment(b_id);
-    });
-    $(document).on('change', 'select[name=branch_id]', function() {
-        var branch_id = $(this).val();
+    // $(document).ready(function() {
+    //     var b_id = $('#branch_id').val();
+    //     // getDepartment(b_id);
+    // });
+    // $(document).on('change', 'select[name=branch_id]', function() {
+    //     var branch_id = $(this).val();
 
-        // getDepartment(branch_id);
-    });
-
-    // function getDepartment(bid) {
-
-    //     $.ajax({
-    //         url: '{{ route('hr.monthly.getdepartment') }}',
-    //         type: 'POST',
-    //         data: {
-    //             "branch_id": bid,
-    //             "_token": "{{ csrf_token() }}",
-    //         },
-    //         success: function(data) {
-
-    //             $('.department_ids').empty();
-    //           //  var emp_selct = `<select class="input rounded h-25px department_id" name="department_id" id="choices-multiple"
-    //             //                        placeholder="Select Department" required>
-    //               //                      </select>`;
-    //             // $('.department_div').html(emp_selct);
-
-    //             $('.department_ids').append('<option value=""> {{ __('Select Department') }} </option>');
-    //             $.each(data, function(key, value) {
-    //                 $('.department_ids').append('<option value="' + key + '">' + value +
-    //                     '</option>');
-    //             });
-    //             new Choices('#choices-multiple', {
-    //                 removeItemButton: true,
-    //             });
-    //         }
-    //     });
-    // }
+    //     // getDepartment(branch_id);
+    // });
 
     // $(document).ready(function() {
-    //     var d_id = $('.department_id').val();
-    //     getDesignation(d_id);
+    //     var b_id = $('#branch_id').val();
+    //     // getDepartment(b_id);
     // });
 
-    // $(document).on('change', 'select[name=department_id]', function() {
-    //     var department_id = $(this).val();
-    //     // getDesignation(department_id);
-    // });
-
-    // function getDesignation(did) {
-
-    //     $.ajax({
-    //         url: '{{ route('hr.employee.json') }}',
-    //         type: 'POST',
-    //         data: {
-    //             "department_id": did,
-    //             "_token": "{{ csrf_token() }}",
-    //         },
-    //         success: function(data) {
-
-    //             $('.designation_id').empty();
-    //             var emp_selct = ` <select class="input rounded h-25px designation_id" name="designation_id" id="choices-multiple"
-    //                                placeholder="Select Position" >
-    //                                  </select>`;
-    //             var emp_selct = `<select class="input rounded h-25px designation_id" name="designation_id"
-    //                                     placeholder="Select Position">
-    //                                     </select>`;
-    //             $('.designation_div').html(emp_selct);
-
-    //             $('.designation_id').append('<option value=""> {{ __('Select Position') }} </option>');
-    //             $.each(data, function(key, value) {
-    //                 $('.designation_id').append('<option value="' + key + '">' + value +
-    //                     '</option>');
-    //             });
-    //             new Choices('#choices-multiple', {
-    //                 removeItemButton: true,
-    //             });
-    //         }
-    //     });
-    // }
 </script>
 <style scoped>
     .flatpickr-calendar.hasTime.noCalendar.animate.open.arrowTop.arrowLeft {

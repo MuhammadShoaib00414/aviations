@@ -157,8 +157,8 @@
                                     </path>
                                 </svg>
                             @else
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
-                                    <span class="d-none">x</span>
+                                <i  style="color: #ff0000;">
+                                    <span class="">x</span>
                                 </i>
                             @endif
                         </td>

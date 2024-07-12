@@ -158,26 +158,34 @@
                                 <td class="text-nowrap text-start">{{ $department->name }}</td>
                                 <td>{{ $department->employees->count() }}</td>
                                 <td>
+
                                     @if ($department->sub_department)
-                                        <i class="fa-solid fa-check" style="color: #00cc00;">
-                                            <span class="d-none">✓</span>
-                                        </i>
-                                    @else
-                                        <i class="fa-solid fa-xmark" style="color: #ff0000;">
-                                            <span class="d-none">x</span>
-                                        </i>
-                                    @endif
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                @else
+                                    <i  style="color: #ff0000;">
+                                        <span class="">x</span>
+                                    </i>
+                                @endif
                                 </td>
                                 <td>
                                     @if ($department->library)
-                                        <i class="fa-solid fa-check" style="color: #00cc00;">
-                                            <span class="d-none">✓</span>
-                                        </i>
-                                    @else
-                                        <i class="fa-solid fa-xmark" style="color: #ff0000;">
-                                            <span class="d-none">x</span>
-                                        </i>
-                                    @endif
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                @else
+                                    <i  style="color: #ff0000;">
+                                        <span class="">x</span>
+                                    </i>
+                                @endif
+
                                 </td>
                                 <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
                                 <td class="text-start">

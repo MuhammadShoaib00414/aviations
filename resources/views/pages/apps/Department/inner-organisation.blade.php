@@ -148,7 +148,7 @@
                         <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault6"
                             id="flexRadioDefault2" checked>
                         <span class="form-check-label text-dark" for="flexRadioDefault2">
-                           Normal
+                            Normal
                         </span>
                     </div>
                     <div class="form-check mt-3">
@@ -169,7 +169,107 @@
             </div>
 
         </div>
-        <div class="col-lg-9 col-sm-12 ">
+
+        {{-- <div class="col-lg-9 col-sm-12 ">
+            <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
+                @foreach ($heads as $head)
+
+                    <li class="mt-5">
+                        @if ($head->is_head == 1)
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    {{ $head->employees }} | FRA
+                                </div>
+
+                                <div class="d-flex">
+                                    @if ($head->user)
+                                        <img src="{{ asset('uploads/avatar/' . $head->user) }}"
+                                            height="35px" class="rounded">
+                                    @else
+                                        <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
+                                    @endif
+                                    <span class="fs-5 text-dark ms-2 mt-2">{{ $head->name }}</span>
+                                </div>
+                            </div>
+                        @endif
+
+                        <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                            @foreach ($head->employees as $employee)
+                                <li>
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            {{ $employee->name }} | FRA
+                                        </div>
+                                        <div class="d-flex">
+                                            @if ($employee->user->avatar)
+                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}"
+                                                    height="35px" class="rounded">
+                                            @else
+                                                <img src="/storage/uploads/avatar/avatar.png" height="35px"
+                                                    class="rounded">
+                                            @endif
+                                            <span
+                                                class="fs-7 text-dark ms-2 mt-2">{{ $employee->position->report_to }}</span>
+                                        </div>
+                                    </h4>
+                                </li>
+                            @endforeach
+                        </ol>
+                    </li>
+                @endforeach
+            </ol>
+
+
+        </div> --}}
+        <div class="col-lg-9 col-sm-12">
+            <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
+                @foreach ($heads as $head)
+                    <li class="mt-5">
+                        @if ($head->is_head == 1)
+                            <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                    <!-- Displaying the name of the first employee under the head -->
+                                    @if ($head->employees->isNotEmpty())
+                                        {{ $head->employees->first()->name }} |
+                                    @endif
+                                    FRA
+                                </div>
+                                <div class="d-flex">
+                                    @if ($head->user)
+                                        <img src="{{ asset('uploads/avatar/' . $head->user->avatar) }}" height="35px" class="rounded">
+                                    @else
+                                        <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
+                                    @endif
+                                    <span class="fs-5 text-dark ms-2 mt-2">{{ $head->name }}</span>
+                                </div>
+                            </div>
+                        @endif
+                        <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
+                            @foreach ($head->employees->skip(1) as $employee)
+                                <li>
+                                    <h4 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                        <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
+                                            {{ $employee->name }} | FRA
+                                        </div>
+                                        <div class="d-flex">
+                                            @if ($employee->user->avatar)
+                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}" height="35px" class="rounded">
+                                            @else
+                                                <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
+                                            @endif
+                                            <span class="fs-7 text-dark ms-2 mt-2">{{  $employee->position->report_to  }}</span>
+                                        </div>
+                                    </h4>
+                                </li>
+                            @endforeach
+                        </ol>
+                    </li>
+                @endforeach
+            </ol>
+        </div>
+
+        {{-- <div class="col-lg-9 col-sm-12 ">
             <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">
                 <li class="mt-5">
                     <div class="bg-opacity-25 bg-dark mb-4 rectangle shadow-sm position-relative px-4 py-2">
@@ -178,7 +278,7 @@
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
                         </div>
                     </div>
                     <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
@@ -188,10 +288,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -200,10 +300,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -212,10 +312,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -224,10 +324,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -236,10 +336,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                     </ol>
@@ -251,7 +351,7 @@
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
                         </div>
                     </div>
                     <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
@@ -261,10 +361,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -273,10 +373,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -285,10 +385,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -297,10 +397,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                     </ol>
@@ -312,7 +412,7 @@
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
                         </div>
                     </div>
                     <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
@@ -322,10 +422,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -334,10 +434,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -346,10 +446,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -358,10 +458,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -370,10 +470,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                     </ol>
@@ -385,7 +485,7 @@
                         </div>
                         <div class="d-flex ">
                             <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
+                            <span class="fs-5 text-dark ms-2 mt-2">Station Manager</span>
                         </div>
                     </div>
                     <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
@@ -395,10 +495,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -407,10 +507,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -419,10 +519,10 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                         <li>
@@ -431,16 +531,16 @@
                                 <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                     Henry William | FRA
                                 </div>
-                            <div class="d-flex ">
-                            <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
-                          <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
-                        </div>
+                                <div class="d-flex ">
+                                    <img src="assets/media/avatars/300-15.jpg" height="35px" class="rounded">
+                                    <span class="fs-7 text-dark ms-2 mt-2">Customer Service Agent</span>
+                                </div>
                             </h4>
                         </li>
                     </ol>
                 </li>
             </ol>
-        </div>
+        </div> --}}
     </div>
 
 </x-default-layout>

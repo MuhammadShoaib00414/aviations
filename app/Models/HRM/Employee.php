@@ -61,6 +61,7 @@ class Employee extends Model
         'unpaid_leave',
         'annual_leave',
         'report_id',
+        'alternate_report_to',
         'company_id',
         'emergency_contact_name',
         'emergency_contact_number',
@@ -279,6 +280,11 @@ class Employee extends Model
     {
         return $this->hasOne('App\Models\Designation', 'id', 'designation_id');
     }
+    public function position()
+    {
+        return $this->hasOne('App\Models\Position', 'id', 'designation_id');
+    }
+
 
     public function salaryType()
     {

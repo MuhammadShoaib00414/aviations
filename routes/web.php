@@ -128,6 +128,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::name('hr.')->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
+        Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
+
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
         Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
