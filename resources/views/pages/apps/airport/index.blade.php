@@ -17,7 +17,7 @@
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#kt_tab_handling_airports" aria-selected="true" role="tab"
                 tabindex="-1">Handling Airports</button>
         </li>
-        
+
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 kt_tab_handling_airlines px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_handling_airlines" id="handlingAirlines" aria-selected="false" role="tab" tabindex="-1">Handling Airlines</button>
         </li>
@@ -53,7 +53,7 @@
             <div id="editAHA" style="display: none;">
                 @include('pages.apps.airport.partials.edit_handling_airlines')
             </div>
-            {{-- 
+            {{--
             @include('pages.apps.airport.partials.handling_airlines')
             --}}
         </div>
@@ -67,21 +67,116 @@
         </div>
     </div>
 
-    @push('scripts')
+    <div class="modal fade" id="addAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <form id="addAirportForm" action="{{route('admin.airport.saveAirport')}}">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add New Airport
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2" id="addAirportFormBody">
+
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button class="submitButton w-100px">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+@push('scripts')
 <script>
 
-    $(document).on('change','#ahaSwitch',function(){
-        if($(this).is(':checked')) {
-            edit_airline_handling_airports();
-            $("#edit_airline_handling_airports").click();
-            $("#viewAHA").css('display','none');
-            $('#editAHA').css('display','block');
-        } else {
-            airline_handling_airports();
-            $("#editAHA").css('display','none');
-            $('#viewAHA').css('display','block');
-        } 
-    })
+    $(document).ready(function(){
+        $(document).on('change','#ahaSwitch',function(){
+            if($(this).is(':checked')) {
+                edit_airline_handling_airports();
+                $("#edit_airline_handling_airports").click();
+                $("#viewAHA").css('display','none');
+                $('#editAHA').css('display','block');
+            } else {
+                airline_handling_airports();
+                $("#editAHA").css('display','none');
+                $('#viewAHA').css('display','block');
+            }
+        });
+
+        $(document).on('click','.addAirport',function(){
+            $.ajax({
+                url: "{{route('admin.airport.addAirportForm')}}",
+                success: function(response) {
+                    $("#addAirportFormBody").html(response);
+                    $('[data-control="select2"]').select2({ dropdownParent: "#addAirportForm" })
+                    $('#addAirportModal').modal('show');
+
+                },
+                error: function(xhr, status, error) {
+                    // Handle the error response
+                    console.error(error);
+                    toastr.error(error);
+                }
+            });
+        });
+
+        $(document).on('submit','#addAirportForm',function(e){
+            e.preventDefault(); // Prevent default form submission
+
+            var url = $(this).attr('action');
+            var form_data = $(this).serialize();
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: form_data,
+                success: function(response) {
+                    if (response.status === false) {
+                        toastr.error(response.message);
+                    } else {
+                        $("#addAirportModal").modal('hide');
+                        $('#addAirportForm')[0].reset();
+                        toastr.success(response.message);
+                        allAirportTable.ajax.reload(); // Reload the DataTable
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error(error);
+                    toastr.error(error);
+                }
+            });
+        })
+
+        $(document).on('click','.addMoreTerminal3',function(){
+            var row = $(this).closest('.modal-body').find('.newAirports3').last();
+            var row_clone = row.clone();
+            row_clone.find('input').val('');
+            row.after(row_clone);
+            if($('.terminals3').length > 1){
+                $('.t-lable').closest('col-sm-12').addClass('d-flex');
+                $('.t-lable').removeClass('w-175px');
+                $('.t-lable').addClass('w-183px');
+                $('.removeTerminal3').css('display','block');
+            }
+        });
+
+        $(document).on('click','.removeTerminal3',function(){
+
+            $(this).closest('.row').remove();
+            if($('.terminals3').length < 2){
+                $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
+                $('.t-lable').removeClass('w-183px');
+                $('.t-lable').addClass('w-175px');
+                $('.removeTerminal3').css('display','none');
+            }
+        });
+    });
 </script>
 @endpush
 </x-default-layout>

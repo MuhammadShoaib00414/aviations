@@ -265,96 +265,97 @@
 </x-default-layout>
 @push('script-page')
     <script type="text/javascript">
-        function getDesignation(did) {
 
-            $.ajax({
-                url: '{{ route('hr.employee.json') }}',
-                type: 'POST',
-                data: {
-                    "department_id": did,
-                    "_token": "{{ csrf_token() }}",
-                },
-                success: function(data) {
-                    $('.designation_id').empty();
-                    // var emp_selct = ` <select class="form-control  designation_id" name="designation_id" id="choices-multiple"
-                //                         placeholder="Select Designation" >
-                //                         </select>`;
-                    var emp_selct = `<select class="form-control designation_id" name="designation_id"
-                                                 placeholder="Select Designation" required>
-                                            </select>`;
-                    $('.designation_div').html(emp_selct);
-                    $('.designation_id').append('<option value="">{{ __('Select Designation') }}</option>');
-                    $.each(data, function(key, value) {
-                        var select = '';
-                        if (key == '{{ $employee->designation_id }}') {
-                            select = 'selected';
-                        }
+        // function getDesignation(did) {
 
-                        $('.designation_id').append('<option value="' + key + '"  ' + select + '>' +
-                            value + '</option>');
-                    });
-                    new Choices('#choices-multiple', {
-                        removeItemButton: true,
-                    });
-                }
-            });
-        }
+        //     $.ajax({
+        //         url: '{{ route('hr.employee.json') }}',
+        //         type: 'POST',
+        //         data: {
+        //             "department_id": did,
+        //             "_token": "{{ csrf_token() }}",
+        //         },
+        //         success: function(data) {
+        //             $('.designation_id').empty();
+        //             // var emp_selct = ` <select class="form-control  designation_id" name="designation_id" id="choices-multiple"
+        //         //                         placeholder="Select Designation" >
+        //         //                         </select>`;
+        //             var emp_selct = `<select class="form-control designation_id" name="designation_id"
+        //                                          placeholder="Select Designation" required>
+        //                                     </select>`;
+        //             $('.designation_div').html(emp_selct);
+        //             $('.designation_id').append('<option value="">{{ __('Select Designation') }}</option>');
+        //             $.each(data, function(key, value) {
+        //                 var select = '';
+        //                 if (key == '{{ $employee->designation_id }}') {
+        //                     select = 'selected';
+        //                 }
 
-        function getdepartment(bid) {
+        //                 $('.designation_id').append('<option value="' + key + '"  ' + select + '>' +
+        //                     value + '</option>');
+        //             });
+        //             new Choices('#choices-multiple', {
+        //                 removeItemButton: true,
+        //             });
+        //         }
+        //     });
+        // }
 
-            $.ajax({
-                url: '{{ route('hr.employee.getdepartment') }}',
-                type: 'POST',
-                data: {
-                    "branch_id": bid,
-                    "_token": "{{ csrf_token() }}",
-                },
-                success: function(data) {
-                    $('#department_id').empty();
-                    // var emp_selct = ` <select class="form-control department_id" name="department_id" id="choices-multiple"
-                //                         placeholder="Select Department" >
-                //                         </select>`;
-                    var emp_selct = `<select class="form-control select department_id" name="department_id"
-                                            id="department_id" placeholder="Select Department" required>
-                                        </select>`;
-                    $('.department_div').html(emp_selct);
-                    $('.department_id').append('<option value="">{{ __('Select Department') }}</option>');
-                    $.each(data, function(key, value) {
-                        var select = '';
-                        if (key == '{{ $employee->department_id }}') {
-                            select = 'selected';
-                        }
+        // function getdepartment(bid) {
 
-                        $('.department_id').append('<option value="' + key + '"  ' + select + '>' +
-                            value + '</option>');
-                    });
-                    new Choices('#choices-multiple', {
-                        removeItemButton: true,
-                    });
-                }
-            });
-        }
+        //     $.ajax({
+        //         url: '{{ route('hr.employee.getdepartment') }}',
+        //         type: 'POST',
+        //         data: {
+        //             "branch_id": bid,
+        //             "_token": "{{ csrf_token() }}",
+        //         },
+        //         success: function(data) {
+        //             $('#department_id').empty();
+        //             // var emp_selct = ` <select class="form-control department_id" name="department_id" id="choices-multiple"
+        //         //                         placeholder="Select Department" >
+        //         //                         </select>`;
+        //             var emp_selct = `<select class="form-control select department_id" name="department_id"
+        //                                     id="department_id" placeholder="Select Department" required>
+        //                                 </select>`;
+        //             $('.department_div').html(emp_selct);
+        //             $('.department_id').append('<option value="">{{ __('Select Department') }}</option>');
+        //             $.each(data, function(key, value) {
+        //                 var select = '';
+        //                 if (key == '{{ $employee->department_id }}') {
+        //                     select = 'selected';
+        //                 }
 
-        $(document).ready(function() {
-            var d_id = $('#department_id').val();
-            var designation_id = '{{ $employee->designation_id }}';
-            getDesignation(d_id);
-        });
+        //                 $('.department_id').append('<option value="' + key + '"  ' + select + '>' +
+        //                     value + '</option>');
+        //             });
+        //             new Choices('#choices-multiple', {
+        //                 removeItemButton: true,
+        //             });
+        //         }
+        //     });
+        // }
 
-        $(document).on('change', 'select[name=department_id]', function() {
-            var department_id = $(this).val();
-            getDesignation(department_id);
-        });
+        // $(document).ready(function() {
+        //     var d_id = $('#department_id').val();
+        //     var designation_id = '{{ $employee->designation_id }}';
+        //     getDesignation(d_id);
+        // });
 
-        $(document).ready(function() {
-            var b_id = $('#branch_id').val();
-            var department_id = '{{ $employee->department_id }}';
-            getdepartment(b_id);
-        });
+        // $(document).on('change', 'select[name=department_id]', function() {
+        //     var department_id = $(this).val();
+        //     getDesignation(department_id);
+        // });
 
-        $(document).on('change', 'select[name=branch_id]', function() {
-            var branch_id = $(this).val();
-            getdepartment(branch_id);
-        });
+        // $(document).ready(function() {
+        //     var b_id = $('#branch_id').val();
+        //     var department_id = '{{ $employee->department_id }}';
+        //     getdepartment(b_id);
+        // });
+
+        // $(document).on('change', 'select[name=branch_id]', function() {
+        //     var branch_id = $(this).val();
+        //     getdepartment(branch_id);
+        // });
     </script>
 @endpush

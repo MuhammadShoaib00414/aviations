@@ -24,6 +24,8 @@
 @endphp
 <div class="card">
     <div class="card-header pb-2">
+        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
+        @csrf
         {{-- <h5 class="mb-0">{{ __('General Information') }}</h5> --}}
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row">

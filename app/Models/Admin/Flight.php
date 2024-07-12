@@ -143,6 +143,7 @@ class Flight extends Model
         'removal_reason',
         'stand',
         'baggage_belt',
+        'original_arrival_id'
     ];
 
 

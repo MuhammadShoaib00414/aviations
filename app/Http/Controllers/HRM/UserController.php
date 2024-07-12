@@ -261,6 +261,7 @@ class UserController extends Controller
 
 
         if ($request->hasFile('profile')) {
+
             $dir = 'uploads/avatar';
 
             // Get the current avatar path

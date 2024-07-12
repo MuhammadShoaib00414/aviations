@@ -19,8 +19,9 @@ use App\Models\HRM\Document;
 use App\Models\HRM\Plan;
 use App\Models\HRM\Employee;
 use App\Models\HRM\LeaveType;
-use App\Models\HRM\Department;
-use App\Models\HRM\Designation;
+use App\Models\Department;
+use App\Models\Designation;
+use App\Models\Position;
 use App\Models\LoginDetail;
 use App\Models\Termination;
 use Illuminate\Http\Request;
@@ -43,6 +44,7 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Http\Controllers\Controller;
+
 class StaffController extends Controller
 {
     /**
@@ -72,8 +74,10 @@ class StaffController extends Controller
             $company_settings = Utility::settings();
             $documents        = Document::where('created_by', \Auth::user()->id)->get();
             $branches         = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments      = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $designations     = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments      = Department::get()->pluck('name', 'id');
+            // $designations     = Designation::get()->pluck('name', 'id');
+            $designations     = Position::get()->pluck('name', 'id');
+
             $employees        = User::where('created_by', \Auth::user()->id)->get();
             $employeesId      = \Auth::user()->employeeIdFormat($this->employeeNumber());
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
@@ -108,10 +112,10 @@ class StaffController extends Controller
                     'email' => 'required|unique:users',
                     'password' => 'required',
                     'report_id' => 'required',
-                    'airports_id' => 'required|array'
-                    // 'branch_id' => 'required',
-                    // 'department_id' => 'required',
-                    // 'designation_id' => 'required',
+                    'airports_id' => 'required|array',
+                    'branch_id' => 'required',
+                    'department_id' => 'required',
+                    'designation_id' => 'required',
                     // 'document.*' => 'required',
                 ]
             );
@@ -161,24 +165,24 @@ class StaffController extends Controller
                 }
             }
             // if ($total_employee < $plan->max_employees || $plan->max_employees == -1) {
-                $user = User::create(
-                    [
-                        'name' => $request['name'],
-                        'first_name'  => $request['first_name'],
-                        'last_name'  => $request['last_name'],
-                        'email' => $request['email'],
-                        'password' => Hash::make($request['password']),
-                        'type' => 'employee',
-                        'lang' => !empty($default_language) ? $default_language->value : 'en',
-                        'created_by' => \Auth::user()->id,
-                        'email_verified_at' => $date,
-                        'max_hours' => $request['max_hours'],
-                        'min_hours' => $request['min_hours'],
-                        // 'airport_id' => $request['airports_id'],
-                    ]
-                );
-                $user->save();
-                $user->assignRole('Employee');
+            $user = User::create(
+                [
+                    'name' => $request['name'],
+                    'first_name'  => $request['first_name'],
+                    'last_name'  => $request['last_name'],
+                    'email' => $request['email'],
+                    'password' => Hash::make($request['password']),
+                    'type' => 'employee',
+                    'lang' => !empty($default_language) ? $default_language->value : 'en',
+                    'created_by' => \Auth::user()->id,
+                    'email_verified_at' => $date,
+                    'max_hours' => $request['max_hours'],
+                    'min_hours' => $request['min_hours'],
+                    // 'airport_id' => $request['airports_id'],
+                ]
+            );
+            $user->save();
+            $user->assignRole('Employee');
             // } else {
             //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
             // }
@@ -189,7 +193,7 @@ class StaffController extends Controller
             } else {
                 $document_implode = null;
             }
-// dd($this->employeeNumber());
+            // dd($this->employeeNumber());
             $request['contractor'] = $request['contractor'] == 'yes' ? 1 : 0;
             $employee = Employee::create(
                 [
@@ -228,6 +232,7 @@ class StaffController extends Controller
 
                     'min_hours' => $request['min_hours'],
                     'report_id' =>  $request['report_id'],
+                    'alternate_report_to' =>  $request['alternate_report_to'],
                     'created_by' => Auth::user()->id,
                     'emergency_contact_name' => $request->input('emergency_contact_name'),
                     'emergency_contact_number' => $request->input('emergency_contact_number'),
@@ -316,13 +321,14 @@ class StaffController extends Controller
         if (\Auth::user()->can('Edit Employee')) {
             $documents    = Document::where('created_by', \Auth::user()->id)->get();
             $branches     = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments  = Department::get()->pluck('name', 'id');
+            // $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
             $assets =    Asset::where('employee_id', '=', $id)->get();
             $userDetail =  Employee::with('user', 'airports')->find($id);
-
+            $designations     = Position::get()->pluck('name', 'id');
+            // dd($designations);
             $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
             $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)
@@ -341,7 +347,7 @@ class StaffController extends Controller
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
             $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
-            return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets','users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -392,7 +398,7 @@ class StaffController extends Controller
         if (\Auth::user()->can('Edit Employee')) {
             $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
             $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $departments  = Department::get()->pluck('name', 'id');
             $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -506,11 +512,11 @@ class StaffController extends Controller
             $validator = \Validator::make(
                 $request->all(),
                 [
-                    // 'name' => 'required',
-                    // 'dob' => 'required',
-                    // // 'gender' => 'required',
-                    // // 'phone' => 'required|numeric',
-                    // 'address' => 'required',
+                    'name' => 'required',
+                    'dob' => 'required',
+                    // 'gender' => 'required',
+                    // 'phone' => 'required|numeric',
+                    'address' => 'required',
                 ]
             );
             if ($validator->fails()) {
@@ -792,12 +798,71 @@ class StaffController extends Controller
         return redirect()->back()->with($data['status'], $data['msg']);
     }
 
-    // public function json(Request $request)
-    // {
-    //     $designations = Designation::where('department_id', $request->department_id)->get()->pluck('name', 'id')->toArray();
 
-    //     return response()->json($designations);
+    // public function getreportouser(Request $request)
+    // {
+
+    //     $report_to_id = Position::find($request->designation_id);
+    //     $report_to = Position::where('name',$report_to_id->report_to)->first();
+
+    //     $employees = Employee::where('designation_id', $report_to->id)->get(['id', 'name']);
+
+    //     return response()->json($employees);
     // }
+    public function getreportouser(Request $request)
+    {
+        $selectedPosition = Position::find($request->designation_id);
+
+        // Fetch the reportToPosition if available
+        $reportToPosition = $selectedPosition->report_to ?
+            Position::where('name', $selectedPosition->report_to)->first() :
+            null;
+
+        // Fetch the alternate reportToPosition if available
+        $alternatereportToPosition = $selectedPosition->alternate_report_to ?
+            Position::where('name', $selectedPosition->alternate_report_to)->first() :
+            null;
+
+        // Initialize empty arrays
+        $formattedEmployees = [];
+
+        // Fetch employees if reportToPosition is valid
+        if ($reportToPosition) {
+            $employees = Employee::where('designation_id', $reportToPosition->id)
+                ->get(['id', 'name', 'designation_id']);
+
+            $formattedEmployees = $employees->map(function ($employee) use ($reportToPosition) {
+                $positionName = $employee->position->name;
+                $displayName = "{$employee->name} - {$positionName}";
+
+                return [
+                    'id' => $employee->id,
+                    'name_position' => $displayName,
+                    'alternate_name_position' => '', // Initialize alternate name position as empty
+                ];
+            });
+        }
+
+        // Fetch alternate employees if alternatereportToPosition is valid
+        if ($alternatereportToPosition) {
+            $alternateEmployees = Employee::where('designation_id', $alternatereportToPosition->id)
+                ->get(['id', 'name', 'designation_id']);
+
+            // Update alternate_name_position for employees if valid alternate employees found
+            $formattedEmployees->each(function (&$employee) use ($alternateEmployees, $alternatereportToPosition) {
+                $alternateEmployee = $alternateEmployees->where('name', $employee['name_position'])->first();
+
+                if ($alternateEmployee) {
+                    $employee['alternate_name_position'] = "{$alternateEmployee->name} - {$alternatereportToPosition->name}";
+                }
+            });
+        }
+
+        return response()->json($formattedEmployees);
+    }
+
+
+
 
     public function profile(Request $request)
     {

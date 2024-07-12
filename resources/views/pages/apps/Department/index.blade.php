@@ -14,23 +14,27 @@
 
     <div class="navigation mt-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                    data-bs-toggle="tab" href="#Department" aria-selected="true" role="tab" tabindex="-1">
-                    Department</button>
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    data-href="{{ url('departments') }}">
+                    Department
+                </button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                    data-bs-toggle="tab" href="#Organisation" aria-selected="false" role="tab" tabindex="-1">
-                    Organisation</button>
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    data-href="{{ url('department-organisation') }}">
+                    Organization
+                </button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                    data-bs-toggle="tab" href="#Position" aria-selected="false" role="tab" tabindex="-1">
-                    Position</button>
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    data-href="{{ url('department-positions') }}">
+                    Positions
+                </button>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <button
@@ -52,15 +56,15 @@
                 </button>
             </div>
             <div class="row mt-2">
-               
+
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" id="search-input"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15"
+                            placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -152,28 +156,36 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td class="text-nowrap text-start">{{ $department->name }}</td>
-                                <td>{{ $department->staff_no }}</td>
+                                <td>{{ $department->employees->count() }}</td>
                                 <td>
+
                                     @if ($department->sub_department)
-                                        <i class="fa-solid fa-check" style="color: #00cc00;">
-                                            <span class="d-none">✓</span>
-                                        </i>
-                                    @else
-                                        <i class="fa-solid fa-xmark" style="color: #ff0000;">
-                                            <span class="d-none">x</span>
-                                        </i>
-                                    @endif
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                @else
+                                    <i  style="color: #ff0000;">
+                                        <span class="">x</span>
+                                    </i>
+                                @endif
                                 </td>
                                 <td>
                                     @if ($department->library)
-                                        <i class="fa-solid fa-check" style="color: #00cc00;">
-                                            <span class="d-none">✓</span>
-                                        </i>
-                                    @else
-                                        <i class="fa-solid fa-xmark" style="color: #ff0000;">
-                                            <span class="d-none">x</span>
-                                        </i>
-                                    @endif
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                        </path>
+                                    </svg>
+                                @else
+                                    <i  style="color: #ff0000;">
+                                        <span class="">x</span>
+                                    </i>
+                                @endif
+
                                 </td>
                                 <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
                                 <td class="text-start">
@@ -189,7 +201,7 @@
                                                 data-department-id="{{ $department->id }}">Sub-Department</button>
                                         @endif
 
-                                        <a href="{{ url('Department-position') }}">
+                                        <a href="{{ url('department-positions') }}">
                                             <button type="button" class="greenBtn">Positions</button>
                                         </a>
                                         <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
@@ -376,15 +388,19 @@
                                     </div>
                                 </form>
                                 {{-- edit sub department --}}
-                                <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog" aria-hidden="true">
+                                <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog"
+                                    aria-hidden="true">
                                     <div class="modal-dialog" role="document">
                                         <div class="modal-content bg-light">
                                             <div class="modal-header darkbluebg text-white px-2 py-0">
                                                 <h5 class="modal-title fs-6 text-white fw-light">
-                                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                    <img class="py-2 px-1"
+                                                        src="{{ asset('assets/media/modal-icon.png') }}"
+                                                        height="35px">
                                                     Edit Sub Department
                                                 </h5>
-                                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                    data-bs-dismiss="modal" aria-label="Close">
                                                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                 </button>
                                             </div>
@@ -397,7 +413,9 @@
                                                         <div class="col-sm-12 d-flex mt-4">
                                                             <label class="w-175px">Name</label>
                                                             <div class="input-group w-75">
-                                                                <input required="" type="text" name="name" autocomplete="off" class="input rounded " value="">
+                                                                <input required="" type="text" name="name"
+                                                                    autocomplete="off" class="input rounded "
+                                                                    value="">
                                                             </div>
                                                         </div>
                                                         <div class="col-sm-12 d-flex mt-4">
@@ -408,7 +426,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="modal-footer pt-0">
-                                                        <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Back</button>
+                                                        <button type="button" class="submitButton submitButton-red"
+                                                            data-bs-dismiss="modal">Back</button>
                                                         <button type="submit" class="submitButton">Save</button>
                                                     </div>
                                                 </form>
@@ -416,7 +435,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                
+
                             </tr>
                         @endforeach
                     </tbody>
@@ -1667,9 +1686,9 @@
     </div>
 
 
-    
- 
-    
+
+
+
 
 
     {{-- <div class="modal fade" id="addsubdepartposition" tabindex="-1" role="dialog" aria-hidden="true">
@@ -1819,6 +1838,19 @@
     </form>
     @push('scripts')
         <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function() {
+                const buttons = document.querySelectorAll('.nav-link');
+
+                buttons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const href = this.getAttribute('data-href');
+                        if (href) {
+                            window.location.href = href;
+                        }
+                    });
+                });
+            });
+
             $(document).ready(function() {
                 // $("#toggleInput").hide();
 
@@ -1826,11 +1858,11 @@
                 //     $("#toggleInput").slideToggle(500);
                 // });
                 $('#search-input').on('keyup', function() {
-            var value = $(this).val().toLowerCase();
-            $('#example tbody tr').filter(function() {
-                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
-            });
-        });
+                    var value = $(this).val().toLowerCase();
+                    $('#example tbody tr').filter(function() {
+                        $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                    });
+                });
 
             });
             document.addEventListener('DOMContentLoaded', function() {
@@ -1884,7 +1916,7 @@
                                             data-subdepartment-position="${subDepartment.position}">
                                             Edit
                                         </button>
-                                        
+
                                         <button type="button" class="deleteBtn deleteBtnsub rounded-end"
                                             data-subdepartment-id="${subDepartment.id}"
                                             data-name="${subDepartment.name}">
@@ -1946,7 +1978,6 @@
                     console.log('Delete operation canceled.');
                 }
             });
-            
         </script>
     @endpush
 </x-default-layout>

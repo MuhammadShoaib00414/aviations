@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\HRM;
 
-use App\Models\Department;
-use App\Models\Designation;
+use App\Models\HRM\Department;
+use App\Models\HRM\Designation;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;

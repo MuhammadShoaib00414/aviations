@@ -35,8 +35,10 @@ use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\Auth\SocialiteController;
 // use App\Http\Controllers\HRM\DepartmentController;
-use App\Http\Controllers\DepartmentController;
-use App\Http\Controllers\PositionController;
+use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
+use App\Http\Controllers\Admin\DepartmentController;
+use App\Http\Controllers\Admin\PositionController;
+use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\Admin\TurnAroundController;
@@ -49,8 +51,7 @@ use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\EmailNotificationGroupController;
 use App\Http\Controllers\Apps\PermissionManagementController;
-
-
+use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 /*
 |--------------------------------------------------------------------------
@@ -127,6 +128,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::name('hr.')->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
+        Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
+
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
         Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
@@ -150,7 +153,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/location', LocationController::class);
         Route::resource('/hr/companies', CompanyController::class);
 
-        Route::resource('/hr/department', DepartmentController::class);
+        Route::resource('/hr/department', MainDepartmentController::class);
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
         Route::resource('/hr/leavetype', DocumentController::class);
@@ -171,8 +174,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
-       // Route::resource('/admin/staff', StaffController::class);
-       // Route::get('/admin/json', [StaffController::class, 'json'])->name('json');
+        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');
+        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports');
+        Route::get('/admin/airport/add-form', [AirportController::class, 'addAirportForm'])->name('airport.addAirportForm');
+        Route::post('/admin/airport/store', [AirportController::class, 'saveAirport'])->name('airport.saveAirport');
+        Route::get('/admin/airport/edit-form/{id}', [AirportController::class, 'editAirportForm'])->name('airport.editAirportForm');
+        Route::post('/admin/airport/update', [AirportController::class, 'updateAirport'])->name('airport.updateAirport');
+        Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport');
+        Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport');
+        Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
@@ -337,7 +347,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
-        Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
+        // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
 
         //department
@@ -351,18 +361,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         Route::post('/sub-departments/{id}', [DepartmentController::class, 'destroySubdepartment'])->name('departments.destroySubdepartment');
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
-
-
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
-
-        // Route::view('/Department-position','pages.apps.Department.inner-position');
-
         // positions
-
-        // Route::get('/position', [PositionController::class, 'index'])->name('positions.index');
-
-        // Route::post('/positions', [PositionController::class, 'store'])->name('positions.store');
         Route::resource('department-positions', PositionController::class);
+        Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
+
+        // department-Organization
+        Route::resource('department-organisation', OrganizationController::class);
+
+        // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
+
+
 
 
 
@@ -386,6 +395,7 @@ Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
 Route::view('/cal-parse', 'pages.custom.cal_parse');
 Route::view('/psm-parse', 'pages.custom.psm_parse');
+Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');

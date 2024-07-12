@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\Department;
 use App\Models\Position;
@@ -11,7 +13,7 @@ class PositionController extends Controller
     /**
      * Display a listing of the resource.
      */
-   
+
     public function index()
     {
         $positions = Position::with('department')->get();
@@ -69,20 +71,43 @@ class PositionController extends Controller
             'type' => 'required|string',
             'is_head' => 'nullable|boolean',
         ]);
-    
+
         // Set default value of 'is_head' to 0 if not present in request
         $data = $request->only('name', 'department_id', 'type');
         $data['is_head'] = $request->input('is_head', 0);
-    
+
         $position->update($data);
-    
+
         return redirect()->back()->with('success', 'Position updated successfully');
     }
 
-    public function destroy(Position $position)
+    public function destroy(Position $position,$id)
     {
-        $position->delete();
+        // $position->delete();
+        $department = Position::findOrFail($id);
+        $department->delete();
+
 
         return redirect()->back()->with('success', 'Position deleted successfully');
     }
+    public function updateReportTo(Request $request, $id)
+    {
+
+        // $request->validate([
+        //     'report_to' => 'nullable|exists:positions,name',
+        //     'alternate_report_to' => 'nullable|exists:positions,name',
+        // ]);
+        $position = Position::find($id);
+        if (!$position) {
+            return redirect()->back()->with('error', 'Position not found');
+        }
+        if($request->alternate_report_to){
+            $position->alternate_report_to = $request->alternate_report_to;
+        }else{
+            $position->report_to = $request->report_to;
+        }
+        $position->save();
+         return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
+    }
+
 }

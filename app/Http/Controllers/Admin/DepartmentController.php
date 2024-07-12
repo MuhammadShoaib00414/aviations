@@ -1,7 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
-
+namespace App\Http\Controllers\Admin;
+use App\Http\Controllers\Controller;
 use App\Models\Department;
 use App\Models\SubDepartment;
 use Illuminate\Http\Request;
@@ -13,7 +13,9 @@ class DepartmentController extends Controller
      */
     public function index()
     {
-        $departments = Department::all();
+        // $departments = Department::all();
+        $departments = Department::with('employees')->get();
+        // dd($departments->employee->count());
         return view('pages.apps.Department.index', compact('departments'));
     }
 
@@ -169,7 +171,7 @@ class DepartmentController extends Controller
 
         $subDepartment = SubDepartment::findOrFail($id);
         // dd($subDepartment);
-       
+
         $subDepartment->name = $request->input('name');
         $subDepartment->position = $request->input('position');
         $subDepartment->save();
