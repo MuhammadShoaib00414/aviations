@@ -274,8 +274,8 @@ border: 0px !important
                                 class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
-                            <div class="form-icon-user h-25px">
-                                <select name="airports_id[]" id="airports_id" class="input rounded h-25px select2"
+                            <div class="form-icon-user ">
+                                <select name="airports_id[]" id="airports_id" class="input rounded h-60px select2"
                                     multiple="multiple">
                                     @forelse ($allAirports as $row)
                                         <option value="{{ $row->id }}"

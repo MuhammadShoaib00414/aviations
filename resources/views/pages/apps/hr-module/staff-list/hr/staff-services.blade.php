@@ -90,7 +90,7 @@
                                                     {{-- <td class="text-start text-nowrap">{{$row->icao}}</td> --}}
                                                     {{-- <td class="text-start text-nowrap">{{$row->iata}}</td> --}}
                                                     <td>
-                                                        <input type="checkbox" class="form-check-input row-checkbox"
+                                                        <input type="checkbox" class=""
                                                             id="select-all-checkbox">
                                                     </td>
                                                     <!-- Loop through services -->

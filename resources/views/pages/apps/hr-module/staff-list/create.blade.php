@@ -254,7 +254,7 @@
                                     </div>
 
 
-                                    <div class="col-12 mt-4">
+                                    <div class="col-12">
                                         <div class="row">
                                             <div class="col-5">
                                                 {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
@@ -280,7 +280,7 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 mt-4">
+                                    <div class=" col-12">
                                         <div class="row">
                                             <div class="col-5">
                                                 {!! Form::label('name', __('ID Card Number'), ['class' => 'text-dark']) !!}
@@ -550,7 +550,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="airports_id[]" id="airports_id"
-                                                        class="input h-25px rounded select2" multiple="multiple" >
+                                                        class="input h-60px rounded select2" multiple="multiple" >
                                                         @foreach ($airports as $airport)
                                                             <option value="{{ $airport->id }}">
                                                                 {{ $airport->iata_code }}

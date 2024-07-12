@@ -401,9 +401,9 @@
                                                             </div>
                                                         </div>
                                                         <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-225px">Position</label>
+                                                            <label class="w-175px">Position</label>
                                                             <div class="input-group w-75">
-                                                                <input required="" type="text" name="position" autocomplete="off" class="input rounded w-225px" value="">
+                                                                <input required="" type="text" name="position" autocomplete="off" class="input rounded" value="">
                                                             </div>
                                                         </div>
                                                     </div>
