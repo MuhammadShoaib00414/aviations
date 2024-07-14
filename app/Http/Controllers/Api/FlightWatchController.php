@@ -21,6 +21,7 @@ use App\Models\Admin\FlightDelays;
 use App\Models\TRC;
 use App\Models\Admin\Airport;
 use App\Models\Admin\FlightSequences;
+use App\Models\Admin\FlightDayPairing;
 use App\Models\Admin\FlightNumber;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
@@ -1250,37 +1251,108 @@ class FlightWatchController extends Controller
 
     public function pairedFlightPopup(Request $request)
     {
+        $user_id = $request->user_id;
         $flight     =   Flight::where('id',$request->flight_id)->first();
         if (!empty($flight)) {
-            $airline_id =   !empty($flight)?$flight->airline_id:'';
+            $airline_id =   !empty($flight)?$flight->airline_id:0;
 
             $airline               = Airline::query()->select('id', 'name', 'icao', 'iata')
                                     ->where('id', $airline_id)
                                     ->first();
 
-            $selected_flight_numbersQ   =  FlightNumber::with('departureAirport')->with('arrivalAirport');
-                                $selected_flight_numbersQ->where('id',$flight->master_id);
-                                if ($airline_id != "") {
-                                    $selected_flight_numbersQ->where('airline_id',$airline_id);
-                                }
-            $selected_flight_number     =   $selected_flight_numbersQ->first();
-
-
+            $departure_airport_id   =   $flight->departure_airport_id;
+            $arrival_airport_id     =   $flight->arrival_airport_id;
+            $inbound_flights        =   [];
+            $inbound_pairing_flight =   "";
+            $outbound_flights       =   [];
+            $outbound_pairing_flight=   "";
             $startDate              =   Carbon::parse($flight->flight_datetime)->startOfDay();
             $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
-            $pairedFlights     =   Flight::with('flightNumber');
-                                   $pairedFlights->where('id','<>',$flight->id)
-                                   ->where(function ($query) use ($startDate, $endDate) {
+
+            $h_airports             = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
+            if (in_array($departure_airport_id, $h_airports)) {
+                $outbound_flights    =   Flight::with('flightNumber')
+                                    ->where('id',$flight->id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDate, $endDate) {
                                         $query->where('scheduled_arrival_time', '>=', $startDate)
                                             ->where('scheduled_departure_time', '<=', $endDate);
-                                    });
-                                    if ($airline_id != "") {
-                                        $pairedFlights->where('airline_id',$airline_id);
-                                    }
-            $paired_flights     =   $pairedFlights->whereNotNull('airline_id')->orderBy('scheduled_departure_time')->get();
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+                $outbound_pairing_flight = $flight->id;
 
+                $paired_flight = FlightSequences::select('id','flight_id','paired_id')
+                                ->where('flight_id',$flight->id)
+                                ->where(function ($query) use ($startDate, $endDate) {
+                                    $query->where('scheduled_arrival_time', '>=', $startDate)
+                                        ->where('scheduled_departure_time', '<=', $endDate);
+                                })
+                                ->first();
+                if (!empty($paired_flight)) {
+                    $inbound_pairing_flight    =   $paired_flight->paired_id; 
+                }
 
-            return view('partials.modals.paired_flight_form_popup',compact('airline','flight','selected_flight_number','paired_flights'));
+                $endDateTime = Carbon::create($flight->scheduled_departure_time);
+                $startDateTime = $endDateTime->copy()->subHours(24);
+                // return $startDateTime.'=='.$endDateTime;
+                $inbound_flights   =   Flight::with('flightNumber')
+                                    ->where('arrival_airport_id',$departure_airport_id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                            ->where('scheduled_departure_time', '<=', $endDateTime);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+            } elseif (in_array($arrival_airport_id,$h_airports)) {
+               
+                $inbound_flights    =   Flight::with('flightNumber')
+                                    ->where('id',$flight->id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDate, $endDate) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDate)
+                                            ->where('scheduled_departure_time', '<=', $endDate);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+                
+                $inbound_pairing_flight = $flight->id;
+
+                $paired_flight = FlightSequences::select('id','flight_id','paired_id')
+                                ->where('paired_id',$flight->id)
+                                ->where(function ($query) use ($startDate, $endDate) {
+                                    $query->where('scheduled_arrival_time', '>=', $startDate)
+                                        ->where('scheduled_departure_time', '<=', $endDate);
+                                })
+                                ->first();
+                if (!empty($paired_flight)) {
+                    $outbound_pairing_flight    =   $paired_flight->flight_id; 
+                }
+
+                $startDateTime = Carbon::create($flight->scheduled_arrival_time);
+                $endDateTime = $startDateTime->copy()->addHours(24);
+                // return $startDateTime.'=='.$endDateTime;
+                // $startDate              =   Carbon::parse($flight->scheduled_arrival_time)->startOfDay();
+                // $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
+
+                $outbound_flights   =   Flight::with('flightNumber')
+                                    ->where('departure_airport_id',$arrival_airport_id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                            ->where('scheduled_departure_time', '<=', $endDateTime);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+            }
+           
+            return view('partials.modals.paired_flight_form_popup',compact('airline','flight','inbound_flights','outbound_flights','outbound_pairing_flight','inbound_pairing_flight','user_id'));
         } else {
             return 0;
         }
@@ -1293,16 +1365,18 @@ class FlightWatchController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
-            
-            $inbound_flight = Flight::select('master_id','id')->where('id',$request->flight_id)->first();
-            $outbound_flight = Flight::select('master_id','id')->where('id',$request->p_paired_flight_id)->first();
-            FlightNumber::where('id',$outbound_flight->master_id)->update([
-                'paired_id' =>  $inbound_flight->master_id,
+            $inbound_flight     =   Flight::where('id',$request->inbound_flight_id)->first();
+            FlightDayPairing::create([
+                'flight_id'         =>  $request->inbound_flight_id,
+                'pairing_flight_id' =>  $request->outbound_flight_id,
+                'pairing_date'      =>  $inbound_flight->scheduled_departure_time,
+                'created_by_id'     =>  $request->created_by_id,
+                'type'              =>  'Pair'
             ]);
 
             flightSequenceByFlightNumber($request->datetime_main);
             $reply = 1;
-            $msg = "Paired flight successfully.";
+            $msg = "Pair flight successfully.";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -1316,6 +1390,39 @@ class FlightWatchController extends Controller
             return ajax_form_response($msg, false, 'error_exception');
         }
         
+    }
+
+    public function unPairedFlightSubmit(Request $request)
+    {
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $inbound_flight     =   Flight::where('id',$request->inbound_flight_id)->first();
+            FlightDayPairing::create([
+                'flight_id'         =>  $request->inbound_flight_id,
+                'pairing_flight_id' =>  $request->outbound_flight_id,
+                'pairing_date'      =>  $inbound_flight->scheduled_departure_time,
+                'created_by_id'     =>  $request->created_by_id,
+                'type'              =>  'Unpair'
+            ]);
+
+            flightSequenceByFlightNumber($request->datetime_main);
+            $reply = 1;
+            $msg = "Un-Pair flight successfully.";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response([], true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
     }
 
     public function getFlightInfo(Request $request)

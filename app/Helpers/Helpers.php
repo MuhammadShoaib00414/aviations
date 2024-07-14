@@ -4432,7 +4432,7 @@ if (!function_exists('decimalToTime')) {
             $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
-                // ->where('airline_id',37 )
+                // ->where('airline_id',49 )
                 ->whereNotNull('airline_id')
                 ->distinct()
                 ->pluck('airline_id');
@@ -4637,20 +4637,8 @@ if (!function_exists('decimalToTime')) {
                                 $index_record->col          =   $col;
                                 $p                          =   $index_record;
                                 $finalArray[$index_record->id] =   $index_record;
-
+                                // continue;
                                 for ($k = $key+1; $k < count($index_records); $k++) {
-
-                                    // $sat = Carbon::parse($p->scheduled_arrival_time);
-                                    // $sdt = Carbon::parse($index_records[$k]->scheduled_departure_time);
-                                    // $timeDifference = $sdt->diffInMinutes($sat);
-                                    // if ($timeDifference < 10) {
-                                    //     $sdt->addMinutes(10);
-                                    //     $sat->subMinutes(5);
-                                    //     // $index_records[$j]->scheduled_departure_time.'==='.$index_records[$j]->flight_info;
-                                    //     $index_records[$k]->scheduled_arrival_time = $sat;
-                                    //     $index_records[$k]->scheduled_departure_time = $sdt;
-                                    //     // dd($p);
-                                    // }
 
                                     //Aircraft Registation (Lock Flight)
                                     $p_aircraft_id  =   $p->aircraft_id??'';
@@ -4659,6 +4647,60 @@ if (!function_exists('decimalToTime')) {
                                     //Aircraft Type
                                     $p_aircraft_type_id     =   $p->aircraft_type_id??'';
                                     $n_aircraft_type_id     =   $index_records[$k]->aircraft_type_id??'';
+
+                                    $pairing_date = Carbon::parse($p->scheduled_departure_time)->format('Y-m-d');
+                                    $fdp = \App\Models\Admin\FlightDayPairing::where('flight_id',$p->id)->whereDate('pairing_date',$pairing_date)->orderBy('id','DESC')->first();
+                                    if (!empty($fdp)) {
+                                        if ($fdp->type == "Pair") {
+                                            $p->paired_id = null;
+                                            $finalArray[$p->id]  =   $p;
+                                            $pairing_flight = Flight::select(
+                                                'id',
+                                                'airline_id',
+                                                'master_id',
+                                                'flight_day',
+                                                'flight_datetime',
+                                                'flight_info',
+                                                'scheduled_departure_time',
+                                                'scheduled_arrival_time',
+                                                'departure_airport_id',
+                                                'arrival_airport_id',
+                                                'aircraft_id',
+                                                'aircraft_type_id',
+                                                'created_at'
+                                            )->where('id',$fdp->pairing_flight_id)->first();
+                                            $pairing_flight->row   =   $row;
+                                            ++$col;
+                                            $pairing_flight->col   =   $col;
+                                            $pairing_flight->paired_id   =   $p->id;
+                                            $finalArray[$pairing_flight->id]  =   $pairing_flight;
+                                            $p = $pairing_flight;
+                                        } elseif ($fdp->type == "Unpair") {
+                                            $p->paired_id = null;
+                                            $finalArray[$p->id]  =   $p;
+                                            $pairing_flight = Flight::select(
+                                                'id',
+                                                'airline_id',
+                                                'master_id',
+                                                'flight_day',
+                                                'flight_datetime',
+                                                'flight_info',
+                                                'scheduled_departure_time',
+                                                'scheduled_arrival_time',
+                                                'departure_airport_id',
+                                                'arrival_airport_id',
+                                                'aircraft_id',
+                                                'aircraft_type_id',
+                                                'created_at'
+                                            )->where('id',$fdp->pairing_flight_id)->first();
+                                            $pairing_flight->row   =   $row;
+                                            ++$col;
+                                            $pairing_flight->col   =   $col;
+                                            $pairing_flight->paired_id   =   null;
+                                            $finalArray[$pairing_flight->id]  =   $pairing_flight;
+                                            $p = $pairing_flight;
+                                        }
+                                    }
 
                                     if ( //Condition 1 Begin
                                         !empty($p_aircraft_id) &&
@@ -4917,13 +4959,14 @@ if (!function_exists('decimalToTime')) {
                             == Col: ".$record->col."
                             == Paired: ".$record->paired_id; echo "<br>";
                         $c++;
-                    }*/
-                    // die();
+                    }
+                    die();*/
                 //Listing Begin
                 //Insert Or Update in Flight Sequence Begin
                     foreach ($finalArray as $key => $flight) {
                         $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
                         $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
+                        
                         if (!empty($existFs)) {
                             $existFs->update([
                                 'paired_id'                     =>  $flight['paired_id']??null,

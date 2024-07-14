@@ -64,6 +64,7 @@ Route::post('/flight-watch/merge-flight-submit', [FlightWatchController::class, 
 
 Route::get('/flight-watch/paired-flight-popup', [FlightWatchController::class, 'pairedFlightPopup'])->name('flight-watch.pairedFlightPopup');
 Route::post('/flight-watch/paired-flight-submit', [FlightWatchController::class, 'pairedFlightSubmit'])->name('flight-watch.pairedFlightSubmit');
+Route::post('/flight-watch/un-paired-flight-submit', [FlightWatchController::class, 'unPairedFlightSubmit'])->name('flight-watch.unPairedFlightSubmit');
 
 
 Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');
