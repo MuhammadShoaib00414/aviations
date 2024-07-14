@@ -37,6 +37,35 @@
         display: none!important;
         opacity: 0;
     }
+
+    ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after {
+        display:none;
+    }
+    ul#select2-p_outbound_flight_id-results .select2-results__option--selected {
+        background: lightgreen;
+    }
+
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after {
+        display:none;
+    }
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected {
+        background: lightgreen;
+    }
+
+    ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after {
+        display:none;
+    }
+    ul#select2-up_outbound_flight_id-results .select2-results__option--selected {
+        background: lightgreen;
+    }
+
+    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after {
+        display:none;
+    }
+    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
+        background: lightgreen;
+    }
+
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -307,13 +336,11 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <form id="pairedFlightPopupForm">
-                    <input type="hidden" name="user_email" value="{{auth()->user()->email}}">
+            
 
-                    <div class="modal-body py-4 pairedFlightPopupBody" id="pairedFlightPopupBody">
-                        
-                    </div>
-                </form>
+                <div class="modal-body py-4 " id="pairedFlightPopupBody">
+                    
+                </div>
                     
             </div>
         </div>
@@ -336,10 +363,10 @@
                 var form_fields = $(this).serializeArray();
                 var airline_id = $("#p_airline_id_main").val()??'';
                 var flight_id = $("#p_flight_id_main").val()??'';
-                var flight_number_id = $("#p_flight_number_id_main").val()??'';
-
                 var flight_datetime = $("#p_flight_datetime_main").val()??'';
-                var p_paired_flight = $("#p_paired_flight").val()??'';
+
+                var inbound_flight_id = $("#p_inbound_flight_id_main").val()??'';
+                var outbound_flight_id = $("#p_outbound_flight_id").val()??'';
               
                 let flag = true;
                 if(airline_id == "") {
@@ -349,11 +376,18 @@
                     $("#error_p_airline_id_main").text("");
                 }
 
-                if(p_paired_flight == ""){
-                    $("#error_p_paired_flight").text("Outbound Flight No is required.");
+                if(inbound_flight_id == ""){
+                    $("#error_inbound_flight_id").text("Inbound Flight No is required.");
                     flag = false;
                 } else {
-                    $("#error_p_paired_flight").text("");
+                    $("#error_inbound_flight_id").text("");
+                }
+
+                if(outbound_flight_id == ""){
+                    $("#error_outbound_flight_id").text("Outbound Flight No is required.");
+                    flag = false;
+                } else {
+                    $("#error_outbound_flight_id").text("");
                 }
 
                 if(flight_datetime == "") {
@@ -381,6 +415,8 @@
                                 customMethod(flight_datetime)
                                 my_method(flight_datetime)
                                 toastr.success("", data.message, "");
+                                $(".pairedFlightSubmitBtn").removeAttr('disabled');
+                                $(".pairedFlightSubmitBtn").text('Submit');
                             }
                         },
                         error: function(xhr, status, error) {
@@ -388,11 +424,88 @@
                                 xhr
                                 .responseJSON.message : "Failed to paired flights.";
                             toastr.error("", errorMessage, "");
+                            $(".pairedFlightSubmitBtn").removeAttr('disabled');
+                            $(".pairedFlightSubmitBtn").text('Submit');
                         }
                     });
                 } 
-                $(".pairedFlightSubmitBtn").removeAttr('disabled');
-                $(".pairedFlightSubmitBtn").text('Submit');
+            });
+
+            $(document).on('submit','#unPairedFlightPopupForm',function(e){
+                e.preventDefault();
+                $(".unPairedFlightSubmitBtn").attr('disabled', true);
+                $(".unPairedFlightSubmitBtn").text('Please wait...');
+
+                var form_fields = $(this).serializeArray();
+                var airline_id = $("#up_airline_id_main").val()??'';
+                var flight_id = $("#up_flight_id_main").val()??'';
+                var flight_datetime = $("#up_flight_datetime_main").val()??'';
+
+                var inbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
+                var outbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
+              
+                let flag = true;
+                if(airline_id == "") {
+                    $("#error_up_airline_id_main").text("Airline is required.");
+                    flag = false;
+                } else {
+                    $("#error_up_airline_id_main").text("");
+                }
+
+                if(inbound_flight_id == ""){
+                    $("#error_up_inbound_flight_id_main").text("Inbound Flight No is required.");
+                    flag = false;
+                } else {
+                    $("#error_up_inbound_flight_id_main").text("");
+                }
+
+                if(outbound_flight_id == ""){
+                    $("#error_up_outbound_flight_id").text("Outbound Flight No is required.");
+                    flag = false;
+                } else {
+                    $("#error_up_outbound_flight_id").text("");
+                }
+
+                if(flight_datetime == "") {
+                    $("#error_up_flight_datetime_main").text("Date is required.");
+                    flag = false;
+                } else {
+                    $("#error_up_flight_datetime_main").text("");
+                }
+
+                if (flag) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('flight-watch.unPairedFlightSubmit') }}",
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                if (data.error_code == "error_exception") {
+                                    toastr.error("", data.message, "");
+                                } else {
+                                    $("#error_" + data.error_code).html(data.message);
+                                }
+                            } else {
+                                $("#pairedFlightPopupModal").modal('hide');
+                                $("#pairedFlightPopupForm")[0].reset();
+                                customMethod(flight_datetime)
+                                my_method(flight_datetime)
+                                toastr.success("", data.message, "");
+                            }
+                            $(".unPairedFlightSubmitBtn").removeAttr('disabled');
+                            $(".unPairedFlightSubmitBtn").text('Submit');
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                xhr
+                                .responseJSON.message : "Failed to un-paired flights.";
+                            toastr.error("", errorMessage, "");
+                            $(".unPairedFlightSubmitBtn").removeAttr('disabled');
+                            $(".unPairedFlightSubmitBtn").text('Submit');
+                        }
+                    });
+                } 
+                
             });
             
             //Paired Flight End
@@ -663,6 +776,13 @@
                         tooltipInstance = new bootstrap.Tooltip(tooltipTriggerEl);
                     }
                     tooltipInstance.show();
+
+                    // Set a timeout to hide the tooltip after 30 seconds (30000 milliseconds)
+                    setTimeout(function() {
+                        if (tooltipInstance) {
+                            tooltipInstance.hide();
+                        }
+                    }, 10000);
                 }
             });
 
@@ -836,6 +956,7 @@
                             url: "{{route('flight-watch.pairedFlightPopup')}}",
                             method: 'GET',
                             data: {
+                                'user_id': "{{auth()->user()->id}}",
                                 'flight_id': flightid
                             },
                             success: function(data) {
@@ -844,6 +965,8 @@
                                     $("#pairedFlightPopupModal").modal('show');
 
                                     $('#pairedFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#pairedFlightPopupModal" });
+
+                                    $('#unPairedFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#pairedFlightPopupModal" });
 
                                     $('.dmyDatepicker').datetimepicker({
                                         format:'d-M-Y',
@@ -871,7 +994,7 @@
                     "edit": {name: "Edit Flight", icon: "edit"},
                     "sep2": "---------",
                     "merge": {name: "Merge Flights", icon: "paste"},
-                    "paired": {name: "Pair Flights", icon: "paste"}
+                    "paired": {name: "Pair/Un-Pair Flights", icon: "copy"}
                 }
             });
             $('.context-menu-one').on('click', function(e){
