@@ -29,6 +29,9 @@ Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'a
 Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'getFlightMessages']);
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
+
+Route::any('/flight-watch/flight-message-detail', [FlightWatchController::class, 'flightMessageDetail'])->name('flight-watch.flightMessageDetail');
+
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
 Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
 Route::post('/flight-watch/add_aircraft_type', [FlightWatchController::class, 'add_aircraft_type'])->name('add_aircraft_type');
@@ -56,7 +59,12 @@ Route::post('/flight-watch/flight-exist', [FlightWatchController::class, 'flight
 
 Route::post('/flight-watch/merge-flight-popup-form', [FlightWatchController::class, 'mergeFlightPopupForm'])->name('flight-watch.mergeFlightPopupForm');
 Route::get('/flight-watch/merge-flight-messages', [FlightWatchController::class, 'mergeFlightMessages'])->name('flight-watch.mergeFlightMessages');
+Route::get('/flight-watch/merge-flight-checked-messages', [FlightWatchController::class, 'mergeFlightCheckedMessages'])->name('flight-watch.mergeFlightCheckedMessages');
+Route::post('/flight-watch/merge-flight-submit', [FlightWatchController::class, 'mergeFlightSubmit'])->name('flight-watch.mergeFlightSubmit');
 
+Route::get('/flight-watch/paired-flight-popup', [FlightWatchController::class, 'pairedFlightPopup'])->name('flight-watch.pairedFlightPopup');
+Route::post('/flight-watch/paired-flight-submit', [FlightWatchController::class, 'pairedFlightSubmit'])->name('flight-watch.pairedFlightSubmit');
+Route::post('/flight-watch/un-paired-flight-submit', [FlightWatchController::class, 'unPairedFlightSubmit'])->name('flight-watch.unPairedFlightSubmit');
 
 
 Route::post('/flight-watch/edit-flight-popup-form', [FlightWatchController::class, 'editFlightPopupForm'])->name('flight-watch.editFlightPopupForm');

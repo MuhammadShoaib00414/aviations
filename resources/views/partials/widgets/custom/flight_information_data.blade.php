@@ -390,7 +390,7 @@
                             <div class="col-lg-3 col-sm-6 d-flex mt-6">
                                 <label class="radio radio-square fw-semibold text-danger">
                                     <input type="radio" name="radios15_1" data-bs-toggle="modal"
-                                        class="mt-1"data-bs-target="#diversionmodal" />
+                                        class="mt-1" data-bs-target="#diversionmodal" />
                                     <span>DIV</span>
                                 </label>
                             </div>
@@ -5445,6 +5445,7 @@
                         abn_airport: abn_airport
                     },
                     success: function(data) {
+                        $("#diversionmodal").modal('hide');
                         toastr.success("", data.message, MESSAGE_SUCCESS);
                         $('.flighInfoHtmlContent').empty();
                         $('.flighInfoHtmlContent2').show();
