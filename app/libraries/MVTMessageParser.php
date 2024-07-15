@@ -50,6 +50,19 @@ class MVTMessageParser
                 $data['estimated_arrival'] = substr($matches[3], -4);
                 $data['estimated_arrival_day'] = strlen($matches[3]) == 6 ? substr($matches[3], 0, 2) : '';
                 $data['final_destination'] = trim($matches[4]==='KIV' ? 'RMO' : $matches[4] );
+            } elseif (preg_match('/^AD(\d{4,6}) RR(\d{4,6})/', $line, $matches)) {
+                $data['actual_departure']           = substr($matches[1], -4);
+                $data['actual_departure_day']       = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
+                $data['return_to_ramp']             = substr($matches[2], -4);
+                $data['return_to_ramp_day']         = strlen($matches[2]) == 6 ? substr($matches[3], 0, 2) : '';
+            } elseif (preg_match('/^FR(\d{4,6})\/(\d{4,6})/', $line, $matches)) {
+                $data['forced_return']              = substr($matches[1], -4);
+                $data['forced_return_day']          = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
+                $data['forced_onblock']             = substr($matches[2], -4);
+                $data['forced_onblock_day']         = strlen($matches[2]) == 6 ? substr($matches[3], 0, 2) : '';
+            } elseif (preg_match('/^FR(\d{4,6})/', $line, $matches)) {
+                $data['forced_return']              = substr($matches[1], -4);
+                $data['forced_return_day']          = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
             } elseif (preg_match('/^AD(\d{4,6})(?: EO(\d{4,6}))? EA(\d{4,6}) (\w+)$/', $line, $matches)) {
                 $data['actual_departure'] = substr($matches[1], -4);
                 $data['actual_departure_day'] = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';

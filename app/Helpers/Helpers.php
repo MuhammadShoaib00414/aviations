@@ -980,7 +980,6 @@ if (!function_exists('decimalToTime')) {
                 $charCount = 3;
             }
 
-
             if($airline_id == 16 || $airline_id == 18 || $airline_id == 24 ){
                 Airline::where('id', $airline_id)->update([
                     'flag_mvt_ldm' => '1'
@@ -1021,12 +1020,18 @@ if (!function_exists('decimalToTime')) {
             $actual_take_off_time       = $parsedMessage["actual_take_off_time"] ?? null;
             $arrival_touchdown          = $parsedMessage["arrival_touchdown"] ?? null;
             $arrival_onblock            = $parsedMessage["arrival_onblock"] ?? null;
+            $return_to_ramp             = $parsedMessage["return_to_ramp"] ?? null;
+            $forced_return              = $parsedMessage["forced_return"] ?? null;
+            $forced_onblock             = $parsedMessage["forced_onblock"] ?? null;
             $desiredDate                = $flightDate;
             $actual_departure_day       = empty($parsedMessage["actual_departure_day"]) ? $flightDay : $parsedMessage["actual_departure_day"];
             $estimated_departure_day    = empty($parsedMessage["estimated_departure_day"]) ? $flightDay : $parsedMessage["estimated_departure_day"];
             $estimated_take_off_time_day= empty($parsedMessage["estimated_take_off_time_day"]) ? $flightDay : $parsedMessage["estimated_take_off_time_day"];
             $actual_take_off_time_day   = empty($parsedMessage["actual_take_off_time_day"]) ? $flightDay : $parsedMessage["actual_take_off_time_day"];
             $estimated_arrival_day      = empty($parsedMessage["estimated_arrival_day"]) ? $flightDay : $parsedMessage["estimated_arrival_day"];
+            $return_to_ramp_day         = empty($parsedMessage["return_to_ramp_day"]) ? $flightDay : $parsedMessage["return_to_ramp_day"];
+            $forced_return_day          = empty($parsedMessage["forced_return_day"]) ? $flightDay : $parsedMessage["forced_return_day"];
+            $forced_onblock_day         = empty($parsedMessage["forced_onblock_day"]) ? $flightDay : $parsedMessage["forced_onblock_day"];
             $pax_mvt_total              = $parsedMessage['number_of_passengers'] ?? null;
             $pax_mvt_inf                = $parsedMessage['infants'] ?? null;
             $baggage_pieces             = $parsedMessage['baggage_count'] ?? null;
@@ -1041,6 +1046,11 @@ if (!function_exists('decimalToTime')) {
             $eta            = !is_null($estimated_arrival) ? dateTimeFlight($estimated_arrival_day, $estimated_arrival, $flightDate) : null;
             $tdn            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_touchdown, $flightDate) : null;
             $ata            = !is_null($arrival_touchdown) ? dateTimeFlight($estimated_arrival_day, $arrival_onblock, $flightDate) : null;
+
+            $rtr            = !is_null($return_to_ramp) ? dateTimeFlight($return_to_ramp_day, $return_to_ramp, $flightDate) : null;
+            $fr             = !is_null($forced_return) ? dateTimeFlight($forced_return_day, $forced_return, $flightDate) : null;
+            $frb            = !is_null($forced_onblock) ? dateTimeFlight($forced_onblock_day, $forced_onblock, $flightDate) : null;
+
             $is_arrival     = 0;
 
             if(isset($parsedMessage['arrival_touchdown']) and !empty($parsedMessage['arrival_touchdown'])) {
@@ -1069,41 +1079,99 @@ if (!function_exists('decimalToTime')) {
                             ->first();
 
             if ($flight_exist) {
-                if($final_destination_airport_id) {
-                    $flight_exist->arrival_airport_id   = $final_destination_airport_id;
-                    $flight_exist->arrival_date         = $arrival_date;
+                if($rtr) {
+                    // In-case of RR (Return to Ramp)
+                    $duplicate = $flight_exist->replicate([
+                        'ldm','pnl','edited_by_email','std','ptd','etd','atd','abn','etot',
+                        'sta','pta','eta','tdn','ata','capacity_f','capacity_c','capacity_j','capacity_w','capacity_s',
+                        'capacity_y','capacity_m','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked',
+                        'pax_inf_booked','pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_jmp_actual',
+                        'pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual',
+                        'pax_mvt_total','pax_mvt_inf','baggage','baggage_pcs','cargo','cargo_pcs','eic','mail',
+                        'mail_pcs','fuel','crew','deadhead_crew','cargo_in_cabin','cmp_total_wt','cmp_1_wt',
+                        'cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt','taxi','trip','eet','remark','gate','gate_dep',
+                        'hex','pos','ckin_desk_no','ckin_secured','ckin_desk_used','secured_gate','ckin_opened',
+                        'ckin_closed','bdg_gate_opened','bdg_gate_started','bdg_gate_completed','ckin_staff',
+                        'gate_staff','spvr','spvr_remarks','flight_other','flight_ramp','flight_docs_check',
+                        'flight_schedule_info','flight_booking_status','flight_special','create_type','transit','ctot',
+                        'tobt','eibt','tsat','eic_pcs','transit_pcs','scrapper_failed','sdt_three_hours','note_1',
+                        'note_2','cancellation_reason','cancellation_received_at','sod_completed','removal_reason'
+                    ]);
+                    if($atd) {$duplicate->atd   = $atd;}
+                    if($rtr) {$duplicate->rtr   = $rtr;}
+                    $duplicate->created_at = Carbon::now()->toDateTimeString();
+                    $duplicate->departure_airport_id = $destination_airport_id;
+                    $duplicate->arrival_airport_id = $destination_airport_id;
+                    $duplicate->arrival_date = $arrival_date;
+                    if($eta) {
+                        $duplicate->eta = $eta;
+                    }
+                    $duplicate->save();
+                    $flight = $duplicate;
+                }else if($fr) {
+                    // In-case of FF (Forced Return)
+                    $duplicate = $flight_exist->replicate([
+                        'ldm','pnl','edited_by_email','std','ptd','etd','atd','abn','etot',
+                        'sta','pta','eta','tdn','ata','capacity_f','capacity_c','capacity_j','capacity_w','capacity_s',
+                        'capacity_y','capacity_m','pax_a_booked','pax_c_booked','pax_w_booked','pax_y_booked',
+                        'pax_inf_booked','pax_a_actual','pax_c_actual','pax_w_actual','pax_y_actual','pax_jmp_actual',
+                        'pax_inf_actual','pax_adults_actual','pax_m_actual','pax_f_actual','pax_ch_actual',
+                        'pax_mvt_total','pax_mvt_inf','baggage','baggage_pcs','cargo','cargo_pcs','eic','mail',
+                        'mail_pcs','fuel','crew','deadhead_crew','cargo_in_cabin','cmp_total_wt','cmp_1_wt',
+                        'cmp_2_wt','cmp_3_wt','cmp_4_wt','cmp_5_wt','taxi','trip','eet','remark','gate','gate_dep',
+                        'hex','pos','ckin_desk_no','ckin_secured','ckin_desk_used','secured_gate','ckin_opened',
+                        'ckin_closed','bdg_gate_opened','bdg_gate_started','bdg_gate_completed','ckin_staff',
+                        'gate_staff','spvr','spvr_remarks','flight_other','flight_ramp','flight_docs_check',
+                        'flight_schedule_info','flight_booking_status','flight_special','create_type','transit','ctot',
+                        'tobt','eibt','tsat','eic_pcs','transit_pcs','scrapper_failed','sdt_three_hours','note_1',
+                        'note_2','cancellation_reason','cancellation_received_at','sod_completed','removal_reason'
+                    ]);
+                    if($fr) {$duplicate->fr   = $fr;}
+                    if($frb) {$duplicate->frb   = $frb;}
+                    $duplicate->created_at = Carbon::now()->toDateTimeString();
+                    $duplicate->departure_airport_id = $destination_airport_id;
+                    $duplicate->arrival_airport_id = $destination_airport_id;
+                    $duplicate->arrival_date = $arrival_date;
+                    $duplicate->save();
+                    $flight = $duplicate;
+            }else{
+                    // Standard Update
+                    if($final_destination_airport_id) {
+                        $flight_exist->arrival_airport_id   = $final_destination_airport_id;
+                        $flight_exist->arrival_date         = $arrival_date;
+                    }
+                    if($destination_airport_id) {
+                        $flight_exist->departure_airport_id   = $destination_airport_id;
+                    }
+                    if($etd) {$flight_exist->etd   = $etd;}
+                    if($atd) {$flight_exist->atd   = $atd;}
+                    if($abn) {$flight_exist->abn   = $abn;}
+                    if($etot) {$flight_exist->etot = $etot;}
+                    if($eta) {$flight_exist->eta   = $eta;}
+                    if($tdn) {$flight_exist->tdn   = $tdn;}
+                    if($ata) {$flight_exist->ata   = $ata;}
+                    if($pax_mvt_total) {$flight_exist->pax_mvt_total                    = $pax_mvt_total;}
+                    if($pax_mvt_inf) {$flight_exist->pax_mvt_inf                        = $pax_mvt_inf;}
+                    if($baggage_pieces) {$flight_exist->baggage_pcs                     = $baggage_pieces;}
+                    if($pax_mvt_inf) {$flight_exist->pax_inf_actual                     = $pax_mvt_inf;}
+                    if($airline_id) {$flight_exist->airline_id                          = $airline_id ?? 0;}
+
+                    if($aircraft->aircraft_type_id) {$flight_exist->aircraft_type_id    = $aircraft->aircraft_type_id ?? null;}
+
+                    if($aircraft->id && empty($flight_exist->aircraft_id)) {
+                        $flight_exist->aircraft_id = $aircraft->id ?? 0;
+                    }
+
+                    if($departure_date) {$flight_exist->departure_date                  = $departure_date;}
+                    if($arrival_date) {$flight_exist->arrival_date                      = $arrival_date;}
+
+                    if($flight_exist->created_by_email == 0) {
+                        $flight_exist->created_by_email = 13;
+                    }
+
+                    $flight_exist->save();
+                    $flight = $flight_exist;
                 }
-                if($destination_airport_id) {
-                    $flight_exist->departure_airport_id   = $destination_airport_id;
-                }
-                if($etd) {$flight_exist->etd   = $etd;}
-                if($atd) {$flight_exist->atd   = $atd;}
-                if($abn) {$flight_exist->abn   = $abn;}
-                if($etot) {$flight_exist->etot = $etot;}
-                if($eta) {$flight_exist->eta   = $eta;}
-                if($tdn) {$flight_exist->tdn   = $tdn;}
-                if($ata) {$flight_exist->ata   = $ata;}
-                if($pax_mvt_total) {$flight_exist->pax_mvt_total                    = $pax_mvt_total;}
-                if($pax_mvt_inf) {$flight_exist->pax_mvt_inf                        = $pax_mvt_inf;}
-                if($baggage_pieces) {$flight_exist->baggage_pcs                     = $baggage_pieces;}
-                if($pax_mvt_inf) {$flight_exist->pax_inf_actual                     = $pax_mvt_inf;}
-                if($airline_id) {$flight_exist->airline_id                          = $airline_id ?? 0;}
-
-                if($aircraft->aircraft_type_id) {$flight_exist->aircraft_type_id    = $aircraft->aircraft_type_id ?? null;}
-
-                if($aircraft->id && empty($flight_exist->aircraft_id)) {
-                    $flight_exist->aircraft_id = $aircraft->id ?? 0;
-                }
-
-                if($departure_date) {$flight_exist->departure_date                  = $departure_date;}
-                if($arrival_date) {$flight_exist->arrival_date                      = $arrival_date;}
-
-                if($flight_exist->created_by_email == 0) {
-                    $flight_exist->created_by_email = 13;
-                }
-
-                $flight_exist->save();
-                $flight = $flight_exist;
             } else {
                 $flight = Flight::create([
                     'flight_info'           => $flight_info_new,
