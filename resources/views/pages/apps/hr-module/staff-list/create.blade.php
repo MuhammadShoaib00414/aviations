@@ -467,18 +467,7 @@
 
 
 
-                                    <div class=" col-12 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('branch_id', __('Select Location'), ['class' => 'text-dark']) }}
-                                            </div>
-                                            <div class="col-7 px-0">
-                                                <div class="form-icon-user">
-                                                    {{ Form::select('branch_id', $branches, null, ['class' => 'input h-25px rounded branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+
 
                                     <div class=" col-12 mt-4">
                                         <div class="row">
@@ -554,7 +543,7 @@
                                                 <div class="form-icon-user">
                                                     <select name="report_id" id="report_id"
                                                         class="form-control input h-30px rounded p-3">
-                                                        <option value=""> {{ __('Select Report To') }} </option>
+                                                        <option value=""> {{ __('Select Report To') }}  </option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -579,7 +568,7 @@
                                     </div>
 
 
-                                    <div class=" col-md-12 mt-4">
+                                    <div class="col-md-12 mt-4">
                                         <div class="row">
                                             <div class="col-5">
                                                 {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
@@ -587,14 +576,30 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
-                                                    <select name="airports_id[]" id="airports_id"
-                                                        class="input h-60px rounded select2" multiple="multiple" >
+                                                    <select name="airports_id" id="airports_id"
+                                                        class="input h-25px rounded">
                                                         @foreach ($airports as $airport)
                                                             <option value="{{ $airport->id }}">
                                                                 {{ $airport->iata_code }}
                                                             </option>
                                                         @endforeach
                                                     </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class=" col-12 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('branch_id', __('Enter Location (City)'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-7 px-0">
+                                                <div class="form-icon-user">
+                                                    <input  type="text"   class="input h-25px rounded" name="branch_id"
+                                                   value="" placeholder="Enter Location (city)"
+                                                    autocomplete="off">
+
                                                 </div>
                                             </div>
                                         </div>
@@ -1461,13 +1466,13 @@
     });
 </script>
 <script>
-    $(document).ready(function() {
-        var b_id = $('#branch_id').val();
-        // getDepartment(b_id);
-    });
-    $(document).on('change', 'select[name=branch_id]', function() {
-        var branch_id = $(this).val();
-    });
+    // $(document).ready(function() {
+    //     var b_id = $('#branch_id').val();
+    //     // getDepartment(b_id);
+    // });
+    // $(document).on('change', 'select[name=branch_id]', function() {
+    //     var branch_id = $(this).val();
+    // });
     $(document).ready(function() {
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
@@ -1487,27 +1492,33 @@
             },
             success: function(data) {
                 $('#report_id').empty();
-                $('#report_id').append(
-                    '<option value="" disabled selected>{{ __('Select Report To') }}</option>');
+                // $('#report_id').append(
+                //     '<option value="" disabled selected>{{ __('Select Report To') }}</option>'
+                // );
                 $('#alternate_report_to').empty();
-                $('#alternate_report_to').append(
-                    '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
-                    );
+                // $('#alternate_report_to').append(
+                //     '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
+                // );
 
-                $.each(data, function(key, value) {
-                    $('#report_id').append('<option value="' + value.id + '">' + value
-                        .name_position + '</option>');
-                    if (value.alternate_name_position) {
-                        $('#alternate_report_to').append('<option value="' + value.id + '">' + value
-                            .alternate_name_position + '</option>');
-                    }
-                });
+
+
+                if (data.name_position) {
+                    $('#report_id').append('<option value="' + data.id + '" selected>' + data.name_position + '</option>');
+                }else{
+                    $('#report_id').append('<option  value=""  selected>' +  'N/A' + '</option>');
+                }
+                if (data.alternate_name_position) {
+                    $('#alternate_report_to').append('<option value="' + data.id + '" selected>' + data.alternate_name_position + '</option>');
+                }else{
+                    $('#alternate_report_to').append('<option  value="" selected>' +  'N/A' + '</option>');
+                }
             },
             error: function(xhr, status, error) {
                 console.error('Error fetching report to users:', error);
             }
         });
     }
+
 </script>
 
 <script>

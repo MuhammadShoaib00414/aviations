@@ -8,6 +8,7 @@
                 <th class="text-dark px-5">Picture</th>
                 <th class="text-dark px-5" nowrap="nowrap">First Name</th>
                 <th nowrap="nowrap" class="text-dark px-5">Last Name</th>
+                <th class="text-dark px-5">Location</th>
                 <th class="text-dark px-5">Station</th>
                 <th class="text-dark px-5">Company</th>
                 <th class="text-dark px-5">Department</th>
@@ -58,8 +59,25 @@
                     </td>
 
                     <td class="text-start text-nowrap">
-                        {{ !empty($employee->branch_id) ? $employee->branch->name : '' }}
+                        {{ !empty($employee->branch_id) ? $employee->branch_id : '' }}
                     </td>
+                    <td class="text-start text-nowrap">
+                        @php
+                            $airport_id = DB::table('airport_employee')->where('employee_id', $employee->id)->first();
+                            if ($airport_id) {
+                                $airport_name = DB::table('airports')->where('id', $airport_id->id)->first();
+                                if ($airport_name) {
+                                    echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
+                                } else {
+                                    echo 'N/A';
+                                }
+                            } else {
+                                echo 'N/A';
+                            }
+                        @endphp
+                    </td>
+
+
                     <td class="text-start text-nowrap">
                         @if ($employee->contractor && isset($employee->staffcompany))
 

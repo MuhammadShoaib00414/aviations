@@ -112,7 +112,7 @@ class StaffController extends Controller
                     'email' => 'required|unique:users',
                     'password' => 'required',
                     'report_id' => 'required',
-                    'airports_id' => 'required|array',
+                    'airports_id' => 'required',
                     'branch_id' => 'required',
                     'department_id' => 'required',
                     'designation_id' => 'required',
@@ -811,55 +811,18 @@ class StaffController extends Controller
     // }
     public function getreportouser(Request $request)
     {
+
         $selectedPosition = Position::find($request->designation_id);
 
-        // Fetch the reportToPosition if available
-        $reportToPosition = $selectedPosition->report_to ?
-            Position::where('name', $selectedPosition->report_to)->first() :
-            null;
-
-        // Fetch the alternate reportToPosition if available
-        $alternatereportToPosition = $selectedPosition->alternate_report_to ?
-            Position::where('name', $selectedPosition->alternate_report_to)->first() :
-            null;
-
-        // Initialize empty arrays
-        $formattedEmployees = [];
-
-        // Fetch employees if reportToPosition is valid
-        if ($reportToPosition) {
-            $employees = Employee::where('designation_id', $reportToPosition->id)
-                ->get(['id', 'name', 'designation_id']);
-
-            $formattedEmployees = $employees->map(function ($employee) use ($reportToPosition) {
-                $positionName = $employee->position->name;
-                $displayName = "{$employee->name} - {$positionName}";
-
-                return [
-                    'id' => $employee->id,
-                    'name_position' => $displayName,
-                    'alternate_name_position' => '', // Initialize alternate name position as empty
-                ];
-            });
-        }
-
-        // Fetch alternate employees if alternatereportToPosition is valid
-        if ($alternatereportToPosition) {
-            $alternateEmployees = Employee::where('designation_id', $alternatereportToPosition->id)
-                ->get(['id', 'name', 'designation_id']);
-
-            // Update alternate_name_position for employees if valid alternate employees found
-            $formattedEmployees->each(function (&$employee) use ($alternateEmployees, $alternatereportToPosition) {
-                $alternateEmployee = $alternateEmployees->where('name', $employee['name_position'])->first();
-
-                if ($alternateEmployee) {
-                    $employee['alternate_name_position'] = "{$alternateEmployee->name} - {$alternatereportToPosition->name}";
-                }
-            });
-        }
+        $formattedEmployees = [
+            'id' => $selectedPosition->id,
+            'name_position' => $selectedPosition->report_to,
+            'alternate_name_position' => $selectedPosition->alternate_report_to, // Initialize alternate name position as empty
+        ];
 
         return response()->json($formattedEmployees);
     }
+
 
 
 

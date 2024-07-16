@@ -14,20 +14,28 @@
     .choices[data-type*="select-one"] .choices__inner {
         padding-bottom: 0px !important;
     }
+
     .choices__inner {
         padding: 0px 3px !important;
         min-height: 28px !important;
     }
+
     .choices__list--multiple .choices__item {
-    padding: 1px 3px !important;}
-    .choices[data-type*="select-multiple"] .choices__button, .choices[data-type*="text"] .choices__button {
-     margin: 0px !important;}
-     .choices__input {
-border: 0px !important
-}
-     .choices__input:focus {
-border: 0px !important
-}
+        padding: 1px 3px !important;
+    }
+
+    .choices[data-type*="select-multiple"] .choices__button,
+    .choices[data-type*="text"] .choices__button {
+        margin: 0px !important;
+    }
+
+    .choices__input {
+        border: 0px !important
+    }
+
+    .choices__input:focus {
+        border: 0px !important
+    }
 </style>
 @php
     // use Illuminate\Support\Facades\DB;
@@ -267,7 +275,7 @@ border: 0px !important
                             value="{{ $userDetail->mobile_company }}" autocomplete="off">
                     </div>
                 </div> --}}
-                <div class="mt-4 col-lg-6 col-sm-6">
+                {{-- <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
                             {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
@@ -286,7 +294,27 @@ border: 0px !important
                                     @endforelse
                                 </select>
 
-                                {{-- {{ Form::select('airports_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
+
+                            </div>
+                        </div>
+                    </div>
+                </div> --}}
+                <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row">
+                        <div class="col-5">
+                            {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
+                                class="text-danger pl-1"> *</span>
+                        </div>
+                        <div class="col-7 px-0">
+                            <div class="form-icon-user">
+                                <select name="airports_id" id="airports_id"
+                                    class="input h-25px rounded">
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}">
+                                            {{ $airport->iata_code }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -296,11 +324,11 @@ border: 0px !important
                     <div class="row w-100">
                         <div class="col-5 pe-0">
                             {{ Form::label('branch_id', __('Select Location'), ['class' => 'text-dark']) }}<span
-                            class="text-danger pl-1"> *</span>
+                                class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id',  'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
+                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
 
                                 {{-- <select name="branch_id" id="branch_id" class="input rounded h-25px">
                                     @foreach ($branches as $branche)
@@ -315,29 +343,27 @@ border: 0px !important
                     </div>
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
+                    <div class="row">
                         <div class="col-5 pe-0">
                             {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
-                            <span
-                                class="text-danger pl-1"> *</span>
+                            <span class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id',  'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
+                    <div class="row">
                         <div class="col-5 pe-0">
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
-                            <span
-                                class="text-danger pl-1"> *</span>
+                            <span class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id',  'placeholder' => 'Select Department', 'id' => 'designation_id']) }}
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id', 'placeholder' => 'Select Department', 'id' => 'designation_id']) }}
                             </div>
                         </div>
                     </div>
@@ -345,13 +371,14 @@ border: 0px !important
 
 
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5">
+                    <div class="row">
+                        <div class="col-5  pe-0">
                             {{ Form::label('report_id', __('Reports To'), ['class' => 'text-dark']) }}
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                <select name="report_id" id="report_id" class="form-control input h-30px rounded p-3">
+                                <select name="report_id" id="report_id"
+                                    class="form-control input h-30px rounded p-3">
                                     <option value=""> {{ __('Select Report To') }} </option>
                                 </select>
                             </div>
@@ -360,14 +387,16 @@ border: 0px !important
                 </div>
 
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5">
+                    <div class="row">
+                        <div class="col-5  pe-0">
                             {{ Form::label('alternate_report_to', __('Alternate Report To'), ['class' => 'text-dark']) }}
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                <select name="alternate_report_to" id="alternate_report_to" class="form-control input h-35px rounded p-2">
-                                    <option value=""> {{ __('Select Alternate Reports To') }} </option>
+                                <select name="alternate_report_to" id="alternate_report_to"
+                                    class="form-control input h-35px rounded p-2">
+                                    <option value="">
+                                        {{ __('Select Alternate Reports To') }} </option>
                                 </select>
                             </div>
                         </div>
@@ -467,7 +496,8 @@ border: 0px !important
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
-                                <select name="company_id" id="company_id" class="input rounded h-25px select2" required>
+                                <select name="company_id" id="company_id" class="input rounded h-25px select2"
+                                    required>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
                                             {{ $userDetail->company_id == $company->id ? 'selected' : '' }}>
@@ -535,19 +565,22 @@ border: 0px !important
                         </div>
                         <div class="d-flex col-7 px-0" style="gap:15px;">
                             <div class="d-flex">
-                                <input type="radio" id="g_male" value="Male" name="gender"
-                                    class="" {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_male">{{ __('Male') }}</label>
+                                <input type="radio" id="g_male" value="Male" name="gender" class=""
+                                    {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                    for="g_male">{{ __('Male') }}</label>
                             </div>
                             <div class="d-flex">
-                                <input type="radio" id="g_female" value="Female" name="gender"
-                                    class="" {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_female">{{ __('Female') }}</label>
+                                <input type="radio" id="g_female" value="Female" name="gender" class=""
+                                    {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                    for="g_female">{{ __('Female') }}</label>
                             </div>
                             <div class="d-flex">
-                                <input type="radio" id="g_diver" value="Diver" name="gender"
-                                    class="" {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5" for="g_diver">{{ __('Diver') }}</label>
+                                <input type="radio" id="g_diver" value="Diver" name="gender" class=""
+                                    {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
+                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                    for="g_diver">{{ __('Diver') }}</label>
                             </div>
 
                         </div>
@@ -574,11 +607,10 @@ border: 0px !important
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
-     $(document).on('change', 'select[name=branch_id]', function() {
-        var branch_id = $(this).val();
+    $(document).on('change', 'select[name=branch_id]', function() {
+        // var branch_id = $(this).val();
     });
     $(document).ready(function() {
-
         var d_id = $('.designation_id').val();
         getReportsto(d_id);
     });
@@ -588,7 +620,6 @@ border: 0px !important
     });
 
     function getReportsto(did) {
-      console.log(did);
         $.ajax({
             url: '{{ route('hr.getreportouser') }}',
             type: 'GET',
@@ -598,21 +629,28 @@ border: 0px !important
             },
             success: function(data) {
                 $('#report_id').empty();
-                $('#report_id').append(
-                    '<option value="" disabled selected>{{ __('Select Report To') }}</option>');
+                // $('#report_id').append(
+                //     '<option value="" disabled selected>{{ __('Select Report To') }}</option>'
+                // );
                 $('#alternate_report_to').empty();
-                $('#alternate_report_to').append(
-                    '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
-                    );
+                // $('#alternate_report_to').append(
+                //     '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
+                // );
 
-                $.each(data, function(key, value) {
-                    $('#report_id').append('<option value="' + value.id + '">' + value
+
+
+                if (data.name_position) {
+                    $('#report_id').append('<option value="' + data.id + '" selected>' + data
                         .name_position + '</option>');
-                    if (value.alternate_name_position) {
-                        $('#alternate_report_to').append('<option value="' + value.id + '">' + value
-                            .alternate_name_position + '</option>');
-                    }
-                });
+                } else {
+                    $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
+                }
+                if (data.alternate_name_position) {
+                    $('#alternate_report_to').append('<option value="' + data.id + '" selected>' + data
+                        .alternate_name_position + '</option>');
+                } else {
+                    $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
+                }
             },
             error: function(xhr, status, error) {
                 console.error('Error fetching report to users:', error);
@@ -763,7 +801,6 @@ border: 0px !important
     //     var b_id = $('#branch_id').val();
     //     // getDepartment(b_id);
     // });
-
 </script>
 <style scoped>
     .flatpickr-calendar.hasTime.noCalendar.animate.open.arrowTop.arrowLeft {

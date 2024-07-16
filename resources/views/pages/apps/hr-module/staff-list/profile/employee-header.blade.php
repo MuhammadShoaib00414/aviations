@@ -46,8 +46,7 @@
                                     <input type="file" class="form-control file p-0 h-25px" name="profile" id="profile"
                                         onchange="document.getElementById('blah').src = window.URL.createObjectURL(this.files[0])">
 
-                                    <span
-                                        class="text-xs text-muted">{{ __('Please upload a valid image file. Size of image should not be more than 2MB.') }}</span>
+                                    {{-- <span class="text-xs text-muted">{{ __('Please upload a valid image file. Size of image should not be more than 2MB.') }}</span> --}}
                                     @error('profile')
                                         <span class="invalid-feedback text-danger text-xs"
                                             role="alert">{{ $message }}</span>

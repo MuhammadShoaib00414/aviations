@@ -92,22 +92,33 @@ class PositionController extends Controller
     }
     public function updateReportTo(Request $request, $id)
     {
+        // Validate request
+        $request->validate([
+            'report_to' => 'nullable|exists:positions,name',
+            'alternate_report_to' => 'nullable|exists:positions,name',
+        ]);
 
-        // $request->validate([
-        //     'report_to' => 'nullable|exists:positions,name',
-        //     'alternate_report_to' => 'nullable|exists:positions,name',
-        // ]);
+        // Find the position
         $position = Position::find($id);
         if (!$position) {
             return redirect()->back()->with('error', 'Position not found');
         }
-        if($request->alternate_report_to){
-            $position->alternate_report_to = $request->alternate_report_to;
-        }else{
-            $position->report_to = $request->report_to;
+
+        // Update report_to field
+        if ($request->has('report_to')) {
+            $position->report_to = $request->report_to ?: null;
         }
+
+        // Update alternate_report_to field
+        if ($request->has('alternate_report_to')) {
+            $position->alternate_report_to = $request->alternate_report_to ?: null;
+        }
+
+        // Save the updated position
         $position->save();
-         return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
+
+        return redirect()->back()->with('success', 'Report to updated successfully')->with('reload', true);
     }
+
 
 }

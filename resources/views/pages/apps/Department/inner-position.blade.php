@@ -126,13 +126,16 @@
                             style="cursor:pointer;">
                             <span class="report-to-text">{{ $position->report_to ?? 'N/A' }}</span>
                             <select class="form-control report-to-dropdown d-none">
+
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
+                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A</option>
                             </select>
                         </td>
+
 
                         <td class="text-start text-nowrap alternate-report-to-cell" data-id="{{ $position->id }}"
                             style="cursor:pointer;">
@@ -144,7 +147,9 @@
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->alternate_report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
+
                                 @endforeach
+                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A</option>
                             </select>
                         </td>
                         <td class="text-start text-nowrap">{{ $position->department->name ?? 'N/A' }}</td>
