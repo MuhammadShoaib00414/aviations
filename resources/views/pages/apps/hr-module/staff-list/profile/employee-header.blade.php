@@ -29,21 +29,21 @@
         {{-- <h5 class="mb-0">{{ __('General Information') }}</h5> --}}
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row">
-            <div class="col-lg-2 col-sm-6">
-                <div class="my-3">
-                    <div class="symbol symbol-100px symbol-lg-130px symbol-fixed position-relative">
+            <div class="col-lg-3 col-sm-6">
+                <div class="my-3 ">
+                    <div class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
                         <img id="blah" width="100"
                             src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ?  asset('uploads/avatar/'.$userDetail->user->avatar) : $profile . 'avatar.png' }}" />
                         <div class="form-group">
                             {{-- {{ Form::label('Profile', __('avatar'), ['class' => 'col-form-label']) }} --}}
-                            <div class="choose-files p-0 pt-2 ">
+                            <div class="choose-files p-0 pt-4 ">
 
                                 <label for="profile pb-3">
                                     {{-- <div class="bg-primary profile text-xs " onclick="triggerFileInput(event)"> <i
                                             class="ti ti-upload px-1"></i>{{ __('Choose file here') }}
                                     </div> --}}
 
-                                    <input type="file" class="form-control file p-0 h-25px" name="profile" id="profile"
+                                    <input type="file" class="form-control file p-0 h-25px w-200px" name="profile" id="profile"
                                         onchange="document.getElementById('blah').src = window.URL.createObjectURL(this.files[0])">
 
                                     {{-- <span class="text-xs text-muted">{{ __('Please upload a valid image file. Size of image should not be more than 2MB.') }}</span> --}}
@@ -60,7 +60,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-5 col-sm-6 ps-lg-20">
+            <div class="col-lg-5 col-sm-6">
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 ">
 
                     <div class="d-flex flex-column">
@@ -110,11 +110,11 @@
 
 
             </div>
-            <div class="col-lg-5 col-sm-6 border-start" >
+            <div class="col-lg-4 col-sm-6 border-start" >
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
 
                     <div class="d-flex flex-column">
-                        <h2 class="mb-0 p-2"> <strong>Reports To</strong> {{ $report_user->name ?? '' }}</h2>
+                        <h3 class="mb-0 p-2">Reports To {{ $report_user->name ?? '' }}</h3>
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i>
                             Customer
                             Services Manager</h5>

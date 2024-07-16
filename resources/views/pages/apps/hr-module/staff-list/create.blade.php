@@ -57,7 +57,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="card em-card mt-4">
-                            <div class="card-header py-3">
+                            <div class="card-header py-3 h-50px">
                                 <h5>{{ __('Personal Detail') }}</h5>
                             </div>
                             <div class="card-body pt-4">
@@ -226,8 +226,8 @@
 
 
                                     <div class="col-12 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
+                                        <div class="row w-100">
+                                            <div class="col-5 pe-0">
                                                 {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!}
                                             </div>
                                             <div class="col-7 px-0">
@@ -257,8 +257,8 @@
 
 
                                     <div class="col-12">
-                                        <div class="row">
-                                            <div class="col-5">
+                                        <div class="row w-100">
+                                            <div class="col-5 pe-0">
                                                 {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
                                             </div>
                                             <div class="col-7 px-0">
@@ -328,7 +328,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="card em-card mt-4">
-                            <div class="card-header py-3">
+                            <div class="card-header py-3 h-50px">
                                 <h5>{{ __('Company Detail') }}</h5>
                             </div>
                             <div class="card-body pt-4 employee-detail-create-body">
@@ -528,7 +528,7 @@
                                             </div>
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user designation_div">
-                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'form-control designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -542,7 +542,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="report_id" id="report_id"
-                                                        class="form-control input h-30px rounded p-3">
+                                                        class="input h-25px rounded">
                                                         <option value=""> {{ __('Select Report To') }}  </option>
                                                     </select>
                                                 </div>
@@ -558,7 +558,7 @@
                                             <div class="col-7 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="alternate_report_to" id="alternate_report_to"
-                                                        class="form-control input h-35px rounded p-2">
+                                                        class="input h-25px rounded">
                                                         <option value="">
                                                             {{ __('Select Alternate Reports To') }} </option>
                                                     </select>

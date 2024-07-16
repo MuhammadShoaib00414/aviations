@@ -159,7 +159,19 @@
 
             </div>
         </div>
+        <div class="col-lg-6 col-sm-6 mt-4">
+            <div class="row">
+                <div class="col-5">
+                    <label for="preferred_days_off" class="text-dark">{{ __('Preferred Days Off') }}</label>
+                </div>
+                <div class="col-7 px-0">
+                    <input class="input rounded h-25px " name="preferred_days_off" type="text"
+                    id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
+                    autocomplete="preferred_days_off">
+                </div>
 
+            </div>
+        </div>
         <div class="col-lg-6 col-sm-6 mt-4">
             <div class="row">
                 <div class="col-5">
@@ -208,20 +220,6 @@
                     <input class="input rounded h-25px " name="reason_of_termination" type="text"
                     id="reason_of_termination" value="{{ $userDetail->reason_of_termination }}"
                     autocomplete="reason_of_termination">
-                </div>
-
-            </div>
-        </div>
-
-        <div class="col-lg-6 col-sm-6 mt-4">
-            <div class="row">
-                <div class="col-5">
-                    <label for="preferred_days_off" class="text-dark">{{ __('Preferred Days Off') }}</label>
-                </div>
-                <div class="col-7 px-0">
-                    <input class="input rounded h-25px " name="preferred_days_off" type="text"
-                    id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
-                    autocomplete="preferred_days_off">
                 </div>
 
             </div>

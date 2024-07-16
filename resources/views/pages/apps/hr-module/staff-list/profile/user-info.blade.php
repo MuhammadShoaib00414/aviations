@@ -127,6 +127,18 @@
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
+                            <label class="text-nowrap text-dark" for="work_type">{{ __('Work Type') }}</label>
+                        </div>
+                        <div class="col-7 px-0">
+                            <input class="input rounded h-25px" name="work_type" type="text" id="work_type"
+                                placeholder="{{ __('Enter Work Type') }}" value="{{ $userDetail->work_type }}"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-4 col-lg-6 col-sm-6">
+                    <div class="row w-100">
+                        <div class="col-5 pe-0">
                             {{ Form::label('dob', __('Date Of Birth'), ['class' => 'text-nowrap text-dark']) }}
                             {{-- <span class="text-danger pl-1"> *</span> --}}
                         </div>
@@ -150,18 +162,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-                            <label class="text-nowrap text-dark" for="work_type">{{ __('Work Type') }}</label>
-                        </div>
-                        <div class="col-7 px-0">
-                            <input class="input rounded h-25px" name="work_type" type="text" id="work_type"
-                                placeholder="{{ __('Enter Work Type') }}" value="{{ $userDetail->work_type }}"
-                                autocomplete="off">
-                        </div>
-                    </div>
-                </div>
+             
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
@@ -192,13 +193,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 col-lg-12 col-sm-12 col-md-12">
+                <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
-                        <div class="col-2 pe-0">
+                        <div class="col-5 pe-0">
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
-                        <div class="col-10 ps-12 pe-0">
+                        <div class="col-7 px-0">
                             <input class="input rounded h-25px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
@@ -300,8 +301,8 @@
                     </div>
                 </div> --}}
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row">
-                        <div class="col-5">
+                    <div class="row w-100">
+                        <div class="col-5 pe-0">
                             {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
@@ -343,7 +344,7 @@
                     </div>
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5 pe-0">
                             {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
                             <span class="text-danger pl-1"> *</span>
@@ -356,7 +357,7 @@
                     </div>
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5 pe-0">
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
                             <span class="text-danger pl-1"> *</span>
@@ -371,14 +372,14 @@
 
 
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5  pe-0">
                             {{ Form::label('report_id', __('Reports To'), ['class' => 'text-dark']) }}
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
                                 <select name="report_id" id="report_id"
-                                    class="form-control input h-30px rounded p-3">
+                                    class=" input h-25px rounded">
                                     <option value=""> {{ __('Select Report To') }} </option>
                                 </select>
                             </div>
@@ -387,14 +388,14 @@
                 </div>
 
                 <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5  pe-0">
                             {{ Form::label('alternate_report_to', __('Alternate Report To'), ['class' => 'text-dark']) }}
                         </div>
                         <div class="col-7 px-0">
                             <div class="form-icon-user">
                                 <select name="alternate_report_to" id="alternate_report_to"
-                                    class="form-control input h-35px rounded p-2">
+                                    class=" input h-25px rounded">
                                     <option value="">
                                         {{ __('Select Alternate Reports To') }} </option>
                                 </select>
@@ -513,7 +514,7 @@
 
 
                 <div class="col-md-6 mt-2">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5">
                             {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                         </div>
@@ -536,7 +537,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5 ">
                             {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark mt-3']) !!}
                         </div>
@@ -559,7 +560,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 mt-2">
-                    <div class="row">
+                    <div class="row w-100">
                         <div class="col-5">
                             {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}<span class="text-danger pl-1 "> *</span>
                         </div>
