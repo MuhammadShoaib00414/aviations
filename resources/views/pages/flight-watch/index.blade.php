@@ -607,27 +607,34 @@
             });
             $(document).on('change','#m_merge_flight_id_main',function(){
                 var merge_flight_id = $(this).val()??'';
-                var flight_id   =   $("#m_flight_id_main").val()??'';
-                var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
-
-                $.ajax({
-                    url: "{{route('flight-watch.mergeFlightMessages')}}",
-                    method: 'GET',
-                    data: {
-                        'merge_flight_id': merge_flight_id,
-                        'flight_id': flight_id,
-                        'flight_number_id': flight_number_id,
-                    },
-                    success: function(response) {
-                        $("#messagesTabsBody").empty();
-                        $("#messagesTabsBody").html(response);
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
-                        toastr.error("", errorMessage, "");
-                    }
-                });
+                mergeFlightMessages(merge_flight_id);
+                
             });
+
+            function mergeFlightMessages(merge_flight_id){
+                if(merge_flight_id != ""){
+                    var flight_id   =   $("#m_flight_id_main").val()??'';
+                    var flight_number_id   =   $("#m_flight_number_id_main").val()??'';
+
+                    $.ajax({
+                        url: "{{route('flight-watch.mergeFlightMessages')}}",
+                        method: 'GET',
+                        data: {
+                            'merge_flight_id': merge_flight_id,
+                            'flight_id': flight_id,
+                            'flight_number_id': flight_number_id,
+                        },
+                        success: function(response) {
+                            $("#messagesTabsBody").empty();
+                            $("#messagesTabsBody").html(response);
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed";
+                            toastr.error("", errorMessage, "");
+                        }
+                    });
+                }
+            }
             //Merge Flights End
 
             //Copy Message Begin 
@@ -941,6 +948,9 @@
                                         timepicker:false
                                     });
                                     initDateTimePicker();
+
+                                    var merge_flight_id = $("#m_merge_flight_id_main").val()??'';
+                                    mergeFlightMessages(merge_flight_id);
                                 } else {
                                     toastr.error("", "No flight found.", "");
                                 }

@@ -53,8 +53,8 @@
                                 $flight_info = "";
 
                                 if(!empty($merging_flight->flightNumber)){ 
-                                    $airport_detail = $merging_flight->flightNumber->departureAirport?->iata_code ?? null;
-                                    $airport_detail .= ' - ' . $merging_flight->flightNumber->arrivalAirport?->iata_code ?? null;
+                                    $airport_detail = $merging_flight->departureAirport?->iata_code ?? null;
+                                    $airport_detail .= ' - ' . $merging_flight->arrivalAirport?->iata_code ?? null;
                                     $flight_info = substr($merging_flight->flight_info, 2);
                                 }
                             @endphp

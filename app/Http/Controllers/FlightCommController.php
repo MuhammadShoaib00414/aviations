@@ -37,88 +37,218 @@ class FlightCommController extends Controller
         $today      =   $currentDate->format('l, d F Y');
 
         $data       =   array();
-        $flightSchedules    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao','flightDelays')
+        $currentDateTime = Carbon::now();
+
+        $query = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->withCount('messages')
             ->withCount(['chats' => function ($query)  {
                 $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                      ->where('chat_recipients.recipient_id', auth()->user()->id??0)
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
+                      ->where('chat_recipients.is_seen', 0);
+            }])
+            ->whereNotNull('airline_id')
+            ->whereNotNull('arrival_airport_id')
+            ->whereNotNull('departure_airport_id');
+
+        $query->where(function ($query) use ($h_airports) {
+            $query->where(function($q) use ($h_airports) {
+                $q->whereIn('departure_airport_id', $h_airports)
+                  ->whereNotNull('std');
+            })
+            ->orWhere(function($q) use ($h_airports) {
+                $q->whereIn('arrival_airport_id', $h_airports)
+                  ->whereNotNull('sta');
+            });
+        });
+
+        $query->where(function ($query) use ($startDate, $endDate) {
+            $query->where('scheduled_arrival_time', '>=', $startDate)
+                ->where('scheduled_departure_time', '<=', $endDate);
+        });
+
+        $flightSchedules = $query->orderByRaw("
+                CASE
+                    WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+                    WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+                END ASC
+            ")->get();
+        
+        // $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+
+        foreach($flightSchedules as $item){
+            if (!in_array($item->arrival_airport_id,$h_airports) && (!empty($tab) && $tab == "arrival_flights")) {
+                    continue;
+                } 
+                
+                $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
+                if (in_array($item->departure_airport_id,$h_airports) && (!$scheduledDepartureTime->between($startDate, $endDate))) {
+                    continue;
+                }
+
+            $aircraft_aircraft_gate = "";
+            
+            if(!empty($item->aircraftType?->icao)) {
+                $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
+            }
+
+            if(!empty($item->aircraft?->name)) {
+                $aircraft_aircraft_gate .= ' | '.$item->aircraft?->name;
+            }
+
+            $flight_delays = "";
+            if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
+                if (count($item->flightDelays) > 1) {
+                    foreach ($item->flightDelays as $key => $delay) {
+                        if ($key == 0) {
+                            $flight_delays .= $delay->delay_type;
+                        }
+                        $flight_delays .= '/'.$delay->delay_code;
+                    }
+                } else {
+                    foreach ($item->flightDelays as $key => $delay) {
+                        $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
+                    }
+                }
+            }
+
+            $flight_delays = trim($flight_delays,' | ');
+            $data[]=[
+                'flight_id'=>  $item->id,
+                'flight_info'=>  $item->flight_info ?? '',
+                'aircraft_aircraft_gate' =>  $aircraft_aircraft_gate,
+                'airline_picture' =>  $item->airline->picture ?? '',
+                'departure_code' => $item->departureAirport->iata_code ?? '',
+                'arrival_code' => $item->arrivalAirport->iata_code ?? '',
+                'departure_airport_id' => $item->departure_airport_id,
+                'arrival_airport_id'  =>  $item->arrival_airport_id,
+                'flight_delays' =>  $flight_delays,
+                'chats_count'    =>  $item->chats_count,
+                'messages_count'    =>  $item->messages_count,
+                'atd' => formatTimestamps($item->atd),
+                'std' => formatTimestamps($item->std),
+                'etd' => formatTimestamps($item->etd),
+                'ptd' => formatTimestamps($item->ptd),
+                'ata' => formatTimestamps($item->ata),
+                'sta' => formatTimestamps($item->sta),
+                'pta' => formatTimestamps($item->pta),
+                'eta' => formatTimestamps($item->eta),
+            ];
+        }
+        $total_count =  count($flightSchedules);
+
+        return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count','h_airports'));
+    }
+
+    /*public function index(Request $request ){
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
+        $currentDate           = Carbon::now();
+        $startDate             = $currentDate->startOfDay();
+        $endDate               = $currentDate->copy()->endOfDay();
+
+        $today      =   $currentDate->format('l, d F Y');
+
+        $data       =   array();
+        $currentDateTime = Carbon::now();
+
+        $flightSchedules = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao', 'flightDelays')
+            ->withCount('messages')
+            ->withCount(['chats' => function ($query) {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
                       ->where('chat_recipients.is_seen', 0);
             }])
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
-                    ->where('scheduled_departure_time', '<=', $endDate);
+                      ->where('scheduled_departure_time', '<=', $endDate);
             })
             ->where(function ($query) use ($h_airports) {
-                    $query->whereIn('departure_airport_id', $h_airports)
-                          ->orWhereIn('arrival_airport_id', $h_airports);
-                })
-            ->whereNotNULL('airline_id')
-            ->orderBy('id','DESC')
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->whereNotNull('airline_id')
+            ->orderByRaw("
+                CASE
+                    WHEN scheduled_arrival_time < ? THEN 1
+                    ELSE 0
+                END,
+                CASE
+                    WHEN scheduled_departure_time >= ? THEN 0
+                    ELSE 1
+                END,
+                scheduled_departure_time ASC
+            ", [$currentDateTime, $currentDateTime])
             ->get();
 
-            foreach($flightSchedules as $item){
+        foreach($flightSchedules as $item){
+            if (!in_array($item->arrival_airport_id,$h_airports)) {
+                continue;
+            }
+            $aircraft_aircraft_gate = "";
+            // $capacityString             = "";
 
-                $aircraft_aircraft_gate = "";
-                // $capacityString             = "";
+            // $capacityString             = ($item->capacity_c ? $item->capacity_c . ' ' : '')
+            //                         . ($item->capacity_j ? $item->capacity_j . ' ' : '')
+            //                         . ($item->capacity_w ? $item->capacity_w . ' ' : '')
+            //                         . ($item->capacity_s ? $item->capacity_s . ' ' : '')
+            //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
+            //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
+            //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
 
-                // $capacityString             = ($item->capacity_c ? $item->capacity_c . ' ' : '')
-                //                         . ($item->capacity_j ? $item->capacity_j . ' ' : '')
-                //                         . ($item->capacity_w ? $item->capacity_w . ' ' : '')
-                //                         . ($item->capacity_s ? $item->capacity_s . ' ' : '')
-                //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
-                //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
-                //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
+            if(!empty($item->aircraftType?->icao)) {
+                $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
+            }
 
-                if(!empty($item->aircraftType?->icao)) {
-                    $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
-                }
+            if(!empty($item->aircraft?->name)) {
+                $aircraft_aircraft_gate .= ' | '.$item->aircraft?->name;
+            }
+            // if(!empty($capacityString)) {
+            //     $aircraft_aircraft_gate .= " | {$capacityString}";
+            // }
 
-                if(!empty($item->aircraft?->name)) {
-                    $aircraft_aircraft_gate .= ' | '.$item->aircraft?->name;
-                }
-                // if(!empty($capacityString)) {
-                //     $aircraft_aircraft_gate .= " | {$capacityString}";
-                // }
-
-                $flight_delays = "";
-                if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
-                    if (count($item->flightDelays) > 1) {
-                        foreach ($item->flightDelays as $key => $delay) {
-                            if ($key == 0) {
-                                $flight_delays .= $delay->delay_type;
-                            }
-                            $flight_delays .= '/'.$delay->delay_code;
+            $flight_delays = "";
+            if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
+                if (count($item->flightDelays) > 1) {
+                    foreach ($item->flightDelays as $key => $delay) {
+                        if ($key == 0) {
+                            $flight_delays .= $delay->delay_type;
                         }
-                    } else {
-                        foreach ($item->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
-                        }
+                        $flight_delays .= '/'.$delay->delay_code;
+                    }
+                } else {
+                    foreach ($item->flightDelays as $key => $delay) {
+                        $flight_delays .= $delay->delay_type.$delay->delay_code.'/'.$delay->delay_date.' | ';
                     }
                 }
-
-                $flight_delays = trim($flight_delays,' | ');
-                $data[]=[
-                    'flight_id'=>  $item->id,
-                    'flight_info'=>  $item->flight_info ?? '',
-                    'aircraft_aircraft_gate' =>  $aircraft_aircraft_gate,
-                    'airline_picture' =>  $item->airline->picture ?? '',
-                    'departure_code' => $item->departureAirport->iata_code ?? '',
-                    'arrival_code' => $item->arrivalAirport->iata_code ?? '',
-                    'flight_delays' =>  $flight_delays,
-                    'chats_count'    =>  $item->chats_count,
-                    'atd' => formatTimestamps($item->atd),
-                    'std' => formatTimestamps($item->std),
-                    'etd' => formatTimestamps($item->etd),
-                    'ptd' => formatTimestamps($item->ptd),
-                    'ata' => formatTimestamps($item->ata),
-                    'sta' => formatTimestamps($item->sta),
-                    'pta' => formatTimestamps($item->pta),
-                    'eta' => formatTimestamps($item->eta),
-                ];
             }
-            $total_count =  count($flightSchedules);
 
-        return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count'));
-    }
+            $flight_delays = trim($flight_delays,' | ');
+            $data[]=[
+                'flight_id'=>  $item->id,
+                'flight_info'=>  $item->flight_info ?? '',
+                'aircraft_aircraft_gate' =>  $aircraft_aircraft_gate,
+                'airline_picture' =>  $item->airline->picture ?? '',
+                'departure_code' => $item->departureAirport->iata_code ?? '',
+                'arrival_code' => $item->arrivalAirport->iata_code ?? '',
+                'departure_airport_id' => $item->departure_airport_id,
+                'arrival_airport_id'  =>  $item->arrival_airport_id,
+                'flight_delays' =>  $flight_delays,
+                'chats_count'    =>  $item->chats_count,
+                'messages_count'    =>  $item->messages_count,
+                'atd' => formatTimestamps($item->atd),
+                'std' => formatTimestamps($item->std),
+                'etd' => formatTimestamps($item->etd),
+                'ptd' => formatTimestamps($item->ptd),
+                'ata' => formatTimestamps($item->ata),
+                'sta' => formatTimestamps($item->sta),
+                'pta' => formatTimestamps($item->pta),
+                'eta' => formatTimestamps($item->eta),
+            ];
+        }
+        $total_count =  count($flightSchedules);
+
+        return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count','h_airports'));
+    }*/
 
     public function flightCommsFilter(Request $request)
     {
@@ -131,40 +261,26 @@ class FlightCommController extends Controller
         $tab                    =   $request->tab??'';
         $flight_id              =   $request->flight_id??'';
 
-        $query    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
-            ->where(function ($query) use ($startDate, $endDate) {
-                $query->where('scheduled_arrival_time', '>=', $startDate)
-                    ->where('scheduled_departure_time', '<=', $endDate);
-            })
+        $query = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->withCount('messages')
             ->withCount(['chats' => function ($query)  {
                 $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                      ->where('chat_recipients.recipient_id', auth()->user()->id??0)
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
                       ->where('chat_recipients.is_seen', 0);
             }])
-            ->whereNotNULL('airline_id')
-            ->where(function ($query) use ($h_airports) {
-                $query->whereIn('departure_airport_id', $h_airports)
-                      ->orWhereIn('arrival_airport_id', $h_airports);
-            });
-
-        if (!empty($tab) && $tab == "arrival_flights") {
-            $query->whereNotNull('arrival_airport_id')
-            ->whereNotNull('ata');
-        } elseif (!empty($tab) && $tab == "departure_flights") {
-            $query->where('ata',NULL);
-        }
+            ->whereNotNull('airline_id')
+            ->whereNotNull('arrival_airport_id')
+            ->whereNotNull('departure_airport_id');
 
         if (request()->has('search')) {
             $searchValue = request('search');
             $query->where(function($q) use ($searchValue) {
                 $q->where('flight_info', 'like', "%" . $searchValue . "%")
                     ->orWhere('std', 'like', "%" . $searchValue . "%")
-                    // ->orWhere('ptd', 'like', "%" . $searchValue . "%")
                     ->orWhere('etd', 'like', "%" . $searchValue . "%")
                     ->orWhere('atd', 'like', "%" . $searchValue . "%")
                     ->orWhere('abn', 'like', "%" . $searchValue . "%")
                     ->orWhere('sta', 'like', "%" . $searchValue . "%")
-                    // ->orWhere('pta', 'like', "%" . $searchValue . "%")
                     ->orWhere('eta', 'like', "%" . $searchValue . "%")
                     ->orWhereHas('departureAirport', function($q) use ($searchValue) {
                         $q->where('iata_code', 'LIKE', "%$searchValue%");
@@ -181,22 +297,65 @@ class FlightCommController extends Controller
             });
         }
 
-        $flightSchedules    =   $query->orderBy('id','DESC')
-            ->get();
+        if (!empty($tab) && $tab == "arrival_flights") {
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+            });
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+            $flightSchedules = $query->orderBy('scheduled_arrival_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "departure_flights") {
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+            })
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_departure_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+            $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+        } else {
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
+            });
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+            $flightSchedules = $query->orderByRaw("
+                CASE
+                    WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+                    WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+                END ASC
+            ")->get();
+            // ;orderBy('scheduled_arrival_time','ASC')->orderBy('scheduled_departure_time','ASC')->get();
+        }
+
 
         foreach($flightSchedules as $item){
+                if (!in_array($item->arrival_airport_id,$h_airports) && (!empty($tab) && $tab == "arrival_flights")) {
+                    continue;
+                } 
+
+                $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
+                if (in_array($item->departure_airport_id,$h_airports) && (!$scheduledDepartureTime->between($startDate, $endDate))) {
+                    continue;
+                }
 
                 $aircraft_aircraft_gate = "";
-                // $capacityString             = "";
-
-                // $capacityString             = ($item->capacity_c ? $item->capacity_c . ' ' : '')
-                //                         . ($item->capacity_j ? $item->capacity_j . ' ' : '')
-                //                         . ($item->capacity_w ? $item->capacity_w . ' ' : '')
-                //                         . ($item->capacity_s ? $item->capacity_s . ' ' : '')
-                //                         . ($item->capacity_y ? $item->capacity_y . ' ' : '')
-                //                         . ($item->capacity_m ? $item->capacity_m . ' ' : '')
-                //                         . ($item->capacity_f ? $item->capacity_f . ' ' : '');
-
+                
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -204,9 +363,6 @@ class FlightCommController extends Controller
                 if(!empty($item->aircraft?->name)) {
                     $aircraft_aircraft_gate .= ' | '.$item->aircraft?->name;
                 }
-                // if(!empty($capacityString)) {
-                //     $aircraft_aircraft_gate .= " | {$capacityString}";
-                // }
 
                 $flight_delays = "";
                 if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
@@ -232,8 +388,11 @@ class FlightCommController extends Controller
                     'airline_picture' =>  $item->airline->picture ?? '',
                     'departure_code' => $item->departureAirport->iata_code ?? '',
                     'arrival_code' => $item->arrivalAirport->iata_code ?? '',
+                    'departure_airport_id' => $item->departure_airport_id,
+                    'arrival_airport_id'  =>  $item->arrival_airport_id,
                     'flight_delays' =>  $flight_delays,
                     'chats_count'    =>  $item->chats_count,
+                    'messages_count'    =>  $item->messages_count,
                     'atd' => formatTimestamps($item->atd),
                     'std' => formatTimestamps($item->std),
                     'etd' => formatTimestamps($item->etd),
@@ -245,9 +404,9 @@ class FlightCommController extends Controller
                 ];
             }
 
-        $total_count =  count($flightSchedules);
+        $total_count =  count($data);
 
-        return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count','flight_id'));
+        return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count','flight_id','h_airports'));
     }
 
     public function departure(Request $request ){
