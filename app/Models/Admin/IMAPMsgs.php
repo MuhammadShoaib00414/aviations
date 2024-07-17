@@ -10,7 +10,7 @@ class IMAPMsgs extends Model
     use HasFactory;
     protected $table = "imap_msgs";
     protected $fillable = [
-        'message_type', 'message_no', 'message', 'subject', 'source', 'attachment', 'received_datetime',
+        'merge_message_id','message_type', 'message_no', 'message', 'subject', 'source', 'attachment', 'received_datetime',
         'is_manual', 'created_at'
     ];
     const message_types = [

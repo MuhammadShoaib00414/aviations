@@ -1098,6 +1098,12 @@
                         @forelse($flight_messages->where('message_type','PRL') as $message)
                             <div class="popupYellowBody mt-2 prl-body p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1112,6 +1118,12 @@
                         @forelse($flight_messages->where('message_type','PNL') as $message)
                             <div class="popupYellowBody mt-2  p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1126,6 +1138,12 @@
                         @forelse($flight_messages->where('message_type','LDM') as $message)
                             <div class="popupYellowBody mt-2 ldm-body p-3 mb-2">
                                 {!! nl2br(utf8_decode($message['message'])) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1146,10 +1164,17 @@
                                     @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
                                         <div class="departureBody p-3 mb-2" style="position: relative;">
                                             {!! nl2br($mvt_message['message']) !!}
+                                            @if($mvt_message['merge_message'])
+                                                <hr>
+                                                Source: {{$mvt_message['merge_message']['source']}}<br>
+                                                Received: {{$mvt_message['merge_message']['received_datetime']}}<br>
+                                                Updated: {{_format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                            @endif
                                             <hr>
                                             Source: {{$mvt_message['source']}}<br>
                                             Received: {{$mvt_message['received_datetime']}}<br>
                                             Updated: {{_format_date($mvt_message['updated_at'], 'Y-m-d H:i:s')}}
+
                                         </div>
                                     @empty
                                     @endforelse
@@ -1163,10 +1188,17 @@
                                     @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1) as $mvt_message)
                                         <div class="arrivalBody p-3 mb-2" style="position: relative;">
                                             {!! nl2br($mvt_message['message']) !!}
+                                            @if($mvt_message['merge_message'])
+                                                <hr>
+                                                Source: {{$mvt_message['merge_message']['source']}}<br>
+                                                Received: {{$mvt_message['merge_message']['received_datetime']}}<br>
+                                                Updated: {{_format_date($mvt_message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                            @endif
                                             <hr>
                                             Source: {{$mvt_message['source']}}<br>
                                             Received: {{$mvt_message['received_datetime']}}<br>
                                             Updated: {{_format_date($mvt_message['updated_at'], 'Y-m-d H:i:s')}}
+                                            <hr>
                                         </div>
                                     @empty
                                     @endforelse
@@ -1179,6 +1211,12 @@
                         @forelse($flight_messages->where('message_type','LIR') as $message)
                             <div class="popupYellowBody mt-2 lir-body p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1193,6 +1231,12 @@
                         @forelse($flight_messages->where('message_type','LDS') as $message)
                             <div class="popupYellowBody mt-2 lds-body p-3 mb-2">
                                 <pre class="bg-transparent fs-8">{!!  $message['message'] !!}</pre>
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1207,6 +1251,12 @@
                         @forelse($flight_messages->where('message_type','NOTOC') as $message)
                             <div class="popupYellowBody mt-2 notoc-body p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1221,6 +1271,12 @@
                         @forelse($flight_messages->where('message_type','CPM') as $message)
                             <div class="popupYellowBody mt-2 cpm-body p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1235,6 +1291,12 @@
                         @forelse($flight_messages->whereIn('message_type',['PAL','CAL']) as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1249,6 +1311,12 @@
                         @forelse($flight_messages->where('message_type','PSM') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1263,6 +1331,12 @@
                         @forelse($flight_messages->where('message_type','PTM') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1277,6 +1351,12 @@
                         @forelse($flight_messages->where('message_type','UCM') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1291,6 +1371,12 @@
                         @forelse($flight_messages->where('message_type','TPM') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1305,6 +1391,12 @@
                         @forelse($flight_messages->where('message_type','CREW') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1319,6 +1411,12 @@
                         @forelse($flight_messages->where('message_type','OTHS') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1333,6 +1431,12 @@
                         @forelse($flight_messages->where('message_type','SOD') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>
@@ -1347,6 +1451,12 @@
                         @forelse($flight_messages->where('message_type','ACDM') as $message)
                             <div class="arrivalBody p-3 mb-2">
                                 {!! nl2br($message['message']) !!}
+                                @if($message['merge_message'])
+                                    <hr>
+                                    Source: {{$message['merge_message']['source']}}<br>
+                                    Received: {{$message['merge_message']['received_datetime']}}<br>
+                                    Updated: {{_format_date($message['merge_message']['updated_at'], 'Y-m-d H:i:s')}}
+                                @endif
                                 <hr>
                                 Source: {{$message['source']}}<br>
                                 Received: {{$message['received_datetime']}}<br>

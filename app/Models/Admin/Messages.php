@@ -10,6 +10,7 @@ class Messages extends Model
     use HasFactory;
 
     protected $fillable = [
+        'merge_message_id',
         'flight_id',
         'message_type',
         'message_id',
@@ -24,5 +25,10 @@ class Messages extends Model
     {
         return $this->belongsTo(Flight::class, 'flight_id')
             ->select(['id', 'flight_info']);
+    }
+
+    public function mergeMessage()
+    {
+        return $this->belongsTo(Messages::class, 'merge_message_id');
     }
 }
