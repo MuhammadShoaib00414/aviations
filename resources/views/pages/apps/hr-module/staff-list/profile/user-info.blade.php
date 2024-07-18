@@ -162,7 +162,7 @@
                         </div>
                     </div>
                 </div>
-             
+
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
@@ -308,8 +308,7 @@
                         </div>
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
-                                <select name="airports_id" id="airports_id"
-                                    class="input h-25px rounded">
+                                <select name="airports_id" id="airports_id" class="input h-25px rounded">
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
                                             {{ $airport->iata_code }}
@@ -356,19 +355,22 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
-                        <div class="col-5 pe-0">
+                        <div class="col-5">
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
                             <span class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-6 px-0">
-                            <div class="form-icon-user">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id', 'placeholder' => 'Select Department', 'id' => 'designation_id']) }}
+                            <div class="form-icon-user designation_div">
+                                {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
                             </div>
                         </div>
                     </div>
                 </div>
+
+
 
 
                 <div class="mt-4 col-lg-6 col-sm-6">
@@ -378,8 +380,7 @@
                         </div>
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
-                                <select name="report_id" id="report_id"
-                                    class=" input h-25px rounded">
+                                <select name="report_id" id="report_id" class="input h-25px rounded">
                                     <option value=""> {{ __('Select Report To') }} </option>
                                 </select>
                             </div>
@@ -395,7 +396,7 @@
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="alternate_report_to" id="alternate_report_to"
-                                    class=" input h-25px rounded">
+                                    class="input h-25px rounded">
                                     <option value="">
                                         {{ __('Select Alternate Reports To') }} </option>
                                 </select>
@@ -403,46 +404,6 @@
                         </div>
                     </div>
                 </div>
-                {{-- <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-                            {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}<span
-                                class="text-danger pl-1"> *</span>
-                        </div>
-                        <div class="col-6 px-0">
-                            <div class="form-icon-user">
-                                <select name="report_id" id="report_id" class="input rounded h-25px">
-                                    @foreach ($users as $user)
-                                        <option value="{{ $user->id }}">
-                                            {{ $user->name }} - {{ $user->designation->name ?? ' ' }} -
-                                            {{ $user->branch->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-                {{-- <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-                            {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
-                        </div>
-                        <div class="col-6 px-0">
-                            <div class="form-icon-user designation_div h-25px ">
-                                {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation']) }}
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
-                {{-- <div class="form-group col-md-6">
-                    {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'text-dark']) }}
-                    <div class="form-icon-user">
-
-                        {{ Form::number('unpaid_leave', $userDetail->unpaid_leave, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Unpaid Leave'), 'step' => '0.01']) }}
-
-                    </div>
-                </div> --}}
 
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
@@ -608,9 +569,6 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 
 <script>
-    $(document).on('change', 'select[name=branch_id]', function() {
-        // var branch_id = $(this).val();
-    });
     $(document).ready(function() {
         var d_id = $('.designation_id').val();
         getReportsto(d_id);

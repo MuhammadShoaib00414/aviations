@@ -190,7 +190,7 @@
                                 <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
                                 <td class="text-start">
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                        <a href="{{ url('department-organisation') }}">
+                                        <a href="{{ url('organisation-department/' . $department->id) }}">
                                             <button type="button" class="blueBtn rounded-start">Organisation</button>
                                         </a>
                                         <button type="button" class="editBtn" data-bs-toggle="modal"
