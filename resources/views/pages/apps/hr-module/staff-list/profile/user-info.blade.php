@@ -323,24 +323,18 @@
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            {{ Form::label('branch_id', __('Select Location'), ['class' => 'text-dark']) }}<span
+                            {{ Form::label('branch_id', __('Enter Location (City)'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
-                                {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
-
-                                {{-- <select name="branch_id" id="branch_id" class="input rounded h-25px">
-                                    @foreach ($branches as $branche)
-                                        <option value="{{ $branche->id }}"
-                                            {{ $userDetail->branche_id === $branche->id ? 'selected' : '' }}>
-                                            {{ $branche->name }}</option>
-                                    @endforeach
-
-                                </select> --}}
+                                <input  type="text"   class="input h-25px rounded" name="branch_id"
+                                value="" placeholder="Enter Location (city)"
+                                 autocomplete="off">
                             </div>
                         </div>
                     </div>
+                   
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
@@ -458,7 +452,7 @@
                         </div>
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
-                                <select name="company_id" id="company_id" class="input rounded h-25px select2"
+                                <select name="company_id" id="company_id" class="input rounded h-25px "
                                     required>
                                     @foreach ($companies as $company)
                                         <option value="{{ $company->id }}"
