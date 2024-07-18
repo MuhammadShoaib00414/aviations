@@ -76,9 +76,7 @@
                         <div class="col-12">
                             <div class="card-header card-body table-border-style">
                                 <div class="table-responsive table-container">
-                                    <div class="modal-footer pr-0 sticky-footer">
-                                        <button type="button" class="blueBtn submitButton submitButton-green w-175px" id="submitSelection">Submit Selection</button>
-                                    </div>
+                                 
                                     <table class="table tableStandard" id="pc-dt-simple1">
                                         <thead class="text-center">
                                             <tr class="sticky">
@@ -141,6 +139,9 @@
                                         </tbody>
                                     </table>
 
+                                </div>
+                                <div class=" d-flex justify-content-end w-100">
+                                    <button type="button" class="blueBtn submitButton" id="submitSelection">Submit</button>
                                 </div>
                             </div>
                         </div>

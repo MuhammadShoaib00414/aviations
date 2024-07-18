@@ -73,7 +73,7 @@
                             <label class="text-nowrap text-dark">{{ __('First Name') }}</label><span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="input-group">
                                 <input class="input rounded h-25px  @error('name') is-invalid @enderror"
                                     name="first_name" type="text" id="name"
@@ -93,7 +93,7 @@
                             <label class="text-nowrap text-dark">{{ __('Last Name') }}</label><span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="input-group">
                                 <input class="input rounded h-25px @error('name') is-invalid @enderror" name="last_name"
                                     type="text" id="name" placeholder="{{ __('Enter Your Last Name') }}"
@@ -112,7 +112,7 @@
                             <label class="text-nowrap text-dark">{{ __('Full Name') }}</label><span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="input-group">
                                 <input class="input rounded h-25px @error('name') is-invalid @enderror" name="name"
                                     type="text" id="name" value="{{ $userDetail->name }}" autocomplete="off">
@@ -129,7 +129,7 @@
                         <div class="col-5 pe-0">
                             <label class="text-nowrap text-dark" for="work_type">{{ __('Work Type') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input class="input rounded h-25px" name="work_type" type="text" id="work_type"
                                 placeholder="{{ __('Enter Work Type') }}" value="{{ $userDetail->work_type }}"
                                 autocomplete="off">
@@ -142,7 +142,7 @@
                             {{ Form::label('dob', __('Date Of Birth'), ['class' => 'text-nowrap text-dark']) }}
                             {{-- <span class="text-danger pl-1"> *</span> --}}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::text('dob', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
@@ -155,7 +155,7 @@
                             {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'text-nowrap text-dark']) }}
                             {{-- <span class="text-danger pl-1"> *</span> --}}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::text('company_doj', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                             </div>
@@ -168,7 +168,7 @@
                         <div class="col-5 pe-0">
                             <label class="text-nowrap text-dark" for="personal_mobile">{{ __('Phone') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input type="tel" id="phone" class="input rounded h-25px" maxlength="15"
                                 value="{{ $userDetail->phone }}"
                                 title="Please enter a valid phone number with country code"
@@ -183,7 +183,7 @@
                             <label class="text-nowrap text-dark"
                                 for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input type="tel" class="input rounded h-25px" name="personal_mobile"
                                 id="personal_mobile" value="{{ $userDetail->personal_mobile }}" autocomplete="off"
                                 maxlength="15" title="Please enter a valid phone number with country code"
@@ -199,7 +199,7 @@
                             <label class="text-nowrap text-dark"
                                 for="mobile_company">{{ __('Mobile (Company)') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input class="input rounded h-25px" type="text" id="mobile_company"
                                 value="{{ $userDetail->mobile_company }}" autocomplete="off" maxlength="15"
                                 inputmode="numeric" title="Please enter a valid phone number"
@@ -215,7 +215,7 @@
                             <label class=" text-dark"
                                 for="emergency_contact_name">{{ __('Emergency Contact Name') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input class="input rounded h-25px" name="emergency_contact_name" type="text"
                                 id="emergency_contact_name" value="{{ $userDetail->emergency_contact_name }}"
                                 autocomplete="off">
@@ -228,7 +228,7 @@
                             <label class=" text-dark"
                                 for="emergency_contact_number">{{ __('Emergency Contact Num') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input class="input rounded h-25px" type="text" id="emergency_contact_number"
                                 value="{{ $userDetail->emergency_contact_number }}" autocomplete="off"
                                 maxlength="15" inputmode="numeric" title="Please enter a valid phone number"
@@ -282,7 +282,7 @@
                             {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user ">
                                 <select name="airports_id[]" id="airports_id" class="input rounded h-60px select2"
                                     multiple="multiple">
@@ -306,7 +306,7 @@
                             {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="airports_id" id="airports_id"
                                     class="input h-25px rounded">
@@ -327,7 +327,7 @@
                             {{ Form::label('branch_id', __('Select Location'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::select('branch_id', $branches, null, ['class' => 'input rounded h-25px branch_id', 'placeholder' => 'Select Location', 'id' => 'branch_id']) }}
 
@@ -349,7 +349,7 @@
                             {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
                             <span class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::select('department_id', $departments, null, ['class' => 'input rounded h-25px department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
                             </div>
@@ -362,7 +362,7 @@
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
                             <span class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px designation_id', 'placeholder' => 'Select Department', 'id' => 'designation_id']) }}
                             </div>
@@ -376,7 +376,7 @@
                         <div class="col-5  pe-0">
                             {{ Form::label('report_id', __('Reports To'), ['class' => 'text-dark']) }}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="report_id" id="report_id"
                                     class=" input h-25px rounded">
@@ -392,7 +392,7 @@
                         <div class="col-5  pe-0">
                             {{ Form::label('alternate_report_to', __('Alternate Report To'), ['class' => 'text-dark']) }}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="alternate_report_to" id="alternate_report_to"
                                     class=" input h-25px rounded">
@@ -409,7 +409,7 @@
                             {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}<span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="report_id" id="report_id" class="input rounded h-25px">
                                     @foreach ($users as $user)
@@ -428,7 +428,7 @@
                         <div class="col-5 pe-0">
                             {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user designation_div h-25px ">
                                 {{ Form::select('designation_id', $designations, null, ['class' => 'input rounded h-25px ', 'id' => 'designation_id', 'placeholder' => 'Select Designation']) }}
                             </div>
@@ -449,7 +449,7 @@
                         <div class="col-5 pe-0">
                             {{ Form::label('annual_leave', __('Annual Leave'), ['class' => 'text-dark']) }}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 {{ Form::number('annual_leave', $userDetail->annual_leave, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Annual Leave'), 'step' => '0.01']) }}
                             </div>
@@ -481,7 +481,7 @@
                         <div class="col-5 pe-0">
                             <label class="text-nowrap text-dark" for="company">{{ __('Company') }}</label>
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <input class="input rounded h-25px" name="company" type="text" id="company"
                                 placeholder="{{ __('Enter Company') }}" value="{{ $userDetail->company }}"
                                 autocomplete="off">
@@ -495,7 +495,7 @@
                         <div class="col-5 pe-0">
                             {{ Form::label('company_id', __('Select Company'), ['class' => 'text-nowrap text-dark']) }}
                         </div>
-                        <div class="col-7 px-0">
+                        <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="company_id" id="company_id" class="input rounded h-25px select2"
                                     required>
@@ -518,7 +518,7 @@
                         <div class="col-5">
                             {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                         </div>
-                        <div class="d-flex col-7 px-0" style="gap:15px;">
+                        <div class="d-flex col-6 px-0" style="gap:15px;">
                             <div class="d-flex">
                                 {!! Form::radio('contractor', '1', $userDetail->contractor == 1, [
                                     'class' => ' ',
@@ -541,7 +541,7 @@
                         <div class="col-5 ">
                             {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark mt-3']) !!}
                         </div>
-                        <div class="d-flex col-7 px-0" style="gap:15px;">
+                        <div class="d-flex col-6 px-0" style="gap:15px;">
                             <div class="d-flex">
                                 {!! Form::radio('designated_approver', '1', $userDetail->designated_approver == 1, [
                                     'class' => '',
@@ -564,7 +564,7 @@
                         <div class="col-5">
                             {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}<span class="text-danger pl-1 "> *</span>
                         </div>
-                        <div class="d-flex col-7 px-0" style="gap:15px;">
+                        <div class="d-flex col-6 px-0" style="gap:15px;">
                             <div class="d-flex">
                                 <input type="radio" id="g_male" value="Male" name="gender" class=""
                                     {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
