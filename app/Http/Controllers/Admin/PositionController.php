@@ -16,10 +16,25 @@ class PositionController extends Controller
 
     public function index()
     {
+
         $positions = Position::with('department')->get();
         $departments = Department::all(); // Assuming you need to pass departments for the dropdown
         return view('pages.apps.Department.inner-position', compact('positions', 'departments'));
     }
+
+    public function SepratePositions(Request $request, $id)
+    {
+
+        // Retrieve positions that belong to the specified department
+        $positions = Position::with('department')->where('department_id', $id)->get();
+
+        // Retrieve all departments, assuming you need this for the dropdown
+        $departments = Department::all();
+
+        // Pass the filtered positions and departments to the view
+        return view('pages.apps.Department.inner-position', compact('positions', 'departments'));
+    }
+
 
     /**
      * Show the form for creating a new resource.

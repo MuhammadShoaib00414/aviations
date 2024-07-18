@@ -15,12 +15,13 @@ class OrganizationController extends Controller
     public function index()
     {
         $positions = Position::with('employees')->get()->groupBy('is_head');
+        $getpositions = Position::get();
         $departments = Department::all();
 
         $heads = $positions->get(1) ?? collect();
         $others = $positions->get(0) ?? collect();
 
-        return view('pages.apps.Department.inner-organisation', compact('heads', 'others', 'departments'));
+        return view('pages.apps.Department.inner-organisation', compact('heads', 'others', 'departments','getpositions'));
     }
 
 

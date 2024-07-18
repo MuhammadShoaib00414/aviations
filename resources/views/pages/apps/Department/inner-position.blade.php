@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Department
+    Department  Positions
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
@@ -8,8 +8,8 @@
 
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Department</a></li>
-                <li><a href="#">Position</a></li>
+                <li><a href="/departments" aria-current="page">Department</a></li>
+                <li><a href="/department-positions">Position</a></li>
             </ul>
         </div>
     </div>

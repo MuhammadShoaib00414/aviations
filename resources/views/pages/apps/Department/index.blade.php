@@ -201,9 +201,11 @@
                                                 data-department-id="{{ $department->id }}">Sub-Department</button>
                                         @endif
 
-                                        <a href="{{ url('department-positions') }}">
+                                        <a href="{{ url('positions-department/' . $department->id) }}">
                                             <button type="button" class="greenBtn">Positions</button>
                                         </a>
+
+
                                         <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
                                             data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
 

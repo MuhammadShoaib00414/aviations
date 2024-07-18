@@ -50,19 +50,19 @@
         }
     </style>
     <?php
-    
+
     // use Illuminate\Support\Facades\DB;
     // $profile = asset(Storage::url('uploads/avatar/'));
     // $airport = \App\Models\Airport::where('id', $userDetail->user->airport_id)->first();
     // if(!empty($userDetail->report_id))
     // {
     //     $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
-    
+
     //     $reported_to_airport = DB::table('airport_employee')
     //         ->where('employee_id', $report_user->id)
     //         ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
     //     $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
-    
+
     // }
     ?>
     <div class="row">
@@ -70,47 +70,35 @@
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card ">
-
+            <div class="card">
                 <div class="">
                     <div class="row">
                         <div class="col-12">
-
                             <div class="card-header card-body table-border-style">
-                                {{-- <h5></h5> --}}
                                 <div class="table-responsive table-container">
+                                    <div class="modal-footer pr-0 sticky-footer">
+                                        <button type="button" class="blueBtn submitButton submitButton-green w-175px" id="submitSelection">Submit Selection</button>
+                                    </div>
                                     <table class="table tableStandard" id="pc-dt-simple1">
                                         <thead class="text-center">
                                             <tr class="sticky">
-
                                                 <th class="px-4 py-1">No</th>
-                                                {{-- <th  class="px-4 py-1">logo</th> --}}
                                                 <th class="px-4 py-1">Name</th>
-                                                {{-- <th  class="px-4 py-1">Airport</th> --}}
-                                                {{-- <th  class="px-4 py-1">ICAO</th> --}}
-                                                {{-- <th  class="px-4 py-1">IATA</th> --}}
                                                 <th class="px-4 py-1 text-nowrap">Select All</th>
                                                 @foreach ($services as $service)
-                                                    <th class="text-danger px-4 py-1 text-nowrap">{{ $service->abbr }}
-                                                    </th>
+                                                    <th class="text-danger px-4 py-1 text-nowrap">{{ $service->abbr }}</th>
                                                 @endforeach
-
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @php
-                                                $i = 1;
-                                            @endphp
+                                            @php $i = 1; @endphp
                                             @forelse($airlineData as $row)
                                                 <tr>
-
                                                     <td class="text-center text-nowrap">{{ $i++ }}</td>
-
                                                     <td class="text-start text-nowrap d-none">
                                                         <?php
                                                         $image_path = $row->picture ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                                                         ?>
-
                                                         <div class="btn-group btn-group-sm my-2" role="group">
                                                             <a href="">
                                                                 <img src="{{ $image_path }}" alt="{{ $row->name }}"
@@ -118,43 +106,25 @@
                                                             </a>
                                                         </div>
                                                     </td>
-                                                    <td class="text-start text-nowrap">{{ $row->icao }} |
-                                                        {{ $row->iata }} | {{ $row->name }}</td>
-                                                    {{-- <td class="text-start text-nowrap">{{$userDetail->user && $userDetail->user->airport ? $userDetail->user->airport->name : ''}}</td> --}}
-                                                    {{-- <td class="text-start text-nowrap">{{$row->icao}}</td> --}}
-                                                    {{-- <td class="text-start text-nowrap">{{$row->iata}}</td> --}}
+                                                    <td class="text-start text-nowrap">{{ $row->icao }} | {{ $row->iata }} | {{ $row->name }}</td>
                                                     <td>
-                                                        <input type="checkbox" class="form-check-input row-checkbox"
-                                                            id="select-all-checkbox">
+                                                        <input type="checkbox" class="form-check-input row-checkbox" id="select-all-checkbox">
                                                     </td>
-                                                    <!-- Loop through services -->
                                                     @foreach ($services as $service)
                                                         <td>
                                                             @php
                                                                 $isChecked = '';
                                                                 $isCheckedDisable = '';
-                                                                // Check if the current service is assigned to the current row's airlineSlas
-// if(isset($userDetail->user->staffAirlineServices) && $userDetail->user->staffAirlineServices->count() > 0){
-
-$serviceAssigned = $row->airlineSlas->contains(
-    'service_id',
-    $service->id,
-);
-$serviceMarked = $userDetail->user->staffAirlineServices
-    ->where('service_id', $service->id)
-    ->where('airline_id', $row->id)
-    ->isNotEmpty();
-// Determine whether the checkbox should be checked or not
-$isCheckedDisable = $serviceAssigned ? true : false;
-$isChecked = $serviceMarked ? 'checked' : '';
-
-// Build checkbox with inline CSS
-// $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
-
+                                                                $serviceAssigned = $row->airlineSlas->contains('service_id', $service->id);
+                                                                $serviceMarked = $userDetail->user->staffAirlineServices
+                                                                    ->where('service_id', $service->id)
+                                                                    ->where('airline_id', $row->id)
+                                                                    ->isNotEmpty();
+                                                                $isCheckedDisable = $serviceAssigned ? true : false;
+                                                                $isChecked = $serviceMarked ? 'checked' : '';
                                                             @endphp
                                                             <div class="checkbox-container">
-                                                                <input
-                                                                    class="form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
+                                                                <input class="form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
                                                                     value=""
                                                                     data-airline-id="{{ $row->id }}"
                                                                     data-service-id="{{ $service->id }}"
@@ -171,31 +141,14 @@ $isChecked = $serviceMarked ? 'checked' : '';
                                         </tbody>
                                     </table>
 
-                                    {{-- <div class="modal-footer pr-0">
-                                            {{ Form::submit(__('Update Service'), ['class' => 'btn  btn-primary']) }}
-                                        </div> --}}
                                 </div>
-
-
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
-            <!-- Add more sections as needed -->
         </div>
-        {{-- <div class="col-xl-12">
-                    <div id="useradd-Readnsign">
-                        <div class="card">
-                            <div class="card-header">
-                                <h5 class="mb-0">{{ __('Personal Information') }}</h5>
-                                <small> {{ __('Details about your personal information') }}</small>
-                            </div>
-                            General Info
-                        </div>
-                    </div>
-                </div> --}}
+
     </div>
 
 </x-default-layout>
@@ -303,94 +256,22 @@ $isChecked = $serviceMarked ? 'checked' : '';
         getdepartment(branch_id);
     });
 
-    //     $(document).ready(function() {
-    //         $('.form-check-input').change(function() {
-    //             var isChecked = $(this).prop('checked');
-    //             var airlineId = $(this).data('airline-id');
-    //             var serviceId = $(this).data('service-id');
-    //             var airportId = $(this).data('airport-id');
-    //             var userId = $(this).data('user-id');
-
-    //             $.ajax({
-    //                 type: 'POST',
-    //                 url: '/store-staff-service',
-    //                 data: {
-    //                     isChecked: isChecked,
-    //                     airline_id: airlineId,
-    //                     service_id: serviceId,
-    //                     // airport_id: airportId,
-    //                     staff_id: userId,
-    //                     _token: '{{ csrf_token() }}'
-    //                 },
-    //                 success: function(response) {
-    //                     console.log(response);
-    //                     show_toastr('Success', response.message, 'success');
-    //                 },
-    //                 error: function(xhr, status, error) {
-    //                     var errors = JSON.parse(xhr.responseText).errors;
-    //                     var airportErrors = errors && errors.airport_id ? errors.airport_id : [];
-    //                     airportErrors.forEach(function(message) {
-    //                         show_toastr('Error', message, 'error');
-    //                     });
-    //                 }
-    //             });
-    //         });
-    //     });
-    //     $(document).ready(function() {
-    //     // Handle click event of Select All checkbox
-    //     $('.row-checkbox').click(function() {
-    //         // Check if the clicked checkbox is checked
-    //         var isChecked = $(this).prop('checked');
-    //         // Find all checkboxes in the same row and set their checked state
-    //         $(this).closest('tr').find(':checkbox').prop('checked', isChecked);
-    //     });
-    // });
     $(document).ready(function() {
-        // Handle individual checkbox change for single updates
-        $('.single-checkbox').change(function() {
-            var isChecked = $(this).prop('checked');
-            var airlineId = $(this).data('airline-id');
-            var serviceId = $(this).data('service-id');
-            // airportId (uncomment if needed)
-            var userId = $(this).data('user-id');
+    // Handle "Select All" checkbox for bulk updates
+    $('.row-checkbox').change(function() {
+        var isChecked = $(this).prop('checked');
+        var rowCheckboxes = $(this).closest('tr').find('.single-checkbox');
 
-            $.ajax({
-                type: 'POST',
-                url: '/store-staff-service',
-                data: {
-                    isChecked: isChecked,
-                    airline_id: airlineId,
-                    service_id: serviceId,
-                    // airport_id: airportId, // Uncomment if required
-                    staff_id: userId,
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    // show_toastr('Success', response.message, 'success');
-                    toastr.success(response.message);
-                },
-                error: function(xhr, status, error) {
-                    var errors = JSON.parse(xhr.responseText).errors;
-                    var airportErrors = errors && errors.airport_id ? errors.airport_id :
-                [];
-                    airportErrors.forEach(function(message) {
-                        // show_toastr('Error', message, 'error');
-                        toastr.error('Error', message, 'error');
-                    });
-                }
-            });
-        });
+        // Check all checkboxes in the same row
+        rowCheckboxes.prop('checked', isChecked);
+    });
 
-        // Handle "Select All" checkbox for bulk updates
-        $('.row-checkbox').change(function() {
-            var isChecked = $(this).prop('checked');
-            var rowCheckboxes = $(this).closest('tr').find('.single-checkbox');
+    // Handle Submit Button Click
+    $('#submitSelection').click(function() {
+        var requests = [];
 
-            // Check all checkboxes in the same row
-            rowCheckboxes.prop('checked', isChecked);
-            var requests = [];
-
-            rowCheckboxes.each(function() {
+        $('.single-checkbox').each(function() {
+            if ($(this).prop('checked') || !$(this).prop('checked')) {
                 var temp = {}; // Use an object instead of an array
                 temp['isChecked'] = $(this).prop('checked');
                 temp['airlineId'] = $(this).data('airline-id');
@@ -398,54 +279,54 @@ $isChecked = $serviceMarked ? 'checked' : '';
                 temp['userId'] = $(this).data('user-id');
 
                 requests.push(temp);
-            });
-
-            $.ajax({
-                type: 'POST',
-                url: '/hr/store-staff-all-services',
-                contentType: 'application/json',
-                data: JSON.stringify({
-                    allCheckboxes: requests,
-                    test: 'test',
-                    _token: '{{ csrf_token() }}'
-                }),
-                success: function(response) {
-                    // show_toastr('Success', response.message, 'success');
-                    toastr.success(response.success);
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = 'Error updating service.';
-                    try {
-                        var errors = JSON.parse(xhr.responseText).errors;
-                        if (errors) {
-                            errorMessage = errors.join(', ');
-                        }
-                    } catch (e) {}
-                    toastr.error(errorMessage);
-                    console.error('Error:', errorMessage);
-                }
-            });
+            }
         });
 
-        // Function to update "Select All" checkbox based on row checkboxes
-        function updateSelectAllCheckbox(row) {
-            var allCheckboxes = row.find('.single-checkbox');
-            var allChecked = true;
-
-            allCheckboxes.each(function() {
-                if (!$(this).prop('checked')) {
-                    allChecked = false;
-                    return false;
-                }
-            });
-
-            row.find('.row-checkbox').prop('checked', allChecked);
-        }
-
-        $('tbody tr').each(function() {
-            updateSelectAllCheckbox($(this));
+        $.ajax({
+            type: 'POST',
+            url: '/hr/store-staff-all-services',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                allCheckboxes: requests,
+                _token: '{{ csrf_token() }}'
+            }),
+            success: function(response) {
+                toastr.success(response.success);
+            },
+            error: function(xhr, status, error) {
+                var errorMessage = 'Error updating service.';
+                try {
+                    var errors = JSON.parse(xhr.responseText).errors;
+                    if (errors) {
+                        errorMessage = errors.join(', ');
+                    }
+                } catch (e) {}
+                toastr.error(errorMessage);
+                console.error('Error:', errorMessage);
+            }
         });
     });
+
+    // Function to update "Select All" checkbox based on row checkboxes
+    function updateSelectAllCheckbox(row) {
+        var allCheckboxes = row.find('.single-checkbox');
+        var allChecked = true;
+
+        allCheckboxes.each(function() {
+            if (!$(this).prop('checked')) {
+                allChecked = false;
+                return false;
+            }
+        });
+
+        row.find('.row-checkbox').prop('checked', allChecked);
+    }
+
+    $('tbody tr').each(function() {
+        updateSelectAllCheckbox($(this));
+    });
+});
+
 </script>
 <style>
     .dataTable-sorter::before,

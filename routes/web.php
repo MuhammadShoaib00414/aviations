@@ -364,6 +364,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         // positions
         Route::resource('department-positions', PositionController::class);
+        Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions']);
+
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
         // department-Organization
