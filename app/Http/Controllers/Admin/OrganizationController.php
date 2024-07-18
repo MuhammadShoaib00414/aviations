@@ -21,8 +21,9 @@ class OrganizationController extends Controller
 
         $heads = $positions->get(1) ?? collect();
         $others = $positions->get(0) ?? collect();
+        $id = 'all';
 
-        return view('pages.apps.Department.inner-organisation', compact('heads', 'others', 'departments'));
+        return view('pages.apps.Department.inner-organisation', compact('heads', 'others', 'departments','id'));
     }
 
     public function SeprateOrganisation(Request $request, $id = null)
