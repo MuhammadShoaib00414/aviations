@@ -169,17 +169,22 @@
                 </div>
             </div>
             <div class="col-sm-12 d-flex mt-4">
-                <label class="w-175px">Positions</label>
+                <label class="w-175px">Departments</label>
                 <div class="input-group w-75">
-                    <select name="department_id" class="input rounded">
+                    <select name="department_id" id="department-select" class="input rounded">
                         <option value="">Select</option>
-                        @foreach ($getpositions as $pos)
-                            <option value="{{ $pos->name }}"
-                                >{{ $pos->name }}
+                        <option value="all" @if($id === 'all') selected @endif>All</option>
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" 
+                                @if($department->id == $id) selected @endif>
+                                {{ $department->name }}
                             </option>
                         @endforeach
                     </select>
-                </div>
+                </div>&nbsp;&nbsp;
+                <a href="#" id="positions-link">
+                    <button type="button" class="greenBtn">Submit</button>
+                </a>
             </div>
         </div>
         <div class="col-lg-9 col-sm-12">
@@ -233,3 +238,26 @@
     </div>
 
 </x-default-layout>
+<script>
+   document.addEventListener('DOMContentLoaded', function() {
+        const departmentSelect = document.getElementById('department-select');
+        const positionsLink = document.getElementById('positions-link');
+
+        departmentSelect.addEventListener('change', function() {
+            const selectedDepartmentId = this.value;
+            if (selectedDepartmentId) {
+                positionsLink.href = `/organisation-department/${selectedDepartmentId}`;
+            } else {
+                positionsLink.href = '#';
+            }
+        });
+
+        // Set the positions link href initially based on the selected department
+        const selectedDepartmentId = departmentSelect.value;
+        if (selectedDepartmentId) {
+            positionsLink.href = `/organisation-department/${selectedDepartmentId}`;
+        } else {
+            positionsLink.href = '#';
+        }
+    });
+</script>

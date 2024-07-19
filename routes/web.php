@@ -370,6 +370,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // department-Organization
         Route::resource('department-organisation', OrganizationController::class);
+        Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
+
 
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
 

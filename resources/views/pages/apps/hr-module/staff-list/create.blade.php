@@ -629,7 +629,7 @@
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
                                                     <select name="company_id" id="company_id"
-                                                        class="input h-25px rounded select2">
+                                                        class="input h-25px rounded">
                                                         @foreach ($companies as $company)
                                                             <option value="{{ $company->id }}"> {{ $company->name }}
                                                             </option>

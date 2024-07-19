@@ -310,7 +310,7 @@ class UserController extends Controller
                     // 'email' => 'required|unique:users',
                     // 'password' => 'required',
                     'report_id' => 'required',
-                    'airports_id'=> 'required|array'
+                    'airports_id'=> 'required'
                 ]
             );
             if ($validator->fails()) {
@@ -335,6 +335,8 @@ class UserController extends Controller
                 'last_name' => $request->input('last_name'),
                 // 'name' =>  $name,
                 'dob' => $request->input('dob'),
+                'company_doj' => $request->input('company_doj'),
+
                 'id_card_expiry' => $request->input('id_card_expiry'),
                 'work_type' => $request->input('work_type'),
                 'phone' => $request->input('phone'),

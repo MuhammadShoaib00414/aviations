@@ -98,7 +98,7 @@
                                                                 <div class="action-btn bg-danger ms-2">
                                                                     {!! Form::open([
                                                                         'method' => 'DELETE',
-                                                                        'route' => ['leave.destroy', $leave->id],
+                                                                        // 'route' => ['leave.destroy', $leave->id],
                                                                         'id' => 'delete-form-' . $leave->id,
                                                                     ]) !!}
                                                                     <a href="#"

@@ -59,7 +59,8 @@
                     </td>
 
                     <td class="text-start text-nowrap">
-                        {{ !empty($employee->branch_id) ? $employee->branch_id : '' }}
+
+                        {{ $employee ? $employee->branch_id : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap">
                         @php
@@ -80,19 +81,31 @@
 
                     <td class="text-start text-nowrap">
                         @if ($employee->contractor && isset($employee->staffcompany))
-
+                        @php
+                             $company = DB::table('companies')->where('id',$employee->company_id)->first();
+                        @endphp
+                       
+                        {{ $company ? $company->name : 'N/A' }}
                         @else
-                            {{ $employee->company }}
+                           
+                            {{ $employee ? $employee->company : 'N/A' }}
                         @endif
                     </td>
+                  
                     <td class="text-start text-nowrap">
-
+                        @php
+                           $department = DB::table('departments')->where('id',$employee->depatment_id )->first();
+                         @endphp
+                       {{ $department ? $department->name : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap">
-                        Passenger Handling - Passenger Services Agent
+                        @php
+                           $positions = DB::table('positions')->where('id',$employee->designation_id )->first();
+                         @endphp
+                       {{ $positions ? $positions->name : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap px-5">
-                        #EMP000000{{ $employee->employee_id }}
+                        #EMP00{{ $employee->id }}
                     </td>
                     <td class="text-start text-nowrap">
                         {{ $employee->email }}
