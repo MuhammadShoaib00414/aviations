@@ -317,6 +317,25 @@ class FlightCommController extends Controller
                     ->where('scheduled_departure_time', '<=', $endDate);
             });
             $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "cancelled_flight") {
+            $query->where('status','Cancelled');
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
+            });
+            $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
         } else {
             $query->where(function ($query) use ($h_airports) {
                 $query->where(function($q) use ($h_airports) {

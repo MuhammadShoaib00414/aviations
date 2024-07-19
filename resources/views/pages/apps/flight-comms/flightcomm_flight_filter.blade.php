@@ -11,10 +11,117 @@
         <div class="timeline-items">
             @foreach ($data as $item)
             <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
+                @php
+                    $outbound = "";
+                    $outbound_html = "";
+                    $inbound = "";
+                    $inbound_html = "";
+
+                    if(in_array($item['departure_airport_id'],$h_airports)){
+                        $outbound = 1;
+                        $outbound_html .= '<div class="text-dark w-25px align-items">
+                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STD</div>
+                                </div>
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$item['std']['day_time'].'
+                                </div>';
+
+                        $obo_title = "";
+                        $obo_time = "";
+                        $obo_color = "darkBlueBtn";
+                        if(isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--'){
+                            $obo_title  =   "ATD";
+                            $obo_time   =   $item['atd']['day_time'];
+                            $stdC = \Carbon\Carbon::createFromTimeString($item['std']['time']);
+                            $atdC = \Carbon\Carbon::createFromTimeString($item['atd']['time']);
+                            $oboDiffInMinutes = $stdC->diffInMinutes($atdC);
+                            if($oboDiffInMinutes > 0){
+                                $obo_color = "deleteBtn";
+                            } else {
+                                $obo_color = "greenBtn";
+                            }
+                        } elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--') {
+                            $obo_title  =   "ETD";
+                            $obo_time   =   $item['etd']['day_time'];
+                            $obo_color = "editBtn";
+                        } else {
+                            $obo_title  =   "ETD";
+                            $obo_time   =   $item['std']['day_time'];
+                        }
+
+                        $outbound_html .= '<div class="text-dark w-25px align-items">
+                            <div class="badge badge-primary fs-9 blueBadge '.$obo_color.'">'.$obo_title.'</div>
+                        </div>
+                        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$obo_time.'</div>';
+
+                        $outbound_html .= '<div class="delaycode text-danger fw-semibold fs-7 ps-4">'.$item['flight_delays'].'</div>';
+
+                    } elseif(in_array($item['arrival_airport_id'],$h_airports)){
+                        $inbound        =   1;
+                        $delay          =   "";
+                        $delay_color    =   "";
+
+                        $inbound_html .= '<div class="text-dark w-25px align-items">
+                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STA</div>
+                                </div>
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$item['sta']['day_time'].'</div>';
+
+                        $ibo_title = "";
+                        $ibo_time = "";
+                        if(isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--') {
+                            $ibo_title  =   "ATA";
+                            $ibo_time   =   $item['ata']['day_time'];
+
+                            $staC = \Carbon\Carbon::createFromTimeString($item['sta']['time']);
+                            $ataC = \Carbon\Carbon::createFromTimeString($item['ata']['time']);
+                            // $delay = $staC->diff($ataC)->format('%H:%I');
+                            $delay = $staC->diffInMinutes($ataC);
+                            $delay = sprintf('%02d', abs($delay));
+                            if ($ataC->greaterThan($staC)) {
+                                $delay_color = "text-danger";
+                                $delay = 'DL'.$delay;
+
+                            } else {
+                                $delay_color = "text-success";
+                            }
+                        } elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--') {
+                            $ibo_title  =   "ETA";
+                            $ibo_time   =   $item['eta']['day_time'];
+
+                            $staC = \Carbon\Carbon::createFromTimeString($item['sta']['time']);
+                            $etaC = \Carbon\Carbon::createFromTimeString($item['eta']['time']);
+                            // $delay = $staC->diff($etaC)->format('%H:%I');
+                            $delay = $staC->diffInMinutes($etaC);
+                            $delay = sprintf('%02d', abs($delay));
+                            if ($etaC->greaterThan($staC)) {
+                                $delay_color = "text-danger";
+                                $delay = 'DL'.$delay;
+                            } else {
+                                $delay_color = "text-success";
+                            }
+                        } else {
+                            $ibo_title  =   "ETA";
+                            $ibo_time   =   $item['sta']['day_time'];
+                        }
+
+                        $inbound_html .= '<div class="text-dark w-25px align-items">
+                            <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">'.$ibo_title.'</div>
+                        </div>
+                        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$ibo_time.'</div>';
+                        
+                        if(!empty($delay)){
+                            $inbound_html .= '<div class="delaycode '.$delay_color.' fw-semibold fs-7 ps-4">'.$delay.'</div>';
+                        }
+                    }
+                @endphp
+
                 <div class="timeline-item ms-0 p-0 mt-1 {{($item['messages_count'] > 0)?"leftPanelItem":""}} {{ ($item['flight_id'] == $flight_id)?'leftPanelItemActive':''}} min-h-50px pb-1">
+
                     <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
-                        <img class="mh-25px mw-30px"
-                            src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
+                        @if($outbound)
+                            <img class="mh-25px mw-30px" src="{{asset('assets/images/icon/outbound.png')}}">
+                        @else
+                            <img class="mh-25px mw-30px" src="{{asset('assets/images/icon/inbound.jpg')}}">
+                        @endif
                     </div>
                     <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
                         <div class="m-0  d-flex">
@@ -32,79 +139,9 @@
                         </div>
 
                         <div class="one m-0 d-flex mt-1">
-                            @if(in_array($item['departure_airport_id'],$h_airports))
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STD</div>
-                                </div>
-                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                    {{ $item['std']['day_time'] }}
-                                </div>
-                                @php
-                                    $obo_title = "";
-                                    $obo_time = "";
-                                @endphp
-                                @if(isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
-                                    @php
-                                        $obo_title  =   "ATD";
-                                        $obo_time   =   $item['atd']['day_time'];
-                                    @endphp
-                                @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
-                                    @php
-                                        $obo_title  =   "ETD";
-                                        $obo_time   =   $item['etd']['day_time'];
-                                    @endphp
-                                @else
-                                    @php
-                                        $obo_title  =   "ETD";
-                                        $obo_time   =   $item['std']['day_time'];
-                                    @endphp
-                                @endif
-                                
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">{{$obo_title}}</div>
-                                </div>
-                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                    {{ $obo_time }}
-                                </div>
-                            @elseif(in_array($item['arrival_airport_id'],$h_airports))
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STA</div>
-                                </div>
-                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                    {{ $item['sta']['day_time'] }}
-                                </div>
-
-                                @php
-                                    $ibo_title = "";
-                                    $ibo_time = "";
-                                @endphp
-                                @if(isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
-                                    @php
-                                        $ibo_title  =   "ATA";
-                                        $ibo_time   =   $item['ata']['day_time'];
-                                    @endphp
-                                @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
-                                    @php
-                                        $ibo_title  =   "ETA";
-                                        $ibo_time   =   $item['eta']['day_time'];
-                                    @endphp
-                                @else
-                                    @php
-                                        $ibo_title  =   "ETA";
-                                        $ibo_time   =   $item['sta']['day_time'];
-                                    @endphp
-                                @endif
-
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">{{$ibo_title}}</div>
-                                </div>
-                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
-                                    {{ $ibo_time }}
-                                </div>
-                            @endif
-                            <div class="delaycode text-danger fw-semibold fs-7 ps-4">
-                                {{$item['flight_delays']}}
-                            </div>
+                            {!! $outbound_html !!}
+                            {!! $inbound_html !!}
+                            
                         </div>
                     </div>
                     <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
@@ -115,7 +152,7 @@
                     </div>
                 </div>
             </a>
-        @endforeach
+            @endforeach
             <h6 align="center" style="padding-top:10px">Total Flights :
                 {{ $total_count }}</h6>
         </div>
