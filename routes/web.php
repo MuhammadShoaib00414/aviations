@@ -111,14 +111,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::name('admin.')->group(function () {
         Route::resource('/admin/airports', AirportController::class);
-        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline'); 
-        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports'); 
-        Route::get('/admin/airport/add-form', [AirportController::class, 'addAirportForm'])->name('airport.addAirportForm'); 
-        Route::post('/admin/airport/store', [AirportController::class, 'saveAirport'])->name('airport.saveAirport'); 
-        Route::get('/admin/airport/edit-form/{id}', [AirportController::class, 'editAirportForm'])->name('airport.editAirportForm'); 
-        Route::post('/admin/airport/update', [AirportController::class, 'updateAirport'])->name('airport.updateAirport'); 
-        Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport'); 
-        Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport'); 
+        Route::get('/admin/airport/handling-airline', [AirportController::class, 'handling_airline'])->name('airport.handling_airline');
+        Route::get('/admin/airport/all-airports', [AirportController::class, 'all_airports'])->name('airport.all_airports');
+        Route::get('/admin/airport/add-form', [AirportController::class, 'addAirportForm'])->name('airport.addAirportForm');
+        Route::post('/admin/airport/store', [AirportController::class, 'saveAirport'])->name('airport.saveAirport');
+        Route::get('/admin/airport/edit-form/{id}', [AirportController::class, 'editAirportForm'])->name('airport.editAirportForm');
+        Route::post('/admin/airport/update', [AirportController::class, 'updateAirport'])->name('airport.updateAirport');
+        Route::post('/admin/airport/delete-airports', [AirportController::class, 'deleteAirport'])->name('airport.deleteAirport');
+        Route::post('/admin/airport/delete-multiple-airports', [AirportController::class, 'deleteMultipleAirport'])->name('airport.deleteMultipleAirport');
         Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
@@ -305,6 +305,7 @@ Route::view('/pal-parse', 'pages.custom.pal_parse');
 Route::view('/cal-parse', 'pages.custom.cal_parse');
 Route::view('/psm-parse', 'pages.custom.psm_parse');
 Route::view('/div-parse', 'pages.custom.div_parse');
+Route::view('/acdm-parse', 'pages.custom.acdm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');

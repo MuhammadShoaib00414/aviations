@@ -1,5 +1,6 @@
 <?php
 
+use App\libraries\ACDMMessageParser;
 use App\libraries\CALMessageParser;
 use App\libraries\DIVMessageParser;
 use App\libraries\LDMMessageParser;
@@ -518,6 +519,10 @@ if (!function_exists('decimalToTime')) {
                         $raw_msg    = $message->message ?? null;
                         $parsed_div = (new DIVMessageParser($raw_msg))->parse();
                         DIVHandler($parsed_div, $message, $raw_msg);
+                    }else if (trim($message->message_type) === 'ACDM') {
+                        $raw_msg    = $message->message ?? null;
+                        $parsed_div = (new ACDMMessageParser($raw_msg))->parse();
+                        ACDMHandler($parsed_div, $message, $raw_msg);
                     }else {
                         $raw_msg = $message->message;
                         $parsedMessage = (new MVTMessageParser($message->message))->parse();
@@ -2215,6 +2220,35 @@ if (!function_exists('decimalToTime')) {
                     return true;
                 }
             }
+            return true;
+        }
+    }
+
+    if (!function_exists('ACDMHandler'))
+    {
+        function ACDMHandler($parsedMessage, $message, $raw_msg): bool
+        {
+            if(!isset($parsedMessage['callsign']) || empty($parsedMessage['callsign']) || empty($parsedMessage['message_type'])) {
+                return true;
+            }
+
+            $callsign                           = $parsedMessage['callsign'] ?? [];
+            $flight_exist                       = Flight::where('call_sign', $callsign)->latest()->first();
+
+            $attribute_message_new  = [
+                'flight_id'         => $flight_exist->id,
+                'message_type'      => $parsedMessage['message_type'] ?? '',
+                'message_id'        => $message->id,
+                'message'           => $raw_msg,
+                'is_arrival'        => 0,
+                'subject'           => $message->subject ?? '',
+                'source'            => $message->source ?? '',
+                'received_datetime' => $message->received_datetime,
+                'created_at'        => Carbon::now()->toDateTimeString(),
+                'updated_at'        => Carbon::now()->toDateTimeString()
+            ];
+
+            Messages::create($attribute_message_new);
             return true;
         }
     }
@@ -5034,7 +5068,7 @@ if (!function_exists('decimalToTime')) {
                     foreach ($finalArray as $key => $flight) {
                         $existFs = FlightSequences::where('flight_id',$flight['id'])->first();
                         $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-                        
+
                         if (!empty($existFs)) {
                             $existFs->update([
                                 'paired_id'                     =>  $flight['paired_id']??null,
