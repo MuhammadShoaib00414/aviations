@@ -11,7 +11,7 @@
         <div class="timeline-items">
             @foreach ($data as $item)
             <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
-                <div class="timeline-item ms-0 p-0 mt-1 leftPanelItem {{ ($item['flight_id'] == $flight_id)?'leftPanelItemActive':''}} min-h-50px pb-1">
+                <div class="timeline-item ms-0 p-0 mt-1 {{($item['messages_count'] > 0)?"leftPanelItem":""}} {{ ($item['flight_id'] == $flight_id)?'leftPanelItemActive':''}} min-h-50px pb-1">
                     <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-50px">
                         <img class="mh-25px mw-30px"
                             src="https://dhs.avbis.aero/assets/img/icons/others/departure32.png">
@@ -22,75 +22,84 @@
                                 <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
                                     class="w-65px mh-30px">
                             </div>
-                            <div class="two fs-5 text-dark fw-bold ps-1 w-70px">
+                            <div class="two fs-7 text-dark fw-bold ps-1 w-65px">
                                 {{ $item['flight_info'] }}</div>
-                            <div class="two fs-5 text-dark fw-bold ps-1 w-100px">|
+                            <div class="two fs-7 text-dark fw-bold ps-1 w-85px">|
                                 {{ $item['departure_code'] }} -
                                 {{ $item['arrival_code'] }} </div>
-                            <div class="one fs-8  text-dark ps-1 pt-1">
+                            <div class="one fs-8  text-dark ps-1">
                                 {{ $item['aircraft_aircraft_gate'] }}</div>
                         </div>
 
                         <div class="one m-0 d-flex mt-1">
-                            @if (isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATD</div>
-                                </div>
-                                <div class="ps-4 text-dark fs-7 w-85px fw-semibold">
-                                    {{ $item['atd']['day_time'] }}
-                                </div>
-                            @elseif(isset($item['std']['day_time']) and !empty($item['std']['day_time']) and $item['std']['day_time'] != '--')
+                            @if(in_array($item['departure_airport_id'],$h_airports))
                                 <div class="text-dark w-25px align-items">
                                     <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STD</div>
                                 </div>
-                                <div class="ps-4 text-dark fs-7 w-85px fw-semibold">
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
                                     {{ $item['std']['day_time'] }}
                                 </div>
-                            @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
+                                @php
+                                    $obo_title = "";
+                                    $obo_time = "";
+                                @endphp
+                                @if(isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--')
+                                    @php
+                                        $obo_title  =   "ATD";
+                                        $obo_time   =   $item['atd']['day_time'];
+                                    @endphp
+                                @elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--')
+                                    @php
+                                        $obo_title  =   "ETD";
+                                        $obo_time   =   $item['etd']['day_time'];
+                                    @endphp
+                                @else
+                                    @php
+                                        $obo_title  =   "ETD";
+                                        $obo_time   =   $item['std']['day_time'];
+                                    @endphp
+                                @endif
+                                
                                 <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETD</div>
+                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">{{$obo_title}}</div>
                                 </div>
-                                <div class="ps-4 text-dark fs-7 w-85px fw-semibold">
-                                    {{ $item['etd']['day_time'] }}
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                    {{ $obo_time }}
                                 </div>
-                            @elseif(isset($item['ptd']['day_time']) and !empty($item['ptd']['day_time']) and $item['ptd']['day_time'] != '--')
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTD</div>
-                                </div>
-                                <div class="ps-4 text-dark fs-7 w-85px fw-semibold">
-                                    {{ $item['ptd']['day_time'] }}
-                                </div>
-                            @endif
-
-
-                            @if (isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ATA</div>
-                                </div>
-                                <div class="ps-4 text-dark fs-7 w-95px fw-semibold">
-                                    {{ $item['ata']['day_time'] }}
-                                </div>
-                            @elseif(isset($item['sta']['day_time']) and !empty($item['sta']['day_time']) and $item['sta']['day_time'] != '--')
+                            @elseif(in_array($item['arrival_airport_id'],$h_airports))
                                 <div class="text-dark w-25px align-items">
                                     <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">STA</div>
                                 </div>
-                                <div class="ps-4 text-dark fs-7 w-95px fw-semibold">
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
                                     {{ $item['sta']['day_time'] }}
                                 </div>
-                            @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">ETA</div>
-                                </div>
-                                <div class="ps-4 text-dark fs-7 w-95px fw-semibold">
-                                    {{ $item['eta']['day_time'] }}
-                                </div>
-                            @elseif(isset($item['pta']['day_time']) and !empty($item['pta']['day_time']) and $item['pta']['day_time'] != '--')
-                                <div class="text-dark w-25px align-items">
-                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">PTA</div>
-                                </div>
 
-                                <div class="ps-4 text-dark fs-7 w-100px fw-semibold">
-                                    {{ $item['pta']['time'] }}
+                                @php
+                                    $ibo_title = "";
+                                    $ibo_time = "";
+                                @endphp
+                                @if(isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--')
+                                    @php
+                                        $ibo_title  =   "ATA";
+                                        $ibo_time   =   $item['ata']['day_time'];
+                                    @endphp
+                                @elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--')
+                                    @php
+                                        $ibo_title  =   "ETA";
+                                        $ibo_time   =   $item['eta']['day_time'];
+                                    @endphp
+                                @else
+                                    @php
+                                        $ibo_title  =   "ETA";
+                                        $ibo_time   =   $item['sta']['day_time'];
+                                    @endphp
+                                @endif
+
+                                <div class="text-dark w-25px align-items">
+                                    <div class="badge badge-primary fs-9 blueBadge darkBlueBtn">{{$ibo_title}}</div>
+                                </div>
+                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">
+                                    {{ $ibo_time }}
                                 </div>
                             @endif
                             <div class="delaycode text-danger fw-semibold fs-7 ps-4">

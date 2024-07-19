@@ -721,7 +721,7 @@ class FlightWatchController extends Controller
                             ]);
 
                             $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-        $flight_messages    = Messages::where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
+        $flight_messages    = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
         $flight_messages    = collect($flight_messages->toArray());
         // $flight_delays      = FlightDelays::where('flight_id', '=', $flight_id)->get();
 
@@ -1244,7 +1244,94 @@ class FlightWatchController extends Controller
 
     public function mergeFlightSubmit(Request $request)
     {
-        
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $airline_id    =   $request->airline_id;
+            $datetime_main    =   $request->datetime_main;
+            $flight_id    =   $request->flight_id;
+            $merge_flight_id    =   $request->merge_flight_id;
+            $messages   =   $request->messages;
+            $received_datetimes   =   $request->received_datetimes;
+            $flight_cancel = $request->flight_cancel??"";
+            foreach ($messages as $m_key => $message) {
+
+                $message_body       = trim($message);
+                $message_id         = '000';
+                $message_subject    = 'copy message entry';
+                $message_source     = trim($request->get('user_email'));
+                $message_received   = $received_datetimes[$m_key];
+                if ($message_body) {
+                    $message_type = IMAPMsgs::getMsgType($message_body);
+                    if (empty($message_type)) {
+                        $message_type = Str::before($message_body, "\n");
+                    }
+                    $exist = Messages::where('flight_id',$request->flight_id)->where('received_datetime','>',$received_datetimes[$m_key])->first();
+
+                    $copy_msg = Messages::select('id','message_id')->where('id',$m_key)->first();
+
+                    $new_message    = IMAPMsgs::create([
+                        'message_type'      => trim($message_type),
+                        'message_no'        => $message_id,
+                        'message'           => $message_body,
+                        'source'            => $message_source,
+                        'subject'           => $message_subject,
+                        'attachment'        => "",
+                        'received_datetime' => $message_received,
+                        'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                        'merge_message_id'  =>  $copy_msg->message_id,
+                    ]);
+                    
+                    if (empty($exist)) {
+                        createFlightSchedule($new_message);
+                        $new_msg = Messages::where('message_id',$new_message->id)->first();
+                        if (!empty($new_msg)) {
+                            $new_msg->update([
+                                'merge_message_id' => $copy_msg->id,
+                            ]);
+                        }
+                    } else {
+                        $attribute_message  = [
+                            'flight_id'         => $flight_id,
+                            'message_type'      => $new_message->message_type,
+                            'message_id'        => $new_message->id,
+                            'message'           => $new_message->message,
+                            'is_arrival'        => 0,
+                            'subject'           => $new_message->subject ?? '',
+                            'source'            => $new_message->source ?? '',
+                            'received_datetime' => $new_message->received_datetime,
+                            'merge_message_id'  => $copy_msg->id,
+                            'created_at'        => Carbon::now()->toDateTimeString(),
+                            'updated_at'        => Carbon::now()->toDateTimeString()
+                        ];
+                        Messages::create($attribute_message);
+                    }
+
+                }
+            }
+            if (isset($flight_cancel) && !empty($flight_cancel)) {
+                $result = Flight::where('id',$merge_flight_id)->update([
+                    'status'                    =>  'Removed',
+                ]);
+                FlightSequences::where('flight_id',$merge_flight_id)->delete();
+                flightSequenceStore($datetime_main);
+            }
+            $reply = 1;
+            $msg = "Merge flight successfully.";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response([], true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
 
         
     }
