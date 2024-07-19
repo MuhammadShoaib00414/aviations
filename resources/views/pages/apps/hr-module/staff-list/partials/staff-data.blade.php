@@ -93,7 +93,7 @@
                     <td class="text-start text-nowrap">
                         @php
                             $department = DB::table('departments')
-                                ->where('id', $employee->depatment_id)
+                                ->where('id', $employee->department_id)
                                 ->first();
                         @endphp
                         {{ $department ? $department->name : 'N/A' }}
