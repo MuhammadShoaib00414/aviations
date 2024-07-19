@@ -65,22 +65,32 @@
 
                     <div class="d-flex flex-column">
                         <h2 class="mb-0 p-2"> <strong>{{ $userDetail->name }}</strong></h2>
-                        <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i> Customer
-                            Services Supervisor</h5>
+                        <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i>
+                            @php
+                                 $positions = DB::table('positions')->where('id',$userDetail->designation_id)->first();
+                            @endphp
+                            {{$positions->name ?? 'N/A'}}
+                           </h5>
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $userDetail->email }}</h5>
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-map-marker" aria-hidden="true"></i>
-                            @forelse ($allAirports as $row)
-                                @if (in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())))
-                                    <span class="badge text-muted">{{ $row->iata_code }}</span>
-                                @endif
-                            @empty
-                                <span class="badge text-muted">No Airports found</span>
-                            @endforelse
+                            @php
+                             $airports = DB::table('users')->where('id',$userDetail->user_id)->first();
 
+                            if ($airports) {
+                                $airport_name = DB::table('airports')->where('id', $airports->airport_id)->first();
+                                if ($airport_name) {
 
+                                    echo '<span class="badge text-muted">'.$airport_name->iata_code
+                                        .'</span>'; // Assuming 'iata_code' is the field you want to display
+                                } else {
+                                    echo '<span class="badge text-muted">No Airports found</span>';
+                                }
+                            } else {
+                                echo '<span class="badge text-muted">No Airports found</span>';
+                            }
+                        @endphp
                         </h5>
-
                     </div>
                 </div>
                 <div class="d-flex flex-wrap flex-stack">
@@ -114,22 +124,35 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
 
                     <div class="d-flex flex-column">
-                        <h4 class="mb-0 p-2">Reports To {{ $report_user->name ?? '' }}</h4>
-                        <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i>
-                            Customer
-                            Services Manager</h5>
+                        <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? '' }}</h4>
+                       
+                           <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i>
+                            @php
+                                 $positions = DB::table('positions')->where('id',$employeesReportingTo->designation_id)->first();
+                            @endphp
+                            {{$positions->name ?? 'N/A'}}
+                           </h5>
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
-                            {{ $report_user->email ?? '' }}</h5>
+                            {{ $employeesReportingTo->email ?? '' }}</h5>
 
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-map-marker" aria-hidden="true"></i>
-                            @if($reported_airport)
-                            @forelse ($reported_airport as $row)
-                                <span class="badge text-muted">{{ $row->iata_code }}</span>
+                            
+                            @php
+                            $airports = DB::table('users')->where('id',$employeesReportingTo->user_id)->first();
 
-                            @empty
-                                <span class="badge text-muted">No Airports found</span>
-                            @endforelse
-                            @endif
+                           if ($airports) {
+                               $airport_name = DB::table('airports')->where('id', $airports->airport_id)->first();
+                               if ($airport_name) {
+
+                                   echo '<span class="badge text-muted">'.$airport_name->iata_code
+                                       .'</span>'; // Assuming 'iata_code' is the field you want to display
+                               } else {
+                                   echo '<span class="badge text-muted">No Airports found</span>';
+                               }
+                           } else {
+                               echo '<span class="badge text-muted">No Airports found</span>';
+                           }
+                           @endphp
                         </h5>
                     </div>
 

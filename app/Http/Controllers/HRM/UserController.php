@@ -347,6 +347,7 @@ class UserController extends Controller
                 'contractor' => $request->input('contractor'),
                 'gender' => $request->input('gender'),
                 'report_id' => $request->input('report_id'),
+                'alternate_report_to' => $request->input('alternate_report_to'),
                 'designated_approver' => $request->input('designated_approver'),
                 'emergency_contact_name' => $request->input('emergency_contact_name'),
                 'emergency_contact_number' => $request->input('emergency_contact_number'),
@@ -361,15 +362,15 @@ class UserController extends Controller
 
 
              // Sync the selected airports with the employee
-            $employee->airports()->sync($selectedAirportIds);
+            // $employee->airports()->sync($selectedAirportIds);
 
             // Optionally, you might want to add validation or error handling here
             // If the update is successful, you can redirect the user back
 
             $user = User::find($employee->user_id);
-            // $user->update([
-            //     'airport_id' => $request->airports_id,
-            // ]);
+            $user->update([
+                'airport_id' => $request->airports_id,
+            ]);
             return redirect($previousUrl)->with('success', 'Profile successfully updated.');
         } elseif($employee && $request->user_profile == 'profile_detail') {
 

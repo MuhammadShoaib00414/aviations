@@ -68,6 +68,10 @@ class Employee extends Model
 
 
     ];
+    public function reportingPosition()
+    {
+        return $this->belongsTo(Position::class, 'report_id');
+    }
 
 
     public function documents()

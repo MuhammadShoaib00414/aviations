@@ -1503,14 +1503,16 @@
 
 
                 if (data.name_position) {
-                    $('#report_id').append('<option value="' + data.id + '" selected>' + data.name_position + '</option>');
-                }else{
-                    $('#report_id').append('<option  value=""  selected>' +  'N/A' + '</option>');
+                    $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data
+                        .name_position + '</option>');
+                } else {
+                    $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
                 }
                 if (data.alternate_name_position) {
-                    $('#alternate_report_to').append('<option value="' + data.id + '" selected>' + data.alternate_name_position + '</option>');
-                }else{
-                    $('#alternate_report_to').append('<option  value="" selected>' +  'N/A' + '</option>');
+                    $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId + '" selected>' + data
+                        .alternate_name_position + '</option>');
+                } else {
+                    $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
                 }
             },
             error: function(xhr, status, error) {

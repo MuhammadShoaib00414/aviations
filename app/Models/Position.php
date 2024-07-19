@@ -22,5 +22,14 @@ class Position extends Model
     {
         return $this->hasMany(Employee::class, 'designation_id');
     }
+    public function reportsToPosition()
+    {
+        return $this->belongsTo(Position::class, 'report_to', 'name');
+    }
+
+    public function alternateReportsToPosition()
+    {
+        return $this->belongsTo(Position::class, 'alternate_report_to', 'name');
+    }
 
 }

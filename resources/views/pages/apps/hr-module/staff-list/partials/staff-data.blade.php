@@ -1,6 +1,6 @@
-
 <div class="data-table table-responsive  ">
-    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"  id="kt_table_handling_airports">
+    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+        id="kt_table_handling_airports">
         {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
         <thead class="text-center">
             <tr>
@@ -36,24 +36,21 @@
 
                     <td><span class="theme-avtar">
                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                                class="text-white rounded-start ps-2 pe-1"
-                                data-bs-original-title="{{ __('Edit') }}">
+                                class="text-white rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
                                 <img id="blah" width="35"
-                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/'.$employee->user->avatar)  : $profile . 'avatar.png' }}" />
+                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : $profile . 'avatar.png' }}" />
                         </span>
                         </a>
                     </td>
                     <td class="text-start text-nowrap">
                         <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                            class="text-black rounded-start ps-2 pe-1"
-                            data-bs-original-title="{{ __('Edit') }}">
+                            class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
                             {{ $employee->first_name }}
                         </a>
                     </td>
                     <td class="text-start text-nowrap">
                         <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                            class="text-black rounded-start ps-2 pe-1"
-                            data-bs-original-title="{{ __('Edit') }}">
+                            class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
                             {{ $employee->last_name }}
                         </a>
                     </td>
@@ -63,46 +60,51 @@
                         {{ $employee ? $employee->branch_id : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap">
+
                         @php
-                            $airport_id = DB::table('airport_employee')->where('employee_id', $employee->id)->first();
-                            if ($airport_id) {
-                                $airport_name = DB::table('airports')->where('id', $airport_id->id)->first();
-                                if ($airport_name) {
-                                    echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
-                                } else {
-                                    echo 'N/A';
-                                }
+                            $airport_name = DB::table('airports')
+                                ->where('id', $employee->user->airport_id)
+                                ->first();
+
+                            if ($airport_name) {
+                                echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
                             } else {
                                 echo 'N/A';
                             }
+
                         @endphp
                     </td>
 
 
                     <td class="text-start text-nowrap">
                         @if ($employee->contractor && isset($employee->staffcompany))
-                        @php
-                             $company = DB::table('companies')->where('id',$employee->company_id)->first();
-                        @endphp
-                       
-                        {{ $company ? $company->name : 'N/A' }}
+                            @php
+                                $company = DB::table('companies')
+                                    ->where('id', $employee->company_id)
+                                    ->first();
+                            @endphp
+
+                            {{ $company ? $company->name : 'N/A' }}
                         @else
-                           
                             {{ $employee ? $employee->company : 'N/A' }}
                         @endif
                     </td>
-                  
+
                     <td class="text-start text-nowrap">
                         @php
-                           $department = DB::table('departments')->where('id',$employee->depatment_id )->first();
-                         @endphp
-                       {{ $department ? $department->name : 'N/A' }}
+                            $department = DB::table('departments')
+                                ->where('id', $employee->depatment_id)
+                                ->first();
+                        @endphp
+                        {{ $department ? $department->name : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap">
                         @php
-                           $positions = DB::table('positions')->where('id',$employee->designation_id )->first();
-                         @endphp
-                       {{ $positions ? $positions->name : 'N/A' }}
+                            $positions = DB::table('positions')
+                                ->where('id', $employee->designation_id)
+                                ->first();
+                        @endphp
+                        {{ $positions ? $positions->name : 'N/A' }}
                     </td>
                     <td class="text-start text-nowrap px-5">
                         #EMP00{{ $employee->id }}
@@ -111,8 +113,7 @@
                         {{ $employee->email }}
                         <br>
                         <div>
-                            <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}"
-                                target="_blank"
+                            <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
                                 class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end ">Login as
                                 user</a>
 
@@ -124,12 +125,13 @@
                         {{ $employee->company_doj }}
                     </td>
                     <td>
+                        {{ $employee->user->min_hours ?? 0 }}
+                    </td>
+                    <td>
                         {{ $employee->user->max_hours ?? 0 }}
 
                     </td>
-                    <td>
-                        {{ $employee->user->min_hours ?? 0 }}
-                    </td>
+                   
                     <td>
                         {{ $employee->annual_leave ?? 0 }}
                     </td>
@@ -141,8 +143,7 @@
 
                             @if ($employee->user->is_active == 1 && $employee->user->is_disable == 1)
                                 <span>
-                                    <div class="btn-group btn-group-sx p-0" role="group"
-                                        aria-label="Basic example">
+                                    <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                                         @can('Edit Employee')
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
                                                 class="editBtn text-white rounded-start ps-2 pe-1"
@@ -168,9 +169,11 @@
                                                     'route' => ['hr.staff.destroy', $employee->id],
                                                     'id' => 'delete-form-' . $employee->id,
                                                 ]) !!}
-                                                <button type="button" class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
-                                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $employee->id }}"
-                                                    data-bs-original-title="Delete" aria-label="Delete">Delete</button>
+                                                <button type="button"
+                                                    class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
+                                                    data-form-id="{{ $employee->id }}" data-bs-original-title="Delete"
+                                                    aria-label="Delete">Delete</button>
                                                 {!! Form::close() !!}
                                             </div>
                                         @endcan
@@ -188,7 +191,8 @@
     </table>
 </div>
 <!-- Confirmation Modal -->
-<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+<div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -207,18 +211,18 @@
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('DOMContentLoaded', function() {
         const confirmDeleteModal = document.getElementById('confirmDeleteModal');
         const confirmDeleteButton = document.getElementById('confirmDeleteButton');
         let formId;
 
-        confirmDeleteModal.addEventListener('show.bs.modal', function (event) {
+        confirmDeleteModal.addEventListener('show.bs.modal', function(event) {
             const button = event.relatedTarget;
             formId = button.getAttribute('data-form-id');
         });
 
-        confirmDeleteButton.addEventListener('click', function () {
+        confirmDeleteButton.addEventListener('click', function() {
             document.getElementById('delete-form-' + formId).submit();
         });
     });
-    </script>
+</script>

@@ -178,7 +178,7 @@ class StaffController extends Controller
                     'email_verified_at' => $date,
                     'max_hours' => $request['max_hours'],
                     'min_hours' => $request['min_hours'],
-                    // 'airport_id' => $request['airports_id'],
+                    'airport_id' => $request['airports_id'],
                 ]
             );
             $user->save();
@@ -242,7 +242,7 @@ class StaffController extends Controller
 
             );
 
-            $employee->airports()->attach($request['airports_id']);
+            // $employee->airports()->attach($request['airports_id']);
             $daysOfWeek = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
             foreach ($daysOfWeek as $day) {
 
@@ -327,6 +327,8 @@ class StaffController extends Controller
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
             $assets =    Asset::where('employee_id', '=', $id)->get();
             $userDetail =  Employee::with('user', 'airports')->find($id);
+
+
             $designations     = Position::get()->pluck('name', 'id');
             // dd($designations);
             $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
@@ -347,7 +349,14 @@ class StaffController extends Controller
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
             $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
-            return view('pages.apps.hr-module.staff-list.edit', compact('employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $reportToPositionId =$userDetail->report_id;
+          
+        //   Fetch employees reporting to these positions
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+            ->where('id','!=',$id)
+            ->first();
+
+            return view('pages.apps.hr-module.staff-list.edit', compact('employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -814,8 +823,16 @@ class StaffController extends Controller
 
         $selectedPosition = Position::find($request->designation_id);
 
+        $reportToPosition = Position::where('name', $selectedPosition->report_to)->first();
+        $alternateReportToPosition = Position::where('name', $selectedPosition->alternate_report_to)->first();
+
+        $reportToPositionId = $selectedPosition ? $reportToPosition->id : null;
+        $alternateReportToPositionId = $alternateReportToPosition ? $alternateReportToPosition->id : null;
+
         $formattedEmployees = [
             'id' => $selectedPosition->id,
+            'reportToPositionId' => $reportToPositionId,
+            'alternateReportToPositionId' => $alternateReportToPositionId,
             'name_position' => $selectedPosition->report_to,
             'alternate_name_position' => $selectedPosition->alternate_report_to, // Initialize alternate name position as empty
         ];

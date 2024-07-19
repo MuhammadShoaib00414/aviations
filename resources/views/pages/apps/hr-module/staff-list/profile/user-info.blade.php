@@ -239,67 +239,6 @@
                     </div>
                 </div>
 
-
-                {{-- <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-
-                        </div>
-                        <label class="text-nowrap text-dark" for="phone">{{ __('Phone') }}</label>
-                        <input class="input rounded h-25px" name="phone" type="text" id="phone"
-                            placeholder="{{ __('Enter Phone') }}" value="{{ $userDetail->phone }}"
-                            autocomplete="off">
-                    </div>
-                </div>
-
-                <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-
-                        </div>
-                        <label class="text-nowrap text-dark"
-                            for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
-                        <input class="input rounded h-25px" name="personal_mobile" type="text" id="personal_mobile"
-                            placeholder="{{ __('Enter Personal Mobile') }}"
-                            value="{{ $userDetail->personal_mobile }}" autocomplete="off">
-                    </div>
-                </div>
-                <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-
-                        </div>
-                        <label class="text-nowrap text-dark"
-                            for="mobile_company">{{ __('Mobile (Company)') }}</label>
-                        <input class="input rounded h-25px" name="mobile_company" type="text" id="mobile_company"
-                            placeholder="{{ __('Enter Personal Mobile') }}"
-                            value="{{ $userDetail->mobile_company }}" autocomplete="off">
-                    </div>
-                </div> --}}
-                {{-- <div class="mt-4 col-lg-6 col-sm-6">
-                    <div class="row w-100">
-                        <div class="col-5 pe-0">
-                            {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
-                                class="text-danger pl-1"> *</span>
-                        </div>
-                        <div class="col-6 px-0">
-                            <div class="form-icon-user ">
-                                <select name="airports_id[]" id="airports_id" class="input rounded h-60px select2"
-                                    multiple="multiple">
-                                    @forelse ($allAirports as $row)
-                                        <option value="{{ $row->id }}"
-                                            {{ in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())) ? 'selected' : '' }}>
-                                            {{ $row->iata_code }}</option>
-                                    @empty
-                                        <option value="">No Airports found</option>
-                                    @endforelse
-                                </select>
-
-
-                            </div>
-                        </div>
-                    </div>
-                </div> --}}
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
@@ -309,11 +248,13 @@
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <select name="airports_id" id="airports_id" class="input h-25px rounded">
-                                    @foreach ($airports as $airport)
-                                        <option value="{{ $airport->id }}">
-                                            {{ $airport->iata_code }}
-                                        </option>
-                                    @endforeach
+                                    @forelse ($allAirports as $row)
+                                        <option value="{{ $row->id }}"
+                                            {{ in_array($row->id, old('airports_id', $userDetail->airports->pluck('id')->toArray())) ? 'selected' : '' }}>
+                                            {{ $row->iata_code }}</option>
+                                    @empty
+                                        <option value="">No Airports found</option>
+                                    @endforelse
                                 </select>
                             </div>
                         </div>
@@ -329,12 +270,12 @@
                         <div class="col-6 px-0">
                             <div class="form-icon-user">
                                 <input  type="text"   class="input h-25px rounded" name="branch_id"
-                                value="" placeholder="Enter Location (city)"
+                                value="{{ $userDetail->branch_id }}" placeholder="Enter Location (city)"
                                  autocomplete="off">
                             </div>
                         </div>
                     </div>
-                   
+
                 </div>
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
@@ -593,13 +534,13 @@
 
 
                 if (data.name_position) {
-                    $('#report_id').append('<option value="' + data.id + '" selected>' + data
+                    $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data
                         .name_position + '</option>');
                 } else {
                     $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
                 }
                 if (data.alternate_name_position) {
-                    $('#alternate_report_to').append('<option value="' + data.id + '" selected>' + data
+                    $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId + '" selected>' + data
                         .alternate_name_position + '</option>');
                 } else {
                     $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
