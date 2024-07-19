@@ -114,7 +114,7 @@
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
 
                     <div class="d-flex flex-column">
-                        <h3 class="mb-0 p-2">Reports To {{ $report_user->name ?? '' }}</h3>
+                        <h4 class="mb-0 p-2">Reports To {{ $report_user->name ?? '' }}</h4>
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-user"></i>
                             Customer
                             Services Manager</h5>

@@ -315,8 +315,8 @@
                                             </div>
                                             <div class="col-5 px-0">
                                                 {!! Form::textarea('address', old('address'), [
-                                                    'class' => 'input h-25px rounded',
-                                                    'rows' => 3,
+                                                    'class' => 'input rounded',
+                                                    'rows' => 1,
                                                     'placeholder' => 'Enter employee address',
                                                 ]) !!}
                                             </div>
