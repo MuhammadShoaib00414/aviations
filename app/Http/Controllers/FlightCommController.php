@@ -50,19 +50,28 @@ class FlightCommController extends Controller
             ->whereNotNull('arrival_airport_id')
             ->whereNotNull('departure_airport_id');
 
-        $query->where(function ($query) use ($h_airports) {
-            $query->where(function($q) use ($h_airports) {
-                $q->whereIn('departure_airport_id', $h_airports)
-                  ->whereNotNull('std');
-            })
-            ->orWhere(function($q) use ($h_airports) {
-                $q->whereIn('arrival_airport_id', $h_airports)
-                  ->whereNotNull('sta');
-            });
-        });
+        // $query->where(function ($query) use ($h_airports) {
+        //     $query->where(function($q) use ($h_airports) {
+        //         $q->whereIn('departure_airport_id', $h_airports)
+        //           ->whereNotNull('std');
+        //     })
+        //     ->orWhere(function($q) use ($h_airports) {
+        //         $q->whereIn('arrival_airport_id', $h_airports)
+        //           ->whereNotNull('sta');
+        //     });
+        // });
 
-        $query->where(function ($query) use ($startDate, $endDate) {
-            $query->where('scheduled_arrival_time', '>=', $startDate)
+        // $query->where(function ($query) use ($startDate, $endDate) {
+        //     $query->where('scheduled_arrival_time', '>=', $startDate)
+        //         ->where('scheduled_departure_time', '<=', $endDate);
+        // });
+
+        $query->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->whereNotNull('std');
+        })
+        ->where(function ($query) use ($startDate, $endDate) {
+            $query->where('scheduled_departure_time', '>=', $startDate)
                 ->where('scheduled_departure_time', '<=', $endDate);
         });
 
@@ -315,6 +324,25 @@ class FlightCommController extends Controller
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_departure_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
+            });
+            $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "cancelled_flight") {
+            $query->where('status','Cancelled');
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
             });
             $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
         } else {
