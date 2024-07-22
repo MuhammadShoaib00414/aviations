@@ -53,10 +53,8 @@
         @endif
     @endforeach
     @foreach(getVendors('js') as $path)
-        @if($path != 'assets/plugins/custom/datatables/datatables.bundle.js')
-            {!! sprintf('<script src="%s"></script>', asset($path)) !!}
-        @endif
-    @endforeach
+    {!! sprintf('<script src="%s"></script>', asset($path)) !!}
+@endforeach
     @foreach(getCustomJs() as $path)
         @if($path != 'assets/js/custom/utilities/modals/users-search.js' && $path != 'assets/js/custom/utilities/modals/create-app.js')
             {!! sprintf('<script src="%s"></script>', asset($path)) !!}

@@ -8,7 +8,7 @@
     <script src="assets/plugins/global/plugins.bundle.js"></script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
 
     <style>
         .flightCommsLowerTab {
@@ -309,7 +309,7 @@
         #trc input::placeholder {
             color: black
         }
-        .timeline-item.leftPanelItem.min-h-45px.pb-1:hover {
+        .timeline-item.min-h-45px.pb-1:hover {
             background: #ecebf3 !important;
         }
         .leftPanelItem:active {
@@ -462,6 +462,13 @@
             border-radius: 0.2rem;
         }
 
+        .yellowBtn {
+            background:rgb(240, 160, 11)!important;
+            color: var(--bs-primary-inverse) !important;
+            padding: 2px 4px 2px 4px !important;
+            border-radius: 0.2rem;
+        }
+
         .inline-flex {
             display: inline-flex!important;
             align-items: center!important;
@@ -522,6 +529,17 @@
             width:70%!important;
           }
         }
+
+        table, td {
+            border: none!important;
+            border-right: none!important;
+        }
+        table#flights-container thead {
+            display: none !important;
+        }
+        .mh-21px {
+            max-height:21px!important;
+        }
     </style>
 
     @endpush
@@ -540,7 +558,7 @@
                                 </span>
 
                                 <input class="form-control py-0 px-1 h-35px  dateFilter" id="input_date"
-                                    name="go_to_date" value="{{date('d-M-Y')}}" style="margin:0px;text-align: center;width: 100px;" type="text">
+                                    name="go_to_date" value="{{!empty(\Request::get('date'))?\Request::get('date'):date('d-M-Y')}}" style="margin:0px;text-align: center;" type="text">
 
                                 <span class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
                                     <button id="btn_next_date" class="btn fw-bold p-0" type="button">
@@ -598,152 +616,8 @@
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
                                         <div class="timeline-items">
-                                            @foreach ($data as $item)
-                                            <a href="javascript:void(0);" onClick="hit_me({{ $item['flight_id'] }})" id="{{ $item['flight_id'] }}">
-                                                @php
-                                                    $outbound = "";
-                                                    $outbound_html = "";
-                                                    $inbound = "";
-                                                    $inbound_html = "";
-
-                                                    if(in_array($item['departure_airport_id'],$h_airports)){
-                                                        $outbound = 1;
-                                                        $outbound_html .= '<div class="text-dark w-28px align-items">
-                                                                    <div class="badge lightBlueBtn">STD</div>
-                                                                </div>
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$item['std']['day_time'].'
-                                                                </div>';
-
-                                                        $obo_title = "";
-                                                        $obo_time = "";
-                                                        $obo_color = "lightBlueBtn";
-                                                        if(isset($item['atd']['day_time']) and !empty($item['atd']['day_time']) and $item['atd']['day_time'] != '--'){
-                                                            $obo_title  =   "ATD";
-                                                            $obo_time   =   $item['atd']['day_time'];
-                                                            $stdC = \Carbon\Carbon::createFromTimeString($item['std']['time']);
-                                                            $atdC = \Carbon\Carbon::createFromTimeString($item['atd']['time']);
-                                                            $oboDiffInMinutes = $stdC->diffInMinutes($atdC);
-                                                            if($oboDiffInMinutes > 0){
-                                                                $obo_color = "redBtn";
-                                                            } else {
-                                                                $obo_color = "greenBtn";
-                                                            }
-                                                        } elseif(isset($item['etd']['day_time']) and !empty($item['etd']['day_time']) and $item['etd']['day_time'] != '--') {
-                                                            $obo_title  =   "ETD";
-                                                            $obo_time   =   $item['etd']['day_time'];
-                                                            $obo_color = "editBtn";
-                                                        } else {
-                                                            $obo_title  =   "ETD";
-                                                            $obo_time   =   $item['std']['day_time'];
-                                                        }
-
-                                                        $outbound_html .= '<div class="text-dark w-28px align-items">
-                                                            <div class="badge '.$obo_color.'">'.$obo_title.'</div>
-                                                        </div>
-                                                        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$obo_time.'</div>';
-
-                                                        $outbound_html .= '<div class="delaycode text-danger fw-semibold fs-7 ps-4" style="padding-left:0.5rem !important">'.$item['flight_delays'].'</div>';
-                                                    } elseif(in_array($item['arrival_airport_id'],$h_airports)){
-                                                        $inbound = 1;
-                                                        $delay          =   "";
-                                                        $delay_color    =   "";
-
-                                                        $inbound_html .= '<div class="text-dark w-28px align-items">
-                                                                    <div class="badge lightBlueBtn">STA</div>
-                                                                </div>
-                                                                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$item['sta']['day_time'].'</div>';
-
-                                                        $ibo_title = "";
-                                                        $ibo_time = "";
-                                                        if(isset($item['ata']['day_time']) and !empty($item['ata']['day_time']) and $item['ata']['day_time'] != '--') {
-                                                            $ibo_title  =   "ATA";
-                                                            $ibo_time   =   $item['ata']['day_time'];
-
-                                                            $staC = \Carbon\Carbon::createFromTimeString($item['sta']['time']);
-                                                            $ataC = \Carbon\Carbon::createFromTimeString($item['ata']['time']);
-                                                            $delay = $staC->diff($ataC)->format('%H:%I');
-                                                            // $delay = $staC->diffInMinutes($ataC);
-                                                            // $delay = $delay->format('%H:%I');
-                                                            if ($ataC->greaterThan($staC)) {
-                                                                $delay_color = "text-danger";
-                                                                $delay = 'LIB - '.$delay;
-
-                                                            } else {
-                                                                $delay = 'EIB - '.$delay;
-                                                                $delay_color = "text-success";
-                                                            }
-                                                        } elseif(isset($item['eta']['day_time']) and !empty($item['eta']['day_time']) and $item['eta']['day_time'] != '--') {
-                                                            $ibo_title  =   "ETA";
-                                                            $ibo_time   =   $item['eta']['day_time'];
-
-                                                            $staC = \Carbon\Carbon::createFromTimeString($item['sta']['time']);
-                                                            $etaC = \Carbon\Carbon::createFromTimeString($item['eta']['time']);
-                                                            $delay = $staC->diff($etaC)->format('%H:%I');
-                                                            // $delay = $staC->diffInMinutes($etaC);
-                                                            // $delay = sprintf('%02d', abs($delay));
-                                                            if ($etaC->greaterThan($staC)) {
-                                                                $delay_color = "text-danger";
-                                                                $delay = 'LIB - '.$delay;
-                                                            } else {
-                                                                $delay = 'EIB - '.$delay;
-                                                                $delay_color = "text-success";
-                                                            }
-                                                        } else {
-                                                            $ibo_title  =   "ETA";
-                                                            $ibo_time   =   $item['sta']['day_time'];
-                                                        }
-
-                                                        $inbound_html .= '<div class="text-dark w-28px align-items">
-                                                            <div class="badge lightBlueBtn">'.$ibo_title.'</div>
-                                                        </div>
-                                                        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$ibo_time.'</div>';
-
-                                                        if(!empty($delay)){
-                                                            $inbound_html .= '<div class="delaycode '.$delay_color.' fw-semibold fs-7" style="padding-left:0.5rem !important">'.$delay.'</div>';
-                                                        }
-                                                    }
-                                                @endphp
-
-                                                <div class="timeline-item  {{($item['messages_count'] > 0)?"leftPanelItem":""}} min-h-45px pb-1">
-
-                                                    <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
-                                                        @if($outbound)
-                                                            <img class="mh-25px mw-30px" src="{{asset('assets/images/icon/outbound.png')}}">
-                                                        @else
-                                                            <img class="mh-25px mw-30px" src="{{asset('assets/images/icon/inbound.png')}}">
-                                                        @endif
-                                                    </div>
-                                                    <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
-                                                        <div class="m-0  d-flex">
-                                                            <div class="w-70px">
-                                                                <img src="{{ asset('storage/airline_img/' . $item['airline_picture']) }}"
-                                                                    class="w-65px mh-30px">
-                                                            </div>
-                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">
-                                                                {{ $item['flight_info'] }}</div>
-                                                            <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">|
-                                                                {{ $item['departure_code'] }} -
-                                                                {{ $item['arrival_code'] }} </div>
-                                                            <div class="one fs-8  text-dark ps-1 inline-flex">
-                                                                {{ $item['aircraft_aircraft_gate'] }}</div>
-                                                        </div>
-
-                                                        <div class="m-0 d-flex">
-                                                            {!! $outbound_html !!}
-                                                            {!! $inbound_html !!}
-                                                        </div>
-                                                    </div>
-                                                    <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
-                                                        @if($item['chats_count'] > 0)
-                                                        <div class="badge badge-success  fs-9 rounded-4">
-                                                           {{$item['chats_count']}}</div>
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            </a>
-                                            @endforeach
-                                            <h6 align="center" style="padding-top:10px">Total Flights :
-                                                {{ $total_count }}</h6>
+                                            <table id="flights-container"></table>
+                                            <h6 align="center" style="padding-top:10px">Total Flights : <span id="total-flights"></span></h6>
                                         </div>
                                     </div>
                                 </div>
@@ -764,7 +638,58 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
-        $(document).ready(function() {
+           
+            function loadFlights(){
+                if ($.fn.DataTable.isDataTable('#flights-container')) {
+                    $('#flights-container').DataTable().destroy();
+                }
+                var date = $("#input_date").val();
+                if ($(".filterBtn").hasClass("bntActive")) {
+                    var tab = $(".filterBtn.bntActive").attr("id");
+                }
+                $.ajax({
+                    url: "{{ route('flight.comms.flightCommsData') }}",
+                    method: 'GET',
+                    data: {
+                        date: date,
+                        tab: tab,
+                    },
+                    success: function(data) {
+                        $('#total-flights').text(data.data.length);
+
+                        var dataTableRecords = $('#flights-container').DataTable({
+                            processing: true,
+                            data: data.data,
+                            columns: [
+                                { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                            ],
+                            paging: false,
+                            info: false,
+                            searching: true, // Enable searching
+                            order: []
+                        });
+
+                        // Search functionality
+                        $('#search_flight').on('keyup', function() {
+                            dataTableRecords.search($(this).val()).draw();
+                        });
+                    }
+                });
+            }
+            loadFlights(); 
+
+            function anyChange(flight_id = null){
+                let currentUrl = window.location.href;
+                let url = new URL(currentUrl);
+                var date = $("#input_date").val();
+                url.searchParams.set('date', date);
+                if(flight_id != null){
+                    url.searchParams.set('flight_id', flight_id);
+                }
+                window.history.replaceState(null, null, url);
+            }
+            anyChange();
+
             $('.dateFilter').datetimepicker({
                 format:'d-M-Y',
                 // value: new Date(),
@@ -786,7 +711,8 @@
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                listFlights();
+                anyChange();
+                loadFlights();
             });
 
             $('#btn_next_date').on('click', function() {
@@ -794,42 +720,54 @@
                 currentDate.setDate(currentDate.getDate() + 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                listFlights();
+                anyChange();
+                loadFlights();
             });
 
             $(document).on("click",'.dateSubmitButton',function(){
-                listFlights();
-            });
-
-            $('#search_flight').on('keyup', function() {
-                listFlights();
+                anyChange();
+                loadFlights();
             });
 
             $(document).on("click","#refresh",function(){
                 // var currentDate = new Date();
-                var currentDate = moment().utc();
-                $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
+                // var currentDate = moment().utc();
+                // $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
                 $('#search_flight').val("");
-                $("#departure_flights").addClass("bntActive");
-                listFlights();
+                // $("#departure_flights").addClass("bntActive");
+                anyChange();
+                loadFlights();
             });
 
             $(document).on("click",".filterBtn",function(){
+                var id = "";
                 if ($(".filterBtn").hasClass("bntActive")) {
+                    id = $(".bntActive").attr('id');
                     $(".filterBtn").removeClass("bntActive");
                 }
                 if ($(this).attr('id') == "today_flights") {
                     // var currentDate = new Date();
                     var currentDate = moment().utc();
                     $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
-                    $("#departure_flights").addClass("bntActive");
+                    $("#"+id).addClass("bntActive");
                 } else {
                     $(this).addClass("bntActive");
                 }
-                listFlights();
+                loadFlights();
             });
 
-        });
+        
+
+        function getQueryParam(param) {
+            let urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        let flightID = getQueryParam('flight_id');
+        if (flightID) {
+            hit_me(flightID);
+        }
+
 
         function formatDate(currentDate) {
             var year = currentDate.getFullYear();
@@ -843,7 +781,6 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-
 
         function listFlights(flight_id = ""){
             if ($(".filterBtn").hasClass("bntActive")) {
@@ -877,11 +814,11 @@
         }
 
         function hit_me(flight_id) {
-            if ($(".leftPanelItem").hasClass("leftPanelItemActive")) {
-                $(".leftPanelItem").removeClass("leftPanelItemActive");
+            if ($(".timeline-item").hasClass("leftPanelItemActive")) {
+                $(".timeline-item").removeClass("leftPanelItemActive");
             }
-
-            $("#"+flight_id).find('.leftPanelItem').addClass("leftPanelItemActive");
+            anyChange(flight_id);
+            $("#"+flight_id).find('.timeline-item').addClass("leftPanelItemActive ");
             $.ajax({
                 type: 'POST',
                 url: '/flight-comm/get-flight',
@@ -896,7 +833,7 @@
                     // setInterval(get_chat, 2000);
                     get_attach(flight_id);
                     get_chat(flight_id);
-                    listFlights(flight_id);
+                    // listFlights(flight_id);
                     // setTimeout(function() {
                     // }, 2000);
                 },
@@ -906,138 +843,6 @@
             });
         }
 
-        function departure_flight() {
-            jQuery('#checking').html('');
-            $.ajax({
-                type: 'GET',
-                url: '/flight-comms/departure',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    jQuery('#checking').html(response);
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });
-        }
-
-        function arrival_flight() {
-            jQuery('#checking').html('');
-            $.ajax({
-                type: 'GET',
-                url: '/flight-comms/arrival',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    jQuery('#checking').html(response);
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });
-        }
-
-        function all_flight() {
-            jQuery('#checking').html('');
-            $.ajax({
-                type: 'GET',
-                url: '/flight-comms/all',
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    jQuery('#checking').html(response);
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });
-        }
-
-        function search_flight() {
-            jQuery('#checking').html('');
-            var date = document.getElementById('input_date').value;
-            $.ajax({
-                type: 'GET',
-                url: '/flight-comms/search_flight',
-                data: {
-                    date: date
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    jQuery('#checking').html(response);
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });
-        }
-
-
-
-
-        // function check_in_save(){
-        //     var flight_id = document.getElementById('flight_id').value;
-        //     var gate = document.getElementById('gate').value;
-        //     var pos = document.getElementById('pos').value;
-        //     var ckin_desk_no = document.getElementById('ckin_desk_no').value;
-        //     var ckin_secured = document.getElementById('ckin_secured').value;
-        //     var ckin_desk_used = document.getElementById('ckin_desk_used').value;
-        //     var secured_gate = document.getElementById('secured_gate').value;
-        //     var ckin_opened = document.getElementById('ckin_opened').value;
-        //     var ckin_closed = document.getElementById('ckin_closed').value;
-        //     var bdg_gate_opened = document.getElementById('bdg_gate_opened').value;
-        //     var bdg_gate_started = document.getElementById('bdg_gate_started').value;
-        //     var bdg_gate_completed = document.getElementById('bdg_gate_completed').value;
-        //     var ckin_staff = document.getElementById('ckin_staff').value;
-        //     var spvr = document.getElementById('spvr').value;
-        //     var flight_special = document.getElementById('flight_special').value;
-        //     var flight_booking_status = document.getElementById('flight_booking_status').value;
-        //     var flight_schedule_info = document.getElementById('flight_schedule_info').value;
-        //     var flight_docs_check = document.getElementById('flight_docs_check').value;
-        //     var flight_ramp = document.getElementById('flight_ramp').value;
-        //     var flight_other = document.getElementById('flight_other').value;
-        //     $.ajax({
-        //         type: 'POST',
-        //         url: 'api/flight-comm/check_in_save',
-        //         data: { flight_id: flight_id,
-        //             gate: gate,
-        //             pos: pos,
-        //             ckin_desk_no: ckin_desk_no,
-        //             ckin_secured: ckin_secured,
-        //             ckin_desk_used: ckin_desk_used,
-        //             secured_gate: secured_gate,
-        //             ckin_opened: ckin_opened,
-        //             ckin_closed: ckin_closed,
-        //             bdg_gate_opened: bdg_gate_opened,
-        //             bdg_gate_started: bdg_gate_started,
-        //             bdg_gate_completed: bdg_gate_completed,
-        //             ckin_staff: ckin_staff,
-        //             spvr: spvr,
-        //             spvr_remarks: spvr_remarks,
-        //             flight_other: flight_other,
-        //             flight_ramp: flight_ramp,
-        //             flight_docs_check: flight_docs_check,
-        //             flight_schedule_info: flight_schedule_info,
-        //             flight_booking_status: flight_booking_status,
-        //             flight_special: flight_special
-        //         },
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        //         },
-        //         success: function (response) {
-        //             console.log(response);
-        //         },
-        //         error: function () {
-        //             alert('error occured .');
-        //         },
-        //     });
-        // }
     </script>
     @endpush
 </x-fullscreen-layout>

@@ -309,6 +309,7 @@ Route::view('/acdm-parse', 'pages.custom.acdm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
+Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
 Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
 Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
 Route::any('/flight-comm/trc_save', [FlightCommController::class, 'trc_save'])->name('trc_save');
