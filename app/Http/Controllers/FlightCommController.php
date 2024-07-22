@@ -24,20 +24,131 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\FlightNumber;
 use Auth;
+use Yajra\DataTables\Facades\DataTables;
 
 class FlightCommController extends Controller
 {
-    public function index(Request $request ){
+    public function index(Request $request)
+    {
+        $currentDate    = Carbon::now();
+        $today      =   $currentDate->format('l, d F Y');
+        return view('pages.apps.flight-comms.flight-comms',compact('today'));
+    }
+
+    public function flightCommsData(Request $request)
+    {
+        $h_airports             =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $tab                    =   $request->tab;
+        $currentDate            =   Carbon::parse($request->date);
+        $startDate              =   $currentDate->startOfDay();
+        $endDate                =   $currentDate->copy()->endOfDay();
+
+        $query = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao','flightDelays')
+            ->withCount('messages')
+            ->withCount(['chats' => function ($query)  {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
+                      ->where('chat_recipients.is_seen', 0);
+            }])
+            ->whereNotNull('airline_id')
+            ->whereNotNull('arrival_airport_id')
+            ->whereNotNull('departure_airport_id')
+            ->where('status','<>','Removed');
+
+        if (!empty($tab) && $tab == "arrival_flights") {
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+            });
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+            // $flightSchedules = $query->orderBy('scheduled_arrival_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "cancelled_flight") {
+            $query->where('status','Cancelled');
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
+            });
+            // $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "all_flights") {
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
+            });
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+        } else {
+            $query->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+            })
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_departure_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+        }
+
+        $flights = $query->orderByRaw("
+            CASE
+                WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+                WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+            END ASC
+        ")->get();
+
+        $flightsData = $flights->map(function ($item) use ($h_airports, $startDate, $endDate) {
+            $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
+            if (in_array($item->departure_airport_id, $h_airports) && (!$scheduledDepartureTime->between($startDate, $endDate))) {
+                return null; // Mark as null if condition is not met
+            }
+
+            return [
+                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports'))->render()
+            ];
+        })->filter(); // Filter out null values
+
+        return response()->json(['data' => $flightsData->values()]); // Reset keys
+                // return response()->json(['data' => $flightsData]);
+    }
+
+
+    /*public function index(Request $request ){
         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
 
-        $currentDate           = Carbon::now();
+        if (!empty($request->date)) {
+            $currentDate    =   Carbon::parse($request->date);
+        } else {
+            $currentDate    = Carbon::now();
+        }
+
         $startDate             = $currentDate->startOfDay();
         $endDate               = $currentDate->copy()->endOfDay();
 
         $today      =   $currentDate->format('l, d F Y');
 
         $data       =   array();
-        $currentDateTime = Carbon::now();
 
         $query = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->withCount('messages')
@@ -48,21 +159,31 @@ class FlightCommController extends Controller
             }])
             ->whereNotNull('airline_id')
             ->whereNotNull('arrival_airport_id')
-            ->whereNotNull('departure_airport_id');
+            ->whereNotNull('departure_airport_id')
+            ->where('status','<>','Removed');
+
+        // $query->where(function ($query) use ($h_airports) {
+        //     $query->where(function($q) use ($h_airports) {
+        //         $q->whereIn('departure_airport_id', $h_airports)
+        //           ->whereNotNull('std');
+        //     })
+        //     ->orWhere(function($q) use ($h_airports) {
+        //         $q->whereIn('arrival_airport_id', $h_airports)
+        //           ->whereNotNull('sta');
+        //     });
+        // });
+
+        // $query->where(function ($query) use ($startDate, $endDate) {
+        //     $query->where('scheduled_arrival_time', '>=', $startDate)
+        //         ->where('scheduled_departure_time', '<=', $endDate);
+        // });
 
         $query->where(function ($query) use ($h_airports) {
-            $query->where(function($q) use ($h_airports) {
-                $q->whereIn('departure_airport_id', $h_airports)
+            $query->whereIn('departure_airport_id', $h_airports)
                   ->whereNotNull('std');
-            })
-            ->orWhere(function($q) use ($h_airports) {
-                $q->whereIn('arrival_airport_id', $h_airports)
-                  ->whereNotNull('sta');
-            });
-        });
-
-        $query->where(function ($query) use ($startDate, $endDate) {
-            $query->where('scheduled_arrival_time', '>=', $startDate)
+        })
+        ->where(function ($query) use ($startDate, $endDate) {
+            $query->where('scheduled_departure_time', '>=', $startDate)
                 ->where('scheduled_departure_time', '<=', $endDate);
         });
 
@@ -73,7 +194,6 @@ class FlightCommController extends Controller
                 END ASC
             ")->get();
         
-        // $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
 
         foreach($flightSchedules as $item){
             if (!in_array($item->arrival_airport_id,$h_airports) && (!empty($tab) && $tab == "arrival_flights")) {
@@ -124,6 +244,7 @@ class FlightCommController extends Controller
                 'flight_delays' =>  $flight_delays,
                 'chats_count'    =>  $item->chats_count,
                 'messages_count'    =>  $item->messages_count,
+                'status'    =>  $item->status,
                 'atd' => formatTimestamps($item->atd),
                 'std' => formatTimestamps($item->std),
                 'etd' => formatTimestamps($item->etd),
@@ -137,7 +258,7 @@ class FlightCommController extends Controller
         $total_count =  count($flightSchedules);
 
         return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count','h_airports'));
-    }
+    }*/
 
     /*public function index(Request $request ){
         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
@@ -270,8 +391,9 @@ class FlightCommController extends Controller
             }])
             ->whereNotNull('airline_id')
             ->whereNotNull('arrival_airport_id')
-            ->whereNotNull('departure_airport_id');
-
+            ->whereNotNull('departure_airport_id')
+            ->where('status','<>','Removed');
+            
         if (request()->has('search')) {
             $searchValue = request('search');
             $query->where(function($q) use ($searchValue) {
@@ -315,6 +437,25 @@ class FlightCommController extends Controller
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_departure_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
+            });
+            $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
+        } elseif (!empty($tab) && $tab == "cancelled_flight") {
+            $query->where('status','Cancelled');
+
+            $query->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+            $query->where(function ($query) use ($h_airports) {
+                $query->where(function($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std');
+                })
+                ->orWhere(function($q) use ($h_airports) {
+                    $q->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta');
+                });
             });
             $flightSchedules = $query->orderBy('scheduled_departure_time','ASC')->get();
         } else {
@@ -393,6 +534,7 @@ class FlightCommController extends Controller
                     'flight_delays' =>  $flight_delays,
                     'chats_count'    =>  $item->chats_count,
                     'messages_count'    =>  $item->messages_count,
+                    'status'    =>  $item->status,
                     'atd' => formatTimestamps($item->atd),
                     'std' => formatTimestamps($item->std),
                     'etd' => formatTimestamps($item->etd),
