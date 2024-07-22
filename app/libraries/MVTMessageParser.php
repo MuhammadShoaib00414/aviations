@@ -159,10 +159,10 @@ class MVTMessageParser
                 $data['additional_delay_code'] = $matches[1];
                 $data['additional_delay_reason'] = $matches[2];
                 $data['additional_delay_dcs_time'] = $matches[3];
-            } elseif (preg_match('/^DL(\w{2,3})\/(\d{4})$/', $line, $matches)) {
+            } elseif (preg_match('/^DL([A-Za-z]{2,3})\/(\d{4})$/', $line, $matches)) {
                 $data['alpha_delay_code'] = $matches[1];
                 $data['alpha_delay_time'] = $matches[2];
-            } elseif (preg_match('/^DL(\w{2,3})\/(\w{2})\/(\d{4})\/(\d{4})$/', $line, $matches)) {
+            } elseif (preg_match('/^DL([A-Za-z]{2,3})\/(\w{2})\/(\d{4})\/(\d{4})$/', $line, $matches)) {
                 $data['alpha_delay_code']   = $matches[1];
                 $data['alpha_delay_reason'] = $matches[2];
                 $data['alpha_delay_time1']  = $matches[3];
