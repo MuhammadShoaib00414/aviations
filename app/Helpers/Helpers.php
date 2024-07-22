@@ -2233,7 +2233,7 @@ if (!function_exists('decimalToTime')) {
             }
 
             $callsign                           = $parsedMessage['callsign'] ?? [];
-            $flight_exist                       = Flight::where('call_sign', $callsign)->latest()->first();
+            $flight_exist                       = Flight::where('call_sign', $callsign)->orderby('id', 'DESC')->first();
 
             $attribute_message_new  = [
                 'flight_id'         => $flight_exist->id,

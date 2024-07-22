@@ -20,6 +20,8 @@
                 $parsedMessage  = (new App\libraries\ACDMMessageParser($message))->parse();
                 echo "<pre>";
                     var_export($parsedMessage);
+                    echo "<hr>";
+                    var_export(\App\Models\Admin\IMAPMsgs::getMsgType($message));
                 echo "</pre>";
             }
         @endphp

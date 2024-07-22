@@ -16,7 +16,7 @@ class IMAPMsgs extends Model
     const message_types = [
         'RQM', 'L O A D S H E E T', 'CAL', 'PDM', 'MVT', 'MVA', 'CPM', 'LDM', 'ADL', 'PSM', 'PTM', 'CGO', 'SSM',
         'RFI', 'PRL', 'PML', 'TPM' , 'PNL', 'FLT', 'PNL', 'PAL', 'TPM', 'ASM', 'ACH', 'LIR',
-        'LDS', 'UCM', 'CREW', 'OTHS', 'SOD', 'SRM', 'DES', 'FLS', 'ARCID', 'SAM', 'ACTION FILE', 'TVG', 'FOH', 'SLS',
+        'LDS', 'UCM', 'CREW', 'OTHS', 'SOD', 'DES', 'FLS', 'ARCID', 'ACDM', 'SAM', 'SRM', 'ACTION FILE', 'TVG', 'FOH', 'SLS',
         'COR', 'NOTIFICATION TO CAPTAIN', 'LOADING INSTRUCTION','CRF', 'DIV'
     ];
 
