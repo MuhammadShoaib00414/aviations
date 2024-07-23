@@ -10,13 +10,17 @@
     }
 
     $flight_delays = "";
+    $delay_code_array = [];
     if (isset($item->flightDelays) && count($item->flightDelays) > 0) {
         if (count($item->flightDelays) > 1) {
             foreach ($item->flightDelays as $key => $delay) {
                 if ($key == 0) {
                     $flight_delays .= $delay->delay_type;
                 }
-                $flight_delays .= '/'.$delay->delay_code;
+                if(!in_array($delay->delay_code,$delay_code_array) && count($delay_code_array) < 4){
+                    $delay_code_array[] =   $delay->delay_code;
+                    $flight_delays .= '/'.$delay->delay_code;
+                }
             }
         } else {
             foreach ($item->flightDelays as $key => $delay) {
@@ -29,6 +33,7 @@
 @endphp
 
 @php
+    $leftLine =   "";
     $outbound = "";
     $outbound_html = "";
     $inbound = "";
@@ -37,25 +42,24 @@
     if(in_array($item['departure_airport_id'],$h_airports)){
         $outbound = 1;
         $delayTime = "";
-        $std = formatTimestamps($item->std)['day_time'];
-        $atd = formatTimestamps($item->atd)['day_time'];
-        $etd = formatTimestamps($item->etd)['day_time'];
+        $std = (isset($item->std) and !empty($item->std) and $item->std != '--')?formatTimestamps($item->std):'';
+        $atd = (isset($item->atd) and !empty($item->atd) and $item->atd != '--')?formatTimestamps($item->atd):'';
+        $etd = (isset($item->etd) and !empty($item->etd) and $item->etd != '--')?formatTimestamps($item->etd):'';
 
         $outbound_html .= '<div class="text-dark w-28px align-items">
                     <div class="badge lightBlueBtn">STD</div>
                 </div>
-                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$std.'
+                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$std['day_time'].'
                 </div>';
 
         $obo_title = "";
         $obo_time = "";
         $obo_color = "lightBlueBtn";
-        if(isset($atd) and !empty($atd) and $atd != '--'){
+        if(isset($atd) and !empty($atd)){
             $obo_title  =   "ATD";
-            $obo_time   =   $atd;
-            $stdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->std)['time']);
-            $atdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->atd)['time']);
-            // $oboDiffInMinutes = $stdC->diffInMinutes($atdC);
+            $obo_time   =   $atd['day_time'];
+            $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
+            $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
             if($atdC->greaterThan($stdC)){
                 $obo_color = "redBtn";
                 $delayTime = $stdC->diff($atdC)->format('%H:%I');
@@ -64,11 +68,11 @@
             }
         } elseif(isset($etd) and !empty($etd) and $etd != '--') {
             $obo_title  =   "ETD";
-            $obo_time   =   $etd;
+            $obo_time   =   $etd['day_time'];
             $obo_color = "yellowBtn";
         } else {
             $obo_title  =   "ETD";
-            $obo_time   =   $std;
+            $obo_time   =   $std['day_time'];
         }
 
         $outbound_html .= '<div class="text-dark w-28px align-items">
@@ -86,24 +90,24 @@
         $delay          =   "";
         $delay_color    =   "";
 
-        $sta = formatTimestamps($item->sta)['day_time'];
-        $ata = formatTimestamps($item->ata)['day_time'];
-        $eta = formatTimestamps($item->etd)['day_time'];
+        $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--')?formatTimestamps($item->sta):'';
+        $ata = (isset($item->ata) and !empty($item->ata) and $item->ata != '--')?formatTimestamps($item->ata):'';
+        $eta = (isset($item->etd) and !empty($item->etd) and $item->etd != '--')?formatTimestamps($item->etd):'';
 
         $inbound_html .= '<div class="text-dark w-28px align-items">
                     <div class="badge lightBlueBtn">STA</div>
                 </div>
-                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$sta.'</div>';
+                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$sta['day_time'].'</div>';
 
         $ibo_title = "";
         $ibo_time = "";
         $ibo_color = "lightBlueBtn";
-        if(isset($ata) and !empty($ata) and $ata != '--') {
+        if(!empty($ata)) {
             $ibo_title  =   "ATA";
-            $ibo_time   =   $ata;
+            $ibo_time   =   $ata['day_time'];
 
-            $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->sta)['time']);
-            $ataC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->ata)['time']);
+            $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+            $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
             $delay = $staC->diff($ataC)->format('%H:%I');
             // $delay = $staC->diffInMinutes($ataC);
             // $delay = $delay->format('%H:%I');
@@ -112,30 +116,36 @@
                 $delay = 'LIB - '.$delay;
                 $ibo_color = "redBtn";
             } else {
-                $delay = 'EIB - '.$delay;
-                $delay_color = "text-success";
+                if($delay != '00:00'){
+                    $delay = 'EIB - '.$delay;
+                    $delay_color = "text-success";
+                } else {
+                    $delay = "";
+                }
                 $ibo_color = "greenBtn";
             }
-        } elseif(isset($eta) and !empty($eta) and $eta != '--') {
+        } elseif(!empty($eta)) {
             $ibo_title  =   "ETA";
-            $ibo_time   =   $eta;
+            $ibo_time   =   $eta['day_time'];
 
-            $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->sta)['time']);
-            $etaC = \Carbon\Carbon::createFromTimeString(formatTimestamps($item->eta)['time']);
+            $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+            $etaC = \Carbon\Carbon::createFromTimeString($eta['time']);
             $delay = $staC->diff($etaC)->format('%H:%I');
-            // $delay = $staC->diffInMinutes($etaC);
-            // $delay = sprintf('%02d', abs($delay));
             if ($etaC->greaterThan($staC)) {
                 $delay_color = "text-danger";
                 $delay = 'LIB - '.$delay;
             } else {
-                $delay = 'EIB - '.$delay;
-                $delay_color = "text-success";
+                if($delay != '00:00'){
+                    $delay = 'EIB - '.$delay;
+                    $delay_color = "text-success";
+                } else {
+                    $delay = "";
+                }
             }
             $ibo_color = "yellowBtn";
         } else {
             $ibo_title  =   "ETA";
-            $ibo_time   =   $sta;
+            $ibo_time   =   $sta['day_time'];
         }
 
         $inbound_html .= '<div class="text-dark w-28px align-items">
