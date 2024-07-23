@@ -202,7 +202,7 @@
         .timeline.timeline-5 .timeline-items .timeline-item {
             position: relative;
         }
-        .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
+        /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
             content: "";
             position: absolute;
             width: 6px;
@@ -210,7 +210,53 @@
             background-color: #0040ff;
             top: 0px;
             left: 0px;
+        }*/
+
+        .timeline-desc.mt-1.w-350px.defaultLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #ffffff;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
         }
+
+        .timeline-desc.mt-1.w-350px.lightGrayLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #959595;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.w-350px.redLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #eb2226;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.w-350px.greenLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: rgb(12, 175, 85)!important;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+
         .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc.timeline-desc-light-primary::before {
             background-color: #ff0000;
         }
@@ -446,6 +492,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .redBtn {
@@ -453,6 +500,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .greenBtn {
@@ -460,6 +508,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .yellowBtn {
@@ -467,6 +516,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .inline-flex {
@@ -559,6 +609,33 @@
             background-color: #032e66 !important;
             border: 2px solid #032e66 !important;
         }
+        table#flights-container td {
+            padding: 0px;
+        }
+        .time-position {
+            position: relative!important;
+            height: 18px!important;
+        }
+
+        .time-span-position {
+            position: absolute;
+            bottom: 0px;
+            top:2px;
+        }
+
+        /* Additional styling */
+        /*.scroll-y {
+            overflow-y: auto;
+        }*/
+
+        /* Make card-header sticky */
+        .card-header {
+            position: -webkit-sticky; /* For Safari */
+            position: sticky;
+            top: 0;
+            z-index: 10; /* Ensure it's above other elements */
+            background-color: white!important; /* Match the background color of the header */
+        }
     </style>
 
     @endpush
@@ -610,8 +687,7 @@
                         </div>
 
                         <form class="w-100 position-relative" autocomplete="off">
-                            <i
-                                class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
+                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
                                     class="path1"></span><span class="path2"></span></i>
 
                             <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
@@ -624,14 +700,13 @@
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                                <div class="card-header min-h-20px justify-content-start p-0">
-                                    <p class="p-2 text-dark fw-bold mb-0">
-                                        Flight Details
-                                    </p>
-                                    <p class=" text-danger fw-bold ms-5 mt-2">
-                                        <span id="headerDate">{{ $today }}</span>
+                               
+                                <div class="card-header min-h-20px justify-content-center p-0" style="height: 20px;margin-top: 8px;font-size: 14px;margin-bottom: 4px;">
+                                    <p class="fw-bold text-center">
+                                        <span style="position: absolute;left: 5px;">Flight Details</span> <span class="text-danger" id="headerDate">{{ $today }}</span>
                                     </p>
                                 </div>
+
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
                                         <div class="timeline-items">
@@ -660,6 +735,7 @@
            
             function loadFlights(){
                 $(".filterBtn, #refresh, .dateSubmitButton, #btn_prev_date,#btn_next_date").attr('disabled', true);
+                $('#total-flights').text("");
                 var date = $("#input_date").val();
                 var tab = $(".filterBtn.bntActive").attr("id") || "";
 
