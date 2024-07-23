@@ -1,18 +1,8 @@
 <x-default-layout>
     @section('title')
-        Department
+     Organisation
     @endsection
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                <li><a href="/departments" aria-current="page">Department</a></li>
-                <li><a href="/department-organisation">Organisation</a></li>
-            </ul>
-        </div>
-    </div>
+    @include('pages.apps.inner-navbar')
     <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
             <div class="border scroll-y h-lg-auto mh-650px p-3"  style="display: none;">
@@ -175,7 +165,7 @@
                         <option value="">Select</option>
                         <option value="all" @if($id === 'all') selected @endif>All</option>
                         @foreach ($departments as $department)
-                            <option value="{{ $department->id }}" 
+                            <option value="{{ $department->id }}"
                                 @if($department->id == $id) selected @endif>
                                 {{ $department->name }}
                             </option>

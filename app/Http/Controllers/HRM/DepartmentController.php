@@ -143,5 +143,5 @@ class DepartmentController extends Controller
             return response()->json(['success' => __('Department successfully deleted')]);
 
     }
-    
+
 }

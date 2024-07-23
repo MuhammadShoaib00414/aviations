@@ -1,28 +1,9 @@
 <x-default-layout>
     @section('title')
-    Department  Positions
+        Department Positions
     @endsection
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
+    @include('pages.apps.inner-navbar')
 
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                <li><a href="/departments" aria-current="page">Department</a></li>
-                <li><a href="/department-positions">Position</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-            data-bs-target="#addNewPosition">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Position
-        </button>
-        <a href="{{ url('department-organisation') }}">
-            <button class="submitButton submitButton-green w-100px">Organisation</button>
-        </a>
-    </div>
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
@@ -132,24 +113,27 @@
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
-                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A</option>
+                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
+                                </option>
                             </select>
                         </td>
 
 
                         <td class="text-start text-nowrap alternate-report-to-cell" data-id="{{ $position->id }}"
                             style="cursor:pointer;">
-                            <input type="hidden" name="alternate_report" value="alternate_report" id="alternate_report">
+                            <input type="hidden" name="alternate_report" value="alternate_report"
+                                id="alternate_report">
                             <span class="alternate-report-to-text">{{ $position->alternate_report_to ?? 'N/A' }}</span>
                             <select class="form-control alternate-report-to-dropdown d-none">
 
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
-                                        {{ $pos->id == $position->alternate_report_to ? 'selected' : '' }}>{{ $pos->name }}
+                                        {{ $pos->id == $position->alternate_report_to ? 'selected' : '' }}>
+                                        {{ $pos->name }}
                                     </option>
-
                                 @endforeach
-                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A</option>
+                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
+                                </option>
                             </select>
                         </td>
                         <td class="text-start text-nowrap">{{ $position->department->name ?? 'N/A' }}</td>
@@ -162,7 +146,7 @@
                                     </path>
                                 </svg>
                             @else
-                                <i  style="color: #ff0000;">
+                                <i style="color: #ff0000;">
                                     <span class="">x</span>
                                 </i>
                             @endif
@@ -347,6 +331,7 @@
                 </div>
             </div>
         </div>
+    </div>
 
 </x-default-layout>
 <script>
@@ -373,7 +358,7 @@
                     $dropdown.addClass('d-none');
                     $dropdown.siblings('.report-to-text').text(newReportToName).removeClass(
                         'd-none');
-                        window.location.reload();
+                    window.location.reload();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error updating report_to:', error);
@@ -416,9 +401,10 @@
                 success: function(response) {
                     var newReportToName = $dropdown.find('option:selected').text();
                     $dropdown.addClass('d-none');
-                    $dropdown.siblings('.alternate-report-to-text').text(newReportToName).removeClass(
-                        'd-none');
-                        window.location.reload();
+                    $dropdown.siblings('.alternate-report-to-text').text(newReportToName)
+                        .removeClass(
+                            'd-none');
+                    window.location.reload();
                 },
                 error: function(xhr, status, error) {
                     console.error('Error updating report_to:', error);

@@ -25,11 +25,13 @@ use App\Http\Controllers\HRM\StaffController;
 use App\Http\Controllers\FlightCommController;
 use App\Http\Controllers\HRM\ReportController;
 use App\Http\Controllers\HRM\CompanyController;
+use App\Http\Controllers\Admin\LeaveTypeController;
 use App\Http\Controllers\AircraftTypeController;
 use App\Http\Controllers\FlightNumberController;
 use App\Http\Controllers\HRM\DocumentController;
 use App\Http\Controllers\HRM\EmployeeController;
 use App\Http\Controllers\HRM\LocationController;
+use App\Http\Controllers\HRM\LeaveController;
 use App\Http\Controllers\StaffLocationController;
 use App\Http\Controllers\AdminDelayCodeController;
 use App\Http\Controllers\AirlineLibraryController;
@@ -39,11 +41,12 @@ use App\Http\Controllers\HRM\DepartmentController as MainDepartmentController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\Admin\OrganizationController;
+use App\Http\Controllers\Admin\LeaveHierarchyController;
 use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\Admin\TurnAroundController;
 use App\Http\Controllers\HRM\AssetController;
-
+use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\Admin\FlightWatchController;
 use App\Http\Controllers\MasterAircraftTypeController;
 use App\Http\Controllers\Occ\FlightScheduleController;
@@ -156,7 +159,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/department', MainDepartmentController::class);
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
-        Route::resource('/hr/leavetype', DocumentController::class);
 
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
@@ -168,6 +170,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/account-assets', AssetController::class);
         Route::post('/hr/change-password', [UserController::class, 'updatePassword'])->name('update.password');
         Route::post('/hr/employee/getdepartment', [EmployeeController::class, 'getdepartment'])->name('employee.getdepartment');
+
+
+          // leave Module
+          Route::post('leave/changeaction', [LeaveController::class, 'changeaction'])->name('leave.changeaction');
+          Route::post('leave/jsoncount', [LeaveController::class, 'jsoncount'])->name('leave.jsoncount');
+          Route::resource('/hr/leave', LeaveController::class);
+          Route::get('leave_approval', [LeaveController::class, 'LeaveApproval']);
+
 
 
 
@@ -326,7 +336,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}',[AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}',[AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
-        Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
+
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station','pages.apps.occ.punctuality.by-station');
@@ -349,6 +359,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+
+
+
+        Route::resource('leave-hierarchy', LeaveHierarchyController::class);
+        Route::post('/leave-hierarchy/{id}', [LeaveHierarchyController::class, 'update']);
+         // Update a position
+        Route::put('/leave-hierarchy-positions/{position}', [LeaveHierarchyController::class, 'updatePositionName'])->name('positions.updatePositionName');
+
+
+        // publicholiday
+        Route::resource('public-holiday', PublicHolidayController::class);
+        //leave
+        Route::resource('/leave-type', LeaveTypeController::class);
+
 
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
