@@ -1341,6 +1341,28 @@ if (!function_exists('decimalToTime')) {
                     'created_at'    => now()->toDateTimeString(),
                     'updated_at'    => now()->toDateTimeString()
                 ]);
+            }else if(
+                isset($parsedMessage['alpha_delay_code1']) and !empty($parsedMessage['alpha_delay_code1']) and
+                isset($parsedMessage['alpha_delay_time1']) and !empty($parsedMessage['alpha_delay_time1']) and
+                isset($parsedMessage['alpha_delay_code2']) and !empty($parsedMessage['alpha_delay_code2']) and
+                isset($parsedMessage['alpha_delay_time2']) and !empty($parsedMessage['alpha_delay_time2'])
+            ) {
+                updateDLMsgs([
+                    'flight_id'     => $flight->id,
+                    'delay_type'    => 'DL',
+                    'delay_code'    => $parsedMessage['alpha_delay_code1'] ?? '',
+                    'delay_date'    => $parsedMessage['alpha_delay_time1'] ?? '',
+                    'created_at'    => now()->toDateTimeString(),
+                    'updated_at'    => now()->toDateTimeString()
+                ]);
+                updateDLMsgs([
+                    'flight_id'     => $flight->id,
+                    'delay_type'    => 'DL',
+                    'delay_code'    => $parsedMessage['alpha_delay_code2'] ?? '',
+                    'delay_date'    => $parsedMessage['alpha_delay_time2'] ?? '',
+                    'created_at'    => now()->toDateTimeString(),
+                    'updated_at'    => now()->toDateTimeString()
+                ]);
             }
             return true;
         }
