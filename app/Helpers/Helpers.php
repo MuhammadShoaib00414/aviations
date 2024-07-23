@@ -1328,6 +1328,20 @@ if (!function_exists('decimalToTime')) {
                     ]);
                 }
             }
+
+            if(
+                isset($parsedMessage['alpha_delay_code']) and !empty($parsedMessage['alpha_delay_code']) and
+                !empty($parsedMessage['alpha_delay_time']) and ctype_alpha($parsedMessage['alpha_delay_code'])
+            ) {
+                updateDLMsgs([
+                    'flight_id'     => $flight->id,
+                    'delay_type'    => 'DL',
+                    'delay_code'    => $parsedMessage['alpha_delay_code'] ?? '',
+                    'delay_date'    => $parsedMessage['alpha_delay_time'] ?? '',
+                    'created_at'    => now()->toDateTimeString(),
+                    'updated_at'    => now()->toDateTimeString()
+                ]);
+            }
             return true;
         }
     }

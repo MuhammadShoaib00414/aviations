@@ -19,3 +19,4 @@ composer.lock
 yarn.lock
 /public/storage/attachment
 package-lock.json
+*.log
