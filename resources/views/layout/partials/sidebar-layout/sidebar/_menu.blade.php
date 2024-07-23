@@ -57,7 +57,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}" href="{{ route('admin.airlines.index') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}" href="{{ route('admin.airlines.index') }}">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -65,7 +65,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -74,7 +74,7 @@
                     </div>
 
                     <div class="menu-item  pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.master-aircraft-type.index') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.master-aircraft-type.index') }}">
                             <span class="menu-bullet  ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -83,7 +83,7 @@
                     </div>
 
                     <div class="menu-item  pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.aircraft-type.index') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.aircraft-type.index') }}">
                             <span class="menu-bullet  ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -91,7 +91,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft_registration') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft_registration') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -99,7 +99,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airports.index') ? 'active' : '' }}" href="{{ route('admin.airports.index') }}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airports.index') ? 'active' : '' }}" href="{{ route('admin.airports.index') }}">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -107,7 +107,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -115,7 +115,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('departments')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('departments')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -132,7 +132,7 @@
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.emailNotificationGroups.index') }}">
+                                <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.emailNotificationGroups.index') }}">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -140,7 +140,7 @@
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('License-approval')}}">
+                                <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('License-approval')}}">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -150,7 +150,7 @@
                         </div>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Flight-Number') }}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Flight-Number') }}" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -158,7 +158,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flights.index') }}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('flights.index') }}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -166,7 +166,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Library') }}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Library') }}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -174,7 +174,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Licence-Approval')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Licence-Approval')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -182,7 +182,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Modules')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Modules')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -190,7 +190,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -198,7 +198,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Organisation')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Organisation')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -206,7 +206,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('publicholiday')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('publicholiday')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -214,7 +214,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Telephone-Directory')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Telephone-Directory')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -222,7 +222,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -230,7 +230,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -249,7 +249,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('billingreport')}}">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('billingreport')}}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -269,7 +269,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.staff.create') }}">
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.staff.create') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -277,7 +277,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -285,7 +285,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -294,7 +294,7 @@
                     </div>
                     <div class="menu-item pt-1">
 
-                            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.index') ? 'active' : '' }}" href="{{ route('hr.staff.index') }}">
+                            <a target="blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.index') ? 'active' : '' }}" href="{{ route('hr.staff.index') }}">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -302,7 +302,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -310,7 +310,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -318,7 +318,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -326,7 +326,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -345,7 +345,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -353,7 +353,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}">
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -361,7 +361,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('occ.flightSchedule')}}" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{route('occ.flightSchedule')}}" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -369,7 +369,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('occ.uploadFlightSchedule')}}" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{route('occ.uploadFlightSchedule')}}" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -378,7 +378,7 @@
                     </div>
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -394,7 +394,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Monthly-Statics')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Monthly-Statics')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -402,7 +402,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -410,7 +410,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('OPS-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('OPS-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -418,7 +418,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -426,7 +426,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-detailed-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-detailed-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -434,7 +434,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-transfer-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-transfer-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -442,7 +442,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('PTS-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('PTS-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -460,7 +460,7 @@
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('By-station')}}">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('By-station')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -468,7 +468,7 @@
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('punctuality-network')}}">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('punctuality-network')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -478,7 +478,7 @@
                         </div>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Scm-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Scm-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -486,7 +486,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Uld-report')}}" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Uld-report')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -497,7 +497,7 @@
             </div>
 
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-tasks"></i>
                     </span>
@@ -505,7 +505,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-user-check"></i>
                     </span>
@@ -518,7 +518,7 @@
                 </div>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.location.index') }}">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.location.index') }}" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-envelope"></i>
                     </span>
