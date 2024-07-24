@@ -34,7 +34,7 @@
 
 @php
     $leftLine =   "defaultLine";
-    if($item->messages_count > 0) {
+    if($item->chats_count > 0) {
         $leftLine =   "lightGrayLine";
     }
 
@@ -83,7 +83,7 @@
         $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem;positon:relative"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
-            $outbound_html .= '<div class="text-danger fw-semibold fs-7 align-items" style="margin-left:0.5rem !important;width: 36px;positon:relative"><span style="position:absolute;bottom:2px">'.$delayTime.'</span></div>';
+            $outbound_html .= '<div class="text-danger fw-semibold fs-7 align-items" style="width: 36px;positon:relative"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
         }
     } elseif(in_array($item['arrival_airport_id'],$h_airports)){
         $inbound = 1;
@@ -157,7 +157,7 @@
 @endphp
 
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
-    <div class="timeline-item {{ $item->messages_count > 0 ? 'leftPanelItem' : '' }} min-h-45px pb-1">
+    <div class="timeline-item {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{($flight_id == $item->id)?'leftPanelItemActive':''}} min-h-45px pb-1">
        
         <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
             @if($outbound)
@@ -174,7 +174,7 @@
                     <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
-                <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }} - {{ $item->arrivalAirport->iata_code ?? '' }} </div>
+                <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
                 <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
             </div>
             
@@ -187,8 +187,8 @@
         </div>
 
         <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
-            @if($item->chats_count > 0)
-            <div class="badge badge-success fs-9 rounded-4">{{ $item->chats_count }}</div>
+            @if($item->unseen_chats_count > 0)
+            <div class="badge badge-success fs-9 rounded-4">{{ $item->unseen_chats_count }}</div>
             @endif
         </div>
     </div>
