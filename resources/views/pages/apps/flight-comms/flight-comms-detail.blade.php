@@ -2297,7 +2297,8 @@
             success: function(response) {
                 document.getElementById('chat_message').value = '';
                 get_chat(flight_id);
-                listFlights();
+                anyChange(flight_id);
+                // loadFlights();
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -2361,11 +2362,13 @@
     }
 
 
-    function get_chat(flight_id) {
+    function get_chat(flight_id = "") {
 
         var chat_message = document.getElementById('chat_message').value;
         // var flight_id = document.getElementById('flight_id').value;
-
+        if(flight_id == ""){
+            flight_id = document.getElementById('c_flight_id').value;
+        }
         $.ajax({
             type: 'GET',
             url: 'flight-comm/get_chat',
