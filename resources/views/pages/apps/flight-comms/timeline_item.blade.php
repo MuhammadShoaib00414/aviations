@@ -33,7 +33,11 @@
 @endphp
 
 @php
-    $leftLine =   "";
+    $leftLine =   "defaultLine";
+    if($item->chats_count > 0) {
+        $leftLine =   "lightGrayLine";
+    }
+
     $outbound = "";
     $outbound_html = "";
     $inbound = "";
@@ -46,11 +50,8 @@
         $atd = (isset($item->atd) and !empty($item->atd) and $item->atd != '--')?formatTimestamps($item->atd):'';
         $etd = (isset($item->etd) and !empty($item->etd) and $item->etd != '--')?formatTimestamps($item->etd):'';
 
-        $outbound_html .= '<div class="text-dark w-28px align-items">
-                    <div class="badge lightBlueBtn">STD</div>
-                </div>
-                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$std['day_time'].'
-                </div>';
+        $outbound_html .= '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
+                <div class="ps-2 text-dark fs-7 w-80px fw-semibold time-position"><span class="time-span-position">'.$std['day_time'].'</span></div>';
 
         $obo_title = "";
         $obo_time = "";
@@ -61,9 +62,11 @@
             $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
             $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
             if($atdC->greaterThan($stdC)){
+                $leftLine =   "redLine";
                 $obo_color = "redBtn";
                 $delayTime = $stdC->diff($atdC)->format('%H:%I');
             } else {
+                $leftLine =   "greenLine";
                 $obo_color = "greenBtn";
             }
         } elseif(isset($etd) and !empty($etd) and $etd != '--') {
@@ -75,15 +78,12 @@
             $obo_time   =   $std['day_time'];
         }
 
-        $outbound_html .= '<div class="text-dark w-28px align-items">
-            <div class="badge '.$obo_color.'">'.$obo_title.'</div>
-        </div>
-        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$obo_time.'</div>';
+        $outbound_html .= '<div class="text-dark w-28px align-items"><div class="badge '.$obo_color.'">'.$obo_title.'</div></div><div class="ps-2 text-dark fs-7 w-80px fw-semibold time-position"><span class="time-span-position">'.$obo_time.'</span></div>';
 
-        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem">'.$flight_delays.'</div>';
+        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem;positon:relative"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
-            $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items" style="margin-left:0.5rem !important;width: 36px;">'.$delayTime.'</div>';
+            $outbound_html .= '<div class="text-danger fw-semibold fs-7 align-items" style="width: 36px;positon:relative"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
         }
     } elseif(in_array($item['arrival_airport_id'],$h_airports)){
         $inbound = 1;
@@ -92,12 +92,10 @@
 
         $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--')?formatTimestamps($item->sta):'';
         $ata = (isset($item->ata) and !empty($item->ata) and $item->ata != '--')?formatTimestamps($item->ata):'';
-        $eta = (isset($item->etd) and !empty($item->etd) and $item->etd != '--')?formatTimestamps($item->etd):'';
+        $eta = (isset($item->eta) and !empty($item->eta) and $item->eta != '--')?formatTimestamps($item->eta):'';
 
-        $inbound_html .= '<div class="text-dark w-28px align-items">
-                    <div class="badge lightBlueBtn">STA</div>
-                </div>
-                <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$sta['day_time'].'</div>';
+        $inbound_html .= '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STA</div></div>
+                <div class="ps-2 text-dark fs-7 w-80px fw-semibold time-position"><span class="time-span-position">'.$sta['day_time'].'</span></div>';
 
         $ibo_title = "";
         $ibo_time = "";
@@ -115,6 +113,7 @@
                 $delay_color = "text-danger";
                 $delay = 'LIB - '.$delay;
                 $ibo_color = "redBtn";
+                $leftLine =   "redLine";
             } else {
                 if($delay != '00:00'){
                     $delay = 'EIB - '.$delay;
@@ -123,6 +122,7 @@
                     $delay = "";
                 }
                 $ibo_color = "greenBtn";
+                $leftLine =   "greenLine";
             }
         } elseif(!empty($eta)) {
             $ibo_title  =   "ETA";
@@ -148,19 +148,16 @@
             $ibo_time   =   $sta['day_time'];
         }
 
-        $inbound_html .= '<div class="text-dark w-28px align-items">
-            <div class="badge '.$ibo_color.'">'.$ibo_title.'</div>
-        </div>
-        <div class="ps-2 text-dark fs-7 w-80px fw-semibold">'.$ibo_time.'</div>';
+        $inbound_html .= '<div class="text-dark w-28px align-items"><div class="badge '.$ibo_color.'">'.$ibo_title.'</div></div><div class="ps-2 text-dark fs-7 w-80px fw-semibold time-position"><span class="time-span-position">'.$ibo_time.'</span></div>';
 
         if(!empty($delay)){
-            $inbound_html .= '<div class="delaycode '.$delay_color.' fw-semibold fs-7 ps-4" style="padding-left:0.5rem !important">'.$delay.'</div>';
+            $inbound_html .= '<div class="delaycode '.$delay_color.' fw-semibold fs-7 ps-4" style="padding-left:0.5rem !important;width:80px;"><span style="position: absolute;bottom: 2px;">'.$delay.'</span></div>';
         }
     }
 @endphp
 
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
-    <div class="timeline-item {{ $item->messages_count > 0 ? 'leftPanelItem' : '' }} min-h-45px pb-1">
+    <div class="timeline-item {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{($flight_id == $item->id)?'leftPanelItemActive':''}} min-h-45px pb-1">
        
         <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
             @if($outbound)
@@ -171,13 +168,13 @@
         </div>
  
 
-        <div class="timeline-desc timeline-desc-light-primary mt-1 w-350px">
+        <div class="timeline-desc mt-1 w-350px {{$leftLine}}">
             <div class="m-0 d-flex">
                 <div class="w-70px">
                     <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
-                <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }} - {{ $item->arrivalAirport->iata_code ?? '' }} </div>
+                <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
                 <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
             </div>
             
@@ -190,8 +187,8 @@
         </div>
 
         <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
-            @if($item->chats_count > 0)
-            <div class="badge badge-success fs-9 rounded-4">{{ $item->chats_count }}</div>
+            @if($item->unseen_chats_count > 0)
+            <div class="badge badge-success fs-9 rounded-4">{{ $item->unseen_chats_count }}</div>
             @endif
         </div>
     </div>

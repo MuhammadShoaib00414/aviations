@@ -202,7 +202,7 @@
         .timeline.timeline-5 .timeline-items .timeline-item {
             position: relative;
         }
-        .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
+        /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
             content: "";
             position: absolute;
             width: 6px;
@@ -210,7 +210,53 @@
             background-color: #0040ff;
             top: 0px;
             left: 0px;
+        }*/
+
+        .timeline-desc.mt-1.w-350px.defaultLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #ffffff;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
         }
+
+        .timeline-desc.mt-1.w-350px.lightGrayLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #959595;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.w-350px.redLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: #eb2226;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.w-350px.greenLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 48px;
+            background-color: rgb(12, 175, 85)!important;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+
         .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc.timeline-desc-light-primary::before {
             background-color: #ff0000;
         }
@@ -446,6 +492,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .redBtn {
@@ -453,6 +500,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .greenBtn {
@@ -460,6 +508,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .yellowBtn {
@@ -467,6 +516,7 @@
             color: var(--bs-primary-inverse) !important;
             padding: 2px 4px 2px 4px !important;
             border-radius: 0.2rem;
+            font-size:10px;
         }
 
         .inline-flex {
@@ -534,6 +584,9 @@
             border: none!important;
             border-right: none!important;
         }
+        table#flights-container {
+            width:100%!important;
+        }
         table#flights-container thead {
             display: none !important;
         }
@@ -558,6 +611,49 @@
         .darkBlueBtnHover:disabled{
             background-color: #032e66 !important;
             border: 2px solid #032e66 !important;
+        }
+        table#flights-container td {
+            padding: 0px;
+        }
+        .time-position {
+            position: relative!important;
+            height: 18px!important;
+        }
+
+        .time-span-position {
+            position: absolute;
+            bottom: 0px;
+            top:2px;
+        }
+
+        /* Additional styling */
+        /*.scroll-y {
+            overflow-y: auto;
+        }*/
+
+        /* Make card-header sticky */
+        /*.card-header {
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: white!important;
+        }*/
+        .card.card-flush > .card-header {
+            border-bottom: 0 !important;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+        }
+
+        .mh-500px {
+            max-height:500px!important;
+        }
+
+        .w-350px{
+            width:340px!important;
         }
     </style>
 
@@ -586,7 +682,7 @@
                                 </span>
 
                                 <div class="m-demo__preview m-demo__preview--btn ">
-                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton" >Submit</button>
+                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton">Submit</button>
 
                                     <button type="button" id="today_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
 
@@ -610,33 +706,43 @@
                         </div>
 
                         <form class="w-100 position-relative" autocomplete="off">
-                            <i
-                                class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
+                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
                                     class="path1"></span><span class="path2"></span></i>
 
                             <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
                         </form>
+
+                        <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
+                            <span style="position: absolute; left: 5px;">Flight Details</span>
+                            <span class="text-danger" id="headerDate">Wednesday, 24 July 2024</span>
+                        </div>
+
+                        {{-- <div class=" min-h-20px justify-content-center p-0" style="height: 20px;margin-top: 10px;font-size: 14px;margin-bottom: 0px;position: relative;">
+                            <p class="fw-bold text-center">
+                                <span style="position: absolute;left: 5px;">Flight Details</span> <span class="text-danger" id="headerDate">{{ $today }}</span>
+                            </p>
+                        </div> --}}
                     </div>
                     <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
-                        <div class="scroll-y me-n5 h-200px h-lg-auto mh-650px" data-kt-scroll="true"
+                        <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                             data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                                <div class="card-header min-h-20px justify-content-start p-0">
-                                    <p class="p-2 text-dark fw-bold mb-0">
-                                        Flight Details
-                                    </p>
-                                    <p class=" text-danger fw-bold ms-5 mt-2">
-                                        <span id="headerDate">{{ $today }}</span>
+                               {{-- 
+                                <div class="card-header min-h-20px justify-content-center p-0" style="height: 20px;margin-top: 8px;font-size: 14px;margin-bottom: 4px;">
+                                    <p class="fw-bold text-center">
+                                        <span style="position: absolute;left: 5px;">Flight Details</span> <span class="text-danger" id="headerDate">{{ $today }}</span>
                                     </p>
                                 </div>
+                               --}}
+
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
                                         <div class="timeline-items">
                                             <table id="flights-container"></table>
-                                            <h6 align="center" style="padding-top:10px"><span id="total-flights"></span></h6>
+                                            <p align="center" style="padding-top:10px;position: -webkit-sticky;position: sticky !important;bottom: 0;z-index: 10;background: white;height: 31px;"><span id="total-flights"></span></p>
                                         </div>
                                     </div>
                                 </div>
@@ -657,15 +763,16 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
-           
+            var loadFlightsInterval;
             function loadFlights(){
                 $(".filterBtn, #refresh, .dateSubmitButton, #btn_prev_date,#btn_next_date").attr('disabled', true);
+                $('#total-flights').text("");
                 var date = $("#input_date").val();
                 var tab = $(".filterBtn.bntActive").attr("id") || "";
-
+                var flight_id = "{{\Request::get('flight_id')}}";
                 if ($.fn.DataTable.isDataTable('#flights-container')) {
-                    $('#flights-container').DataTable().clear().destroy(); // Clear and destroy the existing DataTable
-                    $('#flights-container tbody').empty(); // Clear the table body only
+                    $('#flights-container').DataTable().destroy(); //clear(). Clear and destroy the existing DataTable
+                    // $('#flights-container tbody').empty(); // Clear the table body only
                 }
 
                 $.ajax({
@@ -674,6 +781,7 @@
                     data: {
                         date: date,
                         tab: tab,
+                        flight_id: flight_id,
                     },
                     success: function(data) {
                         var totalRecords = data.data.length;
@@ -694,23 +802,35 @@
                                 var info = api.page.info();
                                 var filteredRecords = api.rows({ filter: 'applied' }).data().length;
                                 if(filteredRecords == totalRecords){
-                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} entries`;
+                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`;
                                 } else {
-                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} entries (filtered from ${totalRecords} total entries)`;
+                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
                                 }
                                 $('#total-flights').text(displayMessage);
                             }
                         });
 
                         // Initial count of total flights
-                        $('#total-flights').text(`Showing 1 to ${totalRecords} of ${totalRecords} entries`);
+                        $('#total-flights').text(`Showing 1 to ${totalRecords} of ${totalRecords} Flights`);
 
                         // Search functionality
                         $('#search_flight').on('keyup', function() {
                             dataTableRecords.search($(this).val()).draw();
                         });
 
+                        var searchVal =  $("#search_flight").val();
+                        if(searchVal != ""){
+                            dataTableRecords.search(searchVal).draw();
+                        }
+
                         $(".filterBtn, #refresh, .dateSubmitButton, #btn_prev_date,#btn_next_date").attr('disabled', false);
+                        // Clear existing interval before setting a new one
+                        if (loadFlightsInterval) {
+                            clearInterval(loadFlightsInterval);
+                        }
+
+                        // Set a new interval to reload flights
+                        loadFlightsInterval = setInterval(loadFlights, 30000);
                     }
                 });
             }
@@ -854,6 +974,7 @@
             });
         }
 
+        var loadChatsInterval;
         function hit_me(flight_id) {
             if ($(".timeline-item").hasClass("leftPanelItemActive")) {
                 $(".timeline-item").removeClass("leftPanelItemActive");
@@ -877,6 +998,13 @@
                     // listFlights(flight_id);
                     // setTimeout(function() {
                     // }, 2000);
+
+                    if (loadChatsInterval) {
+                        clearInterval(loadChatsInterval);
+                    }
+
+                    // Set a new interval to reload flights
+                    loadChatsInterval = setInterval(get_chat, 10000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
