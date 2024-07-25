@@ -502,6 +502,13 @@
             border-radius: 0.2rem;
             font-size:10px;
         }
+        .redBtn2 {
+            background:#eb2226!important;
+            color: var(--bs-primary-inverse) !important;
+            padding: 0px 4px 0px 4px !important;
+            border-radius: 0.2rem;
+            font-size:10px;
+        }
 
         .greenBtn {
             background:rgb(12, 175, 85)!important;
@@ -702,7 +709,7 @@
                             <a href="{{route('flight-watch')}}" target="_blank">
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
-                            </a>                            
+                            </a>
                         </div>
 
                         <form class="w-100 position-relative" autocomplete="off">
@@ -730,7 +737,7 @@
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                               {{-- 
+                               {{--
                                 <div class="card-header min-h-20px justify-content-center p-0" style="height: 20px;margin-top: 8px;font-size: 14px;margin-bottom: 4px;">
                                     <p class="fw-bold text-center">
                                         <span style="position: absolute;left: 5px;">Flight Details</span> <span class="text-danger" id="headerDate">{{ $today }}</span>
@@ -834,7 +841,7 @@
                     }
                 });
             }
-            loadFlights(); 
+            loadFlights();
 
             function anyChange(flight_id = null){
                 let currentUrl = window.location.href;
@@ -917,7 +924,7 @@
                 anyChange();
             });
 
-        
+
 
         function getQueryParam(param) {
             let urlParams = new URLSearchParams(window.location.search);

@@ -16,7 +16,7 @@
 
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
-    <div class="card p-5">
+    {{-- <div class="card p-5">
         <div class="tabLowerTrc1 rounded p-1">
             <form>
                 @csrf
@@ -295,5 +295,5 @@
                 </form>
             </div>
         </div>
-    </div>
+    </div> --}}
 </x-default-layout>
