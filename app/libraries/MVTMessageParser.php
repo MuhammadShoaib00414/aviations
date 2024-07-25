@@ -118,7 +118,7 @@ class MVTMessageParser
                     'delay_code' => $matches[2],
                     'delay_time' => $matches[4]
                 ];
-            } elseif (preg_match('/^DL(\d+)\/(.+)$/', $line, $matches)) {
+            } elseif (preg_match('/^DL(\d+[A-Z]?\d*)\/(.+)$/', $line, $matches)) {
                 $data['flight_delay'][] = [
                     'delay_type' => 'DL',
                     'delay_code' => $matches[1],
@@ -159,9 +159,9 @@ class MVTMessageParser
                 $data['additional_delay_code'] = $matches[1];
                 $data['additional_delay_reason'] = $matches[2];
                 $data['additional_delay_dcs_time'] = $matches[3];
-            } elseif (preg_match('/^DL([A-Za-z]{2,3})\/(\d{4})$/', $line, $matches)) {
+            } elseif (preg_match('/^DL([A-Za-z]{2,3})\/(\d{4})?$/', $line, $matches)) {
                 $data['alpha_delay_code'] = $matches[1];
-                $data['alpha_delay_time'] = $matches[2];
+                $data['alpha_delay_time'] = $matches[2] ?? "";
             } elseif (preg_match('/^DL([A-Za-z]{2,3})\/(\w{2})\/(\d{4})\/(\d{4})$/', $line, $matches)) {
                 $data['alpha_delay_code1']   = $matches[1];
                 $data['alpha_delay_code2'] = $matches[2];
