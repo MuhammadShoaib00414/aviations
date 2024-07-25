@@ -1,6 +1,6 @@
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
     <div class="row">
-        <div class="col-lg-3 col-sm-6 d-flex mt-2">
+        <div class="col-lg-2 col-sm-6 d-flex mt-2">
             <div class="w-60px mt-0">
                 Airport
             </div>
@@ -14,28 +14,31 @@
                 </select>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6 d-flex">
+        <div class="col-lg-2 col-sm-6 d-flex">
             <div class="w-60px mt-2">
                 From
             </div>
             <div class="input-group mt-2">
                 <input type="text" name=" " placeholder="YYYY-MM-DD" id=" " autocomplete="off"
-                    class="input rounded w-125px h-25px">
+                    class="input rounded w-100px h-25px">
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6 d-flex">
+        <div class="col-lg-2 col-sm-6 d-flex">
             <div class="w-60px mt-2">
                 To
             </div>
             <div class="input-group mt-2">
                 <div class="input-group">
                     <input type="text" name=" " placeholder="YYYY-MM-DD" id=" " autocomplete="off"
-                        class="input rounded w-125px h-25px">
+                        class="input rounded w-100px h-25px">
                 </div>
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6">
+        <div class="col-lg-2 col-sm-6">
             <button type="button" class=" submitButton float-end">Submit</button>
+        </div>
+        <div class="col-lg-4 col-sm-6">
+            <a href="{{ url('/fhr_setting') }}" class=" submitButton submitButton-green float-end w-90px pt-3 ps-3">FHR Setting</a>
         </div>
     </div>
 </div>
