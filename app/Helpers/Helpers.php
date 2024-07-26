@@ -1317,6 +1317,7 @@ if (!function_exists('decimalToTime')) {
             updateRawMsgs($parsedMessage['flight_info'], $desiredDate, $flight->id);
 
             if(isset($parsedMessage['flight_delay']) and !empty($parsedMessage['flight_delay'])) {
+                FlightDelays::where('flight_id',$flight->id)->delete();
                 foreach ($parsedMessage['flight_delay'] as $delay) {
                     updateDLMsgs([
                         'flight_id'     => $flight->id,
@@ -1333,6 +1334,7 @@ if (!function_exists('decimalToTime')) {
                 isset($parsedMessage['alpha_delay_code']) and !empty($parsedMessage['alpha_delay_code']) and
                 !empty($parsedMessage['alpha_delay_time']) and ctype_alpha($parsedMessage['alpha_delay_code'])
             ) {
+                FlightDelays::where('flight_id',$flight->id)->delete();
                 updateDLMsgs([
                     'flight_id'     => $flight->id,
                     'delay_type'    => 'DL',
@@ -1347,6 +1349,7 @@ if (!function_exists('decimalToTime')) {
                 isset($parsedMessage['alpha_delay_code2']) and !empty($parsedMessage['alpha_delay_code2']) and
                 isset($parsedMessage['alpha_delay_time2']) and !empty($parsedMessage['alpha_delay_time2'])
             ) {
+                FlightDelays::where('flight_id',$flight->id)->delete();
                 updateDLMsgs([
                     'flight_id'     => $flight->id,
                     'delay_type'    => 'DL',
