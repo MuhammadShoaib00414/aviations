@@ -107,7 +107,7 @@ class MVTMessageParser
             } elseif (preg_match('/^EB(\d{4,6})$/', $line, $matches)) {
                 $data['estimated_onblock'] = substr($matches[1], -4);
                 $data['estimated_onblock_day'] = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
-            } elseif (preg_match('/^DL(\d+)\/(\d+)\/(\d{4})\/(\d{4})$/', $line, $matches)) {
+            } elseif (preg_match('/^DL(\d+[A-Z]?\d*)\/(\d+[A-Z]?\d*)\/(\d{4})\/(\d{4})$/', $line, $matches)) {
                 $data['flight_delay'][] = [
                     'delay_type' => 'DL',
                     'delay_code' => $matches[1],

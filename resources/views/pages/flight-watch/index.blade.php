@@ -8,11 +8,9 @@
 
     @push('styles')
     <style>
-        .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
-    .showAddFlightFields{
-        display:flex !important;
-    }
-    
+    .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+    .showAddFlightFields{display:flex !important;}
+
     /*.checkbox-group input[type="checkbox"] {
         display: none;
     }
@@ -65,7 +63,16 @@
     ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
         background: lightgreen;
     }
-
+    .cross-background::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');
+        pointer-events: none;
+    }
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -255,10 +262,10 @@
                     <input type="hidden" name="user_email" value="{{auth()->user()->email}}">
 
                     <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
-                        
+
                     </div>
                 </form>
-                    
+
             </div>
         </div>
     </div>
@@ -294,7 +301,7 @@
                                 <textarea class="form-control input rounded" rows="10" placeholder="BA1234" required="required" name="message" id="copy_message_main"></textarea>
                             </div>
                         </div>
-                        
+
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -315,7 +322,7 @@
                     </div>
                     </form>
                 </div>
-                    
+
             </div>
         </div>
     </div>
@@ -336,12 +343,12 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-            
+
 
                 <div class="modal-body py-4 " id="pairedFlightPopupBody">
-                    
+
                 </div>
-                    
+
             </div>
         </div>
     </div>
@@ -367,7 +374,7 @@
 
                 var inbound_flight_id = $("#p_inbound_flight_id_main").val()??'';
                 var outbound_flight_id = $("#p_outbound_flight_id").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_p_airline_id_main").text("Airline is required.");
@@ -428,7 +435,7 @@
                             $(".pairedFlightSubmitBtn").text('Submit');
                         }
                     });
-                } 
+                }
             });
 
             $(document).on('submit','#unPairedFlightPopupForm',function(e){
@@ -443,7 +450,7 @@
 
                 var inbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
                 var outbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_up_airline_id_main").text("Airline is required.");
@@ -504,10 +511,10 @@
                             $(".unPairedFlightSubmitBtn").text('Submit');
                         }
                     });
-                } 
-                
+                }
+
             });
-            
+
             //Paired Flight End
 
             //Merge Flights Begin
@@ -523,7 +530,7 @@
 
                 var flight_datetime = $("#m_flight_datetime_main").val()??'';
                 var merge_flight_id = $("#merge_flight_id").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_m_airline_id_main").text("Airline is required.");
@@ -574,7 +581,7 @@
                             toastr.error("", errorMessage, "");
                         }
                     });
-                } 
+                }
                 $(".mergeFlightSubmitBtn").removeAttr('disabled');
                 $(".mergeFlightSubmitBtn").text('Submit');
             });
@@ -608,7 +615,7 @@
             $(document).on('change','#m_merge_flight_id_main',function(){
                 var merge_flight_id = $(this).val()??'';
                 mergeFlightMessages(merge_flight_id);
-                
+
             });
 
             function mergeFlightMessages(merge_flight_id){
@@ -637,7 +644,7 @@
             }
             //Merge Flights End
 
-            //Copy Message Begin 
+            //Copy Message Begin
             /*$(document).on('click','.compyMsg',function(){
                 var message_id = $(this).attr('data-id');
                 var flight_id = $(this).attr('flight-id');
@@ -665,7 +672,7 @@
 
             $(document).on('submit','#copyFlightPopupForm',function(e){
                 e.preventDefault();
-                
+
                 $('#copy_flight_msg_btn').attr('disabled', true);
                 $('#copy_flight_msg_btn').html('Wait...');
                 var flag = true;
@@ -704,7 +711,7 @@
                             // $("#addNewFlightModalMain").modal('hide');
                         }
                     });
-                } 
+                }
                 $("#copy_flight_msg_btn").removeAttr('disabled');
                 $("#copy_flight_msg_btn").html('Copy');
             });*/
@@ -1436,7 +1443,7 @@
                 });
             });
 
-            
+
         });
     </script>
     @endpush
