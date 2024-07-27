@@ -37,56 +37,35 @@ class FlightCommController extends Controller
 
     public function flightCommsData(Request $request)
     {
-        $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        $tab                    = $request->tab;
-        $currentDate            = Carbon::parse($request->date);
-        $startDate              = $currentDate->startOfDay();
-        $endDate                = $currentDate->copy()->endOfDay();
-        $flight_id              =   $request->flight_id??'';
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $tab = $request->tab;
+        $currentDate = Carbon::parse($request->date);
+        $startDate = $currentDate->startOfDay();
+        $endDate = $currentDate->copy()->endOfDay();
+        $flight_id = \Request::get('flight_id');
 
-        $query = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao', 'flightDelays','messages')
-            ->withCount('messages')
-            ->withCount([
-                'chats',
-                'chats as unseen_chats_count' => function ($query) {
-                    $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
-                        ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
-                        ->where('chat_recipients.is_seen', 0);
-                }
-            ])
-            ->whereNotNull('airline_id')
-            ->whereNotNull('arrival_airport_id')
-            ->whereNotNull('departure_airport_id')
-            ->where('status', '<>', 'Removed');
+        $query = Flight::with([
+            'airline:id,picture',
+            'departureAirport',
+            'arrivalAirport',
+            'aircraft',
+            'aircraft.aircraftType:id,icao',
+            'flightDelays',
+            'messages'
+        ])
+        ->withCount('messages')
+        ->withCount([
+            'chats',
+            'chats as unseen_chats_count' => function ($query) {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
+                      ->where('chat_recipients.is_seen', 0);
+            }
+        ])
+        ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+        ->where('status', '<>', 'Removed');
 
-        if ($tab === "arrival_flights") {
-            $query->whereIn('arrival_airport_id', $h_airports)
-                  ->whereNotNull('sta')
-                  ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
-        } elseif ($tab === "cancelled_flight") {
-            $query->where('status', 'Cancelled')
-                  ->where(function ($query) use ($h_airports) {
-                      $query->whereIn('departure_airport_id', $h_airports)
-                            ->whereNotNull('std')
-                            ->orWhereIn('arrival_airport_id', $h_airports)
-                            ->whereNotNull('sta');
-                  })
-                  ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
-                  ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
-        } elseif ($tab === "all_flights") {
-            $query->where(function ($query) use ($h_airports) {
-                $query->whereIn('departure_airport_id', $h_airports)
-                      ->whereNotNull('std')
-                      ->orWhereIn('arrival_airport_id', $h_airports)
-                      ->whereNotNull('sta');
-            })
-            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
-            ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
-        } else {
-            $query->whereIn('departure_airport_id', $h_airports)
-                  ->whereNotNull('std')
-                  ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
-        }
+        $query = $this->applyTabFilter($query, $tab, $h_airports, $startDate, $endDate);
 
         $flights = $query->orderByRaw("
             CASE
@@ -95,28 +74,81 @@ class FlightCommController extends Controller
             END ASC
         ")->get();
 
-        $flightsData = $flights->map(function ($item) use ($h_airports, $startDate, $endDate,$flight_id) {
-            if (in_array($item->departure_airport_id, $h_airports)) {
-                $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
-                if (!$scheduledDepartureTime->between($startDate, $endDate)) {
-                    return null; // Mark as null if condition is not met
-                }
-            }
+        $flightsData = $flights->map(function ($item) use ($h_airports, $startDate, $endDate, $flight_id) {
+            return $this->filterAndFormatFlightData($item, $h_airports, $startDate, $endDate, $flight_id);
+        })->filter()->values();
 
-            if (in_array($item->arrival_airport_id, $h_airports)) {
-                $scheduledArrivalTime = Carbon::parse($item->scheduled_arrival_time);
-                if (!$scheduledArrivalTime->between($startDate, $endDate)) {
-                    return null; // Mark as null if condition is not met
-                }
-            }
-
-            return [
-                'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports','flight_id'))->render()
-            ];
-        })->filter(); // Filter out null values
-
-        return response()->json(['data' => $flightsData->values()]); // Reset keys
+        return response()->json(['data' => $flightsData]);
     }
+
+    private function applyTabFilter($query, $tab, $h_airports, $startDate, $endDate)
+    {
+        switch ($tab) {
+            case "arrival_flights":
+                $query->whereIn('arrival_airport_id', $h_airports)
+                      ->whereNotNull('sta')
+                      ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
+                break;
+            case "cancelled_flight":
+                $query->where('status', 'Cancelled')
+                      ->where(function ($query) use ($h_airports) {
+                          $query->whereIn('departure_airport_id', $h_airports)
+                                ->whereNotNull('std')
+                                ->orWhereIn('arrival_airport_id', $h_airports)
+                                ->whereNotNull('sta');
+                      })
+                      ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
+                      ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+                break;
+            case "all_flights":
+                $query->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->whereNotNull('std')
+                          ->orWhereIn('arrival_airport_id', $h_airports)
+                          ->whereNotNull('sta');
+                })
+                ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
+                ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+                break;
+            default:
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->whereNotNull('std')
+                      ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
+                break;
+        }
+        return $query;
+    }
+
+    private function filterAndFormatFlightData($item, $h_airports, $startDate, $endDate, $flight_id)
+    {
+        if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+            return null;
+        }
+
+        return [
+            'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+        ];
+    }
+
+    private function isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)
+    {
+        if (in_array($item->departure_airport_id, $h_airports)) {
+            $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
+            if (!$scheduledDepartureTime->between($startDate, $endDate)) {
+                return true;
+            }
+        }
+
+        if (in_array($item->arrival_airport_id, $h_airports)) {
+            $scheduledArrivalTime = Carbon::parse($item->scheduled_arrival_time);
+            if (!$scheduledArrivalTime->between($startDate, $endDate)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 
 
 
