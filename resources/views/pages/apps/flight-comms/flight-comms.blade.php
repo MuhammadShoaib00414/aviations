@@ -211,8 +211,10 @@
             top: 0px;
             left: 0px;
         }*/
-
-        .timeline-desc.mt-1.w-350px.defaultLine::before{
+        .w-350px {
+            width:370xp!important;
+        }
+        .timeline-desc.mt-1.w-370px.defaultLine::before{
             content: "";
             position: absolute;
             width: 7px;
@@ -223,7 +225,7 @@
             left: 0px;
         }
 
-        .timeline-desc.mt-1.w-350px.lightGrayLine::before{
+        .timeline-desc.mt-1.w-370px.lightGrayLine::before{
             content: "";
             position: absolute;
             width: 7px;
@@ -234,7 +236,7 @@
             left: 0px;
         }
 
-        .timeline-desc.mt-1.w-350px.redLine::before{
+        .timeline-desc.mt-1.w-370px.redLine::before{
             content: "";
             position: absolute;
             width: 7px;
@@ -245,7 +247,7 @@
             left: 0px;
         }
 
-        .timeline-desc.mt-1.w-350px.greenLine::before{
+        .timeline-desc.mt-1.w-370px.greenLine::before{
             content: "";
             position: absolute;
             width: 7px;
@@ -763,162 +765,181 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
-            var loadFlightsInterval;
-            function loadFlights(){
-                $(".filterBtn, #refresh, .dateSubmitButton, #btn_prev_date,#btn_next_date").attr('disabled', true);
-                $('#total-flights').text("");
-                var date = $("#input_date").val();
-                var tab = $(".filterBtn.bntActive").attr("id") || "";
-                var flight_id = "{{\Request::get('flight_id')}}";
-                if ($.fn.DataTable.isDataTable('#flights-container')) {
-                    $('#flights-container').DataTable().destroy(); //clear(). Clear and destroy the existing DataTable
-                    // $('#flights-container tbody').empty(); // Clear the table body only
+        var loadFlightsInterval;
+        var dataTable;
+        var totalRecords = 0;
+        function initializeDataTable(data) {
+            dataTable = $('#flights-container').DataTable({
+                processing: true,
+                data: data,
+                columns: [
+                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                ],
+                paging: false,
+                info: false,
+                searching: true,
+                order: [],
+                drawCallback: function(settings) {
+                    var api = this.api();
+                    var info = api.page.info();
+                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                    var displayMessage = filteredRecords == totalRecords 
+                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
+                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
+                    $('#total-flights').text(displayMessage);
                 }
-
-                $.ajax({
-                    url: "{{ route('flight.comms.flightCommsData') }}",
-                    method: 'GET',
-                    data: {
-                        date: date,
-                        tab: tab,
-                        flight_id: flight_id,
-                    },
-                    success: function(data) {
-                        var totalRecords = data.data.length;
-
-                        var dataTableRecords = $('#flights-container').DataTable({
-                            processing: true,
-                            data: data.data,
-                            columns: [
-                                { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
-                            ],
-                            paging: false,
-                            info: false,
-                            searching: true, // Enable searching
-                            order: [],
-                            drawCallback: function(settings) {
-                                // Update the total flights counter with the number of filtered rows
-                                var api = this.api();
-                                var info = api.page.info();
-                                var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                                if(filteredRecords == totalRecords){
-                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`;
-                                } else {
-                                    var displayMessage = `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
-                                }
-                                $('#total-flights').text(displayMessage);
-                            }
-                        });
-
-                        // Initial count of total flights
-                        $('#total-flights').text(`Showing 1 to ${totalRecords} of ${totalRecords} Flights`);
-
-                        // Search functionality
-                        $('#search_flight').on('keyup', function() {
-                            dataTableRecords.search($(this).val()).draw();
-                        });
-
-                        var searchVal =  $("#search_flight").val();
-                        if(searchVal != ""){
-                            dataTableRecords.search(searchVal).draw();
-                        }
-
-                        $(".filterBtn, #refresh, .dateSubmitButton, #btn_prev_date,#btn_next_date").attr('disabled', false);
-                        // Clear existing interval before setting a new one
-                        if (loadFlightsInterval) {
-                            clearInterval(loadFlightsInterval);
-                        }
-
-                        // Set a new interval to reload flights
-                        loadFlightsInterval = setInterval(loadFlights, 30000);
-                    }
-                });
-            }
-            loadFlights(); 
-
-            function anyChange(flight_id = null){
-                let currentUrl = window.location.href;
-                let url = new URL(currentUrl);
-                var date = $("#input_date").val();
-                let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
-                $("#headerDate").text(formattedDate)
-                url.searchParams.set('date', date);
-                if(flight_id != null){
-                    url.searchParams.set('flight_id', flight_id);
-                }
-                window.history.replaceState(null, null, url);
-            }
-            anyChange();
-
-            $('.dateFilter').datetimepicker({
-                format:'d-M-Y',
-                // value: new Date(),
-                timepicker:false,
-                // onChangeDateTime: function(ct, $i) {
-                //     listFlights();
-                //     // var formattedDate = moment(ct).format("DMMMYY H:mm").toUpperCase();
-                //     // if (formattedDate != "Invalid date") {
-                //     //     $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                //     // }
-                //     // $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
-                //     // $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                //     // $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-                // }
             });
 
-            $('#btn_prev_date').on('click', function() {
+            $('#total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+
+            $('#search_flight').on('keyup', function() {
+                dataTable.search($(this).val()).draw();
+            });
+        }
+ 
+        function updateDataTable(data) {
+            totalRecords = data.length; // Update totalRecords here as well
+            dataTable.clear();
+            dataTable.rows.add(data);
+            dataTable.draw();
+        }
+
+        function loadFlights(updateOnly = false) {
+            var date = $("#input_date").val();
+            var tab = $(".filterBtn.bntActive").attr("id") || "";
+            var flight_id  = getQueryParam('flight_id');
+
+            $.ajax({
+                url: "{{ route('flight.comms.flightCommsData') }}",
+                method: 'GET',
+                data: {
+                    date: date,
+                    tab: tab,
+                    flight_id: flight_id,
+                },
+                success: function(data) {
+                    if (updateOnly && dataTable) {
+                        updateDataTable(data.data);
+                    } else {
+                        initializeDataTable(data.data);
+                    }
+                    var searchVal = $("#search_flight").val();
+                    if (searchVal != "") {
+                        dataTable.search(searchVal).draw();
+                    }
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            loadFlights();
+
+            loadFlightsInterval = setInterval(function() {
+                loadFlights(true);
+            }, 10000);
+
+            $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
+                loadFlights(true);
+            });
+
+            $('#btn_prev_date').off('click').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
-                formatedDate = formatDate(currentDate)
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                loadFlights();
+                var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
+                $('.dateFilter').val(formattedDate);
+
+                if (loadFlightsInterval) {
+                    clearInterval(loadFlightsInterval);
+                    loadFlights(true);
+                }
+                loadFlightsInterval = setInterval(function() {
+                    loadFlights(true);
+                }, 10000);
+
                 anyChange();
             });
 
-            $('#btn_next_date').on('click', function() {
+            $('#btn_next_date').off('click').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
-                formatedDate = formatDate(currentDate)
-                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                loadFlights();
+                var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
+                $('.dateFilter').val(formattedDate);
+                if (loadFlightsInterval) {
+                    clearInterval(loadFlightsInterval);
+                    loadFlights(true);
+                }
+                loadFlightsInterval = setInterval(function() {
+                    loadFlights(true);
+                }, 10000);
                 anyChange();
             });
 
-            $(document).on("click",'.dateSubmitButton',function(){
-                loadFlights();
+            $(document).off('click').on("click",'.dateSubmitButton',function(){
+                if (loadFlightsInterval) {
+                    clearInterval(loadFlightsInterval);
+                    loadFlights(true);
+                }
+                loadFlightsInterval = setInterval(function() {
+                    loadFlights(true);
+                }, 10000);
                 anyChange();
             });
 
-            $(document).on("click","#refresh",function(){
+            $(document).off('click').on("click","#refresh",function(){
                 // var currentDate = new Date();
                 // var currentDate = moment().utc();
                 // $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
                 $('#search_flight').val("");
                 // $("#departure_flights").addClass("bntActive");
-                loadFlights();
+                if (loadFlightsInterval) {
+                    clearInterval(loadFlightsInterval);
+                    loadFlights(true);
+                }
+                loadFlightsInterval = setInterval(function() {
+                    loadFlights(true);
+                }, 10000);
                 anyChange();
             });
 
-            $(document).on("click",".filterBtn",function(){
+            $(document).off('click', '.filterBtn').on("click", ".filterBtn", function() {
                 var id = "";
                 if ($(".filterBtn").hasClass("bntActive")) {
                     id = $(".bntActive").attr('id');
                     $(".filterBtn").removeClass("bntActive");
                 }
                 if ($(this).attr('id') == "today_flights") {
-                    // var currentDate = new Date();
                     var currentDate = moment().utc();
                     $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
-                    $("#"+id).addClass("bntActive");
+                    $("#" + id).addClass("bntActive");
                 } else {
                     $(this).addClass("bntActive");
                 }
-                loadFlights();
+                if (loadFlightsInterval) {
+                    clearInterval(loadFlightsInterval);
+                    loadFlights(true);
+                }
+                loadFlightsInterval = setInterval(function() {
+                    loadFlights(true);
+                }, 10000);
                 anyChange();
             });
+        });
 
+        function anyChange(flight_id = null){
+            let currentUrl = window.location.href;
+            let url = new URL(currentUrl);
+            var date = $("#input_date").val();
+            let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+            $("#headerDate").text(formattedDate)
+            url.searchParams.set('date', date);
+            if(flight_id != null){
+                url.searchParams.set('flight_id', flight_id);
+            }
+            window.history.replaceState(null, null, url);
+        }
         
-
+        anyChange();
+        
         function getQueryParam(param) {
             let urlParams = new URLSearchParams(window.location.search);
             return urlParams.get(param);
@@ -929,6 +950,13 @@
             hit_me(flightID);
         }
 
+
+        $('.dateFilter').datetimepicker({
+            format:'d-M-Y',
+            timepicker:false,
+        });
+
+            
 
         function formatDate(currentDate) {
             var year = currentDate.getFullYear();
@@ -943,74 +971,41 @@
             }
         });
 
-        function listFlights(flight_id = ""){
-            if ($(".filterBtn").hasClass("bntActive")) {
-                var tab = $(".filterBtn.bntActive").attr("id");
-            }
-            var filterDAte  =   $('.dateFilter').val();
-            var search      =   $('#search_flight').val().trim()??"";
-
-            var c_flight_id =   flight_id??"";
-            var c_flight_id =   $("#c_flight_id").val()??"";
-
-            $.ajax({
-                url: "{{route('flight.comms.flightCommsFilter')}}",
-                method: 'GET',
-                data: {
-                    'date': filterDAte,
-                    'tab': tab,
-                    'search':search,
-                    'flight_id':c_flight_id
-                },
-                success: function(response) {
-                    jQuery('#checking').empty();
-                    jQuery('#checking').html(response);
-                },
-                error: function(xhr, status, error) {
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                        .responseJSON.message : "Failed to remove flight";
-                    toastr.error("Error", errorMessage, '');
-                }
-            });
-        }
 
         var loadChatsInterval;
+
         function hit_me(flight_id) {
-            if ($(".timeline-item").hasClass("leftPanelItemActive")) {
-                $(".timeline-item").removeClass("leftPanelItemActive");
-            }
+            $(".timeline-item").removeClass("leftPanelItemActive");
+            $("#" + flight_id).find('.timeline-item').addClass("leftPanelItemActive");
+
             anyChange(flight_id);
-            $("#"+flight_id).find('.timeline-item').addClass("leftPanelItemActive ");
+
             $.ajax({
                 type: 'POST',
                 url: '/flight-comm/get-flight',
-                data: {
-                    flight_id: flight_id
-                },
+                data: { flight_id: flight_id },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
-                    jQuery('.flightcommdetailget').html(response);
-                    // setInterval(get_chat, 2000);
+                    $('.flightcommdetailget').html(response);
                     get_attach(flight_id);
                     get_chat(flight_id);
-                    // listFlights(flight_id);
-                    // setTimeout(function() {
-                    // }, 2000);
 
                     if (loadChatsInterval) {
                         clearInterval(loadChatsInterval);
                     }
 
-                    // Set a new interval to reload flights
-                    loadChatsInterval = setInterval(get_chat, 10000);
+                    loadChatsInterval = setInterval(function() {
+                        get_chat(flight_id);
+                    }, 5000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
             });
         }
+
 
     </script>
     @endpush
