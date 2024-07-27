@@ -2316,25 +2316,21 @@
 
 
     function get_chat(flight_id = "") {
-
-        var chat_message = document.getElementById('chat_message').value;
-        // var flight_id = document.getElementById('flight_id').value;
-        if(flight_id == ""){
-            flight_id = document.getElementById('c_flight_id').value;
+        if (flight_id == "") {
+            flight_id = $('#c_flight_id').val();
         }
+
         $.ajax({
             type: 'GET',
             url: 'flight-comm/get_chat',
-            data: {
-                flight_id: flight_id
-            },
+            data: { flight_id: flight_id },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                jQuery('.chat-body').html(response);
+                $('.chat-body').html(response);
                 setTimeout(function() {
-                    var chatBody = jQuery('.chat-body');
+                    var chatBody = $('.chat-body');
                     chatBody.scrollTop(chatBody.prop('scrollHeight'));
                 }, 100);
             },
@@ -2342,7 +2338,6 @@
                 console.log("error in getting chat");
             },
         });
-
     }
 
     function check_in_save() {

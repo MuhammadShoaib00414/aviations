@@ -177,7 +177,7 @@
                 <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
                 <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                <div class="one fs-8 text-dark ps-1 inline-flex" style="height:24px;width:50px">
+                <div class="one fs-8 text-dark ps-1 inline-flex" id="msg-count-{{$item->id}}" style="height:24px;width:50px">
                     @if($item->unseen_chats_count > 0)
                     <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;position: absolute;right: 5px;">{{ $item->unseen_chats_count }}</div>
                     @endif

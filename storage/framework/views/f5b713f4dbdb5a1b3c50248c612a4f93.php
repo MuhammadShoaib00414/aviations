@@ -769,6 +769,8 @@
         var loadFlightsInterval;
         var dataTable;
         var totalRecords = 0;
+        var loadChatsInterval;
+
         function initializeDataTable(data) {
             dataTable = $('#flights-container').DataTable({
                 processing: true,
@@ -825,9 +827,9 @@
                         initializeDataTable(data.data);
                     }
                     var searchVal = $("#search_flight").val();
-                    if (searchVal != "") {
                         dataTable.search(searchVal).draw();
-                    }
+                    // if (searchVal != "") {
+                    // }
                 }
             });
         }
@@ -839,15 +841,17 @@
                 loadFlights(true);
             }, 10000);
 
-            $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
-                loadFlights(true);
-            });
+            // $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
+            //     loadFlights(true);
+            // });
 
             $('#btn_prev_date').off('click').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
                 $('.dateFilter').val(formattedDate);
+
+                removeFlightFromUrl()
 
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
@@ -865,6 +869,9 @@
                 currentDate.setDate(currentDate.getDate() + 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
                 $('.dateFilter').val(formattedDate);
+
+                removeFlightFromUrl()
+
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
                     loadFlights(true);
@@ -875,7 +882,8 @@
                 anyChange();
             });
 
-            $(document).off('click').on("click",'.dateSubmitButton',function(){
+            $(".dateSubmitButton").off('click').on("click",function(){
+                removeFlightFromUrl()
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
                     loadFlights(true);
@@ -909,8 +917,13 @@
                     $(".filterBtn").removeClass("bntActive");
                 }
                 if ($(this).attr('id') == "today_flights") {
+                    var date = $("#input_date").val();
                     var currentDate = moment().utc();
-                    $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
+                    var todayDate = moment(currentDate).format("DD-MMM-YYYY");
+                    if(todayDate != date){
+                        removeFlightFromUrl();
+                    }
+                    $('.dateFilter').val(todayDate);
                     $("#" + id).addClass("bntActive");
                 } else {
                     $(this).addClass("bntActive");
@@ -935,11 +948,27 @@
             url.searchParams.set('date', date);
             if(flight_id != null){
                 url.searchParams.set('flight_id', flight_id);
-            }
+            } 
+            // else {
+            //     url.searchParams.delete('flight_id');
+            // }
+
             window.history.replaceState(null, null, url);
         }
-        
         anyChange();
+        
+        function removeFlightFromUrl(){
+            let currentUrl = window.location.href;
+            let url = new URL(currentUrl);
+            url.searchParams.delete('flight_id');
+            window.history.replaceState(null, null, url);
+
+            $('.flightcommdetailget').empty();
+            
+            if (loadChatsInterval) {
+                clearInterval(loadChatsInterval);
+            }
+        }
         
         function getQueryParam(param) {
             let urlParams = new URLSearchParams(window.location.search);
@@ -973,7 +1002,6 @@
         });
 
 
-        var loadChatsInterval;
 
         function hit_me(flight_id) {
             $(".timeline-item").removeClass("leftPanelItemActive");

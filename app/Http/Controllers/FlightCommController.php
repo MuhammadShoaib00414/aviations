@@ -149,7 +149,18 @@ class FlightCommController extends Controller
         return false;
     }
 
-
+    public function mark_chat_seen(Request $request)
+    {
+        $chatIds = Chat::where('flight_id',$request->flight_id)->where('sender_id','<>',auth()->user()->id)->pluck('id');
+        if (!empty($chatIds)) {
+            ChatRecipient::whereIn('chat_id',$chatIds)
+                ->where('recipient_id',auth()->user()->id)
+                ->where('is_seen',0)
+                ->update([
+                    'is_seen'   =>  1,
+                ]);
+        }
+    }
 
 
     /*public function index(Request $request ){
@@ -389,7 +400,7 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.flight-comms',compact('flightSchedules','today','data','total_count','h_airports'));
     }*/
 
-    public function flightCommsFilter(Request $request)
+    /*public function flightCommsFilter(Request $request)
     {
         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
         $currentDate            =   Carbon::parse($request->date);
@@ -567,7 +578,7 @@ class FlightCommController extends Controller
         $total_count =  count($data);
 
         return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count','flight_id','h_airports'));
-    }
+    }*/
 
     public function departure(Request $request ){
         $startDate = Carbon::today();
@@ -4236,37 +4247,5 @@ $mhb_dhr
         return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
     }
 
-    public function search_flight(Request $request ){
-        $startDate = $request->date;
-        $today = $request->date;
-        $data=array();
-        // $endDate = $startDate->copy()->addHours(23)->addMinutes(59)->addSeconds(59);
 
-        $flightSchedules    = Flight::with('airline:id,picture', 'departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
-                            ->whereDate('flight_datetime',$startDate)
-                            ->orderBy('id','DESC')->get();
-                foreach($flightSchedules as $item){
-
-                    $data[]=[
-                        'flight_id'=>  $item->id,
-                        'flight_info'=>  $item->flight_info ?? '',
-                        'aircraft_aircraft_gate' =>  "|" .$item->aircraft?->name . "|" . "({$item->aircraft?->aircraftType?->icao})",
-                        'airline_picture' =>  $item->airline->picture ?? '',
-                        'departure_code' => $item->departureAirport->iata_code ?? '',
-                        'arrival_code' => $item->arrivalAirport->iata_code ?? '',
-                        'atd' => formatTimestamps($item->atd),
-                        'std' => formatTimestamps($item->std),
-                        'etd' => formatTimestamps($item->etd),
-                        'ptd' => formatTimestamps($item->ptd),
-                        'ata' => formatTimestamps($item->ata),
-                        'sta' => formatTimestamps($item->sta),
-                        'pta' => formatTimestamps($item->pta),
-                        'eta' => formatTimestamps($item->eta),
-                    ];
-                }
-                $total_count =  count($flightSchedules);
-                $data;
-
-        return view('pages.apps.flight-comms.flightcomm_flight_filter',compact('flightSchedules','today','data','total_count'));
-    }
 }
