@@ -1,0 +1,2854 @@
+<div class="card" id="kt_chat_messenger">
+    <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
+        <div class="row width100">
+            <div class="col-lg-9">
+                <div class="row">
+                    <div class="col">
+
+                        <a class="rightPanelAirlineNo fw-bolder fs-2 mt-3" target="_blank"
+                            href="#"><?php echo e($flight_details['flight']['flight_info']); ?></a>
+                        <a class="rightPanelAirlineReg text-dark fs-4 ps-3">
+                            <?php echo e($flight_details['aircraft_aircraft_gate']); ?></a>
+                    </div>
+                    <div class="col mt-1">
+                        <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">GATE:</a>
+                        <a><?php echo e($flight_details['flight']['gate']); ?></a>
+                        <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
+                        <a><?php echo e($flight_details['flight']['pos']); ?></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col card-toolbar justify-content-end">
+                <div class="d-flex">
+                    <button type="button"
+                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
+                        FLIGHT</button>
+                </div>
+            </div>
+        </div>
+        <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"
+                    role="tab">Chat</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false" role="tab"
+                    tabindex="-1">TRC</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false" role="tab"
+                    tabindex="-1">CKIN</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_3" aria-selected="false" role="tab"
+                    tabindex="-1">ARR</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab"
+                    tabindex="-1">PIC</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'MVT'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
+                    tabindex="-1">MVT</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'LDM'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_6" aria-selected="false" tabindex="-1"
+                    role="tab">LDM</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'LIR'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_7" aria-selected="false" tabindex="-1"
+                    role="tab">LIR</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'LDS'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_8" aria-selected="false" tabindex="-1"
+                    role="tab">LDS</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'NOCTOC'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_9" aria-selected="false" tabindex="-1"
+                    role="tab">NOTOC</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'CPM'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_10" aria-selected="false"
+                    role="tab" tabindex="-1">CPM</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, ['PAL', 'CAL']); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_11" aria-selected="false"
+                    tabindex="-1" role="tab">PAL/CAL</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'PSM'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_12" aria-selected="false"
+                    tabindex="-1" role="tab">PSM</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'PTM'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_13" aria-selected="false"
+                    tabindex="-1" role="tab">PTM</a>
+            </li>
+            <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" <?php echo check_msg_available($flight_messages, 'SOD'); ?>>
+                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_14" aria-selected="false"
+                    tabindex="-1" role="tab">SOD</a>
+            </li>
+
+        </ul>
+    </div>
+    <div class="tab-content">
+        <div class="chat tab-pane active show" id="kt_tab_pane_0">
+            <div class="card-body" id="kt_chat_messenger_body">
+                <div class="scroll-y h-400px" data-kt-element="messages" data-kt-scroll="true"
+                    data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                    data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
+                    data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
+                    data-kt-scroll-offset="5px">
+
+                    <div class="container">
+                        <div class="content container-fluid bootstrap snippets bootdey">
+                            <div class="row row-broken">
+
+                                <div class="col-sm-12 col-xs-12 chat" tabindex="5001">
+                                    <div class=" decor-default">
+                                        <div class="chat-body" id="chat-body">
+
+                                            
+
+
+
+
+                                        </div>
+
+                                        <div class="appendme ">
+                                            <div id="appendTemplate" style="display: none">
+                                                <div class="answer right float-end ">
+                                                    <div class="avatar h-40px w-40px">
+                                                        <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
+                                                            class="rounded-circle" alt="User name">
+                                                        <div class="status offline"></div>
+                                                    </div>
+                                                    <div class="text text-dark check">
+                                                        <div class="name text-end">Alexander Herthic - FRA
+                                                        </div>
+                                                        <div id="chat_message_show"></div>
+                                                        <div class="time text-end">07 NOV, 2023 22:00</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer pt-4c pb-0" id="kt_chat_messenger_footer">
+                <div class="d-flex justify-content-around align-items-center">
+
+                    <div class="d-flex align-items-center">
+                        <button class="w-125px submitButton"id="toggleTabButton" type="button"
+                            data-kt-element="send">Update Info</button>
+                        <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
+                            data-bs-toggle="modal" data-bs-target="#attchmentModal">
+                            <i
+                                class="ki-duotone ki-paper-clip fs-3 clip bg-dark text-light rounded-circle p-2 fs-6"></i>
+                        </button>
+                    </div>
+                    <input type="hidden" id="c_flight_id" value="<?php echo e($flight_details['flight']['id']); ?>">
+                    <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
+                        id="chat_message"></textarea>
+                    <button class=" submitButton w-80px px-2" data-kt-element="send" onclick="chat()">Send</button>
+                </div>
+            </div>
+            
+
+            <div id="toggleTab">
+                <div
+                    class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded pb-0">
+                    <div class="col-lg-10 col-md-12 col-sm-6 px-0">
+                        <div class="d-flex align-items-center mt-2">
+                            <ul class="nav nav-tabs nav-line-tabs mt-0" role="tablist">
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#trc" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                                        tabindex="-1">TRC</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#chkin" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">CHECK
+                                        IN</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#ssr" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">SSR</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="true" href="#arr" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">ARR</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#pts" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">PTS</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#dsr" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">DSR</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">FHR</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">STAFF</a>
+                                </li>
+                                <li class="nav-item-inner" role="presentation">
+                                    <a role="tab" aria-selected="false" href="#occ" data-bs-toggle="tab"
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                        tabindex="-1">OCC</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-sm-6 pe-0">
+                        <div class="d-flex  float-end">
+                            <button class="submitButton w-100px">Save
+                                Changes</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content p-3 pt-0">
+                    
+                    <?php
+                        $total_value = 0;
+                        $total_bags = 0;
+                        if (
+                            !empty($flight_details['flight']['sector_ldm']) &&
+                            $flight_details['flight']['sector_ldm'] != '-'
+                        ) {
+                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                $total_value += is_numeric($item['pax_a_actual']) ? $item['pax_a_actual'] : 0;
+                                $total_value += is_numeric($item['pax_c_actual']) ? $item['pax_c_actual'] : 0;
+                                $total_value += is_numeric($item['pax_w_actual']) ? $item['pax_w_actual'] : 0;
+                                $total_value += is_numeric($item['pax_y_actual']) ? $item['pax_y_actual'] : 0;
+                                $total_bags += is_numeric($item['baggage_pcs']) ? $item['baggage_pcs'] : 0;
+                            }
+                        }
+                        $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
+                            ? $flight_details['flight']['pax_a_actual']
+                            : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_c_actual'])
+                            ? $flight_details['flight']['pax_c_actual']
+                            : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
+                            ? $flight_details['flight']['pax_w_actual']
+                            : 0;
+                        $total_value += is_numeric($flight_details['flight']['pax_y_actual'])
+                            ? $flight_details['flight']['pax_y_actual']
+                            : 0;
+                        $total_bags += is_numeric($flight_details['flight']['baggage_pcs'])
+                            ? $flight_details['flight']['baggage_pcs']
+                            : 0;
+
+                        $total_value_inf = 0;
+                        if (
+                            !empty($flight_details['flight']['sector_ldm']) &&
+                            $flight_details['flight']['sector_ldm'] != '-'
+                        ) {
+                            foreach ($flight_details['flight']['sector_ldm'] as $item) {
+                                $total_value_inf += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
+                            }
+                        }
+                        $total_value_inf += is_numeric($flight_details['flight']['pax_inf_actual'])
+                            ? $flight_details['flight']['pax_inf_actual']
+                            : 0;
+                    ?>
+                    
+
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.trc_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.check_in_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.srs_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.arr_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.pts_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.dsr_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.fhr_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.staff_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                    
+                    <?php echo $__env->make('pages.apps.flight-comms.partials.occ_bottom', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
+                    
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="upperTrc tab-pane" id="kt_tab_pane_1">
+            <div class="d-flex flex-stack m-3">
+                <div class="width100 align-items-center ms-2">
+                    <div class="row">
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Flight No</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['flight']['flight_info']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Callsign</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px"></div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 px-1">
+                            <label class="control-label">Date</label>
+                            <div class="greysmallFeild text-start border-0 ps-2">
+                                <?php echo e($flight_details['scheduled_departure_date'] ?? ''); ?></div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">A/C Type</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['aircraft']['aircraftType']['icao']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 px-1">
+                            <label class="control-label">A/C REGN</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['aircraft']['aircraftType']['iata']); ?>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Gate</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width69">
+                                <?php echo e($flight_details['flight']['trcs']['gate_trc']); ?></div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-0">
+                            <label class="control-label">POS</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width69">
+                                <?php echo e($flight_details['flight']['trcs']['pos_trc']); ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-95px  m-2">
+                <table class=" tabLowerTrc2 float-start w-25">
+                    <tbody>
+                        <tr class="h-lg-25px">
+                            <td class="tabLowerTrc3trc border border-0">
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field h-20px fw-bold fs-8 w-30px text-center border-0   tabLowerTrc5 pt-0">
+                                    F</div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field tabLowerTrc5 h-20px fw-bold fs-8 w-30px text-center border-0  pt-0">
+                                    C</div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field tabLowerTrc5 h-20px fw-bold fs-8 w-30px text-center border-0  pt-0">
+                                    W</div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field tabLowerTrc5 h-20px fw-bold fs-8 w-30px text-center border-0  pt-0">
+                                    Y</div>
+                            </td>
+                        </tr>
+                        <tr class="h-lg-25px">
+                            <td class=" text-start ps-0 fs-8 fw-bold border-0">
+                                CFG</td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    559
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    321
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    095
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px w-30px fs-8 text-center border-0 ">
+                                    861
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="h-lg-25px">
+                            <td class=" text-start ps-0 fs-8 fw-bold border-0">
+                                BKD</td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    895
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    762
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    302
+                                </div>
+                            </td>
+                            <td class="tabLowerTrc4trc">
+                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
+                                    951
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                <table class="tabLowerTrc2 float-start w-75 ps-5">
+
+                    <tbody>
+                        <tr class="h-lg-30px">
+                            <td class=" text-start ps-0 border-0 fs-8 fw-bold ps-lg-15 w-125px">
+                                TRC</td>
+                            <td colspan="4" class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field tabLowerTrc5 fs-8 h-20px w-100 border-0  text-start ps-1 pt-0">
+                                    <?php echo e($flight_details['flight']['trcs']['name']); ?></div>
+                            </td>
+                        </tr>
+
+                        <tr class="h-lg-25px">
+                            <td class=" text-start ps-0 fs-8 fw-bold border-0 ps-lg-15 w-125px align-top">
+                                TRC RMKS</td>
+                            <td colspan="4" class="tabLowerTrc4trc">
+                                <div
+                                    class="input-field tabLowerTrc5 w-100 fs-8 h-20px border border-secondary text-start ps-1 min-h-50px pt-0">
+                                    <?php echo e($flight_details['flight']['trcs']['remarks']); ?></div>
+                            </td>
+
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex flex-stack trcTableMain  m-2">
+
+                <div class=" me-5 table-responsive mt-1">
+                    <table class="table table-striped-columns table-sm table-light table-bordered border-gray">
+                        <thead>
+                            <tr>
+                                <th colspan="8" class="table-heading-conf border-bottom border-dark fw-bold">A/C
+                                    Data</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class=" text-start ps-2 border-white">CREW</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['crew']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">PANTRY</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['pantry']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">Captain</td>
+                                <td class=" text-center border-0 w-100 text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['captain']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">UPLIFTED</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['uplifted']); ?>
+
+                                </td>
+                            </tr>
+
+                            <tr>
+
+                                <td class=" text-start ps-2 border-white">DOW</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['dow']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">DOI</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['doi_trc']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">MTOW</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['mtow']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">RTOW</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['rtow']); ?>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-striped-columns table-sm table-light table-bordered border-gray">
+                        <thead>
+                            <tr>
+                                <th colspan="6" class="table-heading-conf border-bottom border-dark fw-bold">Fuel
+                                    Data</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class=" text-start ps-2 border-white">TAXI+APU</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['taxi']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">BLOCK</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['block']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">TRIP</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['trip']); ?>
+
+                                </td>
+
+                            </tr>
+                            <tr>
+
+                                <td class=" text-start ps-2 border-white">TAKE OFF</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['take_off']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">ALTN</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['altn']); ?>
+
+                                </td>
+                                <td class=" text-start ps-2 border-white">EET</td>
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['eet']); ?>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="d-flex mt-n5">
+                    <div class=" tabLowerTrc1 rounded w-100">
+                        <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                            TOTAL ONBOARD
+                        </div>
+                        <table class="w-100 border-0">
+                            <tbody>
+                                <tr>
+                                    <td class="text-danger y-row fw-bold py-17 fs-2 border-0 w-100 px-5">
+                                        123+4 INF + 1 J/S</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex flex-stack  m-2">
+                <div class="d-flex table-responsive w-100">
+                    <table class="w-100 table table-striped table-sm table-light table-bordered border-gray">
+                        <thead>
+                            <tr>
+                                <th>DEST</th>
+                                <th>POS</th>
+                                <th>L/R</th>
+                                <th>CONTENT</th>
+                                <th>ULD ID</th>
+                                <th>OWNER</th>
+                                <th>PCS</th>
+                                <th>WT</th>
+                                <th>VR</th>
+                                <th>NOTOC</th>
+                                <th>DETAILS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+
+                            <tr>
+                                <td class=" text-start ps-2 border-white">
+                                    <?php echo e($flight_details['flight']['trcs']['crew']); ?></td>
+                                
+                                <td class=" text-center border-0 w-60px">
+                                    <?php echo e($flight_details['flight']['trcs']['pos_2']); ?></td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['lr']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['content']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['uld_id']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['owner']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['pcs']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['wt']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['vr']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['noctoc']); ?> </td>
+                                <td class=" border-0  text-start ps-2 pt-1">
+                                    <?php echo e($flight_details['flight']['trcs']['details']); ?> </td>
+                                
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="upperCkin tab-pane" id="kt_tab_pane_2">
+            <div class="d-flex flex-stack m-3">
+                <div class="width100 align-items-center ms-2">
+                    <div class="row">
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Flight No</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['flight']['flight_info']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Callsign</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px"></div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 px-1">
+                            <label class="control-label">Date</label>
+                            <div class="greysmallFeild text-start border-0 ps-2">
+                                <?php echo e($flight_details['scheduled_departure_date'] ?? ''); ?></div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">A/C Type</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['aircraft']['aircraftType']['icao']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 px-1">
+                            <label class="control-label">A/C REGN</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                                <?php echo e($flight_details['aircraft']['aircraftType']['iata']); ?>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-1 col-sm-6 px-1">
+                            <label class="control-label">Gate</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width69">
+                                <?php echo e($flight_details['flight']['gate']); ?></div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 px-0">
+                            <label class="control-label">POS</label>
+                            <div class="greysmallFeild text-start border-0 ps-2 width69">
+                                <?php echo e($flight_details['flight']['pos']); ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="tabLowerTrc1 p-1 rounded py-2 mt-5">
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">CFG</label>
+                            <div class=" d-flex">
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">569</div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">565</div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">132</div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">789</div>
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">CKIN DESK No.</label>
+                            <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['ckin_desk_no']); ?></div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">No OF CKIN DESK USED</label>
+                            <div class="input-field fs-8 checkinUpperFieldsmall ps-3 h-20px">
+                                <?php echo e($flight_details['flight']['ckin_desk_used']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT CKIN</label>
+                            <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
+                                <?php echo e($flight_details['flight']['ckin_secured']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT GATE</label>
+                            <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
+                                <?php echo e($flight_details['flight']['secured_gate']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">CKIN OPENED &nbsp; &nbsp; </label>
+                            <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['ckin_opened']['time']); ?></div>
+                        </div>
+                    </div>
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">CKIN CLOSED</label>
+                            <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['ckin_closed']['time']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">BDG GATE OPENED</label>
+                            <div class="input-field w-55px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['bdg_gate_opened']['time']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">BDG STARTED</label>
+                            <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['bdg_gate_started']['time']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">BDG COMPLETED</label>
+                            <div class="input-field ms-1 w-65px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['bdg_gate_completed']['time']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tabLowerTrc1 p-1 rounded py-2 mt-3">
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">CKIN STAFF</label>
+                            <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
+                                <?php echo e($flight_details['flight']['ckin_staff']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">GATE STAFF</label>
+                            <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['gate_staff']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row w-100 ms-1 mt-2">
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold w-75px">SPVR</label>
+                            <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['spvr']); ?>
+
+                            </div>
+                        </div>
+                        <div class="col d-flex p-0">
+                            <label class="fs-8 fw-bold">SPVR RMKS</label>
+                            <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                                <?php echo e($flight_details['flight']['spvr_remarks']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row w-100 ms-0 mt-3">
+                    <div class="col-lg-4 col-sm-6 pe-2 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded p-1">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                BOOKED PAX
+                            </div>
+                            <table class="ms-5">
+                                <thead>
+                                    <th class="text-center p-0">F</th>
+                                    <th class="text-center p-0">C</th>
+                                    <th class="text-center p-0">W</th>
+                                    <th class="text-center p-0">Y</th>
+                                    <th class="text-center p-0">INF</th>
+                                </thead>
+                                <tbody>
+                                    <td class="ps-3">
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            865
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            236
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            789
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            323
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            456
+                                        </div>
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 pe-2 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded p-1">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                ACTUAL PAX
+                            </div>
+                            <table class="ms-5">
+                                <thead>
+                                    <th class="text-center p-0">F</th>
+                                    <th class="text-center p-0">C</th>
+                                    <th class="text-center p-0">W</th>
+                                    <th class="text-center p-0">Y</th>
+                                    <th class="text-center p-0">INF</th>
+                                </thead>
+                                <tbody>
+                                    <td class="ps-3">
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            132
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            541
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            213
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            656
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            154
+                                        </div>
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 p-0 pe-0 ">
+                        <div class="upperckinTable tabLowerTrc1 rounded p-1">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                CATERING
+                            </div>
+                            <table class="ms-5">
+                                <thead>
+                                    <th class="text-center p-0">F</th>
+                                    <th class="text-center p-0">C</th>
+                                    <th class="text-center p-0">W</th>
+                                    <th class="text-center p-0">Y</th>
+                                    <th class="text-center p-0">INF</th>
+                                </thead>
+                                <tbody>
+                                    <td class="ps-3">
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            652
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            521
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            787
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            323
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            541
+                                        </div>
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row w-100 ms-0 mt-3">
+                    <div class="col-lg-4 col-sm-6 pe-2 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                PAX TYPE
+                            </div>
+                            <table class="ms-5">
+                                <thead>
+                                    <th class="text-center p-0">A</th>
+                                    <th class="text-center p-0">M</th>
+                                    <th class="text-center p-0">F</th>
+                                    <th class="text-center p-0">C</th>
+                                    <th class="text-center p-0">I</th>
+                                </thead>
+                                <tbody>
+                                    <td class="ps-3">
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            323
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            233
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            848
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            565
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            513
+                                        </div>
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 pe-2 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                SEAT AREA
+                            </div>
+                            <table class="ms-5">
+                                <thead>
+                                    <th class="text-center p-0">OA</th>
+                                    <th class="text-center p-0">OB</th>
+                                    <th class="text-center p-0">OC</th>
+                                    <th class="text-center p-0">OD</th>
+                                    <th class="text-center p-0">OE</th>
+                                </thead>
+                                <tbody>
+                                    <td class="ps-3">
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            328
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            232
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            452
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            401
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                            123
+                                        </div>
+                                    </td>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 pe-0 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                BAGGAGE AT CKIN &nbsp; &nbsp; BAGGAGE AT GATE
+                            </div>
+                            <div class="tables d-flex">
+                                <table class="ms-5">
+                                    <thead>
+                                        <th class="text-center p-0">PCs</th>
+                                        <th class="text-center p-0">WT</th>
+                                    </thead>
+                                    <tbody>
+                                        <td class="ps-3">
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                45
+                                        </td>
+                                        <td>
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                236
+                                        </td>
+                                    </tbody>
+                                </table>
+                                <table class=" ms-15">
+                                    <thead>
+                                        <th class="text-center p-0">PCs</th>
+                                        <th class="text-center p-0">WT</th>
+                                    </thead>
+                                    <tbody>
+                                        <td>
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                78
+                                        </td>
+                                        <td>
+                                            <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
+                                                786
+                                        </td>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row w-100 ms-0 mt-3">
+                    <div class="col-lg-8 col-sm-6 pe-2 ps-0">
+                        <div class="upperckinTable tabLowerTrc1 rounded">
+                            <div class="fs-7 border-bottom fw-bold ps-2 border-2">
+                                FLIGHT BRIEFING
+                            </div>
+                            <table class="width100 border-0">
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border border-0">SPECIALS: &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_special']); ?> </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="p-2 border border-0">BOOKING STATUS: &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_booking_status']); ?>
+
+                                        </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="p-2 border border-0">SCHEDULE INFO: &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_schedule_info']); ?> </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="p-2 border border-0">DOCS CHECK: &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_docs_check']); ?> </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="p-2 border border-0">RAMP (SPECIAL): &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_ramp']); ?>
+
+                                        </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="p-2 border border-0">OTHERS: &nbsp;&nbsp;&nbsp;
+                                            <?php echo e($flight_details['flight']['flight_other']); ?> </td>
+                                    </tr>
+                                    <tr class="border border-0">
+                                        <td class="b-row pb-3 pt-0 border border-0">
+                                            <button class="submitButton float-end me-2" data-bs-toggle="modal"
+                                                type="button" data-bs-target="#kt_modal_scrollable_1">View
+                                                More</button>
+                                            <div class="modal fade" tabindex="-1" id="kt_modal_scrollable_1">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header p-2">
+                                                            <h5 class="modal-title ps-2">Flight
+                                                                briefing</h5>
+                                                            <div class="btn btn-icon btn-sm btn-active-light-primary ms-2"
+                                                                data-bs-dismiss="modal">
+                                                                <i class="ki-duotone ki-cross fs-2x"><span
+                                                                        class="path1"></span><span
+                                                                        class="path2"></span></i>
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="modal-body m-3 min-h-700px">
+                                                            <h6>SPECIALS:</h6>
+                                                            <p class="text-wrap fs-7"> ipsum dolor,
+                                                                sit amet consectetur adipisicing elit.
+                                                                Ea dolorem accusamus ad excepturi
+                                                                explicabo voluptatum optio similique,
+                                                                dolorum quos repudiandae? Ipsum maxime
+                                                                provident nihil ipsa exercitationem
+                                                                aspernatur quae, laborum culpa
+                                                                recusandae maiores suscipit incidunt in
+                                                                sit ex voluptatem enim, earum aperiam
+                                                                reiciendis at. Assumenda iure modi quia
+                                                                voluptatum voluptatem dolores unde
+                                                                blanditiis perferendis cum atque nulla
+                                                                eum mollitia, dolore vero, rem maxime,
+                                                                numquam hic magnam? Debitis non fugit
+                                                                eveniet excepturi culpa molestias
+                                                                dolorem ipsum cum dolore rem minus
+                                                                necessitatibus, distinctio maxime sed
+                                                                est autem ea perspiciatis aliquam
+                                                                numquam, voluptas aliquid rerum ex
+                                                                corporis enim? Ipsa facere quia tempore,
+                                                                mollitia libero harum sapiente odio
+                                                                architecto repellendus incidunt,
+                                                                perferendis sint, suscipit est
+                                                                voluptates consectetur soluta aliquam
+                                                                minus molestias magni temporibus
+                                                                blanditiis vel. Maxime adipisci
+                                                                repellendus vero fuga ipsa aliquam porro
+                                                                cumque suscipit, nihil ducimus
+                                                                consectetur aperiam optio officia sequi
+                                                                animi et tempora unde perspiciatis
+                                                                architecto hic alias at beatae ab cum.
+                                                                Eaque consequuntur officiis quos id quo
+                                                                tempora magni aliquid iure amet fuga
+                                                                quod enim dolorum tempore, nihil, illo
+                                                                fugit alias assumenda velit earum! At
+                                                                quos eius dignissimos fuga, alias
+                                                                blanditiis odio! Quibusdam magni sint
+                                                                eos consequuntur minima ex illo pariatur
+                                                                architecto odio veniam numquam facilis
+                                                                mollitia, vitae illum. Vitae, maxime.
+                                                                Quibusdam nesciunt modi hic similique
+                                                                quaerat molestias libero magni, pariatur
+                                                                consectetur nisi eos asperiores
+                                                                accusamus iusto dolores assumenda.<br>
+                                                            </p>
+                                                            <h6>BOOKING STATUS:</h6>
+                                                            <p class="text-wrap fs-7"> Velit, tempore
+                                                                consequatur perferendis voluptates
+                                                                tempora eveniet! Beatae, expedita facere
+                                                                iure quo possimus fugiat doloremque et
+                                                                ratione modi nihil sed reiciendis
+                                                                sapiente labore itaque velit dolore
+                                                                officiis ipsam optio commodi distinctio
+                                                                necessitatibus magni? Nobis consectetur
+                                                                facilis iusto aliquam qui explicabo
+                                                                deleniti delectus expedita asperiores
+                                                                vero? Pariatur itaque suscipit fuga
+                                                                saepe quis incidunt quidem
+                                                                reprehenderit. Repellendus debitis
+                                                                ducimus accusamus ratione libero quas
+                                                                impedit! Vero deleniti soluta, inventore
+                                                                culpa omnis beatae libero dolorum veniam
+                                                                adipisci voluptatum fugiat esse id
+                                                                voluptates quaerat? Corrupti quos amet
+                                                                corporis suscipit aut? Repellendus nam
+                                                                animi, itaque quibusdam error
+                                                                accusantium voluptate omnis ratione
+                                                                magnam dolorum nemo maxime officiis
+                                                                veniam temporibus provident! Officia
+                                                                voluptate odio alias sapiente explicabo
+                                                                expedita excepturi in, dolores aliquid
+                                                                esse porro, provident culpa, sequi
+                                                                eligendi. Laborum molestias sed omnis
+                                                                id, atque molestiae in. Fuga, alias?
+                                                                Perspiciatis animi saepe laborum harum
+                                                                a, dolorem iste!<br></p>
+                                                            <h6>SCHEDULE INFO:</h6>
+                                                            <p class="text-wrap fs-7"> Nihil delectus
+                                                                minima perspiciatis, debitis nostrum
+                                                                aliquid. Ab libero est, porro excepturi
+                                                                maiores voluptate aperiam similique
+                                                                quibusdam molestiae, incidunt
+                                                                perferendis veritatis nisi dignissimos
+                                                                aliquam voluptatem. Facere corrupti
+                                                                incidunt necessitatibus laborum quis
+                                                                quidem numquam aliquid fuga optio!
+                                                                Ducimus, adipisci eveniet? Eligendi
+                                                                necessitatibus reprehenderit aliquid
+                                                                beatae hic, officia eum tempore
+                                                                veritatis. Esse, facilis soluta fugiat
+                                                                voluptate libero totam architecto
+                                                                pariatur illo dolorum ipsum nesciunt
+                                                                recusandae doloremque rem necessitatibus
+                                                                voluptatem nulla. Nulla commodi, eveniet
+                                                                magnam expedita neque voluptate
+                                                                recusandae id veritatis odio illum eius
+                                                                corrupti tenetur veniam ratione non
+                                                                error hic minima repellat doloremque
+                                                                modi autem optio pariatur? Quos
+                                                                consequuntur unde aut veniam consequatur
+                                                                in hic optio? Similique, quod dolores
+                                                                temporibus animi repudiandae accusamus
+                                                                exercitationem expedita deserunt dolorem
+                                                                beatae, est facilis facere consectetur
+                                                                illo nostrum blanditiis! Maxime pariatur
+                                                                sint id molestias aspernatur eos magnam
+                                                                expedita fugiat quam placeat alias
+                                                                consequuntur voluptas, unde excepturi
+                                                                incidunt officia assumenda libero
+                                                                quisquam impedit nemo quis facilis
+                                                                molestiae! Dolorum, dicta non quasi
+                                                                maiores laudantium magnam? Beatae
+                                                                deserunt blanditiis corporis impedit?
+                                                                Nobis excepturi eos autem, quaerat
+                                                                beatae cum iure accusamus optio
+                                                                perspiciatis, tenetur blanditiis
+                                                                repudiandae earum suscipit maiores ut
+                                                                magnam laboriosam at omnis distinctio.
+                                                                Sapiente optio, et, iste consequatur
+                                                                dolores necessitatibus aperiam facilis,
+                                                                veritatis minima deleniti sunt beatae
+                                                                tempore libero magni distinctio. Itaque
+                                                                error molestiae natus minus eum
+                                                                explicabo doloribus dicta quam magnam
+                                                                quaerat, maxime ipsa dignissimos rem
+                                                                odio, tempora eaque assumenda nihil?
+                                                                <br>
+                                                            </p>
+                                                            <h6>DOCS CHECK:</h6>
+                                                            <p class="text-wrap fs-7"> Id magnam, quia
+                                                                doloribus in, deserunt dolor dolore
+                                                                omnis cumque porro corporis optio,
+                                                                quisquam perferendis. Quidem nobis
+                                                                voluptates reprehenderit! Iusto vero
+                                                                quibusdam natus! Dolorem voluptatibus,
+                                                                optio voluptate maiores mollitia id non
+                                                                impedit placeat velit quisquam
+                                                                repellendus, rerum assumenda
+                                                                perspiciatis. Minus tempora, in
+                                                                reiciendis asperiores quasi consectetur
+                                                                debitis assumenda at a provident
+                                                                necessitatibus consequatur, nesciunt
+                                                                accusamus. Natus voluptates nisi
+                                                                deserunt architecto veniam enim
+                                                                perferendis quae reiciendis doloremque
+                                                                laborum, aut tempore aliquid rem autem
+                                                                culpa maxime expedita cum aperiam ut
+                                                                quam voluptatibus quidem. Fuga deserunt
+                                                                iure eveniet, ipsam sit aut vitae
+                                                                pariatur ducimus sint optio autem, omnis
+                                                                corrupti ab! Dignissimos accusamus
+                                                                animi, sit minus cumque iusto placeat
+                                                                voluptatem, qui quidem optio excepturi
+                                                                commodi ipsum at eum numquam suscipit
+                                                                temporibus earum maxime libero, ex
+                                                                architecto cum pariatur! Ratione nam
+                                                                officia temporibus dolor, dicta
+                                                                laboriosam. Reiciendis aliquid ipsum
+                                                                aut, vitae quas voluptas similique
+                                                                consequuntur incidunt beatae quae,
+                                                                perspiciatis sequi porro, perferendis
+                                                                eaque. In, exercitationem perferendis
+                                                                dolor praesentium itaque asperiores
+                                                                dicta illum libero sit, aperiam fugiat
+                                                                officiis nostrum. Totam inventore omnis
+                                                                quae! Eligendi, cupiditate repudiandae,
+                                                                ratione atque unde libero ex adipisci
+                                                                doloribus tenetur voluptatum, placeat
+                                                                alias at temporibus!<br></p>
+                                                            <h6>RAMP (SPECIAL):</h6>
+                                                            <p class="text-wrap fs-7"> Totam alias
+                                                                accusamus voluptatibus dolore facere
+                                                                odio at pariatur, porro aliquid, libero
+                                                                reprehenderit debitis voluptatum sed
+                                                                necessitatibus. Quod quisquam iste
+                                                                provident minima, eum consequuntur est,
+                                                                ipsam, ullam beatae possimus eveniet.
+                                                                Delectus soluta amet dicta veniam?
+                                                                Consectetur laborum officiis numquam a.
+                                                                Expedita possimus alias id maiores,
+                                                                ipsum iure consequuntur inventore
+                                                                aperiam tempora dignissimos cupiditate
+                                                                sit molestiae soluta quis ipsam veniam
+                                                                cum ratione unde optio, nesciunt iusto
+                                                                illo repellendus voluptates earum?
+                                                                Debitis laboriosam a earum vel sint aut
+                                                                perspiciatis vitae. Veniam dolor
+                                                                laudantium dolore placeat, nobis
+                                                                repellendus sequi quo et nam esse cumque
+                                                                totam ex sapiente ducimus ipsum qui
+                                                                natus ullam minima deserunt vero?
+                                                                Veritatis, delectus! Aut consectetur<br>
+                                                            </p>
+                                                            <h6>OTHERS:</h6>
+                                                            <p class="text-wrap fs-7"> voluptatem qui
+                                                                ab quae iure rem consequatur saepe
+                                                                doloremque expedita harum quasi, a
+                                                                tempore culpa ut sed, esse vitae soluta.
+                                                                Veritatis aliquam suscipit earum
+                                                                sapiente obcaecati quibusdam voluptatem
+                                                                voluptatibus atque, officiis doloremque
+                                                                fuga corrupti ratione eius facilis
+                                                                assumenda labore doloribus sequi rerum?
+                                                                Delectus natus vel provident non libero
+                                                                quibusdam exercitationem corporis iste
+                                                                optio soluta odio distinctio illum porro
+                                                                fugiat ea commodi laborum sapiente
+                                                                asperiores, alias cum nesciunt nihil.
+                                                                Eius pariatur, sequi excepturi molestiae
+                                                                consequatur nulla sunt, explicabo soluta
+                                                                repellendus maiores expedita odio
+                                                                asperiores, blanditiis natus? Veritatis,
+                                                                non at! Quidem corporis perspiciatis
+                                                                fuga omnis dicta exercitationem nostrum,
+                                                                culpa molestias provident, reprehenderit
+                                                                perferendis, ut suscipit sed nobis
+                                                                impedit. Consectetur assumenda id soluta
+                                                                vitae dolores aliquam, velit corrupti
+                                                                dolorum doloribus omnis delectus quaerat
+                                                                consequatur cumque nulla numquam magni
+                                                                esse aperiam dolor nisi ullam repellat
+                                                                nobis.</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-6 pe-0 ps-0">
+                        <div class=" tabLowerTrc1 rounded w-100 p-1">
+                            <div class="fs-7  fw-bold">
+                                TOTAL ONBOARD
+                            </div>
+                            <table class="w-100 border-0">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-danger y-row fw-bold py-19 fs-2 border-0 w-100">
+                                            123+4 INF + 1 J/S</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
+            <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-group mb-5 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                                STAFF</label>
+                            <div class="greysmallFeild  w-275px border-0 ps-2">
+                                <?php echo e($flight_details['flight']['lofo']); ?></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group mb-5 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">LOFO
+                                RMKS</label>
+                            <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
+                                <?php echo e($flight_details['flight']['lofo_remarks']); ?>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col d-flex">
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-100px">START
+                                TIME</label>
+                            <div class="greysmallFeild  w-90px border-0 ps-2">
+                                <?php echo e($flight_details['flight']['start_time']); ?></div>
+                        </div>
+                        <div class="form-group mb-2 d-flex ms-2">
+                            <label class=" h-20px text-start ps-2 w-80px">END
+                                TIME</label>
+                            <div class="greysmallFeild  w-90px border-0 ps-2">
+                                <?php echo e($flight_details['flight']['end_time']); ?></div>
+                        </div>
+                    </div>
+                    <div class="col d-flex pe-1">
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px ">MHB
+                                AHL </label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                <?php echo e($flight_details['flight']['mhb_ahl']); ?></div>
+                        </div>
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px">OHD</label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                <?php echo e($flight_details['flight']['ohd']); ?></div>
+                        </div>
+                        <div class="form-group mb-2 d-flex">
+                            <label class=" h-20px text-start ps-2 w-75px">DPR</label>
+                            <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
+                                <?php echo e($flight_details['flight']['dpr']); ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="upperLdm tab-pane" id="kt_tab_pane_4">
+            <div class="container">
+                <div class="row" id="append_here_attach">
+                </div>
+            </div>
+        </div>
+        <div class="upperMvt tab-pane m-3 scroller" id="kt_tab_pane_5">
+            <div class="row w-100 mt-3">
+                <div class="col ">
+                    <div class="upperHead d-flex">
+                        <div class="square1 mt-1 h-10px w-10px"></div> &nbsp;- Departure
+                    </div>
+                    <div id="departure-msg">
+                        <div class="departureBody p-3 mb-2 fs-8 text-dark min-h-100px">
+                            <?php $__empty_1 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                                <div class="departureBody p-3 mb-2">
+                                    <?php echo nl2br($mvt_message['message']); ?>
+
+                                    <hr>
+                                    Source: <?php echo e($mvt_message['source']); ?><br>
+                                    Received: <?php echo e($mvt_message['received_datetime']); ?><br>
+                                    Updated: <?php echo e($mvt_message['received_datetime']); ?>
+
+                                </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                            <?php endif; ?>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col ">
+                    <div class="upperHead d-flex">
+                        <div class="square2 mt-1 h-10px w-10px"></div>&nbsp; - Arrival
+                    </div>
+                    <div id="arrival-msg">
+                        <div class="arrivalBody p-3 mb-2 fs-8 text-dark min-h-100px">
+                            <?php $__empty_1 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                                <div class="arrivalBody p-3 mb-2">
+                                    <?php echo nl2br($mvt_message['message']); ?>
+
+                                    <hr>
+                                    Source: <?php echo e($mvt_message['source']); ?><br>
+                                    Received: <?php echo e($mvt_message['received_datetime']); ?><br>
+                                    Updated: <?php echo e($mvt_message['received_datetime']); ?>
+
+                                </div>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                            <?php endif; ?>
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_6">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+
+                
+                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','LDM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <div class="popupYellowBody ldm-body p-3 mb-2">
+                        <?php echo nl2br($message['message']); ?>
+
+                        <hr>
+                        Source: <?php echo e($message['source']); ?><br>
+                        Received: <?php echo e($message['received_datetime']); ?><br>
+                        Updated: <?php echo e($message['received_datetime']); ?>
+
+                    </div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
+                <?php endif; ?>
+                
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_7">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_8">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_9">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_10">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_11">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                [message_type] => MVT<br>
+                [flight_info] => PC993/08<br>
+                [aircraft_registration] => TCCPE [destination] => SAW<br>
+                [actual_departure] => e8e6<br>
+                [actual_departure_seconds] => 46 [estimated_departure] => 0806<br>
+                [estimated_departure_seconds] => 58 [estimated arrival] => 8809<br>
+                [estimated_arrival_seconds] => 56<br>
+                [final_destination] => FRA<br>
+                [delay_code] => 87<br>
+                [delay_cause_code] => 89<br>
+                [delay_duration] => 8014<br>
+                [delay_effect] => 8027<br>
+                [number_of_passengers] => 171
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_12">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                
+                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','PSM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <div class=" p-3 mb-2">
+                        <?php echo nl2br($message['message']); ?>
+
+                        <hr>
+                        Source: <?php echo e($message['source']); ?><br>
+                        Received: <?php echo e($message['received_datetime']); ?><br>
+                        Updated: <?php echo e($message['received_datetime']); ?>
+
+                    </div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
+                <?php endif; ?>
+                
+            </div>
+        </div>
+        <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
+            <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
+                
+                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','PTM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                    <div class=" p-3 mb-2">
+                        <?php echo nl2br($message['message']); ?>
+
+                        <hr>
+                        Source: <?php echo e($message['source']); ?><br>
+                        Received: <?php echo e($message['received_datetime']); ?><br>
+                        Updated: <?php echo e($message['received_datetime']); ?>
+
+                    </div>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                    <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
+                <?php endif; ?>
+                
+            </div>
+        </div>
+        <div class="upperLdm tab-pane" id="kt_tab_pane_14">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
+                        <table class="table-responsive border-bottom" style="width: 10%;">
+                            <tbody>
+                                <tr>
+                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">SLA
+                                    </th>
+
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row"><span
+                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">B-COOR</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row"><span
+                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">C-COOR</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">1</td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">2</td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row"><span
+                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">GATE</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">1</td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row"><span
+                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">TRC</span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <table class="table-responsive border-bottom" style="width: 29%;margin-left: -5px">
+                            <tbody>
+                                <tr>
+                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
+                                        Staff</th>
+
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row">
+                                        <span
+                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
+                                            1</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span
+                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
+                                            1</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span
+                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
+                                            1</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom odd-row">FRA - Jasmina Nikoloska</td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span
+                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Required :
+                                            1</span>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
+                            <tbody>
+                                <tr>
+                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
+                                        Start Time</th>
+
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10 ">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table-responsive border-bottom" style="width: 22%;margin-left: -5px">
+                            <tbody>
+                                <tr>
+                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200 ">
+                                        Release Time</th>
+
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">Aug 28,
+                                            06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table-responsive border-bottom" style="width: 15.9%;margin-left: -5px">
+                            <tbody>
+                                <tr>
+                                    <th class="fw-bold text-center fs-6 text-dark p-2 bg-gray-200">
+                                        Duration</th>
+
+                                </tr>
+                                <tr>
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom odd-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-success pln bg-success rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                    </td>
+                                </tr>
+                                <tr>
+
+                                    <td class=" border-bottom even-row">
+                                        <span class="label fw-bold fs-9 text-dark ps-10">06:30</span><span
+                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
+            <div class="modal-content bg-light w-75">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
+                        Add Attachment
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <select id="type" name="type" class="input rounded py-2">
+                        <option selected disabled>select type</option>
+                        <option value="Cargo">Cargo</option>
+                        <option value="Ckin">CKIN</option>
+                        <option value="Docs">DOCS</option>
+                        <option value="Fpln">FPLN</option>
+                        <option value="Fuel">FUEL</option>
+                        <option value="Gate">GATE</option>
+                        <option value="Lds">LDS</option>
+                        <option value="Lir">LIR</option>
+                        <option value="Mics">MICS</option>
+                        <option value="Ramp">RAMP</option>
+                    </select>
+                    <input id="file" name="file" type="file" class="input rounded mt-4" />
+                    <div class="input-group mt-4">
+                        <textarea class="input rounded " id="message_attach"> </textarea>
+                        <label class="user-label">message</label>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button class="  submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
+                        onclick="attach_send()">Attach</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
+                        Catering
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-4">
+                    <div class="row">
+                        <div class="col">
+                            <div class="table-responsive payloadTableMain">
+                                <table class=" inline-table mt-4 w-100 border-0">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="7"
+                                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
+                                                Catering</th>
+                                        </tr>
+                                        <tr>
+                                            <th></th>
+                                        </tr>
+                                        <tr class="fs-8 fw-normal text-center">
+                                            <td class="border-0"></td>
+                                            <?php if($flight_details['flight']['capacity_f'] != null): ?>
+                                                <td class="border-0">F</td>
+                                            <?php else: ?>
+                                                <td class="border-0"></td>
+                                            <?php endif; ?>
+
+                                            <?php if($flight_details['flight']['capacity_j'] != null): ?>
+                                                <td class="border-0">J</td>
+                                            <?php elseif($flight_details['flight']['capacity_c'] != null): ?>
+                                                <td class="border-0">C</td>
+                                            <?php else: ?>
+                                                <td class="border-0"></td>
+                                            <?php endif; ?>
+
+                                            <?php if($flight_details['flight']['capacity_s'] != null): ?>
+                                                <td class="border-0">S</td>
+                                            <?php elseif($flight_details['flight']['capacity_w'] != null): ?>
+                                                <td class="border-0">W</td>
+                                            <?php else: ?>
+                                                <td class="border-0"></td>
+                                            <?php endif; ?>
+
+                                            <?php if($flight_details['flight']['capacity_m'] != null): ?>
+                                                <td class="border-0">M</td>
+                                            <?php elseif($flight_details['flight']['capacity_y'] != null): ?>
+                                                <td class="border-0">Y</td>
+                                            <?php elseif($flight_details['airline']['flag_mvt_ldm'] == 1): ?>
+                                                <td class="border-0">Y</td>
+                                            <?php else: ?>
+                                                <td class="border-0"></td>
+                                            <?php endif; ?>
+
+                                            <td class="border-0 fw-bold">Total</td>
+                                            <td class="border-0">INF</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="h-30px">
+                                            <td class="fs-9 text-dark text-nowrap border-0">
+                                                STD MEAL
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['std_meal_f']); ?>"
+                                                    id="std_meal_f">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['std_meal_c']); ?>"
+                                                    id="std_meal_c">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['std_meal_w']); ?>"
+                                                    id="std_meal_w">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['std_meal_y']); ?>"
+                                                    id="std_meal_y">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value=" " id=" ">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['std_meal_inf']); ?>"
+                                                    id="std_meal_inf">
+
+                                            </td>
+                                        </tr>
+
+                                        <tr class="h-30px">
+                                            <td class="fs-9 text-dark text-nowrap border-0">
+                                                SPCL MEAL
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['spcl_meal_f']); ?>"
+                                                    id="spcl_meal_f">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['spcl_meal_c']); ?>"
+                                                    id="spcl_meal_c">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['spcl_meal_w']); ?>"
+                                                    id="spcl_meal_w">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['spcl_meal_y']); ?>"
+                                                    id="spcl_meal_y">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value="<?php echo e($flight_details['flight']['catering']['spcl_meal_inf']); ?>"
+                                                    id="spcl_meal_inf">
+
+                                            </td>
+                                            <td class="border-0 text-center">
+
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
+                                                    value=" " id=" ">
+
+                                            </td>
+                                        </tr>
+
+                                        <tr class="h-30px">
+                                            <td class="fs-9 text-dark border-0">Total</td>
+                                            <td class="border-0 text-center">
+                                                <?php
+                                                    $total_value = 0;
+                                                    $std_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_f'],
+                                                    );
+                                                    $spcl_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_f'],
+                                                    );
+                                                    $total_value = $std_meal_f + $spcl_meal_f;
+                                                ?>
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                <?php
+                                                    $total_value = 0;
+                                                    $std_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_f'],
+                                                    );
+                                                    $spcl_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_f'],
+                                                    );
+                                                    $total_value = $std_meal_f + $spcl_meal_f;
+                                                ?>
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                <?php
+                                                    $total_value = 0;
+                                                    $std_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_f'],
+                                                    );
+                                                    $spcl_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_f'],
+                                                    );
+                                                    $total_value = $std_meal_f + $spcl_meal_f;
+                                                ?>
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                <?php
+                                                    $total_value = 0;
+                                                    $std_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_f'],
+                                                    );
+                                                    $spcl_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_f'],
+                                                    );
+                                                    $total_value = $std_meal_f + $spcl_meal_f;
+                                                ?>
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                            <td class="border-0 text-center">
+                                                <?php
+                                                    $total_value = 0;
+                                                    $std_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['std_meal_f'],
+                                                    );
+                                                    $spcl_meal_f = is_numeric(
+                                                        $flight_details['flight']['catering']['spcl_meal_f'],
+                                                    );
+                                                    $total_value = $std_meal_f + $spcl_meal_f;
+                                                ?>
+                                                <input type="text" name="text" autocomplete="off"
+                                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                                    value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>">
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer py-1">
+                    <div class=" d-flex mt-4">
+                        <button class="submitButton">Update</button>
+                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
+                            data-bs-dismiss="modal" aria-label="Close">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function chat() {
+
+        var chat_message = document.getElementById('chat_message').value;
+        var flight_id = document.getElementById('c_flight_id').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/chat_send',
+            data: {
+                chat_message: chat_message,
+                flight_id: flight_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                document.getElementById('chat_message').value = '';
+                get_chat(flight_id);
+                anyChange(flight_id);
+                // loadFlights();
+            },
+            error: function() {
+                alert('An error occurred while sending chat.');
+            },
+        });
+    }
+
+
+    function attach_send() {
+
+        var flight_id = document.getElementById('flight_id').value;
+        var type = document.getElementById('type').value;
+        var message_attach = document.getElementById('message_attach').value;
+        var file_data = $('#file').prop('files')[0];
+        var form_data = new FormData();
+        form_data.append('file', file_data);
+        form_data.append('type', type);
+        form_data.append('message_attach', message_attach);
+        form_data.append('flight_id', flight_id);
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/attach_send',
+            contentType: 'multipart/form-data',
+            data: form_data,
+            contentType: false,
+            cache: false,
+            processData: false,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                get_attach(flight_id);
+            },
+            error: function() {
+                alert('An error occurred while sending chat.');
+            },
+        });
+    }
+
+    function get_attach(flight_id) {
+
+        // var flight_id = document.getElementById('flight_id').value;
+
+        $.ajax({
+            type: 'GET',
+            url: 'flight-comm/get_attach',
+            data: {
+                flight_id: flight_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                jQuery('#append_here_attach').html(response);
+            },
+            error: function() {
+                console.log("error in getting attach");
+            },
+        });
+
+    }
+
+
+    function get_chat(flight_id = "") {
+        if (flight_id == "") {
+            flight_id = $('#c_flight_id').val();
+        }
+
+        $.ajax({
+            type: 'GET',
+            url: 'flight-comm/get_chat',
+            data: { flight_id: flight_id },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                $('.chat-body').html(response);
+                setTimeout(function() {
+                    var chatBody = $('.chat-body');
+                    chatBody.scrollTop(chatBody.prop('scrollHeight'));
+                }, 100);
+            },
+            error: function() {
+                console.log("error in getting chat");
+            },
+        });
+    }
+
+    function check_in_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var gate = document.getElementById('gate_c_in').value;
+        var stand_ci = document.getElementById('stand_ci').value;
+        var baggage_belt_ci = document.getElementById('baggage_belt_ci').value;
+
+        var cfg_capacity_a_ci = document.getElementById('cfg_capacity_a_ci')?.value;
+        var cfg_capacity_c_ci = document.getElementById('cfg_capacity_c_ci')?.value;
+        var cfg_capacity_j_ci = document.getElementById('cfg_capacity_j_ci')?.value;
+        var cfg_capacity_w_ci = document.getElementById('cfg_capacity_w_ci')?.value;
+        var cfg_capacity_s_ci = document.getElementById('cfg_capacity_s_ci')?.value;
+        var cfg_capacity_y_ci = document.getElementById('cfg_capacity_y_ci')?.value;
+        var cfg_capacity_m_ci = document.getElementById('cfg_capacity_m_ci')?.value;
+
+
+        // var pos = document.getElementById('pos_c_in').value;
+        var ckin_desk_no = document.getElementById('ckin_desk_no').value;
+        if ($('#ckin_secured').is(':checked')) {
+            var ckin_secured = "Yes";
+        } else {
+            var ckin_secured = null;
+        }
+
+        if ($('#secured_gate').is(':checked')) {
+            var secured_gate = "Yes";
+        } else {
+            var secured_gate = null;
+        }
+        var ckin_desk_used = document.getElementById('ckin_desk_used').value;
+        var ckin_opened = document.getElementById('ckin_opened').value;
+        var ckin_closed = document.getElementById('ckin_closed').value;
+        var bdg_gate_opened = document.getElementById('bdg_gate_opened').value;
+        var bdg_gate_started = document.getElementById('bdg_gate_started').value;
+        var bdg_gate_completed = document.getElementById('bdg_gate_completed').value;
+        var bdg_gate_closed = document.getElementById('bdg_gate_closed').value;
+        var ckin_staff = document.getElementById('ckin_staff').value;
+        var gate_staff = document.getElementById('gate_staff').value;
+        var spvr = document.getElementById('spvr').value;
+        var flight_special = document.getElementById('flight_special').value;
+        var flight_booking_status = document.getElementById('flight_booking_status').value;
+        var flight_schedule_info = document.getElementById('flight_schedule_info').value;
+        var flight_docs_check = document.getElementById('flight_docs_check').value;
+        var flight_ramp = document.getElementById('flight_ramp').value;
+        var flight_other = document.getElementById('flight_other').value;
+        var spvr_remarks = document.getElementById('spvr_remarks').value;
+
+        //Booked Pax Begin
+        var pax_a_booked = document.getElementById('pax_a_booked').value;
+        var pax_c_booked = document.getElementById('pax_c_booked').value;
+        var pax_w_booked = document.getElementById('pax_w_booked').value;
+        var pax_y_booked = document.getElementById('pax_y_booked').value;
+        var pax_inf_booked = document.getElementById('pax_inf_booked').value;
+        //Booked Pax End
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/check_in_save',
+            data: {
+                flight_id: flight_id,
+                gate: gate,
+                stand_ci:stand_ci,
+                baggage_belt_ci:baggage_belt_ci,
+                cfg_capacity_a: cfg_capacity_a_ci,
+                cfg_capacity_j: cfg_capacity_j_ci,
+                cfg_capacity_s: cfg_capacity_s_ci,
+                cfg_capacity_c: cfg_capacity_c_ci,
+                cfg_capacity_w: cfg_capacity_w_ci,
+                cfg_capacity_y: cfg_capacity_y_ci,
+                cfg_capacity_m: cfg_capacity_m_ci,
+
+                // pos: pos,
+                ckin_desk_no: ckin_desk_no,
+                ckin_secured: ckin_secured,
+                ckin_desk_used: ckin_desk_used,
+                secured_gate: secured_gate,
+                ckin_opened: ckin_opened,
+                ckin_closed: ckin_closed,
+                bdg_gate_opened: bdg_gate_opened,
+                bdg_gate_started: bdg_gate_started,
+                bdg_gate_completed: bdg_gate_completed,
+                bdg_gate_closed: bdg_gate_closed,
+                ckin_staff: ckin_staff,
+                gate_staff: gate_staff,
+                spvr: spvr,
+                spvr_remarks: spvr_remarks,
+                flight_other: flight_other,
+                flight_ramp: flight_ramp,
+                flight_docs_check: flight_docs_check,
+                flight_schedule_info: flight_schedule_info,
+                flight_booking_status: flight_booking_status,
+                flight_special: flight_special,
+
+                pax_a_booked: pax_a_booked,
+                pax_c_booked: pax_c_booked,
+                pax_w_booked: pax_w_booked,
+                pax_y_booked: pax_y_booked,
+                pax_inf_booked: pax_inf_booked,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+
+    function ssr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var ssr_name = document.getElementById('ssr_name').value;
+        var umnr = document.getElementById('umnr').value;
+        var vip = document.getElementById('vip').value;
+        var maas = document.getElementById('maas').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/ssr_save',
+            data: {
+                flight_id: flight_id,
+                ssr_name: ssr_name,
+                umnr: umnr,
+                vip: vip,
+                maas: maas,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    function arr_save() {
+        var flight_id = document.getElementById('c_flight_id').value;
+        var lofo = document.getElementById('lofo').value;
+        var lofo_remarks = document.getElementById('lofo_remarks').value;
+        var start_time = document.getElementById('start_time').value;
+        var end_time = document.getElementById('end_time').value;
+        var mhb_ahl = document.getElementById('mhb_ahl').value;
+        var ohd = document.getElementById('ohd').value;
+        var dpr = document.getElementById('dpr').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/arr_save',
+            data: {
+                flight_id: flight_id,
+                lofo: lofo,
+                lofo_remarks: lofo_remarks,
+                start_time: start_time,
+                end_time: end_time,
+                mhb_ahl: mhb_ahl,
+                ohd: ohd,
+                dpr: dpr,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    function dsr_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+        var doi = document.getElementById('doi').value;
+        var date = document.getElementById('date').value;
+        var pax_name = document.getElementById('pax_name').value;
+        var currency = document.getElementById('currency').value;
+        var amount = document.getElementById('amount').value;
+        var pnr = document.getElementById('pnr').value;
+        var fop = document.getElementById('fop').value;
+        var service_type = document.getElementById('service_type').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/dsr_save',
+            data: {
+                flight_id: flight_id,
+                doi: doi,
+                date: date,
+                pax_name: pax_name,
+                currency: currency,
+                amount: amount,
+                pnr: pnr,
+                fop: fop,
+                service_type: service_type,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    function fhr_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+        var missed_artsg = document.getElementById('missed_artsg').value;
+        var delay_explanation = document.getElementById('delay_explanation').value;
+        var checkin_issue = document.getElementById('checkin_issue').value;
+        var ramp = document.getElementById('ramp').value;
+        var safety = document.getElementById('safety').value;
+        var other = document.getElementById('other').value;
+        var invol_denied_boarding = document.getElementById('invol_denied_boarding').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/fhr_save',
+            data: {
+                flight_id: flight_id,
+                missed_artsg: missed_artsg,
+                delay_explanation: delay_explanation,
+                checkin_issue: checkin_issue,
+                ramp: ramp,
+                safety: safety,
+                other: other,
+                invol_denied_boarding: invol_denied_boarding
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    function occ_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+        var date = document.getElementById('date').value;
+        var airline = document.getElementById('airline').value;
+        var airport = document.getElementById('airport').value;
+        var type_departure_arrival = document.getElementById('type_departure_arrival').value;
+        var broadcast_message = document.getElementById('broadcast_message').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/occ_save',
+            data: {
+                flight_id: flight_id,
+                date: date,
+                airline: airline,
+                airport: airport,
+                type_departure_arrival: type_departure_arrival,
+                broadcast_message: broadcast_message,
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('error occured .');
+            },
+        });
+    }
+
+    function pts_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+
+        var utc_or_local = document.getElementById('utc_or_local').value;
+        var jetway_steps = document.getElementById('jetway_steps').value;
+        var jetway_on = document.getElementById('jetway_on').value;
+        var back_steps_used = document.getElementById('back_steps_used').value;
+        var first_pax_off = document.getElementById('first_pax_off').value;
+        var last_pax_off = document.getElementById('last_pax_off').value;
+        var clearners_on_board = document.getElementById('clearners_on_board').value;
+        var clearners_off_board = document.getElementById('clearners_off_board').value;
+        var fueling_start = document.getElementById('fueling_start').value;
+        var fueling_completed = document.getElementById('fueling_completed').value;
+        var gate_open = document.getElementById('gate_open').value;
+        var crew_at_gate = document.getElementById('crew_at_gate').value;
+        var boarding_start_time = document.getElementById('boarding_start_time').value;
+        var pre_boarding_started = document.getElementById('pre_boarding_started').value;
+        var first_pax_boarding_at_gate = document.getElementById('first_pax_boarding_at_gate').value;
+        var last_pax_boarding_at_gate = document.getElementById('last_pax_boarding_at_gate').value;
+        var first_pax_on_board = document.getElementById('first_pax_on_board').value;
+        var last_pax_on_board = document.getElementById('last_pax_on_board').value;
+        var accepted_pax = document.getElementById('accepted_pax').value;
+        var first_bag_loaded = document.getElementById('first_bag_loaded').value;
+        var last_bag_loaded = document.getElementById('last_bag_loaded').value;
+        var gate_bags_collects_by_loading_team = document.getElementById('gate_bags_collects_by_loading_team').value;
+        var bag_search_started = document.getElementById('bag_search_started').value;
+        var bag_search_finished = document.getElementById('bag_search_finished').value;
+        var loadsheet_on_board = document.getElementById('loadsheet_on_board').value;
+        var all_doors_closed = document.getElementById('all_doors_closed').value;
+        var jetway_steps_off = document.getElementById('jetway_steps_off').value;
+        var tug_connected = document.getElementById('tug_connected').value;
+        var final_walk_around = document.getElementById('final_walk_around').value;
+        var pilot_headset = document.getElementById('pilot_headset').value;
+        var ready_to_go = document.getElementById('ready_to_go').value;
+        var pushback = document.getElementById('pushback').value;
+        var cabin_bags_at_checkin = document.getElementById('cabin_bags_at_checkin').value;
+        var cabin_bags_at_gate = document.getElementById('cabin_bags_at_gate').value;
+        var all_doors_and_panels_are_closed = document.getElementById('all_doors_and_panels_are_closed').value;
+        var ckin_open = document.getElementById('ckin_open').value;
+        var ckin_closed = document.getElementById('ckin_closed_pts').value; //id changed for pts
+        var mhb_ahl = document.getElementById('mhb_ahl_pts').value; //id changed for pts
+        var mhb_ohd = document.getElementById('mhb_ohd_pts').value;
+        var mhb_dhr = document.getElementById('mhb_dhr_pts').value;
+
+        $.ajax({
+            type: 'POST',
+            url: 'flight-comm/pts_save',
+            data: {
+                flight_id: flight_id,
+                utc_or_local: utc_or_local,
+                jetway_steps: jetway_steps,
+                jetway_on: jetway_on,
+                back_steps_used: back_steps_used,
+                first_pax_off: first_pax_off,
+                last_pax_off: last_pax_off,
+                clearners_on_board: clearners_on_board,
+                clearners_off_board: clearners_off_board,
+                fueling_start: fueling_start,
+                fueling_completed: fueling_completed,
+                gate_open: gate_open,
+                crew_at_gate: crew_at_gate,
+                boarding_start_time: boarding_start_time,
+                pre_boarding_started: pre_boarding_started,
+                first_pax_boarding_at_gate: first_pax_boarding_at_gate,
+                last_pax_boarding_at_gate: last_pax_boarding_at_gate,
+                first_pax_on_board: first_pax_on_board,
+                last_pax_on_board: last_pax_on_board,
+                accepted_pax: accepted_pax,
+                first_bag_loaded: first_bag_loaded,
+                last_bag_loaded: last_bag_loaded,
+                gate_bags_collects_by_loading_team: gate_bags_collects_by_loading_team,
+                bag_search_started: bag_search_started,
+                bag_search_finished: bag_search_finished,
+                loadsheet_on_board: loadsheet_on_board,
+                all_doors_closed: all_doors_closed,
+                jetway_steps_off: jetway_steps_off,
+                tug_connected: tug_connected,
+                final_walk_around: final_walk_around,
+                pilot_headset: pilot_headset,
+                ready_to_go: ready_to_go,
+                pushback: pushback,
+                cabin_bags_at_checkin: cabin_bags_at_checkin,
+                cabin_bags_at_gate: cabin_bags_at_gate,
+                all_doors_and_panels_are_closed: all_doors_and_panels_are_closed,
+                ckin_open: ckin_open,
+                ckin_closed: ckin_closed,
+                mhb_ahl: mhb_ahl,
+                mhb_ohd: mhb_ohd,
+                mhb_dhr: mhb_dhr
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('Error occurred.');
+            },
+        });
+    }
+
+    function trc_save() {
+
+        var flight_id = document.getElementById('c_flight_id').value;
+
+        var name = document.getElementById('name').value;
+        var gate_trc = document.getElementById('gate_trc').value;
+        var pos_trc = document.getElementById('pos_trc').value;
+        var remarks = document.getElementById('remarks').value;
+        var crew = document.getElementById('crew').value;
+        var pantry = document.getElementById('pantry').value;
+        // var uplifted = document.getElementById('uplifted').value??"";
+        var captain = document.getElementById('captain').value??"";
+        var dow = document.getElementById('dow').value;
+        var doi_trc = document.getElementById('doi_trc').value;
+        var mtow = document.getElementById('mtow').value;
+        var rtow = document.getElementById('rtow').value;
+        var taxi = document.getElementById('taxi').value;
+        var block = document.getElementById('block').value;
+        // var altn = document.getElementById('altn').value;
+        // var take_off = document.getElementById('take_off').value;
+        var trip = document.getElementById('trip').value;
+        var eet = document.getElementById('eet').value;
+
+        var dest = document.getElementById('dest').value;
+        var pos_2 = document.getElementById('pos_2').value;
+        var lr = document.getElementById('lr').value;
+        var content = document.getElementById('content').value;
+        var uld_id = document.getElementById('uld_id').value;
+        var owner = document.getElementById('owner').value;
+        var pcs = document.getElementById('pcs').value;
+        var wt = document.getElementById('wt').value;
+        var vr = document.getElementById('vr').value;
+        var noctoc = document.getElementById('noctoc').value;
+        var details = document.getElementById('details').value;
+        var stand_trc = document.getElementById('stand_trc').value;
+        var baggage_belt_trc = document.getElementById('baggage_belt_trc').value;
+        var tof_fuel = document.getElementById('tof_fuel').value;
+
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            type: 'POST',
+            url: 'flight-comm/trc_save',
+            data: {
+                flight_id: flight_id,
+                name: name,
+                remarks: remarks,
+                crew: crew,
+                pantry: pantry,
+                // uplifted: uplifted,
+                captain: captain,
+                dow: dow,
+                doi_trc: doi_trc,
+                mtow: mtow,
+                rtow: rtow,
+                taxi: taxi,
+                block: block,
+                // altn: altn,
+                // take_off: take_off,
+                trip: trip,
+                eet: eet,
+                dest: dest,
+                pos_2: pos_2,
+                lr: lr,
+                content: content,
+                uld_id: uld_id,
+                owner: owner,
+                pcs: pcs,
+                wt: wt,
+                vr: vr,
+                noctoc: noctoc,
+                details: details,
+                gate_trc: gate_trc,
+                pos_trc: pos_trc,
+                stand: stand_trc,
+                baggage_belt: baggage_belt_trc,
+                tof_fuel: tof_fuel,
+            },
+            success: function(response) {
+                console.log(response);
+                get_chat(flight_id);
+            },
+            error: function() {
+                alert('Error occurred.');
+            },
+        });
+    }
+
+    $(".kt_datepicker_8").flatpickr({
+        enableTime: true,
+        noCalendar: true,
+        dateFormat: "H:i",
+        time_24hr: true,
+    });
+
+    $(document).ready(function() {
+        $("#toggleTab").hide();
+
+        function getCurrentUTCTime() {
+            const now = new Date();
+            const hours = now.getUTCHours();
+            const minutes = now.getUTCMinutes();
+            const formattedHours = hours.toString().padStart(2, '0');
+            const formattedMinutes = minutes.toString().padStart(2, '0');
+            return `${formattedHours}:${formattedMinutes}`;
+            return now.toUTCString();
+        }
+        $('.getTimeButton').click(function() {
+            const utcTime = getCurrentUTCTime();
+            let parentDiv = $(this).parent();
+            parentDiv.find('.utcTimeInput').val(utcTime);
+        });
+
+
+        $("#toggleTabButton").click(function() {
+            $("#toggleTab").slideToggle(1000);
+        });
+    });
+</script>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\flight-comms-detail.blade.php ENDPATH**/ ?>
