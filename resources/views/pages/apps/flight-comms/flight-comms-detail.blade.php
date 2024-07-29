@@ -2297,7 +2297,7 @@
             success: function(response) {
                 document.getElementById('chat_message').value = '';
                 get_chat(flight_id);
-                anyChange(flight_id);
+                // anyChange(flight_id);
                 // loadFlights();
             },
             error: function() {

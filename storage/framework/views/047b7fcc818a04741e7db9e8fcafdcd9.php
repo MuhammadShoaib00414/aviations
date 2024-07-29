@@ -1,8 +1,6 @@
 <?php $__currentLoopData = $chat_flight; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
 <?php if(isset($item->attachment)): ?>
     <div class="col upperPic h-100px w-100px">
-
-
         <h4>Type : <?php echo e($item->type); ?></h4>
         <?php
 
