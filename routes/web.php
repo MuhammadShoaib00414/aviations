@@ -307,6 +307,7 @@ Route::view('/psm-parse', 'pages.custom.psm_parse');
 Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/acdm-parse', 'pages.custom.acdm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
+Route::view('/crawler-history', 'pages.custom.crawler_history');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
 Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
