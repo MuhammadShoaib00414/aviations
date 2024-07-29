@@ -31,6 +31,7 @@ use App\libraries\PNLMessageParser;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\MessagesLog;
 use Illuminate\Support\Facades\Artisan;
+use App\Models\Admin\CrawlerHistory;
 
 if (!function_exists('theme')) {
     function theme()
@@ -2964,17 +2965,25 @@ if (!function_exists('decimalToTime')) {
 
                                     if($new_callsign) {
                                         $flight_q->update(['call_sign' => $new_callsign]);
+                                        $update_data['call_sign'] = $new_callsign;
                                     }
                                     if($new_gate1) {
                                         $flight_q->update(['gate' => $new_gate1]);
+                                        $update_data['gate'] = $new_callsign;
                                     }
                                     if($new_gate2) {
                                         $flight_q->update(['gate_dep' => $new_gate2]);
+                                        $update_data['gate_dep'] = $new_callsign;
                                     }
                                     if($new_hex) {
                                         $flight_q->update(['hex' => $new_hex]);
+                                        $update_data['hex'] = $new_callsign;
                                     }
                                 }
+                            }
+
+                            if($update_data) {
+                                CrawlerHistory::create($update_data);
                             }
 
                         }else{
