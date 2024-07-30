@@ -113,15 +113,15 @@
     <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('permission.role-modal', [])->html();
-} elseif ($_instance->childHasBeenRendered('hQyldZY')) {
-    $componentId = $_instance->getRenderedChildComponentId('hQyldZY');
-    $componentTag = $_instance->getRenderedChildComponentTagName('hQyldZY');
+} elseif ($_instance->childHasBeenRendered('qaTlTqA')) {
+    $componentId = $_instance->getRenderedChildComponentId('qaTlTqA');
+    $componentTag = $_instance->getRenderedChildComponentTagName('qaTlTqA');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('hQyldZY');
+    $_instance->preserveRenderedChild('qaTlTqA');
 } else {
     $response = \Livewire\Livewire::mount('permission.role-modal', []);
     $html = $response->html();
-    $_instance->logRenderedChild('hQyldZY', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('qaTlTqA', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?></livewire:permission.role-modal>

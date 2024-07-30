@@ -2250,7 +2250,7 @@
             success: function(response) {
                 document.getElementById('chat_message').value = '';
                 get_chat(flight_id);
-                anyChange(flight_id);
+                // anyChange(flight_id);
                 // loadFlights();
             },
             error: function() {
@@ -2338,6 +2338,26 @@
                 console.log("error in getting chat");
             },
         });
+
+        var msgCount = $("#msg-count-"+flight_id).text();
+        if (msgCount && !isNaN(parseInt(msgCount)) && parseInt(msgCount) > 0) {
+            $("#msg-count-"+flight_id).html("");
+            // Mark chat as seen in the background
+            $.ajax({
+                type: 'POST',
+                url: "<?php echo e(route('flight.comms.mark_chat_seen')); ?>",
+                data: { flight_id: flight_id},
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log('Chat marked as seen');
+                },
+                error: function() {
+                    console.log("error in marking chat as seen");
+                },
+            });
+        }
     }
 
     function check_in_save() {
