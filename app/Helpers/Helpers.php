@@ -2918,7 +2918,7 @@ if (!function_exists('decimalToTime')) {
                                 $update_data['std'] = $result['date']." ".$std;
 
                                 $history_data['std'] = $result['date']." ".$std;
-                                $history_data['old_std'] = $result['date']." ".$std;
+                                $history_data['old_std'] = $flight_q->std;
                             }
 
                             if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
@@ -2927,16 +2927,16 @@ if (!function_exists('decimalToTime')) {
                                 $update_data['scheduled_departure_time'] = $abn;
 
                                 $history_data['abn'] = $abn;
-                                $history_data['old_abn'] = $abn;
+                                $history_data['old_abn'] = $flight_q->abn;
                                 $history_data['scheduled_departure_time'] = $abn;
-                                $history_data['old_scheduled_departure_time'] = $abn;
+                                $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
                             if (!empty($sta) && ($flight_q->sta === "" || $flight_q->sta === null)) {
                                 $update_data['sta'] = $result['date']." ".$sta;
 
                                 $history_data['sta'] = $result['date']." ".$sta;
-                                $history_data['old_sta'] = $result['date']." ".$sta;
+                                $history_data['old_sta'] = $flight_q->sta;
                             }
 
                             if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
@@ -2945,9 +2945,9 @@ if (!function_exists('decimalToTime')) {
                                 $update_data['scheduled_arrival_time'] = $tdn;
 
                                 $history_data['tdn'] = $tdn;
-                                $history_data['old_tdn'] = $tdn;
+                                $history_data['old_tdn'] = $flight_q->tdn;
                                 $history_data['scheduled_arrival_time'] = $tdn;
-                                $history_data['old_scheduled_arrival_time'] = $tdn;
+                                $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                             }
 
                             if(empty($flight_q->aircraft_id) && !empty($result['aircraft_reg'])) {
@@ -2999,32 +2999,36 @@ if (!function_exists('decimalToTime')) {
                                     $new_hex = $response_object->aircraft->hex ?? "";
 
                                     if($new_callsign) {
-                                        $flight_q->update(['call_sign' => $new_callsign]);
                                         $update_data['call_sign'] = $new_callsign;
 
                                         $history_data['call_sign'] = $new_callsign;
                                         $history_data['old_call_sign'] = $flight_q->call_sign;
+
+                                        $flight_q->update(['call_sign' => $new_callsign]);
                                     }
                                     if($new_gate1) {
-                                        $flight_q->update(['gate' => $new_gate1]);
                                         $update_data['gate'] = $new_gate1;
 
                                         $history_data['gate'] = $new_gate1;
                                         $history_data['old_gate'] = $flight_q->gate;
+
+                                        $flight_q->update(['gate' => $new_gate1]);
                                     }
                                     if($new_gate2) {
-                                        $flight_q->update(['gate_dep' => $new_gate2]);
                                         $update_data['gate_dep'] = $new_gate2;
 
                                         $history_data['gate_dep'] = $new_gate2;
                                         $history_data['old_gate_dep'] = $flight_q->gate_dep;
+
+                                        $flight_q->update(['gate_dep' => $new_gate2]);
                                     }
                                     if($new_hex) {
-                                        $flight_q->update(['hex' => $new_hex]);
                                         $update_data['hex'] = $new_hex;
 
                                         $history_data['hex'] = $new_hex;
                                         $history_data['old_hex'] = $flight_q->hex;
+
+                                        $flight_q->update(['hex' => $new_hex]);
                                     }
                                 }
                             }
