@@ -77,6 +77,11 @@ Route::get('/flight-watch/get-airline-aircraft', [FlightWatchController::class, 
 Route::get('/flight-watch/cancel-flight-popup-form', [FlightWatchController::class, 'cancelFlightPopupForm'])->name('flight-watch.cancelFlightPopupForm');
 Route::post('/flight-watch/cancel-flight-popup-form-submit', [FlightWatchController::class, 'cancelFlightPopupFormSubmit'])->name('flight-watch.cancelFlightPopupFormSubmit');
 
+
+Route::get('/flight-watch/remove-flight-popup-form', [FlightWatchController::class, 'removeFlightPopupForm'])->name('flight-watch.removeFlightPopupForm');
+Route::post('/flight-watch/remove-flight-popup-form-submit', [FlightWatchController::class, 'removeFlightPopupFormSubmit'])->name('flight-watch.removeFlightPopupFormSubmit');
+
+
 Route::post('/manual-entry', [FlightWatchController::class, 'manual_entry'])->name('manual_entry');
 Route::post('/flight-watch/create-div', [FlightWatchController::class, 'update_diversion'])->name('update_diversion');
 /*

@@ -2472,7 +2472,6 @@ class FlightWatchController extends Controller
 
     public function cancelFlightPopupFormSubmit(Request $request)
     {
-        return $request->all();
         $validator = Validator::make($request->all(),[
             'flight_id'         =>  ['required'],
         ]);
@@ -2522,7 +2521,38 @@ class FlightWatchController extends Controller
                 }
                 flightSequenceStore($request->flight_datetime);
             } else {
-                $flight = Flight::select('id','flight_datetime')->where('id',$request->flight_id)->first();
+                $inbound_flight_id = $request->inbound_flight_id;
+                if (!empty($inbound_flight_id) && $request->ib_flight_checked) {
+                    $ib_flight = Flight::select('id','flight_datetime')->where('id',$inbound_flight_id)->first();
+                    if (!empty($ib_flight)) {
+                        $result = Flight::where('id',$ib_flight->id)->update([
+                            'cancellation_reason'       =>  $request->cancellation_reason,
+                            'cancellation_received_at'  =>  $cancellation_received_at,
+                            'sod_completed'             =>  $request->sod_completed,
+                            'status'                    =>  'Cancelled',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ib_flight->id)->delete();
+                    }
+                }
+                
+                $outbound_flight_id = $request->outbound_flight_id;
+                if (!empty($inbound_flight_id) && $request->ob_flight_checked) {
+                    $ob_flight = Flight::select('id','flight_datetime')->where('id',$outbound_flight_id)->first();
+                    if (!empty($ob_flight)) {
+                        $result = Flight::where('id',$ob_flight->id)->update([
+                            'cancellation_reason'       =>  $request->cancellation_reason,
+                            'cancellation_received_at'  =>  $cancellation_received_at,
+                            'sod_completed'             =>  $request->sod_completed,
+                            'status'                    =>  'Cancelled',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ob_flight->id)->delete();
+                    }
+                }
+                flightSequenceStore($request->flight_datetime);
+
+                /*$flight = Flight::select('id','flight_datetime')->where('id',$request->flight_id)->first();
                 if (!empty($flight)) {
                     $result = Flight::where('id',$flight->id)->update([
                         'cancellation_reason'       =>  $request->cancellation_reason,
@@ -2533,10 +2563,207 @@ class FlightWatchController extends Controller
                     ]);
                     FlightSequences::where('flight_id',$flight->id)->delete();
                     flightSequenceStore($request->flight_datetime);
-                }
+                }*/
             }
             $reply      =   1;
             $msg        =   "Flight cancel successfully";
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response([], true, $msg);
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+    }
+
+    public function removeFlightPopupForm(Request $request)
+    {
+        $user_id = $request->user_id;
+        $flight     =   Flight::where('id',$request->flight_id)->first();
+        if (!empty($flight)) {
+            $airline_id =   !empty($flight)?$flight->airline_id:0;
+
+            $airline               = Airline::query()->select('id', 'name', 'icao', 'iata')
+                                    ->where('id', $airline_id)
+                                    ->first();
+
+            $departure_airport_id   =   $flight->departure_airport_id;
+            $arrival_airport_id     =   $flight->arrival_airport_id;
+            $inbound_flights        =   [];
+            $inbound_pairing_flight =   "";
+            $outbound_flights       =   [];
+            $outbound_pairing_flight=   "";
+            $startDate              =   Carbon::parse($flight->flight_datetime)->startOfDay();
+            $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
+
+            $h_airports             = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
+            if (in_array($departure_airport_id, $h_airports)) {
+                $outbound_flights    =   Flight::with('departureAirport','arrivalAirport')
+                                    ->where('id',$flight->id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDate, $endDate) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDate)
+                                            ->where('scheduled_departure_time', '<=', $endDate);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+                $outbound_pairing_flight = $flight->id;
+
+                $paired_flight = FlightSequences::select('id','flight_id','paired_id')
+                                ->where('flight_id',$flight->id)
+                                ->where(function ($query) use ($startDate, $endDate) {
+                                    $query->where('scheduled_arrival_time', '>=', $startDate)
+                                        ->where('scheduled_departure_time', '<=', $endDate);
+                                })
+                                ->first();
+                if (!empty($paired_flight)) {
+                    $inbound_pairing_flight    =   $paired_flight->paired_id;
+                }
+
+                $endDateTime = Carbon::create($flight->scheduled_departure_time);
+                $startDateTime = $endDateTime->copy()->subHours(24);
+                // return $startDateTime.'=='.$endDateTime;
+                $inbound_flights   =   Flight::with('departureAirport','arrivalAirport')
+                                    ->where('arrival_airport_id',$departure_airport_id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                            ->where('scheduled_departure_time', '<=', $endDateTime);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+            } elseif (in_array($arrival_airport_id,$h_airports)) {
+
+                $inbound_flights    =   Flight::with('departureAirport','arrivalAirport')
+                                    ->where('id',$flight->id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDate, $endDate) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDate)
+                                            ->where('scheduled_departure_time', '<=', $endDate);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+
+                $inbound_pairing_flight = $flight->id;
+
+                $paired_flight = FlightSequences::select('id','flight_id','paired_id')
+                                ->where('paired_id',$flight->id)
+                                ->where(function ($query) use ($startDate, $endDate) {
+                                    $query->where('scheduled_arrival_time', '>=', $startDate)
+                                        ->where('scheduled_departure_time', '<=', $endDate);
+                                })
+                                ->first();
+                if (!empty($paired_flight)) {
+                    $outbound_pairing_flight    =   $paired_flight->flight_id;
+                }
+
+                $startDateTime = Carbon::create($flight->scheduled_arrival_time);
+                $endDateTime = $startDateTime->copy()->addHours(24);
+                // return $startDateTime.'=='.$endDateTime;
+                // $startDate              =   Carbon::parse($flight->scheduled_arrival_time)->startOfDay();
+                // $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
+
+                $outbound_flights   =   Flight::with('departureAirport','arrivalAirport')
+                                    ->where('departure_airport_id',$arrival_airport_id)
+                                    ->where('airline_id',$airline_id)
+                                    ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                        $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                            ->where('scheduled_departure_time', '<=', $endDateTime);
+                                    })
+                                   ->whereNotNull('airline_id')
+                                   ->orderBy('scheduled_departure_time')
+                                   ->get();
+            }
+
+            return view('partials.modals.remove_flight_form',compact('airline','flight','inbound_flights','outbound_flights','outbound_pairing_flight','inbound_pairing_flight','user_id'));
+        } else {
+            return 0;
+        }
+    }
+
+    public function removeFlightPopupFormSubmit(Request $request)
+    {
+        $validator = Validator::make($request->all(),[
+            'flight_id'         =>  ['required'],
+        ]);
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            if ($request->remove_both) {
+                $inbound_flight_id = $request->inbound_flight_id;
+                if (!empty($inbound_flight_id)) {
+                    $ib_flight = Flight::select('id','flight_datetime')->where('id',$inbound_flight_id)->first();
+                    if (!empty($ib_flight)) {
+                        $result = Flight::where('id',$ib_flight->id)->update([
+                            'removal_reason'             =>  $request->removal_reason,
+                            'status'                    =>  'Removed',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ib_flight->id)->delete();
+                    }
+                }
+                
+                $outbound_flight_id = $request->outbound_flight_id;
+                if (!empty($inbound_flight_id)) {
+                    $ob_flight = Flight::select('id','flight_datetime')->where('id',$outbound_flight_id)->first();
+                    if (!empty($ob_flight)) {
+                        $result = Flight::where('id',$ob_flight->id)->update([
+                            'removal_reason'             =>  $request->removal_reason,
+                            'status'                    =>  'Removed',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ob_flight->id)->delete();
+                    }
+                }
+                flightSequenceStore($request->flight_datetime);
+            } else {
+                $inbound_flight_id = $request->inbound_flight_id;
+                if (!empty($inbound_flight_id) && $request->ib_flight_checked) {
+                    $ib_flight = Flight::select('id','flight_datetime')->where('id',$inbound_flight_id)->first();
+                    if (!empty($ib_flight)) {
+                        $result = Flight::where('id',$ib_flight->id)->update([
+                            'removal_reason'             =>  $request->removal_reason,
+                            'status'                    =>  'Removed',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ib_flight->id)->delete();
+                    }
+                }
+                
+                $outbound_flight_id = $request->outbound_flight_id;
+                if (!empty($inbound_flight_id) && $request->ob_flight_checked) {
+                    $ob_flight = Flight::select('id','flight_datetime')->where('id',$outbound_flight_id)->first();
+                    if (!empty($ob_flight)) {
+                        $result = Flight::where('id',$ob_flight->id)->update([
+                            'removal_reason'             =>  $request->removal_reason,
+                            'status'                    =>  'Removed',
+                            'updated_by_id'             =>  $request->updated_by_id??0,
+                        ]);
+                        FlightSequences::where('flight_id',$ob_flight->id)->delete();
+                    }
+                }
+                flightSequenceStore($request->flight_datetime);
+            }
+            $reply      =   1;
+            $msg        =   "Flight removed successfully";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

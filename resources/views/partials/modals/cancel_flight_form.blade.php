@@ -1,8 +1,11 @@
 <input type="hidden" value="{{$flight->id}}" id="c_flight_id" name="flight_id">
 <input type="hidden" id="c_updated_by_id" name="updated_by_id" value="{{$user_id}}">
-
+@php 
+    $ib_flight_checked = "";
+    $ob_flight_checked = "";
+@endphp
 <div class="row mb-2">
-    <div class="col ">
+    <div class="col">
         <label class="fw-semibold table-heading-conf mb-0" for="c_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
         <select disabled class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="c_airline_id_main" name="airline_id">
@@ -39,6 +42,7 @@
                         // if(!empty($inbound_flight->flightNumber)){ 
                             if(!empty($inbound_pairing_flight) && ($inbound_pairing_flight == $inbound_flight->id)){
                                 $selected = "selected";
+                                $ib_flight_checked = 1;
                             }
                             $airport_detail = $inbound_flight->departureAirport?->iata_code ?? null;
                             $airport_detail .= '-' . $inbound_flight->arrivalAirport?->iata_code ?? null;
@@ -60,6 +64,7 @@
                     <option {{$selected}} value="{{ $inbound_flight->id }}">{{ $flight_info . ' ' . $airport_detail }} - {{$date}} - {{$timings_arr}}</option>
                 @endforeach
             </select>
+            <input type="checkbox" {{($ib_flight_checked == 1)?"checked":""}} id="ib_flight_checked_main" style="margin-left: 3px;" name="ib_flight_checked" value="1">
         </div>
         <div class="text-danger" id="error_c_inbound_flight_id"></div>
     </div>
@@ -79,6 +84,7 @@
                         // if(!empty($outbound_flight->flightNumber)){ 
                             if(!empty($outbound_pairing_flight) && ($outbound_pairing_flight == $outbound_flight->id)){
                                 $selected = "selected";
+                                $ob_flight_checked = 1;
                             }
                             $airport_detail = $outbound_flight->departureAirport?->iata_code ?? null;
                             $airport_detail .= '-' . $outbound_flight->arrivalAirport?->iata_code ?? null;
@@ -101,37 +107,37 @@
                     <option {{$selected}} value="{{ $outbound_flight->id }}">{{ $flight_info . ' ' . $airport_detail }} - {{$date}} - {!!$timings_dep!!}</option>
                 @endforeach
             </select>
+            <input type="checkbox" {{($ob_flight_checked == 1)?"checked":""}} id="ob_flight_checked_main" style="margin-left: 3px;" name="ob_flight_checked" value="1">
         </div>
         <div class="text-danger" id="error_c_outbound_flight_id"></div>
     </div>
     
+    <div class="col">
+        <div class="d-flex mt-7">
+            <label class="fw-semibold table-heading-conf mb-0" for="cancel_both" style="margin-right:5px">Cancel Both</label>
+            <input type="checkbox" {{($ib_flight_checked == 1 && $ob_flight_checked ==1)?"checked":""}} id="cancel_both" name="cancel_both">
+        </div>
+    </div>
 </div>
 
 <div class="row mb-2">
 
     <div class="col">
-        <label class="fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
-        <textarea class="input rounded h-30px border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main"
-            placeholder="Reason for Cancellation" required></textarea>
+        <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
+        <textarea style="width:640px;" class="input rounded  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation" rows="3" required></textarea>
     </div>
 
     <div class="col">
-        <label class="fw-semibold table-heading-conf mb-0">Cancellation Received At<span class="text-danger">*</span></label>
+        <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
         <input type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
             class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
     </div>
 
-    <div class="col">
-        <label class=" fw-semibold table-heading-conf mb-0" for="sod_completed_main">SOD Completed</label>
-        <div class="d-flex">
-            <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1">
-        </div>
-    </div>
 
     <div class="col">
-        <label class=" fw-semibold table-heading-conf mb-0" for="cancel_both">Cancel Both</label>
-        <div class="d-flex">
-            <input type="checkbox" id="cancel_both" name="cancel_both">
+        <div class="d-flex mt-7">
+            <label class="fw-semibold table-heading-conf mb-0" for="sod_completed_main" style="margin-right:5px">SOD Completed</label>
+            <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1">
         </div>
     </div>
 </div>
