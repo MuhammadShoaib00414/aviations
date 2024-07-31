@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Pagination\Paginator;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
         // Update defaultStringLength
         Builder::defaultStringLength(191);
         KTBootstrap::init();
+        Paginator::useBootstrapFive();
         /*DB::listen(function (QueryExecuted $query) {
             if (strpos($query->sql, 'insert') === 0 || strpos($query->sql, 'update') === 0) {
                 $caller = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['file'];
