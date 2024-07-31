@@ -94,7 +94,7 @@
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
             <div class="card-body" id="kt_chat_messenger_body">
-                <div class="scroll-y h-400px" data-kt-element="messages" data-kt-scroll="true"
+                <div class="scroll-y h-400px chat_body" data-kt-element="messages" data-kt-scroll="true"
                     data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                     data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
                     data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
@@ -147,7 +147,7 @@
 
                                         </div>
 
-                                        <div class="appendme ">
+                                        {{-- <div class="appendme ">
                                             <div id="appendTemplate" style="display: none">
                                                 <div class="answer right float-end ">
                                                     <div class="avatar h-40px w-40px">
@@ -163,7 +163,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> --}}
                                     </div>
 
                                 </div>
@@ -192,7 +192,7 @@
             </div>
             {{-- Bottom Tab --}}
 
-            <div id="toggleTab">
+            <div id="toggleTab" class="scroll-y" style="height:250px;">
                 <div
                     class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded pb-0">
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">
@@ -2914,7 +2914,15 @@
 
 
         $("#toggleTabButton").click(function() {
-            $("#toggleTab").slideToggle(1000);
+            if($(".chat_body").hasClass('h-400px')){
+                $(".chat_body").removeClass('h-400px');
+                $(".chat_body").addClass('h-250px');
+            } else {
+                $(".chat_body").removeClass('h-250px');
+                $(".chat_body").addClass('h-400px');
+            }
+
+            $("#toggleTab").slideToggle();
         });
     });
 </script>

@@ -123,8 +123,8 @@
 <div class="row mb-2">
 
     <div class="col">
-        <label class="fw-semibold table-heading-conf mb-0">Reason for removal (optional)</label>
-        <textarea class="input rounded  border border-dark fs-8 border-opacity-50" name="removal_reason" id="removal_reason_main" placeholder="Reason for Removal" ></textarea>
+        <label style="display:block;" class="fw-semibold table-heading-conf mb-0">Reason for removal (optional)</label>
+        <textarea style="width: 91%;" class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="removal_reason" id="removal_reason_main" placeholder="Reason for Removal" ></textarea>
     </div>
 
 </div>
