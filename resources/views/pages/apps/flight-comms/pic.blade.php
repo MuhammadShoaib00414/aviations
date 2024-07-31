@@ -1,8 +1,6 @@
 @foreach($chat_flight as $item)
 @if(isset($item->attachment))
     <div class="col upperPic h-100px w-100px">
-
-
         <h4>Type : {{$item->type}}</h4>
         @php
 
