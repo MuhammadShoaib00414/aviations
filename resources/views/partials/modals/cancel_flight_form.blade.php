@@ -124,17 +124,17 @@
 
     <div class="col">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="width:640px;" class="input rounded  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation" rows="3" required></textarea>
+        <textarea style="width:608px;" class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required></textarea>
     </div>
 
-    <div class="col">
+    <div class="col" style="margin-left:14px;">
         <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
         <input type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
-            class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
+            class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" style="width:226px;" required>
     </div>
 
 
-    <div class="col">
+    <div class="col" style="margin-left:15px;">
         <div class="d-flex mt-7">
             <label class="fw-semibold table-heading-conf mb-0" for="sod_completed_main" style="margin-right:5px">SOD Completed</label>
             <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1">
