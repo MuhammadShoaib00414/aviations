@@ -2,6 +2,9 @@
     @section('title')
         Crawler history
     @endsection
+    @php
+        $data = \App\Models\Admin\CrawlerHistory::orderBy('id', 'DESC')->paginate(20);
+    @endphp
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10 my-6">
         <h3>Crawler history</h3>
         <div class="table-responsive">
@@ -30,7 +33,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse(\App\Models\Admin\CrawlerHistory::orderBy('id', 'DESC')->get() as $crawler_history)
+                    @forelse($data as $crawler_history)
                         <tr>
                             <td>{{ $crawler_history->id ?? '--' }}</td>
                             <td>{{ $crawler_history->flight_id ?? '--' }}</td>
@@ -80,6 +83,7 @@
                     @endforelse
                 </tbody>
             </table>
+            {{ $data->links() }}
         </div>
     </div>
 </x-fullscreen-layout>
