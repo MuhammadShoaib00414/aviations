@@ -45,6 +45,7 @@ class CrawlerHistory extends Model
         'gate_dep',
         'old_hex',
         'hex',
+        'function_name',
         'created_at',
         'updated_at',
     ];
