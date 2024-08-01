@@ -77,7 +77,7 @@
                             <td>{{ $crawler_history->gate_dep ?? '--' }}</td>
                             <td>{{ $crawler_history->hex ?? '--' }}</td>
                             <td>{{ $crawler_history->created_at }}</td>
-                            <th>{{ $crawler_history->created_at }}</th>
+                            <th>{{ $crawler_history->function_name }}</th>
                         </tr>
                     @empty
                         <tr>
