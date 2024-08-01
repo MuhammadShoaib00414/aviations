@@ -120,7 +120,7 @@
             font-size: 12px
         }
         .card .card-body {
-            padding: 0.5rem 0.25rem !important;
+            padding: 0.5rem 0.25rem ;
         }
         .chat-body .answer.right {
             padding: 0 50px 10px 0;
@@ -514,6 +514,8 @@
             color: var(--bs-primary-inverse) !important;
             padding: 0px 4px 0px 4px !important;
             border-radius: 0.2rem;
+            width: 107px;
+            margin-top: 2px;
             font-size:10px;
         }
 

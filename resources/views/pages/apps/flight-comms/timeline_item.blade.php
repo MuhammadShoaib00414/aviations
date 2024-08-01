@@ -191,7 +191,7 @@
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
     <div
         class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} min-h-45px pb-1">
-        <div class="cancel-badge redBtn2 ms-4">
+        <div class="cancel-badge redBtn2 ms-4 ps-2">
             FLIGHT CANCELLED
         </div>
         <div class="d-flex">
@@ -210,9 +210,9 @@
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
-                <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
+                <div class="one fs-8 text-dark ps-1 inline-flex w-95px">{{ $aircraft_aircraft_gate }}</div>
 
-                <div class="one fs-8 text-dark ps-1 inline-flex" id="msg-count-{{$item->id}}" style="height:24px;width:50px">
+                <div class="one fs-8 text-dark ps-1 inline-flex" id="msg-count-{{$item->id}}" style="height:24px;width:30px">
                     @if($item->unseen_chats_count > 0)
                     <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;position: absolute;right: 5px;">{{ $item->unseen_chats_count }}</div>
                     @endif
