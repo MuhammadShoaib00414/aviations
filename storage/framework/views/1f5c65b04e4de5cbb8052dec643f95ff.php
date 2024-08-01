@@ -127,7 +127,7 @@
                 <th class="text-nowrap px-5">City</th>
                 <th class="text-nowrap px-5">Country</th>
                 <th class="text-nowrap px-5">Time-zone</th>
-                <th class="no_export" class="text-nowrap px-5">Actions</th> 
+                <th class="no_export" class="text-nowrap px-5">Actions</th>
             </tr>
         </thead>
         <tbody></tbody>
@@ -150,7 +150,7 @@
             </div>
             <form id="updateAirportForm" action="<?php echo e(route('admin.airport.updateAirport')); ?>">
                 <div class="modal-body py-2" id="editAirportFormBody">
-                    
+
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="submit" class="submitButton w-100px">Save Changes</button>
@@ -163,7 +163,7 @@
 
 <?php $__env->startPush('scripts'); ?>
     <script>
-        
+
         var allAirportTable;
 
         function initializeAllAirportDataTable() {
@@ -177,7 +177,7 @@
                 searching: true,
                 enableExport: true,
                 paging: true,
-                pageLength: 500, 
+                pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 dom: '<"top"l>rt<"bottom"ip><"clear">',
                 ajax: {
@@ -211,11 +211,11 @@
                     },
                     {
                         data: 'city',
-                        class: 'text-start'
+                        class: 'text-start text-nowrap'
                     },
                     {
                         data: 'country',
-                        class: 'text-start',
+                        class: 'text-start text-nowrap',
                         sortable: false
                     },
                     {
@@ -236,7 +236,7 @@
                 allAirportTable.search($('#allAirportSearch').val()).draw();
             });
 
-            
+
             $('#allAirportTab').on('click', function () {
                 initializeAllAirportDataTable();
             });
@@ -312,7 +312,7 @@
             });
 
             $(document).on('click','.removeTerminal2',function(){
-                
+
                 $(this).closest('.row').remove();
                 if($('.terminals2').length < 2){
                     $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');
@@ -336,7 +336,7 @@
                         }
                         $("#terminal_all_airport_id").val(airport_id);
                         $('.newAllAirports').not(':first').remove();
-                        $('.newAllAirports input').val('');                        
+                        $('.newAllAirports input').val('');
                         $("#addAllTerminalTitle").text(airport_name+" Terminal");
                         $("#addAllTerminalModal").modal('show');
                     },
@@ -347,8 +347,8 @@
                 });
             });
 
-            
-            
+
+
             $(document).on('click','.removeTerminal2',function(){
                 var id = $(this).attr('data-id');
                 if(id != undefined){

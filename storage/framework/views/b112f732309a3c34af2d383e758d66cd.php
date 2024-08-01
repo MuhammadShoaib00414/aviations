@@ -129,7 +129,7 @@
             font-size: 12px
         }
         .card .card-body {
-            padding: 0.5rem 0.25rem !important;
+            padding: 0.5rem 0.25rem ;
         }
         .chat-body .answer.right {
             padding: 0 50px 10px 0;
@@ -518,6 +518,15 @@
             border-radius: 0.2rem;
             font-size:10px;
         }
+        .redBtn2 {
+            background:#eb2226!important;
+            color: var(--bs-primary-inverse) !important;
+            padding: 0px 4px 0px 4px !important;
+            border-radius: 0.2rem;
+            width: 107px;
+            margin-top: 2px;
+            font-size:10px;
+        }
 
         .greenBtn {
             background:rgb(12, 175, 85)!important;
@@ -739,7 +748,7 @@
                             <a href="<?php echo e(route('flight-watch')); ?>" target="_blank">
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
-                            </a>                            
+                            </a>
                         </div>
 
                         <form class="w-100 position-relative" autocomplete="off">
@@ -762,7 +771,7 @@
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                           
+
 
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
@@ -810,7 +819,7 @@
                     var api = this.api();
                     var info = api.page.info();
                     var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == totalRecords 
+                    var displayMessage = filteredRecords == totalRecords
                         ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
                         : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
                     $('#total-flights').text(displayMessage);
@@ -823,7 +832,7 @@
                 dataTable.search($(this).val()).draw();
             });
         }
- 
+
         function updateDataTable(data) {
             totalRecords = data.length; // Update totalRecords here as well
             dataTable.clear();
@@ -870,6 +879,7 @@
             // });
 
             $('#btn_prev_date').off('click').on('click', function() {
+                $('#search_flight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
@@ -889,6 +899,7 @@
             });
 
             $('#btn_next_date').off('click').on('click', function() {
+                $('#search_flight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
@@ -907,6 +918,7 @@
             });
 
             $(".dateSubmitButton").off('click').on("click",function(){
+                $('#search_flight').val("");
                 removeFlightFromUrl()
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
@@ -935,6 +947,7 @@
             });
 
             $(document).off('click', '.filterBtn').on("click", ".filterBtn", function() {
+                $('#search_flight').val("");
                 var id = "";
                 if ($(".filterBtn").hasClass("bntActive")) {
                     id = $(".bntActive").attr('id');
@@ -972,7 +985,7 @@
             url.searchParams.set('date', date);
             if(flight_id != null){
                 url.searchParams.set('flight_id', flight_id);
-            } 
+            }
             // else {
             //     url.searchParams.delete('flight_id');
             // }
@@ -980,7 +993,7 @@
             window.history.replaceState(null, null, url);
         }
         anyChange();
-        
+
         function removeFlightFromUrl(){
             let currentUrl = window.location.href;
             let url = new URL(currentUrl);
@@ -988,12 +1001,12 @@
             window.history.replaceState(null, null, url);
 
             $('.flightcommdetailget').empty();
-            
+
             if (loadChatsInterval) {
                 clearInterval(loadChatsInterval);
             }
         }
-        
+
         function getQueryParam(param) {
             let urlParams = new URLSearchParams(window.location.search);
             return urlParams.get(param);
@@ -1010,7 +1023,7 @@
             timepicker:false,
         });
 
-            
+
 
         function formatDate(currentDate) {
             var year = currentDate.getFullYear();
@@ -1071,4 +1084,5 @@
 <?php if (isset($__componentOriginal65ede9bdbeee833532a85ff2d98ee9d3)): ?>
 <?php $component = $__componentOriginal65ede9bdbeee833532a85ff2d98ee9d3; ?>
 <?php unset($__componentOriginal65ede9bdbeee833532a85ff2d98ee9d3); ?>
-<?php endif; ?><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\flight-comms.blade.php ENDPATH**/ ?>
+<?php endif; ?>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\flight-comms.blade.php ENDPATH**/ ?>

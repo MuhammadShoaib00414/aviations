@@ -1,5 +1,5 @@
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
-    <div class="d-flex">
+    <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
             <a role="tab" aria-selected="true" href="javascript:void(0)"
                 class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center active filter-anchor all-airports-tab"
@@ -16,7 +16,7 @@
         <?php $__currentLoopData = $uniqueAirports; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sla): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
             <span role="presentation" class="mr-3 nav-item-inner">
                 <a role="tab" aria-selected="true" href="javascript:void(0)"
-                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center filter-anchor airport-tab"
+                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center filter-anchor airport-tab ms-1"
                     data-airport-id="<?php echo e($sla->airport_id); ?>" data-airline-id="<?php echo e($airlineId); ?>">
                     <?php echo e($sla->airport_iata_code); ?>
 
@@ -25,6 +25,11 @@
                 </a>
             </span>
         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+        
+    </div>
+    <div class="d-flex justify-content-end w-50">
+        <a href="<?php echo e(url('/sla_setting')); ?>" class="submitButton submitButton-green float-end w-100px pt-3 ps-3">SLA Settings</a>
+
     </div>
 </ul>
 
@@ -93,7 +98,7 @@
                 </td>
                 <td nowrap="nowrap" class="px-5">
                     From</td>
-                <td nowrap="nowrap">To
+                <td nowrap="nowrap" class="px-5">To
                 </td>
             </tr>
         </thead>
@@ -117,11 +122,11 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12 d-flex mt-4">
-                        <div class="w-200px">
+                        <div class="w-175px">
                             Airport
                         </div>
                         <div class="input-group">
-                            <select class="input rounded h-25px" name="airport_id" style="width: 84%">
+                            <select class="input rounded h-25px" name="airport_id">
                             <option value="" selected disabled>Select Airports</option>
                                 <?php $__empty_1 = true; $__currentLoopData = $airport1; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $airport): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
                                     <option value="<?php echo e($airport->id); ?>"><?php echo e($airport->name); ?></option>
@@ -137,7 +142,7 @@
                             Service
                         </div>
                         <div class="input-group">
-                            <select class="input rounded w-75 h-175px" id="service_id" name="service_id[]" multiple="multiple">
+                            <select class="input rounded h-175px" id="service_id" name="service_id[]" multiple="multiple">
                             <option disabled selected>Select Service</option>
                             <?php $__empty_1 = true; $__currentLoopData = $unassignedServices ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $service): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
                                 <option value="<?php echo e($service->id); ?>"><?php echo e($service->name); ?></option>
@@ -153,7 +158,7 @@
                         </div>
                         <div class="input-group">
                             <input required="" type="date" name="effective_from"
-                                autocomplete="off" class="input rounded w-75" >
+                                autocomplete="off" class="input rounded" >
                         </div>
                     </div>
 
@@ -163,7 +168,7 @@
                         </div>
                         <div class="input-group">
                             <input required=""  type="date" name="effective_to"
-                                autocomplete="off" class="input rounded w-75" >
+                                autocomplete="off" class="input rounded" >
                         </div>
                     </div>
                 </div>
@@ -171,7 +176,7 @@
             <div class="modal-footer pt-0">
                 <button id="addServicesBtn" type="button" class="submitButton w-100px">Add Services</button>
             </div>
-          
+
         </div>
     </div>
 </div>
@@ -773,11 +778,11 @@
                         var editUrl = "<?php echo e(route('admin.airline.edit-sla', ':id')); ?>".replace(':id', row
                             .id);
                         actions +=
-                            '<a href="#" class="editBtn-sla px-2 py-1 rounded-start" data-id="' +
+                            '<a href="#" class="editBtn p-1 rounded-start" data-id="' +
                             row.id + '">Edit</a>';
                         var deleteUrl = "<?php echo e(route('admin.airline.delete-sla', ':id')); ?>".replace(':id',
                             row.id);
-                        actions += '<a href="#" class="deleteBtn-sla px-2 py-1 rounded-end" data-url="' + deleteUrl +
+                        actions += '<a href="#" class="deleteBtn p-1 rounded-end" data-url="' + deleteUrl +
                             '">Delete</a>';
                         return actions;
                     }

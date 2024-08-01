@@ -190,10 +190,12 @@
 
 <a href="javascript:void(0);" onClick="hit_me({{ $item->id }})" id="{{ $item->id }}">
     <div
-        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} min-h-45px pb-1">
+        class="timeline-item d-flex flex-column {{ $item->chats_count > 0 ? 'leftPanelItem' : '' }} {{ $flight_id == $item->id ? 'leftPanelItemActive' : '' }} {{($item->status == "Cancelled")?'min-h-65px':'min-h-45px'}} pb-1">
+        @if($item->status == "Cancelled")
         <div class="cancel-badge redBtn2 ms-4 ps-2">
             FLIGHT CANCELLED
         </div>
+        @endif
         <div class="d-flex">
             <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
                 @if ($outbound)
@@ -203,7 +205,7 @@
                 @endif
             </div>
 
-        <div class="timeline-desc mt-1 w-370px {{$leftLine}}">
+        <div class="timeline-desc mt-1 w-370px {{($item->status == "Cancelled")?'cancelled':''}} {{$leftLine}}">
             <div class="m-0 d-flex" >
                 <div class="w-70px">
                     <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
