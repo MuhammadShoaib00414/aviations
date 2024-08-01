@@ -3033,10 +3033,11 @@ if (!function_exists('decimalToTime')) {
                                 }
                             }
 
-                            if($update_data) {
+                            if($history_data) {
                                 $history_data['flight_id'] = $flight_id;
                                 $history_data['created_at'] = now();
                                 $history_data['updated_at'] = now();
+                                $history_data['function_name'] = 'getFlightData';
                                 CrawlerHistory::create($history_data);
                             }
 
@@ -3058,6 +3059,7 @@ if (!function_exists('decimalToTime')) {
         function getFlightScheduleData($flight_id) {
             $flight_q       = Flight::where('id',$flight_id)->first();
             $update_data    = [];
+            $history_data   = [];
 
             if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
                 $date   = $flight_q->flight_datetime;
@@ -3175,9 +3177,13 @@ if (!function_exists('decimalToTime')) {
 
                             if (!empty($departure_airport_id) && empty($flight_q->departure_airport_id)) {
                                 $update_data['departure_airport_id'] = $departure_airport_id;
+                                $history_data['departure_airport_id'] = $departure_airport_id;
+                                $history_data['old_departure_airport_id'] = $flight_q->departure_airport_id;
                             }
                             if (!empty($arrival_airport_id) && empty($flight_q->arrival_airport_id)) {
                                 $update_data['arrival_airport_id'] = $arrival_airport_id;
+                                $history_data['arrival_airport_id'] = $departure_airport_id;
+                                $history_data['old_arrival_airport_id'] = $flight_q->arrival_airport_id;
                             }
 
                             //if (!empty($departure_airport_id) || !empty($arrival_airport_id)) {
@@ -3209,32 +3215,56 @@ if (!function_exists('decimalToTime')) {
                                 $tdn                                = "";
                                 $update_data['status']              = 'Cancelled';
                                 $update_data['cancellation_reason'] = 'By Crawler';
+
+                                $history_data['status'] = 'Cancelled';
+                                $history_data['cancellation_reason'] = 'By Crawler';
+                                $history_data['old_status'] = $flight_q->status;
+                                $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
                             }
 
                             if (!empty($std)) {
                                 $update_data['std'] = $result['date']." ".$std;
+
+                                $history_data['std'] = $result['date']." ".$std;
+                                $history_data['old_std'] = $flight_q->std;
                             }
 
                             if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
                                 $abn = $result['date']." ".$abn;
                                 $update_data['abn'] = $abn;
                                 $update_data['scheduled_departure_time'] = $abn;
+
+                                $history_data['abn'] = $abn;
+                                $history_data['old_abn'] = $flight_q->abn;
+                                $history_data['scheduled_departure_time'] = $abn;
+                                $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
                             if (!empty($sta)) {
                                 $update_data['sta'] = $result['date']." ".$sta;
+
+                                $history_data['sta'] = $result['date']." ".$sta;
+                                $history_data['old_sta'] = $flight_q->sta;
                             }
 
                             if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                                 $tdn = $result['date']." ".$tdn;
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;
+
+                                $history_data['tdn'] = $tdn;
+                                $history_data['old_tdn'] = $flight_q->tdn;
+                                $history_data['scheduled_arrival_time'] = $tdn;
+                                $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                             }
 
                             if(!empty($result['aircraft_reg'])) {
                                 $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
                                 if($aircraft && !empty($aircraft->id) ) {
                                     $update_data['aircraft_id'] = $aircraft->id;
+
+                                    $history_data['aircraft_id'] = $aircraft->id;
+                                    $history_data['old_aircraft_id'] = $flight_q->airline_id;
                                 }
                             }
 
@@ -3247,12 +3277,18 @@ if (!function_exists('decimalToTime')) {
                                                 ->first();
                                 if($aircraft_type) {
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 }else {
                                     $aircraft_type = AircraftType::create([
                                         'airline_id'    => $flight_q->airline_id,
                                         'icao'          => $result['aircraft'],
                                     ]);
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 }
                             }
 
@@ -3271,18 +3307,46 @@ if (!function_exists('decimalToTime')) {
                                     $new_hex = $response_object->aircraft->hex ?? "";
 
                                     if($new_callsign) {
+                                        $update_data['call_sign'] = $new_callsign;
+
+                                        $history_data['call_sign'] = $new_callsign;
+                                        $history_data['old_call_sign'] = $flight_q->call_sign;
+
                                         $flight_q->update(['call_sign' => $new_callsign]);
                                     }
                                     if($new_gate1) {
+                                        $update_data['gate'] = $new_gate1;
+
+                                        $history_data['gate'] = $new_gate1;
+                                        $history_data['old_gate'] = $flight_q->gate;
+
                                         $flight_q->update(['gate' => $new_gate1]);
                                     }
                                     if($new_gate2) {
+                                        $update_data['gate_dep'] = $new_gate2;
+
+                                        $history_data['gate_dep'] = $new_gate2;
+                                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
+
                                         $flight_q->update(['gate_dep' => $new_gate2]);
                                     }
                                     if($new_hex) {
+                                        $update_data['hex'] = $new_hex;
+
+                                        $history_data['hex'] = $new_hex;
+                                        $history_data['old_hex'] = $flight_q->hex;
+
                                         $flight_q->update(['hex' => $new_hex]);
                                     }
                                 }
+                            }
+
+                            if($history_data) {
+                                $history_data['flight_id'] = $flight_id;
+                                $history_data['created_at'] = now();
+                                $history_data['updated_at'] = now();
+                                $history_data['function_name'] = 'getFlightScheduleData';
+                                CrawlerHistory::create($history_data);
                             }
 
                         }else{
@@ -3291,7 +3355,7 @@ if (!function_exists('decimalToTime')) {
                     }else {
                         $flight_q->update(['scrapper_failed' => 1]);
                     }
-                } catch (Exception $e) {
+                } catch (\Exception $e) {
                     $flight_q->update(['scrapper_failed' => 1]);
                     Log::error('Error occurred in getFlightScheduleData function : ' . $e->getMessage());
                 }
@@ -3302,8 +3366,8 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('getFlightSDTThreeHoursData')) {
         function getFlightSDTThreeHoursData($flight_id) {
             $flight_q       = Flight::where('id',$flight_id)->first();
-
             $update_data    = [];
+            $history_data   = [];
 
             if (!empty($flight_q) && empty($flight_q?->sector_ldm?->toArray())) {
                 $date   = $flight_q->flight_datetime;
@@ -3420,9 +3484,14 @@ if (!function_exists('decimalToTime')) {
 
                             if (!empty($departure_airport_id) && empty($flight_q->departure_airport_id)) {
                                 $update_data['departure_airport_id'] = $departure_airport_id;
+
+                                $history_data['departure_airport_id'] = $departure_airport_id;
+                                $history_data['old_departure_airport_id'] = $flight_q->departure_airport_id;
                             }
                             if (!empty($arrival_airport_id) && empty($flight_q->arrival_airport_id)) {
                                 $update_data['arrival_airport_id'] = $arrival_airport_id;
+                                $history_data['arrival_airport_id'] = $departure_airport_id;
+                                $history_data['old_arrival_airport_id'] = $flight_q->arrival_airport_id;
                             }
 
                             //if (!empty($departure_airport_id) || !empty($arrival_airport_id)) {
@@ -3454,32 +3523,56 @@ if (!function_exists('decimalToTime')) {
                                 $tdn                                = "";
                                 $update_data['status']              = 'Cancelled';
                                 $update_data['cancellation_reason'] = 'By Crawler';
+
+                                $history_data['status'] = 'Cancelled';
+                                $history_data['cancellation_reason'] = 'By Crawler';
+                                $history_data['old_status'] = $flight_q->status;
+                                $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
                             }
 
                             if (!empty($std)) {
                                 $update_data['std'] = $result['date']." ".$std;
+
+                                $history_data['std'] = $result['date']." ".$std;
+                                $history_data['old_std'] = $flight_q->std;
                             }
 
                             if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
                                 $abn = $result['date']." ".$abn;
                                 $update_data['abn'] = $abn;
                                 $update_data['scheduled_departure_time'] = $abn;
+
+                                $history_data['abn'] = $abn;
+                                $history_data['old_abn'] = $flight_q->abn;
+                                $history_data['scheduled_departure_time'] = $abn;
+                                $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
                             if (!empty($sta)) {
                                 $update_data['sta'] = $result['date']." ".$sta;
+
+                                $history_data['sta'] = $result['date']." ".$sta;
+                                $history_data['old_sta'] = $flight_q->sta;
                             }
 
                             if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                                 $tdn = $result['date']." ".$tdn;
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;
+
+                                $history_data['tdn'] = $tdn;
+                                $history_data['old_tdn'] = $flight_q->tdn;
+                                $history_data['scheduled_arrival_time'] = $tdn;
+                                $history_data['old_scheduled_arrival_time'] = $flight_q->scheduled_arrival_time;
                             }
 
                             if(!empty($result['aircraft_reg'])) {
                                 $aircraft = registerAircraft(str_replace('-','',$result['aircraft_reg']), $flight_q->airline_id);
                                 if($aircraft && !empty($aircraft->id) ) {
                                     $update_data['aircraft_id'] = $aircraft->id;
+
+                                    $history_data['aircraft_id'] = $aircraft->id;
+                                    $history_data['old_aircraft_id'] = $flight_q->airline_id;
                                 }
                             }
 
@@ -3492,12 +3585,18 @@ if (!function_exists('decimalToTime')) {
                                                 ->first();
                                 if($aircraft_type) {
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 }else {
                                     $aircraft_type = AircraftType::create([
                                         'airline_id'    => $flight_q->airline_id,
                                         'icao'          => $result['aircraft'],
                                     ]);
                                     $update_data['aircraft_type_id'] = $aircraft_type->id;
+
+                                    $history_data['aircraft_type_id'] = $aircraft_type->id;
+                                    $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 }
                             }
 
@@ -3516,18 +3615,45 @@ if (!function_exists('decimalToTime')) {
                                     $new_hex = $response_object->aircraft->hex ?? "";
 
                                     if($new_callsign) {
+                                        $update_data['call_sign'] = $new_callsign;
+
+                                        $history_data['call_sign'] = $new_callsign;
+                                        $history_data['old_call_sign'] = $flight_q->call_sign;
+
                                         $flight_q->update(['call_sign' => $new_callsign]);
                                     }
                                     if($new_gate1) {
+                                        $update_data['gate'] = $new_gate1;
+
+                                        $history_data['gate'] = $new_gate1;
+                                        $history_data['old_gate'] = $flight_q->gate;
                                         $flight_q->update(['gate' => $new_gate1]);
                                     }
                                     if($new_gate2) {
+                                        $update_data['gate_dep'] = $new_gate2;
+
+                                        $history_data['gate_dep'] = $new_gate2;
+                                        $history_data['old_gate_dep'] = $flight_q->gate_dep;
+
                                         $flight_q->update(['gate_dep' => $new_gate2]);
                                     }
                                     if($new_hex) {
+                                        $update_data['hex'] = $new_hex;
+
+                                        $history_data['hex'] = $new_hex;
+                                        $history_data['old_hex'] = $flight_q->hex;
+
                                         $flight_q->update(['hex' => $new_hex]);
                                     }
                                 }
+                            }
+
+                            if($history_data) {
+                                $history_data['flight_id'] = $flight_id;
+                                $history_data['created_at'] = now();
+                                $history_data['updated_at'] = now();
+                                $history_data['function_name'] = 'getFlightSDTThreeHoursData';
+                                CrawlerHistory::create($history_data);
                             }
 
                         }else{
