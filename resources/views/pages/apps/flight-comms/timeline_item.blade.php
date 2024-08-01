@@ -67,7 +67,7 @@
                 $obo_color = "redBtn";
                 $delayTime = $stdC->diff($atdC)->format('%H:%I');
                 $delay_color = "text-danger";
-            } if($atdC->lessThan($stdC)){
+            } elseif($atdC->lessThan($stdC)){
                 $delay_color = "text-success";
                 $leftLine =   "greenLine";
                 $obo_color = "greenBtn";

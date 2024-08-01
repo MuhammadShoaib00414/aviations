@@ -56,6 +56,7 @@
         $obo_title = "";
         $obo_time = "";
         $obo_color = "lightBlueBtn";
+        $delay_color    =   "";
         if(isset($atd) and !empty($atd)){
             $obo_title  =   "ATD";
             $obo_time   =   $atd['day_time'];
@@ -64,6 +65,12 @@
             if($atdC->greaterThan($stdC)){
                 $leftLine =   "redLine";
                 $obo_color = "redBtn";
+                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                $delay_color = "text-danger";
+            } elseif($atdC->lessThan($stdC)){
+                $delay_color = "text-success";
+                $leftLine =   "greenLine";
+                $obo_color = "greenBtn";
                 $delayTime = $stdC->diff($atdC)->format('%H:%I');
             } else {
                 $leftLine =   "greenLine";
@@ -83,7 +90,7 @@
         $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem;width:100px!important"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
-            $outbound_html .= '<div class="text-danger fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
+            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
         }
     } elseif(in_array($item['arrival_airport_id'],$h_airports)){
         $inbound = 1;
@@ -169,7 +176,7 @@
  
 
         <div class="timeline-desc mt-1 w-370px <?php echo e($leftLine); ?>">
-            <div class="m-0 d-flex">
+            <div class="m-0 d-flex" >
                 <div class="w-70px">
                     <img src="<?php echo e(asset('storage/airline_img/' . $item->airline->picture)); ?>" class="w-65px mh-21px">
                 </div>
@@ -184,7 +191,7 @@
                 </div>
             </div>
             
-            <div class="m-0 d-flex">
+            <div class="m-0 d-flex" style="margin-top: -3px!important;">
                 <?php echo $outbound_html; ?>
 
             

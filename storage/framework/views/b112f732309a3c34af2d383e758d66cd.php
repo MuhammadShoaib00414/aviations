@@ -60,7 +60,7 @@
         }
         .darkBlueBtnHover {
             background-color: #032e66 !important;
-            border: 2px solid #032e66 !important;
+/*            border: 2px solid #032e66 !important;*/
         }
         /*****************CHAT BODY *******************/
         .chat-body .answer.left {
@@ -206,6 +206,11 @@
 
         .scroll-y.me-n5.pe-5.h-300px.h-lg-auto {
             max-height: 244px !important;
+        }
+        .scroll-y.me-n5.h-200px.h-lg-auto.mh-500px{
+            /*            flex-grow: 1;*/
+            /*  overflow-y: auto;*/
+              max-height: 74vh!important;
         }
         /**************ADD FORM ***************/
         .timeline.timeline-5 .timeline-items .timeline-item {
@@ -666,28 +671,47 @@
         .w-350px{
             width:340px!important;
         }
+
+        button#arrival_flights, #departure_flights,#all_flights,#cancelled_flight:hover {
+            background-color: var(--bs-gray-300);
+        }
+        .leftSideSticky {
+            position: -webkit-sticky!important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+        }
+
+        #kt_chat_messenger_header{
+            position: -webkit-sticky!important;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+        }
     </style>
 
     <?php $__env->stopPush(); ?>
     <div class="container-fluid">
         <div class="row pt-5">
-            <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
-                <div class="card card-flush">
+            <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide" >
+                <div class="card card-flush leftSideSticky">
                     <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
-                                <span class="input-group-text rounded-start darkBlueBtn h-35px border border-dark">
+                                <span style="height: 28px!important" class="input-group-text rounded-start darkBlueBtn h-35px border border-dark">
                                     <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
                                         <?php echo getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light'); ?>
 
                                     </button>
                                 </span>
 
-                                <input class="form-control py-0 px-1 h-35px  dateFilter" id="input_date"
-                                    name="go_to_date" value="<?php echo e(!empty(\Request::get('date'))?\Request::get('date'):date('d-M-Y')); ?>" style="margin:0px;text-align: center;" type="text">
+                                <input class="form-control py-0 px-1  dateFilter" id="input_date"
+                                    name="go_to_date" value="<?php echo e(!empty(\Request::get('date'))?\Request::get('date'):date('d-M-Y')); ?>" style="margin:0px;text-align: center;height: 28px;font-size: 14px;" type="text">
 
-                                <span class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
+                                <span style="height: 28px!important" class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
                                     <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                         <?php echo getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light'); ?>
 
@@ -727,10 +751,9 @@
 
                         <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
                             <span style="position: absolute; left: 5px;">Flight Details</span>
-                            <span class="text-danger" id="headerDate">Wednesday, 24 July 2024</span>
+                            <span class="text-danger" id="headerDate"></span>
                         </div>
 
-                        
                     </div>
                     <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
                         <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
@@ -739,7 +762,7 @@
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                               
+                           
 
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
@@ -772,6 +795,7 @@
         var loadChatsInterval;
 
         function initializeDataTable(data) {
+            totalRecords = data.length;
             dataTable = $('#flights-container').DataTable({
                 processing: true,
                 data: data,
@@ -837,9 +861,9 @@
         $(document).ready(function() {
             loadFlights();
 
-            loadFlightsInterval = setInterval(function() {
-                loadFlights(true);
-            }, 10000);
+            // loadFlightsInterval = setInterval(function() {
+            //     loadFlights(true);
+            // }, 10000);
 
             // $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
             //     loadFlights(true);

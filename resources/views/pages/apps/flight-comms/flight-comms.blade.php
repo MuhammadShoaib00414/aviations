@@ -859,6 +859,7 @@
             // });
 
             $('#btn_prev_date').off('click').on('click', function() {
+                $('#search_flight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
@@ -878,6 +879,7 @@
             });
 
             $('#btn_next_date').off('click').on('click', function() {
+                $('#search_flight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
@@ -896,6 +898,7 @@
             });
 
             $(".dateSubmitButton").off('click').on("click",function(){
+                $('#search_flight').val("");
                 removeFlightFromUrl()
                 if (loadFlightsInterval) {
                     clearInterval(loadFlightsInterval);
@@ -924,6 +927,7 @@
             });
 
             $(document).off('click', '.filterBtn').on("click", ".filterBtn", function() {
+                $('#search_flight').val("");
                 var id = "";
                 if ($(".filterBtn").hasClass("bntActive")) {
                     id = $(".bntActive").attr('id');

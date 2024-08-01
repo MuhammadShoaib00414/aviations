@@ -5,6 +5,7 @@
     $ob_flight_checked = "";
 @endphp
 <div class="row mb-2">
+{{--
     <div class="col">
         <label class="fw-semibold table-heading-conf mb-0" for="c_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
@@ -25,8 +26,9 @@
 
         <div class="text-danger" id="error_c_flight_datetime_main"></div>
     </div>
+--}}
 
-    <div class="col">
+    <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0" for="c_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
@@ -69,7 +71,7 @@
         <div class="text-danger" id="error_c_inbound_flight_id"></div>
     </div>
 
-    <div class="col">
+    <div class="col-md-5">
         <label class=" fw-semibold table-heading-conf mb-0" for="c_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
@@ -112,7 +114,7 @@
         <div class="text-danger" id="error_c_outbound_flight_id"></div>
     </div>
     
-    <div class="col">
+    <div class="col-md-2">
         <div class="d-flex mt-7">
             <label class="fw-semibold table-heading-conf mb-0" for="cancel_both" style="margin-right:5px">Cancel Both</label>
             <input type="checkbox" {{($ib_flight_checked == 1 && $ob_flight_checked ==1)?"checked":""}} id="cancel_both" name="cancel_both">
@@ -122,19 +124,19 @@
 
 <div class="row mb-2">
 
-    <div class="col">
+    <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="width:608px;" class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required></textarea>
+        <textarea style="min-width: 242px;width: auto;"  class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required></textarea>
     </div>
 
-    <div class="col" style="margin-left:14px;">
+    <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
-        <input type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
-            class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" style="width:226px;" required>
+        <input style="min-width: 242px;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
+            class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
     </div>
 
 
-    <div class="col" style="margin-left:15px;">
+    <div class="col-md-2">
         <div class="d-flex mt-7">
             <label class="fw-semibold table-heading-conf mb-0" for="sod_completed_main" style="margin-right:5px">SOD Completed</label>
             <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1">
