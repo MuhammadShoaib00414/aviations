@@ -313,10 +313,13 @@ Route::view('/psm-parse', 'pages.custom.psm_parse');
 Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/acdm-parse', 'pages.custom.acdm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
+Route::view('/crawler-history', 'pages.custom.crawler_history');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
 Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
-Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
+Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');
+
+// Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
 Route::any('/flight-comm/get-flight', [FlightCommController::class, 'get_flight'])->name('get_flight');
 Route::any('/flight-comm/trc_save', [FlightCommController::class, 'trc_save'])->name('trc_save');
 Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in_save'])->name('check_in_save');
@@ -334,7 +337,6 @@ Route::any('/flight-comm/occ_save', [FlightCommController::class, 'occ_save'])->
 Route::get('/flight-comms/departure', [FlightCommController::class, 'departure'])->name('flight.departure');
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
-Route::get('/flight-comms/search_flight', [FlightCommController::class, 'search_flight'])->name('flight.search_flight');
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

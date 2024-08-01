@@ -8,11 +8,9 @@
 
     @push('styles')
     <style>
-        .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
-    .showAddFlightFields{
-        display:flex !important;
-    }
-    
+    .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+    .showAddFlightFields{display:flex !important;}
+
     /*.checkbox-group input[type="checkbox"] {
         display: none;
     }
@@ -65,6 +63,16 @@
     ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
         background: lightgreen;
     }
+    .cross-background::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');
+        pointer-events: none;
+    }
 
     </style>
     @endpush
@@ -81,7 +89,7 @@
     <!--  Remove Flight Modal Begin -->
     <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -93,7 +101,18 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-4">
+                <form action="javascript:void(0)" id="remove_flight_form_main" method="POST">
+                    <div class="modal-body py-4" id="removeFlightModalMainBody">
+                        
+                    </div>
+                    <div class="modal-footer py-1">
+                        <div class=" d-flex mt-4">
+                            <button type="submit" id="removeFlight" class="submitButton">Remove</button>
+                            <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        </div>
+                    </div>
+                </form>
+                {{-- <div class="modal-body py-4">
                     <div class="row">
                         <input type="hidden" value="" id="remove_flight_id_main" name="remove_flight_id">
                         <input type="hidden" value="" id="datetime_main" name="datetime_main">
@@ -118,7 +137,7 @@
                         <button type="button" aria-hidden="true" class="submitButton submitButton-red"
                             data-bs-dismiss="modal" aria-label="Close">Back</button>
                     </div>
-                </div>
+                </div> --}}
             </div>
         </div>
     </div>
@@ -127,7 +146,7 @@
     <!-- Cancel Flight modal Begin -->
     <div class="modal fade" id="cancelFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document" style="width: 45%;">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -142,37 +161,8 @@
                 </div>
 
                 <form action="javascript:void(0)" id="cancel_flight_form_main" method="POST">
-                    <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
-                            <input type="hidden" name="flight_id" id="c_flight_id">
-
-                            <input type="hidden" value="" id="c_flight_id" name="remove_flight_id">
-                            <input type="hidden" value="" id="c_datetime_main" name="datetime_main">
-
-                            <div class="col-sm-12  mt-4">
-                                <h6 class="removeCancelHeadingMain"></h6>
-                            </div>
-                            <div class="col-md-12 mb-2">
-                                <label class="w-175px fw-semibold table-heading-conf mb-0">Reason For Cancellation<span class="text-danger">*</span></label>
-                                <input type="text"
-                                    class="input rounded h-30px border border-dark fs-8 border-opacity-50"
-                                    value="" name="cancellation_reason" id="cancellation_reason_main"
-                                    placeholder="Reason for Cancellation" required>
-                            </div>
-                            <div class="col-md-12 mb-2">
-                                <label class="w-175px fw-semibold table-heading-conf mb-0">Cancellation Received At<span class="text-danger">*</span></label>
-                                <input type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
-                                    class="input rounded h-30px border border-dark fs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
-                            </div>
-                            <div class="col-md-12 ">
-                                <div class="d-flex">
-                                    <input type="checkbox" name="sod_completed" id="sod_completed_main" class="mb-2">
-                                    <h6 class="pb-1 w-175px fw-semibold table-heading-conf ms-2 mt-3">
-                                        <label for="sod_completed mb-0">SOD Completed</label>
-                                    </h6>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="modal-body py-4" id="cancelFlightModalMainBody">
+                        
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
@@ -255,10 +245,10 @@
                     <input type="hidden" name="user_email" value="{{auth()->user()->email}}">
 
                     <div class="modal-body py-4 mergeFlightPopupBody" id="mergeFlightPopupBody">
-                        
+
                     </div>
                 </form>
-                    
+
             </div>
         </div>
     </div>
@@ -294,7 +284,7 @@
                                 <textarea class="form-control input rounded" rows="10" placeholder="BA1234" required="required" name="message" id="copy_message_main"></textarea>
                             </div>
                         </div>
-                        
+
                     <div class="row">
                         <div class="col-md-6">
                             <div class="form-group">
@@ -315,7 +305,7 @@
                     </div>
                     </form>
                 </div>
-                    
+
             </div>
         </div>
     </div>
@@ -336,16 +326,17 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-            
+
 
                 <div class="modal-body py-4 " id="pairedFlightPopupBody">
-                    
+
                 </div>
-                    
+
             </div>
         </div>
     </div>
     <!-- Paired Flight modal End -->
+
     @push('scripts')
     <script>
         function extractFlightID(inputString) {
@@ -354,6 +345,7 @@
             return match ? match[1] : null;
         }
         $(function() {
+
             //Paired Flight Begin
             $(document).on('submit','#pairedFlightPopupForm',function(e){
                 e.preventDefault();
@@ -367,7 +359,7 @@
 
                 var inbound_flight_id = $("#p_inbound_flight_id_main").val()??'';
                 var outbound_flight_id = $("#p_outbound_flight_id").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_p_airline_id_main").text("Airline is required.");
@@ -428,7 +420,7 @@
                             $(".pairedFlightSubmitBtn").text('Submit');
                         }
                     });
-                } 
+                }
             });
 
             $(document).on('submit','#unPairedFlightPopupForm',function(e){
@@ -443,7 +435,7 @@
 
                 var inbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
                 var outbound_flight_id = $("#up_inbound_flight_id_main").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_up_airline_id_main").text("Airline is required.");
@@ -504,10 +496,10 @@
                             $(".unPairedFlightSubmitBtn").text('Submit');
                         }
                     });
-                } 
-                
+                }
+
             });
-            
+
             //Paired Flight End
 
             //Merge Flights Begin
@@ -523,7 +515,7 @@
 
                 var flight_datetime = $("#m_flight_datetime_main").val()??'';
                 var merge_flight_id = $("#merge_flight_id").val()??'';
-              
+
                 let flag = true;
                 if(airline_id == "") {
                     $("#error_m_airline_id_main").text("Airline is required.");
@@ -574,7 +566,7 @@
                             toastr.error("", errorMessage, "");
                         }
                     });
-                } 
+                }
                 $(".mergeFlightSubmitBtn").removeAttr('disabled');
                 $(".mergeFlightSubmitBtn").text('Submit');
             });
@@ -608,7 +600,7 @@
             $(document).on('change','#m_merge_flight_id_main',function(){
                 var merge_flight_id = $(this).val()??'';
                 mergeFlightMessages(merge_flight_id);
-                
+
             });
 
             function mergeFlightMessages(merge_flight_id){
@@ -637,7 +629,7 @@
             }
             //Merge Flights End
 
-            //Copy Message Begin 
+            //Copy Message Begin
             /*$(document).on('click','.compyMsg',function(){
                 var message_id = $(this).attr('data-id');
                 var flight_id = $(this).attr('flight-id');
@@ -665,7 +657,7 @@
 
             $(document).on('submit','#copyFlightPopupForm',function(e){
                 e.preventDefault();
-                
+
                 $('#copy_flight_msg_btn').attr('disabled', true);
                 $('#copy_flight_msg_btn').html('Wait...');
                 var flag = true;
@@ -704,7 +696,7 @@
                             // $("#addNewFlightModalMain").modal('hide');
                         }
                     });
-                } 
+                }
                 $("#copy_flight_msg_btn").removeAttr('disabled');
                 $("#copy_flight_msg_btn").html('Copy');
             });*/
@@ -809,31 +801,41 @@
                     if(key === "remove"){
                         let flightid = extractFlightID(opt.$trigger[0].id);
                         $.ajax({
-                            url: "{{url('api/flight-watch/flight-detail')}}",
+                            url: "{{url('api/flight-watch/remove-flight-popup-form')}}",
                             method: 'GET',
                             data: {
+                                'user_id': "{{auth()->user()->id}}",
                                 'flight_id': flightid
                             },
                             success: function(data) {
-                                var heading = "";
+                                // var heading = "";
 
-                                var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'';
-                                var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'';
+                                // var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'';
+                                // var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'';
 
-                                var aircraftReg = (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' ':' ';
-                                var aircraftType = (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' ':'';
+                                // var aircraftReg = (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' ':' ';
+                                // var aircraftType = (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' ':'';
 
-                                heading += (data.flight)?data.flight.flight_info+' ':'';
-                                // heading += (data.airline)?data.airline.name+' | ':'';
-                                heading += departure_airport+'-'+arrival_airport+' ';
-                                heading += formatDateToUTC(data.scheduled_departure_date_format)+' ';
-                                heading += (aircraftReg != "" && data.aircraft.name == 'null')?aircraftReg:aircraftType;
-                                // heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
+                                // heading += (data.flight)?data.flight.flight_info+' ':'';
+                                // // heading += (data.airline)?data.airline.name+' | ':'';
+                                // heading += departure_airport+'-'+arrival_airport+' ';
+                                // heading += formatDateToUTC(data.scheduled_departure_date_format)+' ';
+                                // heading += (aircraftReg != "" && data.aircraft.name == 'null')?aircraftReg:aircraftType;
+                                // // heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
 
-                                $("#remove_flight_id_main").val(flightid);
-                                $("#datetime_main").val(data.scheduled_departure_date_format);
-                                $(".removeCancelHeadingMain").html(heading);
+                                // $("#remove_flight_id_main").val(flightid);
+                                // $("#datetime_main").val(data.scheduled_departure_date_format);
+                                // $(".removeCancelHeadingMain").html(heading);
+                                $("#removeFlightModalMainBody").html(data);
+                                
                                 $("#removeFlightModalMain").modal("show");
+
+                                $('#remove_flight_form_main [data-control="select2"]').select2({ dropdownParent: "#removeFlightModalMain" });
+
+                                $('.dmyDatepicker').datetimepicker({
+                                    format:'d-M-Y',
+                                    timepicker:false
+                                });
 
                             },
                             error: function(xhr, status, error) {
@@ -844,28 +846,40 @@
                     } else if(key === "cancel") {
                         let flightid = extractFlightID(opt.$trigger[0].id);
                         $.ajax({
-                            url: "{{url('api/flight-watch/flight-detail')}}",
+                            url: "{{url('api/flight-watch/cancel-flight-popup-form')}}",
                             method: 'GET',
                             data: {
+                                'user_id': "{{auth()->user()->id}}",
                                 'flight_id': flightid
                             },
                             success: function(data) {
-                                var heading = "";
+                                // // var heading = "";
 
-                                var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'--';
-                                var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'--';
+                                // // var departure_airport =  (data.departure_airport)?data.departure_airport.iata_code:'--';
+                                // // var arrival_airport =  (data.arrival_airport)?data.arrival_airport.iata_code:'--';
 
-                                heading += (data.airline)?data.airline.name+' | ':'';
-                                heading += (data.flight)?data.flight.flight_info+' | ':'';
-                                heading += departure_airport+' <img src="/assets/media/1.png" class="w-20px mx-3"/> '+arrival_airport+' | ';
-                                heading += (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' | ':'';
-                                heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
-                                heading += data.scheduled_departure_date_format;
+                                // // heading += (data.airline)?data.airline.name+' | ':'';
+                                // // heading += (data.flight)?data.flight.flight_info+' | ':'';
+                                // // heading += departure_airport+' <img src="/assets/media/1.png" class="w-20px mx-3"/> '+arrival_airport+' | ';
+                                // // heading += (data.aircraft != "" && data.aircraft.name == 'null')?data.aircraft.name+' | ':'';
+                                // // heading += (data.aircraftType != "" && data.aircraftType.icao != "null")?data.aircraftType.icao+' | ':'';
+                                // // heading += data.scheduled_departure_date_format;
 
-                                $("#c_flight_id").val(flightid);
-                                $("#c_datetime_main").val(data.scheduled_departure_date_format);
-                                $(".removeCancelHeadingMain").html(heading);
+                                // $("#c_flight_id").val(flightid);
+                                // $("#c_datetime_main").val(data.scheduled_departure_date_format);
+                                $("#cancelFlightModalMainBody").html(data);
                                 $("#cancelFlightModalMain").modal("show");
+
+                                $('#cancel_flight_form_main [data-control="select2"]').select2({ dropdownParent: "#cancelFlightModalMain" });
+                                $(".cancellation_received_at").datetimepicker({
+                                    format:'Y-m-d H:i:s',
+                                    step:5,
+                                });
+
+                                $('.dmyDatepicker').datetimepicker({
+                                    format:'d-M-Y',
+                                    timepicker:false
+                                });
 
                             },
                             error: function(xhr, status, error) {
@@ -1011,7 +1025,74 @@
                 console.log('clicked', this);
             })
 
-            $('#removeFlightBtnMain').on('click', function() {
+            //Remove Flight Begin
+            $(document).on('change', '#remove_both, #r_ib_flight_checked_main, #r_ob_flight_checked_main', function() {
+                var remove_both = $('#remove_both').prop('checked');
+                var ib_flight_checked = $('#r_ib_flight_checked_main').prop('checked');
+                var ob_flight_checked = $('#r_ob_flight_checked_main').prop('checked');
+
+                if (this.id === 'remove_both') {
+                    // When remove_both is checked/unchecked, update both r_ib_flight_checked_main and r_ob_flight_checked_main
+                    $('#r_ib_flight_checked_main').prop('checked', remove_both);
+                    $('#r_ob_flight_checked_main').prop('checked', remove_both);
+                } else {
+                    // When r_ib_flight_checked_main or r_ob_flight_checked_main is checked/unchecked, update remove_both accordingly
+                    if (!ib_flight_checked || !ob_flight_checked) {
+                        $('#remove_both').prop('checked', false);
+                    } else if (ib_flight_checked && ob_flight_checked) {
+                        $('#remove_both').prop('checked', true);
+                    }
+                }
+            });
+            
+            $('#remove_flight_form_main').on('submit', function() {
+                var removal_reason = $('#removal_reason_main').val() ?? '';
+                var flight_id = $('#r_flight_id').val() ?? '';
+                var updated_by_id = $("#r_updated_by_id").val()??'';
+
+                var date = $('#r_flight_datetime_main').val();
+                var airline_id = $('#r_airline_id_main').val() ?? '';
+                var inbound_flight_id = $('#r_inbound_flight_id_main').val() ?? '';
+                var outbound_flight_id = $('#r_outbound_flight_id').val() ?? '';
+                var remove_both = $('#remove_both').prop('checked') ? 1 : '';
+                var ib_flight_checked = $('#r_ib_flight_checked_main').prop('checked') ? 1 : '';
+                var ob_flight_checked = $('#r_ob_flight_checked_main').prop('checked') ? 1 : '';
+                $.ajax({
+                    url: "{{ route('flight-watch.removeFlightPopupFormSubmit') }}",
+                    method: 'POST',
+                    data: {
+                        'flight_id': flight_id,
+                        'removal_reason': removal_reason,
+                        'flight_datetime': date,
+                        'inbound_flight_id': inbound_flight_id,
+                        'outbound_flight_id': outbound_flight_id,
+                        'remove_both': remove_both,
+                        'ib_flight_checked': ib_flight_checked,
+                        'ob_flight_checked': ob_flight_checked,
+                        'updated_by_id': updated_by_id
+                    },
+                    success: function(data) {
+                        if (data.status == false) {
+                            if (data.error_code == "error_exception") {
+                                toastr.error("", data.message, "");
+                            } else {
+                                $("#error_note_1").text(data.message);
+                            }
+                        } else {
+                            $("#removeFlightModalMain").modal("hide");
+                            $("#remove_flight_form_main")[0].reset();
+                            customMethod(date)
+                            my_method(date)
+                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to remove Flight ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+            /*$('#removeFlightBtnMain').on('click', function() {
                 var removal_reason = $('#removal_reason_main').val() ?? '';
                 var flight_id = $('#remove_flight_id_main').val() ?? '';
                 var date = $('#datetime_main').val();
@@ -1045,27 +1126,63 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
+            });*/
+            //Remove Flight End
+
+            //Cancel Flight Begin
+            $(document).on('change', '#cancel_both, #ib_flight_checked_main, #ob_flight_checked_main', function() {
+                var cancel_both = $('#cancel_both').prop('checked');
+                var ib_flight_checked = $('#ib_flight_checked_main').prop('checked');
+                var ob_flight_checked = $('#ob_flight_checked_main').prop('checked');
+
+                if (this.id === 'cancel_both') {
+                    // When cancel_both is checked/unchecked, update both ib_flight_checked_main and ob_flight_checked_main
+                    $('#ib_flight_checked_main').prop('checked', cancel_both);
+                    $('#ob_flight_checked_main').prop('checked', cancel_both);
+                } else {
+                    // When ib_flight_checked_main or ob_flight_checked_main is checked/unchecked, update cancel_both accordingly
+                    if (!ib_flight_checked || !ob_flight_checked) {
+                        $('#cancel_both').prop('checked', false);
+                    } else if (ib_flight_checked && ob_flight_checked) {
+                        $('#cancel_both').prop('checked', true);
+                    }
+                }
             });
 
             $('#cancel_flight_form_main').on('submit', function() {
                 var cancellation_reason = $('#cancellation_reason_main').val() ?? '';
                 var cancellation_received_at = $('#cancellation_received_at_main').val() ?? '';
-                var sod_completed = $('#sod_completed_main').prop('checked') ? 1 : '';;
+                var sod_completed = $('#sod_completed_main').prop('checked') ? 1 : '';
                 var flight_id = $('#c_flight_id').val() ?? '';
-                var date = $('#c_datetime_main').val();
+                var updated_by_id = $("#c_updated_by_id").val()??'';
+
+                var date = $('#c_flight_datetime_main').val();
+                var airline_id = $('#c_airline_id_main').val() ?? '';
+                var inbound_flight_id = $('#c_inbound_flight_id_main').val() ?? '';
+                var outbound_flight_id = $('#c_outbound_flight_id').val() ?? '';
+                var cancel_both = $('#cancel_both').prop('checked') ? 1 : '';
+                var ib_flight_checked = $('#ib_flight_checked_main').prop('checked') ? 1 : '';
+                var ob_flight_checked = $('#ob_flight_checked_main').prop('checked') ? 1 : '';
                 $.ajax({
-                    url: "{{ route('flight-watch.cancel_flight') }}",
+                    url: "{{ route('flight-watch.cancelFlightPopupFormSubmit') }}",
                     method: 'POST',
                     data: {
                         'flight_id': flight_id,
                         'cancellation_reason': cancellation_reason,
                         'cancellation_received_at': cancellation_received_at,
                         'sod_completed': sod_completed,
+                        'flight_datetime': date,
+                        'inbound_flight_id': inbound_flight_id,
+                        'outbound_flight_id': outbound_flight_id,
+                        'cancel_both': cancel_both,
+                        'ib_flight_checked': ib_flight_checked,
+                        'ob_flight_checked': ob_flight_checked,
+                        'updated_by_id': updated_by_id
                     },
                     success: function(data) {
                         if (data.status == false) {
                             if (data.error_code == "error_exception") {
-                                toastr.error("Error", data.message, MESSAGE_ERROR);
+                                toastr.error("", data.message, "");
                             } else {
                                 $("#error_note_1").text(data.message);
                             }
@@ -1078,11 +1195,12 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to cancel Flight ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
             });
+            //Cancel Flight End
 
             $(document).on('click', '#auto_create_entry_main', function(e) {
                 e.preventDefault();
@@ -1436,7 +1554,7 @@
                 });
             });
 
-            
+
         });
     </script>
     @endpush

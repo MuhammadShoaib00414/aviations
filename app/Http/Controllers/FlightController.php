@@ -476,6 +476,7 @@ class FlightController extends Controller
                     }
                 }
             }
+
        
             $update_data = [
                 "aircraft_id"       =>  $request->aircraft_id??0,
@@ -493,6 +494,11 @@ class FlightController extends Controller
                 "std"               =>  $request->std??null,
                 "tdn"               =>  $request->tdn??null,
             ];
+            
+            if (!empty($request->sta) && ($flt->tdn === "" || $flt->tdn === null) && ($flt->ata === "" || $flt->ata === null)) {
+                $update_data['scheduled_arrival_time']  =   $request->sta;  
+            }
+
             Flight::where('id',$request->flight_id)->update($update_data);
             flightSequenceStore($flt->flight_datetime);
 

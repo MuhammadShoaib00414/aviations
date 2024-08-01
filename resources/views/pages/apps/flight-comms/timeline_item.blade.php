@@ -56,17 +56,24 @@
             $std['day_time'] .
             '</span></div>';
 
-        $obo_title = '';
-        $obo_time = '';
-        $obo_color = 'lightBlueBtn';
-        if (isset($atd) and !empty($atd)) {
-            $obo_title = 'ATD';
-            $obo_time = $atd['day_time'];
+        $obo_title = "";
+        $obo_time = "";
+        $obo_color = "lightBlueBtn";
+        $delay_color    =   "";
+        if(isset($atd) and !empty($atd)){
+            $obo_title  =   "ATD";
+            $obo_time   =   $atd['day_time'];
             $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
             $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
             if ($atdC->greaterThan($stdC)) {
                 $leftLine = 'redLine';
                 $obo_color = 'redBtn';
+                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                $delay_color = "text-danger";
+            } elseif($atdC->lessThan($stdC)){
+                $delay_color = "text-success";
+                $leftLine =   "greenLine";
+                $obo_color = "greenBtn";
                 $delayTime = $stdC->diff($atdC)->format('%H:%I');
             } else {
                 $leftLine = 'greenLine';
@@ -90,16 +97,10 @@
             $obo_time .
             '</span></div>';
 
-        $outbound_html .=
-            '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem;positon:relative"><span style="position:absolute;bottom:5px">' .
-            $flight_delays .
-            '</span></div>';
+        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px" style="margin-left:0.5rem;width:100px!important"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
-        if (!empty($delayTime)) {
-            $outbound_html .=
-                '<div class="text-danger fw-semibold fs-7 align-items" style="width: 36px;positon:relative"><span style="position:absolute;bottom:5px;margin-left: 1px;">' .
-                $delayTime .
-                '</span></div>';
+        if(!empty($delayTime)){
+            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
         }
     } elseif (in_array($item['arrival_airport_id'], $h_airports)) {
         $inbound = 1;
@@ -202,32 +203,30 @@
                 @endif
             </div>
 
-
-            <div class="timeline-desc mt-1 w-350px {{ $leftLine }}">
-                <div class="m-0 d-flex">
-                    <div class="w-70px">
-                        <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
-                    </div>
-                    <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
-                    <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">|
-                        {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }}
-                    </div>
-                    <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
+        <div class="timeline-desc mt-1 w-370px {{$leftLine}}">
+            <div class="m-0 d-flex" >
+                <div class="w-70px">
+                    <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
                 </div>
+                <div class="two fs-7 text-dark fw-bold ps-1 w-65px inline-flex">{{ $item->flight_info }}</div>
+                <div class="two fs-7 text-dark fw-bold ps-1 w-85px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
+                <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                <div class="m-0 d-flex">
-                    {!! $outbound_html !!}
-
-                    {!! $inbound_html !!}
-
+                <div class="one fs-8 text-dark ps-1 inline-flex" id="msg-count-{{$item->id}}" style="height:24px;width:50px">
+                    @if($item->unseen_chats_count > 0)
+                    <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;position: absolute;right: 5px;">{{ $item->unseen_chats_count }}</div>
+                    @endif
                 </div>
             </div>
 
-            <div class="notificationBadge d-flex justify-content-center align-items-center h-50px">
-                @if ($item->unseen_chats_count > 0)
-                    <div class="badge badge-success fs-9 rounded-4">{{ $item->unseen_chats_count }}</div>
-                @endif
+            <div class="m-0 d-flex" style="margin-top: -3px!important;">
+                {!! $outbound_html !!}
+
+                {!! $inbound_html !!}
+
             </div>
         </div>
+
+
     </div>
 </a>
