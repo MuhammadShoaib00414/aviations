@@ -51,15 +51,15 @@
                 <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('user.add-user-modal', [])->html();
-} elseif ($_instance->childHasBeenRendered('qn79ALu')) {
-    $componentId = $_instance->getRenderedChildComponentId('qn79ALu');
-    $componentTag = $_instance->getRenderedChildComponentTagName('qn79ALu');
+} elseif ($_instance->childHasBeenRendered('cfLIzFc')) {
+    $componentId = $_instance->getRenderedChildComponentId('cfLIzFc');
+    $componentTag = $_instance->getRenderedChildComponentTagName('cfLIzFc');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('qn79ALu');
+    $_instance->preserveRenderedChild('cfLIzFc');
 } else {
     $response = \Livewire\Livewire::mount('user.add-user-modal', []);
     $html = $response->html();
-    $_instance->logRenderedChild('qn79ALu', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('cfLIzFc', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?></livewire:user.add-user-modal>
