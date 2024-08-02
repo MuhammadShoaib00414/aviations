@@ -17,11 +17,9 @@
         @php
             if(isset($_POST['msg']) and !empty($_POST['msg'])) {
                 $message = trim($_POST['msg']);
-                $message_temp = \App\Models\Admin\IMAPMsgs::find(3788);
                 $parsedMessage  = (new App\libraries\PTMMessageParser($message))->parse();
                 echo "<pre>";
                     var_export($parsedMessage);
-                    var_export(PTMHandler($parsedMessage, $message_temp, $message));
                 echo "</pre>";
             }
         @endphp
