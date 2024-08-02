@@ -1,7 +1,7 @@
 <div class="tab-pane" id="flightMessagesTab">
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
                 role="tab" aria-selected="false" href="#pairFlightTabMain" data-bs-toggle="tab"
                 tabindex="-1">
                 Pair Flight
@@ -10,7 +10,7 @@
         </li>
 
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
                 role="tab" aria-selected="true" href="#unPairFlightTabMain" data-bs-toggle="tab"
                 tabindex="-1"> Un-Pair Flight
                 <span class="underline"></span>
@@ -135,7 +135,7 @@
 
 
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="btn btn-sm btn-primary pairedFlightSubmitBtn">
+                                <button type="submit" class="submitButton pairedFlightSubmitBtn">
                                     <span class="indicator-label ">Submit</span>
                                 </button>
                             </div>
@@ -263,7 +263,7 @@
 
 
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="btn btn-sm btn-primary unPairedFlightSubmitBtn">
+                                <button type="submit" class="submitButton unPairedFlightSubmitBtn">
                                     <span class="indicator-label ">Submit</span>
                                 </button>
                             </div>
