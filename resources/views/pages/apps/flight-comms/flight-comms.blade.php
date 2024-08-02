@@ -201,7 +201,7 @@
         .scroll-y.me-n5.h-200px.h-lg-auto.mh-500px{
             /*            flex-grow: 1;*/
             /*  overflow-y: auto;*/
-              max-height: 74vh!important;
+              max-height: 73vh!important;
         }
         /**************ADD FORM ***************/
         .timeline.timeline-5 .timeline-items .timeline-item {
@@ -792,8 +792,9 @@
                         </form>
 
                         <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
-                            <span style="position: absolute; left: 5px;">Flight Details</span>
+                            {{-- <span style="position: absolute; left: 5px;">Flight Details</span> --}}
                             <span class="text-danger" id="headerDate"></span>
+                            <span style="position: absolute; right: 0px;" class="timeNow" id="timeNow" style="color: #ff0400"></span>
                         </div>
 
                     </div>
@@ -821,7 +822,11 @@
             </div>
 
             <div class="flightcommdetailget rightSide">
+                @include('pages/apps/flight-comms/defualt_chat_body')
             </div>
+                <div id="defualt_chat_body" style="display: none;">
+                    {!! view('pages.apps.flight-comms.defualt_chat_body') !!}
+                </div>
         </div>
     </div>
 
@@ -831,6 +836,25 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
+        function initializeTime(){
+            updateTime();
+            window.setInterval(updateTime, 1000);
+        }
+
+        initializeTime();
+        /**
+         * Time UTC in Real Time
+         */
+        function updateTime(){
+            var timeNow = $('#timeNow'), now;
+            if (timeNow.length > 0){
+                //   time.innerText = new Date().toUTCString();
+                now = new Date().toUTCString();
+                now = now.split(' ')[4];
+                timeNow.text(now +" UTC");
+            }
+        }
+
         var loadFlightsInterval;
         var dataTable;
         var totalRecords = 0;
@@ -1014,6 +1038,16 @@
             let url = new URL(currentUrl);
             var date = $("#input_date").val();
             let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+
+            var now = new Date();
+            var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
+            let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
+            if(formattedDateForNow != nowUTC){
+                $("#timeNow").hide();
+            } else {
+                $("#timeNow").show();
+            }
+
             $("#headerDate").text(formattedDate)
             url.searchParams.set('date', date);
             if(flight_id != null){
@@ -1032,9 +1066,9 @@
             let url = new URL(currentUrl);
             url.searchParams.delete('flight_id');
             window.history.replaceState(null, null, url);
-
+            console.log("Wor");
             $('.flightcommdetailget').empty();
-
+            $('.flightcommdetailget').html($("#defualt_chat_body").html());
             if (loadChatsInterval) {
                 clearInterval(loadChatsInterval);
             }
@@ -1087,6 +1121,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
+                    $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
                     get_attach(flight_id);
                     get_chat(flight_id);
