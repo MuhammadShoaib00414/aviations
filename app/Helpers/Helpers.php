@@ -19,6 +19,7 @@ use App\Models\Admin\IMAPMsgs;
 use App\Models\Admin\Messages;
 use App\Models\AircraftRegistrationPrefix;
 use Carbon\Carbon;
+use Carbon\CarbonTimeZone;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use App\Models\Admin\FlightDelays;
@@ -517,12 +518,12 @@ if (!function_exists('decimalToTime')) {
                         PSMHandler($parsed_psm, $message, $raw_msg);
                     }else if (trim($message->message_type) === 'PTM') {
                         $raw_msg    = $message->message ?? null;
-                        $parsed_psm = (new PTMMessageParser($raw_msg))->parse();
-                        PTMHandler($parsed_psm, $message, $raw_msg);
+                        $parsed_ptm = (new PTMMessageParser($raw_msg))->parse();
+                        PTMHandler($parsed_ptm, $message, $raw_msg);
                     }else if (trim($message->message_type) === 'TPM') {
                         $raw_msg    = $message->message ?? null;
-                        $parsed_psm = (new TPMMessageParser($raw_msg))->parse();
-                        TPMHandler($parsed_psm, $message, $raw_msg);
+                        $parsed_tpm = (new TPMMessageParser($raw_msg))->parse();
+                        TPMHandler($parsed_tpm, $message, $raw_msg);
                     }else if (trim($message->message_type) === 'CRF') {
                         $raw_msg    = $message->message ?? null;
                         CRFHandler($message, $raw_msg);
@@ -1440,6 +1441,13 @@ if (!function_exists('decimalToTime')) {
                 $destination_airport_id = null;
             }
 
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
+            }
+
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
                 ->whereDate('flight_datetime', $flightDate)
@@ -1579,6 +1587,13 @@ if (!function_exists('decimalToTime')) {
 
             if($destination_airport_id ===  $final_destination_airport_id) {
                 $destination_airport_id = null;
+            }
+
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
             }
 
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
@@ -1722,6 +1737,13 @@ if (!function_exists('decimalToTime')) {
                 $destination_airport_id = null;
             }
 
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
+            }
+
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
                 ->whereDate('flight_datetime', $flightDate)
@@ -1861,6 +1883,13 @@ if (!function_exists('decimalToTime')) {
 
             if($destination_airport_id ===  $final_destination_airport_id) {
                 $destination_airport_id = null;
+            }
+
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
             }
 
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
@@ -2004,6 +2033,13 @@ if (!function_exists('decimalToTime')) {
                 $destination_airport_id = null;
             }
 
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
+            }
+
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
                 ->whereDate('flight_datetime', $flightDate)
@@ -2145,6 +2181,13 @@ if (!function_exists('decimalToTime')) {
                 $destination_airport_id = null;
             }
 
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
+            }
+
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
                 ->where('flight_day', $flightDay)
                 ->whereDate('flight_datetime', $flightDate)
@@ -2284,6 +2327,13 @@ if (!function_exists('decimalToTime')) {
 
             if($destination_airport_id ===  $final_destination_airport_id) {
                 $destination_airport_id = null;
+            }
+
+            $flightDateCarbon                   = Carbon::parse($flightDate);
+            $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
+            if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
+                $flightDate     = $receivedDateCarbon->format('Y-m-d');
+                $flightDateTime = $receivedDateCarbon->format('Y-m-d H:i:s');
             }
 
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
@@ -6198,5 +6248,26 @@ if (!function_exists('decimalToTime')) {
             }
             $previousMonth = $currentMonth - 1;
             return Carbon::create($currentYear, $previousMonth, $day);
+        }
+    }
+
+    if (!function_exists('updateDateTimeWithTimezone')) {
+        /**
+         * Update a DateTime object with a specified timezone.
+         *
+         * @param mixed $dateTime The original DateTime object or a date-time string.
+         * @param string|CarbonTimeZone $timezone The timezone to set.
+         * @return Carbon The updated DateTime object.
+         * @throws Exception If the date-time string or timezone is invalid.
+         */
+        function updateDateTimeWithTimezone($dateTime, $timezone) {
+            if (!$dateTime instanceof Carbon) {
+                $dateTime = Carbon::parse($dateTime);
+            }
+            if (!$timezone instanceof CarbonTimeZone) {
+                $timezone = new CarbonTimeZone($timezone);
+            }
+            $dateTime->setTimezone($timezone);
+            return $dateTime;
         }
     }
