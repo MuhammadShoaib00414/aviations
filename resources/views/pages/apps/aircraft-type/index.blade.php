@@ -356,8 +356,8 @@
                         "render": function(data, type, row) {
                             var editBtnId = 'editBtn_' + row.id;
                             var deleteBtnId = 'deleteBtn_' + row.id;
-                            return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start" onclick="editAircraftType(' + row.id + ')">Edit</button>' +
-                                '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end" data-id="' + row.id + '">Delete</button>';
+                            return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" onclick="editAircraftType(' + row.id + ')">Edit</button>' +
+                                '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn" data-id="' + row.id + '">Delete</button>';
                         }
 
                     }

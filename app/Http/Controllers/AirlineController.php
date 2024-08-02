@@ -81,10 +81,13 @@ class AirlineController extends Controller
                     });
                     })
                 ->addColumn('actions', function ($row) {
-                    $actions = '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn" style="border-radius: 5px; padding:3px 8px">view</a>';
-                    // ' . route('admin.airlines.destroy', ['id' => $row->id]) . '
-                    $actions .='<a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn" style="border-radius: 5px; padding:3px 8px;color:white;margin-left:2px;">Delete</a>';
-                    return $actions;
+
+                    $actions = '
+                    <div class="btn-group btn-group-sm" role="group">
+                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">view</a>
+                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
+                      </div>';
+                      return $actions;
                 })
                 ->rawColumns(['picture', 'name', 'actions', 'icao', 'iata'])
                 ->make(true);
@@ -117,8 +120,8 @@ class AirlineController extends Controller
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 
             return DataTables::of($instance)
-                ->addIndexColumn() 
-                
+                ->addIndexColumn()
+
                 ->addColumn('name', function ($row) {
                     $icao = !empty($row->icao) ? $row->icao :' ';
                     $iata = !empty($row->iata) ? $row->iata :' ';
@@ -142,7 +145,7 @@ class AirlineController extends Controller
                             $airline = $row;
                             $airportTerminals = $h_airport->airportTerminals;
                             $handling_airports[] = view('pages.apps.airlines.partials.airline.airport_terminals_checkboxes', compact('h_airport','airportTerminals','airline'))->render();
-                            
+
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 
@@ -155,7 +158,7 @@ class AirlineController extends Controller
                             $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="formCheckInput" airline="'.$row->id.'" value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
 
                             $chkboxes .= '</div>';
-                            
+
                             $handling_airports[]    =   $chkboxes;
                         }
                     }
@@ -179,7 +182,7 @@ class AirlineController extends Controller
             'airline_id'        =>  ['required', 'integer'],
             'airport_id'        =>  ['required', 'integer'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -237,7 +240,7 @@ class AirlineController extends Controller
 
                         $c = AirlineAirportTerminal::where('client_airport_airline_mapping_id',$caam->id)->count();
                         if ($c == 0) {
-                            $caam->delete();    
+                            $caam->delete();
                         }
 
                         $reply  =   1;
@@ -245,7 +248,7 @@ class AirlineController extends Controller
                     }
                 }
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

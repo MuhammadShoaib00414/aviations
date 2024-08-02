@@ -130,9 +130,9 @@ class AirportController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
                     $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                            <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
-                            <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
+                            <button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                            <button type="button" class="greenBtn text-nowrap ">Licenses Approvals</button>
+                            <button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
                         </div>';
                     return $actions;
                 })
@@ -158,8 +158,8 @@ class AirportController extends Controller
             $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
 
             return DataTables::of($instance)
-                ->addIndexColumn() 
-                
+                ->addIndexColumn()
+
                 ->addColumn('name', function ($row) {
                     $icao = !empty($row->icao) ? $row->icao :' ';
                     $iata = !empty($row->iata) ? $row->iata :' ';
@@ -183,7 +183,7 @@ class AirportController extends Controller
                             $airline = $row;
                             $airportTerminals = $h_airport->airportTerminals;
                             $handling_airports[] = view('pages.apps.airport.partials.airport_terminals_checkboxes', compact('h_airport','airportTerminals','airline'))->render();
-                            
+
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 
@@ -197,7 +197,7 @@ class AirportController extends Controller
 
                                 $chkboxes .= '</div>';
                             }
-                            
+
                             $handling_airports[]    =   $chkboxes;
                         }
                     }
@@ -324,8 +324,8 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start greenBtn p-2 text-nowrap editAirport">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
                                 </div>';
 
                     return $actions;
@@ -431,7 +431,7 @@ class AirportController extends Controller
             } else {
                 $msg = "No airport found.";
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -474,7 +474,7 @@ class AirportController extends Controller
         $data   =   [];
         DB::beginTransaction();
         try {
-            
+
             $tz_database_time_zone  =   NULL;
             $timezone               =   NULL;
             if($request->timezone_id != ""){
@@ -523,7 +523,7 @@ class AirportController extends Controller
             } else {
                 $msg = "Airport not added.";
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -543,7 +543,7 @@ class AirportController extends Controller
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -561,8 +561,8 @@ class AirportController extends Controller
                 $airport->delete();
                 $msg = "Airport delete successfully.";
                 $reply = 1;
-            } 
-            
+            }
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -582,7 +582,7 @@ class AirportController extends Controller
         $validator = Validator::make($request->all(),[
             'airport_ids'        =>  ['required'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -598,7 +598,7 @@ class AirportController extends Controller
             Airport::whereIn('id',$request->airport_ids)->delete();
             $msg = "Airports deleted successfully.";
             $reply = 1;
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -618,7 +618,7 @@ class AirportController extends Controller
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -653,7 +653,7 @@ class AirportController extends Controller
         $validator = Validator::make($request->all(),[
             'terminal_airport_id'        =>  ['required', 'integer'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -677,7 +677,7 @@ class AirportController extends Controller
                     }
                 }
             }
-            
+
             if (isset($request->terminals) && count($request->terminals) > 0) {
                 foreach ($request->terminals as $key => $terminal) {
                     if (!empty($terminal)) {
@@ -734,7 +734,7 @@ class AirportController extends Controller
         $validator = Validator::make($request->all(),[
             'id'        =>  ['required', 'integer'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
