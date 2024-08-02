@@ -619,6 +619,7 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_f'] }}" id="cfg_capacity_a">
                             </td>
+                            
                             @if($flight_details['flight']['capacity_j'] == null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_c'] }}" id="cfg_capacity_c">
@@ -628,6 +629,7 @@
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_j'] }}" id="cfg_capacity_j">
                                 </td>
                             @endif
+
                             @if($flight_details['flight']['capacity_s'] == null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_w'] }}" id="cfg_capacity_w">
@@ -642,15 +644,15 @@
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_y'] }}" id="cfg_capacity_y">
                                 </td>
                             @else
-                            @if($flight_details['flight']['capacity_m'] == null)
-                            <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_y'] }}" id="cfg_capacity_y">
-                            </td>
-                            @else
-                            <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_m'] }}" id="cfg_capacity_m">
-                            </td>
-                            @endif
+                                @if($flight_details['flight']['capacity_m'] == null)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_y'] }}" id="cfg_capacity_y">
+                                </td>
+                                @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_m'] }}" id="cfg_capacity_m">
+                                </td>
+                                @endif
                             @endif
                         </tr>
                     </tbody>

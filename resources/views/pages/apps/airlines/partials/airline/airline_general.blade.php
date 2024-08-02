@@ -168,17 +168,17 @@
     </div> --}}
     <div class="container-fluid">
         <div class="row mt-3 justify-content-between">
-            <div class="col-lg-4 col-sm-4 mt-9">
-                <div class="d-flex content-center mb-3">
+            <div class="col-lg-5 col-sm-6">
+                <div class="d-flex content-center mt-2">
                     <label class="w-175px">Logo</label>
                     <input name="logo" type="file" class="input rounded ">
                 </div>
-                <div class="d-flex content-center">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Airline</label>
                     <input type="text" name="group_name" readonly autocomplete="off" class="input rounded"
                         value="{{ $airline->name }}">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Country</label>
                     <select class="input rounded w-100 h-25px" name="country_id">
                         <option value="" disabled>Select Country</option>
@@ -189,165 +189,82 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Founded</label>
                     <input type="datetime-local" name="founded"
                         value="{{ date('Y-m-d\TH:i', strtotime($airline->founded)) }}" class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Frequent Flyer</label>
                     <input type="text" name="frequent_flyer" value="{{ $airline->frequent_flyer }}"
                         autocomplete="off" class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Fleet Size</label>
                     <input type="number" name="fleet_size" value="{{ $airline->fleet_size }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2  ">
+                <div class="d-flex content-center mt-4  ">
                     <label class="w-175px">Destinations</label>
                     <input type="number" name="destinations" value="{{ $airline->destinations }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Key People</label>
                     <input type="text" name="key_people" value="{{ $airline->key_people }}" autocomplete="off"
                         class="input rounded">
                 </div>
+            </div>
+            <div class="col-lg-5 col-sm-6">
                 <div class="d-flex content-center mt-2">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Employees</label>
                     <input type="number" name="employees" value="{{ $airline->employees }}" autocomplete="off"
                         class="input rounded">
                 </div>
 
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Commenced</label>
                     <input type="datetime-local" name="commenced"
                         value="{{ date('Y-m-d\TH:i', strtotime($airline->commenced)) }}" class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Hubs</label>
                     <input type="text" name="hubs" value="{{ $airline->hubs }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Parent Company</label>
                     <input type="text" name="parent_company" value="{{ $airline->parent_company }}"
                         autocomplete="off" class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Websites</label>
                     <input type="text" name="websites" value="{{ $airline->websites }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Slogans</label>
                     <input type="text" name="slogans" value="{{ $airline->slogans }}" autocomplete="off"
                         class="input rounded">
                 </div>
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Operation Bases</label>
                     <input type="text" name="operation_base" value="{{ $airline->operation_base }}"
                         autocomplete="off" class="input rounded">
                 </div>
             </div>
-            <div class="col-lg-7 col-sm-8" id="contact-details">
-                <h4>Contact Details</h4>
-                <div id="contact-container">
-                    @if (count($contact_airline) > 0)
-                        @foreach ($contact_airline as $index => $contact)
-                            <div class="row mt-2 contact-row">
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="input-group">
-                                        <input type="text" name="" value=" " autocomplete="off" class="input rounded h-25px">
-                                        <label class="user-label">Name/Department</label>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="input-group">
-                                        <input type="number" name="phone_no[]" value="{{ $contact->phone_no }}" autocomplete="off" class="input rounded h-25px">
-                                        <label class="user-label">Phone No</label>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6">
-                                    <div class="input-group">
-                                        <input type="email" name="email[]" value="{{ $contact->email }}" autocomplete="off" class="input rounded h-25px">
-                                        <label class="user-label">Email</label>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3 col-sm-6 d-flex">
-                                    <div class="input-group">
-                                        <input type="text" name="sita[]" value="{{ $contact->sita }}" autocomplete="off" class="input rounded h-25px">
-                                        <label class="user-label">SITA</label>
-                                    </div>
-                                    <div class="d-flex align-items-center ">
-                                        <button class="button border-0 bg-transparent remove-contact">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        @endforeach
-                    @else
-                    <div class="row mt-2 contact-row">
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="input-group">
-                                <input type="text" name="" value=" " autocomplete="off" class="input rounded h-25px">
-                                <label class="user-label">Name/Department</label>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="input-group">
-                                <input type="number" name="phone_no[]" autocomplete="off" class="input rounded h-25px">
-                                <label class="user-label">Phone No</label>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="input-group">
-                                <input type="email" name="email[]" autocomplete="off" class="input rounded h-25px">
-                                <label class="user-label">Email</label>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <div class="input-group">
-                                <input type="text" name="sita[]" autocomplete="off" class="input rounded h-25px">
-                                <label class="user-label">SITA</label>
-                            </div>
-                            <div class="d-flex align-items-center">
-                                <button class="button border-0 bg-transparent remove-contact">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    @endif
-
-                </div>
-                <div class="d-flex align-items-center">
-                    <button class="button border-0 bg-transparent ps-0" id="addContact">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                            <path d="M8 12H16" stroke-width="1.5"></path>
-                            <path d="M12 16V8" stroke-width="1.5"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+           
         </div>
-        <div class="row mt-3">
+        {{-- <div class="row mt-3">
             <div class="col">
 
             </div>
-        </div>
+        </div> --}}
         <input type="hidden" name="airline_id" value="{{ $airline->id }}">
         <!-- <div class="row mt-2">
             <div class="col-lg-3 col-sm-3">

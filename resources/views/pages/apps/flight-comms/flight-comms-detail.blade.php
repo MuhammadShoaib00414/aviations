@@ -1,3 +1,42 @@
+@php
+$time_label = '';
+$date_time = '';
+$time_label_color = 'lightBlueBtn';
+
+if (in_array($flight_details['departure_airport_id'], $h_airports)) {
+    $std = (isset($flight_details['flight']['std']['day_time']) and !empty($flight_details['flight']['std']['day_time']) and $flight_details['flight']['std']['day_time'] != '--') ? $flight_details['flight']['std']['day_time'] : '';
+    
+    $etd = (isset($flight_details['flight']['etd']['day_time']) and !empty($flight_details['flight']['etd']['day_time']) and $flight_details['flight']['etd']['day_time'] != '--') ? $flight_details['flight']['etd']['day_time'] : '';
+    
+    $atd = (isset($flight_details['flight']['atd']['day_time']) and !empty($flight_details['flight']['atd']['day_time']) and $flight_details['flight']['atd']['day_time'] != '--') ? $flight_details['flight']['atd']['day_time'] : '';
+
+    if(isset($atd) and !empty($atd)){
+        $time_label  =   "ATD";
+        $date_time   =   $atd;
+        $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
+        $atdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['atd']['time']);
+        if ($atdC->greaterThan($stdC)) {
+            $time_label_color = 'redBtn';
+            $delayTime = $stdC->diff($atdC)->format('%H:%I');
+            $delay_color = "text-danger";
+        } elseif($atdC->lessThan($stdC)){
+            $delay_color = "text-success";
+            $time_label_color = "greenBtn";
+            $delayTime = $stdC->diff($atdC)->format('%H:%I');
+        } else {
+            $time_label_color = 'greenBtn';
+        }
+    } elseif (isset($etd) and !empty($etd) and $etd != '--') {
+        $time_label = 'ETD';
+        $date_time = $etd;
+        $time_label_color = 'yellowBtn';
+    } else {
+        $time_label = 'ETD';
+        $date_time = $std;
+    }
+} elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
+}
+@endphp
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row width100">
@@ -15,6 +54,9 @@
                         <a>{{ $flight_details['flight']['gate'] }}</a>
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
                         <a>{{ $flight_details['flight']['pos'] }}</a>
+
+
+
                     </div>
                 </div>
             </div>
@@ -27,6 +69,33 @@
                 </div>
             </div>
         </div>
+
+        <div class="row width100">
+            <div class="col-lg-12">
+                <div class="text-dark inline-flex">
+                    <div class="badge {{$time_label_color}}">{{$time_label}}</div>
+                    <span style="margin-left: 10px;"> {{$date_time}}</span>
+                    <span style="margin-left: 10px;">{{$flight_details['aircraftType']['icao']}}</span>&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
+
+                    @if($flight_details['flight']['capacity_j'] == null)
+                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_c'] }}</span>
+                    @else
+                        &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_j'] }}</span>
+                    @endif
+
+                    @if($flight_details['airline']['flag_mvt_ldm'] == 1 )
+                        &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
+                    @else
+                        @if($flight_details['flight']['capacity_m'] == null)
+                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_y'] }}</span>
+                        @else
+                            &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_m'] }}</span>
+                        @endif
+                    @endif
+                </div>
+            </div>     
+        </div>
+
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"

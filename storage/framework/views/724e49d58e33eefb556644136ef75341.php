@@ -81,17 +81,17 @@
     <table class="table mt-4 align-middle" id="kt_table_handling_airlines">
         <thead>
             <tr>
-                <th class="text-center align-middle py-3 px-5">No</th>
-                <th class="text-center align-middle py-3 px-5">logo</th>
-                <th class="text-center align-middle py-3 px-5">Name</th>
-                <th class="text-center align-middle py-3 px-5">ICAO</th>
-                <th class="text-center align-middle py-3 px-5">IATA</th>
-                <th class="text-center align-middle py-3 px-5">IATA Form No</th>
-                <th class="text-center align-middle py-3 px-5">Contact 1</th>
-                <th class="text-center align-middle py-3 px-5">Contact 2</th>
-                <th class="text-center align-middle py-3 px-5">Contact 3</th>
-                <th class="text-center align-middle py-3 px-5">Contact 4</th>
-                <th class="text-center align-middle py-3 px-5">Action</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">logo</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Name</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Contact 3</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Contact 4</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5">Action</th>
             </tr>
 
         </thead>

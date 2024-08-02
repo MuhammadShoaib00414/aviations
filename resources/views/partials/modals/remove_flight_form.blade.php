@@ -1,11 +1,15 @@
 <input type="hidden" value="{{$flight->id}}" id="r_flight_id" name="flight_id">
 <input type="hidden" id="r_updated_by_id" name="updated_by_id" value="{{$user_id}}">
-@php 
+@php
     $ib_flight_checked = "";
     $ob_flight_checked = "";
 @endphp
+<div class="row">
+    <div class="col-3">Airline:</div>
+    <div class="col-3">Date:</div>
+</div>
 <div class="row mb-2">
-    <div class="col">
+    {{-- <div class="col">
         <label class="fw-semibold table-heading-conf mb-0" for="r_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
         <select disabled class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="r_airline_id_main" name="airline_id">
@@ -18,13 +22,13 @@
 
     <div class="col">
         <label class=" fw-semibold table-heading-conf mb-0" for="r_flight_datetime_main">Date<span class="text-danger" >*</span></label>
-        @php 
+        @php
             $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
         @endphp
         <input autocomplete="off" disabled class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="{{$flight_datetime}}" name="datetime_main" id="r_flight_datetime_main" type="text" />
 
         <div class="text-danger" id="error_r_flight_datetime_main"></div>
-    </div>
+    </div> --}}
 
     <div class="col">
         <label class="fw-semibold table-heading-conf mb-0" for="r_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
@@ -39,7 +43,7 @@
                         $selected = "";
                         $date = "";
                         $timings_arr = '';
-                        // if(!empty($inbound_flight->flightNumber)){ 
+                        // if(!empty($inbound_flight->flightNumber)){
                             if(!empty($inbound_pairing_flight) && ($inbound_pairing_flight == $inbound_flight->id)){
                                 $selected = "selected";
                                 $ib_flight_checked = 1;
@@ -81,7 +85,7 @@
                         $flight_info = "";
                         $selected = "";
                         $date = "";
-                        // if(!empty($outbound_flight->flightNumber)){ 
+                        // if(!empty($outbound_flight->flightNumber)){
                             if(!empty($outbound_pairing_flight) && ($outbound_pairing_flight == $outbound_flight->id)){
                                 $selected = "selected";
                                 $ob_flight_checked = 1;
@@ -111,7 +115,7 @@
         </div>
         <div class="text-danger" id="error_r_outbound_flight_id"></div>
     </div>
-    
+
     <div class="col">
         <div class="d-flex mt-7">
             <label class="fw-semibold table-heading-conf mb-0" for="remove_both" style="margin-right:5px">Remove Both</label>
@@ -124,7 +128,7 @@
 
     <div class="col">
         <label style="display:block;" class="fw-semibold table-heading-conf mb-0">Reason for removal (optional)</label>
-        <textarea style="width: 91%;" class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="removal_reason" id="removal_reason_main" placeholder="Reason for Removal" ></textarea>
+        <textarea style="width: 91%;" class="input rounded border border-dark fs-8 border-opacity-50" name="removal_reason" id="removal_reason_main" placeholder="Reason for Removal" rows="1"></textarea>
     </div>
 
 </div>

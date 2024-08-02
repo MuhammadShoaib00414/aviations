@@ -168,9 +168,6 @@
             </div>
 
         </div>
-    </div>
-
-    <div class="tab-content">
         <div class="tab-pane fade " id="aircraft_fleet" role="tabpanel" aria-labelledby="flightsTab-tab">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-4  text-md-start">
@@ -390,9 +387,6 @@
                 </table>
             </div>
         </div>
-    </div>
-
-    <div class="tab-content">
         <div class="tab-pane fade " id="aircraft_sub-fleet" role="tabpanel" aria-labelledby="flightsTab-tab">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-4  text-md-start">

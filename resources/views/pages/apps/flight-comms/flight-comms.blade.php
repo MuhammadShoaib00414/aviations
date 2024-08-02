@@ -120,7 +120,7 @@
             font-size: 12px
         }
         .card .card-body {
-            padding: 0.5rem 0.25rem !important;
+            padding: 0.5rem 0.25rem ;
         }
         .chat-body .answer.right {
             padding: 0 50px 10px 0;
@@ -201,7 +201,7 @@
         .scroll-y.me-n5.h-200px.h-lg-auto.mh-500px{
             /*            flex-grow: 1;*/
             /*  overflow-y: auto;*/
-              max-height: 74vh!important;
+              max-height: 73vh!important;
         }
         /**************ADD FORM ***************/
         .timeline.timeline-5 .timeline-items .timeline-item {
@@ -230,11 +230,33 @@
             left: 0px;
         }
 
+        .timeline-desc.mt-1.cancelled.defaultLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
+            background-color: #ffffff;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
         .timeline-desc.mt-1.w-370px.lightGrayLine::before{
             content: "";
             position: absolute;
             width: 7px;
             min-height: 48px;
+            background-color: #959595;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.cancelled.lightGrayLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
             background-color: #959595;
             border:1px solid #ebecee;
             top: 0px;
@@ -252,11 +274,33 @@
             left: 0px;
         }
 
+        .timeline-desc.mt-1.cancelled.redLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
+            background-color: #eb2226;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
         .timeline-desc.mt-1.w-370px.greenLine::before{
             content: "";
             position: absolute;
             width: 7px;
             min-height: 48px;
+            background-color: rgb(12, 175, 85)!important;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.cancelled.greenLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
             background-color: rgb(12, 175, 85)!important;
             border:1px solid #ebecee;
             top: 0px;
@@ -509,6 +553,15 @@
             border-radius: 0.2rem;
             font-size:10px;
         }
+        .redBtn2 {
+            background:#eb2226!important;
+            color: var(--bs-primary-inverse) !important;
+            padding: 0px 4px 0px 4px !important;
+            border-radius: 0.2rem;
+            width: 107px;
+            margin-top: 2px;
+            font-size:10px;
+        }
 
         .greenBtn {
             background:rgb(12, 175, 85)!important;
@@ -728,7 +781,7 @@
                             <a href="{{route('flight-watch')}}" target="_blank">
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
-                            </a>                            
+                            </a>
                         </div>
 
                         <form class="w-100 position-relative" autocomplete="off">
@@ -739,8 +792,9 @@
                         </form>
 
                         <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
-                            <span style="position: absolute; left: 5px;">Flight Details</span>
+                            {{-- <span style="position: absolute; left: 5px;">Flight Details</span> --}}
                             <span class="text-danger" id="headerDate"></span>
+                            <span style="position: absolute; right: 0px;" class="timeNow" id="timeNow" style="color: #ff0400"></span>
                         </div>
 
                     </div>
@@ -751,7 +805,7 @@
                             data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                             data-kt-scroll-offset="5px">
                             <div class="card card-flush mx-1" id="checking">
-                           
+
 
                                 <div class="card-body p-0 pt-0">
                                     <div class="timeline timeline-5">
@@ -768,7 +822,11 @@
             </div>
 
             <div class="flightcommdetailget rightSide">
+                @include('pages/apps/flight-comms/defualt_chat_body')
             </div>
+                <div id="defualt_chat_body" style="display: none;">
+                    {!! view('pages.apps.flight-comms.defualt_chat_body') !!}
+                </div>
         </div>
     </div>
 
@@ -778,6 +836,25 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
+        function initializeTime(){
+            updateTime();
+            window.setInterval(updateTime, 1000);
+        }
+
+        initializeTime();
+        /**
+         * Time UTC in Real Time
+         */
+        function updateTime(){
+            var timeNow = $('#timeNow'), now;
+            if (timeNow.length > 0){
+                //   time.innerText = new Date().toUTCString();
+                now = new Date().toUTCString();
+                now = now.split(' ')[4];
+                timeNow.text(now +" UTC");
+            }
+        }
+
         var loadFlightsInterval;
         var dataTable;
         var totalRecords = 0;
@@ -799,7 +876,7 @@
                     var api = this.api();
                     var info = api.page.info();
                     var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == totalRecords 
+                    var displayMessage = filteredRecords == totalRecords
                         ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
                         : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
                     $('#total-flights').text(displayMessage);
@@ -812,7 +889,7 @@
                 dataTable.search($(this).val()).draw();
             });
         }
- 
+
         function updateDataTable(data) {
             totalRecords = data.length; // Update totalRecords here as well
             dataTable.clear();
@@ -961,11 +1038,21 @@
             let url = new URL(currentUrl);
             var date = $("#input_date").val();
             let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+
+            var now = new Date();
+            var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
+            let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
+            if(formattedDateForNow != nowUTC){
+                $("#timeNow").hide();
+            } else {
+                $("#timeNow").show();
+            }
+
             $("#headerDate").text(formattedDate)
             url.searchParams.set('date', date);
             if(flight_id != null){
                 url.searchParams.set('flight_id', flight_id);
-            } 
+            }
             // else {
             //     url.searchParams.delete('flight_id');
             // }
@@ -973,20 +1060,20 @@
             window.history.replaceState(null, null, url);
         }
         anyChange();
-        
+
         function removeFlightFromUrl(){
             let currentUrl = window.location.href;
             let url = new URL(currentUrl);
             url.searchParams.delete('flight_id');
             window.history.replaceState(null, null, url);
-
+            console.log("Wor");
             $('.flightcommdetailget').empty();
-            
+            $('.flightcommdetailget').html($("#defualt_chat_body").html());
             if (loadChatsInterval) {
                 clearInterval(loadChatsInterval);
             }
         }
-        
+
         function getQueryParam(param) {
             let urlParams = new URLSearchParams(window.location.search);
             return urlParams.get(param);
@@ -1003,7 +1090,7 @@
             timepicker:false,
         });
 
-            
+
 
         function formatDate(currentDate) {
             var year = currentDate.getFullYear();
@@ -1034,6 +1121,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
+                    $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
                     get_attach(flight_id);
                     get_chat(flight_id);

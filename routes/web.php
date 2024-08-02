@@ -168,6 +168,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
         });
+        Route::get('/sla_setting', function () {
+            return view('pages.apps.airlines.partials.airline.airline_sla_setting');
+        });
+        Route::get('/fhr_setting', function () {
+            return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
+        });
         Route::view('/License-approval','pages.apps.emailNotification.license-approval');
 
         //FlightNumber-Crud Operation
