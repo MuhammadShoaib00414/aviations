@@ -5,9 +5,9 @@ $time_label_color = 'lightBlueBtn';
 
 if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     $std = (isset($flight_details['flight']['std']['day_time']) and !empty($flight_details['flight']['std']['day_time']) and $flight_details['flight']['std']['day_time'] != '--') ? $flight_details['flight']['std']['day_time'] : '';
-    
+
     $etd = (isset($flight_details['flight']['etd']['day_time']) and !empty($flight_details['flight']['etd']['day_time']) and $flight_details['flight']['etd']['day_time'] != '--') ? $flight_details['flight']['etd']['day_time'] : '';
-    
+
     $atd = (isset($flight_details['flight']['atd']['day_time']) and !empty($flight_details['flight']['atd']['day_time']) and $flight_details['flight']['atd']['day_time'] != '--') ? $flight_details['flight']['atd']['day_time'] : '';
 
     if(isset($atd) and !empty($atd)){
@@ -61,7 +61,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
             </div>
 
-            <div class="col card-toolbar justify-content-end">
+            <div class="col card-toolbar justify-content-end mt-0">
                 <div class="d-flex">
                     <button type="button"
                         class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
@@ -72,7 +72,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
         <div class="row width100">
             <div class="col-lg-12">
-                <div class="text-dark inline-flex">
+                <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
                     <span style="margin-left: 10px;">{{$flight_details['aircraftType']['icao']}}</span>&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
@@ -93,7 +93,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         @endif
                     @endif
                 </div>
-            </div>     
+            </div>
         </div>
 
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">

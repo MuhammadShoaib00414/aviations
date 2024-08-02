@@ -126,7 +126,7 @@
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="min-width: 232px;width: auto;"  class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required></textarea>
+        <textarea style="min-width: 232px;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
     </div>
 
     <div class="col-md-5">

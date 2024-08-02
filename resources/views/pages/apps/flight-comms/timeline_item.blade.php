@@ -52,7 +52,7 @@
 
         $outbound_html .=
             '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
-                <div class="ps-2 text-dark fs-7 w-70px fw-semibold time-position"><span class="time-span-position">' .
+                <div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
             $std['day_time'] .
             '</span></div>';
 
@@ -97,7 +97,7 @@
             $obo_time .
             '</span></div>';
 
-        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-90px ms-3"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
+        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-85px ms-3"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
             $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
@@ -173,7 +173,7 @@
             $ibo_color .
             '">' .
             $ibo_title .
-            '</div></div><div class="ps-2 text-dark fs-7 w-70px fw-semibold time-position"><span class="time-span-position">' .
+            '</div></div><div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
             $ibo_time .
             '</span></div>';
 
@@ -181,7 +181,7 @@
             $inbound_html .=
                 '<div class="delaycode ' .
                 $delay_color .
-                ' fw-semibold fs-7 ps-4" style="padding-left:0.5rem !important;width:80px;"><span style="position: absolute;bottom: 5px;">' .
+                ' fw-semibold fs-7 ps-4" style="padding-left:0.75rem !important;width:80px;"><span style="position: absolute;bottom: 5px;">' .
                 $delay .
                 '</span></div>';
         }
@@ -210,7 +210,7 @@
                 <div class="w-70px">
                     <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
                 </div>
-                <div class="two fs-7 text-dark fw-bold ps-1 w-55px inline-flex">{{ $item->flight_info }}</div>
+                <div class="two fs-7 text-dark fw-bold ps-1 w-60px inline-flex">{{ $item->flight_info }}</div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-80px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
                 <div class="one fs-8 text-dark ps-1 inline-flex w-100px">{{ $aircraft_aircraft_gate }}</div>
 
