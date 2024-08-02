@@ -161,7 +161,7 @@
                 </div>
 
                 <form action="javascript:void(0)" id="cancel_flight_form_main" method="POST">
-                    <div class="modal-body py-4 px-2" id="cancelFlightModalMainBody">
+                    <div class="modal-body py-4 px-4" id="cancelFlightModalMainBody">
 
                     </div>
                     <div class="modal-footer py-1">
@@ -328,7 +328,7 @@
                 </div>
 
 
-                <div class="modal-body py-4 " id="pairedFlightPopupBody">
+                <div class="modal-body py-4 px-4" id="pairedFlightPopupBody">
 
                 </div>
 

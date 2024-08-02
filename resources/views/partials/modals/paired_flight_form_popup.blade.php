@@ -49,7 +49,7 @@
                                     <div class="text-danger" id="error_p_flight_datetime_main"></div>
                                 </div>
 
-                                <div class="col-lg-4 col-sm-6">
+                                <div class="col-lg-4 col-sm-6 w-225px">
                                     <label class="fw-semibold table-heading-conf mb-0" for="p_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
@@ -90,7 +90,7 @@
                                     <div class="text-danger" id="error_inbound_flight_id"></div>
                                 </div>
 
-                                <div class="col-lg-3 col-sm-6">
+                                <div class="col-lg-3 col-sm-6 w-225px">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="p_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
@@ -177,7 +177,7 @@
                                     <div class="text-danger" id="error_up_flight_datetime_main"></div>
                                 </div>
 
-                                <div class="col-lg-4 col-sm-6">
+                                <div class="col-lg-4 col-sm-6 w-225px">
                                     <label class="fw-semibold table-heading-conf mb-0" for="up_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
@@ -218,7 +218,7 @@
                                     <div class="text-danger" id="error_up_inbound_flight_id_main"></div>
                                 </div>
 
-                                <div class="col-lg-3 col-sm-6">
+                                <div class="col-lg-3 col-sm-6 w-225px">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="up_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">

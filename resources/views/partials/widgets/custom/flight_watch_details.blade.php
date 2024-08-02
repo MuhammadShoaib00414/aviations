@@ -167,14 +167,12 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD.</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ABN</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">CKIN CTRS
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="5">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
@@ -183,11 +181,6 @@
                                         </th>
                                     </tr>
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">F</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">C</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">W</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Y</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap">CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                     </tr>
@@ -311,14 +304,12 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD.</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ABN</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">CKIN CTRS
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="5">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
@@ -327,11 +318,6 @@
                                         </th>
                                     </tr>
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">F</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">C</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">W</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Y</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap">CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                     </tr>
@@ -455,14 +441,12 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD.</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ABN</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">CKIN CTRS
-                                        </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="5">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
@@ -471,11 +455,6 @@
                                         </th>
                                     </tr>
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">F</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">C</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">W</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">Y</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">INF</th>
                                         <th class="text-center align-middle px-3 text-nowrap">CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                     </tr>
