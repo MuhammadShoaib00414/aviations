@@ -700,9 +700,11 @@ class FlightCommController extends Controller
                             ->orderBy('name', 'asc')
                             ->where('airline_id',$flight_details['airline_id'])
                             ->get();
-
         $flight_numbers = FlightNumber::where('airline_id',$flight_details['airline_id'])->get();
-        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers'));
+
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+
+        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers','h_airports'));
     }
 
     public function check_in_save(Request $request)
