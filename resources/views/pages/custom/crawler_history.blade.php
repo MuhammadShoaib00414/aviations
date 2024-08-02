@@ -30,6 +30,7 @@
                         <th>gate_dep</th>
                         <th>hex</th>
                         <th>created_at</th>
+                        <th>Function</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,6 +55,7 @@
                             <td>{{ $crawler_history->old_gate_dep ?? '--' }}</td>
                             <td>{{ $crawler_history->old_hex ?? '--' }}</td>
                             <td>--</td>
+                            <td>--</td>
                         </tr>
                         <tr class="bg-secondary">
                             <td>--</td>
@@ -75,6 +77,7 @@
                             <td>{{ $crawler_history->gate_dep ?? '--' }}</td>
                             <td>{{ $crawler_history->hex ?? '--' }}</td>
                             <td>{{ $crawler_history->created_at }}</td>
+                            <th>{{ $crawler_history->function_name }}</th>
                         </tr>
                     @empty
                         <tr>

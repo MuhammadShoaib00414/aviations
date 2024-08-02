@@ -310,6 +310,7 @@ Route::view('/prl-parse', 'pages.custom.prl_parse');
 Route::view('/pal-parse', 'pages.custom.pal_parse');
 Route::view('/cal-parse', 'pages.custom.cal_parse');
 Route::view('/psm-parse', 'pages.custom.psm_parse');
+Route::view('/ptm-parse', 'pages.custom.ptm_parse');
 Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/acdm-parse', 'pages.custom.acdm_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');

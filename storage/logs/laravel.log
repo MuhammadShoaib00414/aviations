@@ -132932,3 +132932,16 @@ Stack trace:
 #63 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #64 {main}
 "} 
+[2024-08-01 11:02:39] local.ERROR: syntax error, unexpected token "catch" {"exception":"[object] (ParseError(code: 0): syntax error, unexpected token \"catch\" at C:\\laragon\\www\\eos\\app\\Helpers\\Helpers.php:3359)
+[stacktrace]
+#0 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(788): App\\Providers\\HelperServiceProvider->register()
+#1 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\ProviderRepository.php(75): Illuminate\\Foundation\\Application->register(Object(App\\Providers\\HelperServiceProvider))
+#2 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(765): Illuminate\\Foundation\\ProviderRepository->load(Array)
+#3 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Bootstrap\\RegisterProviders.php(17): Illuminate\\Foundation\\Application->registerConfiguredProviders()
+#4 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(263): Illuminate\\Foundation\\Bootstrap\\RegisterProviders->bootstrap(Object(Illuminate\\Foundation\\Application))
+#5 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(186): Illuminate\\Foundation\\Application->bootstrapWith(Array)
+#6 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(170): Illuminate\\Foundation\\Http\\Kernel->bootstrap()
+#7 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
+#8 C:\\laragon\\www\\eos\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
+#9 {main}
+"} 
