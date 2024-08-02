@@ -93,7 +93,7 @@
             $obo_color .
             '">' .
             $obo_title .
-            '</div></div><div class="ps-2 text-dark fs-7 w-70px fw-semibold time-position"><span class="time-span-position">' .
+            '</div></div><div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
             $obo_time .
             '</span></div>';
 
@@ -113,7 +113,7 @@
 
         $inbound_html .=
             '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STA</div></div>
-                <div class="ps-2 text-dark fs-7 w-70px fw-semibold time-position"><span class="time-span-position">' .
+                <div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
             $sta['day_time'] .
             '</span></div>';
 
