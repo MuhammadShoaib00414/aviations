@@ -67,7 +67,56 @@ class FlightCommModalResource extends JsonResource
             $flight_comms_second_row .= " | CFG {$capacityString}";
         }
 
-        
+        //Booked Pax Begin
+        $booked_pax_string  =   "";
+        if (!empty($this->capacity_f) && $this->capacity_f != '-') {
+            if (!empty($this->pax_a_booked) && $this->pax_a_booked != '-' ) {
+                $booked_pax_string .= 'F'.$this->pax_a_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_j) && $this->capacity_j != '-') {
+            if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
+                $booked_pax_string .= 'J'.$this->pax_c_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_c) && $this->capacity_c != '-') {
+            if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
+                $booked_pax_string .= 'C'.$this->pax_c_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_s) && $this->capacity_s != '-') {
+            if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
+                $booked_pax_string .= 'S'.$this->pax_w_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_w) && $this->capacity_w != '-') {
+            if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
+                $booked_pax_string .= 'W'.$this->pax_w_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_m) && $this->capacity_m != '-') {
+            if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                $booked_pax_string .= 'M'.$this->pax_y_booked.' ';
+            }
+        }
+
+        if (!empty($this->capacity_y) && $this->capacity_y != '-') {
+            if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                $booked_pax_string .= 'Y'.$this->pax_y_booked.' ';
+            }
+        }
+
+        if (!empty($this->flag_mvt_ldm) && $this->flag_mvt_ldm != '-') {
+            if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                $booked_pax_string .= 'Y'.$this->pax_y_booked.' ';
+            }
+        }
+        //Booked Pax Begin
 
         // $booked_pax_string         = ($this->pax_a_booked ? $this->pax_a_booked . ' ' : '');
                                     // . ($this->capacity_j ? $this->capacity_j . ' ' : '')
@@ -84,7 +133,7 @@ class FlightCommModalResource extends JsonResource
         //         'pax_y_booked'      => $this->pax_y_booked ?? '-',
         //         'pax_inf_booked'    => $this->pax_inf_booked ?? '-',
         if (!empty($booked_pax_string)) {
-            // $flight_comms_second_row .= " | BKD {$booked_pax_string}";
+            $flight_comms_second_row .= " | BKD {$booked_pax_string}";
         }
         //Flight Comms
 

@@ -92,13 +92,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             <div class="col-lg-9">
                 <div class="row">
                     <div class="col">
-
-                        <a class="rightPanelAirlineNo fw-bolder fs-2 mt-3" target="_blank"
-                            href="#">{{ $flight_details['flight']['flight_info'] }}</a>
-                        <a class="rightPanelAirlineReg text-dark fs-4 ps-3">
-                            {{ $flight_details['aircraft_aircraft_gate'] }}</a>
+                        <div>
+                            <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                                href="#">{{ $flight_details['flight']['flight_info'] }} | {{ $flight_details['departure_airport']['iata_code'] }}-{{$flight_details['arrival_airport']['iata_code']}}</a>
+                            <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS: {{ $flight_details['flight']['pos'] }}</a>
+                        </div>
                     </div>
-                    <div class="col mt-1">
+                    {{-- <div class="col mt-1">
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">GATE:</a>
                         <a>{{ $flight_details['flight']['gate'] }}</a>
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
@@ -106,7 +106,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
 
-                    </div>
+                    </div> --}}
                 </div>
             </div>
 

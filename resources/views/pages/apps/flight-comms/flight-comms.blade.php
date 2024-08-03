@@ -11,6 +11,14 @@
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
 
     <style>
+        .fweight500 {
+            font-weight:500;
+        }
+        .gatePost {
+            font-size:1rem!important;
+            color: #11769e !important;
+            font-weight:700;
+        }
         .flightCommsLowerTab {
             border-radius: 8px;
             padding: 10px;
