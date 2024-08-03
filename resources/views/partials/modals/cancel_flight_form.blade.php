@@ -1,9 +1,18 @@
 <input type="hidden" value="{{$flight->id}}" id="c_flight_id" name="flight_id">
 <input type="hidden" id="c_updated_by_id" name="updated_by_id" value="{{$user_id}}">
+<input type="hidden" id="c_airline_id_main" name="airline_id" value="{{!empty($airline)?$airline->id:''}}">
+        
 @php
+    $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
     $ib_flight_checked = "";
     $ob_flight_checked = "";
 @endphp
+<input type="hidden" id="c_flight_datetime_main" name="datetime_main" value="{{$flight_datetime}}">
+<div class="row">
+    <div class="col-md-12">
+        <h6>{{!empty($airline)?$airline->name.' | ':''}} {{$flight_datetime}}</h6>
+    </div>
+</div>
 <div class="row mb-2">
 {{--
     <div class="col">
@@ -19,9 +28,6 @@
 
     <div class="col">
         <label class=" fw-semibold table-heading-conf mb-0" for="c_flight_datetime_main">Date<span class="text-danger" >*</span></label>
-        @php
-            $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
-        @endphp
         <input autocomplete="off" disabled class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="{{$flight_datetime}}" name="datetime_main" id="c_flight_datetime_main" type="text" />
 
         <div class="text-danger" id="error_c_flight_datetime_main"></div>
@@ -126,12 +132,12 @@
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="min-width: 232px;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
+        <textarea style="min-width: 93%;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
     </div>
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
-        <input style="min-width: 232px;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
+        <input style="min-width: 93%;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
             class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
     </div>
 

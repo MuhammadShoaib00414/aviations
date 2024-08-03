@@ -40,7 +40,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     $eta = (isset($flight_details['flight']['eta']['day_time']) and !empty($flight_details['flight']['eta']['day_time']) and $flight_details['flight']['eta']['day_time'] != '--') ? $flight_details['flight']['eta']['day_time'] : '';
 
     $ata = (isset($flight_details['flight']['ata']['day_time']) and !empty($flight_details['flight']['ata']['day_time']) and $flight_details['flight']['ata']['day_time'] != '--') ? $flight_details['flight']['ata']['day_time'] : '';
-    
+
     if(isset($ata) && !empty($ata)){
         $time_label  =   "ATA";
         $date_time   =   $ata;
@@ -49,7 +49,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $delay = $staC->diff($ataC)->format('%H:%I');
         if ($ataC->greaterThan($staC)) {
             $delay = 'LIB - ' . $delay;
-        
+
             $time_label_color = 'redBtn';
             $delay_color = "text-danger";
         } else {
@@ -79,7 +79,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             } else {
                 $delay = '';
             }
-        } 
+        }
     } else {
         $time_label = 'ETA';
         $date_time = $sta;
@@ -92,13 +92,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             <div class="col-lg-9">
                 <div class="row">
                     <div class="col">
-
-                        <a class="rightPanelAirlineNo fw-bolder fs-2 mt-3" target="_blank"
-                            href="#">{{ $flight_details['flight']['flight_info'] }}</a>
-                        <a class="rightPanelAirlineReg text-dark fs-4 ps-3">
-                            {{ $flight_details['aircraft_aircraft_gate'] }}</a>
+                        <div>
+                            <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                                href="#">{{ $flight_details['flight']['flight_info'] }} | {{ $flight_details['departure_airport']['iata_code'] }}-{{$flight_details['arrival_airport']['iata_code']}}</a>
+                            <a class="gatePost ps-3">GATE: {{ $flight_details['flight']['gate'] }} | POS: {{ $flight_details['flight']['pos'] }}</a>
+                        </div>
                     </div>
-                    <div class="col mt-1">
+                    {{-- <div class="col mt-1">
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">GATE:</a>
                         <a>{{ $flight_details['flight']['gate'] }}</a>
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
@@ -106,7 +106,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
 
-                    </div>
+                    </div> --}}
                 </div>
             </div>
 
@@ -124,7 +124,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
-                    <span style="margin-left: 10px;">{{ $flight_details['flight_comms_second_row'] }}</span>
+                    <span style="margin-left: 10px;color:#11769e !important">{{ $flight_details['flight_comms_second_row'] }}</span>
 
                     {{--&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
 
