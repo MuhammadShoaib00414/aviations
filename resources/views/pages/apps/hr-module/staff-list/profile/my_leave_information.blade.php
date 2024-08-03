@@ -42,6 +42,12 @@
 
                                     </td> --}}
                                     <td>
+
+                                        @if (!empty($leave->remark))
+                                        <div class="editBtn rounded-start" style="position: relative;top:10px;">
+                                            Review Required</div>
+
+                                        @else
                                         @if ($leave->status == 'Pending')
                                             <div class="label-warning-ActStaff text-light rounded w-75px">
                                                 {{ $leave->status }}</div>
@@ -53,9 +59,7 @@
                                                 {{ $leave->status }}</div>
                                         @endif
 
-                                        @if (!empty($leave->remark))
-                                            <div class="editBtn rounded-start" style="position: relative;top:10px;">
-                                                Review Required</div>
+
                                         @endif
                                     </td>
                                     <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
