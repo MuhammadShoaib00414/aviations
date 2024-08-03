@@ -35,6 +35,55 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $date_time = $std;
     }
 } elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
+    $sta = (isset($flight_details['flight']['sta']['day_time']) and !empty($flight_details['flight']['sta']['day_time']) and $flight_details['flight']['sta']['day_time'] != '--') ? $flight_details['flight']['sta']['day_time'] : '';
+
+    $eta = (isset($flight_details['flight']['eta']['day_time']) and !empty($flight_details['flight']['eta']['day_time']) and $flight_details['flight']['eta']['day_time'] != '--') ? $flight_details['flight']['eta']['day_time'] : '';
+
+    $ata = (isset($flight_details['flight']['ata']['day_time']) and !empty($flight_details['flight']['ata']['day_time']) and $flight_details['flight']['ata']['day_time'] != '--') ? $flight_details['flight']['ata']['day_time'] : '';
+    
+    if(isset($ata) && !empty($ata)){
+        $time_label  =   "ATA";
+        $date_time   =   $ata;
+        $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+        $ataC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['ata']['time']);
+        $delay = $staC->diff($ataC)->format('%H:%I');
+        if ($ataC->greaterThan($staC)) {
+            $delay = 'LIB - ' . $delay;
+        
+            $time_label_color = 'redBtn';
+            $delay_color = "text-danger";
+        } else {
+            if ($delay != '00:00') {
+                $delay = 'EIB - ' . $delay;
+                $delay_color = 'text-success';
+            } else {
+                $delay = '';
+            }
+            $time_label_color = 'greenBtn';
+        }
+    } elseif (!empty($eta)) {
+        $time_label = 'ETA';
+        $date_time = $eta;
+        $time_label_color = 'yellowBtn';
+
+        $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+        $etaC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['eta']['time']);
+        $delay = $staC->diff($etaC)->format('%H:%I');
+        if ($etaC->greaterThan($staC)) {
+            $delay_color = 'text-danger';
+            $delay = 'LIB - ' . $delay;
+        } else {
+            if ($delay != '00:00') {
+                $delay = 'EIB - ' . $delay;
+                $delay_color = 'text-success';
+            } else {
+                $delay = '';
+            }
+        } 
+    } else {
+        $time_label = 'ETA';
+        $date_time = $sta;
+    }
 }
 @endphp
 <div class="card" id="kt_chat_messenger">
@@ -75,7 +124,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
-                    <span style="margin-left: 10px;">{{$flight_details['aircraftType']['icao']}}</span>&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
+                    <span style="margin-left: 10px;">{{ $flight_details['flight_comms_second_row'] }}</span>
+
+                    {{--&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
 
                     @if($flight_details['flight']['capacity_j'] == null)
                         &nbsp;|&nbsp;<span>C{{ $flight_details['flight']['capacity_c'] }}</span>
@@ -92,6 +143,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             &nbsp;|&nbsp;<span>Y{{ $flight_details['flight']['capacity_m'] }}</span>
                         @endif
                     @endif
+                    --}}
                 </div>
             </div>
         </div>

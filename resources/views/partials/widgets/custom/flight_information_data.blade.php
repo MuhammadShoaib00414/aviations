@@ -675,6 +675,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
+
                                 @if($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0">J</td>
                                 @elseif($flight_details['flight']['capacity_c'] != null)
@@ -682,6 +683,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
+                                
                                 @if($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0">S</td>
                                 @elseif($flight_details['flight']['capacity_w'] != null)
@@ -689,6 +691,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
+                                
                                 @if($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0">M</td>
                                 @elseif($flight_details['flight']['capacity_y'] != null)
@@ -698,6 +701,7 @@
                                 @else
                                 <td class="border-0"></td>
                                 @endif
+                                
                                 <td class="border-0 fw-bold">Total</td>
                                 <td class="border-0">INF</td>
                             </tr>
@@ -771,6 +775,7 @@
                                         <input type="text" name="text" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0" disabled value='-'>
                                     </td>
                                 @endif
+                                
                                 @if ($flight_details['flight']['sector_ldm'] != '[]')
                                     @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                         <td class="border-0 text-center">

@@ -45,7 +45,7 @@
                 <label class=" fw-semibold table-heading-conf mb-0" for="m_merge_flight_id_main">Merge From.<span class="text-danger" >*</span></label>
 
                 <div class="d-flex">
-                    <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m_merge_flight_id_main" name="merge_flight_id">
+                    <select class="form-select fs-8 pe-0 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="m_merge_flight_id_main" name="merge_flight_id">
                         <option value="">Select</option>
                         @foreach ($merging_flights as $merging_flight)
                             @php
