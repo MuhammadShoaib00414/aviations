@@ -108853,7 +108853,7 @@ Stack trace:
 #60 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #61 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #62 {main}
-"} 
+"}
 [2024-08-01 10:57:11] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.airports' doesn't exist (Connection: mysql, SQL: select `id` from `airports` where `handling_airport` = 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.airports' doesn't exist (Connection: mysql, SQL: select `id` from `airports` where `handling_airport` = 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select `id` fro...', Array, Object(Closure))
@@ -108983,7 +108983,7 @@ Stack trace:
 #60 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #61 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #62 {main}
-"} 
+"}
 [2024-08-01 10:57:21] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109133,7 +109133,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 10:57:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109283,7 +109283,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 10:58:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109433,7 +109433,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 10:59:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109583,7 +109583,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:00:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109733,7 +109733,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:01:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -109883,7 +109883,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:02:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110033,7 +110033,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:03:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110183,7 +110183,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:04:45] local.ERROR: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) {"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S02): SQLSTATE[42S02]: Base table or view not found: 1146 Table 'aviation.users' doesn't exist (Connection: mysql, SQL: select * from `users` where `id` = 7 limit 1) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110333,7 +110333,7 @@ Stack trace:
 #70 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #71 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #72 {main}
-"} 
+"}
 [2024-08-01 11:05:16] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110475,7 +110475,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:05:29] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110617,7 +110617,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:06:19] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110759,7 +110759,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:06:29] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -110901,7 +110901,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:06:39] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111043,7 +111043,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:06:49] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111185,7 +111185,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:06:59] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111327,7 +111327,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:09] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111469,7 +111469,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:19] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111611,7 +111611,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:29] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111753,7 +111753,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:39] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -111895,7 +111895,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:49] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112037,7 +112037,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:07:59] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112179,7 +112179,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:09] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112321,7 +112321,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:19] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112463,7 +112463,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:29] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112605,7 +112605,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:39] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112747,7 +112747,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:49] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -112889,7 +112889,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:08:59] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113031,7 +113031,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:09:09] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113173,7 +113173,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:09:20] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113315,7 +113315,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:09:30] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113457,7 +113457,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:09:40] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113599,7 +113599,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:09:50] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113741,7 +113741,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:10:00] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -113883,7 +113883,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:10:10] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114025,7 +114025,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:10:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114167,7 +114167,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:11:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114309,7 +114309,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:12:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114451,7 +114451,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:13:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114593,7 +114593,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:14:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114735,7 +114735,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:15:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -114877,7 +114877,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:16:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115019,7 +115019,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:17:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115161,7 +115161,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:18:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115303,7 +115303,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:19:45] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115445,7 +115445,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:20:32] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115587,7 +115587,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:20:36] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 685, 692, 693, 700, 706, 709, 711, 713, 717, 719, 721, 722, 764, 771, 773, 792, 793, 801, 804, 806, 809, 811, 812, 813, 822, 823, 829, 831, 835, 838, 842, 845, 846, 847, 851, 855, 859, 881, 884, 900, 904, 906, 914, 915, 922, 928, 930, 933, 938, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -115729,7 +115729,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-01 11:20:43] local.ERROR: Attempt to read property "picture" on null {"view":{"view":"C:\\laragon\\www\\ams\\resources\\views\\pages\\apps\\flight-comms\\timeline_item.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-531394751 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -116429,7 +116429,7 @@ Stack trace:
 #68 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #69 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #70 {main}
-"} 
+"}
 [2024-08-01 11:20:46] local.ERROR: Attempt to read property "picture" on null {"view":{"view":"C:\\laragon\\www\\ams\\resources\\views\\pages\\apps\\flight-comms\\timeline_item.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-645484579 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -117161,7 +117161,7 @@ Stack trace:
 #68 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #69 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #70 {main}
-"} 
+"}
 [2024-08-01 11:20:56] local.ERROR: Attempt to read property "picture" on null {"view":{"view":"C:\\laragon\\www\\ams\\resources\\views\\pages\\apps\\flight-comms\\timeline_item.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1879677929 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -117893,7 +117893,7 @@ Stack trace:
 #68 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #69 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #70 {main}
-"} 
+"}
 [2024-08-01 11:21:06] local.ERROR: Attempt to read property "picture" on null {"view":{"view":"C:\\laragon\\www\\ams\\resources\\views\\pages\\apps\\flight-comms\\timeline_item.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1511483590 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -118625,7 +118625,7 @@ Stack trace:
 #68 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #69 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #70 {main}
-"} 
+"}
 [2024-08-01 22:45:18] local.ERROR: View [pages.flight-comms.partials.default_chat_body] not found. {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\flight-comms.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-535866612 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -118769,7 +118769,7 @@ Stack trace:
 #63 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #64 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #65 {main}
-"} 
+"}
 [2024-08-01 22:45:43] local.ERROR: View [pages.flight-comms.default_chat_body] not found. {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\flight-comms.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1300448792 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -118913,7 +118913,7 @@ Stack trace:
 #63 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #64 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #65 {main}
-"} 
+"}
 [2024-08-01 22:46:24] local.ERROR: Undefined variable $flight_messages {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\defualt_chat_body.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1088121630 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -119084,7 +119084,7 @@ Stack trace:
 #72 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #73 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #74 {main}
-"} 
+"}
 [2024-08-01 22:58:03] local.ERROR: Undefined variable $flight_details {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\defualt_chat_body.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-159988806 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#2074</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -119255,7 +119255,7 @@ Stack trace:
 #72 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #73 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #74 {main}
-"} 
+"}
 [2024-08-01 23:49:52] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119313,7 +119313,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:49:57] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119371,7 +119371,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:50:06] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119429,7 +119429,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:52:01] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119487,7 +119487,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:52:50] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119545,7 +119545,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:52:54] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119603,7 +119603,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:53:01] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119661,7 +119661,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:53:39] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119719,7 +119719,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:53:42] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119777,7 +119777,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:54:07] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119835,7 +119835,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:54:30] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119893,7 +119893,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-01 23:55:23] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:42)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -119951,7 +119951,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 00:13:35] local.ERROR: htmlspecialchars(): Argument #1 ($string) must be of type string, array given {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\flight-comms-detail.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-2064311340 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#1971</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -126072,7 +126072,7 @@ Stack trace:
 #62 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #63 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #64 {main}
-"} 
+"}
 [2024-08-02 00:13:48] local.ERROR: htmlspecialchars(): Argument #1 ($string) must be of type string, array given {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\flight-comms-detail.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1566992263 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#1971</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -132931,7 +132931,7 @@ Stack trace:
 #62 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #63 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #64 {main}
-"} 
+"}
 [2024-08-01 11:02:39] local.ERROR: syntax error, unexpected token "catch" {"exception":"[object] (ParseError(code: 0): syntax error, unexpected token \"catch\" at C:\\laragon\\www\\eos\\app\\Helpers\\Helpers.php:3359)
 [stacktrace]
 #0 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Application.php(788): App\\Providers\\HelperServiceProvider->register()
@@ -132944,7 +132944,7 @@ Stack trace:
 #7 C:\\laragon\\www\\eos\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #8 C:\\laragon\\www\\eos\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #9 {main}
-"} 
+"}
 [2024-08-02 06:26:21] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 668, 683, 685, 692, 693, 699, 700, 706, 708, 709, 711, 713, 717, 719, 720, 721, 722, 726, 730, 732, 733, 737, 738, 739, 740, 743, 752, 758, 764, 766, 767, 770, 771, 773, 775, 781, 785, 790, 792, 793, 794, 798, 801, 802, 804, 806, 809, 811, 812, 813, 819, 820, 822, 823, 827, 829, 831, 832, 833, 835, 838, 841, 844, 845, 853, 854, 855, 858, 859, 865, 867, 869, 872, 880, 881, 884, 891, 893, 900, 904, 925, 942) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (1, 668, 683, 685, 692, 693, 699, 700, 706, 708, 709, 711, 713, 717, 719, 720, 721, 722, 726, 730, 732, 733, 737, 738, 739, 740, 743, 752, 758, 764, 766, 767, 770, 771, 773, 775, 781, 785, 790, 792, 793, 794, 798, 801, 802, 804, 806, 809, 811, 812, 813, 819, 820, 822, 823, 827, 829, 831, 832, 833, 835, 838, 841, 844, 845, 853, 854, 855, 858, 859, 865, 867, 869, 872, 880, 881, 884, 891, 893, 900, 904, 925, 942) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -133086,7 +133086,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-02 06:26:24] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (8, 20, 31, 36, 41, 46, 51, 66, 80, 85, 89, 93, 98, 111, 116, 119, 122, 124, 126, 130, 149, 166, 169, 177, 182, 187, 198, 203, 217, 221, 225, 229, 234, 238, 248, 257, 260, 263, 268, 273, 279, 284, 289, 294, 299, 309, 314, 319, 334, 339, 343, 345, 351, 361, 376, 381, 386, 391, 396, 401, 406, 416, 421, 426, 436, 441, 456, 461, 465, 469, 481, 486, 515, 533, 549, 554, 559, 569, 574, 615, 620, 625, 635, 639, 644, 649, 657, 787, 843, 852, 857, 908, 945, 950, 955, 962, 963, 975, 1053) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (8, 20, 31, 36, 41, 46, 51, 66, 80, 85, 89, 93, 98, 111, 116, 119, 122, 124, 126, 130, 149, 166, 169, 177, 182, 187, 198, 203, 217, 221, 225, 229, 234, 238, 248, 257, 260, 263, 268, 273, 279, 284, 289, 294, 299, 309, 314, 319, 334, 339, 343, 345, 351, 361, 376, 381, 386, 391, 396, 401, 406, 416, 421, 426, 436, 441, 456, 461, 465, 469, 481, 486, 515, 533, 549, 554, 559, 569, 574, 615, 620, 625, 635, 639, 644, 649, 657, 787, 843, 852, 857, 908, 945, 950, 955, 962, 963, 975, 1053) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -133228,7 +133228,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-02 06:26:30] local.ERROR: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (9, 21, 32, 37, 42, 47, 52, 61, 75, 81, 94, 99, 109, 110, 112, 117, 120, 140, 150, 154, 158, 162, 164, 178, 183, 188, 192, 195, 199, 204, 208, 212, 218, 222, 226, 230, 235, 239, 242, 249, 264, 269, 280, 285, 290, 295, 300, 310, 315, 320, 324, 329, 335, 341, 352, 362, 377, 382, 387, 392, 397, 402, 407, 417, 422, 427, 437, 442, 457, 462, 466, 470, 482, 487, 523, 526, 534, 541, 550, 555, 560, 564, 570, 575, 580, 584, 589, 591, 611, 613, 616, 621, 626, 630, 640, 645, 660) and `flight_delays`.`deleted_at` is null) {"userId":7,"exception":"[object] (Illuminate\\Database\\QueryException(code: 42S22): SQLSTATE[42S22]: Column not found: 1054 Unknown column 'flight_delays.deleted_at' in 'where clause' (Connection: mysql, SQL: select * from `flight_delays` where `flight_delays`.`flight_id` in (9, 21, 32, 37, 42, 47, 52, 61, 75, 81, 94, 99, 109, 110, 112, 117, 120, 140, 150, 154, 158, 162, 164, 178, 183, 188, 192, 195, 199, 204, 208, 212, 218, 222, 226, 230, 235, 239, 242, 249, 264, 269, 280, 285, 290, 295, 300, 310, 315, 320, 324, 329, 335, 341, 352, 362, 377, 382, 387, 392, 397, 402, 407, 417, 422, 427, 437, 442, 457, 462, 466, 470, 482, 487, 523, 526, 534, 541, 550, 555, 560, 564, 570, 575, 580, 584, 589, 591, 611, 613, 616, 621, 626, 630, 640, 645, 660) and `flight_delays`.`deleted_at` is null) at C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php:829)
 [stacktrace]
 #0 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Database\\Connection.php(783): Illuminate\\Database\\Connection->runQueryCallback('select * from `...', Array, Object(Closure))
@@ -133370,7 +133370,7 @@ Stack trace:
 #66 C:\\laragon\\www\\ams\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\Http\\Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))
 #67 C:\\laragon\\www\\ams\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #68 {main}
-"} 
+"}
 [2024-08-02 21:51:25] local.ERROR: Undefined variable $stdC {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\flight-comms-detail.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-1768448342 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#1972</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -140231,7 +140231,7 @@ Stack trace:
 #62 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #63 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #64 {main}
-"} 
+"}
 [2024-08-02 22:21:49] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140289,7 +140289,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:22:59] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140347,7 +140347,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:23:17] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140405,7 +140405,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:23:37] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140463,7 +140463,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:24:10] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140521,7 +140521,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:24:17] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140579,7 +140579,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:24:39] local.ERROR: Unsupported operand types: string + string {"userId":9,"exception":"[object] (TypeError(code: 0): Unsupported operand types: string + string at D:\\laragon\\www\\ams_fr\\app\\Http\\Resources\\FlightCommModalResource.php:41)
 [stacktrace]
 #0 D:\\laragon\\www\\ams_fr\\app\\Http\\Controllers\\FlightCommController.php(687): App\\Http\\Resources\\FlightCommModalResource->toArray(Object(Illuminate\\Http\\Request))
@@ -140637,7 +140637,7 @@ Stack trace:
 #52 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #53 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #54 {main}
-"} 
+"}
 [2024-08-02 22:31:39] local.ERROR: Undefined array key "capacity_f" {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\partials\\check_in_bottom.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-838826228 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#1972</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -148097,7 +148097,7 @@ DST Off\">2024-08-02 05:17:00.0 UTC (+00:00)</span>
 #72 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #73 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #74 {main}
-"} 
+"}
 [2024-08-02 23:07:06] local.ERROR: Undefined array key "pax_inf_booked" {"view":{"view":"D:\\laragon\\www\\ams_fr\\resources\\views\\pages\\apps\\flight-comms\\partials\\check_in_bottom.blade.php","data":{"errors":"<pre class=sf-dump id=sf-dump-2029705550 data-indent-pad=\"  \"><span class=sf-dump-note>Illuminate\\Support\\ViewErrorBag</span> {<a class=sf-dump-ref>#1972</a><samp data-depth=1 class=sf-dump-expanded>
   #<span class=sf-dump-protected title=\"Protected property\">bags</span>: []
 </samp>}
@@ -155563,4 +155563,4 @@ DST Off\">2024-08-02 05:17:00.0 UTC (+00:00)</span>
 #72 D:\\laragon\\www\\ams_fr\\public\\index.php(51): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))
 #73 D:\\laragon\\www\\ams_fr\\vendor\\laravel\\framework\\src\\Illuminate\\Foundation\\resources\\server.php(16): require_once('D:\\\\laragon\\\\www\\\\...')
 #74 {main}
-"} 
+"}

@@ -126,12 +126,12 @@
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="min-width: 232px;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
+        <textarea style="min-width: 93%;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
     </div>
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
-        <input style="min-width: 232px;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
+        <input style="min-width: 93%;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
             class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
     </div>
 
