@@ -1,14 +1,18 @@
 <input type="hidden" value="{{$flight->id}}" id="r_flight_id" name="flight_id">
 <input type="hidden" id="r_updated_by_id" name="updated_by_id" value="{{$user_id}}">
+<input type="hidden" id="r_airline_id_main" name="airline_id" value="{{!empty($airline)?$airline->id:''}}">
 @php
+    $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
     $ib_flight_checked = "";
     $ob_flight_checked = "";
 @endphp
+<input type="hidden" id="r_flight_datetime_main" name="datetime_main" value="{{$flight_datetime}}">
 <div class="row">
-    <div class="col-5">Airline:</div>
-    <div class="col-3">Date:</div>
+    <div class="col-md-12">
+        <h6>{{!empty($airline)?$airline->name.' | ':''}} {{$flight_datetime}}</h6>
+    </div>
 </div>
-<div class="row my-3">
+<div class="row my-3" style="margin-top:0px!important;">
     {{-- <div class="col">
         <label class="fw-semibold table-heading-conf mb-0" for="r_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
