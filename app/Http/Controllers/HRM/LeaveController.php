@@ -1,10 +1,13 @@
 <?php
+
 namespace App\Http\Controllers\HRM;
 
 use App\Models\Employee;
 use App\Models\HRM\Leave as LocalLeave;
 use App\Models\HRM\LeaveType;
 use App\Mail\LeaveActionSend;
+use App\Models\Position;
+use App\Models\LeaveHierarchy;
 use App\Models\Utility;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,24 +17,48 @@ use App\Exports\LeaveExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Http\Controllers\Controller;
+use App\Models\HRM\Employee as HRMEmployee;
+use App\Models\LeaveApproval;
+
 class LeaveController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-
-        if (\Auth::user()->can('Manage Leave')) {
-            if (\Auth::user()->type == 'employee') {
-                $user     = \Auth::user();
-                $employee = Employee::where('user_id', '=', $user->id)->first();
-                $leaves = LocalLeave::where('employee_id', '=', $employee->id)->get();
-            } else {
-                $leaves = LocalLeave::where('created_by', '=', \Auth::user()->creatorId())->with(['employees', 'leaveType'])->get();
-            }
-
-            return view('leave.index', compact('leaves'));
-        } else {
+        if (!\Auth::user()->can('Manage Leave')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
+
+        $user = \Auth::user();
+        $query = LocalLeave::query();
+        $from_date = $request->input('from_date');
+        $to_date = $request->input('to_date');
+
+        // Apply date filters if provided
+        if ($from_date && $to_date) {
+            $query->whereBetween('start_date', [$from_date, $to_date]);
+        }
+
+        if ($user->type == 'employee') {
+            $employee = HRMEmployee::where('user_id', $user->id)->first();
+            if ($employee) {
+                $query->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+                    ->where('leave_approvals.leave_approved_by', $user->id)
+                    ->where('leave_approvals.status', 'pending');
+            }
+        } else {
+            $query->where('created_by', $user->id);
+        }
+
+        // Fetch the filtered results
+        $leaves = $query->get();
+
+        // Fetch airports, leave types, and initialize other variables
+        $airports = \DB::table('airports')->where('handling_airport', 1)->get();
+        $leavetypes = LeaveType::get();
+        $airportFilter = 0;
+        $userId = $user->id;
+
+        return view('pages.apps.hr-module.leave-management.index', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId'));
     }
     public function LeaveApproval()
     {
@@ -44,7 +71,7 @@ class LeaveController extends Controller
             // } else {
             //     $leaves = LocalLeave::where('created_by', '=', \Auth::user()->creatorId())->with(['employees', 'leaveType'])->get();
             // }
-            $leaves = LocalLeave::with(['approvals','employees', 'leaveType'])->get();
+            $leaves = LocalLeave::with(['approvals', 'employees', 'leaveType'])->get();
             return view('leave.leave-approval', compact('leaves'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
@@ -93,8 +120,6 @@ class LeaveController extends Controller
 
     public function store(Request $request)
     {
-
-
         if (\Auth::user()->can('Create Leave')) {
             $validator = \Validator::make(
                 $request->all(),
@@ -109,11 +134,8 @@ class LeaveController extends Controller
             );
             if ($validator->fails()) {
                 $messages = $validator->getMessageBag();
-
-
                 return redirect()->back()->with('error', $messages->first());
             }
-
             // $employee = Employee::where('created_by', '=', \Auth::user()->id)->first();
             $leave_type = LeaveType::find($request->leave_type_id);
 
@@ -162,12 +184,12 @@ class LeaveController extends Controller
                 $leave->start_date       = $request->start_date;
                 $leave->end_date         = $request->end_date;
                 $leave->total_leave_days = $total_leave_days;
-                $leave->leave_reason     = 'null';//$request->leave_reason;
-                $leave->remark           = 'null';//$request->remark;
+                $leave->leave_reason     = ''; //$request->leave_reason;
+                $leave->remark           = $request->remark;
                 $leave->status           = 'Pending';
                 $leave->created_by       = \Auth::id();
 
-               // Handle file upload
+                // Handle file upload
                 if ($request->hasFile('profile')) {
                     $file = $request->file('profile');
                     $filename = time() . '_' . $file->getClientOriginalName();
@@ -176,6 +198,39 @@ class LeaveController extends Controller
                 }
 
                 $leave->save();
+
+                $leaveApproved = LeaveHierarchy::where('position_id', $request->designation_id)->first();
+                if ($leaveApproved) {
+                    $leave_approved_by = Position::where('name', $leaveApproved->leave_approved_by)->first();
+                    $final_approver = Position::where('name', $leaveApproved->final_approver)->first();
+                    $leave_override = Position::where('name', $leaveApproved->leave_override)->first();
+                    if ($leave_approved_by) {
+                        $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->first();
+                        $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->first();
+                        $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
+                        if ($employee1) {
+                            $leaveApproval = new LeaveApproval([
+                                'leave_id' => $leave->id,
+                                'leave_approved_by' => $employee1->user_id, // or any other appropriate approver ID
+                                'final_approver' => $employee2->user_id, // or any other appropriate approver ID
+                                'leave_override' => $employee3->user_id, // or any other appropriate approver ID
+                                'status' => 'Pending',
+                                'level' => 1,
+                                'created_at' => now(),
+                                'updated_at' => now(),
+                            ]);
+
+                            $leaveApproval->save();
+                        } else {
+                            return redirect()->back()->with('error', __('No employee is found'));
+                        }
+                    } else {
+                        return redirect()->back()->with('error', __('No position is found'));
+                    }
+                } else {
+                    return redirect()->back()->with('error', __('No leave hierarchy is found'));
+                }
+
                 // $employee = Employee::with('designation')->find($request->employee_id);
                 // if ($employee && $employee->report_id) {
                 //     $leave->approvals()->create([
@@ -219,21 +274,48 @@ class LeaveController extends Controller
                 // }
 
                 return redirect()->back()->with('success', 'Leave successfully created.');
-
-
             } else {
                 return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
-
-
             }
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
     }
 
-    public function show(LocalLeave $leave)
+    public function show($id)
     {
-        return redirect()->route('leave.index');
+        if (\Auth::user()->can('Manage Leave')) {
+            $airportFilter = $id;
+
+            if (\Auth::user()->type == 'employee') {
+                $user = \Auth::user();
+                $employee = Employee::where('user_id', '=', $user->id)->first();
+                $leaves = LocalLeave::where('employee_id', '=', $employee->id);
+
+                if ($airportFilter) {
+                    $leaves = $leaves->whereHas('employees.user', function ($query) use ($airportFilter) {
+                        $query->where('airport_id', $airportFilter);
+                    });
+                }
+
+                $leaves = $leaves->get();
+            } else {
+                $leaves = LocalLeave::where('created_by', '=', \Auth::id())->with(['employees', 'leaveType']);
+
+                if ($airportFilter) {
+                    $leaves = $leaves->whereHas('employees.user', function ($query) use ($airportFilter) {
+                        $query->where('airport_id', $airportFilter);
+                    });
+                }
+
+                $leaves = $leaves->get();
+            }
+
+            $airports = \DB::table('airports')->where('handling_airport', 1)->get();
+            return view('pages.apps.hr-module.leave-management.index', compact('leaves', 'airports', 'airportFilter'));
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
     }
 
     public function edit(LocalLeave $leave)
@@ -251,7 +333,7 @@ class LeaveController extends Controller
                 // $employees = Employee::where('created_by', '=', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
                 // $leavetypes = LeaveType::where('created_by', '=', \Auth::user()->creatorId())->get()->pluck('title', 'id');
-                $leavetypes      = LeaveType::where('created_by', '=', \Auth::user()->creatorId())->get();
+                $leavetypes      = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
 
                 return view('leave.edit', compact('leave', 'employees', 'leavetypes'));
             } else {
@@ -264,18 +346,21 @@ class LeaveController extends Controller
 
     public function update(Request $request, $leave)
     {
+
+        // dd($leave);
         $leave = LocalLeave::find($leave);
+        // dd($leave->employee_id);
         if (\Auth::user()->can('Edit Leave')) {
-            if ($leave->created_by == Auth::user()->creatorId()) {
+            if ($leave->created_by == Auth::user()->id) {
                 $validator = \Validator::make(
                     $request->all(),
                     [
-                        'employee_id' => 'required',
+                        // 'employee_id' => 'required',
                         'leave_type_id' => 'required',
                         'start_date' => 'required',
                         'end_date' => 'required',
-                        'leave_reason' => 'required',
-                        'remark' => 'required',
+                        // 'leave_reason' => 'required',
+                        // 'remark' => 'required',
                     ]
                 );
                 if ($validator->fails()) {
@@ -284,7 +369,7 @@ class LeaveController extends Controller
                     return redirect()->back()->with('error', $messages->first());
                 }
                 $leave_type = LeaveType::find($request->leave_type_id);
-                $employee = Employee::where('employee_id', '=', \Auth::user()->creatorId())->first();
+                $employee = Employee::where('employee_id', '=', \Auth::user()->id)->first();
 
                 $startDate = new \DateTime($request->start_date);
                 $endDate = new \DateTime($request->end_date);
@@ -317,15 +402,15 @@ class LeaveController extends Controller
 
                 if ($leave_type->days >= $total_leave_days) {
                     if (\Auth::user()->type == 'employee') {
-                        $leave->employee_id = $employee->id;
+                        $leave->employee_id = $leave->employee_id;
                     } else {
-                        $leave->employee_id      = $request->employee_id;
+                        $leave->employee_id      = $leave->employee_id;
                     }
                     $leave->leave_type_id    = $request->leave_type_id;
                     $leave->start_date       = $request->start_date;
                     $leave->end_date         = $request->end_date;
                     $leave->total_leave_days = $total_leave_days;
-                    $leave->leave_reason     = $request->leave_reason;
+                    // $leave->leave_reason     = $request->leave_reason;
                     $leave->remark           = $request->remark;
                     // $leave->status           = $request->status;
                     if ($request->hasFile('profile')) {
@@ -338,7 +423,7 @@ class LeaveController extends Controller
 
                     $leave->save();
 
-                    return redirect()->route('leave.index')->with('success', __('Leave successfully updated.'));
+                    return redirect()->back()->with('success', __('Leave successfully updated.'));
                 } else {
                     return redirect()->back()->with('error', __('Leave type ' . $leave_type->name . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days.'));
                 }
@@ -350,20 +435,26 @@ class LeaveController extends Controller
         }
     }
 
-    public function destroy(LocalLeave $leave)
+    // LeaveController.php
+    public function destroy($id)
     {
-        if (\Auth::user()->can('Delete Leave')) {
-            if ($leave->created_by == \Auth::user()->creatorId()) {
-                $leave->delete();
+        $leave = LocalLeave::findOrFail($id);
 
-                return redirect()->route('leave.index')->with('success', __('Leave successfully deleted.'));
+        if (\Auth::user()->can('Delete Leave')) {
+            if ($leave->created_by == \Auth::user()->id) {
+                $leave->status = 'Cancelled';
+                $leave->save();
+
+                return response()->json(['success' => __('Leave status successfully updated to Cancelled.')]);
             } else {
-                return redirect()->back()->with('error', __('Permission denied.'));
+                return response()->json(['error' => __('Permission denied.')], 403);
             }
         } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
+            return response()->json(['error' => __('Permission denied.')], 403);
         }
     }
+
+
 
     public function export()
     {
@@ -373,68 +464,117 @@ class LeaveController extends Controller
         return $data;
     }
 
-    public function action($id)
+    public function getActionData($id)
     {
-        $leave     = LocalLeave::with('approvals','approvals.approver')->find($id);
-        $employee  = Employee::find($leave->employee_id);
-        $leavetype = LeaveType::find($leave->leave_type_id);
 
-        return view('leave.action', compact('employee', 'leavetype', 'leave'));
+        $leave = LocalLeave::with('approvals', 'approvals.approver')->find($id);
+
+        $employee = Employee::find($leave->employee_id);
+        $leavetype = LeaveType::find($leave->leave_type_id);
+        // dd($employee);
+        return response()->json([
+            'employee' => $employee,
+            'leavetype' => $leavetype,
+            'leave' => $leave,
+        ]);
     }
 
-    public function changeaction(Request $request)
+
+    // public function changeaction(Request $request)
+    // {
+
+    //     $leave = LocalLeave::find($request->leave_id);
+
+    //     $leave->status = $request->status;
+    //     if ($leave->status == 'Approved') {
+    //         $startDate               = new \DateTime($leave->start_date);
+    //         $endDate                 = new \DateTime($leave->end_date);
+    //         $endDate->add(new \DateInterval('P1D'));
+    //         // $total_leave_days        = $startDate->diff($endDate)->days;
+    //         $total_leave_days        = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
+    //         $leave->total_leave_days = $total_leave_days;
+    //         $leave->status           = 'Approved';
+    //     }
+
+    //     $leave->save();
+
+    //     // twilio
+    //     $setting = Utility::settings(\Auth::user()->creatorId());
+    //     $emp = Employee::find($leave->employee_id);
+    //     if (isset($setting['twilio_leave_approve_notification']) && $setting['twilio_leave_approve_notification'] == 1) {
+    //         // $msg = __("Your leave has been") . ' ' . $leave->status . '.';
+
+    //         $uArr = [
+    //             'leave_status' => $leave->status,
+    //         ];
+
+
+    //         Utility::send_twilio_msg($emp->phone, 'leave_approve_reject', $uArr);
+    //     }
+
+    //     $setings = Utility::settings();
+
+    //     if ($setings['leave_status'] == 1) {
+    //         $employee     = Employee::where('id', $leave->employee_id)->where('created_by', '=', \Auth::user()->creatorId())->first();
+
+    //         $uArr = [
+    //             'leave_email' => $employee->email,
+    //             'leave_status_name' => $employee->name,
+    //             'leave_status' => $request->status,
+    //             'leave_reason' => $leave->leave_reason,
+    //             'leave_start_date' => $leave->start_date,
+    //             'leave_end_date' => $leave->end_date,
+    //             'total_leave_days' => $leave->total_leave_days,
+
+    //         ];
+    //         $resp = Utility::sendEmailTemplate('leave_status', [$employee->email], $uArr);
+    //         return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : ''));
+    //     }
+
+    //     return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.'));
+    // }
+
+    public function changeAction(Request $request)
     {
+
 
         $leave = LocalLeave::find($request->leave_id);
+        if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
+            $leave->leave_reason = $request->new_leave_reason;
+            $leave->save();
+            return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
+        } else {
+            // Update the current approval status
+            $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
+                ->where('leave_approved_by', \Auth::user()->id)
+                ->first();
 
-        $leave->status = $request->status;
-        if ($leave->status == 'Approved') {
-            $startDate               = new \DateTime($leave->start_date);
-            $endDate                 = new \DateTime($leave->end_date);
-            $endDate->add(new \DateInterval('P1D'));
-            // $total_leave_days        = $startDate->diff($endDate)->days;
-            $total_leave_days        = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
-            $leave->total_leave_days = $total_leave_days;
-            $leave->status           = 'Approved';
+            if ($leave) {
+                $leave->status = $request->status;
+                $leave->save();
+            }
+            // dd($request->all(), $currentApproval);
+            if ($currentApproval) {
+                $currentApproval->status = $request->status;
+                $currentApproval->save();
+            }
+
+            // Insert a new entry for the second approval if the current status is approved
+            if ($request->status == 'Approved') {
+                $nextApproval = new LeaveApproval();
+                $nextApproval->leave_id = $request->leave_id;
+                $nextApproval->leave_approved_by = $currentApproval->final_approver; // Get the final approver's ID
+                $nextApproval->status = 'Pending';
+                $nextApproval->level = 2;
+                $nextApproval->save();
+            }
+            // return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.'));
+            return response()->json(['success' => true, 'message' => 'Leave successfully updated.']);
         }
-
-        $leave->save();
-
-        // twilio
-        $setting = Utility::settings(\Auth::user()->creatorId());
-        $emp = Employee::find($leave->employee_id);
-        if (isset($setting['twilio_leave_approve_notification']) && $setting['twilio_leave_approve_notification'] == 1) {
-            // $msg = __("Your leave has been") . ' ' . $leave->status . '.';
-
-            $uArr = [
-                'leave_status' => $leave->status,
-            ];
-
-
-            Utility::send_twilio_msg($emp->phone, 'leave_approve_reject', $uArr);
-        }
-
-        $setings = Utility::settings();
-
-        if ($setings['leave_status'] == 1) {
-            $employee     = Employee::where('id', $leave->employee_id)->where('created_by', '=', \Auth::user()->creatorId())->first();
-
-            $uArr = [
-                'leave_email' => $employee->email,
-                'leave_status_name' => $employee->name,
-                'leave_status' => $request->status,
-                'leave_reason' => $leave->leave_reason,
-                'leave_start_date' => $leave->start_date,
-                'leave_end_date' => $leave->end_date,
-                'total_leave_days' => $leave->total_leave_days,
-
-            ];
-            $resp = Utility::sendEmailTemplate('leave_status', [$employee->email], $uArr);
-            return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.') . ((!empty($resp) && $resp['is_success'] == false && !empty($resp['error'])) ? '<br> <span class="text-danger">' . $resp['error'] . '</span>' : ''));
-        }
-
-        return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.'));
     }
+
+
+
 
     public function jsoncount(Request $request)
     {
@@ -506,5 +646,76 @@ class LeaveController extends Controller
         }
 
         return $arrayJson;
+    }
+    public function showLeaveRequest(Request $request)
+    {
+        if (!\Auth::user()->can('Manage Leave')) {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+
+        $user = \Auth::user();
+        $query = LocalLeave::query();
+        $from_date = $request->input('from_date');
+        $to_date = $request->input('to_date');
+
+        // Query to fetch all leave requests
+        // $allLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id');
+        // $allLeave = $allLeaveQuery->get();
+        $allLeaveQuery = LocalLeave::query()
+            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+            ->withTrashed();
+        $allLeave = $allLeaveQuery->get();
+
+        // void leave
+        $voidLeave = LocalLeave::where('created_by', Auth::id())
+            ->whereNotNull('deleted_at')
+            ->withTrashed()
+            ->get();
+
+        $allLeaveQueryInline = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->where('leave_approvals.status', 'Pending')
+            ->where('leave_approvals.level', 1)
+            ->where('leave_approvals.final_approver', $user->id);
+        $allLeaveInline = $allLeaveQueryInline->get();
+
+
+        // get approved
+
+        $allApprovedLeaveQuery = LocalLeave::query()
+            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+            ->where('hrm_leaves.status', 'Approved');
+        $allApprovedLeave = $allApprovedLeaveQuery->get();
+
+        // Apply date filters if provided
+        if ($from_date && $to_date) {
+            $query->whereBetween('start_date', [$from_date, $to_date]);
+        }
+
+        if ($user->type == 'employee') {
+            $employee = HRMEmployee::where('user_id', $user->id)->first();
+            if ($employee) {
+                $query->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+                    ->where('leave_approvals.leave_approved_by', $user->id)
+                    ->where('leave_approvals.status', 'Pending');
+            }
+        } else {
+            $query->where('status', 'Pending');
+            $query->where('created_by', $user->id);
+        }
+
+        // Fetch the filtered results
+        $leaves = $query->get();
+
+        // Fetch airports, leave types, and initialize other variables
+        $airports = \DB::table('airports')->where('handling_airport', 1)->get();
+        $leavetypes = LeaveType::get();
+        $airportFilter = 0;
+        $userId = $user->id;
+
+        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave'));
     }
 }

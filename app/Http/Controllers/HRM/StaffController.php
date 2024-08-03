@@ -176,8 +176,8 @@ class StaffController extends Controller
                     'lang' => !empty($default_language) ? $default_language->value : 'en',
                     'created_by' => \Auth::user()->id,
                     'email_verified_at' => $date,
-                    'max_hours' => $request['max_hours'],
                     'min_hours' => $request['min_hours'],
+                    'max_hours' => $request['max_hours'],
                     'airport_id' => $request['airports_id'],
                 ]
             );
@@ -339,6 +339,16 @@ class StaffController extends Controller
                 ->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
+
+            $allLeaveQuery = LocalLeave::query()
+            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->where('hrm_leaves.employee_id', $id)
+            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
+            ->withTrashed()
+            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
+
+            $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
+
             $airports = DB::table('airports')->where('handling_airport', 1)->get();
             $companies = Company::where('status', 1)->get();
 
@@ -350,13 +360,13 @@ class StaffController extends Controller
             $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
             $reportToPositionId =$userDetail->report_id;
-          
+
         //   Fetch employees reporting to these positions
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
             ->where('id','!=',$id)
             ->first();
-
-            return view('pages.apps.hr-module.staff-list.edit', compact('employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $leavetypes = LeaveType::get();
+            return view('pages.apps.hr-module.staff-list.edit', compact('allLeave','employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents','leavetypes'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

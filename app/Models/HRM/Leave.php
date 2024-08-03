@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Models\HRM;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
 class Leave extends Model
 {
+    use SoftDeletes;
+
     protected $table = 'hrm_leaves';
 
     protected $fillable = [
@@ -39,6 +41,8 @@ class Leave extends Model
 
     public function approvals()
     {
-        return $this->hasMany(Approval::class);
+        return $this->hasMany(LeaveApproval::class);
     }
+
+
 }
