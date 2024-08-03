@@ -1,34 +1,26 @@
-{{--
-    <div class="card-header">
-        <h5 class="mb-0">{{ __('My Leave Information') }}</h5>
 
-    </div> --}}
-<div class="card-body">
-    <div class="row">
-        <div class="col-xl-12">
-
-            <div class="card-header card-body table-border-style">
-                {{-- <h5></h5> --}}
+    <div class="row px-4">
+        <div class="col-lg-12 mt-4">
                 <div class="table-responsive">
                     <table class="table tableStandard" id="pc-dt-simple">
                         <thead>
                             <tr>
                                 @if (\Auth::user()->type != 'employee')
-                                    <th class="px-4 py-1">{{ __('Employee') }}</th>
+                                    <th class="px-4 text-nowrap py-1">{{ __('Employee') }}</th>
                                 @endif
-                                {{-- <th class="px-4 py-1">{{ __('Leave Status') }}</th> --}}
-                                <th class="px-4 py-1">{{ __('Status') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                <th class="px-4 py-1">{{ __('Total Days') }}</th>
-                                <th class="px-4 py-1">{{ __('Applied On') }}</th>
-                                <th class="px-4 py-1">{{ __('Start Date') }}</th>
-                                <th class="px-4 py-1">{{ __('End Date') }}</th>
-                                <th class="px-4 py-1">{{ __('Document') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
-                                <th class="px-4 py-1">{{ __('Notes') }}</th>
-                                <th class="px-4 py-1">{{ __('Remarks') }}</th>
-                                <th class="px-4 py-1">{{ __('Last Update') }}</th>
-                                <th class="px-4 py-1" width="200px">{{ __('Action') }}</th>
+                                {{-- <th class="px-4 text-nowrap py-1">{{ __('Leave Status') }}</th> --}}
+                                <th class="px-4 text-nowrap py-1">{{ __('Status') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Leave Type') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Total Days') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Applied On') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Start Date') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('End Date') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Document') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Leave Reason') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Notes') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Remarks') }}</th>
+                                <th class="px-4 text-nowrap py-1">{{ __('Last Update') }}</th>
+                                <th class="px-4 text-nowrap py-1" width="200px">{{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -256,13 +248,10 @@
                         </tbody>
                     </table>
                 </div>
-
-
-            </div>
         </div>
 
     </div>
-</div>
+
 
 <script>
     $(document).ready(function() {

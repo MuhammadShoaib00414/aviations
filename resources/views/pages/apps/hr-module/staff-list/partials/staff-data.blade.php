@@ -1,6 +1,6 @@
 <div class="data-table table-responsive  ">
-    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
-        id="kt_table_handling_airports">
+    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle staffListTable"
+        id="">
         {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
         <thead class="text-center">
             <tr>

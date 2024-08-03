@@ -151,7 +151,7 @@
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Asset
                 </a> --}}
-                <div class="mb-5" style="float: inline-end;">
+                <div>
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
                         data-bs-target="#exampleModal">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span> Add Asset
@@ -176,9 +176,6 @@
         </div>
         <div class="row">
             <div class="col-xl-12">
-
-                <div class="card-header card-body table-border-style">
-                    {{-- <h5></h5> --}}
                     <div class="table-responsive">
                         <table class="table tableStandard" id="pc-dt-simple6">
                             <thead>
@@ -213,8 +210,8 @@
                                         </tr>
                                     @endif
                                 @endforeach --}}
-                                
-                                
+
+
                                 @foreach ($assets as $asset)
                                 <tr>
                                     <td>{{ $asset->name }}</td>
@@ -256,7 +253,7 @@
                                             @endcan
 
                                             @can('Delete Assets')
-                                                
+
                                                 <div class="action-btn bg-danger ms-2">
                                                     {{ Form::open(['method' => 'DELETE', 'route' => ['hr.account-assets.destroy', $asset->id], 'id' => 'delete-form-' . $asset->id]) }}
                                                     <a href="#" class="mx-3 btn btn-sm align-items-center bs-pass-para" data-bs-toggle="tooltip" title="{{ __('Delete') }}" onclick="event.preventDefault(); if(confirm('Are you sure you want to delete this asset?')) document.getElementById('delete-form-{{ $asset->id }}').submit();">
@@ -272,7 +269,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
             </div>
         </div>
 

@@ -21,9 +21,6 @@
         </div>
         <div class="row">
             <div class="col-xl-12">
-
-                <div class="card-header card-body table-border-style">
-                    {{-- <h5></h5> --}}
                     <div class="table-responsive">
                         <table class="table tableStandard" id="pc-dt-simple6">
                             <thead>
@@ -68,7 +65,6 @@
                         </table>
                     </div>
                 </div>
-            </div>
         </div>
 
     </div>
