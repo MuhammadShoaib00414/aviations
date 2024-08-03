@@ -18,10 +18,12 @@ class LeaveHierarchyController extends Controller
     public function index()
     {
 
-        $positions = Position::with('department', 'employees')->get();
-        $departments = Department::all(); // Assuming you need to pass departments for the dropdown
+        // $positions = Position::with('department', 'employees')->get();
+        // $departments = Department::all(); // Assuming you need to pass departments for the dropdown
         $leaveHierarchy = LeaveHierarchy::all()->keyBy('position_id'); // Group by position_id for easy access
 
+        $positions = Position::with('department')->get();
+        $departments = Department::all(); // Assuming you need to pass departments for the dropdown
 
         return view('pages.apps.leave-hierarchy.index', compact('positions', 'departments', 'leaveHierarchy'));
     }
@@ -63,15 +65,15 @@ class LeaveHierarchyController extends Controller
      */
     public function update(Request $request, $id)
     {
+        // dd($request->all());
         // Find the position or fail
         $position = Position::findOrFail($id);
-
         // Validate the incoming request data
-        $request->validate([
-            'leave_approved_by' => 'nullable|exists:hrm_employees,id',
-            'final_approver' => 'nullable|exists:hrm_employees,id',
-            'leave_override' => 'nullable|exists:hrm_employees,id',
-        ]);
+        // $request->validate([
+        //     'leave_approved_by' => 'nullable|exists:hrm_employees,id',
+        //     'final_approver' => 'nullable|exists:hrm_employees,id',
+        //     'leave_override' => 'nullable|exists:hrm_employees,id',
+        // ]);
 
         // Retrieve or create the LeaveHierarchy instance
         $leaveHierarchy = LeaveHierarchy::firstOrNew(['position_id' => $position->id]);

@@ -125,13 +125,13 @@
                         {{ $employee->company_doj }}
                     </td>
                     <td>
-                        {{ $employee->user->min_hours ?? 0 }}
+                        {{ $employee->min_hours ?? 0 }}
                     </td>
                     <td>
-                        {{ $employee->user->max_hours ?? 0 }}
+                        {{ $employee->max_hours ?? 0 }}
 
                     </td>
-                   
+
                     <td>
                         {{ $employee->annual_leave ?? 0 }}
                     </td>

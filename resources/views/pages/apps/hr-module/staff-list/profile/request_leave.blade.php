@@ -2,6 +2,7 @@
         <h5 class="mb-0">{{ __('Leave Request') }}</h5>
 
     </div> --}}
+
     @php
 
         // if (Auth::user()->type == 'employee') {
@@ -14,6 +15,7 @@
         $leavetypes = \App\Models\HRM\LeaveType::get();
         // $leavetypes_days = LeaveType::where('created_by', '=', \Auth::user()->creatorId())->get();
     @endphp
+
     <div class="card-body pt-2">
         <div class="row ">
             <div class="col ">
@@ -52,9 +54,10 @@
                                     <th class="px-4 py-1">{{ __('Year') }}</th>
                                     <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
                                     <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                    <th class="px-4 py-1">{{ __('Pandding (Days)') }}</th>
+                                    <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
                                     <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
                                     <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                                    <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -63,15 +66,28 @@
                                         <tr>
                                             <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
                                             </td>
-
-
-                                            <td>0</td>
-                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                            <td>0</td>
                                             <td>{{ $leave->leaveType->days }}</td>
+                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                            </td>
+                                            <td>{{ $leave->total_leave_days }}</td>
+                                            @if ($leave->status == 'Approved')
+                                                <td>{{ $leave->total_leave_days }}</td>
+                                            @else
+                                                <td>0</td>
+                                            @endif
+
+                                            <td>
+                                                @if($leave->status == 'Approved')
+                                                    {{ $leave->leaveType->days - $leave->total_leave_days }}
+
+                                                @else
+                                                  {{ $leave->leaveType->days}}
+                                                @endif
+                                            </td>
 
 
+
+                                            <td>{{ $leave->leave_reason }}</td>
                                         </tr>
                                     @endif
                                 @endforeach
@@ -94,7 +110,7 @@
                 }
             </style>
 
-            {{ Form::open(['url' => 'hr/leave', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+            {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
             <div class="modal-body">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -110,7 +126,8 @@
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="hidden" name="employee_id" value="{{$employee->id}}">
+                                <input type="hidden" name="employee_id" value="{{ $employee->id }}">
+                                <input type="hidden" name="designation_id" value="{{$userDetail->designation_id}}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
                                     <select name="leave_type_id" id="leave_type_id" class="form-control select">
@@ -153,10 +170,18 @@
                                     <input type="text" id="total_days" class="form-control " readonly>
                                 </div>
                             </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
+                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="10"></textarea>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">{{ __('Close') }}</button>
+                        <button type="button" class="submitButton submitButton-red"
+                            data-bs-dismiss="modal">{{ __('Close') }}</button>
                         <input type="submit" value="{{ __('Create') }}" class="submitButton">
                     </div>
                 </div>

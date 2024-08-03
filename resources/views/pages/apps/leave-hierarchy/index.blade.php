@@ -105,15 +105,15 @@
                             // Retrieve employee names
                             $leaveApprovedByName =
                                 $leave && $leave->leave_approved_by
-                                    ? $position->employees->find($leave->leave_approved_by)->name
+                                    ? $leave->leave_approved_by
                                     : 'N/A';
                             $finalApproverName =
                                 $leave && $leave->final_approver
-                                    ? $position->employees->find($leave->final_approver)->name
+                                    ? $leave->final_approver //$position->employees->find($leave->final_approver)->name
                                     : 'N/A';
                             $leaveOverrideName =
                                 $leave && $leave->leave_override
-                                    ? $position->employees->find($leave->leave_override)->name
+                                    ? $leave->leave_override//$position->employees->find($leave->leave_override)->name
                                     : 'N/A';
                         @endphp
                         <tr>
@@ -126,12 +126,20 @@
                                 <span class="leave-approved-by-text">{{ $leaveApprovedByName }}</span>
                                 <select class="form-control leave-approved-by-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    @foreach ($position->employees->where('designated_approver', 1) as $employee)
+                                    {{-- @foreach ($position->employees->where('designated_approver', 1) as $employee)
                                         <option value="{{ $employee->id }}"
                                             {{ $employee->id == ($leave->leave_approved_by ?? null) ? 'selected' : '' }}>
-                                            {{ $employee->name }}</option>
-                                    @endforeach
-                                    <option value="" {{ !isset($leave->leave_approved_by) ? 'selected' : '' }}>N/A
+                                            {{ $employee->name }}
+                                        </option>
+                                    @endforeach --}}
+
+                                    @foreach ($positions as $pos)
+                                    <option value="{{ $pos->name }}"
+                                        {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
+                                        {{ $pos->name }}
+                                    </option>
+                                @endforeach
+                                 <option value="" {{ !isset($leave->leave_approved_by) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
                             </td>
@@ -141,11 +149,17 @@
                                 <span class="final-approver-text">{{ $finalApproverName }}</span>
                                 <select class="form-control final-approver-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    @foreach ($position->employees->where('designated_approver', 1) as $employee)
+                                    {{-- @foreach ($position as $employee)
                                         <option value="{{ $employee->id }}"
                                             {{ $employee->id == ($leave->final_approver ?? null) ? 'selected' : '' }}>
                                             {{ $employee->name }}</option>
-                                    @endforeach
+                                    @endforeach --}}
+                                    @foreach ($positions as $pos)
+                                    <option value="{{ $pos->name }}"
+                                        {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
+                                        {{ $pos->name }}
+                                    </option>
+                                @endforeach
                                     <option value="" {{ !isset($leave->final_approver) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
@@ -156,11 +170,17 @@
                                 <span class="leave-override-text">{{ $leaveOverrideName }}</span>
                                 <select class="form-control leave-override-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    @foreach ($position->employees->where('designated_approver', 1) as $employee)
+                                    {{-- @foreach ($position->employees->where('designated_approver', 1) as $employee)
                                         <option value="{{ $employee->id }}"
                                             {{ $employee->id == ($leave->leave_override ?? null) ? 'selected' : '' }}>
                                             {{ $employee->name }}</option>
-                                    @endforeach
+                                    @endforeach --}}
+                                    @foreach ($positions as $pos)
+                                    <option value="{{ $pos->name }}"
+                                        {{ $pos->id == $position->leave_override ? 'selected' : '' }}>
+                                        {{ $pos->name }}
+                                    </option>
+                                @endforeach
                                     <option value="" {{ !isset($leave->leave_override) ? 'selected' : '' }}>N/A
                                     </option>
                                 </select>
