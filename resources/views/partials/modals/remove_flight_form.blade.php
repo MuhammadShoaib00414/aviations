@@ -30,7 +30,7 @@
         <div class="text-danger" id="error_r_flight_datetime_main"></div>
     </div> --}}
 
-    <div class="col-lg-4 col-sm-6">
+    <div class="col-lg-5 col-sm-6">
         <label class="fw-semibold table-heading-conf mb-0" for="r_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
@@ -72,10 +72,7 @@
         </div>
         <div class="text-danger" id="error_r_inbound_flight_id"></div>
     </div>
-<div class="col-1">
-
-</div>
-    <div class="col-lg-4 col-sm-6">
+    <div class="col-lg-5 col-sm-6">
         <label class=" fw-semibold table-heading-conf mb-0" for="r_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
@@ -117,18 +114,17 @@
         </div>
         <div class="text-danger" id="error_r_outbound_flight_id"></div>
     </div>
-<div class="col-1"></div>
-    <div class="col-lg-2 col-sm-6">
-        <div class="d-flex mt-7 ms-3">
-            <label class="fw-semibold table-heading-conf mb-0" for="remove_both" style="margin-right:5px">Remove Both</label>
-            <input type="checkbox" {{($ib_flight_checked == 1 && $ob_flight_checked ==1)?"checked":""}} id="remove_both" name="remove_both" class="ms-2">
+    <div class="col-lg-2 col-sm-6 ps-0">
+        <div class="d-flex mt-7">
+            <label class="fw-semibold table-heading-conf mb-0" for="remove_both">Remove Both</label>
+            <input type="checkbox" {{($ib_flight_checked == 1 && $ob_flight_checked ==1)?"checked":""}} id="remove_both" name="remove_both" class="ms-1">
         </div>
     </div>
 </div>
 
 <div class="row mb-2">
 
-    <div class="col-9">
+    <div class="col-10">
         <label style="display:block;" class="fw-semibold table-heading-conf mb-0">Reason for removal (optional)</label>
         <textarea class="input rounded border border-dark fs-8 border-opacity-50" name="removal_reason" id="removal_reason_main" placeholder="Reason for Removal" rows="1" style="width: 96.5%"></textarea>
     </div>

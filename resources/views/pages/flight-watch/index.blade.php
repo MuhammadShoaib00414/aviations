@@ -89,7 +89,7 @@
     <!--  Remove Flight Modal Begin -->
     <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-lg w-lg-600px  " role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -102,7 +102,7 @@
                     </button>
                 </div>
                 <form action="javascript:void(0)" id="remove_flight_form_main" method="POST">
-                    <div class="modal-body py-4" id="removeFlightModalMainBody">
+                    <div class="modal-body py-4 px-3" id="removeFlightModalMainBody">
 
                     </div>
                     <div class="modal-footer py-1">
