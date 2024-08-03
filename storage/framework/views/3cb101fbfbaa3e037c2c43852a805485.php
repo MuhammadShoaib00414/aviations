@@ -1,7 +1,7 @@
 <div class="tab-pane" id="flightMessagesTab">
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
                 role="tab" aria-selected="false" href="#autoCreatedTabMain" data-bs-toggle="tab"
                 tabindex="-1">
                 Auto Create
@@ -10,7 +10,7 @@
         </li>
 
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
                 role="tab" aria-selected="true" href="#manualCreatedTabMain" data-bs-toggle="tab"
                 tabindex="-1"> Manually Create
                 <span class="underline"></span>
@@ -36,10 +36,10 @@
                                 <textarea class="form-control input rounded" rows="10" placeholder="BA1234" required="required" name="message" id="message_main"></textarea>
                             </div>
                         </div>
-                        
+
                         <div class="form-group">
                             <div class="col-sm-12" style="text-align: right;">
-                                <button type="submit" class="btn btn-sm btn-primary" id="auto_create_entry_main">
+                                <button type="submit" class="submitButton" id="auto_create_entry_main">
                                     <span class="indicator-label">Submit</span>
                                     <span class="indicator-progress">Please wait...
                                     <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -109,10 +109,10 @@
                     <div class="row addFlightNumberFields" style="display: none;">
                         <div class="col-md-4 mb-2">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="flight_number_main">New Flight No.</label>
-                            
+
                             <input type="text" name="flight_number_main" id="flight_number_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="">
                         </div>
-                        
+
                         <div class="col-md-4 mb-2">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="departure_airport_id_main">Dep Airport</label>
 
@@ -147,14 +147,14 @@
 
                             <div class="text-danger" id="error_flight_datetime_main"></div>
                         </div>
-                        
+
                         <div class="col-md-4">
                             <label class="w-175px fw-semibold table-heading-conf mb-0" for="std_main">STD<span class="text-danger">*</span></label>
 
                             
                             <div class="input-group">
                                 <div class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                
+
                                 <input  type="hidden" name="std_main" id="std_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input required" value="">
 
                                 <div class="text-danger" id="error_std_main"></div>
@@ -168,7 +168,7 @@
 
                             <div class="input-group">
                                 <div class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true"></div>
-                                
+
                                 <input  type="hidden" name="sta_main" id="sta_main" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input required" value="">
 
                                 <div class="text-danger" id="error_sta_main"></div>
@@ -211,7 +211,7 @@
 
 
                     <div class="col-md-12"  style="text-align: right;">
-                        <button type="submit" class="btn btn-sm btn-primary manualCreatedMainSubmitBtn">
+                        <button type="submit" class="submitButton manualCreatedMainSubmitBtn">
                             <span class="indicator-label ">Submit</span>
                             <span class="indicator-progress">Please wait...
                             <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -225,6 +225,7 @@
                 </div>
             </form>
         </div>
-        
+
     </div>
-</div><?php /**PATH D:\laragon\www\ams_fr\resources\views\partials\modals\add_flight_form_popup.blade.php ENDPATH**/ ?>
+</div>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\partials\modals\add_flight_form_popup.blade.php ENDPATH**/ ?>

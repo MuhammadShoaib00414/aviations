@@ -1,6 +1,6 @@
 <input type="hidden" value="{{$flight->id}}" id="c_flight_id" name="flight_id">
 <input type="hidden" id="c_updated_by_id" name="updated_by_id" value="{{$user_id}}">
-@php 
+@php
     $ib_flight_checked = "";
     $ob_flight_checked = "";
 @endphp
@@ -19,7 +19,7 @@
 
     <div class="col">
         <label class=" fw-semibold table-heading-conf mb-0" for="c_flight_datetime_main">Date<span class="text-danger" >*</span></label>
-        @php 
+        @php
             $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
         @endphp
         <input autocomplete="off" disabled class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="{{$flight_datetime}}" name="datetime_main" id="c_flight_datetime_main" type="text" />
@@ -28,11 +28,11 @@
     </div>
 --}}
 
-    <div class="col-md-5">
+    <div class="col-lg-5 col-sm-6">
         <label class="fw-semibold table-heading-conf mb-0" for="c_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
-            <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="c_inbound_flight_id_main" name="inbound_flight_id">
+            <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="c_inbound_flight_id_main" name="inbound_flight_id">
                 <option value="">Select</option>
                 @foreach ($inbound_flights as $inbound_flight)
                     @php
@@ -41,7 +41,7 @@
                         $selected = "";
                         $date = "";
                         $timings_arr = '';
-                        // if(!empty($inbound_flight->flightNumber)){ 
+                        // if(!empty($inbound_flight->flightNumber)){
                             if(!empty($inbound_pairing_flight) && ($inbound_pairing_flight == $inbound_flight->id)){
                                 $selected = "selected";
                                 $ib_flight_checked = 1;
@@ -66,16 +66,16 @@
                     <option {{$selected}} value="{{ $inbound_flight->id }}">{{ $flight_info . ' ' . $airport_detail }} - {{$date}} - {{$timings_arr}}</option>
                 @endforeach
             </select>
-            <input type="checkbox" {{($ib_flight_checked == 1)?"checked":""}} id="ib_flight_checked_main" style="margin-left: 3px;" name="ib_flight_checked" value="1">
+            <input type="checkbox" {{($ib_flight_checked == 1)?"checked":""}} id="ib_flight_checked_main" class="ms-2" name="ib_flight_checked" value="1">
         </div>
         <div class="text-danger" id="error_c_inbound_flight_id"></div>
     </div>
 
-    <div class="col-md-5">
+    <div class="col-lg-5 col-sm-6">
         <label class=" fw-semibold table-heading-conf mb-0" for="c_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
         <div class="d-flex">
-            <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="c_outbound_flight_id" name="outbound_flight_id">
+            <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="c_outbound_flight_id" name="outbound_flight_id">
                 <option value="">Select</option>
                 @foreach ($outbound_flights as $outbound_flight)
                     @php
@@ -83,7 +83,7 @@
                         $flight_info = "";
                         $selected = "";
                         $date = "";
-                        // if(!empty($outbound_flight->flightNumber)){ 
+                        // if(!empty($outbound_flight->flightNumber)){
                             if(!empty($outbound_pairing_flight) && ($outbound_pairing_flight == $outbound_flight->id)){
                                 $selected = "selected";
                                 $ob_flight_checked = 1;
@@ -109,12 +109,12 @@
                     <option {{$selected}} value="{{ $outbound_flight->id }}">{{ $flight_info . ' ' . $airport_detail }} - {{$date}} - {!!$timings_dep!!}</option>
                 @endforeach
             </select>
-            <input type="checkbox" {{($ob_flight_checked == 1)?"checked":""}} id="ob_flight_checked_main" style="margin-left: 3px;" name="ob_flight_checked" value="1">
+            <input type="checkbox" {{($ob_flight_checked == 1)?"checked":""}} id="ob_flight_checked_main" class="ms-2" name="ob_flight_checked" value="1">
         </div>
         <div class="text-danger" id="error_c_outbound_flight_id"></div>
     </div>
-    
-    <div class="col-md-2">
+
+    <div class="col-lg-2 col-sm-6">
         <div class="d-flex mt-7">
             <label class="fw-semibold table-heading-conf mb-0" for="cancel_both" style="margin-right:5px">Cancel Both</label>
             <input type="checkbox" {{($ib_flight_checked == 1 && $ob_flight_checked ==1)?"checked":""}} id="cancel_both" name="cancel_both">
@@ -126,20 +126,20 @@
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Reason for cancellation<span class="text-danger">*</span></label>
-        <textarea style="min-width: 242px;width: auto;"  class="input rounded h-25px  border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required></textarea>
+        <textarea style="min-width: 232px;width: auto;"  class="input rounded border border-dark fs-8 border-opacity-50" name="cancellation_reason" id="cancellation_reason_main" placeholder="Reason for Cancellation"  required rows="1"></textarea>
     </div>
 
     <div class="col-md-5">
         <label class="fw-semibold table-heading-conf mb-0">Cancellation received at<span class="text-danger">*</span></label>
-        <input style="min-width: 242px;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
+        <input style="min-width: 232px;width: auto;" type="text" name="cancellation_received_at_main" id="cancellation_received_at_main"
             class="input rounded  border border-dark  h-25pxfs-8 border-opacity-50 cancellation_received_at" value="" autocomplete="off" required>
     </div>
 
 
-    <div class="col-md-2">
-        <div class="d-flex mt-7">
-            <label class="fw-semibold table-heading-conf mb-0" for="sod_completed_main" style="margin-right:5px">SOD Completed</label>
-            <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1">
+    <div class="col-md-2 ps-0">
+        <div class="d-flex mt-7 w-125px ms-n3">
+            <label class="fw-semibold table-heading-conf mb-0 " for="sod_completed_main" >SOD Completed</label>
+            <input type="checkbox" id="sod_completed_main" name="sod_completed" value="1" style="margin-left: 0.35rem">
         </div>
     </div>
 </div>

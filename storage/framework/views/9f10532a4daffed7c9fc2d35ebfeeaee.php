@@ -627,6 +627,7 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_f']); ?>" id="cfg_capacity_a">
                             </td>
+                            
                             <?php if($flight_details['flight']['capacity_j'] == null): ?>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_c']); ?>" id="cfg_capacity_c">
@@ -636,6 +637,7 @@
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_j']); ?>" id="cfg_capacity_j">
                                 </td>
                             <?php endif; ?>
+
                             <?php if($flight_details['flight']['capacity_s'] == null): ?>
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_w']); ?>" id="cfg_capacity_w">
@@ -650,15 +652,15 @@
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_y']); ?>" id="cfg_capacity_y">
                                 </td>
                             <?php else: ?>
-                            <?php if($flight_details['flight']['capacity_m'] == null): ?>
-                            <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_y']); ?>" id="cfg_capacity_y">
-                            </td>
-                            <?php else: ?>
-                            <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_m']); ?>" id="cfg_capacity_m">
-                            </td>
-                            <?php endif; ?>
+                                <?php if($flight_details['flight']['capacity_m'] == null): ?>
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_y']); ?>" id="cfg_capacity_y">
+                                </td>
+                                <?php else: ?>
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['capacity_m']); ?>" id="cfg_capacity_m">
+                                </td>
+                                <?php endif; ?>
                             <?php endif; ?>
                         </tr>
                     </tbody>

@@ -1,3 +1,42 @@
+<?php
+$time_label = '';
+$date_time = '';
+$time_label_color = 'lightBlueBtn';
+
+if (in_array($flight_details['departure_airport_id'], $h_airports)) {
+    $std = (isset($flight_details['flight']['std']['day_time']) and !empty($flight_details['flight']['std']['day_time']) and $flight_details['flight']['std']['day_time'] != '--') ? $flight_details['flight']['std']['day_time'] : '';
+
+    $etd = (isset($flight_details['flight']['etd']['day_time']) and !empty($flight_details['flight']['etd']['day_time']) and $flight_details['flight']['etd']['day_time'] != '--') ? $flight_details['flight']['etd']['day_time'] : '';
+
+    $atd = (isset($flight_details['flight']['atd']['day_time']) and !empty($flight_details['flight']['atd']['day_time']) and $flight_details['flight']['atd']['day_time'] != '--') ? $flight_details['flight']['atd']['day_time'] : '';
+
+    if(isset($atd) and !empty($atd)){
+        $time_label  =   "ATD";
+        $date_time   =   $atd;
+        $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
+        $atdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['atd']['time']);
+        if ($atdC->greaterThan($stdC)) {
+            $time_label_color = 'redBtn';
+            $delayTime = $stdC->diff($atdC)->format('%H:%I');
+            $delay_color = "text-danger";
+        } elseif($atdC->lessThan($stdC)){
+            $delay_color = "text-success";
+            $time_label_color = "greenBtn";
+            $delayTime = $stdC->diff($atdC)->format('%H:%I');
+        } else {
+            $time_label_color = 'greenBtn';
+        }
+    } elseif (isset($etd) and !empty($etd) and $etd != '--') {
+        $time_label = 'ETD';
+        $date_time = $etd;
+        $time_label_color = 'yellowBtn';
+    } else {
+        $time_label = 'ETD';
+        $date_time = $std;
+    }
+} elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
+}
+?>
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row width100">
@@ -15,11 +54,14 @@
                         <a><?php echo e($flight_details['flight']['gate']); ?></a>
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
                         <a><?php echo e($flight_details['flight']['pos']); ?></a>
+
+
+
                     </div>
                 </div>
             </div>
 
-            <div class="col card-toolbar justify-content-end">
+            <div class="col card-toolbar justify-content-end mt-0">
                 <div class="d-flex">
                     <button type="button"
                         class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
@@ -27,6 +69,33 @@
                 </div>
             </div>
         </div>
+
+        <div class="row width100">
+            <div class="col-lg-12">
+                <div class="text-dark inline-flex -5fs">
+                    <div class="badge <?php echo e($time_label_color); ?>"><?php echo e($time_label); ?></div>
+                    <span style="margin-left: 10px;"> <?php echo e($date_time); ?></span>
+                    <span style="margin-left: 10px;"><?php echo e($flight_details['aircraftType']['icao']); ?></span>&nbsp;|&nbsp;<span><?php echo e($flight_details['aircraft']['name']); ?></span>
+
+                    <?php if($flight_details['flight']['capacity_j'] == null): ?>
+                        &nbsp;|&nbsp;<span>C<?php echo e($flight_details['flight']['capacity_c']); ?></span>
+                    <?php else: ?>
+                        &nbsp;|&nbsp;<span>C<?php echo e($flight_details['flight']['capacity_j']); ?></span>
+                    <?php endif; ?>
+
+                    <?php if($flight_details['airline']['flag_mvt_ldm'] == 1 ): ?>
+                        &nbsp;|&nbsp;<span>Y<?php echo e($flight_details['flight']['capacity_y']); ?></span>
+                    <?php else: ?>
+                        <?php if($flight_details['flight']['capacity_m'] == null): ?>
+                            &nbsp;|&nbsp;<span>Y<?php echo e($flight_details['flight']['capacity_y']); ?></span>
+                        <?php else: ?>
+                            &nbsp;|&nbsp;<span>Y<?php echo e($flight_details['flight']['capacity_m']); ?></span>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
                 <a class="nav-link active " data-bs-toggle="tab" href="#kt_tab_pane_0" aria-selected="true"

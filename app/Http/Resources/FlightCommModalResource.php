@@ -38,7 +38,7 @@ class FlightCommModalResource extends JsonResource
             }
         }
 
-        $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
+        // $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
         
         $baggage = is_numeric($this->baggage)?$this->baggage:0;
         $cargo = is_numeric($this->cargo)?$this->cargo:0;
@@ -55,6 +55,39 @@ class FlightCommModalResource extends JsonResource
             $aircraft_aircraft_gate .= " | {$capacityString}";
         }
 
+        //Flight Comms
+        $flight_comms_second_row = "";
+        if(!empty($this->aircraftType?->icao)) {
+            $flight_comms_second_row .= "{$this->aircraftType?->icao}";
+        }
+
+        $flight_comms_second_row .= ' | '.$this->aircraft?->name;
+
+        if(!empty($capacityString)) {
+            $flight_comms_second_row .= " | CFG {$capacityString}";
+        }
+
+        
+
+        // $booked_pax_string         = ($this->pax_a_booked ? $this->pax_a_booked . ' ' : '');
+                                    // . ($this->capacity_j ? $this->capacity_j . ' ' : '')
+                                    // . ($this->capacity_w ? $this->capacity_w . ' ' : '')
+                                    // . ($this->capacity_s ? $this->capacity_s . ' ' : '')
+                                    // . ($this->capacity_y ? $this->capacity_y . ' ' : '')
+                                    // . ($this->capacity_m ? $this->capacity_m . ' ' : '')
+                                    // . ($this->capacity_f ? $this->capacity_f . ' ' : '');
+
+        // 'pax_a_booked'      => $this->pax_a_booked ?? '-',
+        //         'pax_f_booked'      => $this->pax_f_booked ?? '-',
+        //         'pax_c_booked'      => $this->pax_c_booked ?? '-',
+        //         'pax_w_booked'      => $this->pax_w_booked ?? '-',
+        //         'pax_y_booked'      => $this->pax_y_booked ?? '-',
+        //         'pax_inf_booked'    => $this->pax_inf_booked ?? '-',
+        if (!empty($booked_pax_string)) {
+            // $flight_comms_second_row .= " | BKD {$booked_pax_string}";
+        }
+        //Flight Comms
+
         return [
             'id' => $this->id,
             'aircraft_type_id'  =>  $this->aircraft_type_id??'',
@@ -69,6 +102,7 @@ class FlightCommModalResource extends JsonResource
             'scheduled_arrival_time' => $scheduledArrivalTime->format('H:i'),
             'scheduled_arrival_date' => $scheduledArrivalTime->format('d M y'),
             'aircraft_aircraft_gate' => $aircraft_aircraft_gate,
+            'flight_comms_second_row'   =>  $flight_comms_second_row,
             'airline' => [
                 'id' => $this->airline?->id,
                 'name' => $this->airline?->name,
