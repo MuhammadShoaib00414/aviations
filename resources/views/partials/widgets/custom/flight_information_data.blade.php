@@ -953,9 +953,7 @@
                     <table class=" inline-table w-100 h-175px mt-2">
                         <thead>
                             <tr>
-                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    Actual Pax
-                                </th>
+                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Actual Pax</th>
                             </tr>
                             <tr>
                                 <th></th>
@@ -1237,6 +1235,7 @@
                                         autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
@@ -1257,6 +1256,7 @@
                                         autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
@@ -1276,6 +1276,7 @@
                                         value="{{ $total_value == 0 ? '-' : $total_value }}"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     @php
                                         $total_value = 0;
@@ -1295,6 +1296,7 @@
                                         value="{{ $total_value == 0 ? '-' : $total_value }}"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+                                
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" value="{{$actual_pax_row3_total}}"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
