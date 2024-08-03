@@ -228,8 +228,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer pt-0">
-                                <button type="button" class="submitButton" data-bs-dismiss="modal">Back</button>
+                            <div class="modal-footer pt-0 pe-0">
+                                {{-- <button type="button" class="submitButton" data-bs-dismiss="modal">Back</button> --}}
                                 <button type="submit" class="submitButton">Update</button>
                             </div>
                         </form>

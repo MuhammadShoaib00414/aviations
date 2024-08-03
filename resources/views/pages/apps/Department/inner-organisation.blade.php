@@ -4,6 +4,26 @@
     @endsection
     @include('pages.apps.inner-navbar')
     <div class="row">
+        <div class="col-sm-5 d-flex mt-4">
+            <label class="w-125px">Select Department</label>
+            <div class="input-group w-150px">
+                <select name="department_id" id="department-select" class="input rounded w-150px">
+                    <option value="">Select</option>
+                    <option value="all" @if($id === 'all') selected @endif>All</option>
+                    @foreach ($departments as $department)
+                        <option value="{{ $department->id }}"
+                            @if($department->id == $id) selected @endif>
+                            {{ $department->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>&nbsp;&nbsp;
+            <a href="#" id="positions-link">
+                <button type="button" class="submitButton mt-0">Submit</button>
+            </a>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
             <div class="border scroll-y h-lg-auto mh-650px p-3"  style="display: none;">
                 <h3>
@@ -158,24 +178,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-sm-12 d-flex mt-4">
-                <label class="w-175px">Departments</label>
-                <div class="input-group w-75">
-                    <select name="department_id" id="department-select" class="input rounded">
-                        <option value="">Select</option>
-                        <option value="all" @if($id === 'all') selected @endif>All</option>
-                        @foreach ($departments as $department)
-                            <option value="{{ $department->id }}"
-                                @if($department->id == $id) selected @endif>
-                                {{ $department->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>&nbsp;&nbsp;
-                <a href="#" id="positions-link">
-                    <button type="button" class="greenBtn">Submit</button>
-                </a>
-            </div>
+
         </div>
         <div class="col-lg-9 col-sm-12">
             <ol class="level-3-wrapper list-style-none position-relative d-grid my-0 mx-auto ps-0 w-100">

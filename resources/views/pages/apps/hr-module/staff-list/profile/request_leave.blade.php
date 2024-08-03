@@ -62,7 +62,7 @@
                             </thead>
                             <tbody>
                                 @foreach ($leaves as $leave)
-                                    @if ($leave->status == 'Pending')
+                                    {{-- @if ($leave->status == 'Pending') --}}
                                         <tr>
                                             <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
                                             </td>
@@ -89,7 +89,7 @@
 
                                             <td>{{ $leave->leave_reason }}</td>
                                         </tr>
-                                    @endif
+                                    {{-- @endif --}}
                                 @endforeach
                             </tbody>
                         </table>

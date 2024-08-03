@@ -16,7 +16,7 @@
                                 @if (\Auth::user()->type != 'employee')
                                     <th class="px-4 py-1">{{ __('Employee') }}</th>
                                 @endif
-                                <th class="px-4 py-1">{{ __('Leave Status') }}</th>
+                                {{-- <th class="px-4 py-1">{{ __('Leave Status') }}</th> --}}
                                 <th class="px-4 py-1">{{ __('Status') }}</th>
                                 <th class="px-4 py-1">{{ __('Leave Type') }}</th>
                                 <th class="px-4 py-1">{{ __('Total Days') }}</th>
@@ -33,18 +33,14 @@
                         </thead>
                         <tbody>
                             @foreach ($allLeave as $leave)
-
                                 <tr>
                                     @if (\Auth::user()->type != 'employee')
                                         <td>{{ !empty($leave->employee_id) ? $leave->employees->name : '' }}
                                         </td>
                                     @endif
-                                    <td>
-                                        @if (!empty($leave->remark))
-                                        <div class="label-warning-ActStaff text-light rounded w-75px">
-                                            Review Required</div>
-                                        @endif
-                                    </td>
+                                    {{-- <td>
+
+                                    </td> --}}
                                     <td>
                                         @if ($leave->status == 'Pending')
                                             <div class="label-warning-ActStaff text-light rounded w-75px">
@@ -55,6 +51,11 @@
                                         @elseif($leave->status == 'Cancelled')
                                             <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8">
                                                 {{ $leave->status }}</div>
+                                        @endif
+
+                                        @if (!empty($leave->remark))
+                                            <div class="editBtn rounded-start" style="position: relative;top:10px;">
+                                                Review Required</div>
                                         @endif
                                     </td>
                                     <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
@@ -74,14 +75,12 @@
                                     <td>{{ $leave->leave_reason }}</td>
                                     <td>
                                         @php
-                                        $usersname = DB::table('users')
-                                            ->where('id', $leave->leave_approved_by)
-                                            ->first();
-
-// print_r($usersname );exit;
-
-                                    @endphp
-                                        -{{$leave->status}} ({{$usersname?->name}},{{$leave->updated_at}})  </td>
+                                            $usersname = DB::table('users')
+                                                ->where('id', $leave->leave_approved_by)
+                                                ->first();
+                                        @endphp
+                                        -{{ $leave->status }} ({{ $usersname?->name }},{{ $leave->updated_at }})
+                                    </td>
                                     <td>{{ $leave->remark }}</td>
                                     <td>{{ \Auth::user()->dateFormat($leave->updated_at) }}</td>
 
@@ -118,9 +117,11 @@
                                                 {{-- @endif --}}
                                                 <!-- Delete button in the leave list -->
                                                 @if ($leave->status != 'Approved')
-                                                <button type="button" class="action-btn bg-danger ms-2 align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $leave->id }}" data-bs-original-title="Delete" aria-label="Delete">Delete</button>
-
-
+                                                    <button type="button"
+                                                        class="action-btn bg-danger ms-2 align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
+                                                        data-form-id="{{ $leave->id }}" data-bs-original-title="Delete"
+                                                        aria-label="Delete">Cancelled</button>
                                                 @endif
                                             @endcan
                                         </span>
@@ -205,8 +206,8 @@
 
                                                         <div class="col-md-12">
                                                             <div class="form-group">
-                                                                {{ Form::label('remark', __('Remarks'), ['class' => 'col-form-label']) }}
-                                                                <textarea name="remark" class="form-control" id="remark" cols="30" rows="10"></textarea>
+                                                                {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
+                                                                <textarea name="leave_reason" class="form-control" id="leave_reason" cols="30" rows="10"></textarea>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -223,12 +224,14 @@
                                 </div>
                             @endforeach
                             <!-- Delete Confirmation Modal -->
-                            <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                            <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog"
+                                aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                 <div class="modal-dialog" role="document">
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Deletion</h5>
-                                            <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                                            <button type="button" class="close" data-bs-dismiss="modal"
+                                                aria-label="Close">
                                                 <span aria-hidden="true">&times;</span>
                                             </button>
                                         </div>
@@ -236,8 +239,10 @@
                                             Are you sure you want to delete this leave request?
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                                            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+                                            <button type="button" class="btn btn-secondary"
+                                                data-bs-dismiss="modal">Cancel</button>
+                                            <button type="button" class="btn btn-danger"
+                                                id="confirmDeleteBtn">Delete</button>
                                         </div>
                                     </div>
                                 </div>
@@ -283,8 +288,9 @@
                         .leave.end_date);
                     $('#editPositionModal').find('input[name="total_days"]').val(response
                         .leave.total_leave_days);
-                    $('#editPositionModal').find('textarea[name="remark"]').val(response
-                        .leave.remark);
+                    $('#editPositionModal').find('textarea[name="leave_reason"]').val(
+                        response
+                        .leave.leave_reason);
 
                     // Check if leave attachment is available
                     if (response.leave.leave_attachment) {
@@ -304,7 +310,7 @@
             });
         });
 
-        // Delete button click event
+
         var leaveIdToDelete;
 
         // Delete button click event
@@ -323,12 +329,20 @@
                 },
                 success: function(response) {
                     $('#confirmDeleteModal').modal('hide');
-                    alert('Leave request deleted successfully');
-                    location.reload();
+                    if (response.success) {
+                        alert(response.success);
+                        location.reload();
+                    } else if (response.error) {
+                        alert(response.error);
+                    }
                 },
                 error: function(xhr, status, error) {
                     $('#confirmDeleteModal').modal('hide');
-                    alert('Failed to delete leave request');
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        alert(xhr.responseJSON.error);
+                    } else {
+                        alert('Failed to delete leave request');
+                    }
                 }
             });
         });
@@ -342,7 +356,8 @@
             formData.append('start_date', $('#editPositionModal').find('input[name="start_date"]')
                 .val());
             formData.append('end_date', $('#editPositionModal').find('input[name="end_date"]').val());
-            formData.append('remark', $('#editPositionModal').find('textarea[name="remark"]').val());
+            formData.append('leave_reason', $('#editPositionModal').find(
+                'textarea[name="leave_reason"]').val());
 
             var fileInput = $('#editPositionModal').find('input[name="profile"]')[0];
             if (fileInput.files.length > 0) {

@@ -116,7 +116,6 @@
                     </div>
                 </div>
             </div> --}}
-            <br>
 
             <div class="col ms-0 searchCol">
                 <div class="d-flex align-items-center position-relative my-1">
@@ -128,8 +127,6 @@
                         placeholder="Search">
                 </div>
             </div>
-            <br>
-
             <div class="data-table table-responsive  ">
 
                     <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
