@@ -91,13 +91,13 @@
                         Declined
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
+                {{-- <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
                         role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Cancelled
                     </a>
-                </li>
+                </li> --}}
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
                         role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
@@ -311,7 +311,8 @@
                                         </table>
                                         <div id="change-reason-container" style="display: none;">
                                             <label for="remark">{{ __('New Leave Reason') }}</label>
-                                            <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
+                                            <input type="hidden" name="changeStatus" id="changeStatus"
+                                                value="changeStatus">
                                             <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
                                             <button type="button" class="submitButton h-25px"
                                                 id="save-change-btn">Save</button>
@@ -322,7 +323,8 @@
                             <div class="modal-footer">
                                 <button type="button" class="label-warning-PlnStaff  text-light rounded w-75px"
                                     id="approve-btn">Approve</button>
-                                <button type="button" class="bg-danger text-light rounded w-75px" id="reject-btn">Reject</button>
+                                <button type="button" class="bg-danger text-light rounded w-75px"
+                                    id="reject-btn">Reject</button>
                                 <button type="button" class="bg-dark bg-opacity-50 text-light rounded"
                                     id="change-btn">Change</button>
                             </div>
@@ -980,47 +982,124 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if ($allApprovedLeave->isEmpty())
+                            <tr>
+                                <td colspan="12" class="text-center">No records found</td>
+                            </tr>
+                        @else
+                            @php
+                                $i = 1;
+                            @endphp
+                            @foreach ($allApprovedLeave as $leave)
+                                @if ($leave->status == 'Approved')
+                                    <tr>
+                                        <td>{{ $i++ }}</td>
+                                        <td></td>
+                                        <td>
+                                            @if ($leave->status == 'Approved')
+                                                <div class="label-warning-PlnStaff  text-light rounded w-75px">
+                                                    {{ $leave->status }}</div>
+                                            @elseif($leave->status == 'Cancelled')
+                                                <div class="bg-danger text-light rounded w-75px">{{ $leave->status }}
+                                                </div>
+                                            @else
+                                                <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                    {{ $leave->status }}</div>
+                                            @endif
 
-                        <tr>
-                            <td>1</td>
-                            <td></td>
-                            <td>
-                                <div class="bg-danger text-light rounded w-75px">Declined</div>
-                            </td>
-                            <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                    data-bs-target="#declinedLeavesDetails">Unpaid
-                                    Leave</a></td>
-                            <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                            <td>10</td>
-                            <td nowrap="nowrap">Joerg Ruediger</td>
-                            <td>HAM</td>
-                            <td></td>
-                            <td nowrap="nowrap">Wedding</td>
-                            <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                            <td>29 Jan 24 07:32</td>
-                            <td></td>
+                                        </td>
+                                        <td nowrap="nowrap"> <a data-bs-toggle="modal"
+                                                data-bs-target="#pendingLeavesDetails">{{ $leave->leaveType?->title }}</a>
+                                        </td>
 
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td></td>
-                            <td>
-                                <div class="bg-danger text-light rounded w-75px">Declined</div>
-                            </td>
-                            <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                    data-bs-target="#declinedLeavesDetails">Annual
-                                    Leave</a></td>
-                            <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                            <td>8</td>
-                            <td nowrap="nowrap">Veronica Kusova</td>
-                            <td>MUC</td>
-                            <td></td>
-                            <td nowrap="nowrap"></td>
-                            <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                            <td>09 Feb 24 11:24</td>
-                            <td></td>
+                                        <td nowrap="nowrap">
+                                            {{ \Carbon\Carbon::parse($leave?->start_date)->format('d-M-y') }} -
+                                            {{ \Carbon\Carbon::parse($leave?->end_date)->format('d-M-y') }}
+                                        </td>
 
-                        </tr>
+                                        <td>{{ $leave?->total_leave_days }} </td>
+                                        <td>{{ $leave->employees?->name }}</td>
+                                        <td>
+                                            @php
+                                                $airport_name = DB::table('airports')
+                                                    ->where('id', $leave->employees->user->airport_id)
+                                                    ->first();
+
+                                                if ($airport_name) {
+                                                    echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
+                                                } else {
+                                                    echo 'N/A';
+                                                }
+
+                                            @endphp
+                                        </td>
+                                        <td>
+                                            <a href="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
+                                                download="{{ $leave?->leave_attachment }}">
+                                                <i class="fa fa-download">
+                                                    <img src="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
+                                                        alt="">
+                                                </i>
+                                            </a>
+                                        </td>
+
+                                        <td nowrap="nowrap">
+                                            {{ $leave->remark }}
+                                        </td>
+                                        <td nowrap="nowrap">
+
+                                        </td>
+                                        <td nowrap="nowrap">
+                                            {{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}
+                                        </td>
+
+                                        <td class="Action" style="display: none">
+
+                                            @if ($leave->created_by != \Auth::user()->id)
+                                                <div class="btn-group btn-group-sx" role="group"
+                                                    aria-label="Basic example">
+
+                                                    <button type="button"
+                                                        class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
+                                                        data-id="{{ $leave->leave_id }}">Manage</button>
+
+                                                </div>
+                                            @endif
+                                            <span>
+                                                @can('Edit Leave')
+                                                    <div class="btn-group btn-group-sx" role="group"
+                                                        aria-label="Basic example">
+                                                        <button type="button" class="editBtn rounded-start"
+                                                            data-bs-toggle="modal" data-bs-target="#editPositionModal"
+                                                            data-id="{{ $leave->id }}">Edit</button>
+
+                                                    </div>
+                                                @endcan
+
+                                                @can('Delete Leave')
+                                                    @if (\Auth::user()->type != 'employee')
+                                                        <div class="action-btn bg-danger ms-2">
+                                                            {!! Form::open([
+                                                                'method' => 'DELETE',
+                                                                'url' => ['hr.leave.destroy', $leave->id],
+                                                                'id' => 'delete-form-' . $leave->id,
+                                                            ]) !!}
+                                                            <button type="button"
+                                                                class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#confirmDeleteModal" data-form-id="17"
+                                                                data-bs-original-title="Delete"
+                                                                aria-label="Delete">Delete</button>
+                                                            </form>
+                                                        </div>
+                                                    @endif
+                                                @endcan
+
+                                    </tr>
+                                @endif
+                            @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -1568,33 +1647,35 @@
         });
 
         $('#approve-btn').on('click', function() {
-        submitForm('Approved');
-    });
+            submitForm('Approved');
+        });
 
-    $('#reject-btn').on('click', function() {
-        submitForm('Reject');
-    });
+        $('#reject-btn').on('click', function() {
+            submitForm('Reject');
+        });
 
-    $('#change-btn').on('click', function() {
-        $('#leave-details').toggle();
-        $('#change-reason-container').toggle();
-    });
+        $('#change-btn').on('click', function() {
+            $('#leave-details').toggle();
+            $('#change-reason-container').toggle();
+        });
 
-    $('#save-change-btn').on('click', function() {
-        var newLeaveReason = $('#remark').val();
-        $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
-        $('input[name="remark"]').val(newLeaveReason); // Set the new leave reason in the hidden input
-        $('#leave-action-form').submit();
-    });
+        $('#save-change-btn').on('click', function() {
+            var newLeaveReason = $('#remark').val();
+            $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
+            $('input[name="remark"]').val(
+            newLeaveReason); // Set the new leave reason in the hidden input
+            $('#leave-action-form').submit();
+        });
 
-    function submitForm(status) {
-        $('<input>').attr({
-            type: 'hidden',
-            name: 'status',
-            value: status
-        }).appendTo('#leave-action-form');
-        $('#leave-action-form').submit();
-    }
+        function submitForm(status) {
+            $('<input>').attr({
+                type: 'hidden',
+                name: 'status',
+                value: status
+            }).appendTo('#leave-action-form');
+            $('#leave-action-form').submit();
+        }
+
         function submitForm(status) {
             var leaveId = $('#leave-id').val();
             var formData = {

@@ -184,8 +184,8 @@ class LeaveController extends Controller
                 $leave->start_date       = $request->start_date;
                 $leave->end_date         = $request->end_date;
                 $leave->total_leave_days = $total_leave_days;
-                $leave->leave_reason     = ''; //$request->leave_reason;
-                $leave->remark           = $request->remark;
+                $leave->leave_reason     = $request->leave_reason;
+                // $leave->remark           = $request->remark;
                 $leave->status           = 'Pending';
                 $leave->created_by       = \Auth::id();
 
@@ -410,8 +410,8 @@ class LeaveController extends Controller
                     $leave->start_date       = $request->start_date;
                     $leave->end_date         = $request->end_date;
                     $leave->total_leave_days = $total_leave_days;
-                    // $leave->leave_reason     = $request->leave_reason;
-                    $leave->remark           = $request->remark;
+                    $leave->leave_reason     = $request->leave_reason;
+                    // $leave->remark           = $request->remark;
                     // $leave->status           = $request->status;
                     if ($request->hasFile('profile')) {
                         $file = $request->file('profile');
@@ -444,6 +444,7 @@ class LeaveController extends Controller
             if ($leave->created_by == \Auth::user()->id) {
                 $leave->status = 'Cancelled';
                 $leave->save();
+                $leave->delete();  // Soft delete or if using a soft delete, you can just set the status
 
                 return response()->json(['success' => __('Leave status successfully updated to Cancelled.')]);
             } else {
@@ -453,6 +454,7 @@ class LeaveController extends Controller
             return response()->json(['error' => __('Permission denied.')], 403);
         }
     }
+
 
 
 
@@ -536,13 +538,17 @@ class LeaveController extends Controller
 
     public function changeAction(Request $request)
     {
-
+// dd($request->all());
 
         $leave = LocalLeave::find($request->leave_id);
         if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
-            $leave->leave_reason = $request->new_leave_reason;
+            $leave->remark = $request->remark;
+            $leave->status = 'Pending';
             $leave->save();
-            return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
+            // return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
+            return redirect()->back()->with('success', __('Leave status successfully updated.'));
+
+            // return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
         } else {
             // Update the current approval status
             $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
@@ -568,8 +574,10 @@ class LeaveController extends Controller
                 $nextApproval->level = 2;
                 $nextApproval->save();
             }
+            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
             // return redirect()->route('leave.index')->with('success', __('Leave status successfully updated.'));
-            return response()->json(['success' => true, 'message' => 'Leave successfully updated.']);
+            // return response()->json(['success' => true, 'message' => 'Leave successfully updated.']);
         }
     }
 
@@ -669,10 +677,18 @@ class LeaveController extends Controller
         $allLeave = $allLeaveQuery->get();
 
         // void leave
-        $voidLeave = LocalLeave::where('created_by', Auth::id())
-            ->whereNotNull('deleted_at')
-            ->withTrashed()
-            ->get();
+        // $voidLeave = LocalLeave::where('created_by', Auth::id())
+        //     ->whereNotNull('deleted_at')
+        //     ->withTrashed()
+        //     ->get();
+        $allLeaveQuerydata = LocalLeave::query()
+            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+            ->whereNotNull('hrm_leaves.deleted_at')
+            ->withTrashed();
+        $voidLeave = $allLeaveQuerydata->get();
+
 
         $allLeaveQueryInline = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
             ->where('leave_approvals.status', 'Pending')
@@ -680,8 +696,18 @@ class LeaveController extends Controller
             ->where('leave_approvals.final_approver', $user->id);
         $allLeaveInline = $allLeaveQueryInline->get();
 
+        // $declinedLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+        //     ->where('leave_approvals.status', 'Reject')
+        //     ->where('leave_approvals.level', 1)
+        //     ->where('leave_approvals.final_approver', $user->id);
 
-        // get approved
+            $declinedLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->where('leave_approvals.status', 'Pending')
+            ->where('leave_approvals.level', 1)
+            ->where('leave_approvals.final_approver', $user->id);
+
+        $declinedLeave = $allLeaveQueryInline->get();
+
 
         $allApprovedLeaveQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
@@ -716,6 +742,6 @@ class LeaveController extends Controller
         $airportFilter = 0;
         $userId = $user->id;
 
-        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave'));
+        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave','declinedLeave'));
     }
 }
