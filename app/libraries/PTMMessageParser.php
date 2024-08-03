@@ -23,8 +23,6 @@ class PTMMessageParser
                 $data['message_type'] = $line;
             } elseif (preg_match('/^(\w+\/\d{2}\w{3}) (\w+)( PART\d+)?$/', $line)) {
                 $data['flight_details'] = array_merge($data['flight_details'], $this->parseFlightDetails($line));
-            }elseif (Str::startsWith($line,'-')) {
-                $data['flight_details'] = array_merge($data['flight_details'], $this->parseFlightArrivalDetails($line));
             }
         }
 
@@ -37,21 +35,16 @@ class PTMMessageParser
         $date           = Carbon::createFromFormat('dMY', $date_string)->format('Y-m-d');
         $day            = Carbon::createFromFormat('dMY', $date_string)->format('d');
 
+        $destination = substr($parts[1], 0, 3);
+        $final_destination = substr($parts[1], 3, 3);
+
         return [
-            'flight_number' => $flightNumber,
-            'flight_info'   => $parts[0],
-            'flight_date'   => $date,
-            'flight_day'    => $day,
-            'destination'   => $parts[1]
-        ];
-    }
-    private function parseFlightArrivalDetails($line) {
-        $line = ltrim($line, '-');
-        $finalDestination = substr($line, 0, 3);
-        $aircraftConfig = substr($line, 3);
-        return [
-            'final_destination' => trim($finalDestination),
-            //'aircraft_config' => trim($aircraftConfig)
+            'flight_number'         => $flightNumber,
+            'flight_info'           => $parts[0],
+            'flight_date'           => $date,
+            'flight_day'            => $day,
+            'destination'           => $destination,
+            'final_destination'     => $final_destination
         ];
     }
 
