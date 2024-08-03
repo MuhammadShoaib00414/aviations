@@ -40,7 +40,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     $eta = (isset($flight_details['flight']['eta']['day_time']) and !empty($flight_details['flight']['eta']['day_time']) and $flight_details['flight']['eta']['day_time'] != '--') ? $flight_details['flight']['eta']['day_time'] : '';
 
     $ata = (isset($flight_details['flight']['ata']['day_time']) and !empty($flight_details['flight']['ata']['day_time']) and $flight_details['flight']['ata']['day_time'] != '--') ? $flight_details['flight']['ata']['day_time'] : '';
-    
+
     if(isset($ata) && !empty($ata)){
         $time_label  =   "ATA";
         $date_time   =   $ata;
@@ -49,7 +49,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $delay = $staC->diff($ataC)->format('%H:%I');
         if ($ataC->greaterThan($staC)) {
             $delay = 'LIB - ' . $delay;
-        
+
             $time_label_color = 'redBtn';
             $delay_color = "text-danger";
         } else {
@@ -79,7 +79,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             } else {
                 $delay = '';
             }
-        } 
+        }
     } else {
         $time_label = 'ETA';
         $date_time = $sta;
@@ -124,7 +124,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
-                    <span style="margin-left: 10px;">{{ $flight_details['flight_comms_second_row'] }}</span>
+                    <span style="margin-left: 10px;color:#11769e !important">{{ $flight_details['flight_comms_second_row'] }}</span>
 
                     {{--&nbsp;|&nbsp;<span>{{$flight_details['aircraft']['name']}}</span>
 

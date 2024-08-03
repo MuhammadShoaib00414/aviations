@@ -18,6 +18,8 @@
             font-size:1rem!important;
             color: #11769e !important;
             font-weight:700;
+            position: absolute;
+            bottom: 64px;
         }
         .flightCommsLowerTab {
             border-radius: 8px;
@@ -438,7 +440,7 @@
             font-size: 1rem
         }
         .rightPanelAirlineNo {
-            color: #032E66;
+            color: #e82a2a;
         }
         .typemsg {
             border: 1px solid #c0dbfe !important;
