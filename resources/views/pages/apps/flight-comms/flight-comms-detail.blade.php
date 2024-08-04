@@ -103,18 +103,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <a>{{ $flight_details['flight']['gate'] }}</a>
                         <a class="rightPanelAirlineNo fw-bolder fs-4 mt-3 ps-4">POS:</a>
                         <a>{{ $flight_details['flight']['pos'] }}</a>
-
-
-
                     </div> --}}
                 </div>
             </div>
 
             <div class="col card-toolbar justify-content-end mt-0">
                 <div class="d-flex">
-                    <button type="button"
-                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                        FLIGHT</button>
+                    @if(!empty($inbound_pairing_flight))
+
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
+                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
+                    @elseif(!empty($outbound_pairing_flight))
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
+                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
+                    @endif
                 </div>
             </div>
         </div>

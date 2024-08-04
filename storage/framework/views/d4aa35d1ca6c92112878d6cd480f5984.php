@@ -94,7 +94,7 @@
                                     <label class=" fw-semibold table-heading-conf mb-0" for="p_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="p_outbound_flight_id" name="outbound_flight_id">
+                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="p_outbound_flight_id" name="outbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $outbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $outbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
@@ -222,7 +222,7 @@
                                     <label class=" fw-semibold table-heading-conf mb-0" for="up_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="up_outbound_flight_id" name="outbound_flight_id">
+                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="up_outbound_flight_id" name="outbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $outbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $outbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
