@@ -678,11 +678,13 @@
                             </tr>
                             <tr class="fs-8 fw-normal text-center">
                                 <td class="border-0"></td>
+                                
                                 <?php if($flight_details['flight']['capacity_f'] != null  ): ?>
                                 <td class="border-0">F</td>
                                 <?php else: ?>
                                 <td class="border-0"></td>
                                 <?php endif; ?>
+
                                 <?php if($flight_details['flight']['capacity_j'] != null): ?>
                                 <td class="border-0">J</td>
                                 <?php elseif($flight_details['flight']['capacity_c'] != null): ?>
@@ -690,6 +692,7 @@
                                 <?php else: ?>
                                 <td class="border-0"></td>
                                 <?php endif; ?>
+                                
                                 <?php if($flight_details['flight']['capacity_s'] != null): ?>
                                 <td class="border-0">S</td>
                                 <?php elseif($flight_details['flight']['capacity_w'] != null): ?>
@@ -697,6 +700,7 @@
                                 <?php else: ?>
                                 <td class="border-0"></td>
                                 <?php endif; ?>
+                                
                                 <?php if($flight_details['flight']['capacity_m'] != null): ?>
                                 <td class="border-0">M</td>
                                 <?php elseif($flight_details['flight']['capacity_y'] != null): ?>
@@ -706,6 +710,7 @@
                                 <?php else: ?>
                                 <td class="border-0"></td>
                                 <?php endif; ?>
+                                
                                 <td class="border-0 fw-bold">Total</td>
                                 <td class="border-0">INF</td>
                             </tr>
@@ -719,32 +724,36 @@
                                 <td class="fs-9 text-dark text-nowrap">
                                     <?php echo e($flight_details['departure_airport']['iata_code']); ?>-<?php echo e($flight_details['arrival_airport']['iata_code']); ?>
 
-
                                 </td>
+                                
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['pax_a_booked']); ?>" id="pax_a_booked">
                                     <?php
                                         $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_a_booked']) ? $flight_details['flight']['pax_a_booked'] : 0;
                                     ?>
                                 </td>
+
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['pax_c_booked']); ?>" id="pax_c_booked">
                                     <?php
                                         $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_c_booked']) ? $flight_details['flight']['pax_c_booked'] : 0;
                                     ?>
                                 </td>
+                                
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['pax_w_booked']); ?>" id="pax_w_booked">
                                     <?php
                                         $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_w_booked']) ? $flight_details['flight']['pax_w_booked'] : 0;
                                     ?>
                                 </td>
+                                
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($flight_details['flight']['pax_y_booked']); ?>" id="pax_y_booked">
                                     <?php
                                         $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_y_booked']) ? $flight_details['flight']['pax_y_booked'] : 0;
                                     ?>
                                 </td>
+
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="<?php echo e($booked_pax_row1_total); ?>" id="">
                                 </td>
@@ -781,6 +790,7 @@
                                         <input type="text" name="text" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0" disabled value='-'>
                                     </td>
                                 <?php endif; ?>
+                                
                                 <?php if($flight_details['flight']['sector_ldm'] != '[]'): ?>
                                     <?php $__currentLoopData = $flight_details['flight']['sector_ldm']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                         <td class="border-0 text-center">
@@ -953,9 +963,7 @@
                     <table class=" inline-table w-100 h-175px mt-2">
                         <thead>
                             <tr>
-                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                                    Actual Pax
-                                </th>
+                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Actual Pax</th>
                             </tr>
                             <tr>
                                 <th></th>
@@ -1239,6 +1247,7 @@
                                         autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     <?php
                                         $total_value = 0;
@@ -1259,6 +1268,7 @@
                                         autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     <?php
                                         $total_value = 0;
@@ -1278,6 +1288,7 @@
                                         value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+
                                 <td class="border-0 text-center">
                                     <?php
                                         $total_value = 0;
@@ -1297,6 +1308,7 @@
                                         value="<?php echo e($total_value == 0 ? '-' : $total_value); ?>"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                 </td>
+                                
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off" value="<?php echo e($actual_pax_row3_total); ?>"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">

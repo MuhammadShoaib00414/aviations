@@ -15,7 +15,7 @@
                             </a>
                         </td>
                         <td style="text-align: end;">
-                            <a class="flightCommBtn popupHbtn mx-1" target="_blank" href="#" style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
+                            <a class="flightCommBtn popupHbtn mx-1" target="_blank" href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($flight_details['flight_datetime'])->format('d-M-Y').'&flight_id='.$flight_details['id'])}}" style="color:black;padding:5px;border-radius:3px;background-color: lightgrey;font-size: 0.8rem;margin-left:45px">
                                 <i class="fa-solid fa-plane-up" style="color: black"></i> Flight Comms
                             </a>
                             <a class="popupHbtn" target="_blank" href="#" style="color:#fff;padding:5px;border-radius:3px;background-color: #032E66;font-size: 0.8rem;">

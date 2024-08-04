@@ -5,7 +5,7 @@
             <div class="col-lg-3 col-sm-6 ">
                 <label class=" fw-semibold table-heading-conf mb-0" for="m_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
-                <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="m_airline_id_main" name="airline_id">
+                <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="m_airline_id_main" name="airline_id">
                     <?php if(!empty($airline)): ?>
                         <option  value="<?php echo e($airline->id); ?>" ><span class="w-30px"> <?php echo e($airline->icao); ?></span> |<span class="w-30px"> <?php echo e(empty($airline->iata) ? ' ' : $airline->iata); ?></span> | <?php echo e($airline->name); ?></option>
                     <?php endif; ?>
@@ -45,7 +45,7 @@
                 <label class=" fw-semibold table-heading-conf mb-0" for="m_merge_flight_id_main">Merge From.<span class="text-danger" >*</span></label>
 
                 <div class="d-flex">
-                    <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m_merge_flight_id_main" name="merge_flight_id">
+                    <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="m_merge_flight_id_main" name="merge_flight_id">
                         <option value="">Select</option>
                         <?php $__currentLoopData = $merging_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $merging_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                             <?php

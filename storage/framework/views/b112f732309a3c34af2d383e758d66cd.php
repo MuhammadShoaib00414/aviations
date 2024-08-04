@@ -20,6 +20,16 @@
     <link rel="stylesheet" href="<?php echo e(asset('datetimepicker/jquery.datetimepicker.css')); ?>">
 
     <style>
+        .fweight500 {
+            font-weight:500;
+        }
+        .gatePost {
+            font-size:1rem!important;
+            color: #11769e !important;
+            font-weight:700;
+            position: absolute;
+            bottom: 64px;
+        }
         .flightCommsLowerTab {
             border-radius: 8px;
             padding: 10px;
@@ -439,7 +449,7 @@
             font-size: 1rem
         }
         .rightPanelAirlineNo {
-            color: #032E66;
+            color: #e82a2a;
         }
         .typemsg {
             border: 1px solid #c0dbfe !important;
