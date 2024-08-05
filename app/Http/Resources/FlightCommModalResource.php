@@ -64,7 +64,7 @@ class FlightCommModalResource extends JsonResource
             $flight_comms_second_row .= ' | '.$this->aircraft?->name;
 
             if(!empty($capacityString)) {
-                $flight_comms_second_row .= " | CFG {$capacityString}";
+                $flight_comms_second_row .= " | <span class='cfgHeading'>CFG</span> {$capacityString}";
             }
 
             //Booked Pax Begin
@@ -229,12 +229,12 @@ class FlightCommModalResource extends JsonResource
                                         : 0;;
                     }
                     if ($booked_pax_total > 0) {
-                        $booked_pax_string .= 'INF'.$booked_pax_total.' ';
+                        $booked_pax_string .= $booked_pax_total.' INF'.' ';
                     }
                 }
 
                 if (!empty($booked_pax_string)) {
-                    $flight_comms_second_row .= " | BKD {$booked_pax_string}";
+                    $flight_comms_second_row .= " | <span class='bkdHeading'>BKD</span> {$booked_pax_string}";
                 }
             //Booked Pax Begin
 
@@ -408,12 +408,12 @@ class FlightCommModalResource extends JsonResource
                                         : 0;
                     }
                     if ($pax_actual_total > 0) {
-                        $actual_pax_string .= 'INF'.$pax_actual_total.' ';
+                        $actual_pax_string .= $pax_actual_total.' INF'.' ';
                     }
                 }
 
                 if (!empty($actual_pax_string)) {
-                    $flight_comms_second_row .= " | ACT {$actual_pax_string}";
+                    $flight_comms_second_row .= " | <span class='actHeading'>ACT</span> {$actual_pax_string}";
                 }
             //Actual Pax End
         //Flight Comms

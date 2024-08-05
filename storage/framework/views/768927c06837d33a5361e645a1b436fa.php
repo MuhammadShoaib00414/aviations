@@ -97,10 +97,10 @@
             $obo_time .
             '</span></div>';
 
-        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-85px ms-3"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
+        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-100px ms-3"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
-            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 5px;">'.$delayTime.'</span></div>';
+            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 10px;">'.$delayTime.'</span></div>';
         }
     } elseif (in_array($item['arrival_airport_id'], $h_airports)) {
         $inbound = 1;
@@ -212,11 +212,11 @@
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-60px inline-flex"><?php echo e($item->flight_info); ?></div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-80px inline-flex">| <?php echo e($item->departureAirport->iata_code ?? ''); ?>-<?php echo e($item->arrivalAirport->iata_code ?? ''); ?> </div>
-                <div class="one fs-8 text-dark ps-1 inline-flex w-100px"><?php echo e($aircraft_aircraft_gate); ?></div>
+                <div class="one fs-8 text-dark ps-1 inline-flex w-125px"><?php echo e($aircraft_aircraft_gate); ?></div>
 
-                <div class="one fs-8 text-dark ps-1 inline-flex" id="msg-count-<?php echo e($item->id); ?>" style="height:24px;width:30px">
+                <div class="one fs-8 text-dark ms-3 inline-flex" id="msg-count-<?php echo e($item->id); ?>" style="height:24px;width:30px">
                     <?php if($item->unseen_chats_count > 0): ?>
-                    <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;position: absolute;right: 5px;"><?php echo e($item->unseen_chats_count); ?></div>
+                    <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;"><?php echo e($item->unseen_chats_count); ?></div>
                     <?php endif; ?>
                 </div>
             </div>

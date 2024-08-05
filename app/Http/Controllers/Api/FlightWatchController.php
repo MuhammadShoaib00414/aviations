@@ -745,8 +745,14 @@ class FlightWatchController extends Controller
             }
         }
 
-
-        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays'));
+        $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
+        $tab = "all";
+        if (in_array($flightSchedules->departure_airport_id, $h_airports)) {
+            $tab = "departure";
+        } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
+            $tab = "arrival";
+        }
+        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays','tab'));
     }
 
     public function addNewFormPopup(Request $request)
