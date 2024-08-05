@@ -94,11 +94,11 @@ const gulpConfig = {
                             styles: [
                                 "{$config.path.node_modules}/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css",
                             ],
-                            scripts: [                                
+                            scripts: [
                                 "{$config.path.node_modules}/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js",
                                 "{$config.path.common_src}/js/vendors/plugins/tempus-dominus.init.js",
                                 "{$config.path.node_modules}/@eonasdan/tempus-dominus/dist/locales/de.js",
-                                "{$config.path.node_modules}/@eonasdan/tempus-dominus/dist/plugins/customDateFormat.js",                                
+                                "{$config.path.node_modules}/@eonasdan/tempus-dominus/dist/plugins/customDateFormat.js",
                             ],
                         },
                         flatpickr: {

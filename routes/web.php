@@ -382,7 +382,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // publicholiday
         Route::resource('public-holiday', PublicHolidayController::class);
         //leave
-        Route::resource('/leave-type', LeaveTypeController::class);
+        Route::resource('leave-type', LeaveTypeController::class);
 
 
         //department
