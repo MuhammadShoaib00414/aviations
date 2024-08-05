@@ -26,7 +26,7 @@
                                 <th class="px-4 py-1">{{ __('Document') }}</th>
                                 <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
                                 {{-- <th class="px-4 py-1">{{ __('Notes') }}</th> --}}
-                                <th class="px-4 py-1">{{ __('Remarks') }}</th>
+                                {{-- <th class="px-4 py-1">{{ __('Remarks') }}</th> --}}
                                 <th class="px-4 py-1">{{ __('Last Update') }}</th>
                                 <th class="px-4 py-1" width="200px">{{ __('Action') }}</th>
                             </tr>
@@ -86,7 +86,7 @@
                                         @endphp
                                         -{{ $leave->status }} ({{ $usersname?->name }},{{ $leave->updated_at }})
                                     </td> --}}
-                                    <td>{{ $leave->remark }}</td>
+                                    {{-- <td>{{ $leave->remark }}</td> --}}
                                     <td>{{ \Auth::user()->dateFormat($leave->updated_at) }}</td>
 
                                     <td class="Action">

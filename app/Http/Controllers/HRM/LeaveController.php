@@ -286,32 +286,32 @@ class LeaveController extends Controller
 
     // app/Http/Controllers/LeaveController.php
     public function getLeaveDetails($leaveId)
-{
-    $leave = ReviewRequired::with('user', 'leave')->where('leave_id', $leaveId)->get();
+    {
+        $leave = ReviewRequired::with('user', 'leave')->where('leave_id', $leaveId)->get();
 
-    // Assuming `LocalLeave` model has `type`, `start_date`, and `end_date` attributes
-    $leaveDetails = $leave->map(function ($review) {
-        return [
-            'no' => $review->id,
-            'pending_with' => $review->user->name,
-            'message' => $review->status_notes,
-            'notes' => '- Review Required'  . ' (' . $review->user->name . ', ' . $review->created_at->format('d M y H:i') . ')',
-            'reviewed_at' => $review->created_at->format('d M y H:i'),
-            'status' => 'review-required',
-        ];
-    });
+        // Assuming `LocalLeave` model has `type`, `start_date`, and `end_date` attributes
+        $leaveDetails = $leave->map(function ($review) {
+            return [
+                'no' => $review->id,
+                'pending_with' => $review->user->name,
+                'message' => $review->status_notes,
+                'notes' => '- Review Required'  . ' (' . $review->user->name . ', ' . $review->created_at->format('d M y H:i') . ')',
+                'reviewed_at' => $review->created_at->format('d M y H:i'),
+                'status' => 'review-required',
+            ];
+        });
 
-    $leaveInfo = LocalLeave::find($leaveId);
-    $leaveType = LeaveType::find($leaveInfo->leave_type_id)->title;
+        $leaveInfo = LocalLeave::find($leaveId);
+        $leaveType = LeaveType::find($leaveInfo->leave_type_id)->title;
 
-    return response()->json([
-        'leaveDetails' => $leaveDetails,
-        'user_name' => Auth::user()->name,
-        'leave_type' => $leaveType,
-        'start_date' => $leaveInfo->start_date,
-        'end_date' => $leaveInfo->end_date
-    ]);
-}
+        return response()->json([
+            'leaveDetails' => $leaveDetails,
+            'user_name' => Auth::user()->name,
+            'leave_type' => $leaveType,
+            'start_date' => $leaveInfo->start_date,
+            'end_date' => $leaveInfo->end_date
+        ]);
+    }
 
 
     public function show($id)
@@ -571,6 +571,7 @@ class LeaveController extends Controller
     public function changeAction(Request $request)
     {
 
+
         $leave = LocalLeave::find($request->leave_id);
 
         $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
@@ -584,7 +585,8 @@ class LeaveController extends Controller
         $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
             ->where('leave_override', \Auth::user()->id)
             ->first();
-
+            // dd($request->status);
+            // dd( $currentApproval,$final_approver,$leave_override);
         // Check the existence of each approver and set the level accordingly
         if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
             $reviewRequired = new ReviewRequired();
@@ -612,11 +614,34 @@ class LeaveController extends Controller
             $leave->save();
 
             return redirect()->back()->with('success', __('Leave status successfully updated.'));
-        } else {
-            // Update the current approval status
-            $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
-                ->where('leave_approved_by', \Auth::user()->id)
-                ->first();
+        }elseif($request->status && $request->status == 'Reject'){
+            if ($currentApproval) {
+                $currentApproval->level = 1;
+                $currentApproval->status = $request->status;
+                $currentApproval->save();
+            } elseif ($final_approver) {
+                $final_approver->level = 2;
+                $final_approver->status = $request->status;
+                $final_approver->save();
+            } elseif ($leave_override) {
+                $leave_override->level = 3;
+                $leave_override->status = $request->status;
+                $leave_override->save();
+            }
+
+            if ($request->status == 'Reject' && !$leave_override && !$final_approver) {
+                $nextApproval = new LeaveApproval();
+                $nextApproval->leave_id = $request->leave_id;
+                $nextApproval->leave_approved_by = $currentApproval->final_approver; // Get the final approver's ID
+                $nextApproval->status =  $request->status;
+                // $nextApproval->level = 2;
+                $nextApproval->save();
+            }
+            return redirect()->back()->with('success', __('Leave successfully updated.'));
+
+        }
+
+        else {
 
             if ($leave) {
                 $leave->status = $request->status;
@@ -628,13 +653,28 @@ class LeaveController extends Controller
                 $currentApproval->save();
             }
 
+            if ($currentApproval) {
+                $currentApproval->level = 1;
+                $currentApproval->status = $request->status;
+                $currentApproval->save();
+            } elseif ($final_approver) {
+                $final_approver->level = 2;
+                $final_approver->status = $request->status;
+                $final_approver->save();
+            } elseif ($leave_override) {
+                $leave_override->level = 3;
+                $leave_override->status = $request->status;
+                $leave_override->save();
+            }
+
             // Insert a new entry for the second approval if the current status is approved
-            if ($request->status == 'Approved') {
+            // Insert a new entry for the second approval only if `leave_override` is not approved
+            if ($request->status == 'Approved' && !$leave_override) {
                 $nextApproval = new LeaveApproval();
                 $nextApproval->leave_id = $request->leave_id;
                 $nextApproval->leave_approved_by = $currentApproval->final_approver; // Get the final approver's ID
                 $nextApproval->status = 'Pending';
-                $nextApproval->level = 2;
+                // $nextApproval->level = 2;
                 $nextApproval->save();
             }
             return redirect()->back()->with('success', __('Leave successfully updated.'));
@@ -779,21 +819,39 @@ class LeaveController extends Controller
             ->where('hrm_leaves.status', 'Approved');
         $allApprovedLeave = $allApprovedLeaveQuery->get();
 
+        $allLeaveOverrideQuery = LocalLeave::query()
+        ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+        ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+        ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+        ->where('hrm_leaves.status', 'Approved')
+        ->where('leave_approvals.level', 3);
+        $allLeaveOverride = $allLeaveOverrideQuery->get();
+
+        $allLeaveDeclinedQuery = LocalLeave::query()
+        ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+        ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+        ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+        ->where('hrm_leaves.status', 'Reject');
+
+        $allLeaveDeclined = $allLeaveDeclinedQuery->get();
+
         // Apply date filters if provided
         if ($from_date && $to_date) {
             $query->whereBetween('start_date', [$from_date, $to_date]);
         }
-
-        if ($user->type == 'employee') {
+        // dd($user->type);
+        if ($user->type == 'employee' || $user->type == 'company') {
             $employee = HRMEmployee::where('user_id', $user->id)->first();
+            // dd($user->id);
             if ($employee) {
                 $query->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
                     ->where('leave_approvals.leave_approved_by', $user->id)
+                    ->orwhere('leave_approvals.leave_override', $user->id)
                     ->where('leave_approvals.status', 'Pending')
-                    ->orwhere('leave_approvals.status', 'review-required');
+                    ->orwhere('leave_approvals.status', 'review-required')
+                    ->orwhere('leave_approvals.status', 'Reject');
             }
         } else {
-
             $query->where('status', 'Pending');
             $query->where('created_by', $user->id);
         }
@@ -807,6 +865,6 @@ class LeaveController extends Controller
         $airportFilter = 0;
         $userId = $user->id;
 
-        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave', 'declinedLeave'));
+        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave', 'declinedLeave','allLeaveOverride','allLeaveDeclined'));
     }
 }

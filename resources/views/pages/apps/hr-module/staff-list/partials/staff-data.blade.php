@@ -110,16 +110,13 @@
                         #EMP00{{ $employee->id }}
                     </td>
                     <td class="text-start text-nowrap">
-                        {{ $employee->email }}
+                        {{ $employee->user->email }}
                         <br>
                         <div>
                             <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
                                 class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end ">Login as
                                 user</a>
-
                         </div>
-
-
                     </td>
                     <td class="text-start text-nowrap">
                         {{ $employee->company_doj }}
