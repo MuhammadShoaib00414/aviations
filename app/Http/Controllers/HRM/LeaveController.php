@@ -283,6 +283,37 @@ class LeaveController extends Controller
         }
     }
 
+
+    // app/Http/Controllers/LeaveController.php
+    public function getLeaveDetails($leaveId)
+{
+    $leave = ReviewRequired::with('user', 'leave')->where('leave_id', $leaveId)->get();
+
+    // Assuming `LocalLeave` model has `type`, `start_date`, and `end_date` attributes
+    $leaveDetails = $leave->map(function ($review) {
+        return [
+            'no' => $review->id,
+            'pending_with' => $review->user->name,
+            'message' => $review->status_notes,
+            'notes' => '- Review Required'  . ' (' . $review->user->name . ', ' . $review->created_at->format('d M y H:i') . ')',
+            'reviewed_at' => $review->created_at->format('d M y H:i'),
+            'status' => 'review-required',
+        ];
+    });
+
+    $leaveInfo = LocalLeave::find($leaveId);
+    $leaveType = LeaveType::find($leaveInfo->leave_type_id)->title;
+
+    return response()->json([
+        'leaveDetails' => $leaveDetails,
+        'user_name' => Auth::user()->name,
+        'leave_type' => $leaveType,
+        'start_date' => $leaveInfo->start_date,
+        'end_date' => $leaveInfo->end_date
+    ]);
+}
+
+
     public function show($id)
     {
         if (\Auth::user()->can('Manage Leave')) {
