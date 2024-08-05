@@ -89,7 +89,7 @@ class FlightCommController extends Controller
                       ->whereNotNull('sta')
                       ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
                 break;
-            case "cancelled_flight":
+            case "cancelled_flights":
                 $query->where('status', 'Cancelled')
                       ->where(function ($query) use ($h_airports) {
                           $query->whereIn('departure_airport_id', $h_airports)

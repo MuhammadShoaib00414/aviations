@@ -104,9 +104,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
             <div class="col card-toolbar justify-content-end mt-0">
                 <div class="d-flex">
-                    <button type="button"
-                        class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                        FLIGHT</button>
+                    <?php if(!empty($inbound_pairing_flight)): ?>
+
+                        <a href="<?php echo e(url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')); ?>" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
+                            FLIGHT <?php echo e($inbound_pairing_flight->flight_info); ?></a>
+                    <?php elseif(!empty($outbound_pairing_flight)): ?>
+                        <a href="<?php echo e(url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')); ?>" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
+                            FLIGHT <?php echo e($outbound_pairing_flight->flight_info); ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
