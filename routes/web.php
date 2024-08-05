@@ -142,7 +142,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('export/employee', [StaffController::class, 'export'])->name('employee.export');
 
         // Route::view('/Leave-management','pages.apps.hr-module.leave-management.index');
-
+        Route::get('/hr/leave-management/details/{leaveId}', [LeaveController::class, 'getLeaveDetails'])->name('leave.details');
 
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
 

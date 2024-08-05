@@ -55,10 +55,11 @@
                                                 {{ $leave->status }}
                                             </div>
                                         @elseif($leave->status == 'review-required')
-                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                            <!-- The "Review Required" link -->
+                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}" class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
                                                 Review Required
                                             </a>
+
                                         @endif
                                     </td>
 
@@ -117,7 +118,6 @@
                                                 @endcan
                                             @endif
                                             @can('Delete Leave')
-
                                                 @if ($leave->status != 'Approved')
                                                     <button type="button"
                                                         class="action-btn bg-danger ms-2 align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
@@ -201,7 +201,8 @@
                                                         <div class="col-md-12">
                                                             <div class="form-group">
                                                                 {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                                                <input type="text" id="total_days" class="form-control total_days" readonly>
+                                                                <input type="text" id="total_days"
+                                                                    class="form-control total_days" readonly>
                                                             </div>
                                                         </div>
 
@@ -261,6 +262,46 @@
 
     </div>
 </div>
+<!-- HTML code -->
+<div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-1 px-2">
+                <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                    <!-- Modal title will be set dynamically -->
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="data-table table-responsive">
+                    <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                        <thead class="text-center">
+                            <tr>
+                                <th class="align-middle px-5">No</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
+                                {{-- <th class="align-middle px-5">Station</th>
+                                <th class="align-middle px-5">Position</th> --}}
+                                <th class="align-middle px-5">Message</th>
+                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5">Status Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaveDetailsTableBody">
+                            <!-- Leave details will be inserted here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
 
 <script>
     $(document).ready(function() {
@@ -393,7 +434,7 @@
                 if (startDate > endDate) {
                     alert(
                         "The start date cannot be later than the end date. Please choose a valid date range."
-                        );
+                    );
                     $('.total_days').val('');
                     return; // Exit the function if the date range is invalid
                 }
@@ -415,4 +456,44 @@
             calculateTotalDays();
         });
     });
+    $(document).ready(function() {
+        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var leaveId = button.data('leave-id'); // Extract info from data-* attributes
+            var modal = $(this);
+
+            $.ajax({
+                url: '/hr/leave-management/details/' + leaveId,
+                method: 'GET',
+                success: function(response) {
+                    if (response.leaveDetails) {
+                        var tbody = $('#leaveDetailsTableBody');
+                        tbody.empty(); // Clear existing rows
+
+                        response.leaveDetails.forEach(function(detail, index) {
+                            var row = '<tr>' +
+                                '<td>' + (index + 1) + '</td>' +
+                                '<td>' + detail.pending_with + '</td>' +
+                                // '<td>' + (detail.station ? detail.station : '-') + '</td>' +
+                                // '<td nowrap="nowrap">' + (detail.position ? detail.position : '-') + '</td>' +
+                                '<td>' + detail.message + '</td>' +
+                                '<td>' + detail.reviewed_at + '</td>' +
+                                '<td>' + detail.notes + '</td>' +
+                                '</tr>';
+                            tbody.append(row);
+                        });
+
+                        modal.find('.modal-title').text(response.user_name + ' | ' + response.leave_type + ' | Period: ' + response.start_date + ' - ' + response.end_date);
+                    } else {
+                        alert('Failed to load leave details.');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert('Failed to load leave details.');
+                }
+            });
+        });
+    });
+
+
 </script>
