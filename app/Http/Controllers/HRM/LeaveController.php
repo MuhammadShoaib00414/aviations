@@ -19,6 +19,7 @@ use Spatie\GoogleCalendar\Event as GoogleEvent;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Employee as HRMEmployee;
 use App\Models\LeaveApproval;
+use App\Models\ReviewRequired;
 
 class LeaveController extends Controller
 {
@@ -208,7 +209,7 @@ class LeaveController extends Controller
                         $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->first();
                         $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->first();
                         $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
-                        if ($employee1) {
+                        if ($employee1 && $employee2 && $employee3) {
                             $leaveApproval = new LeaveApproval([
                                 'leave_id' => $leave->id,
                                 'leave_approved_by' => $employee1->user_id, // or any other appropriate approver ID
@@ -538,17 +539,48 @@ class LeaveController extends Controller
 
     public function changeAction(Request $request)
     {
-// dd($request->all());
 
         $leave = LocalLeave::find($request->leave_id);
-        if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
-            $leave->remark = $request->remark;
-            $leave->status = 'Pending';
-            $leave->save();
-            // return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
-            return redirect()->back()->with('success', __('Leave status successfully updated.'));
 
-            // return response()->json(['success' => true, 'message' => 'Leave reason updated successfully.']);
+        $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
+            ->where('leave_approved_by', \Auth::user()->id)
+            ->first();
+
+        $final_approver = LeaveApproval::where('leave_id', $request->leave_id)
+            ->where('final_approver', \Auth::user()->id)
+            ->first();
+
+        $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
+            ->where('leave_override', \Auth::user()->id)
+            ->first();
+
+        // Check the existence of each approver and set the level accordingly
+        if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
+            $reviewRequired = new ReviewRequired();
+            $reviewRequired->user_id = Auth::user()->id;
+            $reviewRequired->leave_id = $request->leave_id;
+            $reviewRequired->status_notes = $request->remark;
+
+            if ($currentApproval) {
+                $currentApproval->level = 1;
+                $currentApproval->status = 'review-required';
+                $currentApproval->save();
+            } elseif ($final_approver) {
+                $final_approver->level = 2;
+                $final_approver->status = 'review-required';
+                $final_approver->save();
+            } elseif ($leave_override) {
+                $leave_override->level = 3;
+                $leave_override->status = 'review-required';
+                $leave_override->save();
+            }
+
+            $reviewRequired->save();
+
+            $leave->status = 'review-required';
+            $leave->save();
+
+            return redirect()->back()->with('success', __('Leave status successfully updated.'));
         } else {
             // Update the current approval status
             $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
@@ -701,7 +733,7 @@ class LeaveController extends Controller
         //     ->where('leave_approvals.level', 1)
         //     ->where('leave_approvals.final_approver', $user->id);
 
-            $declinedLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+        $declinedLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
             ->where('leave_approvals.status', 'Pending')
             ->where('leave_approvals.level', 1)
             ->where('leave_approvals.final_approver', $user->id);
@@ -726,9 +758,11 @@ class LeaveController extends Controller
             if ($employee) {
                 $query->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
                     ->where('leave_approvals.leave_approved_by', $user->id)
-                    ->where('leave_approvals.status', 'Pending');
+                    ->where('leave_approvals.status', 'Pending')
+                    ->orwhere('leave_approvals.status', 'review-required');
             }
         } else {
+
             $query->where('status', 'Pending');
             $query->where('created_by', $user->id);
         }
@@ -742,6 +776,6 @@ class LeaveController extends Controller
         $airportFilter = 0;
         $userId = $user->id;
 
-        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave','declinedLeave'));
+        return view('pages.apps.hr-module.leave-management.management-leave-request', compact('leaves', 'airports', 'airportFilter', 'leavetypes', 'from_date', 'to_date', 'userId', 'allLeave', 'allLeaveInline', 'voidLeave', 'allApprovedLeave', 'declinedLeave'));
     }
 }

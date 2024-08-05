@@ -37,7 +37,7 @@
         @endcan
 
         @can('Manage Leave Type')
-        <a href="{{ route('hr.leavetype.index') }}"
+        <a href="{{ url('leave-type') }}"
             class="list-group-item list-group-item-action border-0 {{ Request::route()->getName() == 'leavetype.index' ? 'active' : '' }}">{{ __('Leave Type') }}
             <div class="float-end"><i class="ti ti-chevron-right"></i></div>
         </a>

@@ -63,32 +63,31 @@
                             <tbody>
                                 @foreach ($leaves as $leave)
                                     {{-- @if ($leave->status == 'Pending') --}}
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                            </td>
-                                            <td>{{ $leave->leaveType->days }}</td>
-                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                            </td>
+                                    <tr>
+                                        <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
+                                        </td>
+                                        <td>{{ $leave->leaveType->days }}</td>
+                                        <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                        </td>
+                                        <td>{{ $leave->total_leave_days }}</td>
+                                        @if ($leave->status == 'Approved')
                                             <td>{{ $leave->total_leave_days }}</td>
+                                        @else
+                                            <td>0</td>
+                                        @endif
+
+                                        <td>
                                             @if ($leave->status == 'Approved')
-                                                <td>{{ $leave->total_leave_days }}</td>
+                                                {{ $leave->leaveType->days - $leave->total_leave_days }}
                                             @else
-                                                <td>0</td>
+                                                {{ $leave->leaveType->days }}
                                             @endif
-
-                                            <td>
-                                                @if($leave->status == 'Approved')
-                                                    {{ $leave->leaveType->days - $leave->total_leave_days }}
-
-                                                @else
-                                                  {{ $leave->leaveType->days}}
-                                                @endif
-                                            </td>
+                                        </td>
 
 
 
-                                            <td>{{ $leave->leave_reason }}</td>
-                                        </tr>
+                                        <td>{{ $leave->leave_reason }}</td>
+                                    </tr>
                                     {{-- @endif --}}
                                 @endforeach
                             </tbody>
@@ -127,7 +126,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
-                                <input type="hidden" name="designation_id" value="{{$userDetail->designation_id}}">
+                                <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
                                     <select name="leave_type_id" id="leave_type_id" class="form-control select">
@@ -149,7 +148,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" id="modal-body">
+                        <div class="row" id="modal-body-1">
                             <div class="col-md-6">
                                 <div class="form-group">
                                     {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
@@ -163,13 +162,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" id="modal-body">
+                        <div class="row" id="modal-body-2">
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                    <input type="text" id="total_days" class="form-control " readonly>
+                                    <input type="text" id="total_days" class="form-control total_days" readonly>
                                 </div>
                             </div>
+
 
                             <div class="col-md-12">
                                 <div class="form-group">
@@ -219,29 +219,25 @@
                     var end = new Date(endDate);
                     if (startDate > endDate) {
                         alert(
-                            "The start date cannot be later than the end date. Please choose a valid date range."
-                        );
-                    } else {
-                        // Optionally, you can add code here if the dates are valid (e.g., submit a form)
-                        // alert("Dates are valid!");
+                        "The start date cannot be later than the end date. Please choose a valid date range.");
+                        $('.total_days').val('');
+                        return; // Exit the function if the date range is invalid
                     }
-
 
                     if (!isNaN(start) && !isNaN(end)) {
                         var timeDiff = end - start;
                         var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
-                            1; // Add 1 to include the end date in the count
-                        $('#total_days').val(daysDiff);
+                        1; // Add 1 to include the end date in the count
+                        $('.total_days').val(daysDiff);
                     } else {
-                        $('#total_days').val('');
+                        $('.total_days').val('');
                     }
                 } else {
-                    $('#total_days').val('');
+                    $('.total_days').val('');
                 }
             }
 
-            $('#start_date, #end_date , #modal-body').click(function() {
-                console.log('ds');
+            $('#start_date, #end_date').on('change', function() {
                 calculateTotalDays();
             });
         });

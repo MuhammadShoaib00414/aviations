@@ -25,7 +25,7 @@
                                 <th class="px-4 py-1">{{ __('End Date') }}</th>
                                 <th class="px-4 py-1">{{ __('Document') }}</th>
                                 <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
-                                <th class="px-4 py-1">{{ __('Notes') }}</th>
+                                {{-- <th class="px-4 py-1">{{ __('Notes') }}</th> --}}
                                 <th class="px-4 py-1">{{ __('Remarks') }}</th>
                                 <th class="px-4 py-1">{{ __('Last Update') }}</th>
                                 <th class="px-4 py-1" width="200px">{{ __('Action') }}</th>
@@ -42,26 +42,26 @@
 
                                     </td> --}}
                                     <td>
-
-                                        @if (!empty($leave->remark))
-                                        <div class="editBtn rounded-start" style="position: relative;top:10px;">
-                                            Review Required</div>
-
-                                        @else
                                         @if ($leave->status == 'Pending')
                                             <div class="label-warning-ActStaff text-light rounded w-75px">
-                                                {{ $leave->status }}</div>
+                                                {{ $leave->status }}
+                                            </div>
                                         @elseif($leave->status == 'Approved')
-                                            <div class="label-warning-PlnStaff  text-light rounded w-75px">
-                                                {{ $leave->status }}</div>
+                                            <div class="label-warning-PlnStaff text-light rounded w-75px">
+                                                {{ $leave->status }}
+                                            </div>
                                         @elseif($leave->status == 'Cancelled')
                                             <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8">
-                                                {{ $leave->status }}</div>
-                                        @endif
-
-
+                                                {{ $leave->status }}
+                                            </div>
+                                        @elseif($leave->status == 'review-required')
+                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                Review Required
+                                            </a>
                                         @endif
                                     </td>
+
                                     <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
                                     <td>{{ $leave->total_leave_days }}</td>
                                     <td>{{ \Auth::user()->dateFormat($leave->applied_on) }}</td>
@@ -77,14 +77,14 @@
                                         </a>
                                     </td>
                                     <td>{{ $leave->leave_reason }}</td>
-                                    <td>
+                                    {{-- <td>
                                         @php
                                             $usersname = DB::table('users')
                                                 ->where('id', $leave->leave_approved_by)
                                                 ->first();
                                         @endphp
                                         -{{ $leave->status }} ({{ $usersname?->name }},{{ $leave->updated_at }})
-                                    </td>
+                                    </td> --}}
                                     <td>{{ $leave->remark }}</td>
                                     <td>{{ \Auth::user()->dateFormat($leave->updated_at) }}</td>
 
@@ -117,9 +117,7 @@
                                                 @endcan
                                             @endif
                                             @can('Delete Leave')
-                                                {{-- @if (\Auth::user()->type != 'employee') --}}
-                                                {{-- @endif --}}
-                                                <!-- Delete button in the leave list -->
+
                                                 @if ($leave->status != 'Approved')
                                                     <button type="button"
                                                         class="action-btn bg-danger ms-2 align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
@@ -185,7 +183,7 @@
                                                             <div id="attachment-section" class="form-group"></div>
                                                         </div>
                                                     </div>
-                                                    <div class="row" id="modal-body">
+                                                    <div class="row" id="modal-body-1">
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
@@ -199,14 +197,14 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="row" id="modal-body">
+                                                    <div class="row" id="modal-body-2">
                                                         <div class="col-md-12">
                                                             <div class="form-group">
                                                                 {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                                                <input type="text" id="total_days"
-                                                                    class="form-control" readonly>
+                                                                <input type="text" id="total_days" class="form-control total_days" readonly>
                                                             </div>
                                                         </div>
+
 
                                                         <div class="col-md-12">
                                                             <div class="form-group">
@@ -382,6 +380,39 @@
 
                 }
             });
+        });
+    });
+    $(document).ready(function() {
+        function calculateTotalDays() {
+            var startDate = $('#start_date').val();
+            var endDate = $('#end_date').val();
+
+            if (startDate && endDate) {
+                var start = new Date(startDate);
+                var end = new Date(endDate);
+                if (startDate > endDate) {
+                    alert(
+                        "The start date cannot be later than the end date. Please choose a valid date range."
+                        );
+                    $('.total_days').val('');
+                    return; // Exit the function if the date range is invalid
+                }
+
+                if (!isNaN(start) && !isNaN(end)) {
+                    var timeDiff = end - start;
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
+                        1; // Add 1 to include the end date in the count
+                    $('.total_days').val(daysDiff);
+                } else {
+                    $('.total_days').val('');
+                }
+            } else {
+                $('.total_days').val('');
+            }
+        }
+
+        $('#start_date, #end_date').on('change', function() {
+            calculateTotalDays();
         });
     });
 </script>

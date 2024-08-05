@@ -129,11 +129,12 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Document</th>
                                     <th class="align-middle px-5">Reasons</th>
-                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                                     <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                                     <th class="align-middle px-5">Actions</th>
                                 </tr>
                             </thead>
+
                             <tbody>
                                 @if ($leaves->isEmpty())
                                     <tr>
@@ -147,11 +148,20 @@
                                         <tr>
                                             <td>{{ $i++ }}</td>
                                             <td></td>
-                                            <td>
-                                                <div class="label-warning-ActStaff text-light rounded w-75px">
-                                                    {{ $leave->status }}</div>
 
+                                            <td>
+                                                @if ($leave->status == 'Pending')
+                                                    <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                        {{ $leave->status }}
+                                                    </div>
+                                                @elseif($leave->status == 'review-required')
+                                                    <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                        class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                        Review Required
+                                                    </a>
+                                                @endif
                                             </td>
+
                                             <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                     data-bs-target="#pendingLeavesDetails">{{ $leave->leaveType?->title }}</a>
                                             </td>
@@ -188,11 +198,9 @@
                                             </td>
 
                                             <td nowrap="nowrap">
-                                                {{ $leave->remark }}
+                                                {{ $leave->leave_reason }}
                                             </td>
-                                            <td nowrap="nowrap">
 
-                                            </td>
                                             <td nowrap="nowrap">
                                                 {{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}
                                             </td>
@@ -211,7 +219,7 @@
                                                     </div>
                                                 @endif
                                                 <span>
-                                                    @if ($leave->status != 'Approved')
+                                                    {{-- @if ($leave->status != 'Approved')
                                                         @can('Edit Leave')
                                                             <div class="btn-group btn-group-sx" role="group"
                                                                 aria-label="Basic example">
@@ -222,10 +230,9 @@
 
                                                             </div>
                                                         @endcan
-                                                    @endif
-                                                    @can('Delete Leave')
-                                                        {{-- @if (\Auth::user()->type != 'employee') --}}
-                                                        {{-- @endif --}}
+                                                    @endif --}}
+                                                    {{-- @can('Delete Leave')
+
                                                         @if ($leave->status != 'Approved')
                                                             <div class="action-btn bg-danger ms-2">
                                                                 {!! Form::open([
@@ -242,7 +249,7 @@
                                                                 </form>
                                                             </div>
                                                         @endif
-                                                    @endcan
+                                                    @endcan --}}
                                                 </span>
                                             </td>
                                         </tr>
@@ -258,7 +265,7 @@
 
 
         <!-- Edit Position Modal -->
-        @if (isset($leave))
+
             <div class="modal fade" id="manageaction" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content bg-light">
@@ -333,7 +340,7 @@
                     </div>
                 </div>
             </div>
-        @endif
+
         <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog"
             aria-labelledby="toddlersLabel" aria-hidden="true">
             <div class="modal-dialog modal-lg" role="document">
@@ -396,7 +403,7 @@
             </div>
         </div>
 
-        <div class="tab-pane fade " id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="tab-pane fade" id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
                 <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                     <thead class="text-center">
@@ -411,7 +418,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
@@ -597,7 +604,7 @@
                                     </td>
 
                                     <td nowrap="nowrap">
-                                        {{ $leave->remark }}
+                                        {{ $leave->leave_reason }}
                                     </td>
                                     <td nowrap="nowrap">
 
@@ -607,14 +614,9 @@
                                     </td>
 
                                     <td class="Action">
-                                        {{-- \Auth::user()->type != 'employee' &&  --}}
                                         @if ($leave->created_by != \Auth::user()->id)
                                             <div class="btn-group btn-group-sx" role="group"
                                                 aria-label="Basic example">
-                                                {{-- <button type="button"
-                                                    class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end "
-                                                    data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                    data-id="{{ $leave->id }}">Managae</button> --}}
                                                 <button type="button"
                                                     class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
                                                     data-bs-toggle="modal" data-bs-target="#manageaction"
@@ -622,36 +624,7 @@
 
                                             </div>
                                         @endif
-                                        <span>
-                                            @can('Edit Leave')
-                                                <div class="btn-group btn-group-sx" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded-start"
-                                                        data-bs-toggle="modal" data-bs-target="#editPositionModal"
-                                                        data-id="{{ $leave->id }}">Edit</button>
-
-                                                </div>
-                                            @endcan
-
-                                            @can('Delete Leave')
-                                                {{-- \Auth::user()->type != 'employee' && --}}
-                                                @if ($leave->status != 'Approved')
-                                                    <div class="action-btn bg-danger ms-2">
-                                                        {!! Form::open([
-                                                            'method' => 'DELETE',
-                                                            'url' => ['hr.leave.destroy', $leave->id],
-                                                            'id' => 'delete-form-' . $leave->id,
-                                                        ]) !!}
-                                                        <button type="button"
-                                                            class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
-                                                            data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                                            data-form-id="17" data-bs-original-title="Delete"
-                                                            aria-label="Delete">Delete</button>
-                                                        </form>
-                                                    </div>
-                                                @endif
-                                            @endcan
-
+                                    </td>
                                 </tr>
 
                                 <!-- Edit Position Modal -->
@@ -771,7 +744,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
@@ -839,7 +812,7 @@
                                         </td>
 
                                         <td nowrap="nowrap">
-                                            {{ $leave->remark }}
+                                            {{ $leave->leave_reason }}
                                         </td>
                                         <td nowrap="nowrap">
 
@@ -861,8 +834,8 @@
 
                                                 </div>
                                             @endif
-                                            <span>
-                                                @can('Edit Leave')
+
+                                            {{-- @can('Edit Leave')
                                                     <div class="btn-group btn-group-sx" role="group"
                                                         aria-label="Basic example">
                                                         <button type="button" class="editBtn rounded-start"
@@ -870,9 +843,9 @@
                                                             data-id="{{ $leave->id }}">Edit</button>
 
                                                     </div>
-                                                @endcan
+                                                @endcan --}}
 
-                                                @can('Delete Leave')
+                                            {{-- @can('Delete Leave')
                                                     @if (\Auth::user()->type != 'employee')
                                                         <div class="action-btn bg-danger ms-2">
                                                             {!! Form::open([
@@ -889,7 +862,7 @@
                                                             </form>
                                                         </div>
                                                     @endif
-                                                @endcan
+                                                @endcan --}}
 
                                     </tr>
                                 @endif
@@ -976,7 +949,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
@@ -1044,7 +1017,7 @@
                                         </td>
 
                                         <td nowrap="nowrap">
-                                            {{ $leave->remark }}
+                                            {{ $leave->leave_reason }}
                                         </td>
                                         <td nowrap="nowrap">
 
@@ -1066,7 +1039,7 @@
 
                                                 </div>
                                             @endif
-                                            <span>
+                                            {{-- <span>
                                                 @can('Edit Leave')
                                                     <div class="btn-group btn-group-sx" role="group"
                                                         aria-label="Basic example">
@@ -1095,7 +1068,8 @@
                                                         </div>
                                                     @endif
                                                 @endcan
-
+                                            </span> --}}
+                                        </td>
                                     </tr>
                                 @endif
                             @endforeach
@@ -1181,7 +1155,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
@@ -1307,7 +1281,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
 
                         </tr>
@@ -1360,7 +1334,7 @@
                                     </td>
 
                                     <td nowrap="nowrap">
-                                        {{ $leave->remark }}
+                                        {{ $leave->leave_reason }}
                                     </td>
                                     <td nowrap="nowrap">
                                         Cancelled By Employee,
@@ -1453,7 +1427,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Document</th>
                             <th class="align-middle px-5">Reasons</th>
-                            <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                            {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                             <th class="align-middle px-5">Actions</th>
                         </tr>
@@ -1479,6 +1453,11 @@
                                         @elseif($leave->status == 'Cancelled')
                                             <div class="bg-danger text-light rounded w-75px">{{ $leave->status }}
                                             </div>
+                                         @elseif($leave->status == 'review-required')
+                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                Review Required
+                                            </a>
                                         @else
                                             <div class="label-warning-ActStaff text-light rounded w-75px">
                                                 {{ $leave->status }}</div>
@@ -1521,7 +1500,7 @@
                                     </td>
 
                                     <td nowrap="nowrap">
-                                        {{ $leave->remark }}
+                                        {{ $leave->leave_reason }}
                                     </td>
                                     <td nowrap="nowrap">
 
@@ -1531,14 +1510,11 @@
                                     </td>
 
                                     <td class="Action" style="display: none">
-                                        {{-- \Auth::user()->type != 'employee' &&  --}}
+
                                         @if ($leave->created_by != \Auth::user()->id)
                                             <div class="btn-group btn-group-sx" role="group"
                                                 aria-label="Basic example">
-                                                {{-- <button type="button"
-                                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end "
-                                                data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                data-id="{{ $leave->id }}">Managae</button> --}}
+
                                                 <button type="button"
                                                     class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
                                                     data-bs-toggle="modal" data-bs-target="#manageaction"
@@ -1574,7 +1550,8 @@
                                                     </div>
                                                 @endif
                                             @endcan
-
+                                        </span>
+                                    </td>
                                 </tr>
                             @endforeach
                         @endif
@@ -1589,39 +1566,7 @@
     </div>
 </x-default-layout>
 <script>
-    // document.addEventListener('DOMContentLoaded', function() {
-    //     $('#manageaction').on('show.bs.modal', function(event) {
-    //         var button = $(event.relatedTarget);
-    //         var leaveId = button.data('id');
 
-    //         $.ajax({
-    //             url: '/leave/' + leaveId + '/get-action-data',
-    //             method: 'GET',
-    //             success: function(data) {
-    //                 $('#employee-name').text(data.employee.name || '');
-    //                 $('#leave-type').text(data.leavetype.title || '');
-    //                 $('#applied-on').text(formatDate(data.leave.applied_on));
-    //                 $('#start-date').text(formatDate(data.leave.start_date));
-    //                 $('#end-date').text(formatDate(data.leave.end_date));
-    //                 $('#leave-reason').text(data.leave.remark || '');
-    //                 $('#leave-status').text(data.leave.status || '');
-    //                 $('#leave-id').val(data.leave.id);
-    //             },
-    //             error: function(error) {
-    //                 console.log(error);
-    //             }
-    //         });
-    //     });
-
-    //     function formatDate(dateString) {
-    //         var options = {
-    //             year: 'numeric',
-    //             month: 'long',
-    //             day: 'numeric'
-    //         };
-    //         return new Date(dateString).toLocaleDateString(undefined, options);
-    //     }
-    // });
     document.addEventListener('DOMContentLoaded', function() {
         $('#manageaction').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget);
@@ -1663,7 +1608,7 @@
             var newLeaveReason = $('#remark').val();
             $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
             $('input[name="remark"]').val(
-            newLeaveReason); // Set the new leave reason in the hidden input
+                newLeaveReason); // Set the new leave reason in the hidden input
             $('#leave-action-form').submit();
         });
 
@@ -1690,7 +1635,7 @@
                 data: formData,
                 success: function(response) {
                     if (response.success) {
-                        $('#manageaction').modal('hide');
+                        // $('#manageaction').modal('hide');
                         setTimeout(function() {
                             window.location.reload();
                         }, 3000);
