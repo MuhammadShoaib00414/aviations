@@ -9,7 +9,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Leave Management</a></li>
+                <li><a href="#" class="w-200px">Leave Management</a></li>
             </ul>
         </div>
     </div>
@@ -149,14 +149,14 @@
                                             <td>{{ $i++ }}</td>
                                             <td></td>
 
-                                            <td>
+                                            <td class="text-start">
                                                 @if ($leave->status == 'Pending')
-                                                    <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px">
                                                         {{ $leave->status }}
                                                     </div>
                                                 @elseif($leave->status == 'review-required')
                                                     <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                        class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                    class="label-warning-new text-light text-center px-2 rounded text-nowrap py-1">
                                                         Review Required
                                                     </a>
                                                 @endif
@@ -282,36 +282,36 @@
                         </div>
                         <div class="modal-body py-2">
                             {{ Form::open(['url' => 'leave/changeaction', 'method' => 'post', 'id' => 'leave-action-form']) }}
-                            <div class="modal-body">
+                            <div class="modal-body p-0">
                                 <div class="row">
                                     <div class="col-12">
-                                        <table class="table modal-table" id="leave-details">
+                                        <table class="table modal-table tableStandard" id="leave-details">
                                             <tr role="row">
-                                                <th>{{ __('Employee') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Employee') }}</th>
                                                 <td id="employee-name"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('Leave Type ') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Leave Type ') }}</th>
                                                 <td id="leave-type"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('Applied On') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Applied On') }}</th>
                                                 <td id="applied-on"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('Start Date') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Start Date') }}</th>
                                                 <td id="start-date"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('End Date') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('End Date') }}</th>
                                                 <td id="end-date"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('Leave Reason') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Leave Reason') }}</th>
                                                 <td id="leave-reason"></td>
                                             </tr>
                                             <tr>
-                                                <th>{{ __('Status') }}</th>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Status') }}</th>
                                                 <td id="leave-status"></td>
                                             </tr>
                                             <input type="hidden" id="leave-id" name="leave_id">
@@ -327,12 +327,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer">
-                                <button type="button" class="label-warning-PlnStaff  text-light rounded w-75px"
+                            <div class="modal-footer pt-2">
+                                <button type="button" class="submitButton submitButton-green"
                                     id="approve-btn">Approve</button>
-                                <button type="button" class="bg-danger text-light rounded w-75px"
+                                <button type="button" class="submitButton submitButton-red"
                                     id="reject-btn">Reject</button>
-                                <button type="button" class="bg-dark bg-opacity-50 text-light rounded"
+                                <button type="button" class="submitButton"
                                     id="change-btn">Change</button>
                             </div>
                             {{ Form::close() }}
@@ -1455,7 +1455,7 @@
                                             </div>
                                          @elseif($leave->status == 'review-required')
                                             <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                            class="label-warning-new text-light text-center px-2 rounded text-nowrap py-1">
                                                 Review Required
                                             </a>
                                         @else

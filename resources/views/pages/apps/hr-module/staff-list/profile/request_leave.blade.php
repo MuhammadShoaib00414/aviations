@@ -157,14 +157,14 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Apply for Leave
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
                                 <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
@@ -179,9 +179,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row pb-2">
-                            <div class="col-lg-6 col-md-12">
+                            <div class="col-lg-6 col-sm-6">
                                 <div class="form-group mb-0">
                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
                                     <input type="file" class="form-control" id="profile" name="profile" />
@@ -214,7 +212,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="10"></textarea>
+                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="3"></textarea>
                                 </div>
                             </div>
                         </div>

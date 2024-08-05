@@ -9,7 +9,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Leave Management</a></li>
+                <li><a href="#" class="w-200px">Leave Management</a></li>
             </ul>
         </div>
     </div>
@@ -272,7 +272,1010 @@
                         </table>
                     </div>
                 </div>
-
+                <div class="tab-pane fade " id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#overrideLeavesDetails">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#overrideLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal fade" id="overrideLeavesDetails" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white py-1 px-2">
+                                    <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                                        Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+            
+                                    <div class="data-table table-responsive">
+                                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th class="align-middle px-5">No</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Pending With
+                                                    </th>
+                                                    <th class="align-middle px-5">Station</th>
+                                                    <th class="align-middle px-5">Position</th>
+                                                    <th class="align-middle px-5">Message</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                                    <th class="align-middle px-5">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Dominica Doruch</td>
+                                                    <td>HDQ</td>
+                                                    <td nowrap="nowrap">Quality Compliance</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                            Pending</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Aquil Saleh</td>
+                                                    <td>HAM</td>
+                                                    <td nowrap="nowrap">Station Manager</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-info text-light rounded w-100px">Review
+                                                            Override</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="In-LineLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="ApprovedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+            
+                                <tr>
+                                    <td>3</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
+                                    <td>3</td>
+                                    <td nowrap="nowrap">Marvin Kliendiem</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>06 Feb 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
+                                    <td>5</td>
+                                    <td nowrap="nowrap">Javier Ruiz Blay</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Medical Intervention</td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
+                                    <td>4</td>
+                                    <td nowrap="nowrap">Ava Coslov</td>
+                                    <td>FRA</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>12 Mar 24 19:45</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal fade" id="approvedLeavesDetails" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white py-1 px-2">
+                                    <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                                        Veronica Kusova | Annual Leave | Period: 07-Jul-24 - 15-Jul-2024
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+            
+                                    <div class="data-table table-responsive">
+                                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th class="align-middle px-5">No</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Pending With
+                                                    </th>
+                                                    <th class="align-middle px-5">Station</th>
+                                                    <th class="align-middle px-5">Position</th>
+                                                    <th class="align-middle px-5">Message</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                                    <th class="align-middle px-5">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Norbert Ricokzi</td>
+                                                    <td>HDQ</td>
+                                                    <td nowrap="nowrap">Quality Compliance</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="label-warning-PlnStaff text-light rounded w-75px">
+                                                            Approved</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Aquil Saleh</td>
+                                                    <td>HAM</td>
+                                                    <td nowrap="nowrap">Station Manager</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-info text-light rounded w-100px">Review
+                                                            Override</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="DeclinedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-danger text-light rounded w-75px">Declined</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#declinedLeavesDetails">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Wedding</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-danger text-light rounded w-75px">Declined</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#declinedLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal fade" id="declinedLeavesDetails" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white py-1 px-2">
+                                    <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                                        Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+            
+                                    <div class="data-table table-responsive">
+                                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th class="align-middle px-5">No</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Pending With
+                                                    </th>
+                                                    <th class="align-middle px-5">Station</th>
+                                                    <th class="align-middle px-5">Position</th>
+                                                    <th class="align-middle px-5">Message</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                                    <th class="align-middle px-5">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Dominica Doruch</td>
+                                                    <td>HDQ</td>
+                                                    <td nowrap="nowrap">Quality Compliance</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-danger text-light rounded w-75px">
+                                                            Declined</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Aquil Saleh</td>
+                                                    <td>HAM</td>
+                                                    <td nowrap="nowrap">Station Manager</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-info text-light rounded w-100px">Review
+                                                            Override</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="CancelledLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal"
+                                            data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Summer Holiday Vacation</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal"
+                                            data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Wedding</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal fade" id="cancelledLeavesDetails" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white py-1 px-2">
+                                    <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                                        Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+            
+                                    <div class="data-table table-responsive">
+                                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th class="align-middle px-5">No</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Pending With
+                                                    </th>
+                                                    <th class="align-middle px-5">Station</th>
+                                                    <th class="align-middle px-5">Position</th>
+                                                    <th class="align-middle px-5">Message</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                                    <th class="align-middle px-5">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Dominica Doruch</td>
+                                                    <td>HDQ</td>
+                                                    <td nowrap="nowrap">Quality Compliance</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                                            Cancelled</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Aquil Saleh</td>
+                                                    <td>HAM</td>
+                                                    <td nowrap="nowrap">Station Manager</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-info text-light rounded w-100px">Review
+                                                            Override</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="VoidLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="modal fade" id="voidLeavesDetails" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg" role="document">
+                            <div class="modal-content bg-light">
+                                <div class="modal-header darkbluebg text-white py-1 px-2">
+                                    <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                                        Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                        aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+            
+                                    <div class="data-table table-responsive">
+                                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th class="align-middle px-5">No</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Pending With
+                                                    </th>
+                                                    <th class="align-middle px-5">Station</th>
+                                                    <th class="align-middle px-5">Position</th>
+                                                    <th class="align-middle px-5">Message</th>
+                                                    <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                                    <th class="align-middle px-5">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+            
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Dominica Doruch</td>
+                                                    <td>HDQ</td>
+                                                    <td nowrap="nowrap">Quality Compliance</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                                            Cancelled</div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>Aquil Saleh</td>
+                                                    <td>HAM</td>
+                                                    <td nowrap="nowrap">Station Manager</td>
+                                                    <td></td>
+                                                    <td>06 Feb 24 07:32</td>
+                                                    <td>
+                                                        <div class="bg-info text-light rounded w-100px">Review
+                                                            Override</div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="AllLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive  mt-3">
+                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="align-middle px-5">No</th>
+                                    <th class="align-middle px-5">Status</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
+                                    <th class="align-middle px-5">Requests</th>
+                                    <th class="align-middle px-5">Period</th>
+                                    <th class="align-middle px-5">Days</th>
+                                    <th class="align-middle px-5">Employee</th>
+                                    <th class="align-middle px-5">Station</th>
+                                    <th class="align-middle px-5">Document</th>
+                                    <th class="align-middle px-5">Reasons</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
+                                    <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
+                                    <th class="align-middle px-5">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+            
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
+                                    <td>3</td>
+                                    <td nowrap="nowrap">Marvin Kliendiem</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>06 Feb 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Summer Holiday Vacation</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Wedding</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
+                                    <td>5</td>
+                                    <td nowrap="nowrap">Javier Ruiz Blay</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Medical Intervention</td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
+                                    <td>4</td>
+                                    <td nowrap="nowrap">Ava Coslov</td>
+                                    <td>FRA</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>12 Mar 24 19:45</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-danger text-light rounded w-75px">Declined</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
+                                    <td>10</td>
+                                    <td nowrap="nowrap">Joerg Ruediger</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Wedding</td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
+                                    <td>29 Jan 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="bg-danger text-light rounded w-75px">Declined</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
+                                    <td>8</td>
+                                    <td nowrap="nowrap">Veronica Kusova</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
+                                    <td>3</td>
+                                    <td nowrap="nowrap">Marvin Kliendiem</td>
+                                    <td>HAM</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>06 Feb 24 07:32</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
+                                    <td>5</td>
+                                    <td nowrap="nowrap">Javier Ruiz Blay</td>
+                                    <td>MUC</td>
+                                    <td></td>
+                                    <td nowrap="nowrap">Medical Intervention</td>
+                                    <td></td>
+                                    <td>09 Feb 24 11:24</td>
+                                    <td></td>
+            
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td></td>
+                                    <td>
+                                        <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
+                                    </td>
+                                    <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
+                                            Leave</a></td>
+                                    <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
+                                    <td>4</td>
+                                    <td nowrap="nowrap">Ava Coslov</td>
+                                    <td>FRA</td>
+                                    <td></td>
+                                    <td nowrap="nowrap"></td>
+                                    <td></td>
+                                    <td>12 Mar 24 19:45</td>
+                                    <td></td>
+            
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="tab-pane fade " id="leaveRequests" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -476,7 +1479,6 @@
             </div>
         </div>
     </div>
-    </div>
     <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog"
                         aria-labelledby="toddlersLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg" role="document">
@@ -539,1012 +1541,6 @@
                         </div>
                     </div>
                 </div>
-    <div class="tab-pane fade " id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
 
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#overrideLeavesDetails">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#overrideLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="modal fade" id="overrideLeavesDetails" tabindex="-1" role="dialog"
-            aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white py-1 px-2">
-                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                            Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="label-warning-ActStaff text-light rounded w-75px">
-                                                Pending</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="In-LineLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="ApprovedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
-                        <td>3</td>
-                        <td nowrap="nowrap">Marvin Kliendiem</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>06 Feb 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
-                        <td>5</td>
-                        <td nowrap="nowrap">Javier Ruiz Blay</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Medical Intervention</td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#approvedLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
-                        <td>4</td>
-                        <td nowrap="nowrap">Ava Coslov</td>
-                        <td>FRA</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>12 Mar 24 19:45</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="modal fade" id="approvedLeavesDetails" tabindex="-1" role="dialog"
-            aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white py-1 px-2">
-                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                            Veronica Kusova | Annual Leave | Period: 07-Jul-24 - 15-Jul-2024
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Norbert Ricokzi</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="label-warning-PlnStaff text-light rounded w-75px">
-                                                Approved</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="DeclinedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-danger text-light rounded w-75px">Declined</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#declinedLeavesDetails">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap">Wedding</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-danger text-light rounded w-75px">Declined</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#declinedLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="modal fade" id="declinedLeavesDetails" tabindex="-1" role="dialog"
-            aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white py-1 px-2">
-                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                            Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-danger text-light rounded w-75px">
-                                                Declined</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="CancelledLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap">Summer Holiday Vacation</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Wedding</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="modal fade" id="cancelledLeavesDetails" tabindex="-1" role="dialog"
-            aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white py-1 px-2">
-                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                            Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
-                                                Cancelled</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="VoidLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="modal fade" id="voidLeavesDetails" tabindex="-1" role="dialog"
-            aria-labelledby="toddlersLabel" aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white py-1 px-2">
-                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
-                            Joerg Ruediger | Unpaid Leave | Period: 23-Nov-24 - 03-Dec-2024
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body">
-
-                        <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Pending With
-                                        </th>
-                                        <th class="align-middle px-5">Station</th>
-                                        <th class="align-middle px-5">Position</th>
-                                        <th class="align-middle px-5">Message</th>
-                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                        <th class="align-middle px-5">Status</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Dominica Doruch</td>
-                                        <td>HDQ</td>
-                                        <td nowrap="nowrap">Quality Compliance</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
-                                                Cancelled</div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>Aquil Saleh</td>
-                                        <td>HAM</td>
-                                        <td nowrap="nowrap">Station Manager</td>
-                                        <td></td>
-                                        <td>06 Feb 24 07:32</td>
-                                        <td>
-                                            <div class="bg-info text-light rounded w-100px">Review
-                                                Override</div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="tab-pane fade " id="AllLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="data-table table-responsive  mt-3">
-            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
-                <thead class="text-center">
-                    <tr>
-                        <th class="align-middle px-5">No</th>
-                        <th class="align-middle px-5">Status</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
-                        <th class="align-middle px-5">Requests</th>
-                        <th class="align-middle px-5">Period</th>
-                        <th class="align-middle px-5">Days</th>
-                        <th class="align-middle px-5">Employee</th>
-                        <th class="align-middle px-5">Station</th>
-                        <th class="align-middle px-5">Document</th>
-                        <th class="align-middle px-5">Reasons</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Status Notes</th>
-                        <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
-                        <th class="align-middle px-5">Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
-                        <td>3</td>
-                        <td nowrap="nowrap">Marvin Kliendiem</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>06 Feb 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap">Summer Holiday Vacation</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Wedding</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
-                        <td>5</td>
-                        <td nowrap="nowrap">Javier Ruiz Blay</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Medical Intervention</td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
-                        <td>4</td>
-                        <td nowrap="nowrap">Ava Coslov</td>
-                        <td>FRA</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>12 Mar 24 19:45</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff  text-light rounded w-75px">Approved</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-danger text-light rounded w-75px">Declined</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
-                                Leave</a></td>
-                        <td nowrap="nowrap">23-Nov-24 03-Dec-2024</td>
-                        <td>10</td>
-                        <td nowrap="nowrap">Joerg Ruediger</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap">Wedding</td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
-                        <td>29 Jan 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td></td>
-                        <td>
-                            <div class="bg-danger text-light rounded w-75px">Declined</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">07-Jul-24 15-Jul-2024</td>
-                        <td>8</td>
-                        <td nowrap="nowrap">Veronica Kusova</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
-                        <td>3</td>
-                        <td nowrap="nowrap">Marvin Kliendiem</td>
-                        <td>HAM</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>06 Feb 24 07:32</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">11-Mar-24 15-Mar-2024</td>
-                        <td>5</td>
-                        <td nowrap="nowrap">Javier Ruiz Blay</td>
-                        <td>MUC</td>
-                        <td></td>
-                        <td nowrap="nowrap">Medical Intervention</td>
-                        <td></td>
-                        <td>09 Feb 24 11:24</td>
-                        <td></td>
-
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td></td>
-                        <td>
-                            <div class="label-warning-PlnStaff text-light rounded w-75px">Pending</div>
-                        </td>
-                        <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
-                                Leave</a></td>
-                        <td nowrap="nowrap">06-Apr-24 10-Apr-2024</td>
-                        <td>4</td>
-                        <td nowrap="nowrap">Ava Coslov</td>
-                        <td>FRA</td>
-                        <td></td>
-                        <td nowrap="nowrap"></td>
-                        <td></td>
-                        <td>12 Mar 24 19:45</td>
-                        <td></td>
-
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-    </div>
-    </div>
-    </div>
 
 </x-default-layout>

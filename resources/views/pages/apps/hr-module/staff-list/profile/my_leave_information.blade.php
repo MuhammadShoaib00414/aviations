@@ -9,18 +9,18 @@
                                     <th class="px-4 text-nowrap py-1">{{ __('Employee') }}</th>
                                 @endif
                                 {{-- <th class="px-4 py-1">{{ __('Leave Status') }}</th> --}}
-                                <th class="px-4 py-1">{{ __('Status') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                <th class="px-4 py-1">{{ __('Total Days') }}</th>
-                                <th class="px-4 py-1">{{ __('Applied On') }}</th>
-                                <th class="px-4 py-1">{{ __('Start Date') }}</th>
-                                <th class="px-4 py-1">{{ __('End Date') }}</th>
-                                <th class="px-4 py-1">{{ __('Document') }}</th>
-                                <th class="px-4 py-1">{{ __('Leave Reason') }}</th>
-                                {{-- <th class="px-4 py-1">{{ __('Notes') }}</th> --}}
-                                <th class="px-4 py-1">{{ __('Remarks') }}</th>
-                                <th class="px-4 py-1">{{ __('Last Update') }}</th>
-                                <th class="px-4 py-1" width="200px">{{ __('Action') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Status') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Total Days') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Applied On') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Start Date') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('End Date') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Document') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Leave Reason') }}</th>
+                                {{-- <th class="px-4 py-1 text-nowrap">{{ __('Notes') }}</th> --}}
+                                <th class="px-4 py-1 text-nowrap">{{ __('Remarks') }}</th>
+                                <th class="px-4 py-1 text-nowrap">{{ __('Last Update') }}</th>
+                                <th class="px-4 py-1 text-nowrap" width="200px">{{ __('Action') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -48,7 +48,7 @@
                                             </div>
                                         @elseif($leave->status == 'review-required')
                                             <!-- The "Review Required" link -->
-                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}" class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                            <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}" class="label-warning-new text-light px-2 rounded text-nowrap">
                                                 Review Required
                                             </a>
 
@@ -69,7 +69,7 @@
                                             </i>
                                         </a>
                                     </td>
-                                    <td>{{ $leave->leave_reason }}</td>
+                                    <td class="text-nowrap">{{ $leave->leave_reason }}</td>
                                     {{-- <td>
                                         @php
                                             $usersname = DB::table('users')
@@ -97,7 +97,7 @@
 
                                             </div>
                                         @endif
-                                        <span>
+                                        <span class="d-flex px-4">
                                             @if ($leave->status != 'Approved')
                                                 @can('Edit Leave')
                                                     <div class="btn-group btn-group-sx" role="group"
@@ -112,7 +112,7 @@
                                             @can('Delete Leave')
                                                 @if ($leave->status != 'Approved')
                                                     <button type="button"
-                                                        class="action-btn bg-danger ms-2 align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                        class="action-btn bg-danger align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
                                                         data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
                                                         data-form-id="{{ $leave->id }}" data-bs-original-title="Delete"
                                                         aria-label="Delete">Cancelled</button>
@@ -137,14 +137,13 @@
                                                             height="35px">
                                                         Apply for Leave
                                                     </h5>
-                                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                                        data-bs-dismiss="modal" aria-label="Close">
+                                                    <button type="button" class=" w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal" aria-label="Close">
                                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                     </button>
                                                 </div>
                                                 <div class="modal-body py-2">
                                                     <div class="row">
-                                                        <div class="col-md-12">
+                                                        <div class="col-lg-6 col-sm-6">
                                                             <input type="hidden" name="employee_id" value="">
                                                             <div class="form-group">
                                                                 {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
@@ -161,9 +160,7 @@
                                                                 </select>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <div class="row pb-2">
-                                                        <div class="col-lg-6 col-md-12">
+                                                        <div class=" col-lg-5 col-sm-5 pe-0">
                                                             <div class="form-group mb-0">
                                                                 {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
                                                                 <input type="file" class="form-control"
@@ -171,7 +168,7 @@
                                                             </div>
 
                                                         </div>
-                                                        <div class="col-lg-6 col-md-12 pt-5">
+                                                        <div class="col-lg-1 pt-5">
                                                             <div id="attachment-section" class="form-group"></div>
                                                         </div>
                                                     </div>
@@ -202,7 +199,7 @@
                                                         <div class="col-md-12">
                                                             <div class="form-group">
                                                                 {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                                                <textarea name="leave_reason" class="form-control" id="leave_reason" cols="30" rows="10"></textarea>
+                                                                <textarea name="leave_reason" class="form-control" id="leave_reason" cols="30" rows="3"></textarea>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -222,21 +219,23 @@
                             <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog"
                                 aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                                 <div class="modal-dialog" role="document">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="confirmDeleteModalLabel">Confirm Deletion</h5>
-                                            <button type="button" class="close" data-bs-dismiss="modal"
-                                                aria-label="Close">
-                                                <span aria-hidden="true">&times;</span>
+                                    <div class="modal-content bg-light">
+                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                            <h5 class="modal-title fs-6 text-white fw-ligh" id="confirmDeleteModalLabel">
+                                                <img class="py-2 px-1"
+                                                src="{{ asset('assets/media/modal-icon.png') }}"
+                                                height="35px">                                                Confirm Deletion</h5>
+                                            <button type="button" class="w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal" aria-label="Close">
+                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
                                         </div>
                                         <div class="modal-body">
                                             Are you sure you want to delete this leave request?
                                         </div>
                                         <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary"
+                                            <button type="button" class="submitButton submitButton-green"
                                                 data-bs-dismiss="modal">Cancel</button>
-                                            <button type="button" class="btn btn-danger"
+                                            <button type="button" class="submitButton submitButton-red"
                                                 id="confirmDeleteBtn">Delete</button>
                                         </div>
                                     </div>
@@ -250,7 +249,6 @@
         </div>
 
     </div>
-</div>
 <!-- HTML code -->
 <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
@@ -259,13 +257,13 @@
                 <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                     <!-- Modal title will be set dynamically -->
                 </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                <button type="button" class="w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="data-table table-responsive">
-                    <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                         <thead class="text-center">
                             <tr>
                                 <th class="align-middle px-5">No</th>
@@ -274,7 +272,7 @@
                                 <th class="align-middle px-5">Position</th> --}}
                                 <th class="align-middle px-5">Message</th>
                                 <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status Notes</th>
+                                <th class="align-middle px-5 text-nowrap">Status Notes</th>
                             </tr>
                         </thead>
                         <tbody id="leaveDetailsTableBody">
