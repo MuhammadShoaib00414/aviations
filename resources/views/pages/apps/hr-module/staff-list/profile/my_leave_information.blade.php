@@ -32,7 +32,7 @@
                             {{-- <td>
 
                                     </td> --}}
-                            <td>
+                            <td class="d-flex justify-content-center">
                                 @if ($leave->status == 'Pending')
                                     <div class="label-warning-ActStaff text-light rounded w-75px">
                                         {{ $leave->status }}
@@ -49,7 +49,7 @@
                                     <!-- The "Review Required" link -->
                                     <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                         data-leave-id="{{ $leave->id }}"
-                                        class="label-warning-new text-light px-2 rounded text-nowrap">
+                                        class="bg-info text-light px-2 rounded text-nowrap" style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                         Review Required
                                     </a>
                                 @endif

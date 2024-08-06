@@ -13,30 +13,30 @@
                         {{ __('Create New Asset') }}
                     </h5>
                     <button type="button" class="w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
 
 
                 {{ Form::open(['url' => 'hr/account-assets', 'method' => 'post']) }}
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6">
                             <div class="form-group">
-                                {{ Form::label('employee', __('Employee Name'), ['class' => 'form-label']) }}
+                                {{ Form::label('employee', __('Employee Name'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
                                     {{-- select2 --}}
-                                    {{ Form::select('employee_id[]', $employeeassets, null, ['class' => 'form-control selected', 'required' => 'required']) }}
+                                    {{ Form::select('employee_id[]', $employeeassets, null, ['class' => 'input rounded h-25px selected', 'required' => 'required']) }}
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-lg-6 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6">
                             <div class="form-group">
-                                {{ Form::label('name', __('Name'), ['class' => 'form-label']) }}
+                                {{ Form::label('name', __('Name'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::text('name', null, ['class' => 'form-control', 'placeholder' => __('Enter Asset Name')]) }}
+                                    {{ Form::text('name', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Asset Name')]) }}
                                 </div>
 
                             </div>
@@ -44,26 +44,26 @@
 
                         <div class="col-lg-4 col-md-6 col-sm-6">
                             <div class="form-group">
-                                {{ Form::label('amount', __('Amount'), ['class' => 'form-label']) }}
+                                {{ Form::label('amount', __('Amount'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::number('amount', '', ['class' => 'form-control', 'required' => 'required', 'step' => '0.01', 'placeholder' => __('Enter Amount')]) }}
+                                    {{ Form::number('amount', '', ['class' => 'input rounded h-25px', 'required' => 'required', 'step' => '0.01', 'placeholder' => __('Enter Amount')]) }}
                                 </div>
 
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('vendor', __('Vendor'), ['class' => 'form-label']) }}
+                                {{ Form::label('vendor', __('Vendor'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::text('vendor', null, ['class' => 'form-control', 'placeholder' => __('Enter Asset vendor')]) }}
+                                    {{ Form::text('vendor', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Asset vendor')]) }}
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('purchase_date', __('Assigned Date'), ['class' => 'form-label']) }}
+                                {{ Form::label('purchase_date', __('Assigned Date'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
                                     {{-- {{ Form::text('purchase_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
                                     {{ Form::text('purchase_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
@@ -72,9 +72,9 @@
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('supported_date', __('Support Until'), ['class' => 'form-label']) }}
+                                {{ Form::label('supported_date', __('Support Until'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
                                     {{-- {{ Form::text('supported_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
                                     {{ Form::text('supported_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
@@ -83,49 +83,49 @@
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('asset_id', __('Asset ID'), ['class' => 'form-label']) }}
+                                {{ Form::label('asset_id', __('Asset ID'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::text('asset_id', null, ['class' => 'form-control', 'placeholder' => __('Enter Asset ID')]) }}
+                                    {{ Form::text('asset_id', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Asset ID')]) }}
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-sm-6">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('category', __('Category'), ['class' => 'form-label']) }}
+                                {{ Form::label('category', __('Category'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::text('category', null, ['class' => 'form-control', 'placeholder' => __('Enter Category Name')]) }}
-                                </div>
-
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-md-6 col-sm-6">
-                            <div class="form-group">
-                                {{ Form::label('location', __('Location'), ['class' => 'form-label']) }}
-                                <div class="form-icon-user">
-                                    {{ Form::text('location', null, ['class' => 'form-control', 'placeholder' => __('Enter location')]) }}
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-6 col-sm-6">
-                            <div class="form-group">
-                                {{ Form::label('Warranty', __('warranty'), ['class' => 'form-label']) }}
-                                <div class="form-icon-user">
-                                    {{ Form::text('warranty', null, ['class' => 'form-control', 'placeholder' => __('Enter Warranty')]) }}
+                                    {{ Form::text('category', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Category Name')]) }}
                                 </div>
 
                             </div>
                         </div>
 
-                        <div class="col-lg-12 col-md-12 col-sm-12">
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
                             <div class="form-group">
-                                {{ Form::label('description', __('Description'), ['class' => 'form-label']) }}
+                                {{ Form::label('location', __('Location'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::textarea('description', null, ['class' => 'form-control', 'rows' => '3', 'placeholder' => __('Enter Description')]) }}
+                                    {{ Form::text('location', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter location')]) }}
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
+                            <div class="form-group">
+                                {{ Form::label('Warranty', __('warranty'), ['class' => 'form-label mb-0']) }}
+                                <div class="form-icon-user">
+                                    {{ Form::text('warranty', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Warranty')]) }}
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-12 col-md-12 col-sm-12 mt-4">
+                            <div class="form-group">
+                                {{ Form::label('description', __('Description'), ['class' => 'form-label mb-0']) }}
+                                <div class="form-icon-user">
+                                    {{ Form::textarea('description', null, ['class' => 'input rounded', 'rows' => '3', 'placeholder' => __('Enter Description')]) }}
                                 </div>
 
                             </div>
@@ -134,7 +134,7 @@
 
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer pt-2">
                     <input type="button" value="Cancel" class="btn btn-light" data-bs-dismiss="modal">
                     <input type="submit" value="{{ __('Create') }}" class="submitButton">
                 </div>
@@ -287,25 +287,27 @@
                                     <td class="Action">
                                         <span class="d-flex">
                                             <div class="btn-group btn-group-sx p-0">
-                                            @can('Edit Assets')
+                                                @can('Edit Assets')
                                                     <a href="#" data-size="lg"
                                                         class="editBtn text-white rounded-start ps-2 pe-1"
                                                         data-url="{{ route('hr.account-assets.edit', $asset->id) }}"
                                                         data-ajax-popup="true" data-size="md" data-bs-toggle="tooltip"
                                                         title="" data-title="{{ __('Edit Assets') }}"
-                                                        data-bs-original-title="{{ __('Edit') }}" style="padding-bottom: 0.15rem">
-Edit                                                    </a>
-                                            @endcan
+                                                        data-bs-original-title="{{ __('Edit') }}"
+                                                        style="padding-bottom: 0.15rem">
+                                                        Edit </a>
+                                                @endcan
 
-                                            @can('Delete Assets')
+                                                @can('Delete Assets')
                                                     {{ Form::open(['method' => 'DELETE', 'route' => ['hr.account-assets.destroy', $asset->id], 'id' => 'delete-form-' . $asset->id]) }}
-                                                    <a href="#" class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 pb-1"
+                                                    <a href="#"
+                                                        class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2 pb-1"
                                                         data-bs-toggle="tooltip" title="{{ __('Delete') }}"
                                                         onclick="event.preventDefault(); if(confirm('Are you sure you want to delete this asset?')) document.getElementById('delete-form-{{ $asset->id }}').submit();">
-Delete                                                    </a>
+                                                        Delete </a>
                                                     {{ Form::close() }}
-                                            @endcan
-                                        </div>
+                                                @endcan
+                                            </div>
                                         </span>
                                     </td>
                                 </tr>

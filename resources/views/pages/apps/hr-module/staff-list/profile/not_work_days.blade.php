@@ -3,77 +3,77 @@
 <script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
 
-    {{-- <div class="card-header">
+{{-- <div class="card-header">
         <h5 class="mb-0">{{ __('Not Available') }}</h5>
     </div> --}}
 
-    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-    @csrf
-    <div class="card-body">
-        <div class="row">
-            <div class="col-lg-3 col-sm-12">
-                <div class="form-group">
-                    <strong><label class="col-form-label text-dark">{{ __('Day') }}</label></strong>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-sm-12">
-                <div class="form-group">
-                    <strong><label class="col-form-label text-dark">{{ __('From') }}</label></strong>
-                </div>
-            </div>
-
-            <div class="col-lg-3 col-sm-12">
-                <div class="form-group">
-                    <strong><label class="col-form-label text-dark">{{ __('To') }}</label></strong>
-                </div>
+{{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+@csrf
+<div class="card-body">
+    <div class="row">
+        <div class="col-lg-3 col-sm-12">
+            <div class="form-group">
+                <strong><label class="col-form-label text-dark">{{ __('Day') }}</label></strong>
             </div>
         </div>
 
-      
+        <div class="col-lg-3 col-sm-12">
+            <div class="form-group">
+                <strong><label class="col-form-label text-dark">{{ __('From') }}</label></strong>
+            </div>
+        </div>
 
-        @php $currentDay = null; @endphp
-        @foreach ($employeenotavailability as $availability)
-            @if ($currentDay !== $availability->days)
-                @php $currentDay = $availability->days; @endphp
-                <div class="row main-container">
-                    <div class="col-lg-3 col-sm-12">
-                        <div class="form-group">
-                            <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
-                        </div>
-                    </div>
-                    <div class="col-lg-9 col-sm-12 time-ranges">
-            @endif
-            <div class="row time-range">
-                <div class="col-lg-4 col-sm-12">
+        <div class="col-lg-3 col-sm-12">
+            <div class="form-group">
+                <strong><label class="col-form-label text-dark">{{ __('To') }}</label></strong>
+            </div>
+        </div>
+    </div>
+
+
+
+    @php $currentDay = null; @endphp
+    @foreach ($employeenotavailability as $availability)
+        @if ($currentDay !== $availability->days)
+            @php $currentDay = $availability->days; @endphp
+            <div class="row main-container">
+                <div class="col-lg-3 col-sm-12">
                     <div class="form-group">
-                        <input class="form-control"
-                            name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
-                            id="timePicker"
-                            value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
-                            autocomplete="off">
+                        <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
-                <div class="col-lg-4 col-sm-12">
-                    <div class="form-group">
-                        <input class="form-control" id="timePicker"
-                            name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
-                            value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
-                            autocomplete="off">
-                    </div>
-                </div>
-                <div class="col-lg-4 col-sm-12">
-                    @if ($availability->time_index == 0)
-                        <button type="button" class="btn btn-sm btn-primary add-time-range"><i
-                                class="fa fa-plus"></i></button>
-                    @else
-                        <button type="button" class="btn btn-sm btn-danger remove-time-range"><i
-                                class="fa fa-trash"></i></button>
-                    @endif
+                <div class="col-lg-9 col-sm-12 time-ranges">
+        @endif
+        <div class="row time-range">
+            <div class="col-lg-4 col-sm-12">
+                <div class="form-group">
+                    <input class="form-control"
+                        name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
+                        id="timePicker"
+                        value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
+                        autocomplete="off">
                 </div>
             </div>
-            @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
-    </div>
+            <div class="col-lg-4 col-sm-12">
+                <div class="form-group">
+                    <input class="form-control" id="timePicker"
+                        name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
+                        value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
+                        autocomplete="off">
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-12">
+                @if ($availability->time_index == 0)
+                    <button type="button" class="btn btn-sm btn-primary add-time-range"><i
+                            class="fa fa-plus"></i></button>
+                @else
+                    <button type="button" class="btn btn-sm btn-danger remove-time-range"><i
+                            class="fa fa-trash"></i></button>
+                @endif
+            </div>
+        </div>
+        @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
+</div>
 </div>
 @endif
 @endforeach
@@ -82,7 +82,7 @@
 <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
 <input type="hidden" name="user_profile" value="not_work_availability">
 <div class="col-lg-12 text-end">
-    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 7rem !important">
+    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 8rem !important">
 </div>
 </div>
 
