@@ -27,26 +27,67 @@
                     Apply For Leave
                 </button>
             </div>
-            <div class="col">
-                <div class="d-flex justify-content-end">
-                    <a href="{{ route('hr.employee.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
-                        data-bs-original-title="{{ __('Export') }}" class="btn btn-sm btn-primary">
-                        <i class="ti ti-file-export"></i> Export Report
-                    </a>
+            <div class="col-sm-5 mt-1 ">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
+                        <i class="ki-duotone ki-exit-down fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export Report
+                    </button>
+                    <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                        </div>
+                    </div>
+                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                    <div data-kt-docs-table-toolbar="base">
+                        <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
+                            <i class="ki-duotone ki-filter fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Filters
+                        </button>
+                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                            <div class="px-7 py-5">
+                                <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                            </div>
+                            <div class="separator border-gray-200"></div>
+                            <div class="px-7 py-5">
+                                <section class="mb-10">
+                                    <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                    <div class="d-flex flex-column flex-wrap fw-semibold">
+                                        <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
 
-                    <a href="#" data-url="{{ route('hr.employee.file.import') }}" data-ajax-popup="true"
-                        data-title="{{ __('Import  Employee CSV File') }}" data-bs-toggle="tooltip" title=""
-                        class="btn btn-sm btn-primary ms-2" data-bs-original-title="{{ __('Import') }}">
-                        <i class="ti ti-file"></i> Import Report
-                    </a>
+                                            <option selected="" value="Y">Online</option>
+                                            <option value="N">Offline</option>&gt;
+                                        </select>
+                                    </div>
+                                </section>
+
+                                <div class="d-flex justify-content-end">
+                                    <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                    <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-xl-12">
-
-                <div class="card-header card-body table-border-style">
-                    {{-- <h5></h5> --}}
                     <div class="table-responsive">
                         <table class="table tableStandard" id="pc-dt-simple6">
                             <thead>
@@ -93,7 +134,6 @@
                             </tbody>
                         </table>
                     </div>
-                </div>
             </div>
 
 
@@ -117,14 +157,14 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Apply for Leave
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal"
                             aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
                     <div class="modal-body py-2">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
                                 <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
@@ -139,9 +179,7 @@
                                     </select>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row pb-2">
-                            <div class="col-lg-6 col-md-12">
+                            <div class="col-lg-6 col-sm-6">
                                 <div class="form-group mb-0">
                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
                                     <input type="file" class="form-control" id="profile" name="profile" />
@@ -174,7 +212,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="10"></textarea>
+                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="3"></textarea>
                                 </div>
                             </div>
                         </div>

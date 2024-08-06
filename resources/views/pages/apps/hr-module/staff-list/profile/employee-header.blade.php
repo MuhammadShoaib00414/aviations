@@ -22,6 +22,14 @@
 
     }
 @endphp
+<style>
+    .btn-group-sm>.btn, .btn-sm {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: 0.425rem;
+}
+</style>
 <div class="card">
     <div class="card-header pb-2">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
@@ -75,9 +83,9 @@
                             @endphp
                             {{$positions->name ?? 'N/A'}}
                         </h5>
-                        
 
-                           
+
+
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $userDetail->email }}</h5>
                             <h5 class="mb-0 text-muted p-1">
@@ -85,7 +93,7 @@
                                 @php
                                     if (isset($userDetail) && $userDetail) {
                                         $airports = DB::table('users')->where('id', $userDetail->user_id)->first();
-                            
+
                                         if ($airports) {
                                             $airport_name = DB::table('airports')->where('id', $airports->airport_id)->first();
                                             if ($airport_name) {
@@ -101,7 +109,7 @@
                                     }
                                 @endphp
                             </h5>
-                            
+
                     </div>
                 </div>
                 <div class="d-flex flex-wrap flex-stack">
@@ -136,8 +144,8 @@
 
                     <div class="d-flex flex-column">
                         <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? '' }}</h4>
-                       
-                        <h5 class="mb-0 text-muted p-1"> 
+
+                        <h5 class="mb-0 text-muted p-1">
                             <i class="fa fa-user"></i>
                             @php
                                 $positions = null;
@@ -147,17 +155,17 @@
                             @endphp
                             {{$positions->name ?? 'N/A'}}
                         </h5>
-                        
+
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $employeesReportingTo->email ?? '' }}</h5>
 
-                            <h5 class="mb-0 text-muted p-1"> 
+                            <h5 class="mb-0 text-muted p-1">
                                 <i class="fa fa-map-marker" aria-hidden="true"></i>
-                            
+
                                 @php
                                     if ($employeesReportingTo) {
                                         $airports = DB::table('users')->where('id', $employeesReportingTo->user_id)->first();
-                            
+
                                         if ($airports) {
                                             $airport_name = DB::table('airports')->where('id', $airports->airport_id)->first();
                                             if ($airport_name) {
@@ -173,7 +181,7 @@
                                     }
                                 @endphp
                             </h5>
-                            
+
                     </div>
 
                 </div>

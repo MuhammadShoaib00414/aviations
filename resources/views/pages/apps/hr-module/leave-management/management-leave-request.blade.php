@@ -9,7 +9,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Leave Management</a></li>
+                           <li><a href="#" class="w-200px">Leave Management</a></li>
             </ul>
         </div>
     </div>
@@ -150,14 +150,14 @@
                                             <td>{{ $i++ }}</td>
                                             <td></td>
 
-                                            <td>
+                                            <td class="text-start">
                                                 @if ($leave->status == 'Pending')
-                                                    <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px">
                                                         {{ $leave->status }}
                                                     </div>
                                                 @elseif($leave->status == 'review-required')
                                                     <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                        class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                    class="label-warning-new text-light text-center px-2 rounded text-nowrap py-1">
                                                         Review Required
                                                     </a>
                                                 @elseif($leave->status == 'Approved')
@@ -273,75 +273,78 @@
 
         <!-- Edit Position Modal -->
 
-        <div class="modal fade" id="manageaction" tabindex="-1" role="dialog" aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-light">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Leave Action
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        {{ Form::open(['url' => 'leave/changeaction', 'method' => 'post', 'id' => 'leave-action-form']) }}
-                        <div class="modal-body">
-                            <div class="row">
-                                <div class="col-12">
-                                    <table class="table modal-table" id="leave-details">
-                                        <tr role="row">
-                                            <th>{{ __('Employee') }}</th>
-                                            <td id="employee-name"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('Leave Type ') }}</th>
-                                            <td id="leave-type"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('Applied On') }}</th>
-                                            <td id="applied-on"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('Start Date') }}</th>
-                                            <td id="start-date"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('End Date') }}</th>
-                                            <td id="end-date"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('Leave Reason') }}</th>
-                                            <td id="leave-reason"></td>
-                                        </tr>
-                                        <tr>
-                                            <th>{{ __('Status') }}</th>
-                                            <td id="leave-status"></td>
-                                        </tr>
-                                        <input type="hidden" id="leave-id" name="leave_id">
-                                    </table>
-                                    <div id="change-reason-container" style="display: none;">
-                                        <label for="remark">{{ __('New Leave Reason') }}</label>
-                                        <input type="hidden" name="changeStatus" id="changeStatus"
-                                            value="changeStatus">
-                                        <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px"
-                                            id="save-change-btn">Save</button>
+            <div class="modal fade" id="manageaction" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                            <h5 class="modal-title fs-6 text-white fw-light">
+                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                    height="35px">
+                                Leave Action
+                            </h5>
+                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                data-bs-dismiss="modal" aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                        <div class="modal-body py-2">
+                            {{ Form::open(['url' => 'leave/changeaction', 'method' => 'post', 'id' => 'leave-action-form']) }}
+                            <div class="modal-body p-0">
+                                <div class="row">
+                                    <div class="col-12">
+                                        <table class="table modal-table tableStandard" id="leave-details">
+                                            <tr role="row">
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Employee') }}</th>
+                                                <td id="employee-name"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Leave Type ') }}</th>
+                                                <td id="leave-type"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Applied On') }}</th>
+                                                <td id="applied-on"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Start Date') }}</th>
+                                                <td id="start-date"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('End Date') }}</th>
+                                                <td id="end-date"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Leave Reason') }}</th>
+                                                <td id="leave-reason"></td>
+                                            </tr>
+                                            <tr>
+                                                <th class="px-4 text-nowrap" style="text-align: start !important">{{ __('Status') }}</th>
+                                                <td id="leave-status"></td>
+                                            </tr>
+                                            <input type="hidden" id="leave-id" name="leave_id">
+                                        </table>
+                                        <div id="change-reason-container" style="display: none;">
+                                            <label for="remark">{{ __('New Leave Reason') }}</label>
+                                            <input type="hidden" name="changeStatus" id="changeStatus"
+                                                value="changeStatus">
+                                            <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
+                                            <button type="button" class="submitButton h-25px"
+                                                id="save-change-btn">Save</button>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
+                            <div class="modal-footer pt-2">
+                                <button type="button" class="submitButton submitButton-green"
+                                    id="approve-btn">Approve</button>
+                                <button type="button" class="submitButton submitButton-red"
+                                    id="reject-btn">Reject</button>
+                                <button type="button" class="submitButton"
+                                    id="change-btn">Change</button>
+                            </div>
+                            {{ Form::close() }}
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="label-warning-PlnStaff  text-light rounded w-75px"
-                                id="approve-btn">Approve</button>
-                            <button type="button" class="bg-danger text-light rounded w-75px"
-                                id="reject-btn">Reject</button>
-                            <button type="button" class="bg-dark bg-opacity-50 text-light rounded"
-                                id="change-btn">Change</button>
-                        </div>
-                        {{ Form::close() }}
+
                     </div>
                 </div>
             </div>
@@ -1554,6 +1557,7 @@
                 </table>
             </div>
         </div>
+    </div>
     </div>
     </div>
     </div>
