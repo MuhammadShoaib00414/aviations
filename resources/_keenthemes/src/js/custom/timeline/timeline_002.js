@@ -1367,24 +1367,11 @@ links.Timeline.prototype.repaintAxisMinorLine = function (x) {
         line = minorLines[index];
     }
     else {
-        let cur_dtime = new Date(this.screenToTime(0));
-        let formattedDate2 = cur_dtime.toLocaleString('en-US', {
-            year: 'numeric',
-            month: 'short',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit',
-            hour12: false
-        });
         // create vertical line
         line = document.createElement("DIV");
-        line.className = "timeline-axis-grid timeline-axis-grid-minor 1";
+        line.className = "timeline-axis-grid timeline-axis-grid-minor";
         line.style.position = "absolute";
         line.style.width = "0px";
-        //line.title = "Current Time: " + formattedDate2;
-        let date = this.screenToTime(x);
-        line.title = date.toLocaleString();
 
         frame.appendChild(line);
         minorLines.push(line);
