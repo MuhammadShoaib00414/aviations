@@ -29,14 +29,17 @@
             </div>
             <div class="col-sm-5 mt-1 ">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                         <i class="ki-duotone ki-exit-down fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         Export Report
                     </button>
-                    <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
                         <div class="menu-item px-3">
                             <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                         </div>
@@ -52,14 +55,16 @@
                     </div>
                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                     <div data-kt-docs-table-toolbar="base">
-                        <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
+                        <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
                             <i class="ki-duotone ki-filter fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Filters
                         </button>
-                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                            id="kt-toolbar-filter">
                             <div class="px-7 py-5">
                                 <div class="fs-4 text-dark fw-bold">Filter Options</div>
                             </div>
@@ -68,7 +73,8 @@
                                 <section class="mb-10">
                                     <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                     <div class="d-flex flex-column flex-wrap fw-semibold">
-                                        <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                        <select class="form-select form-select-sm form-select-solid"
+                                            name="filter_status" id="filter_status">
 
                                             <option selected="" value="Y">Online</option>
                                             <option value="N">Offline</option>&gt;
@@ -77,8 +83,10 @@
                                 </section>
 
                                 <div class="d-flex justify-content-end">
-                                    <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                    <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                    <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                    <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        data-kt-docs-table-filter="filter">Apply</button>
                                 </div>
                             </div>
                         </div>
@@ -88,52 +96,58 @@
         </div>
         <div class="row">
             <div class="col-xl-12">
-                    <div class="table-responsive">
-                        <table class="table tableStandard" id="pc-dt-simple6">
-                            <thead>
+                <div class="table-responsive">
+                    <table class="table tableStandard" id="pc-dt-simple6">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-1">{{ __('Year') }}</th>
+                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($leaves as $leave)
+                                {{-- @if ($leave->status == 'Pending') --}}
                                 <tr>
-                                    <th class="px-4 py-1">{{ __('Year') }}</th>
-                                    <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                                    <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                                    <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
-                                    <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                                    <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                                    <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($leaves as $leave)
-                                    {{-- @if ($leave->status == 'Pending') --}}
-                                    <tr>
-                                        <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                        </td>
-                                        <td>{{ $leave->leaveType->days }}</td>
-                                        <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                                        </td>
+                                    <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
+                                    </td>
+                                    <td>{{ $leave->leaveType->days }}</td>
+                                    <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                    </td>
+
+                                    @if ($leave->status == 'Approved')
+                                        <td>0</td>
+                                    @else
                                         <td>{{ $leave->total_leave_days }}</td>
+                                    @endif
+
+                                    @if ($leave->status == 'Approved')
+                                        <td>{{ $leave->total_leave_days }}</td>
+                                    @else
+                                        <td>0</td>
+                                    @endif
+
+                                    <td>
                                         @if ($leave->status == 'Approved')
-                                            <td>{{ $leave->total_leave_days }}</td>
+                                            {{ $leave->leaveType->days - $leave->total_leave_days }}
                                         @else
-                                            <td>0</td>
+                                            {{ $leave->leaveType->days }}
                                         @endif
-
-                                        <td>
-                                            @if ($leave->status == 'Approved')
-                                                {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                            @else
-                                                {{ $leave->leaveType->days }}
-                                            @endif
-                                        </td>
+                                    </td>
 
 
 
-                                        <td>{{ $leave->leave_reason }}</td>
-                                    </tr>
-                                    {{-- @endif --}}
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
+                                    <td>{{ $leave->leave_reason }}</td>
+                                </tr>
+                                {{-- @endif --}}
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
 
@@ -166,7 +180,8 @@
                         <div class="row">
                             <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
-                                <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
+                                <input type="hidden" name="designation_id"
+                                    value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
                                     <select name="leave_type_id" id="leave_type_id" class="form-control select">
@@ -257,7 +272,8 @@
                     var end = new Date(endDate);
                     if (startDate > endDate) {
                         alert(
-                        "The start date cannot be later than the end date. Please choose a valid date range.");
+                            "The start date cannot be later than the end date. Please choose a valid date range."
+                        );
                         $('.total_days').val('');
                         return; // Exit the function if the date range is invalid
                     }
@@ -265,7 +281,7 @@
                     if (!isNaN(start) && !isNaN(end)) {
                         var timeDiff = end - start;
                         var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
-                        1; // Add 1 to include the end date in the count
+                            1; // Add 1 to include the end date in the count
                         $('.total_days').val(daysDiff);
                     } else {
                         $('.total_days').val('');
