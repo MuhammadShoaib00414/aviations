@@ -89,7 +89,7 @@ class FlightCommController extends Controller
                       ->whereNotNull('sta')
                       ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
                 break;
-            case "cancelled_flight":
+            case "cancelled_flights":
                 $query->where('status', 'Cancelled')
                       ->where(function ($query) use ($h_airports) {
                           $query->whereIn('departure_airport_id', $h_airports)
@@ -704,7 +704,55 @@ class FlightCommController extends Controller
 
         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
 
-        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers','h_airports'));
+
+
+        $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id',$flight_id)->first();
+        if (!empty($sequence_flight)) {
+            $airline_id             =   $sequence_flight->airline_id;
+            $departure_airport_id   =   $sequence_flight->departure_airport_id;
+            $arrival_airport_id     =   $sequence_flight->arrival_airport_id;
+            $inbound_pairing_flight =   "";
+            $outbound_pairing_flight=   "";
+            
+            if (in_array($departure_airport_id, $h_airports)) {
+                $endDateTime = Carbon::create($sequence_flight->scheduled_departure_time);
+                $startDateTime = $endDateTime->copy()->subHours(24);
+                
+                $inbound_pairing_flight     =   \App\Models\Admin\FlightSequences::where('arrival_airport_id',$departure_airport_id)
+                                        ->where('airline_id',$airline_id)
+                                        ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                            $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                                ->where('scheduled_departure_time', '<=', $endDateTime);
+                                        })
+                                        ->where(function($query) use($sequence_flight) {
+                                            $query->where('paired_id', $sequence_flight->flight_id)
+                                                  ->orWhere('flight_id', $sequence_flight->paired_id);
+                                        })
+                                       ->whereNotNull('airline_id')
+                                       ->orderBy('scheduled_arrival_time','DESC')
+                                       ->first();
+
+            } elseif (in_array($arrival_airport_id,$h_airports)) {
+                $startDateTime = Carbon::create($sequence_flight->scheduled_arrival_time);
+                $endDateTime = $startDateTime->copy()->addHours(24);
+
+                $outbound_pairing_flight  =   \App\Models\Admin\FlightSequences::where('arrival_airport_id',$departure_airport_id)
+                                        ->where('airline_id',$airline_id)
+                                        ->where(function ($query) use ($startDateTime, $endDateTime) {
+                                            $query->where('scheduled_arrival_time', '>=', $startDateTime)
+                                                ->where('scheduled_departure_time', '<=', $endDateTime);
+                                        })
+                                        ->where(function($query) use($sequence_flight) {
+                                            $query->where('paired_id', $sequence_flight->flight_id)
+                                                  ->orWhere('flight_id', $sequence_flight->paired_id);
+                                        })
+                                       ->whereNotNull('airline_id')
+                                       ->orderBy('scheduled_departure_time','DESC')
+                                       ->first();
+            }
+        }
+
+        return view('pages.apps.flight-comms.flight-comms-detail',compact('flight_details','flight_messages','chat_flight','aircraftTypes','aircrafts','flight_numbers','h_airports','inbound_pairing_flight','outbound_pairing_flight'));
     }
 
     public function check_in_save(Request $request)

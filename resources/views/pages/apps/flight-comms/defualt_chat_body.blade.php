@@ -85,64 +85,11 @@
 
                                 <div class="col-sm-12 col-xs-12 chat" tabindex="5001">
                                     <div class=" decor-default">
-                                        <div class="chat-body" id="chat-body">
-
-                                            {{-- @foreach ($chat_flight as $sub)
-                                            @if ($sub->sender_id == '1')
-
-                                            <div class="answer right float-end">
-                                                <div class="avatar h-40px w-40px">
-                                                    <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                        class="rounded-circle" alt="User name">
-                                                    <div class="status offline"></div>
-                                                </div>
-                                                <div class="text text-dark ">
-                                                    <div class="name text-end">Alexander Herthic - FRA
-                                                    </div>
-                                                    {{$sub->message}}
-                                                    <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                </div>
-                                            </div>
-                                            @else
-                                            <div>
-                                                <div class="answer left text-start float-start">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar1.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status online"></div>
-                                                    </div>
-                                                    <div class="text text-dark">
-                                                        <div class="name">Alexander Herthic - HAM</div>
-                                                        {{$sub->message}}
-                                                        <div class="time">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            @endif
-                                            @endforeach --}}
-
-
+                                        <div  id="chat-body">
 
 
                                         </div>
 
-                                        {{-- <div class="appendme ">
-                                            <div id="appendTemplate" style="display: none">
-                                                <div class="answer right float-end ">
-                                                    <div class="avatar h-40px w-40px">
-                                                        <img src="https://bootdey.com/img/Content/avatar/avatar2.png"
-                                                            class="rounded-circle" alt="User name">
-                                                        <div class="status offline"></div>
-                                                    </div>
-                                                    <div class="text text-dark check">
-                                                        <div class="name text-end">Alexander Herthic - FRA
-                                                        </div>
-                                                        <div id="chat_message_show"></div>
-                                                        <div class="time text-end">07 NOV, 2023 22:00</div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> --}}
                                     </div>
 
                                 </div>

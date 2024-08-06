@@ -38,7 +38,7 @@ class FlightCommModalResource extends JsonResource
             }
         }
 
-        $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
+        // $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
         
         $baggage = is_numeric($this->baggage)?$this->baggage:0;
         $cargo = is_numeric($this->cargo)?$this->cargo:0;
@@ -55,6 +55,369 @@ class FlightCommModalResource extends JsonResource
             $aircraft_aircraft_gate .= " | {$capacityString}";
         }
 
+        //Flight Comms
+            $flight_comms_second_row = "";
+            if(!empty($this->aircraftType?->icao)) {
+                $flight_comms_second_row .= "{$this->aircraftType?->icao}";
+            }
+
+            $flight_comms_second_row .= ' | '.$this->aircraft?->name;
+
+            if(!empty($capacityString)) {
+                $flight_comms_second_row .= " | <span class='cfgHeading'>CFG</span> {$capacityString}";
+            }
+
+            //Booked Pax Begin
+                $booked_pax_string  =   "";
+                if (!empty($this->capacity_f) && $this->capacity_f != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_a_booked'])
+                                ? $item['pax_a_booked']
+                                : 0;
+                        }                         
+                    }
+
+                    if (!empty($this->pax_a_booked) && $this->pax_a_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_a_booked) ? $this->pax_a_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'F'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_j) && $this->capacity_j != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_c_booked'])
+                                ? $item['pax_c_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_c_booked) ? $this->pax_c_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'J'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_c) && $this->capacity_c != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_c_booked'])
+                                ? $item['pax_c_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_c_booked) ? $this->pax_c_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'C'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_s) && $this->capacity_s != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_w_booked'])
+                                ? $item['pax_w_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_w_booked) ? $this->pax_w_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'S'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_w) && $this->capacity_w != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_w_booked'])
+                                ? $item['pax_w_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_w_booked) ? $this->pax_w_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'W'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_m) && $this->capacity_m != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_y_booked'])
+                                ? $item['pax_y_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'M'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_y) && $this->capacity_y != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_y_booked'])
+                                ? $item['pax_y_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'Y'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->flag_mvt_ldm) && $this->flag_mvt_ldm != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_y_booked'])
+                                ? $item['pax_y_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
+                    }
+
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= 'Y'.$booked_pax_total.' ';
+                    }
+                }
+
+                if (!empty($this->pax_inf_booked) && $this->pax_inf_booked != '-') {
+                    $booked_pax_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $booked_pax_total += is_numeric($item['pax_inf_booked'])
+                                ? $item['pax_inf_booked']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_inf_booked) && $this->pax_inf_booked != '-' ) {
+                        $booked_pax_total += is_numeric($this->pax_inf_booked)
+                                        ? $this->pax_inf_booked
+                                        : 0;;
+                    }
+                    if ($booked_pax_total > 0) {
+                        $booked_pax_string .= $booked_pax_total.' INF'.' ';
+                    }
+                }
+
+                if (!empty($booked_pax_string)) {
+                    $flight_comms_second_row .= " | <span class='bkdHeading'>BKD</span> {$booked_pax_string}";
+                }
+            //Booked Pax Begin
+
+            //Actual Pax Begin
+                $actual_pax_string  =   "";
+
+                if (!empty($this->capacity_f) && $this->capacity_f != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_a_actual'])
+                                ? $item['pax_a_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_a_actual) && $this->pax_a_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_a_actual)
+                                        ? $this->pax_a_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'F'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_j) && $this->capacity_j != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_c_actual'])
+                                ? $item['pax_c_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_c_actual) && $this->pax_c_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_c_actual)
+                                        ? $this->pax_c_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'J'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_c) && $this->capacity_c != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_c_actual'])
+                                ? $item['pax_c_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_c_actual) && $this->pax_c_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_c_actual)
+                                        ? $this->pax_c_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'C'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_s) && $this->capacity_s != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_w_actual'])
+                                ? $item['pax_w_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_w_actual) && $this->pax_w_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_w_actual)
+                                        ? $this->pax_w_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'S'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_w) && $this->capacity_w != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_w_actual'])
+                                ? $item['pax_w_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_w_actual) && $this->pax_w_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_w_actual)
+                                        ? $this->pax_w_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'W'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_m) && $this->capacity_m != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_y_actual'])
+                                ? $item['pax_y_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_y_actual)
+                                        ? $this->pax_y_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'M'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->capacity_y) && $this->capacity_y != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_y_actual'])
+                                ? $item['pax_y_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_y_actual)
+                                        ? $this->pax_y_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'Y'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->flag_mvt_ldm) && $this->flag_mvt_ldm != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_y_actual'])
+                                ? $item['pax_y_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_y_actual)
+                                        ? $this->pax_y_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= 'Y'.$pax_actual_total.' ';
+                    }
+                }
+
+                if (!empty($this->pax_inf_actual) && $this->pax_inf_actual != '-') {
+                    $pax_actual_total = 0;
+                    if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                        foreach ($this->sector_ldm as $item) {
+                            $pax_actual_total += is_numeric($item['pax_inf_actual'])
+                                ? $item['pax_inf_actual']
+                                : 0;
+                        }                         
+                    }
+                    if (!empty($this->pax_inf_actual) && $this->pax_inf_actual != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_inf_actual)
+                                        ? $this->pax_inf_actual
+                                        : 0;
+                    }
+                    if ($pax_actual_total > 0) {
+                        $actual_pax_string .= $pax_actual_total.' INF'.' ';
+                    }
+                }
+
+                if (!empty($actual_pax_string)) {
+                    $flight_comms_second_row .= " | <span class='actHeading'>ACT</span> {$actual_pax_string}";
+                }
+            //Actual Pax End
+        //Flight Comms
+
         return [
             'id' => $this->id,
             'aircraft_type_id'  =>  $this->aircraft_type_id??'',
@@ -69,6 +432,7 @@ class FlightCommModalResource extends JsonResource
             'scheduled_arrival_time' => $scheduledArrivalTime->format('H:i'),
             'scheduled_arrival_date' => $scheduledArrivalTime->format('d M y'),
             'aircraft_aircraft_gate' => $aircraft_aircraft_gate,
+            'flight_comms_second_row'   =>  $flight_comms_second_row,
             'airline' => [
                 'id' => $this->airline?->id,
                 'name' => $this->airline?->name,

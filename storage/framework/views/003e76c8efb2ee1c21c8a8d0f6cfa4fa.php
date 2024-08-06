@@ -99,7 +99,7 @@
     <!--  Remove Flight Modal Begin -->
     <div class="modal fade" id="removeFlightModalMain" role="dialog" aria-labelledby="toddlersLabel"
         aria-modal="true">
-        <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-dialog modal-lg w-lg-600px  " role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -112,11 +112,11 @@
                     </button>
                 </div>
                 <form action="javascript:void(0)" id="remove_flight_form_main" method="POST">
-                    <div class="modal-body py-4" id="removeFlightModalMainBody">
-                        
+                    <div class="modal-body py-4 px-3" id="removeFlightModalMainBody">
+
                     </div>
                     <div class="modal-footer py-1">
-                        <div class=" d-flex mt-4">
+                        <div class=" d-flex">
                             <button type="submit" id="removeFlight" class="submitButton">Remove</button>
                             <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Close</button>
                         </div>
@@ -146,11 +146,11 @@
                 </div>
 
                 <form action="javascript:void(0)" id="cancel_flight_form_main" method="POST">
-                    <div class="modal-body py-4" id="cancelFlightModalMainBody">
-                        
+                    <div class="modal-body py-4 px-4" id="cancelFlightModalMainBody">
+
                     </div>
                     <div class="modal-footer py-1">
-                        <div class=" d-flex mt-4">
+                        <div class=" d-flex">
                             <button type="submit" id="cancelFlight" class="submitButton">Confirm</button>
                             <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Close</button>
                         </div>
@@ -313,7 +313,7 @@
                 </div>
 
 
-                <div class="modal-body py-4 " id="pairedFlightPopupBody">
+                <div class="modal-body py-4 px-4" id="pairedFlightPopupBody">
 
                 </div>
 
@@ -812,7 +812,7 @@
                                 // $("#datetime_main").val(data.scheduled_departure_date_format);
                                 // $(".removeCancelHeadingMain").html(heading);
                                 $("#removeFlightModalMainBody").html(data);
-                                
+
                                 $("#removeFlightModalMain").modal("show");
 
                                 $('#remove_flight_form_main [data-control="select2"]').select2({ dropdownParent: "#removeFlightModalMain" });
@@ -1029,7 +1029,7 @@
                     }
                 }
             });
-            
+
             $('#remove_flight_form_main').on('submit', function() {
                 var removal_reason = $('#removal_reason_main').val() ?? '';
                 var flight_id = $('#r_flight_id').val() ?? '';

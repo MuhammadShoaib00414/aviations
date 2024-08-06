@@ -1,7 +1,7 @@
 <div class="tab-pane" id="flightMessagesTab">
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
                 role="tab" aria-selected="false" href="#pairFlightTabMain" data-bs-toggle="tab"
                 tabindex="-1">
                 Pair Flight
@@ -10,7 +10,7 @@
         </li>
 
         <li class="nav-item-inner ms-2" role="presentation">
-            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
+            <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
                 role="tab" aria-selected="true" href="#unPairFlightTabMain" data-bs-toggle="tab"
                 tabindex="-1"> Un-Pair Flight
                 <span class="underline"></span>
@@ -28,10 +28,10 @@
                             <input type="hidden" name="created_by_id" value="<?php echo e($user_id); ?>">
                             <input type="hidden" name="flight_id" id="p_flight_id_main" value="<?php echo e($flight->id); ?>">
                             <div class="row mb-2">
-                                <div class="col ">
+                                <div class="col-lg-3 col-sm-6 ">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="p_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
-                                    <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="p_airline_id_main" name="airline_id">
+                                    <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="p_airline_id_main" name="airline_id">
                                         <?php if(!empty($airline)): ?>
                                             <option  value="<?php echo e($airline->id); ?>" ><span class="w-30px"> <?php echo e($airline->icao); ?></span> |<span class="w-30px"> <?php echo e(empty($airline->iata) ? ' ' : $airline->iata); ?></span> | <?php echo e($airline->name); ?></option>
                                         <?php endif; ?>
@@ -39,9 +39,9 @@
                                     <div class="text-danger" id="error_p_airline_id_main"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-2 col-sm-6">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="p_flight_datetime_main">Date<span class="text-danger" >*</span></label>
-                                    <?php 
+                                    <?php
                                         $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
                                     ?>
                                     <input autocomplete="off" readonly class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="<?php echo e($flight_datetime); ?>" name="datetime_main" id="p_flight_datetime_main" type="text" />
@@ -49,11 +49,11 @@
                                     <div class="text-danger" id="error_p_flight_datetime_main"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-4 col-sm-6 w-225px">
                                     <label class="fw-semibold table-heading-conf mb-0" for="p_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="p_inbound_flight_id_main" name="inbound_flight_id">
+                                        <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="p_inbound_flight_id_main" name="inbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $inbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $inbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
@@ -62,7 +62,7 @@
                                                     $selected = "";
                                                     $date = "";
                                                     $timings_arr = '';
-                                                    if(!empty($inbound_flight->flightNumber)){ 
+                                                    if(!empty($inbound_flight->flightNumber)){
                                                         if(!empty($inbound_pairing_flight) && ($inbound_pairing_flight == $inbound_flight->id)){
                                                             $selected = "selected";
                                                         }
@@ -90,11 +90,11 @@
                                     <div class="text-danger" id="error_inbound_flight_id"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-3 col-sm-6 w-225px">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="p_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="p_outbound_flight_id" name="outbound_flight_id">
+                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="p_outbound_flight_id" name="outbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $outbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $outbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
@@ -102,7 +102,7 @@
                                                     $flight_info = "";
                                                     $selected = "";
                                                     $date = "";
-                                                    if(!empty($outbound_flight->flightNumber)){ 
+                                                    if(!empty($outbound_flight->flightNumber)){
                                                         if(!empty($outbound_pairing_flight) && ($outbound_pairing_flight == $outbound_flight->id)){
                                                             $selected = "selected";
                                                         }
@@ -133,9 +133,9 @@
 
                             </div>
 
-                            
+
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="btn btn-sm btn-primary pairedFlightSubmitBtn">
+                                <button type="submit" class="submitButton pairedFlightSubmitBtn">
                                     <span class="indicator-label ">Submit</span>
                                 </button>
                             </div>
@@ -156,10 +156,10 @@
                             <input type="hidden" name="created_by_id" value="<?php echo e($user_id); ?>">
                             <input type="hidden" name="flight_id" id="up_flight_id_main" value="<?php echo e($flight->id); ?>">
                             <div class="row mb-2">
-                                <div class="col ">
+                                <div class="col-lg-3 col-sm-6 ">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="up_airline_id_main">Airline / Operator<span class="text-danger">*</span></label>
 
-                                    <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="up_airline_id_main" name="airline_id">
+                                    <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="up_airline_id_main" name="airline_id">
                                         <?php if(!empty($airline)): ?>
                                             <option  value="<?php echo e($airline->id); ?>" ><span class="w-30px"> <?php echo e($airline->icao); ?></span> |<span class="w-30px"> <?php echo e(empty($airline->iata) ? ' ' : $airline->iata); ?></span> | <?php echo e($airline->name); ?></option>
                                         <?php endif; ?>
@@ -167,9 +167,9 @@
                                     <div class="text-danger" id="error_up_airline_id_main"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-2 col-sm-6">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="up_flight_datetime_main">Date<span class="text-danger" >*</span></label>
-                                    <?php 
+                                    <?php
                                         $flight_datetime = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
                                     ?>
                                     <input autocomplete="off" readonly class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker " value="<?php echo e($flight_datetime); ?>" name="datetime_main" id="up_flight_datetime_main" type="text" />
@@ -177,11 +177,11 @@
                                     <div class="text-danger" id="error_up_flight_datetime_main"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-4 col-sm-6 w-225px">
                                     <label class="fw-semibold table-heading-conf mb-0" for="up_inbound_flight_id_main">Inbound Flight No.<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select  class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="up_inbound_flight_id_main" name="inbound_flight_id">
+                                        <select  class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select"  id="up_inbound_flight_id_main" name="inbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $inbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $inbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
@@ -190,7 +190,7 @@
                                                     $selected = "";
                                                     $date = "";
                                                     $timings_arr = '';
-                                                    if(!empty($inbound_flight->flightNumber)){ 
+                                                    if(!empty($inbound_flight->flightNumber)){
                                                         if(!empty($inbound_pairing_flight) && ($inbound_pairing_flight == $inbound_flight->id)){
                                                             $selected = "selected";
                                                         }
@@ -218,11 +218,11 @@
                                     <div class="text-danger" id="error_up_inbound_flight_id_main"></div>
                                 </div>
 
-                                <div class="col">
+                                <div class="col-lg-3 col-sm-6 w-225px">
                                     <label class=" fw-semibold table-heading-conf mb-0" for="up_outbound_flight_id">Outbound Flight No<span class="text-danger" >*</span></label>
 
                                     <div class="d-flex">
-                                        <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" id="up_outbound_flight_id" name="outbound_flight_id">
+                                        <select class="form-select fs-8 h-25px input rounded pe-0" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="up_outbound_flight_id" name="outbound_flight_id">
                                             <option value="">Select</option>
                                             <?php $__currentLoopData = $outbound_flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $outbound_flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                                 <?php
@@ -230,7 +230,7 @@
                                                     $flight_info = "";
                                                     $selected = "";
                                                     $date = "";
-                                                    if(!empty($outbound_flight->flightNumber)){ 
+                                                    if(!empty($outbound_flight->flightNumber)){
                                                         if(!empty($outbound_pairing_flight) && ($outbound_pairing_flight == $outbound_flight->id)){
                                                             $selected = "selected";
                                                         }
@@ -261,9 +261,9 @@
 
                             </div>
 
-                            
+
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="btn btn-sm btn-primary unPairedFlightSubmitBtn">
+                                <button type="submit" class="submitButton unPairedFlightSubmitBtn">
                                     <span class="indicator-label ">Submit</span>
                                 </button>
                             </div>
@@ -274,10 +274,10 @@
             </div>
         </div>
         <!-- Un Pair Flight End -->
-        
+
     </div>
 </div>
 
 
-    
-        <?php /**PATH D:\laragon\www\ams_fr\resources\views\partials\modals\paired_flight_form_popup.blade.php ENDPATH**/ ?>
+
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\partials\modals\paired_flight_form_popup.blade.php ENDPATH**/ ?>

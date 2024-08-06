@@ -20,6 +20,16 @@
     <link rel="stylesheet" href="<?php echo e(asset('datetimepicker/jquery.datetimepicker.css')); ?>">
 
     <style>
+        .fweight500 {
+            font-weight:500;
+        }
+        .gatePost {
+            font-size:1rem!important;
+            color: #11769e !important;
+            font-weight:700;
+            position: absolute;
+            bottom: 64px;
+        }
         .flightCommsLowerTab {
             border-radius: 8px;
             padding: 10px;
@@ -210,7 +220,7 @@
         .scroll-y.me-n5.h-200px.h-lg-auto.mh-500px{
             /*            flex-grow: 1;*/
             /*  overflow-y: auto;*/
-              max-height: 74vh!important;
+              max-height: 73vh!important;
         }
         /**************ADD FORM ***************/
         .timeline.timeline-5 .timeline-items .timeline-item {
@@ -239,11 +249,33 @@
             left: 0px;
         }
 
+        .timeline-desc.mt-1.cancelled.defaultLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
+            background-color: #ffffff;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
         .timeline-desc.mt-1.w-370px.lightGrayLine::before{
             content: "";
             position: absolute;
             width: 7px;
             min-height: 48px;
+            background-color: #959595;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.cancelled.lightGrayLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
             background-color: #959595;
             border:1px solid #ebecee;
             top: 0px;
@@ -261,11 +293,33 @@
             left: 0px;
         }
 
+        .timeline-desc.mt-1.cancelled.redLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
+            background-color: #eb2226;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
         .timeline-desc.mt-1.w-370px.greenLine::before{
             content: "";
             position: absolute;
             width: 7px;
             min-height: 48px;
+            background-color: rgb(12, 175, 85)!important;
+            border:1px solid #ebecee;
+            top: 0px;
+            left: 0px;
+        }
+
+        .timeline-desc.mt-1.cancelled.greenLine::before{
+            content: "";
+            position: absolute;
+            width: 7px;
+            min-height: 67px;
             background-color: rgb(12, 175, 85)!important;
             border:1px solid #ebecee;
             top: 0px;
@@ -395,7 +449,7 @@
             font-size: 1rem
         }
         .rightPanelAirlineNo {
-            color: #032E66;
+            color: #e82a2a;
         }
         .typemsg {
             border: 1px solid #c0dbfe !important;
@@ -759,12 +813,13 @@
                         </form>
 
                         <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
-                            <span style="position: absolute; left: 5px;">Flight Details</span>
+                            
                             <span class="text-danger" id="headerDate"></span>
+                            <span style="position: absolute; right: 0px;" class="timeNow" id="timeNow" style="color: #ff0400"></span>
                         </div>
 
                     </div>
-                    <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
+                    <div class="card-body p-1 " id="kt_chat_contacts_body">
                         <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                             data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
@@ -788,7 +843,12 @@
             </div>
 
             <div class="flightcommdetailget rightSide">
+                <?php echo $__env->make('pages/apps/flight-comms/defualt_chat_body', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
             </div>
+                <div id="defualt_chat_body" style="display: none;">
+                    <?php echo view('pages.apps.flight-comms.defualt_chat_body'); ?>
+
+                </div>
         </div>
     </div>
 
@@ -798,6 +858,25 @@
     <script src="<?php echo e(asset('datetimepicker/jquery.datetimepicker.full.min.js')); ?>"></script>
 
     <script>
+        function initializeTime(){
+            updateTime();
+            window.setInterval(updateTime, 1000);
+        }
+
+        initializeTime();
+        /**
+         * Time UTC in Real Time
+         */
+        function updateTime(){
+            var timeNow = $('#timeNow'), now;
+            if (timeNow.length > 0){
+                //   time.innerText = new Date().toUTCString();
+                now = new Date().toUTCString();
+                now = now.split(' ')[4];
+                timeNow.text(now +" UTC");
+            }
+        }
+
         var loadFlightsInterval;
         var dataTable;
         var totalRecords = 0;
@@ -870,9 +949,9 @@
         $(document).ready(function() {
             loadFlights();
 
-            // loadFlightsInterval = setInterval(function() {
-            //     loadFlights(true);
-            // }, 10000);
+            loadFlightsInterval = setInterval(function() {
+                loadFlights(true);
+            }, 11000);
 
             // $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
             //     loadFlights(true);
@@ -981,6 +1060,16 @@
             let url = new URL(currentUrl);
             var date = $("#input_date").val();
             let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
+
+            var now = new Date();
+            var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
+            let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
+            if(formattedDateForNow != nowUTC){
+                $("#timeNow").hide();
+            } else {
+                $("#timeNow").show();
+            }
+
             $("#headerDate").text(formattedDate)
             url.searchParams.set('date', date);
             if(flight_id != null){
@@ -999,9 +1088,9 @@
             let url = new URL(currentUrl);
             url.searchParams.delete('flight_id');
             window.history.replaceState(null, null, url);
-
+            console.log("Wor");
             $('.flightcommdetailget').empty();
-
+            $('.flightcommdetailget').html($("#defualt_chat_body").html());
             if (loadChatsInterval) {
                 clearInterval(loadChatsInterval);
             }
@@ -1054,6 +1143,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
+                    $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
                     get_attach(flight_id);
                     get_chat(flight_id);

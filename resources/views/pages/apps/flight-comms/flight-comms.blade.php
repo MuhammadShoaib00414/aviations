@@ -11,6 +11,16 @@
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
 
     <style>
+        .fweight500 {
+            font-weight:500;
+        }
+        .gatePost {
+            font-size:1rem!important;
+            color: #11769e !important;
+            font-weight:700;
+            position: absolute;
+            bottom: 63px;
+        }
         .flightCommsLowerTab {
             border-radius: 8px;
             padding: 10px;
@@ -430,7 +440,7 @@
             font-size: 1rem
         }
         .rightPanelAirlineNo {
-            color: #032E66;
+            color: #e82a2a;
         }
         .typemsg {
             border: 1px solid #c0dbfe !important;
@@ -716,7 +726,7 @@
             width:340px!important;
         }
 
-        button#arrival_flights, #departure_flights,#all_flights,#cancelled_flight:hover {
+        button#arrival_flights, #departure_flights,#all_flights,#cancelled_flights:hover {
             background-color: var(--bs-gray-300);
         }
         .leftSideSticky {
@@ -733,6 +743,10 @@
             top: 0;
             z-index: 10;
             background: white;
+        }
+        .cfgHeading, .bkdHeading, .actHeading {
+            font-weight:700!important;
+            color: rgb(12, 175, 85)!important;
         }
     </style>
 
@@ -776,7 +790,7 @@
 
                             <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 bntActive text-dark filterBtn">Departures</button>
 
-                            <button type="button" id="cancelled_flight" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
+                            <button type="button" id="cancelled_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
 
                             <a href="{{route('flight-watch')}}" target="_blank">
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
@@ -798,7 +812,7 @@
                         </div>
 
                     </div>
-                    <div class="card-body p-1 pt-5" id="kt_chat_contacts_body">
+                    <div class="card-body p-1 " id="kt_chat_contacts_body">
                         <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
                             data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                             data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
@@ -859,7 +873,7 @@
         var dataTable;
         var totalRecords = 0;
         var loadChatsInterval;
-
+        var c = 0;
         function initializeDataTable(data) {
             totalRecords = data.length;
             dataTable = $('#flights-container').DataTable({
@@ -902,6 +916,18 @@
             var tab = $(".filterBtn.bntActive").attr("id") || "";
             var flight_id  = getQueryParam('flight_id');
 
+
+            let tabParam = getQueryParam('tab');
+            if (tabParam) {
+                tab = tabParam+"_flights";
+
+                var id = "";
+                if ($(".filterBtn").hasClass("bntActive")) {
+                    $(".filterBtn").removeClass("bntActive");
+                }
+                $("#" + tab).addClass("bntActive");
+            }
+
             $.ajax({
                 url: "{{ route('flight.comms.flightCommsData') }}",
                 method: 'GET',
@@ -925,11 +951,12 @@
         }
 
         $(document).ready(function() {
-            loadFlights();
+            anyChange();
+            
 
             // loadFlightsInterval = setInterval(function() {
             //     loadFlights(true);
-            // }, 10000);
+            // }, 11000);
 
             // $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
             //     loadFlights(true);
@@ -1019,21 +1046,17 @@
                     }
                     $('.dateFilter').val(todayDate);
                     $("#" + id).addClass("bntActive");
+                    anyChange(null,'departure');
                 } else {
                     $(this).addClass("bntActive");
+                    var selectedTab = $(this).attr('id').replace("_flights", "");
+                    anyChange(null,selectedTab);
                 }
-                if (loadFlightsInterval) {
-                    clearInterval(loadFlightsInterval);
-                    loadFlights(true);
-                }
-                loadFlightsInterval = setInterval(function() {
-                    loadFlights(true);
-                }, 10000);
-                anyChange();
+                
             });
         });
 
-        function anyChange(flight_id = null){
+        function anyChange(flight_id = null,tab = null){
             let currentUrl = window.location.href;
             let url = new URL(currentUrl);
             var date = $("#input_date").val();
@@ -1057,16 +1080,29 @@
             //     url.searchParams.delete('flight_id');
             // }
 
+            if(tab != null){
+                url.searchParams.set('tab', tab);
+            }
             window.history.replaceState(null, null, url);
+
+            if (loadFlightsInterval) {
+                clearInterval(loadFlightsInterval);
+                
+                loadFlights(true);
+            } else {
+                loadFlights();
+            }
+            loadFlightsInterval = setInterval(function() {
+                loadFlights(true);
+            }, 10000);
+
         }
-        anyChange();
 
         function removeFlightFromUrl(){
             let currentUrl = window.location.href;
             let url = new URL(currentUrl);
             url.searchParams.delete('flight_id');
             window.history.replaceState(null, null, url);
-            console.log("Wor");
             $('.flightcommdetailget').empty();
             $('.flightcommdetailget').html($("#defualt_chat_body").html());
             if (loadChatsInterval) {
@@ -1104,7 +1140,6 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
-
 
 
         function hit_me(flight_id) {
