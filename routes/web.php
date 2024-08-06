@@ -314,6 +314,7 @@ Route::view('/ptm-parse', 'pages.custom.ptm_parse');
 Route::view('/tpm-parse', 'pages.custom.tpm_parse');
 Route::view('/div-parse', 'pages.custom.div_parse');
 Route::view('/acdm-parse', 'pages.custom.acdm_parse');
+Route::view('/lir-parse', 'pages.custom.lir_parse');
 Route::view('/custom-msg', 'pages.custom.custom_parse');
 Route::view('/crawler-history', 'pages.custom.crawler_history');
 
