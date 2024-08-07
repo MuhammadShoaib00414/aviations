@@ -13,7 +13,7 @@
     }
 </style>
 @endpush
-<div class="add-button  col-11  col-lg-2  text-md-start mt-4">
+<div class="add-button  col-11  col-lg-2  text-md-start mt-2">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airport
@@ -150,7 +150,13 @@
 
                         </div>
                     </div>
-                    <a href="javascript:void(0)" class="blueBtn rounded fs-7 py-1 px-2 addMoreTerminal" style="float:right;">Add More</a>
+                    <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal float-end" fdprocessedid="r7bcqs">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
+                    </a>
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="submit" class="submitButton w-100px">Save Changes</button>
@@ -251,7 +257,7 @@
                 // ]
             });
 
-           
+
             $('#handlingAirportSearch').on('keyup', function() {
                 handlingAirportTable.search($('#handlingAirportSearch').val()).draw();
             });
@@ -293,7 +299,7 @@
                         }
                         $("#terminal_airport_id").val(airport_id);
                         $('.newAirports').not(':first').remove();
-                        $('.newAirports input').val('');                        
+                        $('.newAirports input').val('');
                         $("#addTerminalTitle").text(airport_name+" Terminal");
                         $("#addTerminalModal").modal('show');
                         // if (response.status == false) {
@@ -303,7 +309,7 @@
                         //     handlingAirportTable.ajax.reload();
                         //     // HideLoader();
                         //     // $("#createModal").modal('hide');
-                            
+
                         //     // table.draw();
                         //     // ShowNotification(data.message,'success');
                         // }
@@ -315,7 +321,7 @@
                     }
                 });
 
-                
+
             });
 
             $(document).on('click','.addMoreTerminal',function(){
@@ -369,7 +375,7 @@
                             handlingAirportTable.ajax.reload();
                             // HideLoader();
                             // $("#createModal").modal('hide');
-                            
+
                             // table.draw();
                             // ShowNotification(data.message,'success');
                         }
@@ -381,7 +387,7 @@
                     }
                 });
             });
-            
+
             $(document).on('click','.removeHandlingAirport',function(){
                 var id  =   $(this).attr('data-id');
                 var url =   $(this).attr('data-url');
@@ -399,7 +405,7 @@
                                 handlingAirportTable.ajax.reload();
                                 // HideLoader();
                                 // $("#createModal").modal('hide');
-                                
+
                                 // table.draw();
                                 // ShowNotification(data.message,'success');
                             }
