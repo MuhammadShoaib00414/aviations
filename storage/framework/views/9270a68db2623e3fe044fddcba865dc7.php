@@ -55,7 +55,6 @@
                         <span class="underline"></span>
                     </a>
                 </li>
-
             </ul>
 
             <div class="tab-content mt-5">
@@ -442,7 +441,8 @@
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>

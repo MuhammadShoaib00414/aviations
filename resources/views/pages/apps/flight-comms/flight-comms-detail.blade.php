@@ -128,7 +128,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         <div class="row width100">
             <div class="col-lg-12">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge {{$time_label_color}}">{{$time_label}}</div>
+                    <div class="badge {{$time_label_color}}" style="font-size:12px!important">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
                     <span style="margin-left: 10px;color:#11769e !important">{!! $flight_details['flight_comms_second_row'] !!}</span>
 

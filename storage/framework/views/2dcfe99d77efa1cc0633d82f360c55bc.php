@@ -88,22 +88,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 ?>
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
-        <div class="row width100">
+        <div class="row width100 inline-flex">
             <div class="col-lg-9">
-                <div class="row">
-                    <div class="col">
-                        <div>
-                            <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
-                                href="#"><?php echo e($flight_details['flight']['flight_info']); ?> | <?php echo e($flight_details['departure_airport']['iata_code']); ?>-<?php echo e($flight_details['arrival_airport']['iata_code']); ?></a>
-                            <a class="gatePost ps-3">GATE: <?php echo e($flight_details['flight']['gate']); ?> | POS: <?php echo e($flight_details['flight']['pos']); ?></a>
-                        </div>
-                    </div>
-                    
+                <div>
+                    <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
+                        href="#"><?php echo e($flight_details['flight']['flight_info']); ?> | <?php echo e($flight_details['departure_airport']['iata_code']); ?>-<?php echo e($flight_details['arrival_airport']['iata_code']); ?></a>
+                    <a class="gatePost ps-3">GATE: <?php echo e($flight_details['flight']['gate']); ?> | POS: <?php echo e($flight_details['flight']['pos']); ?></a>
                 </div>
             </div>
 
-            <div class="col card-toolbar justify-content-end mt-0">
-                <div class="d-flex">
+            <div class="col-lg-3">
+                <div class="d-flex justify-content-end">
                     <?php if(!empty($inbound_pairing_flight)): ?>
 
                         <a href="<?php echo e(url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')); ?>" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
@@ -114,6 +109,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     <?php endif; ?>
                 </div>
             </div>
+            
         </div>
 
         <div class="row width100">
@@ -121,7 +117,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge <?php echo e($time_label_color); ?>"><?php echo e($time_label); ?></div>
                     <span style="margin-left: 10px;"> <?php echo e($date_time); ?></span>
-                    <span style="margin-left: 10px;color:#11769e !important"><?php echo e($flight_details['flight_comms_second_row']); ?></span>
+                    <span style="margin-left: 10px;color:#11769e !important"><?php echo $flight_details['flight_comms_second_row']; ?></span>
 
                     
                 </div>
