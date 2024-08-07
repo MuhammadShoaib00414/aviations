@@ -109,7 +109,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     @endif
                 </div>
             </div>
-            {{-- 
+            {{--
             <div class="col card-toolbar justify-content-end mt-0">
                 <div class="d-flex">
                     @if(!empty($inbound_pairing_flight))
@@ -381,7 +381,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                     </div>
                 </div>
-                <div class="tab-content p-3 pt-0">
+                <div class="tab-content p-3 pt-2">
                     {{-- CODE FOR TOTAL ONBOARD --}}
                     @php
                         $total_value = 0;

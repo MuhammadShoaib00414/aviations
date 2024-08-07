@@ -16,7 +16,7 @@
                                 </div>
                             </div>
                             <div class="row ptsRow h-100-md mt-5">
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">JETWAY / STEPS</label>
@@ -32,7 +32,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">JETWAY ON</label>
@@ -48,7 +48,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">BACK STEPS USED</label>
@@ -66,7 +66,7 @@
                                 </div>
                             </div>
                             <div class="row ptsRow h-100-md">
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">FIRST PAX OFF</label>
@@ -82,7 +82,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">LAST PAX OFF</label>
@@ -98,7 +98,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">CLEANERS ON BOARD</label>
@@ -116,7 +116,7 @@
                                 </div>
                             </div>
                             <div class="row ptsRow h-100-md">
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">CLEANERS OFF</label>
@@ -132,7 +132,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">FUELLING START</label>
@@ -148,7 +148,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">FUELLING COMPLETED</label>
@@ -166,7 +166,7 @@
                                 </div>
                             </div>
                             <div class="row ptsRow h-100-md">
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">GATE OPEN</label>
@@ -182,7 +182,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">CREW AT GATE</label>
@@ -198,7 +198,7 @@
                                             class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                     </div>
                                 </div>
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">BOARDING START TIME</label>
@@ -216,7 +216,7 @@
                                 </div>
                             </div>
                             <div class="row ptsRow h-100-md">
-                                <div class="col col-lg-4 col-md-12 col-sm-6">
+                                <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                     <div
                                         class="form-group d-flex flex-column justify-content-center align-items-center">
                                         <label class="y-row w-100-md">PRE-BOARDING STARTED</label>
@@ -258,7 +258,7 @@
                             </div>
                         </div>
                         <div class="row ptsRow h-100-md mt-5">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">JETWAY / STEPS</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -272,7 +272,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">JETWAY ON</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -286,7 +286,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">BACK STEPS USED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -300,9 +300,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">FIRST PAX OFF</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -316,7 +314,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">LAST PAX OFF</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -330,7 +328,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CLEANERS ON BOARD</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -344,9 +342,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CLEANERS OFF</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -360,7 +356,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">FUELLING START</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -374,7 +370,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">FUELLING COMPLETED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -388,9 +384,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">GATE OPEN</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -404,7 +398,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CREW AT GATE</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -418,7 +412,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">BOARDING START TIME</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -432,9 +426,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">PRE-BOARDING STARTED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -448,7 +440,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">1ST PAX BOARDED AT GATE</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -462,7 +454,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">LAST PAX BOARDED AT GATE</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -476,9 +468,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">1ST PAX ON BOARD</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -492,7 +482,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">LAST PAX ON BOARD</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -506,7 +496,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">ACCEPTED PAX</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -520,9 +510,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">1ST BAG LOADED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -536,7 +524,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">LAST BAG LOADED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -550,7 +538,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md ptsLongCol">GATE BAGS COLLECT BY LOADING
                                         TEAM</label>
@@ -565,9 +553,7 @@
                                         class="input-field shortInput kt_datepicker_8 utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">BAG SEARCH STARTED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -581,7 +567,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">BAG SEARCH FINISHED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -595,7 +581,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">LOADSHEET ON BOARD</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -609,9 +595,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">ALL DOORS CLOSED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -625,7 +609,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">JETWAY/STEPS OFF</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -639,7 +623,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">TUG CONNECTED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -653,9 +637,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">FINAL WALK AROUND</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -669,7 +651,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">PILOT HEADSET</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -683,7 +665,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">READY TO GO</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -697,9 +679,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">PUSHBACK</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -713,7 +693,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CABIN BAGS AT CHECK-IN</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -727,7 +707,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CABIN BAGS AT GATE</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -741,9 +721,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex checkDiv">
                                     <label class="y-row w-100-md ptsLongCol">ALL DOORS AND PANEL ARE
                                         CLOSED</label>
@@ -753,7 +731,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CKIN OPEN</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -767,7 +745,7 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                                     <label class="y-row w-100-md">CKIN CLOSED</label>
                                     <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
@@ -781,21 +759,19 @@
                                         class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
                                 </div>
                             </div>
-                        </div>
-                        <div class="row ptsRow h-100-md">
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group ">
                                     <label class="y-row w-100-md">MHB AHL</label>
                                     <input type="text" id="mhb_ahl_pts" class="input-field">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group ">
                                     <label class="y-row w-100-md">MHB OHD</label>
                                     <input type="text" id="mhb_ohd_pts" class="input-field">
                                 </div>
                             </div>
-                            <div class="col col-lg-4 col-md-12 col-sm-6">
+                            <div class="col col-lg-3 col-md-12 col-sm-6 mt-3">
                                 <div class="form-group ">
                                     <label class="y-row w-100-md">MHB DHR</label>
                                     <input type="text" id="mhb_dhr_pts" class="input-field">
