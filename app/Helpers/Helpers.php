@@ -1448,7 +1448,7 @@ if (!function_exists('decimalToTime')) {
                 $destination_airport_id = null;
             }
 
-            /*$flightDateCarbon                   = Carbon::parse($flightDate);
+            /*$flightDateCarbon                 = Carbon::parse($flightDate);
             $receivedDateCarbon                 = Carbon::parse($message->received_datetime);
             if (!$flightDateCarbon->isSameDay($receivedDateCarbon)) {
                 $flightDate     = $receivedDateCarbon->format('Y-m-d');
@@ -1456,23 +1456,23 @@ if (!function_exists('decimalToTime')) {
             }*/
 
             $flight_exist   = Flight::where('flight_info', $flight_info_new)
-                ->where('flight_day', $flightDay)
-                ->whereDate('flight_datetime', $flightDate)
-                ->where(function ($query) use ($destination_airport_id) {
-                    if($destination_airport_id) {
-                        $query->where('departure_airport_id', $destination_airport_id)
-                            ->orWhere('departure_airport_id', 0)
-                            ->orWhereNull('departure_airport_id');
-                    }
-                })
-                ->where(function ($query) use ($final_destination_airport_id) {
-                    if($final_destination_airport_id) {
-                        $query->where('arrival_airport_id', $final_destination_airport_id)
-                            ->orWhere('arrival_airport_id', 0)
-                            ->orWhereNull('arrival_airport_id');
-                    }
-                })
-                ->first();
+                            ->where('flight_day', $flightDay)
+                            ->whereDate('flight_datetime', $flightDate)
+                            ->where(function ($query) use ($destination_airport_id) {
+                                if($destination_airport_id) {
+                                    $query->where('departure_airport_id', $destination_airport_id)
+                                        ->orWhere('departure_airport_id', 0)
+                                        ->orWhereNull('departure_airport_id');
+                                }
+                            })
+                            ->where(function ($query) use ($final_destination_airport_id) {
+                                if($final_destination_airport_id) {
+                                    $query->where('arrival_airport_id', $final_destination_airport_id)
+                                        ->orWhere('arrival_airport_id', 0)
+                                        ->orWhereNull('arrival_airport_id');
+                                }
+                            })
+                            ->first();
 
             if ($flight_exist) {
                 if($final_destination_airport_id) {
