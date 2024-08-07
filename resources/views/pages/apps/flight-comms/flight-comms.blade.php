@@ -744,10 +744,10 @@
             z-index: 10;
             background: white;
         }
-        .cfgHeading, .bkdHeading, .actHeading {
+        /*.cfgHeading, .bkdHeading, .actHeading {
             font-weight:700!important;
             color: rgb(12, 175, 85)!important;
-        }
+        }*/
     </style>
 
     @endpush
