@@ -54,7 +54,7 @@
                     <div class="row d-flex">
                         <div class="col-sm-12 col-lg-5">
                             <div class="row">
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                 <input type="hidden" id="editAcreg">
                                     <label class=" w-325px">Name</label>
                                     <div class="input-group " >
@@ -62,7 +62,7 @@
                                     </div>
 
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">MVT Name</label>
                                     <div class="input-group " >
@@ -70,7 +70,7 @@
                                     </div>
 
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">HEX Code</label>
                                     <div class="input-group " >
@@ -78,7 +78,7 @@
                                     </div>
 
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Type</label>
                                     <div class="input-group">
@@ -93,7 +93,7 @@
 
                                 </div>
 
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Airline</label>
                                     <div class="input-group">
@@ -107,7 +107,7 @@
                                 </div>
 
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Engine</label>
                                     <div class="input-group">
@@ -122,41 +122,41 @@
 
                                 </div>
 
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Delivery Date</label>
                                     <div class="input-group " >
                                         <input  type="date" id="delivery_date" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Description</label>
                                     <div class="input-group " >
                                         <textarea  type="text area" id="description" name="text" autocomplete="off" class="input rounded w-200px" value=""></textarea>
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Construction Number MSN</label>
                                     <div class="input-group " id="msn">
                                         <input  type="text" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
 
                                     <label class=" w-325px">Line Number</label>
                                     <div class="input-group" >
                                         <input  type="text" id="line_number" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px">First Flight</label>
                                     <div class="input-group" >
                                         <input  type="text" id="first_flight" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px">Airline Status</label>
                                     <div class="input-group" id="status">
                                         <select type="text" class="input rounded w-200px">
@@ -164,41 +164,41 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px" >Noise Category</label>
                                     <div class="input-group ">
                                         <input  type="text" id="noise_category" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px">Cargo Compartments
                                     </label>
                                     <div class="input-group " >
                                         <input  type="text" id="cargo_compartments" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px" >Total Cargo Volume
                                     </label>
                                     <div class="input-group ">
                                         <input  type="text" id="total_cargo_vol" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px">Hourly Feul Consumption
                                     </label>
                                     <div class="input-group " >
                                         <input  type="text" id="hourly_flue_comsumption" name="text" autocomplete="off" class="input rounded w-200px" value="">
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class=" w-325px">Email Recipients
                                     </label>
                                     <div class="input-group " >
                                         <textarea  type="text area" id="email_recipients" name="text" autocomplete="off" class="input rounded w-200px" value=""></textarea>
                                     </div>
                                 </div>
-                                <div class="col-sm-10 d-flex mt-4">
+                                <div class="col-sm-11 d-flex mt-4">
                                     <label class="w-325px" >Stop Email Forwarding</label>
                                     <div class="input-group" >
                                         <span class="d-flex">
@@ -211,25 +211,25 @@
                         <div class="col-sm-12 col-lg-7">
                             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                                 <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="true" href="#firstclass" data-bs-toggle="tab" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
+                                    <a role="tab" aria-selected="true" href="#firstclass" data-bs-toggle="tab" class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active">
                                         First Class (F)
                                         <span class="underline"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item-inner ms-2" role="presentation">
-                                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#businessclass" data-bs-toggle="tab" tabindex="-1">
+                                    <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#businessclass" data-bs-toggle="tab" tabindex="-1">
                                         Business Class (B)
                                         <span class="underline"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item-inner ms-2" role="presentation">
-                                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#premiumeconomyclass" data-bs-toggle="tab" tabindex="-1">
+                                    <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#premiumeconomyclass" data-bs-toggle="tab" tabindex="-1">
                                         Premium Economy Class (W)
                                         <span class="underline"></span>
                                     </a>
                                 </li>
                                 <li class="nav-item-inner ms-0" role="presentation">
-                                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#economyclass" data-bs-toggle="tab" tabindex="-1">
+                                    <a class="nav-link bg-transparent subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab" aria-selected="false" href="#economyclass" data-bs-toggle="tab" tabindex="-1">
                                         Economy Class (Y)
                                         <span class="underline"></span>
                                     </a>
@@ -237,7 +237,7 @@
 
                             </ul>
 
-                            <div class="tab-content">
+                            <div class="tab-content ps-3">
                                 <div class="tab-pane fade show active" id="firstclass" role="tabpanel" aria-labelledby="flightsTab-tab">
 
                                     <div class="row">
@@ -340,9 +340,6 @@
                                     </div>
 
                                 </div>
-                            </div>
-
-                            <div class="tab-content">
                                 <div class="tab-pane fade " id="businessclass" role="tabpanel" aria-labelledby="flightsTab-tab">
 
                                     <div class="row">
@@ -445,9 +442,6 @@
                                     </div>
 
                                 </div>
-                            </div>
-
-                            <div class="tab-content">
                                 <div class="tab-pane fade " id="premiumeconomyclass" role="tabpanel" aria-labelledby="flightsTab-tab">
 
                                     <div class="row">
@@ -550,9 +544,6 @@
                                     </div>
 
                                 </div>
-                            </div>
-
-                            <div class="tab-content">
                                 <div class="tab-pane fade " id="economyclass" role="tabpanel" aria-labelledby="flightsTab-tab">
 
                                     <div class="row">

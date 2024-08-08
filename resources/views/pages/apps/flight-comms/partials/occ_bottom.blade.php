@@ -3,7 +3,7 @@
                             <div class="col d-flex">
                                 <label class="pe-3">DATE</label>
                                 <div class="input-group mb-4">
-                                    <input class="input rounded h-25px w-150px" type="date"
+                                    <input class="input rounded h-25px" type="date"
                                         value="{{ date('Y-m-d') }}" id="date">
                                 </div>
                             </div>

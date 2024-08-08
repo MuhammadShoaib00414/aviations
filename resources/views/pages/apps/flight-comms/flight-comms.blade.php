@@ -386,9 +386,6 @@
         .ptsLongCol {
             width: 219px !important;
         }
-        .shortInput {
-            width: 8% !important;
-        }
         .clockDiv {
             background-color: aliceblue;
             width: 100%;
@@ -748,6 +745,14 @@
             font-weight:700!important;
             color: rgb(12, 175, 85)!important;
         }*/
+        .flatpickr-calendar {
+    width: 70px !important;
+    font-size: 0.9rem !important;
+}
+
+.hasTime {
+    width: 190px !important;
+}
     </style>
 
     @endpush

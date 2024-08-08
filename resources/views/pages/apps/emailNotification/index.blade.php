@@ -134,10 +134,10 @@
 
                 <div class="row">
                     <div class="col-sm-12 my-5">
+                        <label class="mb-0 w-100">{{ $groupNameLabel }}</label>
                         <div class="input-group">
                             <input required="" type="text" name="group_name" autocomplete="off"
                                 class="input rounded">
-                            <label class="user-label">{{ $groupNameLabel }}</label>
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
