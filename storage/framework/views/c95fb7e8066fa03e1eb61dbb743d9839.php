@@ -3,7 +3,7 @@
                             <div class="col d-flex">
                                 <label class="pe-3">DATE</label>
                                 <div class="input-group mb-4">
-                                    <input class="input rounded h-25px w-150px" type="date"
+                                    <input class="input rounded h-25px" type="date"
                                         value="<?php echo e(date('Y-m-d')); ?>" id="date">
                                 </div>
                             </div>
@@ -51,4 +51,5 @@
                                     Changes</button>
                             </div>
                         </div>
-                    </div><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\occ_bottom.blade.php ENDPATH**/ ?>
+                    </div>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\occ_bottom.blade.php ENDPATH**/ ?>

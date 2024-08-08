@@ -25,7 +25,18 @@
 
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
 
-    
+    <div class="card p-5">
+        <div class="row">
+            <div class="col-12">
+                <textarea rows="5" class="input rounded"></textarea>
+            </div>
+            <div class="col-1">
+                <button class="submitButton">
+                    save
+                </button>
+            </div>
+        </div>
+    </div>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>

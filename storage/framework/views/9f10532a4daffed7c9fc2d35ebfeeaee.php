@@ -2559,6 +2559,7 @@
                                 autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                         </td>
+                        
                         <td class="border-0 text-center">
                             <?php
                                 $total_value = 0;

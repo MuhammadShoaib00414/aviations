@@ -115,7 +115,7 @@
                                                 class="input rounded fs-8 h-25px" id="stand_trc">
                                         </div>
                                     </div>
-                                    <div class="col px-2">
+                                    <div class="col ps-2 pe-0">
                                         <div class="table-heading-conf fw-semibold ps-2">
                                             Baggage Belt
                                         </div>
@@ -129,7 +129,7 @@
                         </div>
                         <div class="row justify-content-center">
                             <div class="col-lg-12 col-sm-6 ">
-                                <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-100px py-3 mx-2">
+                                <div class="tables-structure d-flex justify-content-around tabLowerTrc1 min-h-100px py-3 mx-0">
                                     <table class=" tabLowerTrc2 float-start w-100">
                                         <tbody>
                                             <tr>
@@ -150,11 +150,11 @@
                                                     </div>
                                                 </td>
                                             </tr>
-                                            <tr>
-                                                <td class=" border border-0 w-100px">
+                                            <tr >
+                                                <td class=" border border-0 w-100px mt-4">
                                                     TRC RMKS</td>
-                                                <td class="tabLowerTrc4trc" colspan="2">
-                                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="remarks"></textarea>
+                                                <td class="tabLowerTrc4trc " colspan="2">
+                                                    <textarea type="text" name="text" autocomplete="off" class="input rounded mt-4" rows="2" id="remarks"></textarea>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -267,7 +267,7 @@
                                         </tr>
                                         <tr>
                                             <td class="fs-9 text-dark">CAPTAIN</td>
-                                            <td class="border-0 text-center" colspan="7">
+                                            <td class="border-0 text-center px-1" colspan="7">
                                                 <input type="input" value="" name="text" autocomplete="off"
                                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1  fs-8"
                                                     id="captain">
@@ -403,7 +403,7 @@
                                                     <label class="user-label">L/R</label>
                                                 </div>
                                             </div>
-                                            <div class="col-2 px-1">
+                                            <div class="col px-1">
                                                 <div class="input-group">
                                                     <select type="text" name="text" autocomplete="off" class="input rounded"
                                                         id="content">
@@ -481,28 +481,30 @@
                                                     <label class="user-label">DETAILS</label>
                                                 </div>
                                             </div>
+                                            <div class="col px-1">
+                                                <button class="button ms-1 border-0 bg-transparent">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                        <path
+                                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                            stroke-width="1.5"></path>
+                                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                                    </svg>
+                                                </button>
+                                                <button class="button border-0 bg-transparent px-0">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                                    </svg>
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center mt-4">
-                            <button class="button border-0 bg-transparent ps-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                        stroke-width="1.5"></path>
-                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                </svg>
-                            </button>
-                            <button class="button border-0 bg-transparent">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="d-flex flex-stack mb-8 mt-5">
+
+                        <div class="d-flex flex-stackmb-2 mt-5">
 
                             <div class="d-flex">
                                 <div class="row">
@@ -521,7 +523,7 @@
                                                 <path d="M12 16V8" stroke-width="1.5"></path>
                                             </svg>
                                         </button>
-                                        <button class="button border-0 bg-transparent">
+                                        <button class="button border-0 bg-transparent px-0">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />

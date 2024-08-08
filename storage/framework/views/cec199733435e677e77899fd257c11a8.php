@@ -975,7 +975,7 @@
                             className: "text-start text-nowrap p-2",
                             "render": function(data) {
                                 if (data.atd.time != '--') {
-                                    return 'ATD  ' + data.atd.day_time;
+                                    return 'ATD  ' + data.atd.time;
                                 } else if (data.etd.time != '--') {
                                     return 'ETD  ' + data.etd.time;
                                 } else if (data.ptd.time != '--') {
@@ -994,7 +994,7 @@
                             className: "text-start text-nowrap p-2",
                             "render": function(data) {
                                 if (data.ata.time != '--') {
-                                    return 'ATA  ' + data.ata.day_time;
+                                    return 'ATA  ' + data.ata.time;
                                 } else if (data.eta.time != '--') {
                                     return 'ETA  '+ data.eta.time;
                                 } else if (data.pta.time != '--') {

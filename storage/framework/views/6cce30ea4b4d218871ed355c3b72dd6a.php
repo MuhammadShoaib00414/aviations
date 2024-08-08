@@ -5,7 +5,7 @@
             <input  type="text" name="name" id="name" autocomplete="off" class="input rounded" value="">
         </div>
     </div>
-    
+
     <div class="col-sm-12 d-flex mt-5">
         <label class="w-175px" for="iata_code">IATA</label>
         <div class="input-group">
@@ -86,15 +86,23 @@
             <div class="input-group">
                 <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals3" value="">
             </div>
-            <button type="button" class="close rounded-circle deleteBtn removeTerminal3" style="margin-left: 5px;width: 25px !important;height: 25px;display: flex;justify-content: center!important;align-items: center!important;display: none;"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+            <button class="button border-0 bg-transparent px-0 removeTerminal3" fdprocessedid="n7b3is">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                </svg>
             </button>
         </div>
     </div>
 
     <div class="d-flex justify-content-end mt-2">
-        <a href="javascript:void(0)" class="btn btn-primary rounded fs-7 py-1 px-2 addMoreTerminal3" style="width: 72px;">Add More</a>
-    </div>
-    
+        <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal float-end" fdprocessedid="r7bcqs">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                <path d="M8 12H16" stroke-width="1.5"></path>
+                <path d="M12 16V8" stroke-width="1.5"></path>
+            </svg>
+        </a>    </div>
+
     <div class="col-sm-12 d-flex mt-5">
         <label class="w-175px" for="handling_airport">Handling Airport</label>
         <div class="input-group">
@@ -129,4 +137,5 @@
             <input  type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded" value="1" style="width:24px;">
         </div>
     </div>
-</div><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\airport\partials\add_airport_form.blade.php ENDPATH**/ ?>
+</div>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\airport\partials\add_airport_form.blade.php ENDPATH**/ ?>

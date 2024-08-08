@@ -10,7 +10,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     $atd = (isset($flight_details['flight']['atd']['day_time']) and !empty($flight_details['flight']['atd']['day_time']) and $flight_details['flight']['atd']['day_time'] != '--') ? $flight_details['flight']['atd']['day_time'] : '';
 
-    if(isset($atd) and !empty($atd)){
+    if(isset($atd) and !empty($atd) && isset($std) and !empty($std)){
         $time_label  =   "ATD";
         $date_time   =   $atd;
         $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
@@ -41,7 +41,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     $ata = (isset($flight_details['flight']['ata']['day_time']) and !empty($flight_details['flight']['ata']['day_time']) and $flight_details['flight']['ata']['day_time'] != '--') ? $flight_details['flight']['ata']['day_time'] : '';
 
-    if(isset($ata) && !empty($ata)){
+    if(isset($ata) && !empty($ata) && isset($sta) && !empty($sta)){
         $time_label  =   "ATA";
         $date_time   =   $ata;
         $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
@@ -61,7 +61,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             }
             $time_label_color = 'greenBtn';
         }
-    } elseif (!empty($eta)) {
+    } elseif (isset($eta) && !empty($eta) && isset($sta) && !empty($sta)) {
         $time_label = 'ETA';
         $date_time = $eta;
         $time_label_color = 'yellowBtn';
