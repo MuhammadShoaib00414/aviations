@@ -45,16 +45,16 @@
                     </div>
                 </div>
 
-                <div class="d-flex col-lg-4 col-sm-6 align-items-center">
+                <div class="d-flex col-lg-4 col-sm-6 align-items-center ps-lg-8">
                     <label class="w-125px">Airline / Operator</label>
-                    <div class="input-group w-175px">
+                    <div class="input-group w-150px">
                         <select required="" type="text" name="text" autocomplete="off"
                             class="input rounded h-25px w-150px" value="">
                             <option>Airline 1 </option>
                             <option>Airline 2</option>
                         </select>
                     </div>
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center ps-3">
                         <a class="button ms-1" data-bs-toggle="modal" data-bs-target="#addoperator">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon blueIcon">
                                 <path
@@ -66,7 +66,7 @@
                         </a>
                     </div>
                 </div>
-                <div class="d-flex col-lg-3 col-sm-6 align-items-center ps-lg-8">
+                <div class="d-flex col-lg-4 col-sm-6 align-items-center">
                     <label class="w-125px">Subfleet Name</label>
                     <div class="input-group w-175px">
 
@@ -86,7 +86,7 @@
                             class="input rounded h-25px w-150px" value="">
                     </div>
                 </div>
-                <div class="d-flex col-lg-3 col-sm-6 align-items-center">
+                <div class="d-flex col-lg-4 col-sm-6 align-items-center ps-lg-8">
                     <label class="w-125px">IATA Code</label>
                     <div class="input-group w-150px">
 
@@ -94,7 +94,7 @@
                             class="input rounded h-25px w-150px" value="">
                     </div>
                 </div>
-                <div class="d-flex col-lg-6 col-sm-6 align-items-center">
+                <div class="d-flex col-lg-5 col-sm-6 align-items-center">
                     <label class="w-100px">Config</label>
                     <label class="w-25px ms-6">F</label>
                     <div class="input-group w-80px">
@@ -120,7 +120,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal fade" id="addoperator" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
     <div class="modal-dialog" role="document">
@@ -170,4 +170,5 @@
 <?php if (isset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>
 <?php $component = $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e; ?>
 <?php unset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e); ?>
-<?php endif; ?><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\aircraft\add-sub-fleet.blade.php ENDPATH**/ ?>
+<?php endif; ?>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\aircraft\add-sub-fleet.blade.php ENDPATH**/ ?>

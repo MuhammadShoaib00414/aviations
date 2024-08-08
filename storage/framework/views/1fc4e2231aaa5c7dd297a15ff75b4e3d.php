@@ -25,7 +25,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airlines.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airlines.index')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airlines.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airlines.index')); ?>" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -33,7 +33,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft')); ?>" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -42,7 +42,7 @@
                     </div>
 
                     <div class="menu-item  pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.master-aircraft-type.index')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.master-aircraft-type.index')); ?>" target="_blank">
                             <span class="menu-bullet  ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -51,7 +51,7 @@
                     </div>
 
                     <div class="menu-item  pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.aircraft-type.index')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.aircraft-type.index')); ?>" target="_blank">
                             <span class="menu-bullet  ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -59,7 +59,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft_registration')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft_registration')); ?>" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -67,7 +67,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airports.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airports.index')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airports.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airports.index')); ?>" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -75,7 +75,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Delay-codes')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Delay-codes')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -83,7 +83,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Department')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Department')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -100,7 +100,7 @@
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.emailNotificationGroups.index')); ?>">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.emailNotificationGroups.index')); ?>" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -108,7 +108,7 @@
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('License-approval')); ?>">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('License-approval')); ?>" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/Flight-Number')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/Flight-Number')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -126,7 +126,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('flights.index')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('flights.index')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -134,7 +134,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/Library')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/Library')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -142,7 +142,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Licence-Approval')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Licence-Approval')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -150,7 +150,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Modules')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Modules')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -158,7 +158,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -166,7 +166,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Organisation')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Organisation')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -174,7 +174,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('publicholiday')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('publicholiday')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -182,7 +182,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Telephone-Directory')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Telephone-Directory')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -190,7 +190,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('user-management/users')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('user-management/users')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -198,7 +198,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('User-Modules')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('User-Modules')); ?>"  target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -217,7 +217,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('billingreport')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('billingreport')); ?>"  target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -311,7 +311,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -319,7 +319,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('flight.comms')); ?>">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('flight.comms')); ?>"  target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -327,7 +327,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('occ.flightSchedule')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('occ.flightSchedule')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -335,7 +335,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('occ.uploadFlightSchedule')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('occ.uploadFlightSchedule')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -344,7 +344,7 @@
                     </div>
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -360,7 +360,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Monthly-Statics')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Monthly-Statics')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -368,7 +368,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -376,7 +376,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('OPS-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('OPS-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -384,7 +384,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -392,7 +392,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-detailed-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-detailed-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -400,7 +400,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-transfer-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Pax-transfer-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -408,7 +408,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('PTS-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('PTS-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -426,7 +426,7 @@
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209" style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('By-station')); ?>">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('By-station')); ?>"  target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -434,7 +434,7 @@
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('punctuality-network')); ?>">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('punctuality-network')); ?>"  target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -444,7 +444,7 @@
                         </div>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Scm-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Scm-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -452,7 +452,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Uld-report')); ?>" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Uld-report')); ?>"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -463,7 +463,7 @@
             </div>
 
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-tasks"></i>
                     </span>
@@ -471,7 +471,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-user-check"></i>
                     </span>

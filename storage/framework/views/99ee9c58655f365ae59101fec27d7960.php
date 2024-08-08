@@ -13,9 +13,9 @@
                                                         <span class="assigned-service-num"></span>
                                                     </div>
 
-                                                    <p class="col-9 my-2 fw-bold">
+                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
                                                         <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">DEPARTURE</span>
+                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
                                                         <span class="sla-staff-required">Required: 3</span>
                                                         <input class="assigned-sla-type" name="t_8"
                                                             type="hidden" value="a" />
@@ -97,8 +97,8 @@
 
                                                         </div>
                                                     </div>
-                                                    <div class="col">
-                                                        <div class="staffBtns d-flex text-end">
+                                                    <div class="col-4 ps-0">
+                                                        <div class="staffBtns d-flex">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -274,9 +274,9 @@
                                                         <span class="assigned-service-num"></span>
                                                     </div>
 
-                                                    <p class="col-9 my-2 fw-bold">
+                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
                                                         <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">DEPARTURE</span>
+                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
                                                         <span class="sla-staff-required">Required: 3</span>
                                                         <input class="assigned-sla-type" name="t_8"
                                                             type="hidden" value="a" />
@@ -355,10 +355,11 @@
                                                                     HAM - Vania Assuncao Barreira
                                                                 </option>
                                                             </select>
+
                                                         </div>
                                                     </div>
-                                                    <div class="col">
-                                                        <div class="staffBtns d-flex text-end">
+                                                    <div class="col-4 ps-0">
+                                                        <div class="staffBtns d-flex">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -533,9 +534,9 @@
                                                         <span class="assigned-service-num"></span>
                                                     </div>
 
-                                                    <p class="col-9 my-2 fw-bold">
+                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
                                                         <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">DEPARTURE</span>
+                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
                                                         <span class="sla-staff-required">Required: 3</span>
                                                         <input class="assigned-sla-type" name="t_8"
                                                             type="hidden" value="a" />
@@ -614,10 +615,11 @@
                                                                     HAM - Vania Assuncao Barreira
                                                                 </option>
                                                             </select>
+
                                                         </div>
                                                     </div>
-                                                    <div class="col">
-                                                        <div class="staffBtns d-flex text-end">
+                                                    <div class="col-4 ps-0">
+                                                        <div class="staffBtns d-flex">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -792,9 +794,9 @@
                                                         <span class="assigned-service-num"></span>
                                                     </div>
 
-                                                    <p class="col-9 my-2 fw-bold">
+                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
                                                         <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">DEPARTURE</span>
+                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
                                                         <span class="sla-staff-required">Required: 3</span>
                                                         <input class="assigned-sla-type" name="t_8"
                                                             type="hidden" value="a" />
@@ -873,10 +875,11 @@
                                                                     HAM - Vania Assuncao Barreira
                                                                 </option>
                                                             </select>
+
                                                         </div>
                                                     </div>
-                                                    <div class="col">
-                                                        <div class="staffBtns d-flex text-end">
+                                                    <div class="col-4 ps-0">
+                                                        <div class="staffBtns d-flex">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -1051,9 +1054,9 @@
                                                         <span class="assigned-service-num"></span>
                                                     </div>
 
-                                                    <p class="col-9 my-2 fw-bold">
+                                                    <p class="col-9 my-2 fw-bold d-flex justify-content-between">
                                                         <span
-                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">DEPARTURE</span>
+                                                            class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff h-15px mt-1">DEPARTURE</span>
                                                         <span class="sla-staff-required">Required: 3</span>
                                                         <input class="assigned-sla-type" name="t_8"
                                                             type="hidden" value="a" />
@@ -1132,10 +1135,11 @@
                                                                     HAM - Vania Assuncao Barreira
                                                                 </option>
                                                             </select>
+
                                                         </div>
                                                     </div>
-                                                    <div class="col">
-                                                        <div class="staffBtns d-flex text-end">
+                                                    <div class="col-4 ps-0">
+                                                        <div class="staffBtns d-flex">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -1298,4 +1302,5 @@
                                 </div>
                             </div>
                         </div>
-                    </div><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\staff_bottom.blade.php ENDPATH**/ ?>
+                    </div>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\staff_bottom.blade.php ENDPATH**/ ?>
