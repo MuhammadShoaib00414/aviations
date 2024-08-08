@@ -83,7 +83,37 @@
         background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');
         pointer-events: none;
     }
-
+    .mh-21px {
+        max-height:21px!important;
+    }
+    .lightBlueBtn {
+            background:#075aaa!important;
+            color: var(--bs-primary-inverse) !important;
+            padding: 2px 4px 2px 4px !important;
+            border-radius: 0.2rem;
+            font-size:0.65rem!important;
+        }
+    .redBtn {
+        background:#eb2226!important;
+        color: var(--bs-primary-inverse) !important;
+        padding: 2px 4px 2px 4px !important;
+        border-radius: 0.2rem;
+        font-size:0.65rem!important;
+    }
+    .greenBtn {
+        background:rgb(12, 175, 85)!important;
+        color: var(--bs-primary-inverse) !important;
+        padding: 2px 4px 2px 4px !important;
+        border-radius: 0.2rem;
+        font-size:0.65rem!important;
+    }
+    .yellowBtn {
+        background:rgb(240, 160, 11)!important;
+        color: var(--bs-primary-inverse) !important;
+        padding: 2px 4px 2px 4px !important;
+        border-radius: 0.2rem;
+        font-size:0.65rem!important;
+    }
     </style>
     <?php $__env->stopPush(); ?>
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

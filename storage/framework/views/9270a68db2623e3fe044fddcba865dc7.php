@@ -602,11 +602,15 @@
                                         </th>
                                         <th class="text-center align-middle px-3 text-nowrap"
                                             aria-controls="flightMessages" rowspan="1" colspan="1"
-                                            aria-label="FLT: activate to sort column ascending">Sector
+                                            aria-label="FLT: activate to sort column ascending">ADEP
                                         </th>
                                         <th class="text-center align-middle px-3 text-nowrap"
                                             aria-controls="flightMessages" rowspan="1" colspan="1"
                                             aria-label="FLT: activate to sort column ascending">DEP Time
+                                        </th>
+                                        <th class="text-center align-middle px-3 text-nowrap"
+                                            aria-controls="flightMessages" rowspan="1" colspan="1"
+                                            aria-label="FLT: activate to sort column ascending">ADES
                                         </th>
                                         <th class="text-center align-middle px-3 text-nowrap"
                                             aria-controls="flightMessages" rowspan="1" colspan="1"
