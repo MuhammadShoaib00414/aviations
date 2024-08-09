@@ -39,7 +39,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="form-select rounded">
+                                <select required name="parent_id" id="parent_id" class="input rounded">
                                     <option value="">Select a parent directory</option>
                                     @foreach($folders as $folder)
                                     @if($folder->parent_id === null)
