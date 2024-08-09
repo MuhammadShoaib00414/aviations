@@ -21,14 +21,14 @@
             </ul>
         </div>
     </div>
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addAircraftType" >
+    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2" >
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType" >
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add Aircraft Type
         </button>
     </div>
 
-    <div class="row mt-2 ">
+    <div class="row ">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -153,7 +153,7 @@
                     <form id="aircraftTypeForm">
                         <div class="row">
                             <div class="col-sm-12 d-flex mb-4">
-                                <label class="w-175px" for="airline_id">Airline</label>
+                                <label class="w-200px" for="airline_id">Airline</label>
                                 <div class="input-group">
                                     <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
                                         <option value=""></option>
@@ -175,7 +175,7 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mb-2">
-                                <label class="w-175px" for="aircraft_type_master_id">Master Aircraft Type</label>
+                                <label class="w-200px" for="aircraft_type_master_id">Master Aircraft Type</label>
                                 <div class="input-group">
                                     <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Master Aircraft Type" data-allow-clear="true" id="aircraft_type_master_id" name="aircraft_type_master_id">
                                         <option value=""></option>
@@ -197,7 +197,7 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mb-4">
-                                <label class="w-175px" for="sub_fleet_id">Sub Fleet</label>
+                                <label class="w-200px" for="sub_fleet_id">Sub Fleet</label>
                                 <div class="input-group" style="width: 415px;">
                                     <select class="input rounded  h-25px" data-control="select2" data-close-on-select="true" data-placeholder="Select Sub Fleet" data-allow-clear="true" id="sub_fleet_id" name="sub_fleet_id">
                                         <option value=""></option>
@@ -219,7 +219,7 @@
 
                             <div id="subFleetForm" style="display: none;">
                                 <div class="col-sm-12 d-flex mb-4" >
-                                    <label class="w-175px" for="sub_fleet_name">Sub Fleet Name</label>
+                                    <label class="w-200px" for="sub_fleet_name">Sub Fleet Name</label>
                                     <div class="input-group" style="width: 415px;">
                                         <input type="text" class="rounded input" id="sub_fleet_name" name="sub_fleet_name">
                                     </div>
@@ -231,20 +231,20 @@
                             </div>
 
                             <div class="col-sm-12 d-flex mt-0">
-                                <label class="w-175px" for="nameInput">Name</label>
+                                <label class="w-200px" for="nameInput">Name</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="nameInput">
                                 </div>
                             </div>
 
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px" for="iataInput">IATA</label>
+                                <label class="w-200px" for="iataInput">IATA</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="iataInput" maxlength="3" pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px" for="icaoInput">ICAO</label>
+                                <label class="w-200px" for="icaoInput">ICAO</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="icaoInput" maxlength="4" pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                                 </div>

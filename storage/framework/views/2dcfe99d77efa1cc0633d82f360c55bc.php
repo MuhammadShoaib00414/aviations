@@ -115,7 +115,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         <div class="row width100">
             <div class="col-lg-12">
                 <div class="text-dark inline-flex -5fs">
-                    <div class="badge <?php echo e($time_label_color); ?>"><?php echo e($time_label); ?></div>
+                    <div class="badge <?php echo e($time_label_color); ?>" style="font-size:12px!important"><?php echo e($time_label); ?></div>
                     <span style="margin-left: 10px;"> <?php echo e($date_time); ?></span>
                     <span style="margin-left: 10px;color:#11769e !important"><?php echo $flight_details['flight_comms_second_row']; ?></span>
 
@@ -303,7 +303,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                     </div>
                 </div>
-                <div class="tab-content p-3 pt-0">
+                <div class="tab-content p-3 pt-2">
                     
                     <?php
                         $total_value = 0;

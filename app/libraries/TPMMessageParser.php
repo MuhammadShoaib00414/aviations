@@ -40,7 +40,7 @@ class TPMMessageParser
             'flight_info'           => $parts[0],
             'flight_date'           => $date,
             'flight_day'            => $day,
-            'destination'           => $parts[1]
+            'final_destination'     => $parts[1]
         ];
     }
 

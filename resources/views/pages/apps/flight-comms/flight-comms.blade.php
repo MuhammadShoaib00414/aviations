@@ -957,7 +957,7 @@
 
         $(document).ready(function() {
             anyChange();
-
+            
 
             // loadFlightsInterval = setInterval(function() {
             //     loadFlights(true);
@@ -1057,7 +1057,7 @@
                     var selectedTab = $(this).attr('id').replace("_flights", "");
                     anyChange(null,selectedTab);
                 }
-
+                
             });
         });
 
@@ -1092,14 +1092,14 @@
 
             if (loadFlightsInterval) {
                 clearInterval(loadFlightsInterval);
-
+                
                 loadFlights(true);
             } else {
                 loadFlights();
             }
-            // loadFlightsInterval = setInterval(function() {
-            //     loadFlights(true);
-            // }, 10000);
+            loadFlightsInterval = setInterval(function() {
+                loadFlights(true);
+            }, 10000);
 
         }
 

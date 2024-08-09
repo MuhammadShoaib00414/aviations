@@ -414,7 +414,7 @@
     </div>
 
     <div class="row ps-3">
-        <div class="col px-0">
+        <div class="col px-0 mt-3">
             <table class="w-100">
                 <tbody>
                     <tr>
@@ -443,7 +443,7 @@
             </table>
 
         </div>
-        <div class="col px-0">
+        <div class="col px-0 mt-3">
             <table class="w-100">
                 <tbody>
                     <tr>
@@ -471,7 +471,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="col px-0">
+        <div class="col px-0 mt-3">
             <table class="w-100">
                 <tbody>
                     <tr>
@@ -502,7 +502,7 @@
     </div>
 
     <div class="row">
-        <div class="col pe-0">
+        <div class="col pe-0 mt-3">
             <table class="width100">
                 <tbody>
                     <tr>
@@ -520,7 +520,7 @@
     </div>
 
     <div class="row">
-        <div class="col-12 pe-0">
+        <div class="col-12 pe-0 mt-3">
             <table class="width100">
                 <tbody>
                     <tr>
@@ -535,7 +535,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="col-12 pe-0">
+        <div class="col-12 pe-0 mt-3">
             <table class="width100">
                 <tbody>
                     <tr>
@@ -550,7 +550,7 @@
                 </tbody>
             </table>
         </div>
-        <div class="col-12 pe-0">
+        <div class="col-12 pe-0 mt-3">
             <table class="width100">
                 <tbody>
                     <tr>
@@ -2907,4 +2907,5 @@
     </div>
 </div>
 
-                    <?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\check_in_bottom.blade.php ENDPATH**/ ?>
+                    
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\flight-comms\partials\check_in_bottom.blade.php ENDPATH**/ ?>

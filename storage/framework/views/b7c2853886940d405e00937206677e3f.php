@@ -25,7 +25,7 @@
             <div class="d-flex align-items-center position-relative my-1">
                 <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-target="#addnewdelaymodal1" id="addNewDelayButton">
+                    data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Delay
                     </button>

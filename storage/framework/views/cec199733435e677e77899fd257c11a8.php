@@ -965,8 +965,8 @@
                             className: "text-start text-nowrap p-2"
                         },
                         {
-                            "data": null,
-                            "title": "Sector",
+                            "data": "adep",
+                            "title": "ADEP",
                             className: "p-2"
                         },
                         {
@@ -975,24 +975,30 @@
                             className: "text-start text-nowrap p-2",
                             "render": function(data) {
                                 if (data.atd.time != '--') {
-                                    return 'ATD  ' + data.atd.date + ' ' + data.atd.time;
+                                    return 'ATD  ' + data.atd.time;
                                 } else if (data.etd.time != '--') {
                                     return 'ETD  ' + data.etd.time;
                                 } else if (data.ptd.time != '--') {
                                     return 'PTD  ' + data.ptd.time;
                                 }
                             }
-                        }, {
+                        }, 
+                        {
+                            "data": "ades",
+                            "title": "ADES",
+                            className: "p-2"
+                        },
+                        {
                             "data": null,
                             "title": "ARR Time",
                             className: "text-start text-nowrap p-2",
                             "render": function(data) {
                                 if (data.ata.time != '--') {
-                                    return 'ATA  ' + data.ata.date + ' ' + data.ata.time;
+                                    return 'ATA  ' + data.ata.time;
                                 } else if (data.eta.time != '--') {
-                                    return 'ETA  ' + data.eta.date + ' ' + data.eta.time;
+                                    return 'ETA  '+ data.eta.time;
                                 } else if (data.pta.time != '--') {
-                                    return 'PTA  ' + data.pta.date + ' ' + data.pta.time;
+                                    return 'PTA  ' + data.pta.time;
                                 }
                             }
                         },

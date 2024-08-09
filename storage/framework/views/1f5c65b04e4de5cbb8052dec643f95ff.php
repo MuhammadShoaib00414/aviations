@@ -25,13 +25,13 @@
 
 
 
-<div class="add-button  col-11  col-lg-2  text-md-start mt-4">
+<div class="add-button  col-11  col-lg-2  text-md-start mt-2">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
         Add Airport
     </button>
 </div>
-<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
+<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
     <div class="width100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox" flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
@@ -43,7 +43,7 @@
     </div>
 </div>
 
-<div class="row mt-2">
+<div class="row">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
             <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
