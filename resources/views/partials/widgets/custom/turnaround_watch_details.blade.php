@@ -55,92 +55,214 @@
     <div class="clearfix"></div>
     <hr>
     <div class="main">
-        <ul class="nav-tabs nav-line-tabs" role="tablist">
-            <li class="nav-item px-2" role="presentation">
-                <a data-bs-toggle="tab" class="nav-link active ms-3" href="#turnaroundTable" role="tab" aria-selected="true"
-                    id="turnarounTable-na">Turnaround Service</a>
+        <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" role="tablist">
+            <li class="nav-item-inner px-0" role="presentation">
+                <a data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    href="#turnaroundTable" role="tab" aria-selected="true" id="turnarounTable-na">Turnaround
+                    Service</a>
             </li>
-            <li class="nav-item px-2" role="presentation">
-                <a data-bs-toggle="tab" class="nav-link me-3" href="#turnaroundTable2" role="tab" aria-selected="false" tabindex="-1"
+            <li class="nav-item-inner" role="presentation">
+                <a data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
+                    href="#turnaroundTable2" role="tab" aria-selected="false" tabindex="-1"
                     id="turnarounTable2-na">Turnaround Details</a>
             </li>
         </ul>
         <div class="tab-content" id="turnAroundTables">
             <div id="turnaroundTable" role="tabpanel" class="tab-pane fade show active tableStandard">
                 <div class="container-fluid">
-                    <div class="row">
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label">Airline/Operator</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                    <div class="row px-1">
+                        <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="form-select fs-8 h-25px input rounded" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                        data-allow-clear="true" id="airline_id">
+                                        {{-- @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}"
+                                                {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
+                                                <span class="w-30px"> {{ $airline->icao }}</span>
+                                                |<span class="w-30px"> {{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
+                                                | {{ $airline->name }}
+                                            </option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
+                                        data-bs-target="#addoperator">
+                                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
+                                            viewBox="0 0 24 24" class="icon">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start w-100px">A/C Type</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
+                            <div class="table-heading-conf fw-semibold ps-2">
+                                Flight No.
+                            </div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select Flight No"
+                                        data-allow-clear="true" id="flight_number" name="flight_number">
+                                        {{-- @foreach ($flight_numbers as $flight)
+                                            @php
+                                                $airport_detail = $flight->departureAirport?->iata_code ?? null;
+                                                $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
+                                                $flight_info = substr($flight->flight_info, 2);
+                                            @endphp
+                                            <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">A/C REGN</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Flight No</label>
-                                <input type="text" class="input-field w-100px">
-                                <button type="button" id="plus" data-toggle="modal"
-                                    data-target="#flightnomodal">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Date</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                                    {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
+                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Date</label>
-                                <input type="text" class="input-field" value="31 August, 2023">
+                        <div class="col px-2 mt-3 ">
+                            <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select A/C Type"
+                                        data-allow-clear="true" id="aircraft_type_id">
+                                        {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
+                                            <option value="{{ $flight_details['aircraft']['aircraftType']['id'] }}">{{ $flight_details['aircraft']['aircraftType']['icao'] }}</option>
+                                        @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
+                                            <option value="{{ $flight_details['aircraftType']['id'] }}">{{ $flight_details['aircraftType']['icao'] }}</option>
+                                        @else
+                                            <option disabled selected>Select A/C Type</option>
+                                        @endif
+                                        @foreach ($aircraftTypes as $aircraftType)
+                                            <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Call Sign</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select A/C REGN"
+                                        data-allow-clear="true" id="aircraft_regn_id">
+                                        {{-- @if (isset($flight_details['aircraft_id']))
+                                            <option selected value="{{ $flight_details['aircraft']['id'] }}">{{ $flight_details['aircraft']['name'] }}</option>
+                                        @else
+                                            <option selected disabled>Select Aircraft Regn</option>
+                                        @endif
+                                        @foreach ($aircrafts as $aircraft)
+                                            <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;" data-bs-toggle="modal"
+                                            data-bs-target="#addaircraftRegn">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Gate</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Gate</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">STAND</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Stand</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
+                            </div>
+                        </div>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    id=" " name=" " />
                             </div>
                         </div>
                     </div>
-                    <div class="row exportBtnsRow mt-5">
-                        <div class="col ms-2 searchCol">
+                    <div class="row mt-4 mb-0">
+                        <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="form-control form-control-solid w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search "
+                                    fdprocessedid="950jj">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 mb-2">
+                        <div class="col-sm-5 mt-1 ps-0 ">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                    fdprocessedid="naejdv">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -170,7 +292,8 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="ug6avu">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -212,32 +335,32 @@
                     </div>
                     <div class="table-responsive">
                         <table
-                            class="table table-bordered border-dark text-center dataTable no-footer turnAroundTable1"
+                            class="table table-bordered border-dark text-center dataTable no-footer tableStandard"
                             role="grid">
                             <thead class="text-center">
                                 <tr>
-                                    <th class="flightTh" rowspan="3">AIRLINE</th>
-                                    <th class="flightTh" rowspan="3">FLT No.</th>
-                                    <th class="flightTh" rowspan="3">FLT date</th>
-                                    <th class="flightTh" rowspan="3">Airport</th>
-                                    <th class="flightTh" colspan="3"><img
+                                    <th class="text-nowrap px-5" rowspan="3">AIRLINE</th>
+                                    <th class="text-nowrap px-5" rowspan="3">FLT No.</th>
+                                    <th class="text-nowrap px-5" rowspan="3">FLT date</th>
+                                    <th class="text-nowrap px-5" rowspan="3">Airport</th>
+                                    <th class="text-nowrap px-5" colspan="3"><img
                                             src="{{ asset('storage/turnIcon/arrPicc.png') }}" height="40px"></th>
-                                    <th class="flightTh" colspan="11"><img
+                                    <th class="text-nowrap px-5" colspan="11"><img
                                             src="{{ asset('storage/turnIcon/depPic.png') }}"></th>
                                 </tr>
                                 <tr>
-                                    <th class="flightTh">AIBT | ATA</th>
-                                    <th class="flightTh">Open Pax Door</th>
-                                    <th class="flightTh">Last Deboarded Pax</th>
-                                    <th class="flightTh">1st Agent Gate</th>
-                                    <th class="flightTh">2nd Agent Gate</th>
-                                    <th class="flightTh">1st Pax Boarded</th>
-                                    <th class="flightTh">Pax no show indentification</th>
-                                    <th class="flightTh">Waiting List Clear</th>
-                                    <th class="flightTh">Last Pax Boarded</th>
-                                    <th class="flightTh">Last Baggage On Aircraft</th>
-                                    <th class="flightTh">Close Pax Door</th>
-                                    <th class="flightTh">AOBT | ATD</th>
+                                    <th class="text-nowrap px-5">AIBT | ATA</th>
+                                    <th class="text-nowrap px-5">Open Pax Door</th>
+                                    <th class="text-nowrap px-5">Last Deboarded Pax</th>
+                                    <th class="text-nowrap px-5">1st Agent Gate</th>
+                                    <th class="text-nowrap px-5">2nd Agent Gate</th>
+                                    <th class="text-nowrap px-5">1st Pax Boarded</th>
+                                    <th class="text-nowrap px-5">Pax no show indentification</th>
+                                    <th class="text-nowrap px-5">Waiting List Clear</th>
+                                    <th class="text-nowrap px-5">Last Pax Boarded</th>
+                                    <th class="text-nowrap px-5">Last Baggage On Aircraft</th>
+                                    <th class="text-nowrap px-5">Close Pax Door</th>
+                                    <th class="text-nowrap px-5">AOBT | ATD</th>
                                 </tr>
                                 <tr>
                                     <th class="flightTh"><img src="{{ asset('storage/turnIcon/arrPicc.png') }}"
@@ -269,7 +392,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -292,7 +415,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -301,7 +424,7 @@
                                     <td>AI 143</td>
                                     <td>11 NOV, 2023</td>
                                     <td>FRA</td>
-                                   <td class="text-success">100%</td>
+                                    <td class="text-success">100%</td>
                                     <td class="text-success">100%</td>
                                     <td class="text-center">-</td>
                                     <td></td>
@@ -315,7 +438,7 @@
                                     <td class="text-danger">0%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -338,7 +461,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -361,7 +484,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -390,79 +513,197 @@
             </div>
             <div id="turnaroundTable2" role="tabpanel" class="tab-pane fade tableStandard">
                 <div class="container-fluid">
-                    <div class="row">
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label">Airline/Operator</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                    <div class="row px-1">
+                        <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="form-select fs-8 h-25px input rounded" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select Airport"
+                                        data-allow-clear="true" id="airline_id">
+                                        {{-- @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}"
+                                                {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
+                                                <span class="w-30px"> {{ $airline->icao }}</span>
+                                                |<span class="w-30px"> {{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
+                                                | {{ $airline->name }}
+                                            </option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" data-bs-toggle="modal"
+                                        data-bs-target="#addoperator">
+                                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
+                                            viewBox="0 0 24 24" class="icon">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start w-100px">A/C Type</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col-lg-2 w-lg-175px px-2 mt-3 ">
+                            <div class="table-heading-conf fw-semibold ps-2">
+                                Flight No.
+                            </div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select Flight No"
+                                        data-allow-clear="true" id="flight_number" name="flight_number">
+                                        {{-- @foreach ($flight_numbers as $flight)
+                                            @php
+                                                $airport_detail = $flight->departureAirport?->iata_code ?? null;
+                                                $airport_detail .= ' - ' . $flight->arrivalAirport?->iata_code ?? null;
+                                                $flight_info = substr($flight->flight_info, 2);
+                                            @endphp
+                                            <option @selected($flight_details['flight']['master_id'] == $flight->id) value="{{ $flight->id }}">{{ $flight_info . ' ' . $airport_detail }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" id="addFlightNo">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">A/C REGN</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Callsign</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- id="call_sign" value="{{ $flight_details['flight']['call_sign'] }}" --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Flight No</label>
-                                <input type="text" class="input-field w-100px">
-                                <button type="button" id="plus" data-toggle="modal"
-                                    data-target="#flightnomodal">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Date</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50 dmyDatepicker"
+                                    {{-- value="{{ $flight_details['scheduled_departure_date_format']?date('d-M-Y', strtotime($flight_details['scheduled_departure_date_format'])):'' }}"
+                                  name="flight_datetime" id="flight_datetime" type="text" --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Date</label>
-                                <input type="text" class="input-field" value="31 August, 2023">
+                        <div class="col px-2 mt-3 ">
+                            <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select A/C Type"
+                                        data-allow-clear="true" id="aircraft_type_id">
+                                        {{-- @if (isset($flight_details['aircraft']['aircraftType']['id']))
+                                            <option value="{{ $flight_details['aircraft']['aircraftType']['id'] }}">{{ $flight_details['aircraft']['aircraftType']['icao'] }}</option>
+                                        @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
+                                            <option value="{{ $flight_details['aircraftType']['id'] }}">{{ $flight_details['aircraftType']['icao'] }}</option>
+                                        @else
+                                            <option disabled selected>Select A/C Type</option>
+                                        @endif
+                                        @foreach ($aircraftTypes as $aircraftType)
+                                            <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1" id="addAircraftType">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Call Sign</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
+                            <div class="d-flex">
+                                <div class="input-group">
+                                    <select class="input rounded h-25px fs-8" data-control="select2"
+                                        data-close-on-select="false" data-placeholder="Select A/C REGN"
+                                        data-allow-clear="true" id="aircraft_regn_id">
+                                        {{-- @if (isset($flight_details['aircraft_id']))
+                                            <option selected value="{{ $flight_details['aircraft']['id'] }}">{{ $flight_details['aircraft']['name'] }}</option>
+                                        @else
+                                            <option selected disabled>Select Aircraft Regn</option>
+                                        @endif
+                                        @foreach ($aircrafts as $aircraft)
+                                            <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
+                                        @endforeach --}}
+                                    </select>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <a class="button bg-transparent border-0 ms-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon "
+                                            style="width: 23px; height: 23px;" data-bs-toggle="modal"
+                                            data-bs-target="#addaircraftRegn">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">Gate</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Gate</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- value="{{ $flight_details['flight']['gate'] }}" id="gate"  --}} />
                             </div>
                         </div>
-                        <div class="col pe-0 ps-5">
-                            <div class="w-125px">
-                                <label class="control-label w-100px text-start">STAND</label>
-                                <input type="text" class="input-field w-100px">
-                                <button id="plus">+</button>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Stand</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    {{-- value="{{ $flight_details['flight']['pos'] }}" id="pos" --}} />
+                            </div>
+                        </div>
+                        <div class="col px-2 mt-3">
+                            <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
+                            <div class="input-group">
+                                <input autocomplete="off"
+                                    class="input rounded h-25px border border-dark fs-8 border-opacity-50"
+                                    id=" " name=" " />
                             </div>
                         </div>
                     </div>
-                    <div class="row exportBtnsRow mt-5">
-                        <div class="col ms-2 searchCol">
+                    <div class="row mt-4 mb-0">
+                        <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="form-control form-control-solid w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search "
+                                    fdprocessedid="950jj">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 mb-2">
+                        <div class="col-sm-5 mt-1 ps-0 ">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                    fdprocessedid="naejdv">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -492,7 +733,8 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="ug6avu">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -565,7 +807,7 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -585,7 +827,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -605,7 +847,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -625,7 +867,7 @@
                                     <td class="text-danger">0%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
@@ -645,7 +887,7 @@
                                     <td class="text-success">100%</td>
                                 </tr>
                                 <tr>
-                                    <td data-center="" >
+                                    <td data-center="">
                                         <a target="_blank" href="#" class="">
                                             <img class="ops-airline-logo w-70px"
                                                 src="{{ asset('storage/airline_img/fn.png') }}">
