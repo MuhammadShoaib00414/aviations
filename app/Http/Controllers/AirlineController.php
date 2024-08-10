@@ -18,11 +18,12 @@ use App\Models\Admin\Service;
 use App\Models\Admin\General;
 use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Models\AirlineAirportTerminal;
-
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
-use Validator,DB,Auth;
+
+// use Validator,DB,Auth;
 
 class AirlineController extends Controller
 {
@@ -35,7 +36,7 @@ class AirlineController extends Controller
         // dd($s);
         if ($request->ajax()) {
             $query = Airline::with('country')
-                ->orderBy('name','ASC');
+                ->orderBy('name', 'ASC');
 
             if ($request->has('filter_status')) {
                 $query->whereActive($request->get('filter_status'));
@@ -79,15 +80,15 @@ class AirlineController extends Controller
                     $query->whereHas("country", function ($q) use ($keyword) {
                         $q->where("name", $keyword);
                     });
-                    })
+                })
                 ->addColumn('actions', function ($row) {
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
                     <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">view</a>
-                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
+                    <a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
-                      return $actions;
+                    return $actions;
                 })
                 ->rawColumns(['picture', 'name', 'actions', 'icao', 'iata'])
                 ->make(true);
@@ -95,10 +96,25 @@ class AirlineController extends Controller
 
         return view('pages.apps.airlines.index');
     }
+    public function store(Request $request)
+    {
+        $request->validate([
+            'icao' => 'required|string|max:4',
+            'iata' => 'required|string|max:3',
+        ]);
+
+        Airline::create([
+            'icao' => $request->icao,
+            'iata' => $request->iata,
+        ]);
+
+        return redirect()->route('admin.airlines.index')->with('success', 'Airline created successfully.');
+    }
+
 
     public function destroy($id)
     {
-        $result = Airline::where('id',$id)->delete();
+        $result = Airline::where('id', $id)->delete();
         if ($result) {
             return 1;
         } else {
@@ -117,23 +133,23 @@ class AirlineController extends Controller
             //     $instance->whereActive('Y');
             // }
 
-            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport',1)->orderBy('iata_code','ASC')->get();
+            $h_airports = Airport::with('airportTerminals')->select('id', 'iata_code')->where('handling_airport', 1)->orderBy('iata_code', 'ASC')->get();
 
             return DataTables::of($instance)
                 ->addIndexColumn()
 
                 ->addColumn('name', function ($row) {
-                    $icao = !empty($row->icao) ? $row->icao :' ';
-                    $iata = !empty($row->iata) ? $row->iata :' ';
+                    $icao = !empty($row->icao) ? $row->icao : ' ';
+                    $iata = !empty($row->iata) ? $row->iata : ' ';
 
-                    $icao = '<div style="width:30px!important">'.$icao.'</div>|&nbsp;';
-                    $iata = '<div style="width:20px!important">'.$iata.'</div>|&nbsp;';
+                    $icao = '<div style="width:30px!important">' . $icao . '</div>|&nbsp;';
+                    $iata = '<div style="width:20px!important">' . $iata . '</div>|&nbsp;';
 
                     $name = !empty($row->name) ? $row->name : '--';
 
-                    $name =  $icao. $iata . $name;
+                    $name = $icao . $iata . $name;
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name . '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
@@ -144,7 +160,7 @@ class AirlineController extends Controller
                         if (isset($h_airport->airportTerminals) && count($h_airport->airportTerminals) > 0) {
                             $airline = $row;
                             $airportTerminals = $h_airport->airportTerminals;
-                            $handling_airports[] = view('pages.apps.airlines.partials.airline.airport_terminals_checkboxes', compact('h_airport','airportTerminals','airline'))->render();
+                            $handling_airports[] = view('pages.apps.airlines.partials.airline.airport_terminals_checkboxes', compact('h_airport', 'airportTerminals', 'airline'))->render();
 
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
@@ -155,11 +171,11 @@ class AirlineController extends Controller
 
                             $chkboxes .= '<div style="margin-bottom: 0px;">';
 
-                            $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="formCheckInput" airline="'.$row->id.'" value="'.$h_airport->id.'" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
+                            $chkboxes .= '<input type="checkbox" ' . $isChecked . ' class="formCheckInput" airline="' . $row->id . '" value="' . $h_airport->id . '" style="width:1.25rem;height: 1.25rem;margin-right: 0.5rem;margin-left: 4px;">';
 
                             $chkboxes .= '</div>';
 
-                            $handling_airports[]    =   $chkboxes;
+                            $handling_airports[] = $chkboxes;
                         }
                     }
 
@@ -171,80 +187,80 @@ class AirlineController extends Controller
                 //         $q->where("name", $keyword);
                 //     });
                 // })
-                ->rawColumns(['name','h_airports'])
+                ->rawColumns(['name', 'h_airports'])
                 ->make(true);
         }
     }
 
     public function airline_handling_airports_submit(Request $request)
     {
-        $validator = Validator::make($request->all(),[
-            'airline_id'        =>  ['required', 'integer'],
-            'airport_id'        =>  ['required', 'integer'],
+        $validator = Validator::make($request->all(), [
+            'airline_id' => ['required', 'integer'],
+            'airport_id' => ['required', 'integer'],
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             $errors = $validator->errors()->toArray();
-            foreach($errors as $error){
+            foreach ($errors as $error) {
                 return ajax_form_response($error[0], false, 'error_exception');
             }
         }
 
-        $msg    =   "";
-        $reply  =   0;
-        $data   =   [];
+        $msg = "";
+        $reply = 0;
+        $data = [];
         DB::beginTransaction();
         try {
             if ($request->terminal == 0) {
-                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id,'airline_id'=>$request->airline_id])->first();
+                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id, 'airline_id' => $request->airline_id])->first();
                 if (empty($caam)) {
                     ClientAirportAirlineMapping::create([
-                        'airport_id'    =>  $request->airport_id,
-                        'airline_id'    =>  $request->airline_id,
-                        'client_id'     =>  1,
-                        'created_by'    =>  Auth::user()->id??0
+                        'airport_id' => $request->airport_id,
+                        'airline_id' => $request->airline_id,
+                        'client_id' => 1,
+                        'created_by' => Auth::user()->id ?? 0
                     ]);
-                    $reply  =   1;
-                    $msg    =   "Airline handling airport added successfully.";
+                    $reply = 1;
+                    $msg = "Airline handling airport added successfully.";
                 } else {
-                    $reply  =   1;
-                    $msg    =   "Airline handling airport remove successfully.";
+                    $reply = 1;
+                    $msg = "Airline handling airport remove successfully.";
                     $caam->delete();
                 }
             } else {
-                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id,'airline_id'=>$request->airline_id])->first();
+                $caam = ClientAirportAirlineMapping::where(['airport_id' => $request->airport_id, 'airline_id' => $request->airline_id])->first();
                 if ($request->is_checked == 1) {
                     if (empty($caam)) {
                         $caam = ClientAirportAirlineMapping::create([
-                            'airport_id'    =>  $request->airport_id,
-                            'airline_id'    =>  $request->airline_id,
-                            'client_id'     =>  1,
-                            'created_by'    =>  Auth::user()->id??0
+                            'airport_id' => $request->airport_id,
+                            'airline_id' => $request->airline_id,
+                            'client_id' => 1,
+                            'created_by' => Auth::user()->id ?? 0
                         ]);
                     }
 
                     if (!empty($caam)) {
                         AirlineAirportTerminal::create([
-                            'client_airport_airline_mapping_id' =>  $caam->id,
-                            'airport_terminal_id'               =>  $request->terminal,
+                            'client_airport_airline_mapping_id' => $caam->id,
+                            'airport_terminal_id' => $request->terminal,
                         ]);
-                        $reply  =   1;
-                        $msg    =   "Terminal added successfully.";
+                        $reply = 1;
+                        $msg = "Terminal added successfully.";
                     }
                 } else {
                     if (!empty($caam)) {
                         AirlineAirportTerminal::where([
-                            'client_airport_airline_mapping_id' =>  $caam->id,
-                            'airport_terminal_id'               =>  $request->terminal
+                            'client_airport_airline_mapping_id' => $caam->id,
+                            'airport_terminal_id' => $request->terminal
                         ])->delete();
 
-                        $c = AirlineAirportTerminal::where('client_airport_airline_mapping_id',$caam->id)->count();
+                        $c = AirlineAirportTerminal::where('client_airport_airline_mapping_id', $caam->id)->count();
                         if ($c == 0) {
                             $caam->delete();
                         }
 
-                        $reply  =   1;
-                        $msg    =   "Terminal remove successfully.";
+                        $reply = 1;
+                        $msg = "Terminal remove successfully.";
                     }
                 }
             }
@@ -276,7 +292,7 @@ class AirlineController extends Controller
 
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-        $users = User::select('id','name')->get();
+        $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
         $airlineId = Airline::where('id', $id)->first(['id', 'name']);
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
@@ -284,14 +300,14 @@ class AirlineController extends Controller
         $airline_code = Airline::select('iata', 'icao', 'callsign')->where('id', $airline->id)->first();
         $airline_name = Airline::select('name')->where('id', $airline->id)->first();
         $countries = Country::select('id', 'name')->get();
-        $airports = Airport::select('id', 'name', 'iata_code','icao_code','latitude','longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code','latitude','longitude')->where('handling_airport', 1)->get();
+        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
         $airport1 = Airport::select('id', 'name', 'iata_code')
-        ->where('handling_airport', 1)
-        ->get();
+            ->where('handling_airport', 1)
+            ->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-        ->where('handling_airport', 1)
-        ->get();
+            ->where('handling_airport', 1)
+            ->get();
         $countryid = Airline::where('id', $airline->id)->value('country_id');
         $unique_airport_ids = $airports;
         $iata_code = Airport::select('iata_code')->get();
@@ -299,7 +315,7 @@ class AirlineController extends Controller
         $airlineId = $airlineId->id;
         // $flighttypes = Flighttype::all();
         $slaData = Sla::where('airline_id', $airlineId)->get();
-        $folders = LibraryClosure::where('airline_id',$id)->get();
+        $folders = LibraryClosure::where('airline_id', $id)->get();
 
         foreach ($slaData as $sla) {
             $airport = Airport::find($sla->airport_id);
@@ -308,7 +324,7 @@ class AirlineController extends Controller
 
         $delayCodeGroups = DelayCodeGroup::all();
         $emailNotificationGroups = EmailNotificationGroup::all();
-        $contact_airline = ContactGeneral::where('airline_id' , $id)->get();
+        $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         return view(
             'pages.apps.airlines.partials.list',
             [
@@ -344,8 +360,8 @@ class AirlineController extends Controller
         $airline->active = "N";
         $airline->save();
         return response()->json([
-            'status'    => 'success',
-            'message'   => 'Airline Disabled Successfully!',
+            'status' => 'success',
+            'message' => 'Airline Disabled Successfully!',
         ]);
     }
 
@@ -395,7 +411,7 @@ class AirlineController extends Controller
 
                     $selectedTerminalNames = array_map(function ($index) use ($terminals) {
                         return $terminals[$index];
-                    }, (array)$selectedTerminals);
+                    }, (array) $selectedTerminals);
 
                     $combinedTerminals = implode(', ', $selectedTerminalNames);
 
@@ -514,16 +530,16 @@ class AirlineController extends Controller
                     return $row->name ?: '--';
                 })
                 ->editColumn('decode', function ($row) {
-                    return $row->abbr   ?: '--';
+                    return $row->abbr ?: '--';
                 })
                 ->editColumn('include_all_stations', function ($row) {
-                    return $row->include_all_stations   ?: '--';
+                    return $row->include_all_stations ?: '--';
                 })
                 ->editColumn('turn_staff_req', function ($row) {
-                    return $row->turn_staff_req   ?: '--';
+                    return $row->turn_staff_req ?: '--';
                 })
                 ->editColumn('turn_staff_min', function ($row) {
-                    return $row->turn_staff_min   ?: '--';
+                    return $row->turn_staff_min ?: '--';
                 })
                 ->editColumn('turn_report_time', function ($row) {
 
@@ -539,10 +555,10 @@ class AirlineController extends Controller
                     return $duration;
                 })
                 ->editColumn('dep_staff_req', function ($row) {
-                    return  $row->dep_staff_req ?: '--';
+                    return $row->dep_staff_req ?: '--';
                 })
                 ->editColumn('dep_staff_min', function ($row) {
-                    return  $row->dep_staff_req ?: '--';
+                    return $row->dep_staff_req ?: '--';
                 })
                 ->editColumn('dep_report_time', function ($row) {
 
@@ -558,10 +574,10 @@ class AirlineController extends Controller
                     return $duration;
                 })
                 ->editColumn('effective_from', function ($row) {
-                    return  $row->effective_from ?: '--';
+                    return $row->effective_from ?: '--';
                 })
                 ->editColumn('effective_to', function ($row) {
-                    return  $row->effective_to ?: '--';
+                    return $row->effective_to ?: '--';
                 })
                 ->addColumn('actions', function ($row) {
                     return '<td>
@@ -692,13 +708,13 @@ class AirlineController extends Controller
                     return '--';
                 })
                 ->editColumn('airline_name', function ($row) {
-                    return $row->airline->name  ?: '--';
+                    return $row->airline->name ?: '--';
                 })
                 ->editColumn('airline_iata', function ($row) {
-                    return  $row->airline->iata  ?: '--';
+                    return $row->airline->iata ?: '--';
                 })
                 ->editColumn('airline_icao', function ($row) {
-                    return  $row->airline->icao ?: '--';
+                    return $row->airline->icao ?: '--';
                 })
 
                 ->editColumn('fleet_type', function ($row) {
@@ -729,14 +745,14 @@ class AirlineController extends Controller
                 })
 
                 ->editColumn('poi_fcm', function ($row) {
-                    return  '--';
+                    return '--';
                 })
                 ->editColumn('min_ccm', function ($row) {
                     return $row->min_ccm ?: '--';
                 })
 
                 ->editColumn('poi_ccm', function ($row) {
-                    return  '--';
+                    return '--';
                 })
                 ->addColumn('actions', function ($row) {
                     return '<td>
@@ -754,8 +770,10 @@ class AirlineController extends Controller
                 ->rawColumns(['id', 'actions'])
                 ->make();
         }
-    }public function generalupdate(Request $request)
+    }
+    public function generalupdate(Request $request)
     {
+        // echo "here";die;
         $contactData = $request->input('contactData');
         $airline_id = $request->input('airline_id');
 
