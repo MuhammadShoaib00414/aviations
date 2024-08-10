@@ -100,7 +100,9 @@
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Fleet Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Confog</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
@@ -238,8 +240,9 @@
                                     <input type="text" class="rounded input" id="icaoInput" maxlength="4" pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                                 </div>
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-150px">Default Configuration</label>
+                                <label class="w-150px"><b>Default Configuration</b></label>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px" for="fInput">F</label>
@@ -272,6 +275,54 @@
                                 <div class="input-group d-flex">
                                     <input type="number" class="rounded w-150px input" id="ccmMinInput" placeholder="minimum">
                                     <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput" placeholder="policy">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px"><b>Configuration</b></label>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Crew</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern=" ">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Passengers</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px"><b>Specialization</b></label>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Speed</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern=" ">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Ceiling</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Range</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">MTOW</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Landing Weight</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id=" " maxlength="4" pattern="">
                                 </div>
                             </div>
                         </div>
