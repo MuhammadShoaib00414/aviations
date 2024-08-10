@@ -384,13 +384,13 @@ class FlightWatchController extends Controller
                     return ($schedule->flight->status != "Removed");
                 });
 
-            $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-                    if (in_array($schedule->arrival_airport_id, $h_airports)) {
-                        return !empty($schedule->flight->sta) ;
-                    } elseif (in_array($schedule->departure_airport_id, $h_airports)) {
-                        return !empty($schedule->flight->std) ;
-                    }
-                });
+            // $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
+            //         if (in_array($schedule->arrival_airport_id, $h_airports)) {
+            //             return !empty($schedule->flight->sta) ;
+            //         } elseif (in_array($schedule->departure_airport_id, $h_airports)) {
+            //             return !empty($schedule->flight->std) ;
+            //         }
+            //     });
             $flightSchedules = $flightSchedules->sortBy(function ($schedule) use ($h_airports) {
                 if (in_array($schedule->arrival_airport_id, $h_airports)) {
                     return $schedule->scheduled_arrival_time;
@@ -405,7 +405,7 @@ class FlightWatchController extends Controller
             $arrival_flights = $flightSchedules;
            
             $arrival_flights = $arrival_flights->filter(function ($schedule) use ($h_airports) {
-                                    return (in_array($schedule->arrival_airport_id, $h_airports) && !empty($schedule->flight->sta));
+                                    return in_array($schedule->arrival_airport_id, $h_airports);
                                 });
 
             foreach ($arrival_flights as $schedule) {
@@ -628,8 +628,8 @@ class FlightWatchController extends Controller
                                                 : 0;;
                             }
                             if ($booked_pax_total > 0) {
-                                $booked_pax_f_total += $booked_pax_total;
-                                $booked_pax_string .= '+'.$booked_pax_total.' INF'.' ';
+                                // $booked_pax_f_total += $booked_pax_total;
+                                $booked_pax_f_total .= ' + '.$booked_pax_total.' INF'.' ';
                             }
                         }
 
@@ -818,8 +818,8 @@ class FlightWatchController extends Controller
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {
-                                $actual_pax_f_total += $pax_actual_total;
-                                $actual_pax_string .= '+'.$pax_actual_total.' INF'.' ';
+                                // $actual_pax_f_total += $pax_actual_total;
+                                $actual_pax_f_total .= ' + '.$pax_actual_total.' INF'.' ';
                             }
                         }
 
@@ -829,20 +829,6 @@ class FlightWatchController extends Controller
                         }
                     //Actual Pax End
 
-                    $pax_inf_string = "";
-                    if (!empty($schedule->flight?->pax_inf_actual)) {
-                        $total_value = 0;
-                        if ($schedule->flight?->sector_ldm != '[]') {
-                            foreach ($schedule->flight?->sector_ldm as $item) {
-                                $total_value += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
-                            }
-                        }
-                        $total_value += is_numeric($schedule->flight?->pax_inf_actual) ? $schedule->flight?->pax_inf_actual : 0;
-                        if ($total_value > 0) {
-                            // $pax_total += $total_value;
-                            $pax_inf_string .= $total_value;
-                        }
-                    }
                 //Pax
                 //Delays
                     $flight_delays = '';
@@ -860,11 +846,18 @@ class FlightWatchController extends Controller
                             }
                         } else {
                             foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                                $flight_delays .= $delay->delay_type . $delay->delay_code . '/' . $delay->delay_date . ' | ';
+                                $flight_delays .= $delay->delay_type . $delay->delay_code; 
+                                $delay_date_arrays = explode("/", $delay->delay_date);
+                                foreach ($delay_date_arrays as $key => $delay_date) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                        $delay_code_array[] = $delay_date;
+                                        $flight_delays .= '/'.$delay_date;
+                                    }
+                                }
                             }
                         }
                     }
-                    $flight_delays = trim($flight_delays, ' | ');
+                    $flight_delays = trim($flight_delays, '/');
                     if (!empty($flight_delays)) {
                         $flight_delays = "<span class='text-danger'>".$flight_delays."</span>";
                     }
@@ -880,30 +873,31 @@ class FlightWatchController extends Controller
                     $atd = (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != '--') ? formatTimestamps($schedule->flight?->atd) : '';
                     $etd = (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != '--') ? formatTimestamps($schedule->flight?->etd) : '';
                     
-                    if((isset($atd) and !empty($atd)) && (isset($std) and !empty($std)) ){
+                    if((isset($atd) and !empty($atd))){
                         $dep_title = "ATD";
                         $dep_time   =   $atd['time'];
+                        if (isset($std) and !empty($std)) {
+                            $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
+                            $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
+                            if ($atdC->greaterThan($stdC)) {
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                                $delay_color = "text-danger";
 
-                        $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
-                        $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
-                        if ($atdC->greaterThan($stdC)) {
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-                            $delay_color = "text-danger";
+                                $dep_color = "redBtn";
+                            } elseif($atdC->lessThan($stdC)){
+                                $delay_color = "text-success";
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
 
-                            $dep_color = "redBtn";
-                        } elseif($atdC->lessThan($stdC)){
-                            $delay_color = "text-success";
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-
-                            $dep_color = "greenBtn";
-                        } else {
-                            $dep_color = "greenBtn";
+                                $dep_color = "greenBtn";
+                            } else {
+                                $dep_color = "greenBtn";
+                            }
                         }
-                    } elseif ((isset($etd) and !empty($etd)) && (isset($std) and !empty($std)) ){
+                    } elseif (isset($etd) and !empty($etd) ){
                         $dep_title  =   'ETD';
                         $dep_time   =   $etd['time'];
                         $dep_color  =   'yellowBtn';
-                    } else {
+                    } elseif ((isset($std) and !empty($std))) {
                         $dep_title = 'STD';
                         $dep_time = $std['time'];
                     }
@@ -922,31 +916,51 @@ class FlightWatchController extends Controller
                     $ata = (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != '--') ? formatTimestamps($schedule->flight?->ata) : '';
                     $eta = (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != '--') ? formatTimestamps($schedule->flight?->eta) : '';
 
-                    if ((isset($ata) && !empty($ata)) && (isset($sta) && !empty($sta)) ) {
+                    if ((isset($ata) && !empty($ata)) ) {
                         $arr_title = "ATA";
                         $arr_time = $ata['time'];
 
-                        $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
-                        $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
-                        if ($ataC->greaterThan($staC)) {
-                            $arr_color = 'redBtn';
-                        } elseif($atdC->lessThan($stdC)){
-                            $arr_color = 'greenBtn';
-                        } else {
-                            $arr_color = 'greenBtn';
+                        if (isset($sta) && !empty($sta)) {
+                            $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+                            $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
+                            if ($ataC->greaterThan($staC)) {
+                                $arr_color = 'redBtn';
+                            } elseif($atdC->lessThan($stdC)){
+                                $arr_color = 'greenBtn';
+                            } else {
+                                $arr_color = 'greenBtn';
+                            }
                         }
-                    } elseif ((isset($eta) && !empty($eta)) && (isset($sta) && !empty($sta))) {
+                    } elseif (isset($eta) && !empty($eta)) {
                         $arr_title = "ETA";
                         $arr_time = $eta['time'];
                         $arr_color  =   'yellowBtn';
-                    } else {
+                    } elseif (isset($sta) && !empty($sta)) {
                         $arr_title = "STA";
                         $arr_time = $sta['time'];
                     }
-                    $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    if (!empty($arr_time)) {
+                        $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    }
                 //Delays
 
-                $pax_jmp = 0;
+                $flt_info = "Unknown";
+                if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
+                    $flt_info = "Landed ".formatTimestamps($schedule->flight?->ata)['time'];
+                } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+                    
+                    $eta_dt = Carbon::parse($schedule->flight?->eta);
+                    $etaPlusOneHour = $eta_dt->addHour();
+
+                    $currentTime = Carbon::now();
+
+                    if ($currentTime->greaterThan($etaPlusOneHour)) {
+                        $flt_info = "Unknown";
+                    } else {
+                        $flt_info = "Est. Arrival ".formatTimestamps($schedule->flight?->eta)['time'];
+                    }
+                }
+
                 $arrival_flights_all[] = [
                     'flight_id'         => $schedule->id,
                     'notes'             => '',
@@ -962,7 +976,6 @@ class FlightWatchController extends Controller
                     'ckin'              => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                     'pax_string'        =>  $pax_string,
                     'pax_total'         =>  $pax_total,
-                    'pax_jmp'           =>  $pax_jmp,
                     'flight_delays'     =>  $flight_delays,
                     'delayTime'         =>  $delayTime,
                     // 'pax_f'             => $schedule->flight?->pax_f_actual,
@@ -972,6 +985,7 @@ class FlightWatchController extends Controller
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
+                    'flt_info'          =>  $flt_info,
                     'std'               => formatTimestamps($schedule->flight?->std),
                     'ptd'               => formatTimestamps($schedule->flight?->ptd),
                     'etd'               => formatTimestamps($schedule->flight?->etd),
@@ -991,7 +1005,7 @@ class FlightWatchController extends Controller
             $departure_flights = $flightSchedules;
            
             $departure_flights = $departure_flights->filter(function ($schedule) use ($h_airports) {
-                                    return (in_array($schedule->departure_airport_id, $h_airports) && !empty($schedule->flight->std));
+                                    return in_array($schedule->departure_airport_id, $h_airports);
                                 });
 
             foreach ($departure_flights as $schedule) {
@@ -1217,8 +1231,8 @@ class FlightWatchController extends Controller
                                                 : 0;;
                             }
                             if ($booked_pax_total > 0) {
-                                $booked_pax_f_total += $booked_pax_total;
-                                $booked_pax_string .= '+'.$booked_pax_total.' INF'.' ';
+                                // $booked_pax_f_total += $booked_pax_total;
+                                $booked_pax_f_total .= ' + '.$booked_pax_total.' INF'.' ';
                             }
                         }
 
@@ -1407,8 +1421,8 @@ class FlightWatchController extends Controller
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {
-                                $actual_pax_f_total += $pax_actual_total;
-                                $actual_pax_string .= '+'.$pax_actual_total.' INF'.' ';
+                                // $actual_pax_f_total += $pax_actual_total;
+                                $actual_pax_f_total .= ' + '.$pax_actual_total.' INF'.' ';
                             }
                         }
 
@@ -1418,20 +1432,6 @@ class FlightWatchController extends Controller
                         }
                     //Actual Pax End
 
-                    $pax_inf_string = "";
-                    if (!empty($schedule->flight?->pax_inf_actual)) {
-                        $total_value = 0;
-                        if ($schedule->flight?->sector_ldm != '[]') {
-                            foreach ($schedule->flight?->sector_ldm as $item) {
-                                $total_value += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
-                            }
-                        }
-                        $total_value += is_numeric($schedule->flight?->pax_inf_actual) ? $schedule->flight?->pax_inf_actual : 0;
-                        if ($total_value > 0) {
-                            // $pax_total += $total_value;
-                            $pax_inf_string .= $total_value;
-                        }
-                    }
                 //Pax
                 //Delays
                     $flight_delays = '';
@@ -1449,11 +1449,18 @@ class FlightWatchController extends Controller
                             }
                         } else {
                             foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                                $flight_delays .= $delay->delay_type . $delay->delay_code . '/' . $delay->delay_date . ' | ';
+                                $flight_delays .= $delay->delay_type . $delay->delay_code; 
+                                $delay_date_arrays = explode("/", $delay->delay_date);
+                                foreach ($delay_date_arrays as $key => $delay_date) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                        $delay_code_array[] = $delay_date;
+                                        $flight_delays .= '/'.$delay_date;
+                                    }
+                                }
                             }
                         }
                     }
-                    $flight_delays = trim($flight_delays, ' | ');
+                    $flight_delays = trim($flight_delays, '/');
                     if (!empty($flight_delays)) {
                         $flight_delays = "<span class='text-danger'>".$flight_delays."</span>";
                     }
@@ -1469,30 +1476,31 @@ class FlightWatchController extends Controller
                     $atd = (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != '--') ? formatTimestamps($schedule->flight?->atd) : '';
                     $etd = (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != '--') ? formatTimestamps($schedule->flight?->etd) : '';
                     
-                    if((isset($atd) and !empty($atd)) && (isset($std) and !empty($std)) ){
+                    if((isset($atd) and !empty($atd))){
                         $dep_title = "ATD";
                         $dep_time   =   $atd['time'];
+                        if (isset($std) and !empty($std)) {
+                            $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
+                            $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
+                            if ($atdC->greaterThan($stdC)) {
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                                $delay_color = "text-danger";
 
-                        $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
-                        $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
-                        if ($atdC->greaterThan($stdC)) {
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-                            $delay_color = "text-danger";
+                                $dep_color = "redBtn";
+                            } elseif($atdC->lessThan($stdC)){
+                                $delay_color = "text-success";
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
 
-                            $dep_color = "redBtn";
-                        } elseif($atdC->lessThan($stdC)){
-                            $delay_color = "text-success";
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-
-                            $dep_color = "greenBtn";
-                        } else {
-                            $dep_color = "greenBtn";
+                                $dep_color = "greenBtn";
+                            } else {
+                                $dep_color = "greenBtn";
+                            }
                         }
-                    } elseif ((isset($etd) and !empty($etd)) && (isset($std) and !empty($std)) ){
+                    } elseif (isset($etd) and !empty($etd) ){
                         $dep_title  =   'ETD';
                         $dep_time   =   $etd['time'];
                         $dep_color  =   'yellowBtn';
-                    } else {
+                    } elseif ((isset($std) and !empty($std))) {
                         $dep_title = 'STD';
                         $dep_time = $std['time'];
                     }
@@ -1511,31 +1519,52 @@ class FlightWatchController extends Controller
                     $ata = (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != '--') ? formatTimestamps($schedule->flight?->ata) : '';
                     $eta = (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != '--') ? formatTimestamps($schedule->flight?->eta) : '';
 
-                    if ((isset($ata) && !empty($ata)) && (isset($sta) && !empty($sta)) ) {
+                    if ((isset($ata) && !empty($ata)) ) {
                         $arr_title = "ATA";
                         $arr_time = $ata['time'];
 
-                        $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
-                        $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
-                        if ($ataC->greaterThan($staC)) {
-                            $arr_color = 'redBtn';
-                        } elseif($atdC->lessThan($stdC)){
-                            $arr_color = 'greenBtn';
-                        } else {
-                            $arr_color = 'greenBtn';
+                        if (isset($sta) && !empty($sta)) {
+                            $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+                            $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
+                            if ($ataC->greaterThan($staC)) {
+                                $arr_color = 'redBtn';
+                            } elseif($atdC->lessThan($stdC)){
+                                $arr_color = 'greenBtn';
+                            } else {
+                                $arr_color = 'greenBtn';
+                            }
                         }
-                    } elseif ((isset($eta) && !empty($eta)) && (isset($sta) && !empty($sta))) {
+                    } elseif (isset($eta) && !empty($eta)) {
                         $arr_title = "ETA";
                         $arr_time = $eta['time'];
                         $arr_color  =   'yellowBtn';
-                    } else {
+                    } elseif (isset($sta) && !empty($sta)) {
                         $arr_title = "STA";
                         $arr_time = $sta['time'];
                     }
-                    $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    if (!empty($arr_time)) {
+                        $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    }
                 //Delays
+                
 
-                $pax_jmp = 0;
+                $flt_info = "Unknown";
+                if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
+                    $flt_info = "Landed ".formatTimestamps($schedule->flight?->ata)['time'];
+                } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+                    
+                    $eta_dt = Carbon::parse($schedule->flight?->eta);
+                    $etaPlusOneHour = $eta_dt->addHour();
+
+                    $currentTime = Carbon::now();
+
+                    if ($currentTime->greaterThan($etaPlusOneHour)) {
+                        $flt_info = "Unknown";
+                    } else {
+                        $flt_info = "Est. Arrival ".formatTimestamps($schedule->flight?->eta)['time'];
+                    }
+                }
+
                 $departure_flights_all[] = [
                     'flight_id'         => $schedule->id,
                     'notes'             => '',
@@ -1551,7 +1580,6 @@ class FlightWatchController extends Controller
                     'ckin'              => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                     'pax_string'        =>  $pax_string,
                     'pax_total'         =>  $pax_total,
-                    'pax_jmp'           =>  $pax_jmp,
                     'flight_delays'     =>  $flight_delays,
                     'delayTime'         =>  $delayTime,
                     // 'pax_f'             => $schedule->flight?->pax_f_actual,
@@ -1561,6 +1589,7 @@ class FlightWatchController extends Controller
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
+                    'flt_info'          =>  $flt_info,
                     'std'               => formatTimestamps($schedule->flight?->std),
                     'ptd'               => formatTimestamps($schedule->flight?->ptd),
                     'etd'               => formatTimestamps($schedule->flight?->etd),
@@ -1795,8 +1824,8 @@ class FlightWatchController extends Controller
                                                 : 0;;
                             }
                             if ($booked_pax_total > 0) {
-                                $booked_pax_f_total += $booked_pax_total;
-                                $booked_pax_string .= '+'.$booked_pax_total.' INF'.' ';
+                                // $booked_pax_f_total += $booked_pax_total;
+                                $booked_pax_f_total .= ' + '.$booked_pax_total.' INF'.' ';
                             }
                         }
 
@@ -1985,8 +2014,8 @@ class FlightWatchController extends Controller
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {
-                                $actual_pax_f_total += $pax_actual_total;
-                                $actual_pax_string .= '+'.$pax_actual_total.' INF'.' ';
+                                // $actual_pax_f_total += $pax_actual_total;
+                                $actual_pax_f_total .= ' + '.$pax_actual_total.' INF'.' ';
                             }
                         }
 
@@ -1996,20 +2025,6 @@ class FlightWatchController extends Controller
                         }
                     //Actual Pax End
 
-                    $pax_inf_string = "";
-                    if (!empty($schedule->flight?->pax_inf_actual)) {
-                        $total_value = 0;
-                        if ($schedule->flight?->sector_ldm != '[]') {
-                            foreach ($schedule->flight?->sector_ldm as $item) {
-                                $total_value += is_numeric($item['pax_inf_actual']) ? $item['pax_inf_actual'] : 0;
-                            }
-                        }
-                        $total_value += is_numeric($schedule->flight?->pax_inf_actual) ? $schedule->flight?->pax_inf_actual : 0;
-                        if ($total_value > 0) {
-                            // $pax_total += $total_value;
-                            $pax_inf_string .= $total_value;
-                        }
-                    }
                 //Pax
                 //Delays
                     $flight_delays = '';
@@ -2027,11 +2042,18 @@ class FlightWatchController extends Controller
                             }
                         } else {
                             foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                                $flight_delays .= $delay->delay_type . $delay->delay_code . '/' . $delay->delay_date . ' | ';
+                                $flight_delays .= $delay->delay_type . $delay->delay_code; 
+                                $delay_date_arrays = explode("/", $delay->delay_date);
+                                foreach ($delay_date_arrays as $key => $delay_date) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                        $delay_code_array[] = $delay_date;
+                                        $flight_delays .= '/'.$delay_date;
+                                    }
+                                }
                             }
                         }
                     }
-                    $flight_delays = trim($flight_delays, ' | ');
+                    $flight_delays = trim($flight_delays, '/');
                     if (!empty($flight_delays)) {
                         $flight_delays = "<span class='text-danger'>".$flight_delays."</span>";
                     }
@@ -2047,30 +2069,31 @@ class FlightWatchController extends Controller
                     $atd = (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != '--') ? formatTimestamps($schedule->flight?->atd) : '';
                     $etd = (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != '--') ? formatTimestamps($schedule->flight?->etd) : '';
                     
-                    if((isset($atd) and !empty($atd)) && (isset($std) and !empty($std)) ){
+                    if((isset($atd) and !empty($atd))){
                         $dep_title = "ATD";
                         $dep_time   =   $atd['time'];
+                        if (isset($std) and !empty($std)) {
+                            $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
+                            $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
+                            if ($atdC->greaterThan($stdC)) {
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                                $delay_color = "text-danger";
 
-                        $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
-                        $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
-                        if ($atdC->greaterThan($stdC)) {
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-                            $delay_color = "text-danger";
+                                $dep_color = "redBtn";
+                            } elseif($atdC->lessThan($stdC)){
+                                $delay_color = "text-success";
+                                $delayTime = $stdC->diff($atdC)->format('%H:%I');
 
-                            $dep_color = "redBtn";
-                        } elseif($atdC->lessThan($stdC)){
-                            $delay_color = "text-success";
-                            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-
-                            $dep_color = "greenBtn";
-                        } else {
-                            $dep_color = "greenBtn";
+                                $dep_color = "greenBtn";
+                            } else {
+                                $dep_color = "greenBtn";
+                            }
                         }
-                    } elseif ((isset($etd) and !empty($etd)) && (isset($std) and !empty($std)) ){
+                    } elseif (isset($etd) and !empty($etd) ){
                         $dep_title  =   'ETD';
                         $dep_time   =   $etd['time'];
                         $dep_color  =   'yellowBtn';
-                    } else {
+                    } elseif ((isset($std) and !empty($std))) {
                         $dep_title = 'STD';
                         $dep_time = $std['time'];
                     }
@@ -2089,31 +2112,51 @@ class FlightWatchController extends Controller
                     $ata = (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != '--') ? formatTimestamps($schedule->flight?->ata) : '';
                     $eta = (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != '--') ? formatTimestamps($schedule->flight?->eta) : '';
 
-                    if ((isset($ata) && !empty($ata)) && (isset($sta) && !empty($sta)) ) {
+                    if ((isset($ata) && !empty($ata)) ) {
                         $arr_title = "ATA";
                         $arr_time = $ata['time'];
 
-                        $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
-                        $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
-                        if ($ataC->greaterThan($staC)) {
-                            $arr_color = 'redBtn';
-                        } elseif($atdC->lessThan($stdC)){
-                            $arr_color = 'greenBtn';
-                        } else {
-                            $arr_color = 'greenBtn';
+                        if (isset($sta) && !empty($sta)) {
+                            $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+                            $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
+                            if ($ataC->greaterThan($staC)) {
+                                $arr_color = 'redBtn';
+                            } elseif($atdC->lessThan($stdC)){
+                                $arr_color = 'greenBtn';
+                            } else {
+                                $arr_color = 'greenBtn';
+                            }
                         }
-                    } elseif ((isset($eta) && !empty($eta)) && (isset($sta) && !empty($sta))) {
+                    } elseif (isset($eta) && !empty($eta)) {
                         $arr_title = "ETA";
                         $arr_time = $eta['time'];
                         $arr_color  =   'yellowBtn';
-                    } else {
+                    } elseif (isset($sta) && !empty($sta)) {
                         $arr_title = "STA";
                         $arr_time = $sta['time'];
                     }
-                    $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    if (!empty($arr_time)) {
+                        $arr_time = "<span class='".$arr_color."'>".$arr_title."</span> ".$arr_time;
+                    }
                 //Delays
 
-                $pax_jmp = 0;
+                $flt_info = "Unknown";
+                if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
+                    $flt_info = "Landed ".formatTimestamps($schedule->flight?->ata)['time'];
+                } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+                    
+                    $eta_dt = Carbon::parse($schedule->flight?->eta);
+                    $etaPlusOneHour = $eta_dt->addHour();
+
+                    $currentTime = Carbon::now();
+
+                    if ($currentTime->greaterThan($etaPlusOneHour)) {
+                        $flt_info = "Unknown";
+                    } else {
+                        $flt_info = "Est. Arrival ".formatTimestamps($schedule->flight?->eta)['time'];
+                    }
+                }
+
                 $flights_all[] = [
                     'flight_id'         => $schedule->id,
                     'notes'             => '',
@@ -2129,7 +2172,6 @@ class FlightWatchController extends Controller
                     'ckin'              => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
                     'pax_string'        =>  $pax_string,
                     'pax_total'         =>  $pax_total,
-                    'pax_jmp'           =>  $pax_jmp,
                     'flight_delays'     =>  $flight_delays,
                     'delayTime'         =>  $delayTime,
                     // 'pax_f'             => $schedule->flight?->pax_f_actual,
@@ -2139,6 +2181,7 @@ class FlightWatchController extends Controller
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
+                    'flt_info'          =>  $flt_info,
                     'std'               => formatTimestamps($schedule->flight?->std),
                     'ptd'               => formatTimestamps($schedule->flight?->ptd),
                     'etd'               => formatTimestamps($schedule->flight?->etd),

@@ -29,6 +29,8 @@ use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\FlightController;
+use App\Http\Controllers\AirlineSettingController;
+
 use App\Models\Admin\Flight;
 use App\Models\FlightSequence;
 use App\Models\Admin\FlightNumber;
@@ -167,7 +169,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
-        });
+        })->name('admin.airline-settings.index');
+        
+        Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
+
         Route::get('/sla_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_sla_setting');
         });

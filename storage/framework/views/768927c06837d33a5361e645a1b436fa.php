@@ -84,7 +84,7 @@
             $obo_time = $etd['day_time'];
             $obo_color = 'yellowBtn';
         } else {
-            $obo_title = 'ETD';
+            $obo_title = 'STD';
             $obo_time = $std['day_time'];
         }
 
@@ -164,7 +164,7 @@
             }
             $ibo_color = 'yellowBtn';
         } else {
-            $ibo_title = 'ETA';
+            $ibo_title = 'STA';
             $ibo_time = $sta['day_time'];
         }
 
