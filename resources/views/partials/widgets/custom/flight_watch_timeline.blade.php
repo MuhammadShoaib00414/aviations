@@ -908,9 +908,6 @@
 
 
         function my_method(date, airline = [], airport = []) {
-
-           /* let start_date = date + " 00:00:00";
-            let end_date = date + " 23:59:59";*/
             let start_date = date + " 00:00:00";
             let end_date = date + " 15:59:59";
             let formattedStartDate = formatDateString(start_date);
@@ -929,8 +926,9 @@
             request = $.ajax(requestData);
 
             request.done(function(responseData) {
-                var table = $('#flightMessages').DataTable();
-                table.destroy();
+                if ($.fn.DataTable.isDataTable('#flightMessages')) {
+                    $('#flightMessages').DataTable().destroy();
+                }
                 var baseUrl = "{{ asset('') }}";
 
                 // console.log("data is",responseData);
@@ -940,6 +938,8 @@
                         "targets": "_all"
                     }],
                     "data": responseData,
+                    fixedHeader: true,
+                    scrollX: true,
                     "bPaginate": false,
                     dom: 'Bfrtip',
                     buttons: [

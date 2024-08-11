@@ -86,7 +86,7 @@ class FlightCommController extends Controller
         switch ($tab) {
             case "arrival_flights":
                 $query->whereIn('arrival_airport_id', $h_airports)
-                      ->whereNotNull('sta')
+                      // ->whereNotNull('sta')
                       ->whereBetween('scheduled_arrival_time', [$startDate, $endDate]);
                 break;
             case "cancelled_flights":
@@ -103,16 +103,16 @@ class FlightCommController extends Controller
             case "all_flights":
                 $query->where(function ($query) use ($h_airports) {
                     $query->whereIn('departure_airport_id', $h_airports)
-                          ->whereNotNull('std')
-                          ->orWhereIn('arrival_airport_id', $h_airports)
-                          ->whereNotNull('sta');
+                          // ->whereNotNull('std')
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                          // ->whereNotNull('sta');
                 })
                 ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
                 ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
                 break;
             default:
                 $query->whereIn('departure_airport_id', $h_airports)
-                      ->whereNotNull('std')
+                      // ->whereNotNull('std')
                       ->whereBetween('scheduled_departure_time', [$startDate, $endDate]);
                 break;
         }

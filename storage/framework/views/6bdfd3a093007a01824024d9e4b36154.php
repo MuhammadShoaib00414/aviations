@@ -171,7 +171,7 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
+                                        
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
@@ -308,7 +308,7 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
+                                        
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
@@ -446,7 +446,7 @@
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
+                                        
                                         <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
