@@ -430,8 +430,12 @@ class FlightWatchController extends Controller
                 $departureAirport       = $schedule->departureAirport?->iata_code;
                 $arrivalAirport         = $schedule->arrivalAirport->iata_code ?? '';
                 $flight_info            = $schedule->flight_info;
-                $aircraft_regisration   = $schedule->flight?->aircraft?->name;
-                $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                $aircraft_regisration   = $schedule->flight?->aircraft?->name?? '';
+                if (!empty($aircraft_regisration)) {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                } else {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ?$schedule->flight->aircraftType?->icao: '';
+                }
 
                 
                 $temp_airline = substr($flight_info, 0, 2);
@@ -783,18 +787,18 @@ class FlightWatchController extends Controller
                             }
                         }
 
-                        if (!empty($schedule->flight?->flag_mvt_ldm) && $schedule->flight?->flag_mvt_ldm != '-') {
+                        if (!empty($schedule->airline?->flag_mvt_ldm) && $schedule->airline?->flag_mvt_ldm != '-') {
                             $pax_actual_total = 0;
                             if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
                                 foreach ($schedule->flight?->sector_ldm as $item) {
-                                    $pax_actual_total += is_numeric($item['pax_y_actual'])
-                                        ? $item['pax_y_actual']
+                                    $pax_actual_total += is_numeric($item['pax_mvt_total'])
+                                        ? $item['pax_mvt_total']
                                         : 0;
                                 }                         
                             }
-                            if (!empty($schedule->flight?->pax_y_actual) && $schedule->flight?->pax_y_actual != '-' ) {
-                                $pax_actual_total += is_numeric($schedule->flight?->pax_y_actual)
-                                                ? $schedule->flight?->pax_y_actual
+                            if (!empty($schedule->flight?->pax_mvt_total) && $schedule->flight?->pax_mvt_total != '-' ) {
+                                $pax_actual_total += is_numeric($schedule->flight?->pax_mvt_total)
+                                                ? $schedule->flight?->pax_mvt_total
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {
@@ -1033,8 +1037,12 @@ class FlightWatchController extends Controller
                 $departureAirport       = $schedule->departureAirport?->iata_code;
                 $arrivalAirport         = $schedule->arrivalAirport->iata_code ?? '';
                 $flight_info            = $schedule->flight_info;
-                $aircraft_regisration   = $schedule->flight?->aircraft?->name;
-                $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                $aircraft_regisration   = $schedule->flight?->aircraft?->name?? '';
+                if (!empty($aircraft_regisration)) {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                } else {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ?$schedule->flight->aircraftType?->icao: '';
+                }
 
                 $arrival_class          = $schedule->arrivalAirport->handling_airport ?? '';
                 $departure_class        = $schedule->departureAirport->handling_airport ?? '';
@@ -1389,18 +1397,18 @@ class FlightWatchController extends Controller
                             }
                         }
 
-                        if (!empty($schedule->flight?->flag_mvt_ldm) && $schedule->flight?->flag_mvt_ldm != '-') {
+                        if (!empty($schedule->airline?->flag_mvt_ldm) && $schedule->airline?->flag_mvt_ldm != '-') {
                             $pax_actual_total = 0;
                             if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
                                 foreach ($schedule->flight?->sector_ldm as $item) {
-                                    $pax_actual_total += is_numeric($item['pax_y_actual'])
-                                        ? $item['pax_y_actual']
+                                    $pax_actual_total += is_numeric($item['pax_mvt_total'])
+                                        ? $item['pax_mvt_total']
                                         : 0;
                                 }                         
                             }
-                            if (!empty($schedule->flight?->pax_y_actual) && $schedule->flight?->pax_y_actual != '-' ) {
-                                $pax_actual_total += is_numeric($schedule->flight?->pax_y_actual)
-                                                ? $schedule->flight?->pax_y_actual
+                            if (!empty($schedule->flight?->pax_mvt_total) && $schedule->flight?->pax_mvt_total != '-' ) {
+                                $pax_actual_total += is_numeric($schedule->flight?->pax_mvt_total)
+                                                ? $schedule->flight?->pax_mvt_total
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {
@@ -1631,8 +1639,12 @@ class FlightWatchController extends Controller
                 $departureAirport       = $schedule->departureAirport?->iata_code;
                 $arrivalAirport         = $schedule->arrivalAirport->iata_code ?? '';
                 $flight_info            = $schedule->flight_info;
-                $aircraft_regisration   = $schedule->flight?->aircraft?->name;
-                $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                $aircraft_regisration   = $schedule->flight?->aircraft?->name?? '';
+                if (!empty($aircraft_regisration)) {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+                } else {
+                    $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ?$schedule->flight->aircraftType?->icao: '';
+                }
               
               
                 $temp_airline = substr($flight_info, 0, 2);
@@ -1984,18 +1996,18 @@ class FlightWatchController extends Controller
                             }
                         }
 
-                        if (!empty($schedule->flight?->flag_mvt_ldm) && $schedule->flight?->flag_mvt_ldm != '-') {
+                        if (!empty($schedule->airline?->flag_mvt_ldm) && $schedule->airline?->flag_mvt_ldm != '-') {
                             $pax_actual_total = 0;
                             if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
                                 foreach ($schedule->flight?->sector_ldm as $item) {
-                                    $pax_actual_total += is_numeric($item['pax_y_actual'])
-                                        ? $item['pax_y_actual']
+                                    $pax_actual_total += is_numeric($item['pax_mvt_total'])
+                                        ? $item['pax_mvt_total']
                                         : 0;
                                 }                         
                             }
-                            if (!empty($schedule->flight?->pax_y_actual) && $schedule->flight?->pax_y_actual != '-' ) {
-                                $pax_actual_total += is_numeric($schedule->flight?->pax_y_actual)
-                                                ? $schedule->flight?->pax_y_actual
+                            if (!empty($schedule->flight?->pax_mvt_total) && $schedule->flight?->pax_mvt_total != '-' ) {
+                                $pax_actual_total += is_numeric($schedule->flight?->pax_mvt_total)
+                                                ? $schedule->flight?->pax_mvt_total
                                                 : 0;
                             }
                             if ($pax_actual_total > 0) {

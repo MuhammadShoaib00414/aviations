@@ -16,8 +16,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Aircraft Type</a></li>
+                <li><a href="<?php echo e(route('admin.aircraft-type.index')); ?>">Admin</a></li>
+                <li><a href="<?php echo e(route('admin.aircraft-type.index')); ?>" class="secondStep">Aircraft Type</a></li>
             </ul>
         </div>
     </div>
@@ -109,9 +109,12 @@
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
                     <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
+                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
+                    <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
                 <tr>
@@ -129,6 +132,14 @@
                     <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
                     <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Range</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
+
                 </tr>
             </thead>
             <tbody>
@@ -249,8 +260,9 @@
                                     <input type="text" class="rounded input" id="icaoInput" maxlength="4" pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                                 </div>
                             </div>
+
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-150px">Default Configuration</label>
+                                <label class="w-150px"><b>Default Configuration</b></label>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px" for="fInput">F</label>
@@ -283,6 +295,54 @@
                                 <div class="input-group d-flex">
                                     <input type="number" class="rounded w-150px input" id="ccmMinInput" placeholder="minimum">
                                     <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput" placeholder="policy">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px"><b>Configuration</b></label>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Crew</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="crew" maxlength="4" pattern=" ">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Passengers</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="passenger" maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-150px"><b>Specialization</b></label>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Speed</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="speed" maxlength="4" pattern=" ">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Ceiling</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="ceiling" maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Range</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="range" maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">MTOW</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="mtow" maxlength="4" pattern="">
+                                </div>
+                            </div>
+                            <div class="col-sm-6 d-flex mt-4">
+                                <label class="w-200px" for=" ">Landing Weight</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="landing_weight" maxlength="4" pattern="">
                                 </div>
                             </div>
                         </div>
@@ -335,6 +395,7 @@
                         "data": "sub_fleet",
                         "class": "text-nowrap text-start"
                     },
+
                     {
                         "data": "config_a"
                     },
@@ -358,6 +419,27 @@
                     },
                     {
                         "data": "policy_fcm"
+                    },
+                    {
+                        "data": "crew"
+                    },
+                    {
+                        "data": "passenger"
+                    },
+                    {
+                        "data": "speed"
+                    },
+                    {
+                        "data": "ceiling"
+                    },
+                    {
+                        "data": "range"
+                    },
+                    {
+                        "data": "mtow"
+                    },
+                    {
+                        "data": "landing_weight"
                     },
                     {
                         "data": null,
@@ -549,7 +631,6 @@
                     $("#airline_id").val(response.airline_id).trigger('change');
                     $("#aircraft_type_master_id").val(response.aircraft_type_master_id).trigger('change');
                     $("#sub_fleet_id").val(response.sub_fleet_id).trigger('change');
-
                     $('#nameInput').val(response.name);
                     $('#iataInput').val(response.iata_name);
                     $('#icaoInput').val(response.icao);
@@ -561,6 +642,13 @@
                     $('#fcmPolicyInput').val(response.policy_fcm);
                     $('#ccmMinInput').val(response.min_ccm);
                     $('#ccmPolicyInput').val(response.policy_ccm);
+                    $('#crew').val(response.crew);
+                    $('#passenger').val(response.passenger);
+                    $('#speed').val(response.speed);
+                    $('#ceiling').val(response.ceiling);
+                    $('#range').val(response.range);
+                    $('#mtow').val(response.mtow);
+                    $('#landing_weight').val(response.landing_weight);
                     $("#modalLable").text("Edit Aircraft Type")
                     $("#actionBtn").text("Update");
 
@@ -577,6 +665,7 @@
             const airline_id = document.getElementById('airline_id').value;
             const aircraft_type_master_id = document.getElementById('aircraft_type_master_id').value;
             const sub_fleet_id = document.getElementById('sub_fleet_id').value;
+            const sub_fleet_name = document.getElementById('sub_fleet_name').value;
             const name = document.getElementById('nameInput').value;
             const iata = document.getElementById('iataInput').value;
             const icao = document.getElementById('icaoInput').value;
@@ -588,12 +677,20 @@
             const fcmPolicy = document.getElementById('fcmPolicyInput').value;
             const ccmMin = document.getElementById('ccmMinInput').value;
             const ccmPolicy = document.getElementById('ccmPolicyInput').value;
+            const crew = document.getElementById('crew').value;
+            const passenger = document.getElementById('passenger').value;
+            const speed = document.getElementById('speed').value;
+            const ceiling = document.getElementById('ceiling').value;
+            const range = document.getElementById('range').value;
+            const mtow = document.getElementById('mtow').value;
+            const landing_weight = document.getElementById('landing_weight').value;
 
             const payload = {
                 id: id,
                 airline_id:airline_id,
                 aircraft_type_master_id:aircraft_type_master_id,
                 sub_fleet_id:sub_fleet_id,
+                sub_fleet_name:sub_fleet_name,
                 name: name,
                 iata: iata,
                 icao: icao,
@@ -604,7 +701,14 @@
                 fcmMin: fcmMin,
                 fcmPolicy: fcmPolicy,
                 ccmMin: ccmMin,
-                ccmPolicy: ccmPolicy
+                ccmPolicy: ccmPolicy,
+                crew: crew,
+                passenger: passenger,
+                speed: speed,
+                ceiling: ceiling,
+                range: range,
+                mtow: mtow,
+                landing_weight: landing_weight,
             };
 
             const method = id ? 'PUT' : 'POST';
