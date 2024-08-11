@@ -23,13 +23,24 @@
                 }
             }
         } else {
+            // foreach ($item->flightDelays as $key => $delay) {
+            //     $flight_delays .= $delay->delay_type . $delay->delay_code . '/' . $delay->delay_date . ' | ';
+            // }
+
             foreach ($item->flightDelays as $key => $delay) {
-                $flight_delays .= $delay->delay_type . $delay->delay_code . '/' . $delay->delay_date . ' | ';
+                $flight_delays .= $delay->delay_type . $delay->delay_code; 
+                $delay_date_arrays = explode("/", $delay->delay_date);
+                foreach ($delay_date_arrays as $key => $delay_date) {
+                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                        $delay_code_array[] = $delay_date;
+                        $flight_delays .= '/'.$delay_date;
+                    }
+                }
             }
         }
     }
 
-    $flight_delays = trim($flight_delays, ' | ');
+    $flight_delays = trim($flight_delays, '/');
 ?>
 
 <?php
@@ -222,7 +233,7 @@
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-60px inline-flex"><?php echo e($item->flight_info); ?></div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-80px inline-flex">| <?php echo e($item->departureAirport->iata_code ?? ''); ?>-<?php echo e($item->arrivalAirport->iata_code ?? ''); ?> </div>
-                <div class="one fs-8 text-dark ps-1 inline-flex w-100px"><?php echo e($aircraft_aircraft_gate); ?></div>
+                <div class="one fs-8 text-dark ps-1 inline-flex w-130px"><?php echo e($aircraft_aircraft_gate); ?></div>
 
                 <div class="one fs-8 text-dark ms-2 inline-flex" id="msg-count-<?php echo e($item->id); ?>" style="height:24px;width:25px">
                     <?php if($item->unseen_chats_count > 0): ?>

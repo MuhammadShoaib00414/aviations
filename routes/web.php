@@ -213,6 +213,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/admin/aircraft', AircraftController::class);
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
+        Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
         Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines');

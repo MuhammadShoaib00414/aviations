@@ -17,30 +17,116 @@
     <?php $__env->stopSection(); ?>
 
     <?php $__env->startPush('styles'); ?>
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
+
     <style>
     .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
     .showAddFlightFields{display:flex !important;}
 
-    /*.checkbox-group input[type="checkbox"] {
-        display: none;
+    /*
+    */
+    table.dataTable tbody td.td-alignment{
+        text-align: center;       /* Center content horizontally */
+        vertical-align: middle;   /* Center content vertically */
+        padding: 0;  
     }
 
-    .checkbox-group label {
-        display: inline-block;
-        padding: 0.1em 0.4em!important;
-        cursor: pointer;
-        border: 1px solid #999999;
-        border-radius: 5px;
-        transform: none !important
+    .td-flt-no{
+        width: 35px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
     }
-    .checkbox-group label:not(:first-child) {
-        margin: 0.2em;
+
+    .td-ac_registration{
+        width: 85px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
     }
-    .checkbox-group input[type="checkbox"]:checked + label {
-        background-color: #6bf106;
-        color: #000000;
-        border-color: #6bf106;
-    }*/
+
+    .td-adep{
+        width: 25px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-STD{
+        width: 45px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+    
+    .td-dep_time {
+        width: 75px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-gate {
+        width: 25px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-pax_string {
+        width: 80px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-pax_total {
+        width: 55px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-flight_delays {
+        width: 60px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-delayTime {
+        width: 30px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-ades{
+        width: 25px;               
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
+    .td-arr_time {
+        width: 75px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+    }
+
     div#mergeFlightPopupModal .fade:not(.show) {
         display: none!important;
         opacity: 0;
@@ -114,6 +200,20 @@
         border-radius: 0.2rem;
         font-size:0.65rem!important;
     }
+
+    .dataTables_wrapper .dataTables_scrollHeadInner {
+        width: 100% !important; /* Ensures the header width matches the table */
+    }
+
+    .dataTables_wrapper .dataTables_scrollHead {
+        background-color: #fff; /* Ensure the header has a background color */
+    }
+
+    .dataTables_scrollBody thead {
+        visibility: collapse;
+    }
+
+
     </style>
     <?php $__env->stopPush(); ?>
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -353,6 +453,7 @@
     <!-- Paired Flight modal End -->
 
     <?php $__env->startPush('scripts'); ?>
+    <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script>
     <script>
         function extractFlightID(inputString) {
             const regex = /flight-(\d+)/;

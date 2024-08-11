@@ -373,19 +373,18 @@ class FlightCommModalResource extends JsonResource
                         $actual_pax_string .= 'Y'.$pax_actual_total.' ';
                     }
                 }
-
-                if (!empty($this->flag_mvt_ldm) && $this->flag_mvt_ldm != '-') {
+                if (!empty($this->airline?->flag_mvt_ldm) && $this->airline?->flag_mvt_ldm != '-') {
                     $pax_actual_total = 0;
                     if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
                         foreach ($this->sector_ldm as $item) {
-                            $pax_actual_total += is_numeric($item['pax_y_actual'])
-                                ? $item['pax_y_actual']
+                            $pax_actual_total += is_numeric($item['pax_mvt_total'])
+                                ? $item['pax_mvt_total']
                                 : 0;
                         }                         
                     }
-                    if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
-                        $pax_actual_total += is_numeric($this->pax_y_actual)
-                                        ? $this->pax_y_actual
+                    if (!empty($this->pax_mvt_total) && $this->pax_mvt_total != '-' ) {
+                        $pax_actual_total += is_numeric($this->pax_mvt_total)
+                                        ? $this->pax_mvt_total
                                         : 0;
                     }
                     if ($pax_actual_total > 0) {
