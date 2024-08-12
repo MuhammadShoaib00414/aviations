@@ -111,21 +111,21 @@
 <div class="modal fade" id="addStaffLocation" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <form  id="create-modal-form"  data-url="{{ route('admin.staff-location.store') }}">
-        <div class="modal-content" style="background: #F4F6FC;">
-            <div class="modal-header" style="background: #4e54c8;color: white !important;font-weight: 0 !important;padding: 5px !important;">
-                <h5 class="modal-title" id="toddlersLabel" style="width: 39%;color: white;font-size: 14px;font-weight: 100 !important;white-space: nowrap;">
-                    <img src="{{image('modal-icon.png')}}" style="width: 9%;padding: 0px 2px 3px 2px;">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                     Add New Staff Location
                 </h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
-                    <span aria-hidden="true" style="font-size: 22px;position: relative;top: -6px;*">×</span>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close" fdprocessedid="bwar4">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <label >Locations</label>
-                        <select class="form-select form-select-solid" name="location">
+                    <div class="col-sm-12 d-flex">
+                        <label class="w-100px mb-0">Locations</label>
+                        <select class="input rounded" name="location">
                             <option disabled selected>Select location</option>
                             @foreach($airports as $airport)
                                 <option value="{{ $airport->id }}">{{ $airport->name }}</option>
@@ -135,8 +135,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="submit" class="" style="float: inline-end;color: white;background: green;border: none;padding: 2px 16px;">Add
-                    Staff Location</button>
+                <button type="submit" class="submitButton">Save</button>
             </div>
         </div>
         </form>

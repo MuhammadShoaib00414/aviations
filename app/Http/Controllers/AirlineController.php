@@ -85,8 +85,8 @@ class AirlineController extends Controller
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
-                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">view</a>
-                    <a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
+                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
+                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
                 })
