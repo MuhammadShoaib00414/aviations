@@ -264,19 +264,21 @@
                                             <div class="col-5 px-0">
                                                 <div class="d-flex mt-n3">
                                                     <div class="form-check d-flex ps-2">
-                                                        {!! Form::radio('designated_approver', '1', [
+                                                        {!! Form::radio('designated_approver', '1', false, [
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_yes',
                                                         ]) !!}
                                                         {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
+
                                                     <div class="form-check d-flex ps-8">
-                                                        {!! Form::radio('designated_approver', '0', [
+                                                        {!! Form::radio('designated_approver', '0', false, [
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_no',
                                                         ]) !!}
                                                         {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -288,7 +290,7 @@
                                                 {!! Form::label('name', __('ID Card Number'), ['class' => 'text-dark']) !!}
                                             </div>
                                             <div class="col-5 px-0">
-                                                {!! Form::text('id_card', old('id_card'), [
+                                                {!! Form::number('id_card', old('id_card'), [
                                                     'class' => 'input h-25px rounded',
 
                                                     'placeholder' => 'Enter id card number',
@@ -303,9 +305,14 @@
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('id_card_expiry', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('id_card_expiry', null, [
+                                                        'class' => 'input h-25px rounded d_week current_date datepicker',
+                                                        'autocomplete' => 'off',
+                                                        'required' => 'required'
+                                                    ]) }}
                                                 </div>
                                             </div>
+
                                         </div>
                                     </div>
                                     <div class="col-12 ps-14 mt-4">
@@ -592,11 +599,11 @@
                                     <div class=" col-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
-                                                {{ Form::label('branch_id', __('Enter Location (City)'), ['class' => 'text-dark']) }}
+                                                {{ Form::label('city', __('Enter Location (City)'), ['class' => 'text-dark']) }}
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    <input  type="text"   class="input h-25px rounded" name="branch_id"
+                                                    <input  type="text"   class="input h-25px rounded" name="city"
                                                    value="" placeholder="Enter Location (city)"
                                                     autocomplete="off">
 
@@ -1467,11 +1474,11 @@
 </script>
 <script>
     // $(document).ready(function() {
-    //     var b_id = $('#branch_id').val();
+    //     var b_id = $('#city').val();
     //     // getDepartment(b_id);
     // });
-    // $(document).on('change', 'select[name=branch_id]', function() {
-    //     var branch_id = $(this).val();
+    // $(document).on('change', 'select[name=city]', function() {
+    //     var city = $(this).val();
     // });
     $(document).ready(function() {
         var d_id = $('.designation_id').val();

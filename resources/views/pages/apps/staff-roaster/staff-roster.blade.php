@@ -59,7 +59,9 @@
                                 <select class="input rounded h-20px select2" name="airline_ids[]" multiple required>
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}">
-                                            {{ $airline->icao }}
+                                            {{ $airline->iata }}  | {{ $airline->icao }} |   {{ $airline->name }}
+
+
                                         </option>
                                     @endforeach
                                 </select>

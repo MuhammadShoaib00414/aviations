@@ -811,12 +811,14 @@ class LeaveController extends Controller
         //     ->where('leave_approvals.final_approver', $user->id);
 
         $declinedLeaveQuery = LocalLeave::query()->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('leave_approvals.status', 'Pending')
-            ->where('leave_approvals.level', 1)
+            ->where('leave_approvals.status', 'Reject')
+            // ->where('leave_approvals.level', 1)
+            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
             ->where('leave_approvals.final_approver', $user->id);
+            
 
         $declinedLeave = $allLeaveQueryInline->get();
-
+// dd( $declinedLeave);
 
         $allApprovedLeaveQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
@@ -827,12 +829,12 @@ class LeaveController extends Controller
 
         $allLeaveOverrideQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
+            ->select('hrm_leaves.*','leave_approvals.level') // Selecting all columns from hrm_leaves
             ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
             ->where('hrm_leaves.status', 'Approved')
             ->where('leave_approvals.level', 3);
         $allLeaveOverride = $allLeaveOverrideQuery->get();
-
+        // dd($allLeaveOverride);
         $allLeaveDeclinedQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
             ->select('hrm_leaves.*', 'leave_approvals.level', 'leave_approvals.leave_approved_by', 'leave_approvals.final_approver', 'leave_approvals.leave_override') // Selecting all columns from hrm_leaves
@@ -864,7 +866,7 @@ class LeaveController extends Controller
 
         // Fetch the filtered results
         $leaves = $query->get();
-
+// dd( $leaves);
         // Fetch airports, leave types, and initialize other variables
         $airports = \DB::table('airports')->where('handling_airport', 1)->get();
         $leavetypes = LeaveType::get();
