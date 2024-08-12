@@ -22,3 +22,4 @@ package-lock.json
 *.log
 /storage/framework/views
 /storage/logs
+public/.htpasswd
