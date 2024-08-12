@@ -3,7 +3,7 @@
     <link rel="stylesheet" href="{{ asset('public/assets/css/custom-staff.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <!-- Bootstrap CSS -->
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    {{-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"> --}}
     <!-- intl-tel-input CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
     <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
@@ -43,7 +43,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Create Staff</a></li>
+                <li><a href="#">Edit Staff</a></li>
             </ul>
         </div>
     </div>
@@ -72,7 +72,7 @@
             // }
       ?>
         <div class="row">
-            <div class="col-xl-12">
+            <div class="col-xl-12 mt-4">
                 {{-- {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
                 @csrf --}}
                 @include('pages.apps.hr-module.staff-list.profile.employee-header')

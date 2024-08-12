@@ -149,7 +149,7 @@
                                             <td>{{ $i++ }}</td>
                                             <td></td>
 
-                                            <td class="text-start">
+                                            <td class="d-flex justify-content-center">
                                                 @if ($leave->status == 'Pending')
                                                     <div
                                                         class="label-warning-ActStaff text-light text-center rounded w-75px">
@@ -157,11 +157,11 @@
                                                     </div>
                                                 @elseif($leave->status == 'review-required')
                                                     <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                        class="label-warning-new text-light text-center px-2 rounded text-nowrap py-1">
+                                                        class="bg-info text-light px-2 rounded text-nowrap" style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                                         Review Required
                                                     </a>
                                                 @elseif($leave->status == 'Approved')
-                                                    <div class="label-warning-ActStaff text-light rounded w-75px">
+                                                    <div class="label-warning-PlnStaff text-center text-light rounded w-75px">
                                                         {{ $leave->status }}
                                                     </div>
                                                 @endif
@@ -448,7 +448,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td></td>
-                                    <td>
+                                    <td class="d-flex justify-content-center">
                                         <div class="label-warning-ActStaff text-light rounded w-75px">
                                             {{ $leave->status }}</div>
                                     </td>
@@ -611,7 +611,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td></td>
-                                    <td>
+                                    <td class="d-flex justify-content-center">
                                         <div class="label-warning-ActStaff text-light rounded w-75px">
                                             {{ $leave->status }}</div>
                                     </td>
@@ -810,7 +810,7 @@
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td></td>
-                                        <td>
+                                        <td class="d-flex justify-content-center">
                                             @if ($leave->status == 'Approved')
                                                 <div class="label-warning-PlnStaff  text-light rounded w-75px">
                                                     {{ $leave->status }}</div>
@@ -1012,8 +1012,8 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td></td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light rounded w-75px">
+                                    <td class="d-flex justify-content-center">
+                                        <div class="label-red text-light rounded w-75px">
                                             {{ $leave->status }}</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal"
@@ -1167,7 +1167,7 @@
                         <tr>
                             <td>1</td>
                             <td></td>
-                            <td>
+                            <td class="d-flex justify-content-center">
                                 <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
                             </td>
                             <td nowrap="nowrap"> <a data-bs-toggle="modal"
@@ -1301,7 +1301,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td></td>
-                                    <td>
+                                    <td class="d-flex justify-content-center">
                                         <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
                                             Cancelled</div>
                                     </td>
@@ -1448,7 +1448,7 @@
                                 <tr>
                                     <td>{{ $i++ }}</td>
                                     <td></td>
-                                    <td>
+                                    <td class="d-flex justify-content-center">
                                         @if ($leave->status == 'Approved')
                                             <div class="label-warning-PlnStaff  text-light rounded w-75px">
                                                 {{ $leave->status }}</div>
@@ -1457,7 +1457,7 @@
                                             </div>
                                         @elseif($leave->status == 'review-required')
                                             <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
-                                                class="text-light rounded w-75px bg-info text-light rounded w-75px fs-8 p-1">
+                                                class="text-light rounded bg-info text-light rounded px-2 fs-8" style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                                 Review Required
                                             </a>
                                         @else
@@ -1559,12 +1559,6 @@
                 </table>
             </div>
         </div>
-    </div>
-    </div>
-    </div>
-    </div>
-    </div>
-    </div>
     </div>
 </x-default-layout>
 <script>

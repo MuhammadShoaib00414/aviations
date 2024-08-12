@@ -2,7 +2,11 @@
         <h5 class="mb-0">{{ __('Leave Request') }}</h5>
 
     </div> --}}
-
+    <style>
+        .p-20 {
+            padding: 8px 5px !important;
+        }
+    </style>
     @php
 
         // if (Auth::user()->type == 'employee') {
@@ -149,96 +153,83 @@
                     </table>
                 </div>
             </div>
-
-
         </div>
     </div>
     <div class="modal fade" id="applyLeave" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
-
-            <style>
-                .p-20 {
-                    padding: 8px 5px !important;
-                }
-            </style>
-
             {{ Form::open(['url' => 'hr/leave-management', 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-            <div class="modal-body">
-                <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                            Apply for Leave
-                        </h5>
-                        <button type="button" class="w-30px rounded-circle deleteBtn mt-1" data-bs-dismiss="modal"
-                            aria-label="Close">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <div class="col-lg-6 col-sm-6">
-                                <input type="hidden" name="employee_id" value="{{ $employee->id }}">
-                                <input type="hidden" name="designation_id"
-                                    value="{{ $userDetail->designation_id }}">
-                                <div class="form-group">
-                                    {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
-                                    <select name="leave_type_id" id="leave_type_id" class="form-control select">
-                                        <option value="">{{ __('Select Leave Type') }}</option>
-                                        @foreach ($leavetypes as $leave)
-                                            <option value="{{ $leave->id }}">{{ $leave->title }} (<p
-                                                    class="float-right pr-5">
-                                                    {{ $leave->days }}</p>)</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 col-sm-6">
-                                <div class="form-group mb-0">
-                                    {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
-                                    <input type="file" class="form-control" id="profile" name="profile" />
-                                </div>
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Apply for Leave
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn mt-1"
+                        data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-lg-6 col-sm-6">
+                            <input type="hidden" name="employee_id" value="{{ $employee->id }}">
+                            <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
+                            <div class="form-group">
+                                {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
+                                <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
+                                    <option value="">{{ __('Select Leave Type') }}</option>
+                                    @foreach ($leavetypes as $leave)
+                                        <option value="{{ $leave->id }}">{{ $leave->title }} (<p
+                                                class="float-right pr-5">
+                                                {{ $leave->days }}</p>)</option>
+                                    @endforeach
+                                </select>
                             </div>
                         </div>
-                        <div class="row" id="modal-body-1">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
-                                    {{ Form::text('start_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label']) }}
-                                    {{ Form::text('end_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row" id="modal-body-2">
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                    <input type="text" id="total_days" class="form-control total_days" readonly>
-                                </div>
-                            </div>
-
-
-                            <div class="col-md-12">
-                                <div class="form-group">
-                                    {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                    <textarea name="leave_reason" class="form-control" id="" cols="30" rows="3"></textarea>
-                                </div>
+                        <div class="col-lg-6 col-sm-6">
+                            <div class="form-group mb-0">
+                                {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
+                                <input type="file" class="input rounded h-25px" id="profile" name="profile" />
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="button" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal">{{ __('Close') }}</button>
-                        <input type="submit" value="{{ __('Create') }}" class="submitButton">
+                    <div class="row" id="modal-body-1">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label pb-0']) }}
+                                {{ Form::text('start_date', null, ['class' => 'input rounded h-25px d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label pb-0']) }}
+                                {{ Form::text('end_date', null, ['class' => 'input rounded h-25px d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="modal-body-2">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
+                                <input type="text" id="total_days" class="input rounded h-25px total_days"
+                                    readonly>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }}
+                                <textarea name="leave_reason" class="input rounded" id="" cols="30" rows="3"></textarea>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
+                <div class="modal-footer">
+                    <button type="button" class="submitButton submitButton-red"
+                        data-bs-dismiss="modal">{{ __('Close') }}</button>
+                    <input type="submit" value="{{ __('Create') }}" class="submitButton">
+                </div>
             </div>
             {{ Form::close() }}
         </div>

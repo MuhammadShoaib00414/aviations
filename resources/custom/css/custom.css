@@ -289,11 +289,17 @@ tr.ops-body.odd {
 .label-warning-slaStaff {
     background-color: #ff680b !important;
 }
+.label-warning-red {
+    background-color: red !important;
+}
 .label-warning-PlnStaff {
     background-color: #00ab21 !important;
 }
 .label-warning-ActStaff {
     background-color: #007bff !important;
+}
+.label-warning-new {
+    background-color: #054386 !important;
 }
 .StaffCol {
     border-bottom: 1px solid lightgray;

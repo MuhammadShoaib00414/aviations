@@ -3,7 +3,7 @@
 
     </div> --}}
     <div class="card-body pt-2">
-        <div class="row text-right">
+        {{-- <div class="row text-right">
             <div class="col-md-12">
 
 
@@ -18,7 +18,7 @@
                     <i class="ti ti-file"></i> Import Report
                 </a>
             </div>
-        </div>
+        </div> --}}
         <div class="row">
             <div class="col-xl-12">
                 <div class="table-responsive">
