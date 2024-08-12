@@ -150,7 +150,7 @@
                             @php
                                 $positions = null;
                                 if($employeesReportingTo) {
-                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->designation_id)->first();
+                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->report_id)->first();
                                 }
                             @endphp
                             {{$positions->name ?? 'N/A'}}

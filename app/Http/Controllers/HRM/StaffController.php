@@ -365,6 +365,7 @@ class StaffController extends Controller
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
             ->where('id','!=',$id)
             ->first();
+          
             $leavetypes = LeaveType::get();
             return view('pages.apps.hr-module.staff-list.edit', compact('allLeave','employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents','leavetypes'));
         } else {
@@ -438,9 +439,14 @@ class StaffController extends Controller
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
                 ->orderByDesc('picture')->get();
+                $userDetail =  Employee::with('user', 'airports')->find($id);
+                $reportToPositionId =$userDetail->report_id;
+                $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id','!=',$id)
+                ->first();
 
             // return view('assets.index', compact('assets'));
-            return view('pages.apps.hr-module.staff-list.staff-services', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('pages.apps.hr-module.staff-list.staff-services', compact('employeesReportingTo','airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

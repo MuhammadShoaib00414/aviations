@@ -3,7 +3,14 @@
         Department Positions
     @endsection
     @include('pages.apps.inner-navbar')
+    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+            data-bs-target="#addNewPosition">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Position
+        </button>
 
+    </div>
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">

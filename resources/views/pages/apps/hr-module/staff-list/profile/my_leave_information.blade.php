@@ -43,7 +43,7 @@
                                     </div>
                                 @elseif($leave->status == 'Cancelled')
                                     <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8">
-                                        {{ $leave->status }}
+                                        cancel
                                     </div>
                                 @elseif($leave->status == 'review-required')
                                     <!-- The "Review Required" link -->
@@ -109,7 +109,7 @@
                                                 class="action-btn bg-danger align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
                                                 data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
                                                 data-form-id="{{ $leave->id }}" data-bs-original-title="Delete"
-                                                aria-label="Delete">Cancelled</button>
+                                                aria-label="Delete">cancel</button>
                                         @endif
                                     @endcan
                                 </span>
@@ -228,7 +228,7 @@
                                     <button type="button" class="submitButton submitButton-green"
                                         data-bs-dismiss="modal">Cancel</button>
                                     <button type="button" class="submitButton submitButton-red"
-                                        id="confirmDeleteBtn">Delete</button>
+                                        id="confirmDeleteBtn">cancel</button>
                                 </div>
                             </div>
                         </div>

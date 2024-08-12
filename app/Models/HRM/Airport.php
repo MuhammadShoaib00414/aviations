@@ -2,6 +2,7 @@
 
 namespace App\Models\HRM;
 
+use App\Models\Admin\FlightSchedule;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
@@ -89,6 +90,12 @@ class Airport extends Model
     {
         return $this->belongsToMany(Employee::class, 'airport_employee');
     }
+
+    public function flights()
+    {
+        return $this->hasMany(FlightSchedule::class, 'departure_airport_id');
+    }
+
 
 
 }
