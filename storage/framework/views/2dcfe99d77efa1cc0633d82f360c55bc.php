@@ -10,28 +10,30 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     $atd = (isset($flight_details['flight']['atd']['day_time']) and !empty($flight_details['flight']['atd']['day_time']) and $flight_details['flight']['atd']['day_time'] != '--') ? $flight_details['flight']['atd']['day_time'] : '';
 
-    if(isset($atd) and !empty($atd)){
+    if(isset($atd) and !empty($atd)) {
         $time_label  =   "ATD";
         $date_time   =   $atd;
-        $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
-        $atdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['atd']['time']);
-        if ($atdC->greaterThan($stdC)) {
-            $time_label_color = 'redBtn';
-            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-            $delay_color = "text-danger";
-        } elseif($atdC->lessThan($stdC)){
-            $delay_color = "text-success";
-            $time_label_color = "greenBtn";
-            $delayTime = $stdC->diff($atdC)->format('%H:%I');
-        } else {
-            $time_label_color = 'greenBtn';
+        if(isset($std) and !empty($std) && $std != "--"){
+            $stdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['std']['time']);
+            $atdC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['atd']['time']);
+            if ($atdC->greaterThan($stdC)) {
+                $time_label_color = 'redBtn';
+                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                $delay_color = "text-danger";
+            } elseif($atdC->lessThan($stdC)){
+                $delay_color = "text-success";
+                $time_label_color = "greenBtn";
+                $delayTime = $stdC->diff($atdC)->format('%H:%I');
+            } else {
+                $time_label_color = 'greenBtn';
+            }
         }
     } elseif (isset($etd) and !empty($etd) and $etd != '--') {
         $time_label = 'ETD';
         $date_time = $etd;
         $time_label_color = 'yellowBtn';
-    } else {
-        $time_label = 'ETD';
+    } elseif(isset($std) and !empty($std) && $std != "--"){
+        $time_label = 'STD';
         $date_time = $std;
     }
 } elseif (in_array($flight_details['arrival_airport_id'], $h_airports)) {
@@ -44,43 +46,46 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     if(isset($ata) && !empty($ata)){
         $time_label  =   "ATA";
         $date_time   =   $ata;
-        $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
-        $ataC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['ata']['time']);
-        $delay = $staC->diff($ataC)->format('%H:%I');
-        if ($ataC->greaterThan($staC)) {
-            $delay = 'LIB - ' . $delay;
+        if(isset($sta) && !empty($sta) && $sta != "--"){
+            $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+            $ataC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['ata']['time']);
+            $delay = $staC->diff($ataC)->format('%H:%I');
+            if ($ataC->greaterThan($staC)) {
+                $delay = 'LIB - ' . $delay;
 
-            $time_label_color = 'redBtn';
-            $delay_color = "text-danger";
-        } else {
-            if ($delay != '00:00') {
-                $delay = 'EIB - ' . $delay;
-                $delay_color = 'text-success';
+                $time_label_color = 'redBtn';
+                $delay_color = "text-danger";
             } else {
-                $delay = '';
+                if ($delay != '00:00') {
+                    $delay = 'EIB - ' . $delay;
+                    $delay_color = 'text-success';
+                } else {
+                    $delay = '';
+                }
+                $time_label_color = 'greenBtn';
             }
-            $time_label_color = 'greenBtn';
         }
-    } elseif (!empty($eta)) {
+    } elseif (isset($eta) && !empty($eta)) {
         $time_label = 'ETA';
         $date_time = $eta;
         $time_label_color = 'yellowBtn';
-
-        $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
-        $etaC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['eta']['time']);
-        $delay = $staC->diff($etaC)->format('%H:%I');
-        if ($etaC->greaterThan($staC)) {
-            $delay_color = 'text-danger';
-            $delay = 'LIB - ' . $delay;
-        } else {
-            if ($delay != '00:00') {
-                $delay = 'EIB - ' . $delay;
-                $delay_color = 'text-success';
+        if(isset($sta) && !empty($sta) && $sta != "--"){
+            $staC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['sta']['time']);
+            $etaC = \Carbon\Carbon::createFromTimeString($flight_details['flight']['eta']['time']);
+            $delay = $staC->diff($etaC)->format('%H:%I');
+            if ($etaC->greaterThan($staC)) {
+                $delay_color = 'text-danger';
+                $delay = 'LIB - ' . $delay;
             } else {
-                $delay = '';
+                if ($delay != '00:00') {
+                    $delay = 'EIB - ' . $delay;
+                    $delay_color = 'text-success';
+                } else {
+                    $delay = '';
+                }
             }
         }
-    } else {
+    } elseif(isset($sta) && !empty($sta) && $sta != "--"){
         $time_label = 'ETA';
         $date_time = $sta;
     }

@@ -157,31 +157,29 @@
                                 id="departure_all" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Airline
+                                        <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Flt No
+                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Notes
+                                        <th class="text-center align-middle px-3 text-nowrap">Notes
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
+                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
                                             (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">FLT INFO
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">CODE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -294,31 +292,29 @@
                                 id="arrival_all" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Airline
+                                        <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Flt No
+                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Notes
+                                        <th class="text-center align-middle px-3 text-nowrap">Notes
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
+                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
                                             (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">FLT INFO
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">CODE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -431,32 +427,29 @@
                                 id="all_flights1" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Airline
+                                        <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Flt No
+                                        <th class="text-center align-middle px-3 text-nowrap">Flt No
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">Notes
+                                        <th class="text-center align-middle px-3 text-nowrap">Notes
                                         </th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">A/C REG
+                                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
                                             (TYPE)</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADEP</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">DEP</th>                                        
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">POS</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">GATE</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">PAX</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">TOTAL</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">INF</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" colspan="2">DELAY</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ADES</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">STA</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">ARR</th>
-                                        <th class="text-center align-middle px-3 text-nowrap" rowspan="2">FLT INFO
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th class="text-center align-middle px-3 text-nowrap">CODE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                        </th>
                                     </tr>
                                 </thead>
                                 <tbody>

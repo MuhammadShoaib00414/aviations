@@ -1,23 +1,37 @@
 <form id="updateGeneralForm" action="<?php echo e(route('admin.airline.general', ['id' => $airline->id])); ?>" method="POST"
     enctype="multipart/form-data">
     <?php echo csrf_field(); ?>
-    
     <div class="container-fluid">
         <div class="row mt-3 justify-content-between">
             <div class="col-lg-5 col-sm-6">
-                <div class="d-flex content-center mt-2">
+                <!-- <div class="d-flex content-center mt-2">
                     <label class="w-175px">Logo</label>
                     <input name="logo" type="file" class="input rounded ">
+                </div> -->
+                <div class="d-flex content-center mb-3">
+                    <label class="w-175px">Logo</label>
+                    <input id="logo-input" name="logo" type="file" class="input rounded ">
+                </div>
+                <div class="d-flex content-center">
+                    <label class="w-175px">Logo Preview</label>
+                    <img id="logo-preview" src="" alt="Logo Preview" style="max-width: 100%; display: none;">
+                </div>
+                <button type="button" id="edit-button" class="button mt-2">Edit Image</button>
+                <div id="editor-container" style="display: none;">
+                    <div>
+                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
+                    </div>
+                    <button type="button" id="save-button" class="button mt-2">Save Image</button>
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Airline</label>
-                    <input type="text" name="group_name" readonly autocomplete="off" class="input rounded"
+                    <input type="text" name="group_name" autocomplete="off" class="input rounded"
                         value="<?php echo e($airline->name); ?>">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Country</label>
                     <select class="input rounded w-100 h-25px" name="country_id">
-                        <option value="" disabled>Select Country</option>
+                        <option value="" selected>Select Country</option>
                         <?php $__currentLoopData = $countries; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $country): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                             <option value="<?php echo e($country->id); ?>" <?php if($country->id == $airline->country_id): ?> selected <?php endif; ?>>
                                 <?php echo e($country->name); ?>
@@ -29,12 +43,12 @@
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Founded</label>
                     <input type="datetime-local" name="founded"
-                        value="<?php echo e(date('Y-m-d\TH:i', strtotime($airline->founded))); ?>" class="input rounded">
+                    value="<?php echo e(!empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : ''); ?>" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Frequent Flyer</label>
-                    <input type="text" name="frequent_flyer" value="<?php echo e($airline->frequent_flyer); ?>"
-                        autocomplete="off" class="input rounded">
+                    <input type="text" name="frequent_flyer" value="<?php echo e($airline->frequent_flyer); ?>" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Fleet Size</label>
@@ -67,7 +81,7 @@
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Commenced</label>
                     <input type="datetime-local" name="commenced"
-                        value="<?php echo e(date('Y-m-d\TH:i', strtotime($airline->commenced))); ?>" class="input rounded">
+                    value="<?php echo e(!empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : ''); ?>" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Hubs</label>
@@ -76,60 +90,28 @@
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Parent Company</label>
-                    <input type="text" name="parent_company" value="<?php echo e($airline->parent_company); ?>"
-                        autocomplete="off" class="input rounded">
+                    <input type="text" name="parent_company" value="<?php echo e($airline->parent_company); ?>" autocomplete="off"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Websites</label>
-                    <input type="text" name="websites" value="<?php echo e($airline->websites); ?>" autocomplete="off"
+                    <input type="text" name="websites" value="<?php echo e($airline->website); ?>" autocomplete="off"
                         class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Slogans</label>
-                    <input type="text" name="slogans" value="<?php echo e($airline->slogans); ?>" autocomplete="off"
+                    <input type="text" name="slogans" value="<?php echo e($airline->slogan); ?>" autocomplete="off"
                         class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Operation Bases</label>
-                    <input type="text" name="operation_base" value="<?php echo e($airline->operation_base); ?>"
-                        autocomplete="off" class="input rounded">
+                    <input type="text" name="operation_base" value="<?php echo e($airline->operating_bases); ?>" autocomplete="off"
+                        class="input rounded">
                 </div>
             </div>
-           
+
         </div>
-        
         <input type="hidden" name="airline_id" value="<?php echo e($airline->id); ?>">
-        <!-- <div class="row mt-2">
-            <div class="col-lg-3 col-sm-3">
-                <div class="input-group mt-2">
-                    <input required="" type="number" name="phone_no" value="655223334" autocomplete="off" class="input rounded">
-                    <label class="user-label">Phone No</label>
-                </div>
-            </div>
-            <div class="col-lg-3 col-sm-3">
-                <div class="input-group mt-2">
-                    <input required="" type="email" name="email" value="sdasdsd@gmail.com" autocomplete="off" class="input rounded">
-                    <label class="user-label">Email</label>
-                </div>
-            </div>
-            <div class="col-lg-3 col-sm-3">
-                <div class="input-group mt-2">
-                    <input required="" type="text" value="" autocomplete="off" class="input rounded">
-                    <label class="user-label">SITA</label>
-                </div>
-            </div>
-            <div class="col-lg-3 col-sm-3">
-                <div class="d-flex align-items-center mt-1">
-                    <button class="button">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                            <path d="M8 12H16" stroke-width="1.5"></path>
-                            <path d="M12 16V8" stroke-width="1.5"></path>
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div> -->
         <button type="submit" create="" id="btnGeneral" class="submitButton mt-4 w-100px"> Edit
             Details</button>
 
@@ -137,81 +119,120 @@
 </form>
 
 <?php $__env->startPush('scripts'); ?>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
     <script>
-        $(document).ready(function() {
-            var contactCounter = <?php echo e($contact_airline->count()); ?>; // Initialize counter for unique IDs
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInput = document.getElementById('logo-input');
+            const logoPreview = document.getElementById('logo-preview');
+            const editButton = document.getElementById('edit-button');
+            const editorContainer = document.getElementById('editor-container');
+            const imageToEdit = document.getElementById('image-to-edit');
+            const saveButton = document.getElementById('save-button');
+            let cropper;
 
-            // Add contact row
+            logoPreview.style.display = 'none';
+            editButton.style.display = 'none';
+
+            fileInput.addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        logoPreview.src = e.target.result;
+                        logoPreview.style.display = 'block';
+                        editButton.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    logoPreview.style.display = 'none';
+                    editButton.style.display = 'none';
+                }
+            });
+
+            editButton.addEventListener('click', function () {
+                if (logoPreview.src) {
+                    imageToEdit.src = logoPreview.src;
+                    editorContainer.style.display = 'block';
+
+                    cropper = new Cropper(imageToEdit, {
+                        aspectRatio: 1,
+                        viewMode: 1,
+                        autoCropArea: 1
+                    });
+                }
+            });
+
+            saveButton.addEventListener('click', function () {
+                if (cropper) {
+                    const canvas = cropper.getCroppedCanvas({
+                        width: 800,
+                        height: 800
+                    });
+                    const dataURL = canvas.toDataURL('image/png');
+                    logoPreview.src = dataURL;
+                    editorContainer.style.display = 'none';
+                    cropper.destroy();
+
+                    canvas.toBlob(function (blob) {
+
+                        const editedFile = new File([blob], fileInput.files[0].name, {
+                            type: 'image/png'
+                        });
+
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(editedFile);
+                        fileInput.files = dataTransfer.files;
+                    });
+                }
+            });
+        });
+    </script>
+  <script>
+        $(document).ready(function() {
+            var contactCounter = <?php echo e($contact_airline->count()); ?>;
             $('#addContact').on('click', function(e) {
                 e.preventDefault();
-                var clonedRow = $('.contact-row').first().clone(); // Clone the first row
-                clonedRow.find('input').val(''); // Clear input values in the cloned row
-                $('#contact-container').append(clonedRow); // Append cloned row to contact details section
-                $('.remove-contact').show(); // Show remove button
-                contactCounter++; // Increment counter
+                var clonedRow = $('.contact-row').first().clone();
+                clonedRow.find('input').val(''); 
+                $('#contact-container').append(clonedRow); 
+                $('.remove-contact').show(); 
+                contactCounter++; 
             });
 
-            // Remove last added contact row
+
             $(document).on('click', '.remove-contact', function(e) {
                 e.preventDefault();
-                if (contactCounter > 1) { // Check if there is more than one contact row
-                    $('#contact-container .contact-row:last').remove(); // Remove the last contact row
-                    contactCounter--; // Decrement counter
-                }
-                if (contactCounter == 1) {
-                    $('.remove-contact').hide(); // Hide remove button if there is only one row left
+                if (contactCounter > 0) { 
+                    $(this).closest('.contact-row').remove();
+                    contactCounter--; 
                 }
             });
 
-            function showHideGeneralInformation(airlineId) {
-                $.ajax({
-                    url: '/admin/airlines/list/' + airlineId,
-                    type: 'GET',
-                    success: function(data) {
-                        $('input[name="founded"]').val(data.founded);
-                    },
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
-                    }
-                });
-            }
+         
+            $('#updateGeneralForm').on('submit', function(e) {
+                e.preventDefault();
+                $('#btnGeneral').prop('disabled', true).text('Saving...');
+                var formData = new FormData(this);
 
-            $('select[name="airline_id"]').change(function() {
-                var selectedAirlineId = $(this).val();
-                showHideGeneralInformation(selectedAirlineId);
-            });
-
-            var initialAirlineId = $('select[name="airline_id"]').val();
-            showHideGeneralInformation(initialAirlineId);
-
-            $('#updateGeneralForm').submit(function(event) {
-                event.preventDefault();
-                var formData = $(this).serialize();
                 $.ajax({
                     url: $(this).attr('action'),
                     type: 'POST',
                     data: formData,
-                    dataType: 'json',
+                    contentType: false,
+                    processData: false,
                     success: function(response) {
-                        console.log(response.message);
-                        var airlineId = $('input[name="airline_id"]').val();
-                        $.ajax({
-                            url: '/admin/airline/lists/' + airlineId,
-                            type: 'GET',
-                            success: function(data) {
-                                $('#targetDiv').html(data);
-                            },
-                            error: function(xhr, status, error) {
-                                console.error(xhr.responseText);
-                            }
-                        });
+                        $('#btnGeneral').text('Edit Details');
+                        toastr.success("", "Airline updated successfully.", '');
+                        $('#btnGeneral').prop('disabled', false);
                     },
-                    error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
+                    error: function(error) {
+                        $('#btnGeneral').prop('disabled', false).text('Edit Details');
+                        alert('Error updating details. Please try again.');
                     }
                 });
             });
+
         });
     </script>
-<?php $__env->stopPush(); ?>
-<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\airlines\partials\airline\airline_general.blade.php ENDPATH**/ ?>
+<?php $__env->stopPush(); ?><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\airlines\partials\airline\airline_general.blade.php ENDPATH**/ ?>
