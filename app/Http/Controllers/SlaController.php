@@ -106,55 +106,56 @@ class SlaController extends Controller
     
         try {
             $validatedData = $request->validate([
-                'airport_id' => 'required',
+                'airport_ids' => 'required',
                 'airline_id' => 'required',
                 'service_ids' => 'required|array',
-                'effective_from' => 'required|date',
-                'effective_to' => 'required|date',
+                // 'effective_from' => 'required|date',
+                // 'effective_to' => 'required|date',
             ]);
-    
-            foreach ($validatedData['service_ids'] as $serviceId) {
-                $sla = Sla::create([
-                    'airport_id' => $validatedData['airport_id'],
-                    'airline_id' => $validatedData['airline_id'],
-                    'service_id' => $serviceId,
-                ]);
-                // $sla->save();
+            foreach ($validatedData['airport_ids'] as $key => $airport_id) {
+                foreach ($validatedData['service_ids'] as $serviceId) {
+                    $sla = Sla::create([
+                        'airport_id' => $airport_id,
+                        'airline_id' => $validatedData['airline_id'],
+                        'service_id' => $serviceId,
+                    ]);
+                    // $sla->save();
 
-                $servicedata = Service::find($serviceId);
-    
-                AirlineSlaService::create([
-                    'airline_sla_id' => $sla->id,
-                    'effective_from' => $servicedata->effective_from ?? $validatedData['effective_from'],
-                    'effective_to' => $servicedata->effective_to ?? $validatedData['effective_to'],
-                    'name' => $servicedata->name,
-                    'abbr' => $servicedata->abbr,
-                    'enabled' => $servicedata->enabled,
-                    'position'  =>  $servicedata->position,
-                    'include_all_stations' => $servicedata->include_all_stations,
-                    'turnaround_service' => $servicedata->turnaround_service,
-                    'turn_staff_req' => $servicedata->turn_staff_req,
-                    'turn_staff_min' => $servicedata->turn_staff_min,
-                    'turn_report_time' => $servicedata->turn_report_time,
-                    'turn_report_time_check' => $servicedata->turn_report_time_check,
-                    'turn_release_time' => $servicedata->turn_release_time,
-                    'turn_release_time_check' => $servicedata->turn_release_time_check,
-                    'departure_service' => $servicedata->departure_service,
-                    'dep_staff_req' => $servicedata->dep_staff_req,
-                    'dep_staff_min' => $servicedata->dep_staff_min,
-                    'dep_report_time' => $servicedata->dep_report_time,
-                    'dep_report_time_check' => $servicedata->dep_report_time_check,
-                    'dep_release_time' => $servicedata->dep_release_time,
-                    'dep_release_time_check' => $servicedata->dep_release_time_check,
-                    'arrival_service' => $servicedata->arrival_service,
-                    'arr_staff_req' => $servicedata->arr_staff_req,
-                    'arr_staff_min' => $servicedata->arr_staff_min,
-                    'arr_report_time' => $servicedata->arr_report_time,
-                    'arr_report_time_check' => $servicedata->arr_report_time_check,
-                    'arr_release_time' => $servicedata->arr_release_time,
-                    'arr_release_time_check' => $servicedata->arr_release_time_check,
-    
-                ]);
+                    $servicedata = Service::find($serviceId);
+        
+                    AirlineSlaService::create([
+                        'airline_sla_id' => $sla->id,
+                        'effective_from' => $servicedata->effective_from ? $request->effective_from:null,
+                        'effective_to' => $servicedata->effective_to ? $request->effective_to:null,
+                        'name' => $servicedata->name,
+                        'abbr' => $servicedata->abbr,
+                        'enabled' => $servicedata->enabled,
+                        'position'  =>  $servicedata->position,
+                        'include_all_stations' => $servicedata->include_all_stations,
+                        'turnaround_service' => $servicedata->turnaround_service,
+                        'turn_staff_req' => $servicedata->turn_staff_req,
+                        'turn_staff_min' => $servicedata->turn_staff_min,
+                        'turn_report_time' => $servicedata->turn_report_time,
+                        'turn_report_time_check' => $servicedata->turn_report_time_check,
+                        'turn_release_time' => $servicedata->turn_release_time,
+                        'turn_release_time_check' => $servicedata->turn_release_time_check,
+                        'departure_service' => $servicedata->departure_service,
+                        'dep_staff_req' => $servicedata->dep_staff_req,
+                        'dep_staff_min' => $servicedata->dep_staff_min,
+                        'dep_report_time' => $servicedata->dep_report_time,
+                        'dep_report_time_check' => $servicedata->dep_report_time_check,
+                        'dep_release_time' => $servicedata->dep_release_time,
+                        'dep_release_time_check' => $servicedata->dep_release_time_check,
+                        'arrival_service' => $servicedata->arrival_service,
+                        'arr_staff_req' => $servicedata->arr_staff_req,
+                        'arr_staff_min' => $servicedata->arr_staff_min,
+                        'arr_report_time' => $servicedata->arr_report_time,
+                        'arr_report_time_check' => $servicedata->arr_report_time_check,
+                        'arr_release_time' => $servicedata->arr_release_time,
+                        'arr_release_time_check' => $servicedata->arr_release_time_check,
+        
+                    ]);
+                }
             }
     
             DB::commit();
@@ -218,7 +219,7 @@ class SlaController extends Controller
             ->get();
 
         if ($slas->isEmpty()) {
-            $allServices = Service::select('id', 'name')->get();
+            $allServices = Service::select('id', 'name','abbr')->get();
             return response()->json(['allServices' => $allServices]);
         }
 
@@ -226,7 +227,7 @@ class SlaController extends Controller
 
         
         $unassignedServices = Service::whereNotIn('id', $assignedServicesDetails->pluck('id'))
-            ->select('id', 'name')
+            ->select('id', 'name','abbr')
             ->get();
 
         return response()->json(['assignedServices' => $assignedServicesDetails, 'unassignedServices' => $unassignedServices]);
