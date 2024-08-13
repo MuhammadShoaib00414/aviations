@@ -102,139 +102,139 @@
             </div>
         </div>
     </div>
-
-
-    <ul class="nav nav-tabs nav-line-tabs flights-trckers-20 mt-5" role="tablist">
+<div class="d-flex justify-content-between">
+    <ul class="nav nav-tabs nav-line-tabs flights-trckers-20 " role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-                class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0">
+            class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  ">
                 Flight
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
                 Flight Messages
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 PRL
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 PNL
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 MVT
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 LDM
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 LIR
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 CPM
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 CAL
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 PSM
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 PTM
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 UCM
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 PTM
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 LDS
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 NOTOC
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 NOLOAD
             </a>
         </li>
 
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 OTHS
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
                 SOD
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#abc" data-bs-toggle="tab" tabindex="-1">
                 SOD History
             </a>
 
 
         </li>
-        <span class="p-2">
-            <button type="submit" class="btn btn-primary py-1 px-3">
-                Flight History
-
-            </button>
-        </span>
     </ul>
+    <span class="p-2">
+        <button type="submit" class="submitButton submitButton-green mt-0 w-100px">
+            Flight History
+
+        </button>
+    </span>
+</div>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row my-4">
@@ -321,407 +321,409 @@
                     </div>
                 </div>
             </div>
-            <table class="data-table table-responsive align-middle tableStandard w-100 " >
-                <thead>
-                    <tr class="ops-header" role="row">
-                        <th class="text-center">AIRLINE</th>
-                        <th class="text-center">FLT</th>
-                        <th class="text-center">NOTES</th>
-                        <th class="text-center">DEP</th>
-                        <th class="text-center">STD</th>
-                        <th class="text-center">PTD</th>
-                        <th class="text-center">ETD</th>
-                        <th class="text-center">ATD</th>
-                        <th class="text-center">ABN</th>
-                        <th class="text-center">ARR</th>
-                        <th class="text-center">STA</th>
-                        <th class="text-center">PTA</th>
-                        <th class="text-center">ETA</th>
-                        <th class="text-center">TDN</th>
-                        <th class="text-center">ATA</th>
-                        <th class="text-center">A/C</th>
-                        <th class="text-center">STATUS</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                            src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 16:56</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="red"><span class="circle-1"></span></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="red"><span class="circle-1"></span></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 21:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="red"><span class="circle-1"></span></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 23:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">08:00</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">08:00</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">08:00</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="red"><span class="circle-1"></span></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
+            <div class="table-responsive">
+                <table class="data-table table-responsive align-middle tableStandard table " >
+                    <thead>
+                        <tr role="row">
+                            <th class="">AIRLINE</th>
+                            <th class="">FLT</th>
+                            <th class="">NOTES</th>
+                            <th class="">DEP</th>
+                            <th class="">STD</th>
+                            <th class="">PTD</th>
+                            <th class="">ETD</th>
+                            <th class="">ATD</th>
+                            <th class="">ABN</th>
+                            <th class="">ARR</th>
+                            <th class="">STA</th>
+                            <th class="">PTA</th>
+                            <th class="">ETA</th>
+                            <th class="">TDN</th>
+                            <th class="">ATA</th>
+                            <th class="">A/C</th>
+                            <th class="">STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 16:56</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="red"><span class="circle-1"></span></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="red"><span class="circle-1"></span></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 21:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="red"><span class="circle-1"></span></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 23:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">08:00</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">08:00</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">08:00</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="red"><span class="circle-1"></span></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
 
 
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:57</span>
-                        </td>
-                    </tr>
-                    <tr class="ops-body  even" role="row">
-                        <td class="fs-7" data-center="">
-                            <img class="ops-airline-logo w-70px"
-                                                src="{{ asset('storage/airline_img/lot.png') }}">
-                        </td>
-                        <td class="fs-7">
-                            <a target="_blank" href="#">LO381</a>
-                        </td>
-                        <td class="fs-7">
-                            <span class="text-danger"></span>
-                        </td>
-                        <td class="fs-7">FRA</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
-                        <td class="fs-7">07:35</td>
-                        <td class="fs-7">---</td>
-                        <td class="fs-7" class="status">
-                            <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
-                            <span>07:55</span>
-                        </td>
-                        <td class="fs-7">08:11</td>
-                        <td class="fs-7">RIX</td>
-                        <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
-                        <td class="fs-7">09:45</td>
-                        <td class="fs-7">10:01</td>
-                        <td class="fs-7">09:53</td>
-                        <td class="fs-7" class="status">
-                            <span class="red"><span class="circle-1"></span></span>
-                            <span>09:57</span>
-                        </td>
-                        <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
-                        <td class="fs-7" nowrap="nowrap">
-                            <span>Landed 09:58</span>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:57</span>
+                            </td>
+                        </tr>
+                        <tr class="ops-body  even" role="row">
+                            <td class="fs-7" data-center="">
+                                <img class="ops-airline-logo w-70px"
+                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                            </td>
+                            <td class="fs-7">
+                                <a target="_blank" href="#">LO381</a>
+                            </td>
+                            <td class="fs-7">
+                                <span class="text-danger"></span>
+                            </td>
+                            <td class="fs-7">FRA</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 07:35</td>
+                            <td class="fs-7">07:35</td>
+                            <td class="fs-7">---</td>
+                            <td class="fs-7" class="status">
+                                <span class="deleteBtn rounded-circle h-10px w-10px d-inline-block"></span>
+                                <span>07:55</span>
+                            </td>
+                            <td class="fs-7">08:11</td>
+                            <td class="fs-7">RIX</td>
+                            <td class="fs-7" nowrap="nowrap">2024-08-01 09:45</td>
+                            <td class="fs-7">09:45</td>
+                            <td class="fs-7">10:01</td>
+                            <td class="fs-7">09:53</td>
+                            <td class="fs-7" class="status">
+                                <span class="red"><span class="circle-1"></span></span>
+                                <span>09:57</span>
+                            </td>
+                            <td class="fs-7" nowrap="nowrap">YR-ABA(A319)</td>
+                            <td class="fs-7" nowrap="nowrap">
+                                <span>Landed 09:58</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
         <div class="tab-pane fade " id="tabmess" role="tabpanel" aria-labelledby="flightsTab-tab">
             ............

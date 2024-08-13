@@ -274,7 +274,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Seat Letters</label>
+                                            <label  style="width:217px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -319,7 +319,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Flexi Config
+                                            <label  style="width:217px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -376,7 +376,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Seat Letters</label>
+                                            <label  style="width:217px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -421,7 +421,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Flexi Config
+                                            <label  style="width:217px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -478,7 +478,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Seat Letters</label>
+                                            <label  style="width:217px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -523,7 +523,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Flexi Config
+                                            <label  style="width:217px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -580,7 +580,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Seat Letters</label>
+                                            <label  style="width:217px">Seat Letters</label>
                                             <div class="d-flex align-items-center">
 
                                                 <div class="input-group w-80px">
@@ -625,7 +625,7 @@
                                         </div>
 
                                         <div class="col-sm-10 d-flex mt-4">
-                                            <label class=" w-225px">Flexi Config
+                                            <label  style="width:217px">Flexi Config
                                             </label>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input " type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -827,8 +827,8 @@
                     </div>
                 </div>
             </div>
-            <div class=" table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_aircraft_registration">
+            <div class=" table-responsive">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="kt_table_aircraft_registration">
                     <thead class="text-center">
                         <tr>
                             <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>

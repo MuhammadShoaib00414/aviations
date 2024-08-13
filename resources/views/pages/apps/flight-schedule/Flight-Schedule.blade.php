@@ -6,13 +6,14 @@
     @endsection
 
     <div class="navigation my-0 mb-2">
-        <ul class="nav nav-tabs nav-line-tabs mb-4 " role="tablist">
-            <li class="nav-item" role="presentation">
-                <a class="nav-link active " data-bs-toggle="tab" href="#Flight-Schedule" aria-selected="true"
-                    role="tab" tabindex="-1"> <span id="currentTab"></span> Flight Schedule</a>
-            </li>
-        </ul>
-
+        <div class=" d-flex align-items-start">
+            <div aria-label="Breadcrumb" class="steps rounded">
+                <ul class="d-flex mb-0 list-style-none ps-0">
+                    <li><a href="#">OCC</a></li>
+                    <li><a href="#" class="secondStep w-225px"><span id="currentTab"></span> Flight Schedule</a></li>
+                </ul>
+            </div>
+        </div>
         <div class="">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="createNew">
                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
@@ -29,7 +30,7 @@
 
 
     <div class="tab-content flight-schedule-tab tableStandard">
-        <div class="row mb-2">
+        <div class="row">
             <div class="col ms-0 searchCol">
                 <div class="d-flex align-items-center position-relative my-1">
                     <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -128,14 +129,12 @@
 
         <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
             <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" href="#Active" data-bs-toggle="tab"
-                    class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active" id="activeFlightSchedule">
+                <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                     Active
                 </a>
             </li>
-
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0" id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1">
+                <a id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1" class=" nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
                     Draft
                 </a>
             </li>

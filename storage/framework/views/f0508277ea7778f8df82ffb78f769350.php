@@ -48,7 +48,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="form-select rounded">
+                                <select required name="parent_id" id="parent_id" class="input rounded">
                                     <option value="">Select a parent directory</option>
                                     <?php $__currentLoopData = $folders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $folder): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <?php if($folder->parent_id === null): ?>
@@ -284,4 +284,5 @@
 <?php if (isset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>
 <?php $component = $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e; ?>
 <?php unset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e); ?>
-<?php endif; ?><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\library\fold-structure.blade.php ENDPATH**/ ?>
+<?php endif; ?>
+<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\library\fold-structure.blade.php ENDPATH**/ ?>

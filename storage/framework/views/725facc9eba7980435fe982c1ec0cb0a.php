@@ -143,17 +143,17 @@
             <div class="modal-body py-2">
 
                 <div class="row">
-                    <div class="col-sm-12 my-5">
-                        <label class="mb-0 w-100"><?php echo e($groupNameLabel); ?></label>
+                    <div class="col-sm-12 my-5 d-flex">
+                        <label class="mb-0 w-125px"><?php echo e($groupNameLabel); ?></label>
                         <div class="input-group">
                             <input required="" type="text" name="group_name" autocomplete="off"
                                 class="input rounded">
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
+                        <label class="mb-0 w-125px">Email Addresses</label>
                         <div class="input-group mb-2">
                             <textarea required="" type="text" name="email_addresses" autocomplete="off" class="input rounded" rows="3"></textarea>
-                            <label class="user-label">Email Addresses</label>
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
@@ -176,9 +176,9 @@
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
+                        <label class="mb-0 w-125px">Details</label>
                         <div class="input-group mb-2">
                             <textarea required="" type="text" name="details" autocomplete="off" class="input rounded" rows="3"></textarea>
-                            <label class="user-label">Details</label>
                         </div>
                     </div>
                 </div>
@@ -205,18 +205,18 @@
             </div>
             <div class="modal-body py-2">
                 <div class="row mt-3">
-                    <div class="col-sm-12">
+                    <div class="col-sm-12 d-flex">
+                        <label class="mb-0 w-125px">Group Name</label>
                         <div class="input-group">
                             <input required="" type="text" name="editgroup_name" autocomplete="off"
                                 class="input rounded">
-                            <label class="user-label">Group Name</label>
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
+                        <label class="mb-0 w-125px">Email Addresses</label>
                         <div class="input-group">
                             <textarea required="" type="text" name="editemail_addresses" autocomplete="off" class="input rounded"
                                 rows="3"></textarea>
-                            <label class="user-label">Email Addresses</label>
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
@@ -238,10 +238,10 @@
                         </div>
                     </div>
                     <div class="col-sm-12 mt-2 d-flex">
+                        <label class="mb-0 w-125px">Details</label>
                         <div class="input-group">
                             <textarea required="" type="text" name="editdetails" autocomplete="off" class="input rounded"
                                 rows="3"></textarea>
-                            <label class="user-label">Details</label>
                         </div>
                     </div>
                 </div>

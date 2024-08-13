@@ -342,7 +342,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="form-select rounded">
+                                <select required name="parent_id" id="parent_id" class="input rounded">
                                     <option value="">Select a parent directory</option>
                                     <?php $__currentLoopData = $folders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $folder): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                     <?php if($folder->parent_id === null): ?>

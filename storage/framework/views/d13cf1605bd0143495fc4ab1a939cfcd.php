@@ -145,7 +145,10 @@
                             <div class="input-group">
                                 <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
                             </div>
-                            <button type="button" class="close rounded-circle deleteBtn removeTerminal" style="margin-left: 10px;width: 25px !important;height: 25px;display: flex;justify-content: center!important;align-items: center!important;display: none;"><span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            <button class="button border-0 bg-transparent px-0 removeTerminal" fdprocessedid="mxun6">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                </svg>
                             </button>
 
                         </div>
