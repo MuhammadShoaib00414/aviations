@@ -25,7 +25,7 @@ class RosterController extends Controller
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $airlines = DB::table('airline')->get();
 
-        return view('pages.apps.staff-roaster.staff-roster', compact('airports', 'airlines'));
+        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines'));
     }
     //     SELECT * FROM `flights` WHERE flight_day = 08 AND airline_id = 49 AND (departure_airport_id = 337 OR arrival_airport_id = 337)
     // ORDER BY `flights`.`id` DESC;
@@ -148,7 +148,7 @@ class RosterController extends Controller
 
         $airportName = Airport::find($airportId);
         return response()->json([
-            'html' => view('pages.apps.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName'))->render()
+            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName'))->render()
         ]);
     }
 

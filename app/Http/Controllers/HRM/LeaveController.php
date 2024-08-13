@@ -781,10 +781,17 @@ class LeaveController extends Controller
         $allLeaveQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
             ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
-            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
+            ->distinct() // Ensuring distinct leave_id
+            ->where(function ($query) {
+                $query->where('leave_approvals.leave_approved_by', Auth::user()->id)
+                    ->orWhere('leave_approvals.final_approver', Auth::user()->id)
+                    ->orWhere('leave_approvals.leave_override', Auth::user()->id);
+            })
             ->withTrashed();
+
         $allLeave = $allLeaveQuery->get();
 
+        // dd(Auth::user()->id,$allLeave);
         // void leave
         // $voidLeave = LocalLeave::where('created_by', Auth::id())
         //     ->whereNotNull('deleted_at')
@@ -815,25 +822,43 @@ class LeaveController extends Controller
             // ->where('leave_approvals.level', 1)
             ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
             ->where('leave_approvals.final_approver', $user->id);
-            
+
 
         $declinedLeave = $allLeaveQueryInline->get();
-// dd( $declinedLeave);
+        // dd( $declinedLeave);
 
         $allApprovedLeaveQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
             ->select('hrm_leaves.*') // Selecting all columns from hrm_leaves
-            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
-            ->where('hrm_leaves.status', 'Approved');
+            ->where(function ($query) {
+                $userId = Auth::user()->id;
+                $query->where('leave_approvals.leave_approved_by', $userId)
+                    ->orWhere('leave_approvals.final_approver', $userId)
+                    ->orWhere('leave_approvals.leave_override', $userId);
+            })
+            ->where('hrm_leaves.status', 'Approved')
+            ->distinct() // Ensuring distinct leave records
+            ->withTrashed();
+
         $allApprovedLeave = $allApprovedLeaveQuery->get();
 
+
         $allLeaveOverrideQuery = LocalLeave::query()
-            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->select('hrm_leaves.*','leave_approvals.level') // Selecting all columns from hrm_leaves
-            ->distinct('hrm_leaves.id') // Ensuring distinct leave_id
-            ->where('hrm_leaves.status', 'Approved')
-            ->where('leave_approvals.level', 3);
-        $allLeaveOverride = $allLeaveOverrideQuery->get();
+        ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+        ->select('hrm_leaves.*', 'leave_approvals.level') // Selecting all columns from hrm_leaves and level from leave_approvals
+        ->where('hrm_leaves.status', 'Approved')
+        ->where('leave_approvals.level', 3)
+        ->where(function($query) {
+            $userId = Auth::user()->id;
+            $query->where('leave_approvals.leave_approved_by', $userId)
+                ->orWhere('leave_approvals.final_approver', $userId)
+                ->orWhere('leave_approvals.leave_override', $userId);
+        })
+        ->distinct() // Ensuring distinct leave records
+        ->withTrashed();
+
+    $allLeaveOverride = $allLeaveOverrideQuery->get();
+
         // dd($allLeaveOverride);
         $allLeaveDeclinedQuery = LocalLeave::query()
             ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
@@ -866,7 +891,7 @@ class LeaveController extends Controller
 
         // Fetch the filtered results
         $leaves = $query->get();
-// dd( $leaves);
+        // dd( $leaves);
         // Fetch airports, leave types, and initialize other variables
         $airports = \DB::table('airports')->where('handling_airport', 1)->get();
         $leavetypes = LeaveType::get();

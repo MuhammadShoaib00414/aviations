@@ -237,7 +237,7 @@
                         <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g" alt="">
                     </div>
                     <div id="reportResult">
-                        @include('pages.apps.staff-roaster.partial.flights-service')
+                        @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                     </div>
 
 

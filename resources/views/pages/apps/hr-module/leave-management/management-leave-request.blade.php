@@ -169,7 +169,13 @@
                                                             class="label-warning-PlnStaff text-center text-light rounded w-75px">
                                                             {{ $leave->status }}
                                                         </div>
-                                                    @endif
+
+                                                    @elseif($leave->status == 'Reject')
+                                                    <div
+                                                        class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
+                                                        {{ $leave->status }}
+                                                    </div>
+                                                @endif
                                                 </td>
 
                                                 <td nowrap="nowrap"> <a data-bs-toggle="modal"
@@ -1022,7 +1028,7 @@
                                         <td>{{ $i++ }}</td>
                                         <td></td>
                                         <td class="d-flex justify-content-center">
-                                            <div class="label-red text-light rounded w-75px">
+                                            <div class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
                                                 {{ $leave->status }}</div>
                                         </td>
                                         {{-- <td class="d-flex justify-content-center">
