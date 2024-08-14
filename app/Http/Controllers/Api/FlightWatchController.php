@@ -853,7 +853,7 @@ class FlightWatchController extends Controller
                                 $flight_delays .= $delay->delay_type . $delay->delay_code; 
                                 $delay_date_arrays = explode("/", $delay->delay_date);
                                 foreach ($delay_date_arrays as $key => $delay_date) {
-                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                                         $delay_code_array[] = $delay_date;
                                         $flight_delays .= '/'.$delay_date;
                                     }
@@ -1463,7 +1463,7 @@ class FlightWatchController extends Controller
                                 $flight_delays .= $delay->delay_type . $delay->delay_code; 
                                 $delay_date_arrays = explode("/", $delay->delay_date);
                                 foreach ($delay_date_arrays as $key => $delay_date) {
-                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                                         $delay_code_array[] = $delay_date;
                                         $flight_delays .= '/'.$delay_date;
                                     }
@@ -1541,7 +1541,7 @@ class FlightWatchController extends Controller
                             $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
                             if ($ataC->greaterThan($staC)) {
                                 $arr_color = 'redBtn';
-                            } elseif($atdC->lessThan($stdC)){
+                            } elseif($ataC->lessThan($staC)){
                                 $arr_color = 'greenBtn';
                             } else {
                                 $arr_color = 'greenBtn';
@@ -2062,7 +2062,7 @@ class FlightWatchController extends Controller
                                 $flight_delays .= $delay->delay_type . $delay->delay_code; 
                                 $delay_date_arrays = explode("/", $delay->delay_date);
                                 foreach ($delay_date_arrays as $key => $delay_date) {
-                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                                         $delay_code_array[] = $delay_date;
                                         $flight_delays .= '/'.$delay_date;
                                     }
@@ -2140,7 +2140,7 @@ class FlightWatchController extends Controller
                             $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
                             if ($ataC->greaterThan($staC)) {
                                 $arr_color = 'redBtn';
-                            } elseif($atdC->lessThan($stdC)){
+                            } elseif($ataC->lessThan($staC)){
                                 $arr_color = 'greenBtn';
                             } else {
                                 $arr_color = 'greenBtn';

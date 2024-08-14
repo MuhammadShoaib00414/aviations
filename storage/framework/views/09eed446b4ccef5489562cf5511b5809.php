@@ -1,3 +1,9 @@
+ <?php $__env->startPush('styles'); ?>
+        <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+        <link rel="stylesheet" href="<?php echo e(asset('datetimepicker/jquery.datetimepicker.css')); ?>">
+       
+    <?php $__env->stopPush(); ?>
+
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
@@ -126,13 +132,12 @@
                             Airport
                         </div>
                         <div class="input-group">
-                            <select class="input rounded h-25px" name="airport_id">
-                            <option value="" selected disabled>Select Airports</option>
-                                <?php $__empty_1 = true; $__currentLoopData = $airport1; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $airport): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                                    <option value="<?php echo e($airport->id); ?>"><?php echo e($airport->name); ?></option>
-                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
-                                    <option value="" disabled>No airports available</option>
-                                <?php endif; ?>
+                            
+
+                            <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airportIds" multiple="multiple" name="airportIds">
+                                <?php $__currentLoopData = $airlineAirports; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $airport): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <option value="<?php echo e($airport->id); ?>"> <?php echo e($airport->icao_code ?? 'X'); ?> | <?php echo e($airport->iata_code ?? 'X'); ?></option>
+                                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                             </select>
                         </div>
                     </div>
@@ -145,7 +150,7 @@
                             <select class="input rounded h-175px" id="service_id" name="service_id[]" multiple="multiple">
                             <option disabled selected>Select Service</option>
                             <?php $__empty_1 = true; $__currentLoopData = $unassignedServices ?? []; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $service): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-                                <option value="<?php echo e($service->id); ?>"><?php echo e($service->name); ?></option>
+                                <option value="<?php echo e($service->id); ?>"><?php echo e($service->abbr); ?></option>
                             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
                                 <option>No unassigned services available</option>
                             <?php endif; ?>
@@ -157,7 +162,7 @@
                             Effective Date
                         </div>
                         <div class="input-group">
-                            <input required="" type="date" name="effective_from"
+                            <input  type="date" name="effective_from"
                                 autocomplete="off" class="input rounded" >
                         </div>
                     </div>
@@ -167,7 +172,7 @@
                             Discontinue Date
                         </div>
                         <div class="input-group">
-                            <input required=""  type="date" name="effective_to"
+                            <input   type="date" name="effective_to"
                                 autocomplete="off" class="input rounded" >
                         </div>
                     </div>
@@ -592,6 +597,11 @@
 
 
 <?php $__env->startPush('scripts'); ?>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+    <script src="<?php echo e(asset('datetimepicker/jquery.datetimepicker.full.min.js')); ?>"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
     <script>
     $(".kt_datepicker_8").flatpickr({
@@ -617,7 +627,7 @@
             data.forEach(function(service) {
                 var option = document.createElement('option');
                 option.value = service.id;
-                option.text = service.name;
+                option.text = service.abbr;
                 selectElement.add(option);
             });
         }
@@ -954,23 +964,26 @@
 
         $(document).on('click','#addServicesToAirport',function(){
             $("#addServicesToAirportModal").modal('show');
+            // $('[data-control="select2"]').select2({ dropdownParent: "#addServicesToAirportModal" });
         });
 
         $('#addServicesBtn').click(function() {
-            var airportId = $('select[name="airport_id"]').val();
+            var airportIds = $('#airportIds').val();
             var serviceIds = $('#service_id').val();
             var effectiveDate = $('input[type="date"][name="effective_from"]').val();
             var discontinuationDate = $('input[type="date"][name="effective_to"]').val();
+            
+
             var csrfToken = "<?php echo e(csrf_token()); ?>";
             var data = {
                 _token: csrfToken,
-                airport_id: airportId,
+                airport_ids: airportIds,
                 service_ids: serviceIds,
                 effective_from: effectiveDate,
                 effective_to: discontinuationDate,
                 airline_id: airlineId
             };
-            if (!airportId || !serviceIds || !effectiveDate || !discontinuationDate) {
+            if (!airportIds || !serviceIds) {
                 alert("Please fill in all required fields.");
                 return;
             }

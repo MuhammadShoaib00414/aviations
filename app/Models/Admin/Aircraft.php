@@ -66,9 +66,20 @@ class Aircraft extends Model
         return $this->belongsTo(Airport::class, 'airport_id');
     }
 
+
     public function aircraftType()
     {
         return $this->belongsTo(AircraftType::class);
+    }
+
+    public function aircraft_type()
+    {
+        return $this->belongsTo(AircraftType::class, 'aircraft_type_id');
+    }
+
+    public function engine()
+    {
+        return $this->belongsTo(Engine::class, 'engine_id');
     }
 
     public function createdByUser()
