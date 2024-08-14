@@ -205,32 +205,55 @@ class LeaveController extends Controller
                     $leave_approved_by = Position::where('name', $leaveApproved->leave_approved_by)->first();
                     $final_approver = Position::where('name', $leaveApproved->final_approver)->first();
                     $leave_override = Position::where('name', $leaveApproved->leave_override)->first();
-                    if ($leave_approved_by) {
-                        $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->first();
-                        $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->first();
-                        $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
-                        if ($employee1 && $employee2 && $employee3) {
-                            $leaveApproval = new LeaveApproval([
-                                'leave_id' => $leave->id,
-                                'leave_approved_by' => $employee1->user_id, // or any other appropriate approver ID
-                                'final_approver' => $employee2->user_id, // or any other appropriate approver ID
-                                'leave_override' => $employee3->user_id, // or any other appropriate approver ID
-                                'status' => 'Pending',
-                                'level' => 1,
-                                'created_at' => now(),
-                                'updated_at' => now(),
-                            ]);
 
-                            $leaveApproval->save();
-                        } else {
-                            return redirect()->back()->with('error', __('No employee is found'));
-                        }
-                    } else {
-                        return redirect()->back()->with('error', __('No position is found'));
+                    // Check if any position is null
+                    if (!$leave_approved_by) {
+                        return redirect()->back()->with('error', __('Leave approved by position is not found'));
                     }
+
+                    if (!$final_approver) {
+                        return redirect()->back()->with('error', __('Final approver position is not found'));
+                    }
+
+                    if (!$leave_override) {
+                        return redirect()->back()->with('error', __('Leave override position is not found'));
+                    }
+
+                    // Fetch employees based on positions
+                    $employee1 = HRMEmployee::where('designation_id', $leave_approved_by->id)->first();
+                    $employee2 = HRMEmployee::where('designation_id', $final_approver->id)->first();
+                    $employee3 = HRMEmployee::where('designation_id', $leave_override->id)->first();
+
+                    // Check if any employee is null
+                    if (!$employee1) {
+                        return redirect()->back()->with('error', __('No employee found for leave approved by position'));
+                    }
+
+                    if (!$employee2) {
+                        return redirect()->back()->with('error', __('No employee found for final approver position'));
+                    }
+
+                    if (!$employee3) {
+                        return redirect()->back()->with('error', __('No employee found for leave override position'));
+                    }
+
+                    // Create and save leave approval
+                    $leaveApproval = new LeaveApproval([
+                        'leave_id' => $leave->id,
+                        'leave_approved_by' => $employee1->user_id, // or any other appropriate approver ID
+                        'final_approver' => $employee2->user_id, // or any other appropriate approver ID
+                        'leave_override' => $employee3->user_id, // or any other appropriate approver ID
+                        'status' => 'Pending',
+                        'level' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+
+                    $leaveApproval->save();
                 } else {
                     return redirect()->back()->with('error', __('No leave hierarchy is found'));
                 }
+
 
                 // $employee = Employee::with('designation')->find($request->employee_id);
                 // if ($employee && $employee->report_id) {

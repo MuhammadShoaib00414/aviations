@@ -181,7 +181,7 @@
                                                 <div class="col-md-12">
                                                     <div class="form-group">
                                                         {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
-                                                        <input type="text" id="total_days"
+                                                        <input type="text" id="total_days" name="total_days"
                                                             class="form-control total_days" readonly>
                                                     </div>
                                                 </div>
@@ -297,6 +297,7 @@
                 url: '/leave/' + leaveId + '/get-action-data',
                 method: 'GET',
                 success: function(response) {
+                    console.log(response.leave.total_leave_days);
                     $('#editPositionModal').find('input[name="employee_id"]').val(response
                         .leave.id);
                     $('#editPositionModal').find('select[name="leave_type_id"]').val(
@@ -305,8 +306,7 @@
                         .leave.start_date);
                     $('#editPositionModal').find('input[name="end_date"]').val(response
                         .leave.end_date);
-                    $('#editPositionModal').find('input[name="total_days"]').val(response
-                        .leave.total_leave_days);
+                    $('#editPositionModal').find('input[name="total_days"]').val(response.leave.total_leave_days);
                     $('#editPositionModal').find('textarea[name="leave_reason"]').val(
                         response
                         .leave.leave_reason);
@@ -400,38 +400,91 @@
         });
     });
     $(document).ready(function() {
-        function calculateTotalDays() {
-            var startDate = $('#start_date').val();
-            var endDate = $('#end_date').val();
-
-            if (startDate && endDate) {
-                var start = new Date(startDate);
-                var end = new Date(endDate);
-                if (startDate > endDate) {
-                    alert(
-                        "The start date cannot be later than the end date. Please choose a valid date range."
-                    );
-                    $('.total_days').val('');
-                    return; // Exit the function if the date range is invalid
+            // Initialize datepickers with year range
+            $('.datepicker').datepicker({
+                changeYear: true,
+                yearRange: "1900:2030",
+                dateFormat: "yy-mm-dd",
+                onSelect: function(dateText, inst) {
+                    // Handle changes in the datepicker
+                    if (inst.id === "start_date") {
+                        var startDate = $(this).val();
+                        $("#end_date").datepicker("option", "minDate", startDate);
+                        calculateTotalDays();
+                    } else if (inst.id === "end_date") {
+                        calculateTotalDays();
+                    }
                 }
+            });
 
-                if (!isNaN(start) && !isNaN(end)) {
-                    var timeDiff = end - start;
-                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
-                        1; // Add 1 to include the end date in the count
-                    $('.total_days').val(daysDiff);
+            // Set current date in start_date field
+            var now = new Date();
+            var month = (now.getMonth() + 1);
+            var day = now.getDate();
+            if (month < 10) month = "0" + month;
+            if (day < 10) day = "0" + day;
+            var today = now.getFullYear() + '-' + month + '-' + day;
+            $('#start_date').val(today);
+
+            // Function to calculate total days
+            function calculateTotalDays() {
+                var startDate = $('#start_date').val();
+                var endDate = $('#end_date').val();
+
+                if (startDate && endDate) {
+                    var start = new Date(startDate);
+                    var end = new Date(endDate);
+                    if (!isNaN(start) && !isNaN(end) && end >= start) {
+                        var timeDiff = end - start;
+                        var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
+                        1; // Add 1 to include the end date
+                        $('#total_days').val(daysDiff);
+                    } else {
+                        $('#total_days').val('');
+                    }
                 } else {
-                    $('.total_days').val('');
+                    $('#total_days').val('');
                 }
-            } else {
-                $('.total_days').val('');
             }
-        }
 
-        $('#start_date, #end_date').on('change', function() {
-            calculateTotalDays();
+            // Event listeners for date changes
+            $('#start_date, #end_date').on('change', function() {
+                calculateTotalDays();
+            });
         });
-    });
+    // $(document).ready(function() {
+    //     function calculateTotalDays() {
+    //         var startDate = $('#start_date').val();
+    //         var endDate = $('#end_date').val();
+
+    //         if (startDate && endDate) {
+    //             var start = new Date(startDate);
+    //             var end = new Date(endDate);
+    //             if (startDate > endDate) {
+    //                 alert(
+    //                     "The start date cannot be later than the end date. Please choose a valid date range."
+    //                 );
+    //                 $('.total_days').val('');
+    //                 return; // Exit the function if the date range is invalid
+    //             }
+
+    //             if (!isNaN(start) && !isNaN(end)) {
+    //                 var timeDiff = end - start;
+    //                 var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
+    //                     1; // Add 1 to include the end date in the count
+    //                 $('.total_days').val(daysDiff);
+    //             } else {
+    //                 $('.total_days').val('');
+    //             }
+    //         } else {
+    //             $('.total_days').val('');
+    //         }
+    //     }
+
+    //     $('#start_date, #end_date').on('change', function() {
+    //         calculateTotalDays();
+    //     });
+    // });
     $(document).ready(function() {
         $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal

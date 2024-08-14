@@ -96,7 +96,7 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-
+// dd($request->all());
         if (\Auth::user()->can('Create Employee')) {
             $validator = \Validator::make(
                 $request->all(),
@@ -236,7 +236,7 @@ class StaffController extends Controller
                     'created_by' => Auth::user()->id,
                     'emergency_contact_name' => $request->input('emergency_contact_name'),
                     'emergency_contact_number' => $request->input('emergency_contact_number'),
-                    'designated_approver' => $request->input('designated_approver'),
+                    // 'designated_approver' => $request->input('designated_approver'),jn
 
                 ]
 
@@ -362,10 +362,11 @@ class StaffController extends Controller
             $reportToPositionId =$userDetail->report_id;
 
         //   Fetch employees reporting to these positions
-            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
-            ->where('id','!=',$id)
+            $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+            // ->where('user_id','!=',$id)
             ->first();
-          
+            // dd($employeesReportingTo);
+
             $leavetypes = LeaveType::get();
             return view('pages.apps.hr-module.staff-list.edit', compact('allLeave','employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents','leavetypes'));
         } else {
