@@ -4,7 +4,12 @@
     @section('title')
          Flight Schedule
     @endsection
+<style>
+    .required:after {
+display: none;
+}
 
+</style>
     <div class="navigation my-0 mb-2">
         <div class=" d-flex align-items-start">
             <div aria-label="Breadcrumb" class="steps rounded">
@@ -165,7 +170,7 @@
                 <form action="{{route('occ.storeUploadFlightSchedule')}}" id="createForm" method="POST">
                     <div class="modal-body">
                         <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex">
                                 <label class="w-175px" for="template_name">Template Name <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <input type="text" name="template_name" id="template_name" autocomplete="off" class="input rounded required" >
@@ -183,9 +188,6 @@
                                             <option value="{{$airline->id}}">{{$airline->name}}</option>
                                             @endforeach
                                         @endif
-                                        <option value="2">Airline 2</option>
-                                        <option value="3">Airline 3</option>
-                                        <option value="4">Airline 4</option>
                                     </select>
                                     <div class="text-danger" id="error_airline_id"></div>
                                 </div>
@@ -211,8 +213,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer">
-                        <button type="submit" class="submitButton">Add Folder</button>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" class="submitButton">Create</button>
                     </div>
                 </form>
             </div>

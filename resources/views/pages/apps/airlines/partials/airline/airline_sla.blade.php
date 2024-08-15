@@ -1,7 +1,7 @@
  @push('styles')
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-       
+
     @endpush
 
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
@@ -30,7 +30,7 @@
                 </a>
             </span>
         @endforeach
-        
+
     </div>
     <div class="d-flex justify-content-end w-50">
         <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-green float-end w-100px pt-3 ps-3">SLA Settings</a>
@@ -131,7 +131,7 @@
                             Airport
                         </div>
                         <div class="input-group">
-                            
+
 
                             <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airportIds" multiple="multiple" name="airportIds">
                                 @foreach ($airlineAirports as $airport)
@@ -686,7 +686,7 @@
             },
             columns: [
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold dtr-control' },
-                { data: 'abbr', class: 'text-nowrap text-start' },
+                { data: 'abbr', class: 'text-nowrap text-start h-40px' },
                 { data: 'name', class: 'text-nowrap text-start' },
                 {
                             data: 'include_all_stations',
@@ -971,7 +971,7 @@
             var serviceIds = $('#service_id').val();
             var effectiveDate = $('input[type="date"][name="effective_from"]').val();
             var discontinuationDate = $('input[type="date"][name="effective_to"]').val();
-            
+
 
             var csrfToken = "{{ csrf_token() }}";
             var data = {
