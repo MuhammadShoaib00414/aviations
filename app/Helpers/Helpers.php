@@ -1401,7 +1401,7 @@ if (!function_exists('decimalToTime')) {
                 return true;
             }
 
-            $allowed_insert                     = false;
+            $allowed_insert                     = true;
             $flight                             = null;
             $flight_details                     = $parsedMessage['flight_details'] ?? [];
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
@@ -1553,7 +1553,7 @@ if (!function_exists('decimalToTime')) {
                 return true;
             }
 
-            $allowed_insert                     = false;
+            $allowed_insert                     = true;
             $flight                             = null;
             $flight_details                     = $parsedMessage['flight_details'] ?? [];
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
@@ -1857,7 +1857,7 @@ if (!function_exists('decimalToTime')) {
                 return true;
             }
 
-            $allowed_insert                     = false;
+            $allowed_insert                     = true;
             $flight                             = null;
             $flight_details                     = $parsedMessage['flight_details'] ?? [];
             $flight_number                      = $parsedMessage['flight_details']['flight_number'] ?? '';
