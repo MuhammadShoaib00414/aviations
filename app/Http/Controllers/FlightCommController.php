@@ -816,7 +816,6 @@ class FlightCommController extends Controller
 
         $inbound_pairing_flight =   "";
         $outbound_pairing_flight=   "";
-
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id',$flight_id)->first();
         if (!empty($sequence_flight)) {
             $airline_id             =   $sequence_flight->airline_id;
