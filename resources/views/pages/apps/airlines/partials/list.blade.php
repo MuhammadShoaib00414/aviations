@@ -1,14 +1,19 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     @section('title')
         Airlines Details
     @endsection
-    <style>
-        .steps [aria-current] {
-            display: flex;
-        }
-    </style>
+
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <style>
+            .steps [aria-current] {
+                display: flex;
+            }
+        </style>
+    @endpush
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -484,6 +489,11 @@
         </div>
     </div>
     @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
             function activateTabBasedOnURL() {

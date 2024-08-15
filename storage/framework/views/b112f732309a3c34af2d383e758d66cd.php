@@ -629,30 +629,30 @@
         /* Medium devices (landscape tablets and small laptops, 769px to 1024px) */
         @media only screen and (min-width: 769px) and (max-width: 1024px) {
           .leftSide{
-            width:33%!important;
+            width:30%!important;
           }
           .rightSide {
-            width:67%!important;
+            width:70%!important;
           }
         }
 
         /* Large devices (laptops/desktops, 1025px and up) */
         @media only screen and (min-width: 1025px) and (max-width: 1440px) {
           .leftSide{
-            width:33%!important;
+            width:30%!important;
           }
           .rightSide {
-            width:67%!important;
+            width:70%!important;
           }
         }
 
         /* Extra large devices (large desktops and monitors, 1441px and up) */
         @media only screen and (min-width: 1441px) {
           .leftSide{
-            width:33%!important;
+            width:30%!important;
           }
           .rightSide {
-            width:67%!important;
+            width:70%!important;
           }
         }
 

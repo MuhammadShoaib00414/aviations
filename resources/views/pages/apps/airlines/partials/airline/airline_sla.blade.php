@@ -1,8 +1,4 @@
- @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
-
-    @endpush
+ 
 
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
@@ -34,10 +30,8 @@
     </div>
     <div class="d-flex justify-content-end w-50">
         <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-green float-end w-100px pt-3 ps-3">SLA Settings</a>
-
     </div>
 </ul>
-
 
 <div class="row">
     <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
@@ -124,6 +118,7 @@
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
+            <form id="addServicesToAirportForm">
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12 d-flex mt-4">
@@ -180,7 +175,7 @@
             <div class="modal-footer pt-0">
                 <button id="addServicesBtn" type="button" class="submitButton w-100px">Add Services</button>
             </div>
-
+        </form>
         </div>
     </div>
 </div>
@@ -594,14 +589,8 @@
 </div>
 
 
-
 @push('scripts')
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-
-    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
+    
     <script>
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,
@@ -639,7 +628,6 @@
                     }
                 })
                 .then(function(response) {
-                    console.log(response);
                     var unassignedServices = response.data.unassignedServices;
 
                     if ('allServices' in response.data) {
@@ -787,11 +775,11 @@
                         var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
                             .id);
                         actions +=
-                            '<a href="#" class="editBtn p-1 rounded-start" data-id="' +
+                            '<a href="javascript:void(0);" class="editBtn  editBtn-sla p-1 rounded-start" data-id="' +
                             row.id + '">Edit</a>';
                         var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}".replace(':id',
                             row.id);
-                        actions += '<a href="#" class="deleteBtn p-1 rounded-end" data-url="' + deleteUrl +
+                        actions += '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla rounded-end" data-url="' + deleteUrl +
                             '">Delete</a>';
                         return actions;
                     }
@@ -963,7 +951,7 @@
 
         $(document).on('click','#addServicesToAirport',function(){
             $("#addServicesToAirportModal").modal('show');
-            // $('[data-control="select2"]').select2({ dropdownParent: "#addServicesToAirportModal" });
+            $('#addServicesToAirportModal [data-control="select2"]').select2({ dropdownParent: "#addServicesToAirportForm" });
         });
 
         $('#addServicesBtn').click(function() {
@@ -1032,7 +1020,6 @@
 
         $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
             e.preventDefault();
-
             var deleteUrl = $(this).data('url');
             Swal.fire({
                 title: 'Are you sure?',

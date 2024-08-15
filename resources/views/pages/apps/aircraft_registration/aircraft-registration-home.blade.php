@@ -2,7 +2,17 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
+        .input-group {
+            position: relative;
+        }
 
+        #name-error {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
     </style>
     @section('title')
         Aircraft Registration
@@ -99,7 +109,7 @@
                                     <label class=" w-325px">Airline</label>
                                     <div class="input-group">
                                         <select type="text" class="input rounded w-200px" id="airline_id">
-                                            <option value="">Select</option>
+                                            <option selected="" disabled="">Airline</option>
                                             @foreach($airlines as $airline)
                                                 <option
                                                     value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>
@@ -113,7 +123,7 @@
                                     <label class=" w-325px">Engine</label>
                                     <div class="input-group">
                                         <select type="text" class="input rounded w-200px" id="engine_id">
-                                            <option value="">Select</option>
+                                            <option selected="" disabled="">Select Engine</option>
                                             @foreach($engines as $engine)
                                                 <option value="{{$engine->id}}">{{$engine->name}}</option>
                                             @endforeach
@@ -741,6 +751,41 @@
         </div>
     </div>
 
+    <!-- Modal for Engine Model -->
+    <div class="modal fade" id="engineModel" tabindex="-1" role="dialog" aria-labelledby="engineModelLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-ligh" id="engineModelLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px" alt="Icon">
+                        Add Engine
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <input type="hidden" id="engineId">
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-150px">Name</label>
+                            <div class="input-group ms-6">
+                                <input type="text" name="name" id="engine_name" class="input rounded">
+                                <span id="name-error" class="text-danger" style="display: none;">Please enter a name.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <div class="d-flex">
+                        <button class="btn btn-primary addEngine">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    {{--Aircraft Registration--}}
     <div class="tab-content">
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
@@ -896,11 +941,136 @@
 
 
         </div>
-        <div class="tab-pane fade " id="engine" role="tabpanel" aria-labelledby="flightsTab-tab">
 
+        {{-- Enging Tab--}}
+        <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
+            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal" data-bs-target="#engineModel">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Engine
+                </button>
+            </div>
 
+            <div class="row mt-2 mb-4">
+                <div class="col ms-0 searchCol">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Engine">
+                    </div>
+                </div>
+                <div class="col-sm-5 mt-1 m-t-1">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export Report
+                        </button>
+
+                        <div id="kt_datatable_export_menu"
+                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                             data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                    clipboard</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                    Excel</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                    CSV</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                    PDF</a>
+                            </div>
+                        </div>
+
+                        <div id="kt_datatable_export_buttons" class="d-none"></div>
+                        <div data-kt-docs-table-toolbar="base">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                    data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Filters
+                            </button>
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                 id="kt-toolbar-filter">
+                                <div class="px-7 py-5">
+                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                </div>
+                                <div class="separator border-gray-200"></div>
+                                <div class="px-7 py-5">
+                                    <section class="mb-10">
+                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                        <div class="d-flex flex-column flex-wrap fw-semibold">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                    name="filter_status" id="filter_status">
+                                                <option selected="" value="Y">Online</option>
+                                                <option value="N">Offline</option>&gt;
+                                            </select>
+                                        </div>
+                                    </section>
+
+                                    <div class="d-flex justify-content-end">
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
+                                        </button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="engineTable">
+                    <thead class="text-center">
+                    <tr>
+                        <th rowspan="2" class="px-5 align-middle">Id</th>
+                        <th rowspan="2" class="px-5 align-middle">Name</th>
+                        <th rowspan="2" class="px-5 align-middle">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($engines as $engine)
+                            <tr>
+                                <td class="text-nowrap">{{ $loop->iteration }}</td>
+                                <td class="text-nowrap">{{ $engine->name }}</td>
+                                <td class="text-nowrap">
+                                    <a href="#" class="btn btn-sm btn-primary" onclick="editEngine({{ $engine->id }})">Edit</a>
+                                    <a href="#" class="btn btn-sm btn-danger deleteBtn" data-id="{{ $engine->id }}">Delete</a>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="col-lg-12 col-md-12 col-12">
+                <nav aria-label="Page navigation">
+                    <ul class="pagination justify-content-center mb-2">
+                        {{ $engines->links('pagination::bootstrap-4') }}
+                    </ul>
+                </nav>
+            </div>
         </div>
+
     </div>
+
     @push('scripts')
 
         <script>
@@ -1106,7 +1276,7 @@
                             "render": function (data, type, row) {
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
-                                return '<button type="button" class="blueBtn rounded-start">Show Flight</button>' +
+                                return '<a href="/admin/aircraft_registration/show-flight/' + row.id + '" class="blueBtn rounded-start">Show Flight</a>' +
                                     '<button id="' + editBtnId + '" class="editBtn" onclick="editAircraftreg(' + row.id + ')">Edit</button>' +
                                     '<button type="button" class="greenBtn">View</button>' +
                                     '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Remove</button>';
@@ -1602,6 +1772,120 @@
                     }
                 });
             });
+
+            // Store Engine
+            $('.addEngine').on('click', function(event) {
+                event.preventDefault();
+                var id = $('#engineId').val();
+
+                var name = $('#engine_name').val();
+
+                // Validate the input
+                if (!name) {
+                    $('#name-error').show();
+                    $('#engine_name').addClass('is-invalid');
+                    return;
+                } else {
+                    $('#name-error').hide();
+                    $('#engine_name').removeClass('is-invalid');
+                }
+
+                const method = id ? 'PUT' : 'POST';
+
+                $.ajax({
+                    url: '/engine/' + (id ? 'update/' + id : 'add'),
+                    method: 'POST',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'), // CSRF token for Laravel
+                        name: name
+                    },
+                    success: function(response) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success',
+                            text: 'Engine added successfully.',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                        // $('#quickeditaircraft').modal('hide');
+                        $('#engineModel').modal('hide');
+                        window.location.reload();
+
+                    },
+                    error: function(xhr) {
+                        console.error('Failed to add engine model', xhr);
+                        alert('An error occurred while adding the engine model.');
+                    }
+                });
+            });
+
+            function editEngine(id) {
+                $.ajax({
+                    url: '/engine/edit/' + id,  // Fetch engine data using the engine ID
+                    type: 'GET',
+                    success: function(response) {
+                        var engine = response.engine;
+
+                        $('#engineId').val(engine.id);
+                        $('#engine_name').val(engine.name);
+
+                        // Show the modal
+                        $('#engineModel').modal('show');
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Failed to fetch engine data', xhr);
+                    }
+                });
+            }
+
+            $('.deleteBtn').on('click',function (event){
+                var id = $(this).data('id');
+
+                // Show a confirmation dialog
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You are about to delete this engine.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: '/engine/delete/' + id,
+                            type: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                // Show a success message
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: 'Engine deleted successfully.',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+
+                                window.location.reload();
+                            },
+                            error: function(xhr, status, error) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Failed to delete engine: ' + xhr.responseText
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+
+
+
+
         </script>
     @endpush
 </x-default-layout>
