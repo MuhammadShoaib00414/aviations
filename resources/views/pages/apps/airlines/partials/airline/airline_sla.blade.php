@@ -1,3 +1,9 @@
+ @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+       
+    @endpush
+
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
@@ -125,13 +131,12 @@
                             Airport
                         </div>
                         <div class="input-group">
-                            <select class="input rounded h-25px" name="airport_id">
-                            <option value="" selected disabled>Select Airports</option>
-                                @forelse($airport1 as $airport)
-                                    <option value="{{ $airport->id }}">{{ $airport->name }}</option>
-                                @empty
-                                    <option value="" disabled>No airports available</option>
-                                @endforelse
+                            
+
+                            <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airportIds" multiple="multiple" name="airportIds">
+                                @foreach ($airlineAirports as $airport)
+                                    <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -144,7 +149,7 @@
                             <select class="input rounded h-175px" id="service_id" name="service_id[]" multiple="multiple">
                             <option disabled selected>Select Service</option>
                             @forelse($unassignedServices ?? [] as $service)
-                                <option value="{{ $service->id }}">{{ $service->name }}</option>
+                                <option value="{{ $service->id }}">{{ $service->abbr }}</option>
                             @empty
                                 <option>No unassigned services available</option>
                             @endforelse
@@ -156,7 +161,7 @@
                             Effective Date
                         </div>
                         <div class="input-group">
-                            <input required="" type="date" name="effective_from"
+                            <input  type="date" name="effective_from"
                                 autocomplete="off" class="input rounded" >
                         </div>
                     </div>
@@ -166,7 +171,7 @@
                             Discontinue Date
                         </div>
                         <div class="input-group">
-                            <input required=""  type="date" name="effective_to"
+                            <input   type="date" name="effective_to"
                                 autocomplete="off" class="input rounded" >
                         </div>
                     </div>
@@ -591,6 +596,11 @@
 
 
 @push('scripts')
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+
+    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js"></script>
     <script>
     $(".kt_datepicker_8").flatpickr({
@@ -616,7 +626,7 @@
             data.forEach(function(service) {
                 var option = document.createElement('option');
                 option.value = service.id;
-                option.text = service.name;
+                option.text = service.abbr;
                 selectElement.add(option);
             });
         }
@@ -953,23 +963,26 @@
 
         $(document).on('click','#addServicesToAirport',function(){
             $("#addServicesToAirportModal").modal('show');
+            // $('[data-control="select2"]').select2({ dropdownParent: "#addServicesToAirportModal" });
         });
 
         $('#addServicesBtn').click(function() {
-            var airportId = $('select[name="airport_id"]').val();
+            var airportIds = $('#airportIds').val();
             var serviceIds = $('#service_id').val();
             var effectiveDate = $('input[type="date"][name="effective_from"]').val();
             var discontinuationDate = $('input[type="date"][name="effective_to"]').val();
+            
+
             var csrfToken = "{{ csrf_token() }}";
             var data = {
                 _token: csrfToken,
-                airport_id: airportId,
+                airport_ids: airportIds,
                 service_ids: serviceIds,
                 effective_from: effectiveDate,
                 effective_to: discontinuationDate,
                 airline_id: airlineId
             };
-            if (!airportId || !serviceIds || !effectiveDate || !discontinuationDate) {
+            if (!airportIds || !serviceIds) {
                 alert("Please fill in all required fields.");
                 return;
             }

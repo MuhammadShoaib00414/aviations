@@ -261,11 +261,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete');
 
         // Aircraft Registration
-        // Route::view('/aircraft_registration','pages.apps.aircraft_registration.aircraft-registration-home');
-        Route::get('/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index');
+        Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit');
         Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update');
+        //Fetch Aircraft-Types
+        Route::get('/aircraft/types/{airlineId}', [AircraftController::class, 'getTypesByAirline']);
+        Route::get('/airline/types/{airlineId}', [AircraftController::class, 'getAircraftTypes']);
+        // For BulkChange
+        Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change');
+        Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete');
 
         //Airline-Library
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');
@@ -325,7 +330,10 @@ Route::view('/custom-msg', 'pages.custom.custom_parse');
 Route::view('/crawler-history', 'pages.custom.crawler_history');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
+
 Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
+Route::get('/flight-comms-data-new', [FlightCommController::class, 'flightCommsDataNew'])->name('flight.comms.flightCommsDataNew');
+
 Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');
 
 // Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');

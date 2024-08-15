@@ -85,8 +85,8 @@ class AirlineController extends Controller
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
-                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">view</a>
-                    <a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
+                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
+                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
                 })
@@ -302,9 +302,15 @@ class AirlineController extends Controller
         $countries = Country::select('id', 'name')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        
         $airport1 = Airport::select('id', 'name', 'iata_code')
             ->where('handling_airport', 1)
             ->get();
+
+        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id',$id)->pluck('airport_id')->toArray();
+
+        $airlineAirports = Airport::select('id', 'name', 'iata_code','icao_code')->whereIn('id',$airlineAirportMappingIds)->get();
+
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -350,7 +356,8 @@ class AirlineController extends Controller
                 'airline_code' => $airline_code,
                 'countryid' => $countryid,
                 'countries' => $countries,
-                'contact_airline' => $contact_airline
+                'contact_airline' => $contact_airline,
+                'airlineAirports'   =>  $airlineAirports,
             ]
         );
     }

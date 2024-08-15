@@ -17,7 +17,7 @@
                 if ($key == 0) {
                     $flight_delays .= $delay->delay_type;
                 }
-                if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 4) {
+                if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 2) {
                     $delay_code_array[] = $delay->delay_code;
                     $flight_delays .= '/' . $delay->delay_code;
                 }
@@ -31,7 +31,7 @@
                 $flight_delays .= $delay->delay_type . $delay->delay_code; 
                 $delay_date_arrays = explode("/", $delay->delay_date);
                 foreach ($delay_date_arrays as $key => $delay_date) {
-                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                         $delay_code_array[] = $delay_date;
                         $flight_delays .= '/'.$delay_date;
                     }
@@ -113,14 +113,15 @@
             $obo_time .
             '</span></div>';
 
-        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items w-80px ms-2"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
+        $outbound_html .= '<div class="text-danger fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
 
         if(!empty($delayTime)){
-            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;"><span style="position:absolute;bottom:2px;margin-left: 7px;">'.$delayTime.'</span></div>';
+            $outbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:2px;margin-left: 7px;">'.$delayTime.'</span></div>';
         }
     } elseif (in_array($item['arrival_airport_id'], $h_airports)) {
         $inbound = 1;
         $delay = '';
+        $delay_title = "";
         $delay_color = '';
 
         $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--') ? formatTimestamps($item->sta) : '';
@@ -150,12 +151,14 @@
                 // $delay = $delay->format('%H:%I');
                 if ($ataC->greaterThan($staC)) {
                     $delay_color = 'text-danger';
-                    $delay = 'LIB - ' . $delay;
+                    $delay_title = "LIB";
+                    $delay = $delay;
                     $ibo_color = 'redBtn';
                     $leftLine = 'redLine';
                 } else {
                     if ($delay != '00:00') {
-                        $delay = 'EIB - ' . $delay;
+                        $delay_title = "EIB";
+                        $delay = $delay;
                         $delay_color = 'text-success';
                     } else {
                         $delay = '';
@@ -173,10 +176,12 @@
                 $delay = $staC->diff($etaC)->format('%H:%I');
                 if ($etaC->greaterThan($staC)) {
                     $delay_color = 'text-danger';
-                    $delay = 'LIB - ' . $delay;
+                    $delay = $delay;
+                    $delay_title = "LIB";
                 } else {
                     if ($delay != '00:00') {
-                        $delay = 'EIB - ' . $delay;
+                        $delay = $delay;
+                        $delay_title = "EIB";
                         $delay_color = 'text-success';
                     } else {
                         $delay = '';
@@ -198,13 +203,22 @@
             $ibo_time .
             '</span></div>';
 
+        // $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$delay_title.'</span></div>';
+
         if (!empty($delay)) {
-            $inbound_html .=
-                '<div class="delaycode ' .
-                $delay_color .
-                ' fw-semibold fs-7 ps-4" style="padding-left:0.75rem !important;width:80px;"><span style="position: absolute;bottom: 5px;">' .
-                $delay .
-                '</span></div>';
+            if($delay_color == 'text-danger'){
+                $inbound_html .= '<div class="text-danger fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
+            }
+            
+            $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:2px;margin-left: 7px;">'.$delay.'</span></div>';
+
+
+            // $inbound_html .=
+            //     '<div class="delaycode ' .
+            //     $delay_color .
+            //     ' fw-semibold fs-7 ps-4" style="padding-left:0.75rem !important;width:80px;"><span style="position: absolute;bottom: 5px;">' .
+            //     $delay .
+            //     '</span></div>';
         }
     }
 @endphp
@@ -233,16 +247,16 @@
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-60px inline-flex">{{ $item->flight_info }}</div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-80px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>
-                <div class="one fs-8 text-dark ps-1 inline-flex w-130px">{{ $aircraft_aircraft_gate }}</div>
+                <div class="one fs-8 text-dark ps-1 inline-flex">{{ $aircraft_aircraft_gate }}</div>
 
-                <div class="one fs-8 text-dark ms-2 inline-flex" id="msg-count-{{$item->id}}" style="height:24px;width:25px">
+                <div class="one fs-8 text-dark ms-2 inline-flex" id="msg-count-{{$item->id}}" style="height:20px;position:absolute;right: 9px;">
                     @if($item->unseen_chats_count > 0)
                     <div class="badge badge-success " style="font-size: 0.75rem;padding: 3px 6px;border-radius: 12px;">{{ $item->unseen_chats_count }}</div>
                     @endif
                 </div>
             </div>
 
-            <div class="m-0 d-flex" style="margin-top: -3px!important;">
+            <div class="m-0 d-flex" >
                 {!! $outbound_html !!}
 
                 {!! $inbound_html !!}

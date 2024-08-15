@@ -35,6 +35,115 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.flight-comms',compact('today'));
     }
 
+    public function flightCommsDataNew(Request $request)
+    {
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate = Carbon::parse($request->date);
+        $startDate = $currentDate->startOfDay();
+        $endDate = $currentDate->copy()->endOfDay();
+        $flight_id = \Request::get('flight_id');
+
+        $query = Flight::with([
+            'airline:id,picture',
+            'departureAirport',
+            'arrivalAirport',
+            'aircraft',
+            'aircraft.aircraftType:id,icao',
+            'flightDelays',
+            'messages'
+        ])
+        ->withCount('messages')
+        ->withCount([
+            'chats',
+            'chats as unseen_chats_count' => function ($query) {
+                $query->join('chat_recipients', 'chats.id', '=', 'chat_recipients.chat_id')
+                      ->where('chat_recipients.recipient_id', auth()->user()->id ?? 0)
+                      ->where('chat_recipients.is_seen', 0);
+            }
+        ])
+        ->whereNotNull(['airline_id', 'arrival_airport_id', 'departure_airport_id'])
+        ->where('status', '<>', 'Removed')
+        ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                      ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+        $query->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        });
+
+        $flights = $query->orderByRaw("
+            CASE
+                WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+                WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+            END ASC
+        ")->get();
+
+        //DEPARTURE FLIGHTS
+            $departure_flights = $flights->filter(function ($schedule) use ($h_airports) {
+                    return in_array($schedule->departure_airport_id, $h_airports);
+                });
+            
+            $departure_flights = $departure_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
+                if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                    return null;
+                }
+                return [
+                    'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                ];
+            })->filter()->values();
+        //DEPARTURE FLIGHTS
+
+        //ARRIVAL FLIGHTS
+            $arrival_flights = $flights->filter(function ($schedule) use ($h_airports) {
+                    return in_array($schedule->arrival_airport_id, $h_airports);
+                });
+            
+            $arrival_flights = $arrival_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
+                if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                    return null;
+                }
+                return [
+                    'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                ];
+            })->filter()->values();
+        //ARRIVAL FLIGHTS
+
+        //ALL FLIGHTS
+            $all_flights = $flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
+                if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                    return null;
+                }
+                return [
+                    'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                ];
+            })->filter()->values();
+        //ARRIVAL FLIGHTS
+
+        //CANCELLED FLIGHTS
+            $cancelled_flights = $flights->filter(function ($schedule)  {
+                    return ($schedule->status == "Cancelled");
+                });
+            
+            $cancelled_flights = $cancelled_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
+                if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
+                    return null;
+                }
+                return [
+                    'timeline_item' => view('pages.apps.flight-comms.timeline_item', compact('item', 'h_airports', 'flight_id'))->render()
+                ];
+            })->filter()->values();
+        //CANCELLED FLIGHTS
+
+        return response()->json([
+            'departure_flights' =>  $departure_flights,
+            'arrival_flights'   =>  $arrival_flights,
+            'all_flights'       =>  $all_flights,
+            'cancelled_flights' =>  $cancelled_flights,
+        ]);
+    }
+
     public function flightCommsData(Request $request)
     {
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
@@ -705,14 +814,13 @@ class FlightCommController extends Controller
         $h_airports = Airport::where('handling_airport',1)->pluck('id')->toArray();
 
 
-
+        $inbound_pairing_flight =   "";
+        $outbound_pairing_flight=   "";
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id',$flight_id)->first();
         if (!empty($sequence_flight)) {
             $airline_id             =   $sequence_flight->airline_id;
             $departure_airport_id   =   $sequence_flight->departure_airport_id;
             $arrival_airport_id     =   $sequence_flight->arrival_airport_id;
-            $inbound_pairing_flight =   "";
-            $outbound_pairing_flight=   "";
             
             if (in_array($departure_airport_id, $h_airports)) {
                 $endDateTime = Carbon::create($sequence_flight->scheduled_departure_time);

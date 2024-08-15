@@ -19,7 +19,7 @@
             color: #11769e !important;
             font-weight:700;
             position: absolute;
-            bottom: 63px;
+            bottom: 60px;
         }
         .flightCommsLowerTab {
             border-radius: 8px;
@@ -42,9 +42,9 @@
         .tab-content {
             overflow: hidden;
         }
-        .tab-pane {
+        /*.tab-pane {
             animation: slideIn 0.5s ease-in-out;
-        }
+        }*/
         @keyframes slideIn {
             from {
                 opacity: 0;
@@ -61,7 +61,7 @@
         }
         .darkBlueBtnHover {
             background-color: #032e66 !important;
-/*            border: 2px solid #032e66 !important;*/
+            /*            border: 2px solid #032e66 !important;*/
         }
         /*****************CHAT BODY *******************/
         .chat-body .answer.left {
@@ -534,7 +534,7 @@
                 display: block !important
             }
         }
-        .bntActive {
+        a.active .filterBtn {
             background-color: #3378b9 !important;
             color: white!important;
         }
@@ -699,13 +699,13 @@
         }*/
 
         /* Make card-header sticky */
-        /*.card-header {
+        .sticky {
             position: -webkit-sticky;
             position: sticky;
             top: 0;
             z-index: 10;
             background-color: white!important;
-        }*/
+        }
         .card.card-flush > .card-header {
             border-bottom: 0 !important;
             position: -webkit-sticky;
@@ -723,7 +723,7 @@
             width:340px!important;
         }
 
-        button#arrival_flights, #departure_flights,#all_flights,#cancelled_flights:hover {
+        a .filterBtn:hover {
             background-color: var(--bs-gray-300);
         }
         .leftSideSticky {
@@ -746,13 +746,38 @@
             color: rgb(12, 175, 85)!important;
         }*/
         .flatpickr-calendar {
-    width: 70px !important;
-    font-size: 0.9rem !important;
-}
+            width: 70px !important;
+            font-size: 0.9rem !important;
+        }
 
-.hasTime {
-    width: 190px !important;
-}
+        .hasTime {
+            width: 190px !important;
+        }
+        .tab-pane {
+            transition: none !important;
+        }
+        .header-container {
+            height: 20px; 
+            margin-top: 10px; 
+            font-size: 14px; 
+            margin-bottom: 10px; 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            width: 100%;
+        }
+        .total-flights-heading {
+            text-align:center;
+            padding-top:10px;
+            position: -webkit-sticky;
+            position: sticky !important;
+            bottom: 0;
+            z-index: 10;
+            background: white;
+            margin-bottom: 0px;
+            margin-top: 0px;
+        }
     </style>
 
     @endpush
@@ -761,6 +786,7 @@
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide" >
                 <div class="card card-flush leftSideSticky">
                     <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
+
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
@@ -782,13 +808,14 @@
                                 <div class="m-demo__preview m-demo__preview--btn ">
                                     <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton">Submit</button>
 
-                                    <button type="button" id="today_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
+                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn today_flights">Today</button>
 
                                     <button type="button" id="refresh" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
                                 </div>
                             </div>
                         </div>
-                        <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
+
+                        {{-- <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
                             <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark  filterBtn" style="margin-left: 0px!important;">All</button>
 
                             <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
@@ -801,40 +828,146 @@
                             <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
                                 Watch</button>
                             </a>
-                        </div>
+                        </div> --}}
+                        <div class="w-100 position-relative nav nav-tabs" style="border-bottom:none;">
+                            <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab" data-bs-toggle="tab">
+                                <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark" style="margin-left: 0px!important;">All</button>
+                            </a>
 
-                        <form class="w-100 position-relative" autocomplete="off">
-                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
-                                    class="path1"></span><span class="path2"></span></i>
+                            <a role="tab" id="arrival_flights" aria-selected="false" href="#ArrivalsFlightTab" data-bs-toggle="tab">
+                                <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">Arrivals</button>
+                            </a>
 
-                            <input type="text" class="py-2 w-100 px-13 rounded" id="search_flight" name="search" value="" placeholder="Filter">
-                        </form>
+                            <a role="tab" id="departure_flights" aria-selected="false" href="#DeparturesFlightTab" data-bs-toggle="tab" class="active">
+                                <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">Departures</button>
+                            </a>
 
-                        <div class="header-container fw-bold" style="height: 20px; margin-top: 10px; font-size: 14px; margin-bottom: 0px; position: relative; display: flex; align-items: center; justify-content: center;width: 100%;">
-                            {{-- <span style="position: absolute; left: 5px;">Flight Details</span> --}}
-                            <span class="text-danger" id="headerDate"></span>
-                            <span style="position: absolute; right: 0px;" class="timeNow" id="timeNow" style="color: #ff0400"></span>
+                            <a role="tab" id="cancelled_flights" aria-selected="false" href="#CancelledFlightTab" data-bs-toggle="tab">
+                                <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark">Cancelled</button>
+                            </a>
+
+                            <a href="{{route('flight-watch')}}" target="_blank">
+                                <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight Watch</button>
+                            </a>
                         </div>
 
                     </div>
-                    <div class="card-body p-1 " id="kt_chat_contacts_body">
-                        <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
-                            data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
-                            data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
-                            data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
-                            data-kt-scroll-offset="5px">
-                            <div class="card card-flush mx-1" id="checking">
 
+                    <div class="card-body p-2  mx-1">
+                        <div class="tab-content w-100">
 
-                                <div class="card-body p-0 pt-0">
-                                    <div class="timeline timeline-5">
-                                        <div class="timeline-items">
-                                            <table id="flights-container"></table>
-                                            <p align="center" style="padding-top:10px;position: -webkit-sticky;position: sticky !important;bottom: 0;z-index: 10;background: white;height: 31px;"><span id="total-flights"></span></p>
+                            <!-- All Flights Begin -->
+                                <div class="tab-pane bg-color-white allFlightTab" id="AllFlightTab">
+                                    <div class="sticky">
+                                        <form class="w-100 position-relative" autocomplete="off">
+                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
+                                        </form>
+
+                                        <div class="header-container fw-bold">
+                                            <span class="text-danger headerDate"></span>
+                                            <span class="px-2 timeNow" id="timeNow"></span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-container">
+                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
+                                            <div class="timeline-items">
+                                                <table id="allFlightTable"></table>
+                                                <p class="total-flights-heading" id="all-total-flights"></p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            <!-- All Flights End -->
+
+                            <!-- Arrival Flights Begin -->
+                                <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
+                                    <div class="sticky">
+                                        <form class="w-100 position-relative" autocomplete="off">
+                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
+                                        </form>
+
+                                        <div class="header-container fw-bold">
+                                            <span class="text-danger headerDate"></span>
+                                            <span class="px-2 timeNow" id="timeNow"></span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-container">
+                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
+                                            <div class="timeline-items">
+                                                <table id="allArrivalsFlightTable"></table>
+                                                <p class="total-flights-heading" id="arr-total-flights"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <!-- Arrival Flights End -->
+
+                            <!-- Departure Flights Begin -->
+                                <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
+                                    <div class="sticky">
+                                        <form class="w-100 position-relative" autocomplete="off">
+                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
+                                        </form>
+
+                                        <div class="header-container fw-bold">
+                                            <span class="text-danger headerDate"></span>
+                                            <span class="px-2 timeNow" id="timeNow"></span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-container">
+                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
+                                            <div class="timeline-items">
+                                                <table id="allDeparturesFlightTable"></table>
+                                                <p class="total-flights-heading" id="dep-total-flights"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
+                                        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"  data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                        data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                        data-kt-scroll-offset="5px">
+                                        <div class="card card-flush mx-1" id="checking">
+                                            <div class="card-body p-0 pt-0">
+                                                <div class="timeline timeline-5">
+                                                    <div class="timeline-items">
+                                                        <table id="flights-container"></table>
+                                                        <p align="center" style="padding-top:10px;position: -webkit-sticky;position: sticky !important;bottom: 0;z-index: 10;background: white;height: 31px;"><span id="total-flights"></span></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> --}}
+                                </div>
+                            <!-- Departure Flights End -->
+
+                            <!-- Cancelled Flights Begin -->
+                                <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
+                                    <div class="sticky">
+                                        <form class="w-100 position-relative" autocomplete="off">
+                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
+                                        </form>
+
+                                        <div class="header-container fw-bold">
+                                            <span class="text-danger headerDate"></span>
+                                            <span class="px-2 timeNow" id="timeNow"></span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-container">
+                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
+                                            <div class="timeline-items">
+                                                <table id="cancelledFlightTable"></table>
+                                                <p class="total-flights-heading" id="cancelled-total-flights"></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <!-- Cancelled Flights End -->
+
                         </div>
                     </div>
                 </div>
@@ -843,9 +976,9 @@
             <div class="flightcommdetailget rightSide">
                 @include('pages/apps/flight-comms/defualt_chat_body')
             </div>
-                <div id="defualt_chat_body" style="display: none;">
-                    {!! view('pages.apps.flight-comms.defualt_chat_body') !!}
-                </div>
+            <div id="defualt_chat_body" style="display: none;">
+                {!! view('pages.apps.flight-comms.defualt_chat_body') !!}
+            </div>
         </div>
     </div>
 
@@ -855,33 +988,24 @@
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
     <script>
-        function initializeTime(){
-            updateTime();
-            window.setInterval(updateTime, 1000);
-        }
+        // var depFlightsTable = $('#departure_all').DataTable();
+        var depFlightsTable;
+        var arrFlightsTable;
+        var allFlightsTable;
+        var cancelledFlightsTable;
+        
+        var depTotalRecords = 0;
+        var arrTotalRecords = 0;
+        var allTotalRecords = 0;
+        var cancelledTotalRecords = 0;
 
-        initializeTime();
-        /**
-         * Time UTC in Real Time
-         */
-        function updateTime(){
-            var timeNow = $('#timeNow'), now;
-            if (timeNow.length > 0){
-                //   time.innerText = new Date().toUTCString();
-                now = new Date().toUTCString();
-                now = now.split(' ')[4];
-                timeNow.text(now +" UTC");
-            }
-        }
-
-        var loadFlightsInterval;
-        var dataTable;
-        var totalRecords = 0;
         var loadChatsInterval;
-        var c = 0;
-        function initializeDataTable(data) {
-            totalRecords = data.length;
-            dataTable = $('#flights-container').DataTable({
+        var loadFlightsInterval;
+
+        //DEPARTURE
+        function initializeDeparureDataTable(data) {
+            depTotalRecords = data.length;
+            depFlightsTable = $('#allDeparturesFlightTable').DataTable({
                 processing: true,
                 data: data,
                 columns: [
@@ -895,173 +1019,220 @@
                     var api = this.api();
                     var info = api.page.info();
                     var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == totalRecords
+                    var displayMessage = filteredRecords == depTotalRecords
                         ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
-                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${totalRecords} total Flights)`;
-                    $('#total-flights').text(displayMessage);
+                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${depTotalRecords} total Flights)`;
+                    $('#dep-total-flights').text(displayMessage);
                 }
             });
 
-            $('#total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+            $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
 
-            $('#search_flight').on('keyup', function() {
-                dataTable.search($(this).val()).draw();
+            $('#searchDeparturesFlight').on('keyup', function() {
+                depFlightsTable.search($(this).val()).draw();
             });
         }
+        //DEPARTURE
+
+        //ARRIVAL
+        function initializeArrivalDataTable(data) {
+            arrTotalRecords = data.length;
+            arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
+                processing: true,
+                data: data,
+                columns: [
+                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                ],
+                paging: false,
+                info: false,
+                searching: true,
+                order: [],
+                drawCallback: function(settings) {
+                    var api = this.api();
+                    var info = api.page.info();
+                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                    var displayMessage = filteredRecords == arrTotalRecords
+                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
+                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${arrTotalRecords} total Flights)`;
+                    $('#arr-total-flights').text(displayMessage);
+                }
+            });
+
+            $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+
+            $('#searchArrivalsFlight').on('keyup', function() {
+                arrFlightsTable.search($(this).val()).draw();
+            });
+        }
+        //ARRIVAL
+
+        //ALL
+        function initializeAllDataTable(data) {
+            allTotalRecords = data.length;
+            allFlightsTable = $('#allFlightTable').DataTable({
+                processing: true,
+                data: data,
+                columns: [
+                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                ],
+                paging: false,
+                info: false,
+                searching: true,
+                order: [],
+                drawCallback: function(settings) {
+                    var api = this.api();
+                    var info = api.page.info();
+                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                    var displayMessage = filteredRecords == allTotalRecords
+                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
+                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${allTotalRecords} total Flights)`;
+                    $('#all-total-flights').text(displayMessage);
+                }
+            });
+
+            $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+
+            $('#searchAllFlight').on('keyup', function() {
+                allFlightsTable.search($(this).val()).draw();
+            });
+        }
+        //ALL
+
+        //CANCELLED
+        function initializeCencelledDataTable(data) {
+            cancelledTotalRecords = data.length;
+            cancelledFlightsTable = $('#cancelledFlightTable').DataTable({
+                processing: true,
+                data: data,
+                columns: [
+                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
+                ],
+                paging: false,
+                info: false,
+                searching: true,
+                order: [],
+                drawCallback: function(settings) {
+                    var api = this.api();
+                    var info = api.page.info();
+                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
+                    var displayMessage = filteredRecords == cancelledTotalRecords
+                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
+                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${cancelledTotalRecords} total Flights)`;
+                    $('#cancelled-total-flights').text(displayMessage);
+                }
+            });
+
+            $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
+
+            $('#searchCancelledFlight').on('keyup', function() {
+                cancelledFlightsTable.search($(this).val()).draw();
+            });
+        }
+        //CANCELLED
 
         function updateDataTable(data) {
-            totalRecords = data.length; // Update totalRecords here as well
-            dataTable.clear();
-            dataTable.rows.add(data);
-            dataTable.draw();
-        }
+            depTotalRecords = data.departure_flights.length;
+            depFlightsTable.clear();
+            depFlightsTable.rows.add(data.departure_flights);
+            var searchDeparturesFlight = $("#searchDeparturesFlight").val();
+            depFlightsTable.search(searchDeparturesFlight).draw();
 
-        function loadFlights(updateOnly = false) {
-            var date = $("#input_date").val();
-            var tab = $(".filterBtn.bntActive").attr("id") || "";
-            var flight_id  = getQueryParam('flight_id');
+            arrTotalRecords = data.arrival_flights.length;
+            arrFlightsTable.clear();
+            arrFlightsTable.rows.add(data.arrival_flights);
+            var searchArrivalsFlight = $("#searchArrivalsFlight").val();
+            arrFlightsTable.search(searchArrivalsFlight).draw();
 
+            allTotalRecords = data.all_flights.length;
+            allFlightsTable.clear();
+            allFlightsTable.rows.add(data.all_flights);
+            var searchAllFlight = $("#searchAllFlight").val();
+            allFlightsTable.search(searchAllFlight).draw();
 
-            let tabParam = getQueryParam('tab');
-            if (tabParam) {
-                tab = tabParam+"_flights";
-
-                var id = "";
-                if ($(".filterBtn").hasClass("bntActive")) {
-                    $(".filterBtn").removeClass("bntActive");
-                }
-                $("#" + tab).addClass("bntActive");
-            }
-
-            $.ajax({
-                url: "{{ route('flight.comms.flightCommsData') }}",
-                method: 'GET',
-                data: {
-                    date: date,
-                    tab: tab,
-                    flight_id: flight_id,
-                },
-                success: function(data) {
-                    if (updateOnly && dataTable) {
-                        updateDataTable(data.data);
-                    } else {
-                        initializeDataTable(data.data);
-                    }
-                    var searchVal = $("#search_flight").val();
-                        dataTable.search(searchVal).draw();
-                    // if (searchVal != "") {
-                    // }
-                }
-            });
+            cancelledTotalRecords = data.cancelled_flights.length;
+            cancelledFlightsTable.clear();
+            cancelledFlightsTable.rows.add(data.cancelled_flights);
+            var searchCancelledFlight = $("#searchCancelledFlight").val();
+            cancelledFlightsTable.search(searchCancelledFlight).draw();
         }
 
         $(document).ready(function() {
             anyChange();
-            
-
-            // loadFlightsInterval = setInterval(function() {
-            //     loadFlights(true);
-            // }, 11000);
-
-            // $(".filterBtn, #refresh, .dateSubmitButton").on('click', function() {
-            //     loadFlights(true);
-            // });
 
             $('#btn_prev_date').off('click').on('click', function() {
-                $('#search_flight').val("");
+                $('#searchAllFlight').val("");
+                $('#searchArrivalsFlight').val("");
+                $('#searchDeparturesFlight').val("");
+                $('#searchCancelledFlight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() - 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
                 $('.dateFilter').val(formattedDate);
-
                 removeFlightFromUrl()
-
-                if (loadFlightsInterval) {
-                    clearInterval(loadFlightsInterval);
-                    loadFlights(true);
-                }
-                loadFlightsInterval = setInterval(function() {
-                    loadFlights(true);
-                }, 10000);
-
                 anyChange();
             });
 
             $('#btn_next_date').off('click').on('click', function() {
-                $('#search_flight').val("");
+                $('#searchAllFlight').val("");
+                $('#searchArrivalsFlight').val("");
+                $('#searchDeparturesFlight').val("");
+                $('#searchCancelledFlight').val("");
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
                 var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
                 $('.dateFilter').val(formattedDate);
-
                 removeFlightFromUrl()
-
-                if (loadFlightsInterval) {
-                    clearInterval(loadFlightsInterval);
-                    loadFlights(true);
-                }
-                loadFlightsInterval = setInterval(function() {
-                    loadFlights(true);
-                }, 10000);
                 anyChange();
             });
 
             $(".dateSubmitButton").off('click').on("click",function(){
-                $('#search_flight').val("");
+                $('#searchAllFlight').val("");
+                $('#searchArrivalsFlight').val("");
+                $('#searchDeparturesFlight').val("");
+                $('#searchCancelledFlight').val("");
                 removeFlightFromUrl()
-                if (loadFlightsInterval) {
-                    clearInterval(loadFlightsInterval);
-                    loadFlights(true);
-                }
-                loadFlightsInterval = setInterval(function() {
-                    loadFlights(true);
-                }, 10000);
                 anyChange();
             });
 
-            $(document).off('click').on("click","#refresh",function(){
-                // var currentDate = new Date();
-                // var currentDate = moment().utc();
-                // $('.dateFilter').val(moment(currentDate).format("DD-MMM-YYYY"));
-                $('#search_flight').val("");
-                // $("#departure_flights").addClass("bntActive");
-                if (loadFlightsInterval) {
-                    clearInterval(loadFlightsInterval);
-                    loadFlights(true);
-                }
-                loadFlightsInterval = setInterval(function() {
-                    loadFlights(true);
-                }, 10000);
+            $("#refresh").off('click').on("click",function(){
+                $('#searchAllFlight').val("");
+                $('#searchArrivalsFlight').val("");
+                $('#searchDeparturesFlight').val("");
+                $('#searchCancelledFlight').val("");
                 anyChange();
             });
 
-            $(document).off('click', '.filterBtn').on("click", ".filterBtn", function() {
-                $('#search_flight').val("");
-                var id = "";
-                if ($(".filterBtn").hasClass("bntActive")) {
-                    id = $(".bntActive").attr('id');
-                    $(".filterBtn").removeClass("bntActive");
+            $(".today_flights").off('click').on("click",function(){
+                $('#searchAllFlight').val("");
+                $('#searchArrivalsFlight').val("");
+                $('#searchDeparturesFlight').val("");
+                $('#searchCancelledFlight').val("");
+                var date = $("#input_date").val();
+                var currentDate = moment().utc();
+                var todayDate = moment(currentDate).format("DD-MMM-YYYY");
+                if(todayDate != date){
+                    removeFlightFromUrl();
                 }
-                if ($(this).attr('id') == "today_flights") {
-                    var date = $("#input_date").val();
-                    var currentDate = moment().utc();
-                    var todayDate = moment(currentDate).format("DD-MMM-YYYY");
-                    if(todayDate != date){
-                        removeFlightFromUrl();
-                    }
-                    $('.dateFilter').val(todayDate);
-                    $("#" + id).addClass("bntActive");
-                    anyChange(null,'departure');
-                } else {
-                    $(this).addClass("bntActive");
-                    var selectedTab = $(this).attr('id').replace("_flights", "");
-                    anyChange(null,selectedTab);
-                }
-                
+                $('.dateFilter').val(todayDate);
+                anyChange();
             });
+
+            $(document).off('click').on("click",".nav-tabs a[role='tab']",function(){
+                let tab = getQueryParam('tab');
+                if(tab != null){
+                    var id = $(this).attr('id');
+                    let trimmedid = id.replace('_flights', '');
+                    let currentUrl = window.location.href;
+                    let url = new URL(currentUrl);
+                    url.searchParams.set('tab', trimmedid);
+                    window.history.replaceState(null, null, url);
+                }
+
+            });
+            
         });
 
-        function anyChange(flight_id = null,tab = null){
+        function anyChange(flight_id = null){
             let currentUrl = window.location.href;
             let url = new URL(currentUrl);
             var date = $("#input_date").val();
@@ -1071,28 +1242,18 @@
             var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
             let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
             if(formattedDateForNow != nowUTC){
-                $("#timeNow").hide();
+                $(".timeNow").hide();
             } else {
-                $("#timeNow").show();
+                $(".timeNow").show();
             }
 
-            $("#headerDate").text(formattedDate)
+            $(".headerDate").text(formattedDate)
             url.searchParams.set('date', date);
-            if(flight_id != null){
-                url.searchParams.set('flight_id', flight_id);
-            }
-            // else {
-            //     url.searchParams.delete('flight_id');
-            // }
-
-            if(tab != null){
-                url.searchParams.set('tab', tab);
-            }
+            
             window.history.replaceState(null, null, url);
 
             if (loadFlightsInterval) {
                 clearInterval(loadFlightsInterval);
-                
                 loadFlights(true);
             } else {
                 loadFlights();
@@ -1100,7 +1261,30 @@
             loadFlightsInterval = setInterval(function() {
                 loadFlights(true);
             }, 10000);
+        }
 
+        function loadFlights(updateOnly = false) {
+            var date = $("#input_date").val();
+            var flight_id  = getQueryParam('flight_id');
+
+            $.ajax({
+                url: "{{ route('flight.comms.flightCommsDataNew') }}",
+                method: 'GET',
+                data: {
+                    date: date,
+                    flight_id: flight_id,
+                },
+                success: function(data) {
+                    if (updateOnly && depFlightsTable) {
+                        updateDataTable(data);
+                    } else {
+                        initializeDeparureDataTable(data.departure_flights);
+                        initializeArrivalDataTable(data.arrival_flights);
+                        initializeAllDataTable(data.all_flights);
+                        initializeCencelledDataTable(data.cancelled_flights);
+                    }
+                }
+            });
         }
 
         function removeFlightFromUrl(){
@@ -1125,33 +1309,48 @@
             hit_me(flightID);
         }
 
+        let tab = getQueryParam('tab');
+        if(tab != null){
+            $('a[role="tab"].active').removeClass('active');
+            $('.card-body .tab-pane.active').removeClass('active');
+            $('a#'+tab+"_flights").addClass('active');
+            $('.tab-pane.'+tab+"FlightTab").addClass('active');
+            // url.searchParams.set('tab', tab);
+            // var id = $('a[role="tab"].active').attr('id');
+            // console.log(id);
+            // alert(id);
+        }
 
         $('.dateFilter').datetimepicker({
             format:'d-M-Y',
             timepicker:false,
         });
 
-
-
-        function formatDate(currentDate) {
-            var year = currentDate.getFullYear();
-            var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
-            var day = ('0' + currentDate.getDate()).slice(-2);
-            return formattedDate = year + '-' + month + '-' + day;
-        }
-
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        //Today UTC Time
+            function initializeTime(){
+                updateTime();
+                window.setInterval(updateTime, 1000);
             }
-        });
-
+            initializeTime();
+            function updateTime(){
+                var timeNow = $('.timeNow'), now;
+                if (timeNow.length > 0){
+                    //   time.innerText = new Date().toUTCString();
+                    now = new Date().toUTCString();
+                    now = now.split(' ')[4];
+                    timeNow.text(now +" UTC");
+                }
+            }
+        //Today UTC Time
 
         function hit_me(flight_id) {
             $(".timeline-item").removeClass("leftPanelItemActive");
             $("#" + flight_id).find('.timeline-item').addClass("leftPanelItemActive");
 
-            anyChange(flight_id);
+            let currentUrl = window.location.href;
+            let url = new URL(currentUrl);
+            url.searchParams.set('flight_id', flight_id);
+            window.history.replaceState(null, null, url);
 
             $.ajax({
                 type: 'POST',
@@ -1179,8 +1378,6 @@
                 },
             });
         }
-
-
     </script>
     @endpush
 </x-fullscreen-layout>
