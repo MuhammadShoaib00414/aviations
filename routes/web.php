@@ -170,7 +170,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
         })->name('admin.airline-settings.index');
-        
+
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
 
         Route::get('/sla_setting', function () {

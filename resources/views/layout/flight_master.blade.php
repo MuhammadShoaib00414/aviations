@@ -9,8 +9,8 @@
     <meta name="keywords" content=""/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <script>
-        var timeline_range = 16;
-        var $timelinePeriod = 16;
+        var timeline_range = 24;
+        var $timelinePeriod = 24;
         function getCookie(name) {
             var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
             if (match) { return match[2]; }

@@ -196,6 +196,9 @@ class MVTMessageParser
             } elseif (preg_match('/(?:SI\s+)?CTOT\s*(\d{4})Z(?:.*?TSAT\s*(\d{4})Z)?/', $line, $matches)) {
                 $data['CTOT'] = $matches[1] ?? null;
                 $data['TSAT'] = $matches[2] ?? null;
+            } elseif (preg_match('/^AD(\d{4,6})/', $line, $matches)) {
+                $data['actual_departure']           = substr($matches[1], -4);
+                $data['actual_departure_day']       = strlen($matches[1]) == 6 ? substr($matches[1], 0, 2) : '';
             }
 
         }
