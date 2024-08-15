@@ -228,7 +228,7 @@
                                     <div class="col-12 ps-14 mt-4">
                                         <div class="row w-100">
                                             <div class="col-5 pe-0">
-                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!}
+                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"> *</span>
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="d-flex mt-n3">

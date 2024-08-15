@@ -113,7 +113,7 @@ class StaffController extends Controller
                     'password' => 'required',
                     'report_id' => 'required',
                     'airports_id' => 'required',
-                    'city' => 'required',
+                    // 'city' => 'required',
                     'department_id' => 'required',
                     'designation_id' => 'required',
                     // 'document.*' => 'required',

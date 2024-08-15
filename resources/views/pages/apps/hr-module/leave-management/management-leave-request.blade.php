@@ -154,32 +154,32 @@
                                                 <td class="d-flex justify-content-center">
                                                     @if ($leave->status == 'Pending')
                                                         <div
-                                                            class="label-warning-ActStaff text-light text-center rounded w-75px">
+                                                            class="label-warning-ActStaff text-light text-center rounded w-75px"  data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                            data-leave-id="{{ $leave->id }}">
                                                             {{ $leave->status }}
                                                         </div>
                                                     @elseif($leave->status == 'review-required')
-                                                        <a data-bs-toggle="modal"
-                                                            data-bs-target="#pendingLeavesDetails"
+                                                        <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                            data-leave-id="{{ $leave->id }}"
                                                             class="bg-info text-light px-2 rounded text-nowrap"
                                                             style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                                             Review Required
                                                         </a>
                                                     @elseif($leave->status == 'Approved')
-                                                        <div
-                                                            class="greenBtn text-light text-center rounded w-75px">
+                                                        <div class="greenBtn text-light text-center rounded w-75px"  data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                        data-leave-id="{{ $leave->id }}">
                                                             {{ $leave->status }}
                                                         </div>
-
                                                     @elseif($leave->status == 'Reject')
-                                                    <div
-                                                        class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
-                                                        {{ $leave->status }}
-                                                    </div>
-                                                @endif
+                                                        <div
+                                                            class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"  data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                                            data-leave-id="{{ $leave->id }}">
+                                                            {{ $leave->status }}
+                                                        </div>
+                                                    @endif
                                                 </td>
 
-                                                <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                                        data-bs-target="#pendingLeavesDetails">{{ $leave->leaveType?->title }}</a>
+                                                <td nowrap="nowrap"> <a >{{ $leave->leaveType?->title }}</a>
                                                 </td>
 
                                                 <td nowrap="nowrap">
@@ -222,7 +222,7 @@
                                                 </td>
                                                 <td class="Action">
                                                     {{-- {{ $leave}} --}}
-                                                 {{-- @if ( $leave->level != 1 && $leave->leave_approved_by != \Auth::user()->id) --}}
+                                                    {{-- @if ($leave->level != 1 && $leave->leave_approved_by != \Auth::user()->id) --}}
                                                     @if ($leave->created_by != \Auth::user()->id)
                                                         <div class="btn-group btn-group-sx" role="group"
                                                             aria-label="Basic example">
@@ -233,7 +233,7 @@
                                                                 data-id="{{ $leave->leave_id }}">Manage</button>
 
                                                         </div>
-                                                    {{-- @endif --}}
+                                                        {{-- @endif --}}
                                                     @endif
                                                     <span>
                                                         {{-- @if ($leave->status != 'Approved')
@@ -352,7 +352,7 @@
                                 </div>
                             </div>
                         </div>
-                    
+
                         <div class="modal-footer pt-2">
                             <button type="button" class="submitButton submitButton-green"
                                 id="approve-btn">Approve</button>
@@ -430,6 +430,45 @@
             </div>
         </div> --}}
 
+        <!-- HTML code -->
+        <div class="modal fade" id="pendingLeavesDetails" tabindex="-1" role="dialog"
+            aria-labelledby="toddlersLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white py-1 px-2">
+                        <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
+                            <!-- Modal title will be set dynamically -->
+                        </h5>
+                        <button type="button" class="w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="data-table table-responsive">
+                            <table
+                                class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                                <thead class="text-center">
+                                    <tr>
+                                        <th class="align-middle px-5">No</th>
+                                        <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
+                                        {{-- <th class="align-middle px-5">Station</th>
+                            <th class="align-middle px-5">Position</th> --}}
+                                        <th class="align-middle px-5">Message</th>
+                                        <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
+                                        <th class="align-middle px-5 text-nowrap">Status Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="leaveDetailsTableBody">
+                                    <!-- Leave details will be inserted here dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="tab-pane fade" id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
                 <table class="table table-bordered table-hover border-dark mt-0 align-middle">
@@ -467,8 +506,7 @@
                                         <div class="greenBtn text-light text-center rounded w-75px">
                                             {{ $leave->status }}</div>
                                     </td>
-                                    <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                            data-bs-target="#pendingLeavesDetails">{{ $leave->leaveType?->title }}</a>
+                                    <td nowrap="nowrap"> <a >{{ $leave->leaveType?->title }}</a>
                                     </td>
 
                                     <td nowrap="nowrap">
@@ -493,13 +531,17 @@
                                         @endphp
                                     </td>
                                     <td>
-                                        <a href="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
-                                            download="{{ $leave?->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
-                                                    alt="">
-                                            </i>
-                                        </a>
+                                        @if ($leave?->leave_attachment)
+                                            <a href="uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                                download="{{ $leave->leave_attachment }}">
+                                                <i class="fa fa-download">
+                                                    <img src="uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                                        alt="Download Attachment">
+                                                </i>
+                                            </a>
+                                        @else
+                                            <span>N/A</span>
+                                        @endif
                                     </td>
 
                                     <td nowrap="nowrap">
@@ -627,11 +669,11 @@
                                     <td>{{ $i++ }}</td>
                                     {{-- <td></td> --}}
                                     <td class="d-flex justify-content-center">
-                                        <div class="label-warning-ActStaff text-light rounded w-75px">
+                                        <div class="label-warning-ActStaff text-light rounded w-75px" >
                                             {{ $leave->status }}</div>
                                     </td>
-                                    <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                            data-bs-target="#pendingLeavesDetails">{{ $leave->leaveType?->title }}</a>
+                                    <td nowrap="nowrap"> <a  data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                        data-leave-id="{{ $leave->id }}">{{ $leave->leaveType?->title }}</a>
                                     </td>
 
                                     <td nowrap="nowrap">
@@ -1025,12 +1067,13 @@
                             @endphp
                             @foreach ($allLeaveDeclined as $leave)
                                 @if ($leave->level == 3 && $leave->status === 'Reject' && $leave->leave_override == \Auth::user()->id)
-                                {{$leave->Reject}}
+                                    {{ $leave->Reject }}
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         {{-- <td></td> --}}
                                         <td class="d-flex justify-content-center">
-                                            <div class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
+                                            <div
+                                                class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
                                                 {{ $leave->status }}</div>
                                         </td>
                                         {{-- <td class="d-flex justify-content-center">
@@ -1487,6 +1530,7 @@
                                             </div>
                                         @elseif($leave->status == 'review-required')
                                             <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                        data-leave-id="{{ $leave->id }}"
                                                 class="text-light rounded bg-info text-light rounded px-2 fs-8"
                                                 style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                                 Review Required
@@ -1684,5 +1728,45 @@
             };
             return new Date(dateString).toLocaleDateString(undefined, options);
         }
+    });
+    $(document).ready(function() {
+        $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
+            var button = $(event.relatedTarget); // Button that triggered the modal
+            var leaveId = button.data('leave-id'); // Extract info from data-* attributes
+            var modal = $(this);
+
+            $.ajax({
+                url: '/hr/leave-management/details/' + leaveId,
+                method: 'GET',
+                success: function(response) {
+                    if (response.leaveDetails) {
+                        var tbody = $('#leaveDetailsTableBody');
+                        tbody.empty(); // Clear existing rows
+
+                        response.leaveDetails.forEach(function(detail, index) {
+                            var row = '<tr>' +
+                                '<td>' + (index + 1) + '</td>' +
+                                '<td>' + detail.pending_with + '</td>' +
+                                // '<td>' + (detail.station ? detail.station : '-') + '</td>' +
+                                // '<td nowrap="nowrap">' + (detail.position ? detail.position : '-') + '</td>' +
+                                '<td>' + detail.message + '</td>' +
+                                '<td>' + detail.reviewed_at + '</td>' +
+                                '<td>' + detail.notes + '</td>' +
+                                '</tr>';
+                            tbody.append(row);
+                        });
+
+                        modal.find('.modal-title').text(response.user_name + ' | ' +
+                            response.leave_type + ' | Period: ' + response.start_date +
+                            ' - ' + response.end_date);
+                    } else {
+                        alert('Failed to load leave details.');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    alert('Failed to load leave details.');
+                }
+            });
+        });
     });
 </script>

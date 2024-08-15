@@ -65,14 +65,17 @@
                             <td>{{ \Auth::user()->dateFormat($leave->start_date) }}</td>
                             <td>{{ \Auth::user()->dateFormat($leave->end_date) }}</td>
                             <td>
-                                <a href="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
-                                    download="{{ $leave?->leave_attachment }}">
-                                    <i class="fa fa-download">
-                                        <img src="uploads/leave-attachment/{{ $leave?->leave_attachment }}"
-                                            alt="">
-                                    </i>
-                                </a>
+                                @if($leave?->leave_attachment)
+                                    <a href="uploads/leave-attachment/{{ $leave->leave_attachment }}" download="{{ $leave->leave_attachment }}">
+                                        <i class="fa fa-download">
+                                            <img src="uploads/leave-attachment/{{ $leave->leave_attachment }}" alt="Download Attachment">
+                                        </i>
+                                    </a>
+                                @else
+                                    <span>N/A</span>
+                                @endif
                             </td>
+
                             <td class="text-nowrap">{{ $leave->leave_reason }}</td>
                             {{-- <td>
                                         @php
@@ -96,6 +99,7 @@
 
                                     </div>
                                 @endif --}}
+                                @if($leave->status != 'Cancelled')
                                 <span class="d-flex px-4">
                                     @if ($leave->status != 'Approved')
                                         @can('Edit Leave')
@@ -117,6 +121,7 @@
                                         @endif
                                     @endcan
                                 </span>
+                                @endif
                             </td>
 
                         </tr>

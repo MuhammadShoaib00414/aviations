@@ -428,7 +428,7 @@ class LeaveController extends Controller
                     return redirect()->back()->with('error', $messages->first());
                 }
                 $leave_type = LeaveType::find($request->leave_type_id);
-                $employee = Employee::where('employee_id', '=', \Auth::user()->id)->first();
+                $employee = HRMEmployee::where('user_id', '=', \Auth::user()->id)->first();
 
                 $startDate = new \DateTime($request->start_date);
                 $endDate = new \DateTime($request->end_date);
@@ -438,6 +438,7 @@ class LeaveController extends Controller
 
                 if (\Auth::user()->type == 'employee') {
                     // Leave day
+                    // dd($employee);
                     $leaves_used   = LocalLeave::whereNotIn('id', [$leave->id])->where('employee_id', '=', $employee->id)->where('leave_type_id', $leave_type->id)->where('status', 'Approved')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
 
                     $leaves_pending  = LocalLeave::whereNotIn('id', [$leave->id])->where('employee_id', '=', $employee->id)->where('leave_type_id', $leave_type->id)->where('status', 'Pending')->whereBetween('created_at', [$date['start_date'], $date['end_date']])->sum('total_leave_days');
@@ -609,11 +610,11 @@ class LeaveController extends Controller
             ->where('leave_override', \Auth::user()->id)
             ->first();
 
-            $reviewRequired = new ReviewRequired();
-            $reviewRequired->user_id = Auth::user()->id;
-            $reviewRequired->leave_id = $request->leave_id;
-            $reviewRequired->status_notes = $request->status;
-            $reviewRequired->save();
+        $reviewRequired = new ReviewRequired();
+        $reviewRequired->user_id = Auth::user()->id;
+        $reviewRequired->leave_id = $request->leave_id;
+        $reviewRequired->status_notes = $request->status;
+        $reviewRequired->save();
         // dd($currentApproval, $final_approver, $leave_override);
         // Check the existence of each approver and set the level accordingly
         if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
@@ -880,20 +881,20 @@ class LeaveController extends Controller
 
 
         $allLeaveOverrideQuery = LocalLeave::query()
-        ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-        ->select('hrm_leaves.*', 'leave_approvals.level') // Selecting all columns from hrm_leaves and level from leave_approvals
-        ->where('hrm_leaves.status', 'Approved')
-        ->where('leave_approvals.level', 3)
-        ->where(function($query) {
-            $userId = Auth::user()->id;
-            $query->where('leave_approvals.leave_approved_by', $userId)
-                ->orWhere('leave_approvals.final_approver', $userId)
-                ->orWhere('leave_approvals.leave_override', $userId);
-        })
-        ->distinct() // Ensuring distinct leave records
-        ->withTrashed();
+            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+            ->select('hrm_leaves.*', 'leave_approvals.level') // Selecting all columns from hrm_leaves and level from leave_approvals
+            ->where('hrm_leaves.status', 'Approved')
+            ->where('leave_approvals.level', 3)
+            ->where(function ($query) {
+                $userId = Auth::user()->id;
+                $query->where('leave_approvals.leave_approved_by', $userId)
+                    ->orWhere('leave_approvals.final_approver', $userId)
+                    ->orWhere('leave_approvals.leave_override', $userId);
+            })
+            ->distinct() // Ensuring distinct leave records
+            ->withTrashed();
 
-    $allLeaveOverride = $allLeaveOverrideQuery->get();
+        $allLeaveOverride = $allLeaveOverrideQuery->get();
 
         // dd($allLeaveOverride);
         $allLeaveDeclinedQuery = LocalLeave::query()
