@@ -12,6 +12,33 @@
     <?php $__env->startSection('title'); ?>
     Uld-Report
     <?php $__env->stopSection(); ?>
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -20,65 +47,64 @@
             </ul>
         </div>
     </div>
-    <div class="row mt-4 h-lg-45px">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
-            <label class="w-75px">Airline</label>
-            <select class="input rounded h-25px" >
+    <div class="row mt-4">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+            <label class="w-70px">Airline</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airline</option>
                 <option value="airline1">Airline 1</option>
                 <option value="airline2">Airline 2</option>
                 <option value="airline3">Airline 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Airport</label>
-            <select class="input rounded h-25px" >
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-70px">Airport</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airport</option>
                 <option value="airline1">Airport 1</option>
                 <option value="airline2">Airport 2</option>
                 <option value="airline3">Airport 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Type</label>
-            <select class="input rounded h-25px" >
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-70px">Type</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Type</option>
                 <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio"  >
-            <label  class="w-55px mt-4 fs-5">Sector</label>
-            <select class="input rounded h-25px" >
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">Sector</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Sector</option>
                 <option value="airline1">Sector 1</option>
                 <option value="airline2">Sector 2</option>
                 <option value="airline3">Sector 3</option>
             </select>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio"  >
-            <label  class="w-175px mt-4 fs-5">Flight Number</label>
-            <select class="input rounded h-25px" >
-                <option value="" disabled="" selected="">Select Flight Number</option>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
+            <select class="input w-115px rounded h-25px ms-n3">
+                <option value="" disabled="" selected="">Select Flight </option>
                 <option value="airline1">Flight Number 1</option>
                 <option value="airline2">Flight Number 2</option>
                 <option value="airline3">Flight Number 3</option>
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label  class="w-100px">Uld Type</label>
-            <input type="text" class="input rounded h-25px">
+
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-70px">Uld Type</label>
+            <input class="input w-115px rounded h-25px" />
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label  class="w-100px">Datetime</label>
-            <input type="datetime" class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-70px">Datetime</label>
+            <input class="input w-115px rounded h-25px" />
         </div>
-        <div class="col-lg-7 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton">
                 Submit
             </button>

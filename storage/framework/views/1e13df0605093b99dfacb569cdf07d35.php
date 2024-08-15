@@ -12,6 +12,33 @@
         Pax Detailed Report
     <?php $__env->stopSection(); ?>
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+    <style>
+                label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -21,113 +48,112 @@
         </div>
     </div>
     <div class="row mt-4">
-        <div class="col mt-4 d-flex px-1">
-            <label class="w-85px">Airline</label>
-            <select class=" w-125px input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+            <label class="w-60px">Airline</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airline</option>
                 <option value="airline1">Airline 1</option>
                 <option value="airline2">Airline 2</option>
                 <option value="airline3">Airline 3</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-85px">Airport</label>
-            <select class="w-125px input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Airport</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airport</option>
                 <option value="airline1">Airport 1</option>
                 <option value="airline2">Airport 2</option>
                 <option value="airline3">Airport 3</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-85px">Type</label>
-            <select class="w-125px input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Type</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Type</option>
                 <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
         </div>
-
-        <div class="col mt-4  d-flex px-1">
-            <input class="form-check-input w-15px h-15px mt-1" type="radio">
-            <label class="w-90px mt-4 fs-5">Sector</label>
-            <select class="w-125px input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">Sector</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Sector</option>
                 <option value="airline1">Sector 1</option>
                 <option value="airline2">Sector 2</option>
                 <option value="airline3">Sector 3</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <input class="form-check-input w-15px h-15px mt-1" type="radio">
-            <label class="w-90px mt-4 fs-5">FLT Number</label>
-            <select class="w-125px input rounded h-25px">
-                <option value="" disabled="" selected="">Select</option>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
+            <select class="input w-115px rounded h-25px ms-n3">
+                <option value="" disabled="" selected="">Select Flight </option>
                 <option value="airline1">Flight Number 1</option>
                 <option value="airline2">Flight Number 2</option>
                 <option value="airline3">Flight Number 3</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-85px">Transfer</label>
-            <select class="w-125px input rounded h-25px">
-                <option value="" disabled="" selected="">Select Transfer</option>
-                <option value="airline1">Transfer 1</option>
-                <option value="airline2">Transfer 2</option>
-                <option value="airline3">Transfer 3</option>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Transfer</label>
+
+            <select class="input w-115px rounded h-25px">
+                <option value="" disabled="" selected="">None</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-85px">SSR</label>
-            <select class="w-125px input rounded h-25px">
-                <option value="" disabled="" selected="">Select SSR</option>
-                <option value="airline1">SSR 1</option>
-                <option value="airline2">SSR 2</option>
-                <option value="airline3">SSR 3</option>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">SSR</label>
+
+            <select class="input w-115px rounded h-25px">
+                <option value="" disabled="" selected="">None</option>
+                <option>SSR</option>
+                <option>SSR</option>
+                <option>SSR</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <input class="form-check-input w-15px h-15px mt-1" type="radio">
-            <label class="w-65px mt-4 fs-5">From</label>
-            <input class="input rounded h-25px w-125px" type="date">
-
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">From</label>
+            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-85px">To</label>
-            <input class="input rounded h-25px w-125px" type="date">
-
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+            <label class="w-60px">To </label>
+            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <input class="form-check-input w-15px h-15px mt-1" type="radio">
-            <label class="w-90px mt-4 fs-5">Month</label>
-            <input class="input rounded h-25px w-125px" type="date">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Month</label>
 
-        </div>
-        <div class="col mt-4 d-flex px-1">
-            <label class="w-85px">Year</label>
-            <select class="input rounded w-125px h-25px">
-                <option value="" disabled="" selected="">Select Year</option>
-                <option value="Year1">Year 1</option>
-                <option value="Year2">Year 2</option>
-                <option value="Year3">Year 3</option>
+            <select class="input w-115px rounded h-25px">
+                <option value="" disabled="" selected="">None</option>
+                <option>Jan</option>
+                <option>Feb</option>
+                <option>Mar</option>
             </select>
         </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-90px">First Name</label>
-            <input class="input rounded w-125px h-25px" type="text">
-        </div>
-        <div class="col mt-4  d-flex px-1">
-            <label class="w-90px">Last Name</label>
-            <input class="input rounded w-125px h-25px" type="text">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-35px">Year</label>
 
+            <select class="input w-115px rounded h-25px">
+                <option value="" disabled="" selected="">None</option>
+                <option>2023</option>
+                <option>2022</option>
+                <option>2021</option>
+            </select>
         </div>
-        <div class="col-5 mt-1 d-flex px-1 justify-content-end">
-            <button type="submit" class="submitButton">
-                Submit
-            </button>
+        <div class="col-lg-4 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-125px">First Name</label>
+            <input class="input rounded h-25px" type="text">
+        </div>
+        <div class="col-lg-4 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-125px">Last Name</label>
+            <input class="input rounded h-25px" type="text">
         </div>
     </div>
+
     <div class="row">
         <h4>Add Details</h4>
         <hr class="m-0">

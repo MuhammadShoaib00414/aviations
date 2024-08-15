@@ -62,15 +62,15 @@
                 <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('user.add-user-modal', [])->html();
-} elseif ($_instance->childHasBeenRendered('yVXDrQx')) {
-    $componentId = $_instance->getRenderedChildComponentId('yVXDrQx');
-    $componentTag = $_instance->getRenderedChildComponentTagName('yVXDrQx');
+} elseif ($_instance->childHasBeenRendered('zammn8E')) {
+    $componentId = $_instance->getRenderedChildComponentId('zammn8E');
+    $componentTag = $_instance->getRenderedChildComponentTagName('zammn8E');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('yVXDrQx');
+    $_instance->preserveRenderedChild('zammn8E');
 } else {
     $response = \Livewire\Livewire::mount('user.add-user-modal', []);
     $html = $response->html();
-    $_instance->logRenderedChild('yVXDrQx', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('zammn8E', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?></livewire:user.add-user-modal>
@@ -95,15 +95,15 @@ echo $html;
     <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('permission.permission-modal', [])->html();
-} elseif ($_instance->childHasBeenRendered('unCcFwh')) {
-    $componentId = $_instance->getRenderedChildComponentId('unCcFwh');
-    $componentTag = $_instance->getRenderedChildComponentTagName('unCcFwh');
+} elseif ($_instance->childHasBeenRendered('50FtGbw')) {
+    $componentId = $_instance->getRenderedChildComponentId('50FtGbw');
+    $componentTag = $_instance->getRenderedChildComponentTagName('50FtGbw');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('unCcFwh');
+    $_instance->preserveRenderedChild('50FtGbw');
 } else {
     $response = \Livewire\Livewire::mount('permission.permission-modal', []);
     $html = $response->html();
-    $_instance->logRenderedChild('unCcFwh', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('50FtGbw', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?></livewire:permission.permission-modal>
