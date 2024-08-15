@@ -472,26 +472,6 @@
                                         </div>
                                     </div>
 
-
-
-
-
-                                    <div class=" col-12 ps-14 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
-                                            </div>
-                                            <div class="col-5 px-0">
-                                                <div class="form-icon-user">
-                                                    {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-
                                     {{-- <div class=" col-md-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -527,7 +507,21 @@
                                             </div>
                                         </div>
                                     </div> --}}
-                                    <div class="col-md-12 ps-14 mt-4">
+                                    <div class=" col-12 ps-14 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
+                                                <span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-5 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- <div class="col-md-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
                                                 {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
@@ -536,6 +530,22 @@
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user designation_div">
                                                     {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> --}}
+
+                                    <div class="col-md-12 ps-14 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-5 px-0">
+                                                <div class="form-icon-user">
+                                                    <select name="designation_id" id="designation_id"
+                                                        class="input h-25px rounded">
+                                                        <option value=""> {{ __('Select Position') }} </option>
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>
@@ -971,55 +981,90 @@
     // $(document).on('change', 'select[name=city]', function() {
     //     var city = $(this).val();
     // });
+    function getpositions(did) {
+        $.ajax({
+            url: '{{ route('hr.getPositions') }}',
+            type: 'GET',
+            data: {
+                "department_id": did,
+                "_token": "{{ csrf_token() }}",
+            },
+            success: function(data) {
+                $('#designation_id').empty().append(
+                    '<option value="">{{ __('Select Position') }}</option>');
+
+                if (data.length > 0) {
+                    $.each(data, function(key, value) {
+                        $('#designation_id').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
+                } else {
+                    // Clear the "Reports To" and "Alternate Reports To" if no positions are available
+                    $('#report_id').empty().append('<option value="">{{ __('N/A') }}</option>');
+                    $('#alternate_report_to').empty().append(
+                        '<option value="">{{ __('N/A') }}</option>');
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('Error fetching positions:', error);
+            }
+        });
+    }
+
+    function getReportsto(did) {
+        if (did) {
+            $.ajax({
+                url: '{{ route('hr.getreportouser') }}',
+                type: 'GET',
+                data: {
+                    "designation_id": did,
+                    "_token": "{{ csrf_token() }}",
+                },
+                success: function(data) {
+                    $('#report_id').empty();
+                    $('#alternate_report_to').empty();
+                    if (data.name_position) {
+                        $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' +
+                            data.name_position + '</option>');
+                    } else {
+                        $('#report_id').append('<option value="" selected>{{ __('N/A') }}</option>');
+                    }
+                    if (data.alternate_name_position) {
+                        $('#alternate_report_to').append('<option value="' + data
+                            .alternateReportToPositionId + '" selected>' + data
+                            .alternate_name_position + '</option>');
+                    } else {
+                        $('#alternate_report_to').append(
+                            '<option value="" selected>{{ __('N/A') }}</option>');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching report to users:', error);
+                }
+            });
+        } else {
+            // Clear "Reports To" and "Alternate Reports To" if no valid position is selected
+            $('#report_id').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
+            $('#alternate_report_to').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
+        }
+    }
+
     $(document).ready(function() {
-        var d_id = $('.designation_id').val();
-        getReportsto(d_id);
+        var department_id = $('.department_id').val();
+        if (department_id) {
+            getpositions(department_id);
+        }
     });
+
+    $(document).on('change', 'select[name=department_id]', function() {
+        var department_id = $(this).val();
+        getpositions(department_id);
+    });
+
     $(document).on('change', 'select[name=designation_id]', function() {
         var designation_id = $(this).val();
         getReportsto(designation_id);
     });
-
-    function getReportsto(did) {
-        $.ajax({
-            url: '{{ route('hr.getreportouser') }}',
-            type: 'GET',
-            data: {
-                "designation_id": did,
-                "_token": "{{ csrf_token() }}",
-            },
-            success: function(data) {
-                $('#report_id').empty();
-                // $('#report_id').append(
-                //     '<option value="" disabled selected>{{ __('Select Report To') }}</option>'
-                // );
-                $('#alternate_report_to').empty();
-                // $('#alternate_report_to').append(
-                //     '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
-                // );
-
-
-
-                if (data.name_position) {
-                    $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' +
-                        data
-                        .name_position + '</option>');
-                } else {
-                    $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
-                }
-                if (data.alternate_name_position) {
-                    $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId +
-                        '" selected>' + data
-                        .alternate_name_position + '</option>');
-                } else {
-                    $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
-                }
-            },
-            error: function(xhr, status, error) {
-                console.error('Error fetching report to users:', error);
-            }
-        });
-    }
 </script>
 
 <script>

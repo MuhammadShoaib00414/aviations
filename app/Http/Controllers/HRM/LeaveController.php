@@ -121,14 +121,15 @@ class LeaveController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         if (\Auth::user()->can('Create Leave')) {
             $validator = \Validator::make(
                 $request->all(),
                 [
                     'employee_id' => 'required',
                     'leave_type_id' => 'required',
-                    'start_date' => 'required',
-                    'end_date' => 'required',
+                    'start_dates' => 'required',
+                    'end_dates' => 'required',
                     // 'leave_reason' => 'required',
                     // 'remark' => 'required',
                 ]
@@ -140,8 +141,8 @@ class LeaveController extends Controller
             // $employee = Employee::where('created_by', '=', \Auth::user()->id)->first();
             $leave_type = LeaveType::find($request->leave_type_id);
 
-            $startDate = new \DateTime($request->start_date);
-            $endDate = new \DateTime($request->end_date);
+            $startDate = new \DateTime($request->start_dates);
+            $endDate = new \DateTime($request->end_dates);
             $endDate->add(new \DateInterval('P1D'));
             // $total_leave_days = !empty($startDate->diff($endDate)) ? $startDate->diff($endDate)->days : 0;
             $date = Utility::AnnualLeaveCycle();
@@ -182,8 +183,8 @@ class LeaveController extends Controller
                 }
                 $leave->leave_type_id    = $request->leave_type_id;
                 $leave->applied_on       = date('Y-m-d');
-                $leave->start_date       = $request->start_date;
-                $leave->end_date         = $request->end_date;
+                $leave->start_date       = $request->start_dates;
+                $leave->end_date         = $request->end_dates;
                 $leave->total_leave_days = $total_leave_days;
                 $leave->leave_reason     = $request->leave_reason;
                 // $leave->remark           = $request->remark;
@@ -310,9 +311,10 @@ class LeaveController extends Controller
     // app/Http/Controllers/LeaveController.php
     public function getLeaveDetails($leaveId)
     {
+        // Retrieve all reviews related to the specified leave ID
         $leave = ReviewRequired::with('user', 'leave')->where('leave_id', $leaveId)->get();
 
-        // Assuming `LocalLeave` model has `type`, `start_date`, and `end_date` attributes
+        // Map through each review to format the leave details
         $leaveDetails = $leave->map(function ($review) {
             return [
                 'no' => $review->id,
@@ -324,11 +326,13 @@ class LeaveController extends Controller
             ];
         });
 
+        // Get the leave information and leave type
         $leaveInfo = LocalLeave::find($leaveId);
         $leaveType = LeaveType::find($leaveInfo->leave_type_id)->title;
 
+        // Return the leave details along with other relevant information
         return response()->json([
-            'leaveDetails' => $leaveDetails,
+            'leaveDetails' => $leaveDetails, // This contains multiple records if they exist
             'user_name' => Auth::user()->name,
             'leave_type' => $leaveType,
             'start_date' => $leaveInfo->start_date,
@@ -604,6 +608,12 @@ class LeaveController extends Controller
         $leave_override = LeaveApproval::where('leave_id', $request->leave_id)
             ->where('leave_override', \Auth::user()->id)
             ->first();
+
+            $reviewRequired = new ReviewRequired();
+            $reviewRequired->user_id = Auth::user()->id;
+            $reviewRequired->leave_id = $request->leave_id;
+            $reviewRequired->status_notes = $request->status;
+            $reviewRequired->save();
         // dd($currentApproval, $final_approver, $leave_override);
         // Check the existence of each approver and set the level accordingly
         if ($request->changeStatus && $request->changeStatus == 'changeStatus') {
@@ -702,8 +712,11 @@ class LeaveController extends Controller
                 $nextApproval = new LeaveApproval();
                 $nextApproval->leave_id = $request->leave_id;
                 $nextApproval->leave_approved_by = $currentApproval->final_approver; // Get the final approver's ID
+                $nextApproval->final_approver = $currentApproval->final_approver; // Get the final approver's ID
+                $nextApproval->leave_override = $currentApproval->final_approver; // Get the final approver's ID
+
                 $nextApproval->status = 'Pending';
-                // $nextApproval->level = 2;
+                $nextApproval->level = 2;
                 $nextApproval->save();
             }
             return redirect()->back()->with('success', __('Leave successfully updated.'));

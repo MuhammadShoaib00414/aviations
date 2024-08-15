@@ -135,6 +135,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
 
+        Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
+        Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
+
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
         Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
@@ -386,7 +389,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('leave-type', LeaveTypeController::class);
 
         Route::resource('staff-roster', RosterController::class);
-      
+
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 

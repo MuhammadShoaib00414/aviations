@@ -132,7 +132,8 @@
                                             {{ $employee->name }}
                                         </option>
                                     @endforeach --}}
-
+                                    <option value="">N/A
+                                    </option>
                                     @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->leave_approved_by ? 'selected' : '' }}>
@@ -154,6 +155,7 @@
                                             {{ $employee->id == ($leave->final_approver ?? null) ? 'selected' : '' }}>
                                             {{ $employee->name }}</option>
                                     @endforeach --}}
+                                    <option value=""> N/A </option>
                                     @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->final_approver ? 'selected' : '' }}>
@@ -175,6 +177,7 @@
                                             {{ $employee->id == ($leave->leave_override ?? null) ? 'selected' : '' }}>
                                             {{ $employee->name }}</option>
                                     @endforeach --}}
+                                    <option value="">N/A</option>
                                     @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->leave_override ? 'selected' : '' }}>

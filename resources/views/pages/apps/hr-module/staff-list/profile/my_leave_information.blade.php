@@ -38,12 +38,16 @@
                                         {{ $leave->status }}
                                     </div>
                                 @elseif($leave->status == 'Approved')
-                                    <div class="label-warning-PlnStaff text-light rounded w-75px">
+                                    <div class="greenBtn text-light text-center rounded w-75px">
                                         {{ $leave->status }}
                                     </div>
                                 @elseif($leave->status == 'Cancelled')
                                     <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8">
                                         cancel
+                                    </div>
+                                    @elseif($leave->status == 'Reject')
+                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8">
+                                        Reject
                                     </div>
                                 @elseif($leave->status == 'review-required')
                                     <!-- The "Review Required" link -->
@@ -83,7 +87,7 @@
 
                             <td class="Action">
                                 {{-- \Auth::user()->type != 'employee' &&  --}}
-                                @if ($leave->created_by != \Auth::user()->id)
+                                {{-- @if ($leave->created_by != \Auth::user()->id)
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                         <button type="button"
                                             class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
@@ -91,7 +95,7 @@
                                             data-id="{{ $leave->leave_id }}">Manage</button>
 
                                     </div>
-                                @endif
+                                @endif --}}
                                 <span class="d-flex px-4">
                                     @if ($leave->status != 'Approved')
                                         @can('Edit Leave')
@@ -128,10 +132,12 @@
                                                     height="35px">
                                                 Apply for Leave
                                             </h5>
-                                            <button type="button" class=" w-30px rounded-circle deleteBtn mt-1"
+                                            <button type="button" class=" w-30px rounded-circle  mt-1"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
+
+
                                         </div>
                                         <div class="modal-body py-2">
                                             <div class="row">
@@ -226,7 +232,7 @@
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="submitButton submitButton-green"
-                                        data-bs-dismiss="modal">Cancel</button>
+                                        data-bs-dismiss="modal">confirm </button>
                                     <button type="button" class="submitButton submitButton-red"
                                         id="confirmDeleteBtn">cancel</button>
                                 </div>

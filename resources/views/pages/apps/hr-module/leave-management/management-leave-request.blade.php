@@ -120,7 +120,7 @@
                             <thead class="text-center">
                                 <tr>
                                     <th class="align-middle px-5">No</th>
-                                    <th class="align-middle px-5">Status</th>
+                                    {{-- <th class="align-middle px-5">Status</th> --}}
                                     <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                                     <th class="align-middle px-5">Requests</th>
                                     <th class="align-middle px-5">Period</th>
@@ -149,7 +149,7 @@
                                         @if ($leave->status != 'Approved')
                                             <tr>
                                                 <td>{{ $i++ }}</td>
-                                                <td></td>
+                                                {{-- <td></td> --}}
 
                                                 <td class="d-flex justify-content-center">
                                                     @if ($leave->status == 'Pending')
@@ -166,7 +166,7 @@
                                                         </a>
                                                     @elseif($leave->status == 'Approved')
                                                         <div
-                                                            class="label-warning-PlnStaff text-center text-light rounded w-75px">
+                                                            class="greenBtn text-light text-center rounded w-75px">
                                                             {{ $leave->status }}
                                                         </div>
 
@@ -220,9 +220,9 @@
                                                 <td nowrap="nowrap">
                                                     {{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}
                                                 </td>
-
                                                 <td class="Action">
-
+                                                    {{-- {{ $leave}} --}}
+                                                 {{-- @if ( $leave->level != 1 && $leave->leave_approved_by != \Auth::user()->id) --}}
                                                     @if ($leave->created_by != \Auth::user()->id)
                                                         <div class="btn-group btn-group-sx" role="group"
                                                             aria-label="Basic example">
@@ -233,6 +233,7 @@
                                                                 data-id="{{ $leave->leave_id }}">Manage</button>
 
                                                         </div>
+                                                    {{-- @endif --}}
                                                     @endif
                                                     <span>
                                                         {{-- @if ($leave->status != 'Approved')
@@ -351,6 +352,7 @@
                                 </div>
                             </div>
                         </div>
+                    
                         <div class="modal-footer pt-2">
                             <button type="button" class="submitButton submitButton-green"
                                 id="approve-btn">Approve</button>
@@ -434,7 +436,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -460,9 +462,9 @@
                             @foreach ($allLeaveOverride as $leave)
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td></td>
+                                    {{-- <td></td> --}}
                                     <td class="d-flex justify-content-center">
-                                        <div class="label-warning-ActStaff text-light rounded w-75px">
+                                        <div class="greenBtn text-light text-center rounded w-75px">
                                             {{ $leave->status }}</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal"
@@ -597,7 +599,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -623,7 +625,7 @@
                             @foreach ($allLeaveInline as $leave)
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td></td>
+                                    {{-- <td></td> --}}
                                     <td class="d-flex justify-content-center">
                                         <div class="label-warning-ActStaff text-light rounded w-75px">
                                             {{ $leave->status }}</div>
@@ -795,7 +797,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -822,10 +824,10 @@
                                 @if ($leave->status == 'Approved')
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td></td>
+                                        {{-- <td></td> --}}
                                         <td class="d-flex justify-content-center">
                                             @if ($leave->status == 'Approved')
-                                                <div class="label-warning-PlnStaff  text-light rounded w-75px">
+                                                <div class="greenBtn text-light text-center rounded w-75px">
                                                     {{ $leave->status }}</div>
                                             @elseif($leave->status == 'Cancelled')
                                                 <div class="bg-danger text-light rounded w-75px">{{ $leave->status }}
@@ -997,7 +999,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -1026,7 +1028,7 @@
                                 {{$leave->Reject}}
                                     <tr>
                                         <td>{{ $i++ }}</td>
-                                        <td></td>
+                                        {{-- <td></td> --}}
                                         <td class="d-flex justify-content-center">
                                             <div class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2">
                                                 {{ $leave->status }}</div>
@@ -1176,7 +1178,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -1302,7 +1304,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -1328,7 +1330,7 @@
                             @foreach ($voidLeave as $leave)
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td></td>
+                                    {{-- <td></td> --}}
                                     <td class="d-flex justify-content-center">
                                         <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
                                             Cancelled</div>
@@ -1448,7 +1450,7 @@
                     <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
-                            <th class="align-middle px-5">Status</th>
+                            {{-- <th class="align-middle px-5">Status</th> --}}
                             <th class="align-middle px-5" nowrap="nowrap">Application Status</th>
                             <th class="align-middle px-5">Requests</th>
                             <th class="align-middle px-5">Period</th>
@@ -1475,10 +1477,10 @@
                                 {{-- @dd($leaves) --}}
                                 <tr>
                                     <td>{{ $i++ }}</td>
-                                    <td></td>
+                                    {{-- <td></td> --}}
                                     <td class="d-flex justify-content-center">
                                         @if ($leave->status == 'Approved')
-                                            <div class="label-warning-PlnStaff  text-light rounded w-75px">
+                                            <div class="greenBtn text-light text-center rounded w-75px">
                                                 {{ $leave->status }}</div>
                                         @elseif($leave->status == 'Cancelled')
                                             <div class="bg-danger text-light rounded w-75px">{{ $leave->status }}
