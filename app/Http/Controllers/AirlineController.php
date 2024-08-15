@@ -49,17 +49,17 @@ class AirlineController extends Controller
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
                             </div>';
                 })
                 ->editColumn('name', function ($row) {
-                    return '<a class="text-nowrap" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                    return '<a target="_blank" class="text-nowrap" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
                 })
                 ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->editColumn('iata_form', function ($row) {
                     return '--';
@@ -85,7 +85,7 @@ class AirlineController extends Controller
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
-                    <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
+                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
                     <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
@@ -149,7 +149,7 @@ class AirlineController extends Controller
 
                     $name = $icao . $iata . $name;
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name . '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
@@ -302,7 +302,7 @@ class AirlineController extends Controller
         $countries = Country::select('id', 'name')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
         $handling_airports = Airport::select('id', 'name', 'iata_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
-        
+
         $airport1 = Airport::select('id', 'name', 'iata_code')
             ->where('handling_airport', 1)
             ->get();
@@ -396,18 +396,18 @@ class AirlineController extends Controller
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                        <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="    max-width: 80px;
+                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="    max-width: 80px;
                         max-height: 35px;"/></a>
                     </div>';
                 })
                 ->editColumn('name', function ($row) {
-                    return '<a  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                    return '<a target="_blank"  href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
                 })
                 ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('handling_airport_terminal', function ($row) {
                     $terminals = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
@@ -458,17 +458,17 @@ class AirlineController extends Controller
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
                             </div>';
                 })
                 ->editColumn('name', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
                 })
                 ->editColumn('icao', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->addColumn('sla', function ($row) use ($services) {
                     $slaData = [];

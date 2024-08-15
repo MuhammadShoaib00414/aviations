@@ -10,8 +10,8 @@
             <div class="col">
                 <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
                     <option value="12">12 Hours</option>
-                    <option value="16" selected>16 Hours</option>
-                    <option value="24">24 Hours</option>
+                    <option value="16">16 Hours</option>
+                    <option value="24" selected>24 Hours</option>
                 </select>
             </div>
         </div>
@@ -982,7 +982,7 @@
                                     return 'PTD  ' + data.ptd.time;
                                 }
                             }
-                        }, 
+                        },
                         {
                             "data": "ades",
                             "title": "ADES",

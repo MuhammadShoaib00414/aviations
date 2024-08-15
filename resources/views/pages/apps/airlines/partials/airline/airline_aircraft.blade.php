@@ -591,7 +591,6 @@
             </form>
         </div>
     </div>
-</div>
 @push('scripts')
     <script>
         $('#aircraft').on('click', function() {

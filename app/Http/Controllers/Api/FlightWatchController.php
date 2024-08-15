@@ -4331,7 +4331,7 @@ class FlightWatchController extends Controller
                 }
                 
                 $outbound_flight_id = $request->outbound_flight_id;
-                if (!empty($inbound_flight_id) && $request->ob_flight_checked) {
+                if (!empty($outbound_flight_id) && $request->ob_flight_checked) {
                     $ob_flight = Flight::select('id','flight_datetime')->where('id',$outbound_flight_id)->first();
                     if (!empty($ob_flight)) {
                         $result = Flight::where('id',$ob_flight->id)->update([
