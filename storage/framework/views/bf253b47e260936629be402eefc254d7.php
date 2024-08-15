@@ -32,14 +32,7 @@
                             <span class="menu-title">Airlines</span>
                         </a>
                     </div>
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft')); ?>" target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Aircraft</span>
-                        </a>
-                    </div>
+                    
 
                     <div class="menu-item  pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.master-aircraft-type.index')); ?>" target="_blank">
@@ -59,7 +52,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft_registration')); ?>" target="_blank">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.Aircraft_reg_index')); ?>" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
