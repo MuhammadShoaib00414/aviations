@@ -330,7 +330,10 @@ Route::view('/custom-msg', 'pages.custom.custom_parse');
 Route::view('/crawler-history', 'pages.custom.crawler_history');
 
 Route::get('/flight-comms', [FlightCommController::class, 'index'])->name('flight.comms');
+
 Route::get('/flight-comms-data', [FlightCommController::class, 'flightCommsData'])->name('flight.comms.flightCommsData');
+Route::get('/flight-comms-data-new', [FlightCommController::class, 'flightCommsDataNew'])->name('flight.comms.flightCommsDataNew');
+
 Route::post('/mark_chat_seen', [FlightCommController::class, 'mark_chat_seen'])->name('flight.comms.mark_chat_seen');
 
 // Route::get('/flight-comms-filters', [FlightCommController::class, 'flightCommsFilter'])->name('flight.comms.flightCommsFilter');
