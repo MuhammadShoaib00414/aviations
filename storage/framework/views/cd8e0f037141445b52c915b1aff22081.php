@@ -1,18 +1,18 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="width100">
+        <div class="width100 h-lg-30px">
             <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox" type="checkbox" flight-for="Cancel" id="selectCancelAllCheckbox" aria-label="Select All">
-                <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectCancelAllCheckbox">Select All</label>
+                <input class="form-check-input border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox" type="checkbox" flight-for="Cancel" id="selectCancelAllCheckbox" aria-label="Select All">
+                <label style="margin-top: 1rem !important;font-size: 20px;margin: 0px;" for="selectCancelAllCheckbox">Select All</label>
             </div>
-            <div class="col-sm-4 ps-1 mt-4">
+            <div class="col-sm-4 ps-1 mt-2">
                 <button type="button" class="blueBtn rounded fs-7 py-1 restoreFlightMultiple" action-from="Cancel">Restore selected flights</button>
                 <button type="button" class="editBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Cancel">Remove selected flights</button>
             </div>
         </div>
     </div>
 
-    <div class="row mb-2 mt-4">
+    <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -95,7 +95,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle tableStandard mt-1">
+<div class="data-table table-responsive align-middle tableStandard ">
     <table class="table dataTable align-middle" id="kt_table_cancel_flights">
         <thead class="text-center">
             <tr class="align-middle">

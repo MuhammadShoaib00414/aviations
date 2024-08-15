@@ -59,7 +59,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/aircraft_registration')); ?>" target="_blank">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.Aircraft_reg_index')); ?>">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -492,7 +492,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#" target="_blank">
+                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Flight-Tracker')); ?>" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-globe"></i>
                     </span>

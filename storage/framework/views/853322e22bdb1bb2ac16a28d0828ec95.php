@@ -111,6 +111,7 @@
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
 
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Confog</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>

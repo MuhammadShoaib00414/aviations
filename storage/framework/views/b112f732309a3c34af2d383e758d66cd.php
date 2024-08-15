@@ -813,6 +813,8 @@
                                 Watch</button>
                             </a>
                         </div>
+                        
+
 
                         <form class="w-100 position-relative" autocomplete="off">
                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span
@@ -854,10 +856,10 @@
             <div class="flightcommdetailget rightSide">
                 <?php echo $__env->make('pages/apps/flight-comms/defualt_chat_body', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
             </div>
-                <div id="defualt_chat_body" style="display: none;">
-                    <?php echo view('pages.apps.flight-comms.defualt_chat_body'); ?>
+            <div id="defualt_chat_body" style="display: none;">
+                <?php echo view('pages.apps.flight-comms.defualt_chat_body'); ?>
 
-                </div>
+            </div>
         </div>
     </div>
 

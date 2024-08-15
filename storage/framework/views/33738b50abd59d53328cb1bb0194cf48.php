@@ -19,7 +19,7 @@
                 <label class="w-175px">Location</label>
                 <div class="dropdown w-100">
                     <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px" id="location" data-bs-toggle="dropdown"
-                        aria-expanded="false" placeholder="Select An Location">
+                        aria-expanded="false" placeholder="Select Location">
                     <ul class="dropdown-menu" aria-labelledby="location">
                         <li>
                             <input type="checkbox" id="selectAll" class="dropdown-item">
@@ -54,7 +54,7 @@
 
             </div>
             <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-425px">Folder</label>
+                <label class=" w-450px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
                     <option value="" selected>Select Folder</option>
@@ -196,8 +196,8 @@
 
         $('#assignForm').submit(function(e) {
             e.preventDefault();
-            $('#readAndsignModal').modal('hide'); 
-            $('#addnewlibrarymodal').modal('show'); 
+            $('#readAndsignModal').modal('hide');
+            $('#addnewlibrarymodal').modal('show');
         });
 
             // function library_save() {
@@ -330,7 +330,7 @@
                 });
             }
 
-           
+
         </script>
     <?php $__env->stopPush(); ?>
  <?php echo $__env->renderComponent(); ?>

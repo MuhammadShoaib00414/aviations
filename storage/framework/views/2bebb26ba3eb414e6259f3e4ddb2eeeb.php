@@ -16,7 +16,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">License/Approval</a></li>
+                <li><a href="#" class="secondStep w-175px">License/Approval</a></li>
             </ul>
         </div>
     </div>
@@ -368,8 +368,8 @@
                                 <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
                                     type="checkbox" value="" id="defaultCheck2">
                             </div>
-                            <label class="w-150px text-dark">Required for Positions</label>
-                            <div class="input-group">
+                            <label class="w-125px text-dark">Required for Positions</label>
+                            <div class="input-group ps-2">
                                 <select class=" input rounded">
                                     <option value="">Finance | Finance Assistant</option>
                                     <option value="">Finance | Head of Finance</option>
@@ -383,8 +383,8 @@
                                 <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
                                     type="checkbox" value="" id="defaultCheck2">
                             </div>
-                            <label class="w-150px text-dark">Required for Service</label>
-                            <div class="input-group">
+                            <label class="w-125px text-dark">Required for Service</label>
+                            <div class="input-group ps-2">
                                 <select class=" input rounded">
                                     <option value="">choose Service</option>
                                 </select>
@@ -449,8 +449,8 @@
                                 <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
                                     type="checkbox" value="" id="defaultCheck2">
                             </div>
-                            <label class="w-150px text-dark">Required for Positions</label>
-                            <div class="input-group">
+                            <label class="w-125px text-dark">Required for Positions</label>
+                            <div class="input-group ps-2">
                                 <select class=" input rounded">
                                     <option value="">Finance | Finance Assistant</option>
                                     <option value="">Finance | Head of Finance</option>
@@ -464,8 +464,8 @@
                                 <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
                                     type="checkbox" value="" id="defaultCheck2">
                             </div>
-                            <label class="w-150px text-dark">Required for Service</label>
-                            <div class="input-group">
+                            <label class="w-125px text-dark">Required for Service</label>
+                            <div class="input-group ps-2">
                                 <select class=" input rounded">
                                     <option value="">choose Service</option>
                                 </select>
