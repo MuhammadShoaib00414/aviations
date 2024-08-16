@@ -16,12 +16,10 @@
         </form>
         @php
             if(isset($_POST['msg']) and !empty($_POST['msg'])) {
-                $message        = trim($_POST['msg']);
+                $message = trim($_POST['msg']);
                 $parsedMessage  = (new App\libraries\TPMMessageParser($message))->parse();
-                $msg            = \App\Models\Admin\IMAPMsgs::find(149575);
                 echo "<pre>";
                     var_export($parsedMessage);
-                    var_export(TPMHandler($parsedMessage, $msg, $message));
                 echo "</pre>";
             }
         @endphp
