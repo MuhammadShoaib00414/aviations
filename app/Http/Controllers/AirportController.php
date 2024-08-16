@@ -171,7 +171,7 @@ class AirportController extends Controller
 
                     $name =  $icao. $iata . $name;
 
-                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];

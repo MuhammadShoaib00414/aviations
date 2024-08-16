@@ -3,6 +3,33 @@
     @section('title')
         OPS Report
     @endsection
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -12,88 +39,86 @@
         </div>
     </div>
     <div class="row mt-4">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
-            <label class="w-75px">Airline</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+            <label class="w-60px">Airline</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airline</option>
                 <option value="airline1">Airline 1</option>
                 <option value="airline2">Airline 2</option>
                 <option value="airline3">Airline 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Airport</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Airport</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Airport</option>
                 <option value="airline1">Airport 1</option>
                 <option value="airline2">Airport 2</option>
                 <option value="airline3">Airport 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Type</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Type</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Type</option>
                 <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">Sector</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">Sector</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">Select Sector</option>
                 <option value="airline1">Sector 1</option>
                 <option value="airline2">Sector 2</option>
                 <option value="airline3">Sector 3</option>
             </select>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-200px mt-4 fs-5">Flight Number</label>
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">Select Flight Number</option>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
+            <select class="input w-115px rounded h-25px ms-n3">
+                <option value="" disabled="" selected="">Select Flight </option>
                 <option value="airline1">Flight Number 1</option>
                 <option value="airline2">Flight Number 2</option>
                 <option value="airline3">Flight Number 3</option>
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex pe-2">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">From</label>
-            <input type="date" class=" input rounded h-25px" placeholder="">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">From</label>
+            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex  ">
-            <label class="w-75px">To </label>
-            <input type="date" placeholder="" class="input rounded h-25px" id="input4">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+            <label class="w-60px">To </label>
+            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex ">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-75px mt-4 fs-5">Period</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">Period</label>
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
                 <option value="flight1">1</option>
                 <option value="flight2">2</option>
                 <option value="flight3">3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Month</label>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Month</label>
 
-            <select class="input rounded h-25px">
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
                 <option value="flight1">Jan</option>
                 <option value="flight2">Feb</option>
                 <option value="flight3">Mar</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Year</label>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-35px">Year</label>
 
-            <select class="input rounded h-25px">
+            <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
                 <option value="flight1">2023</option>
                 <option value="flight2">2022</option>
@@ -231,13 +256,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -247,25 +272,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -278,9 +303,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -306,9 +331,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -318,9 +343,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -331,13 +356,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -347,25 +372,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -378,9 +403,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -406,9 +431,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -418,9 +443,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -431,13 +456,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -447,25 +472,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -478,9 +503,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -506,9 +531,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -518,9 +543,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -531,13 +556,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -547,25 +572,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -578,9 +603,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -606,9 +631,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -618,9 +643,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -631,13 +656,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -647,25 +672,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -678,9 +703,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -706,9 +731,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -718,9 +743,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -731,13 +756,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -747,25 +772,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -778,9 +803,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -806,9 +831,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -818,9 +843,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -831,13 +856,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -847,25 +872,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -878,9 +903,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -906,9 +931,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -918,9 +943,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -931,13 +956,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -947,25 +972,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -978,9 +1003,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -1006,9 +1031,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -1018,9 +1043,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -1031,13 +1056,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -1047,25 +1072,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -1078,9 +1103,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -1106,9 +1131,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -1118,9 +1143,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
                 <tr>
@@ -1131,13 +1156,13 @@
                     <td>
                         MUC </td>
                     <td>
-                        LHR  </td>
+                        LHR </td>
                     <td>
-                         </td>
+                    </td>
                     <td>
-                        </td>
+                    </td>
                     <td>
-                        G-DBCE  </td>
+                        G-DBCE </td>
                     <td>
                         05:20 </td>
                     <td>
@@ -1147,25 +1172,25 @@
                     <td>
                         06:09 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         UNKNOWN </td>
                     <td class="text-nowrap">
-                       00:02 00:26 </td>
+                        00:02 00:26 </td>
                     <td>
-                       13/101 </td>
+                        13/101 </td>
                     <td>
-                       12/100 </td>
+                        12/100 </td>
                     <td>
-                       1030 </td>
+                        1030 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:30 </td>
+                        07:30 </td>
                     <td>
-                       07:41 </td>
+                        07:41 </td>
                     <td>
-                       07:32 </td>
+                        07:32 </td>
                 </tr>
                 <tr>
                     <td>
@@ -1178,9 +1203,9 @@
                     <td>
                         BCN </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td class="text-nowrap">
                         EC-MHB </td>
                     <td>
@@ -1206,9 +1231,9 @@
                     <td>
                         855 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
                         10:30 </td>
                     <td>
@@ -1218,9 +1243,9 @@
                     <td>
                         11:00 </td>
                     <td>
-                          </td>
+                    </td>
                     <td>
-                       0
+                        0
                     </td>
                 </tr>
             </tbody>

@@ -3,6 +3,33 @@
         Report
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -12,83 +39,80 @@
         </div>
     </div>
     <div class="row mt-4">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex">
-            <label class="w-75px">Airline</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+            <label class="w-60px">Airline</label>
+            <select class="input w-115px rounded h-25px" fdprocessedid="a7x0d">
                 <option value="" disabled="" selected="">Select Airline</option>
                 <option value="airline1">Airline 1</option>
                 <option value="airline2">Airline 2</option>
                 <option value="airline3">Airline 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Airport</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Airport</label>
+            <select class="input w-115px rounded h-25px" fdprocessedid="3zo7p7">
                 <option value="" disabled="" selected="">Select Airport</option>
                 <option value="airline1">Airport 1</option>
                 <option value="airline2">Airport 2</option>
                 <option value="airline3">Airport 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Type</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Type</label>
+            <select class="input w-115px rounded h-25px" fdprocessedid="pf8wp2">
                 <option value="" disabled="" selected="">Select Type</option>
                 <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">Sector</label>
-            <select class="input rounded h-25px">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">Sector</label>
+            <select class="input w-115px rounded h-25px" fdprocessedid="q55xcb">
                 <option value="" disabled="" selected="">Select Sector</option>
                 <option value="airline1">Sector 1</option>
                 <option value="airline2">Sector 2</option>
                 <option value="airline3">Sector 3</option>
             </select>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-4  d-flex px-1">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-200px mt-4 fs-5">Flight Number</label>
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">Select Flight Number</option>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
+            <select class="input w-115px rounded h-25px ms-n3" fdprocessedid="msebgl">
+                <option value="" disabled="" selected="">Select Flight </option>
                 <option value="airline1">Flight Number 1</option>
                 <option value="airline2">Flight Number 2</option>
                 <option value="airline3">Flight Number 3</option>
             </select>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex ">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
             <input class="form-check-input w-15px h-15px mt-1" type="radio">
-            <label class="w-75px mt-4 fs-5">ALL DATA</label>
+            <label class="w-65px mt-4 fs-5">All Data</label>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex pe-2">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">From</label>
-            <input type="date" class=" input rounded h-25px" placeholder="">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">From</label>
+            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex  ">
-            <label class="w-75px">To </label>
-            <input type="date" placeholder="" class="input rounded h-25px" id="input4">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+            <label class="w-60px">To </label>
+            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Month</label>
 
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Month</label>
-
-            <select class="input rounded h-25px">
+            <select class="input w-115px rounded h-25px" fdprocessedid="hz4ws8">
                 <option value="" disabled="" selected="">None</option>
                 <option value="flight1">Jan</option>
                 <option value="flight2">Feb</option>
                 <option value="flight3">Mar</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Year</label>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-35px">Year</label>
 
-            <select class="input rounded h-25px">
+            <select class="input w-115px rounded h-25px" fdprocessedid="1ucp9a">
                 <option value="" disabled="" selected="">None</option>
                 <option value="flight1">2023</option>
                 <option value="flight2">2022</option>
@@ -96,7 +120,7 @@
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
-            <button type="submit" class="submitButton">
+            <button type="submit" class="submitButton" fdprocessedid="el6qr">
                 Submit
             </button>
         </div>
@@ -233,7 +257,7 @@
                         MS
                     </td>
                     <td>
-                        
+
                     </td>
                     <td>
                         4
@@ -251,7 +275,7 @@
                         6
                     </td>
                 </tr>
-             
+
                 <tr>
                     <td>
                         2
@@ -279,7 +303,7 @@
                         MS
                     </td>
                     <td>
-                        
+
                     </td>
                     <td>
                         3
@@ -326,7 +350,7 @@
                         MS
                     </td>
                     <td>
-                        
+
                     </td>
                     <td>
                         2

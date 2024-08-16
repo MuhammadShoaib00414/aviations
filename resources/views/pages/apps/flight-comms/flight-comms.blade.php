@@ -757,13 +757,13 @@
             transition: none !important;
         }
         .header-container {
-            height: 20px; 
-            margin-top: 10px; 
-            font-size: 14px; 
-            margin-bottom: 10px; 
-            position: relative; 
-            display: flex; 
-            align-items: center; 
+            height: 20px;
+            margin-top: 10px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            position: relative;
+            display: flex;
+            align-items: center;
             justify-content: center;
             width: 100%;
         }
@@ -853,12 +853,12 @@
 
                     </div>
 
-                    <div class="card-body p-2  mx-1">
+                    <div class="card-body py-2 px-0">
                         <div class="tab-content w-100">
 
                             <!-- All Flights Begin -->
                                 <div class="tab-pane bg-color-white allFlightTab" id="AllFlightTab">
-                                    <div class="sticky">
+                                    <div class="sticky mx-2">
                                         <form class="w-100 position-relative" autocomplete="off">
                                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                             <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
@@ -869,8 +869,8 @@
                                             <span class="px-2 timeNow" id="timeNow"></span>
                                         </div>
                                     </div>
-                                    <div class="timeline-container">
-                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
+                                    <div class="timeline-container scroll-y" style="height:70vh">
+                                        <div class="timeline w-100 timeline-5 " >
                                             <div class="timeline-items">
                                                 <table id="allFlightTable"></table>
                                                 <p class="total-flights-heading" id="all-total-flights"></p>
@@ -993,7 +993,7 @@
         var arrFlightsTable;
         var allFlightsTable;
         var cancelledFlightsTable;
-        
+
         var depTotalRecords = 0;
         var arrTotalRecords = 0;
         var allTotalRecords = 0;
@@ -1229,7 +1229,7 @@
                 }
 
             });
-            
+
         });
 
         function anyChange(flight_id = null){
@@ -1249,7 +1249,7 @@
 
             $(".headerDate").text(formattedDate)
             url.searchParams.set('date', date);
-            
+
             window.history.replaceState(null, null, url);
 
             if (loadFlightsInterval) {

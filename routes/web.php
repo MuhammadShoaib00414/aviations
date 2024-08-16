@@ -271,6 +271,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // For BulkChange
         Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change');
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete');
+        // Show Flight
+        Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight');
+        // Engine
+        Route::post('/engine/add', [AircraftController::class, 'storeEngine'])->name('engine.store');
+        Route::get('/engine/edit/{id}', [AircraftController::class, 'edit'])->name('engine.edit');
+        Route::post('/engine/update/{id}', [AircraftController::class, 'update'])->name('engines.update');
+        Route::delete('/engine/delete/{id}', [AircraftController::class, 'destroy']);
 
         //Airline-Library
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');

@@ -591,7 +591,6 @@
             </form>
         </div>
     </div>
-</div>
 <?php $__env->startPush('scripts'); ?>
     <script>
         $('#aircraft').on('click', function() {

@@ -1,25 +1,24 @@
-<table class="table dataTable no-footer mt-4 align-middle" id="kt_table_handling_active_flights_schedules">
-
+<table class="table dataTable no-footer mt-4 align-middle tableStandard" id="kt_table_handling_active_flights_schedules">
     <thead class="text-center">
         <tr class="align-middle">
-            <th rowspan="2">No</th>
-            <th class="align-middle text-center w-150px" rowspan="2">Template</th>
-            <th rowspan="2">Airline</th>
-            <th rowspan="2">IATA</th>
-            <th rowspan="2">ICAO</th>
-            <th rowspan="2">Flights</th>
-            <th colspan="2" class="text-center">Period</th>
-            <th rowspan="2" class="w-125px">Created</th>
-            <th colspan="2" class="text-center">Last Updated
+            <th class="px-5" rowspan="2">No</th>
+            <th class="px-5" class="align-middle text-center w-150px" rowspan="2">Template</th>
+            <th class="px-5" rowspan="2">Airline</th>
+            <th class="px-5" rowspan="2">IATA</th>
+            <th class="px-5" rowspan="2">ICAO</th>
+            <th class="px-5" rowspan="2">Flights</th>
+            <th colspan="2" class="text-center px-5">Period</th>
+            <th rowspan="2" class="w-125px px-5">Created</th>
+            <th colspan="2" class="text-center px-5">Last Updated
             </th>
-            <th rowspan="2">Status</th>
-            <th class="w-200px" rowspan="2">Actions</th>
+            <th rowspan="2" class="px-5">Status</th>
+            <th class="w-200px px-5" rowspan="2">Actions</th>
         </tr>
         <tr>
-            <td>From</td>
-            <td>To </td>
-            <td>User</td>
-            <td>Date</td>
+            <th class="px-5">From</th>
+            <th class="px-5">To </th>
+            <th class="px-5">User</th>
+            <th class="px-5">Date</th>
         </tr>
     </thead>
     <tbody>
@@ -35,7 +34,7 @@
         if ($.fn.DataTable.isDataTable('#kt_table_handling_active_flights_schedules')) {
             $('#kt_table_handling_active_flights_schedules').DataTable().destroy();
         }
-            
+
         Operatortables = $('#kt_table_handling_active_flights_schedules').DataTable({
             processing: true,
             serverSide: true,
@@ -54,16 +53,16 @@
             },
             columns: [
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'template_name' },
-                { data: 'picture' },
+                { data: 'template_name' ,class: 'text-nowrap text-start px-3' },
+                { data: 'picture' ,class: 'px-3'},
                 { data: 'iata' },
                 { data: 'icao' },
                 { data: 'flights_count' },
-                { data: 'from_date' },
-                { data: 'to_date' },
-                { data: 'created_at' },
-                { data: 'user' },
-                { data: 'updated_at' },
+                { data: 'from_date',class: 'text-nowrap px-3' },
+                { data: 'to_date',class: 'text-nowrap px-3' },
+                { data: 'created_at',class: 'text-nowrap px-3' },
+                { data: 'user',class: 'text-nowrap px-3' },
+                { data: 'updated_at',class: 'text-nowrap px-3' },
                 { data: 'status' },
                 { data: 'actions' },
             ]
@@ -72,7 +71,7 @@
         $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
-            
+
             if (btn.is('.btn-filter-apply')) {
                 Operatortables.settings()[0].ajax.data.filter_status = filter_status.val();
             }

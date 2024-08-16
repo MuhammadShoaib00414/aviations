@@ -202,8 +202,12 @@
     .dataTables_scrollBody thead {
         visibility: collapse;
     }
-
-
+    .tab-pane {
+        transition: none !important;
+    }
+    .fade {
+        transition: none !important;
+    } 
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

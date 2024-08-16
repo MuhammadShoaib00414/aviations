@@ -17,7 +17,7 @@
                 if ($key == 0) {
                     $flight_delays .= $delay->delay_type;
                 }
-                if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 4) {
+                if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 2) {
                     $delay_code_array[] = $delay->delay_code;
                     $flight_delays .= '/' . $delay->delay_code;
                 }
@@ -31,7 +31,7 @@
                 $flight_delays .= $delay->delay_type . $delay->delay_code; 
                 $delay_date_arrays = explode("/", $delay->delay_date);
                 foreach ($delay_date_arrays as $key => $delay_date) {
-                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 3) {
+                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
                         $delay_code_array[] = $delay_date;
                         $flight_delays .= '/'.$delay_date;
                     }
@@ -203,9 +203,13 @@
             $ibo_time .
             '</span></div>';
 
-        $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$delay_title.'</span></div>';
+        // $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$delay_title.'</span></div>';
 
         if (!empty($delay)) {
+            if($delay_color == 'text-danger'){
+                $inbound_html .= '<div class="text-danger fw-semibold fs-7  align-items ms-2"><span style="position:absolute;bottom:2px">'.$flight_delays.'</span></div>';
+            }
+            
             $inbound_html .= '<div class="'.$delay_color.' fw-semibold fs-7 align-items" style="width: 36px;position:absolute;right:13px;bottom:0"><span style="position:absolute;bottom:2px;margin-left: 7px;">'.$delay.'</span></div>';
 
 

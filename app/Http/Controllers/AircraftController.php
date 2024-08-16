@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DataTables\AircraftDataTable;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
+use App\Models\Admin\Flight;
 use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\SubFleet;
 use Illuminate\Http\Request;
@@ -53,8 +54,10 @@ class AircraftController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
+
+
         $airlines = Airline::all();
-        $engines = Engine::all();
+        $engines = Engine::paginate(10);
 
 
         if ($request->ajax()) {
@@ -124,6 +127,7 @@ class AircraftController extends Controller
         return view('pages.apps.aircraft_registration.aircraft-registration-home',
             compact('airlines', 'engines'));
     }
+
 
 
     // Aircraft types and airline status based on the airline ID
@@ -213,11 +217,11 @@ class AircraftController extends Controller
     {
 
         try {
-//            $validatedData = $request->validate([
-//                'name' => 'required|string|max:255',
-//                'airline_id' => 'required|exists:airlines,id',
-//                // Add validation for other fields as needed
-//            ]);
+            $validatedData = $request->validate([
+                'name' => 'required|string|max:255',
+                'airline_id' => 'required',
+
+            ]);
 
             // Save the aircraft general details
 
@@ -321,7 +325,7 @@ class AircraftController extends Controller
 
             return response()->json(['message' => 'Aircraft type saved successfully'], 201);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error '.$e->getMessage()], 500);
+            return response()->json(['error' => 'Internal server error'], 500);
         }
     }
 
@@ -329,6 +333,12 @@ class AircraftController extends Controller
     {
 
         try {
+
+            $validatedData = $request->validate([
+                'name' => 'required|string|max:255',
+                 'airline_id' => 'required',
+            ]);
+
             // Find the aircraft by ID
             $aircraft = Aircraft::findOrFail($id);
 
@@ -441,7 +451,7 @@ class AircraftController extends Controller
     {
         try {
             $aircraftreg = Aircraft::findOrFail($id);
-            
+
             $aircraftClasses = AircraftClass::where('aircraft_id', $id)->get();
 
             // Prepare an array to hold class-specific data
@@ -476,6 +486,80 @@ class AircraftController extends Controller
             return response()->json(['error' => 'Failed to delete aircraft'], 500);
         }
     }
+
+    public function aircraftShowFlight($id)
+    {
+        $count_flights = Flight::where('aircraft_id', $id)->count();
+        $flights = Flight::where('aircraft_id', $id)->paginate(10);
+        return view('pages.apps.aircraft_registration.aircraft-show-flight',
+            compact('flights', 'count_flights'));
+    }
+
+    // Store Engine
+
+    public function engineIndex(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $data = Engine::all();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('pages.apps.aircraft.aircraft-home');
+    }
+    public function storeEngine(Request $request)
+    {
+        try {
+            $engine = new Engine();
+            $engine->name = $request->name;
+            $engine->created_by = auth()->user()->id;
+            $engine->save();
+
+            return response()->json(['message' => 'Engine added successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to add Engine'], 500);
+        }
+    }
+
+    public function edit($id)
+    {
+
+        $engine = Engine::findOrFail($id);
+        return response()->json(['engine' => $engine]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $engine = Engine::findOrFail($id);
+            $engine->name = $request->name;
+            $engine->updated_by = auth()->user()->id;
+            $engine->save();
+
+            return response()->json(['message' => 'Engine updated successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to update engine'], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+
+        try {
+            $engine = Engine::findOrFail($id);
+            $engine->delete();
+
+            return response()->json(['message' => 'Engine deleted successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to delete engine'], 500);
+        }
+    }
+
+
 
 
 
