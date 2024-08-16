@@ -59,19 +59,19 @@
                         <div class="row">
                             <div class="col">
                                 <label
-                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">ICAO</label>
+                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">ICAO</label>
                             </div>
                             <div class="col">
                                 <label
-                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">IATA</label>
+                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA</label>
                             </div>
                             <div class="col">
                                 <label
-                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">IATA Form</label>
+                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA Form</label>
                             </div>
                             <div class="col">
                                 <label
-                                    class="h-25px w-100 text-center darkbluebg text-white ms-2 py-1 mb-0">Callsign</label>
+                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">Callsign</label>
                             </div>
                         </div>
                         <div class="row">
@@ -99,7 +99,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6">
                         <a href="{{ url('/airline_setting') }}"
-                            class="btn darkbluebg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
+                            class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -493,7 +493,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
 
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-    
+
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
             function activateTabBasedOnURL() {

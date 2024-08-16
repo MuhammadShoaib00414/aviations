@@ -96,14 +96,14 @@
             <label class="w-60px">To </label>
             <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
-            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-            <label class="w-45px mt-4 fs-5">Period</label>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Year</label>
+
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
-                <option value="flight1">1</option>
-                <option value="flight2">2</option>
-                <option value="flight3">3</option>
+                <option value="flight1">2023</option>
+                <option value="flight2">2022</option>
+                <option value="flight3">2021</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
@@ -116,17 +116,18 @@
                 <option value="flight3">Mar</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-35px">Year</label>
 
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex ">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-100px  mt-4 fs-5">Period</label>
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
-                <option value="flight2">2022</option>
-                <option value="flight3">2021</option>
+                <option value="flight1">1</option>
+                <option value="flight2">2</option>
+                <option value="flight3">3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton">
                 Submit
             </button>
@@ -151,7 +152,7 @@
         <div class="tab-pane show active" id="dashboard" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
                 <div class="col-6 mt-4">
-                    <div class="darkbluebg px-2 py-1 text-light">Punctuality</div>
+                    <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
                     <div class="data-table table-responsive  ">
                         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                             <thead>
@@ -214,7 +215,7 @@
                     </div>
                 </div>
                 <div class="col-6 mt-4">
-                    <div class="darkbluebg px-2 py-1 text-light">Reasons Of Delay</div>
+                    <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
                     <div class="row mt-2">
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
@@ -340,11 +341,11 @@
             </div>
             <div class="row">
                 <div class="col-6 mt-4">
-                    <div class="darkbluebg px-2 py-1 text-light">Punctuality</div>
+                    <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
                     <div id="kt_charts_widget_27_5" class="min-h-auto mb-3 h-250px"></div>
                 </div>
                 <div class="col-6 mt-4">
-                    <div class="darkbluebg px-2 py-1 text-light">Reasons Of Delay</div>
+                    <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
                     <div class="card-body pt-2 pb-4">
                         <div class="d-flex justify-content-center w-100">
                             <div class="d-flex fs-6 fw-semibold align-items-center">
