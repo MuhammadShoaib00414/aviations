@@ -132,7 +132,6 @@
 
     @section('title')
     Airline Setting
-    Airline Setting
     @endsection
 
     <div class="d-flex align-items-start">
@@ -181,18 +180,21 @@
                 </div>
                 <div class="d-flex content-center">
                     <label class="w-175px">Logo Preview</label>
-                    <img id="logo-preview" src="" alt="Logo Preview" style="max-width: 100%; display: none;">
+                    <img id="logo-preview" src="" alt="Logo Preview" style="max-width: 150px; display: none;">
                 </div>
                 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
                     aria-labelledby="imageEditorModalLabel" aria-hidden="true">
                     <div class="modal-dialog modal-lg">
                         <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title" id="imageEditorModalLabel">Edit Image</h5>
-                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                    <span aria-hidden="true">&times;</span>
+                            <div class="modal-header darkbluebg text-white py-0 px-2">
+                                <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
+                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                    Edit Image
+                                </h5>
+                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                 </button>
-
                             </div>
                             <div class="modal-body"
                                 style="display: flex; justify-content: space-between; align-items: center;">
@@ -204,21 +206,29 @@
                                         style="max-width: 100%; border: 1px solid #ccc;">
                                 </div>
                             </div>
-                            <div class="modal-footer" style="justify-content: center;">
-                                <div class="button-container" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                                    <button class="btn btn-primary" type="button" id="zoom-in">Zoom In</button>
-                                    <button class="btn btn-primary" type="button" id="zoom-out">Zoom Out</button>
-                                    <button class="btn btn-primary" type="button" id="move-left">Move Left</button>
-                                    <button class="btn btn-primary" type="button" id="move-right">Move Right</button>
-                                    <button class="btn btn-primary" type="button" id="move-up">Move Up</button>
-                                    <button class="btn btn-primary" type="button" id="move-down">Move Down</button>
-                                    <button class="btn btn-primary" type="button" id="rotate-left">Rotate Left</button>
-                                    <button class="btn btn-primary" type="button" id="rotate-right">Rotate
-                                        Right</button>
-                                    <button class="btn btn-primary" type="button" id="scale-x">Flip Horizontal</button>
-                                    <button class="btn btn-primary" type="button" id="scale-y">Flip Vertical</button>
-                                    <button class="btn btn-primary" type="button" id="reset">Reset</button>
-                                    <button class="btn btn-primary" type="button" id="save-button">Save Image</button>
+                            <div class="modal-footer py-3">
+                                <div class="button-container">
+                                    <div class="row">
+                                        <div class="col-9">
+                                            <button class="submitButton w-100px" type="button" id="zoom-in">Zoom In</button>
+                                            <button class="submitButton w-100px" type="button" id="move-up">Move Up</button>
+
+                                            <button class="submitButton w-100px" type="button" id="move-right">Move Right</button>
+                                            <button class="submitButton w-100px" type="button" id="rotate-right">Rotate Right</button>
+
+                                            <button class="submitButton w-100px" type="button" id="scale-x">Flip Horizontal</button>
+                                            <button class="submitButton w-100px" type="button" id="zoom-out">Zoom Out</button>
+                                            <button class="submitButton w-100px" type="button" id="move-down">Move Down</button>
+
+                                            <button class="submitButton w-100px" type="button" id="move-left">Move Left</button>
+                                            <button class="submitButton w-100px" type="button" id="rotate-left">Rotate Left</button>
+                                            <button class="submitButton w-100px" type="button" id="scale-y">Flip Vertical</button>
+                                        </div>
+                                        <div class="col-3">
+                                            <button class="submitButton submitButton-red" type="button" id="reset">Reset</button>
+                                            <button class="submitButton submitButton-green w-90px" type="button" id="save-button">Save Image</button>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
