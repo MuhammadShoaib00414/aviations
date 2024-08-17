@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Admin\Airline;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,5 +12,13 @@ class AirlineSetting extends Model
 
     protected $table = 'airlines_settings';
 
-    protected $fillable = ['keywords'];
+    protected $fillable = [
+        'airline_id', 
+        'keywords',
+    ];
+
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id');
+    }
 }

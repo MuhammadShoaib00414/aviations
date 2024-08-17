@@ -126,7 +126,7 @@
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-35px">Year</label>
+            <label class="w-100px">Year</label>
 
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>

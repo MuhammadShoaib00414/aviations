@@ -10,6 +10,7 @@ return new class extends Migration {
         Schema::create('airlines_settings', function (Blueprint $table) {
             $table->id();
             $table->text('keywords')->nullable(); 
+            $table->unsignedBigInteger('airline_id')->index();
             $table->timestamps();
         });
     }

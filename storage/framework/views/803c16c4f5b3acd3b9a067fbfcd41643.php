@@ -105,14 +105,14 @@
             <label class="w-60px">To </label>
             <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
-            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-            <label class="w-45px mt-4 fs-5">Period</label>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Year</label>
+
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
-                <option value="flight1">1</option>
-                <option value="flight2">2</option>
-                <option value="flight3">3</option>
+                <option value="flight1">2023</option>
+                <option value="flight2">2022</option>
+                <option value="flight3">2021</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
@@ -125,23 +125,24 @@
                 <option value="flight3">Mar</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-35px">Year</label>
 
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex ">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-100px  mt-4 fs-5">Period</label>
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
-                <option value="flight2">2022</option>
-                <option value="flight3">2021</option>
+                <option value="flight1">1</option>
+                <option value="flight2">2</option>
+                <option value="flight3">3</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton">
                 Submit
             </button>
         </div>
     </div>
-    <div class="darkbluebg px-2 py-1 text-light">Punctuality By Station</div>
+    <div class="BlueBg px-2 py-1 text-light">Punctuality By Station</div>
     <div class="data-table table-responsive  ">
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
             <thead>

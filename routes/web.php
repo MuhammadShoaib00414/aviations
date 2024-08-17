@@ -167,11 +167,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
         Route::delete('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'destroy'])->name('emailNotificationGroups.destroy');
 
-        Route::get('/airline_setting', function () {
+        /*Route::get('/airline_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_setting');
-        })->name('admin.airline-settings.index');
-
+        })->name('admin.airline-settings.index');*/
+        Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
+        
 
         Route::get('/sla_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_sla_setting');
@@ -273,6 +274,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete');
         // Show Flight
         Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight');
+        Route::delete('/delete-aircraft_id/{id}', [AircraftController::class, 'deleteAircraftIdFromFlight']);
         // Engine
         Route::post('/engine/add', [AircraftController::class, 'storeEngine'])->name('engine.store');
         Route::get('/engine/edit/{id}', [AircraftController::class, 'edit'])->name('engine.edit');

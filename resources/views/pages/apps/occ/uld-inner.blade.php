@@ -100,6 +100,16 @@
             <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Year</label>
+
+            <select class="input w-115px rounded h-25px" fdprocessedid="1ucp9a">
+                <option value="" disabled="" selected="">None</option>
+                <option value="flight1">2023</option>
+                <option value="flight2">2022</option>
+                <option value="flight3">2021</option>
+            </select>
+        </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-60px">Month</label>
 
             <select class="input w-115px rounded h-25px" fdprocessedid="hz4ws8">
@@ -107,16 +117,6 @@
                 <option value="flight1">Jan</option>
                 <option value="flight2">Feb</option>
                 <option value="flight3">Mar</option>
-            </select>
-        </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-35px">Year</label>
-
-            <select class="input w-115px rounded h-25px" fdprocessedid="1ucp9a">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
-                <option value="flight2">2022</option>
-                <option value="flight3">2021</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
