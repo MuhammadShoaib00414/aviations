@@ -69,7 +69,7 @@
             overflow-y: scroll
         }
         .darkBlueBtnHover {
-            background-color: #032e66 !important;
+            background-color: #2e4362 !important;
             /*            border: 2px solid #032e66 !important;*/
         }
         /*****************CHAT BODY *******************/
@@ -685,8 +685,8 @@
             background-color: var(--bs-gray-300);
         }
         .darkBlueBtnHover:disabled{
-            background-color: #032e66 !important;
-            border: 2px solid #032e66 !important;
+            background-color: #2e4362 !important;
+            border: 2px solid #2e4362 !important;
         }
         table#flights-container td {
             padding: 0px;
@@ -856,7 +856,7 @@
 
                             <!-- All Flights Begin -->
                                 <div class="tab-pane bg-color-white allFlightTab" id="AllFlightTab">
-                                    <div class="sticky mx-2">
+                                    <div class="sticky mx-3">
                                         <form class="w-100 position-relative" autocomplete="off">
                                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                             <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
@@ -867,8 +867,8 @@
                                             <span class="px-2 timeNow" id="timeNow"></span>
                                         </div>
                                     </div>
-                                    <div class="timeline-container scroll-y" style="height:70vh">
-                                        <div class="timeline w-100 timeline-5 " >
+                                    <div class="timeline-container ps-3 ">
+                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh" >
                                             <div class="timeline-items">
                                                 <table id="allFlightTable"></table>
                                                 <p class="total-flights-heading" id="all-total-flights"></p>
@@ -880,7 +880,7 @@
 
                             <!-- Arrival Flights Begin -->
                                 <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
-                                    <div class="sticky">
+                                    <div class="sticky mx-3">
                                         <form class="w-100 position-relative" autocomplete="off">
                                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                             <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
@@ -891,7 +891,7 @@
                                             <span class="px-2 timeNow" id="timeNow"></span>
                                         </div>
                                     </div>
-                                    <div class="timeline-container">
+                                    <div class="timeline-container ps-3">
                                         <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
                                             <div class="timeline-items">
                                                 <table id="allArrivalsFlightTable"></table>
@@ -904,7 +904,7 @@
 
                             <!-- Departure Flights Begin -->
                                 <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
-                                    <div class="sticky">
+                                    <div class="sticky mx-3">
                                         <form class="w-100 position-relative" autocomplete="off">
                                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                             <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
@@ -915,7 +915,7 @@
                                             <span class="px-2 timeNow" id="timeNow"></span>
                                         </div>
                                     </div>
-                                    <div class="timeline-container">
+                                    <div class="timeline-container ps-3">
                                         <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
                                             <div class="timeline-items">
                                                 <table id="allDeparturesFlightTable"></table>
@@ -930,7 +930,7 @@
 
                             <!-- Cancelled Flights Begin -->
                                 <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
-                                    <div class="sticky">
+                                    <div class="sticky mx-3">
                                         <form class="w-100 position-relative" autocomplete="off">
                                             <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                             <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
@@ -941,7 +941,7 @@
                                             <span class="px-2 timeNow" id="timeNow"></span>
                                         </div>
                                     </div>
-                                    <div class="timeline-container">
+                                    <div class="timeline-container ps-3">
                                         <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
                                             <div class="timeline-items">
                                                 <table id="cancelledFlightTable"></table>
