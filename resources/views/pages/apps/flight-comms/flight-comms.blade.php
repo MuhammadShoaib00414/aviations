@@ -863,7 +863,7 @@
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
-                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                         data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
@@ -896,7 +896,7 @@
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
-                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                         data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
@@ -930,7 +930,7 @@
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
-                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                         data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
@@ -964,7 +964,7 @@
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
-                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px" data-kt-scroll="true"
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
                                         data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
