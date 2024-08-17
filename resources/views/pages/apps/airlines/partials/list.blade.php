@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -98,7 +99,7 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6">
-                        <a href="{{ url('/airline_setting') }}"
+                        <a href="{{ url('/airline_setting/' . $airline->id) }}"
                             class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                 xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                                 stroke="currentColor" class="w-6 h-6 h-25px w-25px">
@@ -491,7 +492,7 @@
     @push('scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 
         <script>

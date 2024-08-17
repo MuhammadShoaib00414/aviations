@@ -964,7 +964,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
                         Add Airline Number
                     </h5>
@@ -1024,7 +1024,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
                         Add Airport Number
                     </h5>
@@ -1084,7 +1084,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
                         Add Supplier/Vendor Number
                     </h5>
@@ -1150,7 +1150,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
                         Add Staff Number
                     </h5>

@@ -55,7 +55,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
+                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Aircraft Registration
                         </h5>
@@ -677,7 +677,7 @@
             <div class="modal-content bg-light">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
+                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Bulk Change
                         </h5>
@@ -756,7 +756,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" id="engineModelLabel">
+                    <h5 class="modal-title fs-6 text-white fw-ligh" id="engineModelLabel">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px" alt="Icon">
                         Add Engine
                     </h5>
@@ -1052,7 +1052,7 @@
                                 <td class="text-nowrap">{{ $engine->name }}</td>
                                 <td class="text-nowrap">
                                     <a href="#" class="btn btn-sm btn-primary" onclick="editEngine({{ $engine->id }})">Edit</a>
-                                    <a href="#" class="btn btn-sm btn-danger deleteBtn" data-id="{{ $engine->id }}">Delete</a>
+                                    <a href="#" class="btn btn-sm btn-danger deleteEngineBtn" data-id="{{ $engine->id }}">Delete</a>
                                 </td>
                             </tr>
                         @endforeach
@@ -1062,11 +1062,12 @@
 
             <div class="col-lg-12 col-md-12 col-12">
                 <nav aria-label="Page navigation">
-                    <ul class="pagination justify-content-center mb-2">
-                        {{ $engines->links('pagination::bootstrap-4') }}
+                    <ul class="pagination justify-content-start mb-2">
+                        {{ $engines->links('pagination::bootstrap-5') }}
                     </ul>
                 </nav>
             </div>
+
         </div>
 
     </div>
@@ -1838,7 +1839,7 @@
                 });
             }
 
-            $('.deleteBtn').on('click',function (event){
+            $('.deleteEngineBtn').on('click',function (event){
                 var id = $(this).data('id');
 
                 // Show a confirmation dialog

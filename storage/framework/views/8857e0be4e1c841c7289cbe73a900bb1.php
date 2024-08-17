@@ -26,7 +26,7 @@
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active" data-bs-toggle="tab" href="#kt_tab_handling_airports" aria-selected="true" role="tab"
                 tabindex="-1">Handling Airports</button>
         </li>
-        
+
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 kt_tab_handling_airlines px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" href="#kt_tab_handling_airlines" id="handlingAirlines" aria-selected="false" role="tab" tabindex="-1">Handling Airlines</button>
         </li>
@@ -80,7 +80,7 @@
             <div class="modal-content bg-light">
                 <form id="addAirportForm" action="<?php echo e(route('admin.airport.saveAirport')); ?>">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-ligh" id="editEmailGroupLabel">
+                        <h5 class="modal-title fs-6 text-white fw-bold" id="editEmailGroupLabel">
                             <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
                             Add New Airport
                         </h5>
@@ -89,7 +89,7 @@
                         </button>
                     </div>
                     <div class="modal-body py-2" id="addAirportFormBody">
-                        
+
                     </div>
                     <div class="modal-footer pt-0">
                         <button class="submitButton w-100px">Save Changes</button>
@@ -113,7 +113,7 @@
                 airline_handling_airports();
                 $("#editAHA").css('display','none');
                 $('#viewAHA').css('display','block');
-            } 
+            }
         });
 
         $(document).on('click','.addAirport',function(){
@@ -123,7 +123,7 @@
                     $("#addAirportFormBody").html(response);
                     $('[data-control="select2"]').select2({ dropdownParent: "#addAirportForm" })
                     $('#addAirportModal').modal('show');
-                    
+
                 },
                 error: function(xhr, status, error) {
                     // Handle the error response
@@ -174,7 +174,7 @@
         });
 
         $(document).on('click','.removeTerminal3',function(){
-            
+
             $(this).closest('.row').remove();
             if($('.terminals3').length < 2){
                 $('.t-lable').closest('row').find('.col-sm-12').removeClass('d-flex');

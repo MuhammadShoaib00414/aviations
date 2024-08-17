@@ -172,34 +172,30 @@ class AircraftController extends Controller
                 $aircraft = Aircraft::find($id);
                 if ($aircraft) {
 
-                    if ($aircraft->airline_id !== $airlineId) {
+                    if ($airlineId !=null) {
                         $aircraft->airline_id = $airlineId;
                     }
-
-                    if ($aircraft->aircraft_type_id !== $aircraftType) {
+                    if($aircraftType !=null) {
                         $aircraft->aircraft_type_id = $aircraftType;
                     }
-
-                    if ($aircraft->config_a !== $fInput) {
+                    if($fInput !=null) {
                         $aircraft->config_a = $fInput;
                     }
 
-                    if ($aircraft->config_c !== $cInput) {
+                    if($cInput !=null) {
                         $aircraft->config_c = $cInput;
                     }
-
-                    if ($aircraft->config_w !== $wInput) {
+                    if($wInput !=null) {
                         $aircraft->config_w = $wInput;
                     }
 
-                    if ($aircraft->config_y !== $yInput) {
+                    if($yInput !=null) {
                         $aircraft->config_y = $yInput;
                     }
 
-                    if ($aircraft->flexi_config !== $flexiConfig) {
+                    if($flexiConfig !=null) {
                         $aircraft->flexi_config = $flexiConfig;
                     }
-
                     $aircraft->save();
                 }
             }
@@ -211,8 +207,7 @@ class AircraftController extends Controller
             }
 
     }
-
-
+    
     public function Aircraftreg_save(Request $request)
     {
 
@@ -346,8 +341,13 @@ class AircraftController extends Controller
             $aircraft->name = $request->name;
             $aircraft->mvt_name = $request->mvt_name;
             $aircraft->hex_code = $request->hex_code;
-            $aircraft->airline_id = $request->airline_id;
-            $aircraft->aircraft_type_id = $request->type_select;
+            if($request->airline_id != null) {
+                $aircraft->airline_id = $request->airline_id;
+            }
+            if($request->type_select != null) {
+                $aircraft->aircraft_type_id = $request->type_select;
+            }
+
             $aircraft->engine_id = $request->engine_id;
             $aircraft->delivery_date = $request->delivery_date;
             $aircraft->description = $request->description;
@@ -489,10 +489,32 @@ class AircraftController extends Controller
 
     public function aircraftShowFlight($id)
     {
-        $count_flights = Flight::where('aircraft_id', $id)->count();
-        $flights = Flight::where('aircraft_id', $id)->paginate(10);
+        $aircraft_id = $id;
+        $count_flights = Flight::where('aircraft_id', $aircraft_id)->where('status', 'Active')->count();
+        $flights = Flight::where('aircraft_id', $aircraft_id)
+            ->where('status', 'Active')->paginate(5);
         return view('pages.apps.aircraft_registration.aircraft-show-flight',
-            compact('flights', 'count_flights'));
+            compact('flights', 'count_flights','aircraft_id'));
+    }
+
+    // Delete Aircraft_id from Fight Table
+    public function deleteAircraftIdFromFlight($id)
+    {
+
+        try {
+            $aircraft_id = $id;
+            $flights = Flight::where('aircraft_id', $aircraft_id)->get();
+           if($flights->count() == 0){
+               return response()->json(['error' => 'No flight found'], 404);
+              }
+            foreach ($flights as $fl) {
+                $fl->aircraft_id = null;
+                $fl->save();
+            }
+            return response()->json(['message' => 'Aircraft removed from flight successfully'], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to remove aircraft from flight'], 500);
+        }
     }
 
     // Store Engine

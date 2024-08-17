@@ -97,7 +97,7 @@
         </div>
 
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-70px">Uld Type</label>
+            <label class="w-70px text-nowrap">Uld Type</label>
             <input class="input w-115px rounded h-25px" />
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">

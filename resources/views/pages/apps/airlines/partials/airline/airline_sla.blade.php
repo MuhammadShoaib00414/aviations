@@ -103,8 +103,7 @@
     </table>
 </div>
 
-<div class="modal fade" id="addServicesToAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="addServicesToAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <input type="hidden" name="airline_id" value="{{ $airline->id }}">

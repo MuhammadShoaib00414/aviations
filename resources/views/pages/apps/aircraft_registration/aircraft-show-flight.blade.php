@@ -5,10 +5,12 @@
 
     </style>
     @section('title')
-
+        Show Flight
     @endsection
 
-    <button type="button" class="submitButton submitButton-red">Delete</button>
+    <button type="button" class="submitButton submitButton-red" data-aircraft-id="{{ $aircraft_id }}"
+            onclick="deleteAircraft(this)">Delete
+    </button>
     <h2>Found Flights {{$count_flights}}</h2>
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
@@ -122,12 +124,23 @@
             </thead>
             <tbody>
 
-            <tr>
+
             @foreach($flights as $flight)
                 <tr>
                     <td class="text-nowrap">{{ $loop->iteration }}</td>
                     <td class="text-nowrap">{{ $flight->flight_info }}</td>
-                    <td class="text-nowrap">{{ $flight->sector }}</td>
+
+                    <td class="text-nowrap">
+                        @foreach($flight->sector_ldm as $sectorLdm)
+                            <div>
+                                <strong>PAX Booked:</strong> {{ $sectorLdm->pax_c_booked }}, {{ $sectorLdm->pax_y_booked }} <br>
+                                <strong>PAX Actual:</strong> {{ $sectorLdm->pax_c_actual }}, {{ $sectorLdm->pax_y_actual }} <br>
+                                <strong>Baggage:</strong> {{ $sectorLdm->baggage }} pcs <br>
+                                <strong>Cargo:</strong> {{ $sectorLdm->cargo }} kg
+                            </div>
+                        @endforeach
+
+                    </td>
                     <td class="text-nowrap">{{ $flight->aircraft->name }}</td>
                     <td class="text-nowrap">
                         STD: {{ date('d/M/y H:i', strtotime($flight->std)) }} <br>
@@ -147,8 +160,10 @@
                         FR : {{ date('d/M/y H:i', strtotime($flight->fr)) }} <br>
                         FRB : {{ date('d/M/y H:i', strtotime($flight->frb)) }} <br>
                     </td>
+
                     <td class="text-nowrap">
                         <div class="d-flex">
+
                             @foreach ($flight->messages as $message)
                                 @php
 
@@ -159,13 +174,15 @@
                                     @if(Str::contains($part, 'PRL'))
                                         <span class="py-1 w-50px label bg-color-pink">PRL</span>
                                     @elseif(Str::contains($part, 'MVT D'))
-                                        <span class="py-1 w-50px label bg-color-green">MVT D<span class="py-1 label rounded bg-color-grayDark">5</span></span>
+                                        <span class="py-1 w-50px label bg-color-green">MVT D<span
+                                                class="py-1 label rounded bg-color-grayDark">5</span></span>
                                     @elseif(Str::contains($part, 'MVT A'))
                                         <span class="py-1 w-50px label bg-color-blue">MVT A</span>
                                     @elseif(Str::contains($part, 'PSM'))
                                         <span class="py-1 w-50px label bg-color-yellow">PSM</span>
                                     @elseif(Str::contains($part, 'PTM'))
-                                        <span class="py-1 w-50px label bg-color-pink">PTM<span class="py-1 label rounded bg-color-grayDark">2</span></span>
+                                        <span class="py-1 w-50px label bg-color-pink">PTM<span
+                                                class="py-1 label rounded bg-color-grayDark">2</span></span>
                                     @elseif(Str::contains($part, 'CPM'))
                                         <span class="py-1 w-50px label bg-color-green">CPM</span>
                                     @elseif(Str::contains($part, 'LDM'))
@@ -184,16 +201,67 @@
                     <td class="text-nowrap">{{ $flight->pax_y_actual }}</td>
                     <td class="text-nowrap">{{ $flight->pax_inf_actual }}</td>
                 </tr>
-                @endforeach
-
-                </tr>
+            @endforeach
 
             </tbody>
-            {{$flights->links()}}
         </table>
+        <div class="col-lg-12 col-md-12 col-12">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-start mb-2">
+                    {{ $flights->links('pagination::bootstrap-5') }}
+                </ul>
+            </nav>
+        </div>
     </div>
 
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script>
+        function deleteAircraft(button) {
+            var aircraftId = $(button).data('aircraft-id');
+
+            // Show a confirmation dialog
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You are about to delete this.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/delete-aircraft_id/' + aircraftId,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            // Show a success message
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: 'Deleted successfully.',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+
+                            window.location.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Failed to delete: ' + xhr.responseText
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+    </script>
 </x-default-layout>
