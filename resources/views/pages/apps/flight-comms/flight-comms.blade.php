@@ -791,7 +791,7 @@
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide" >
                 <div class="card card-flush leftSideSticky">
-                    <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
+                    <div class="card-header p-2 pt-4" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
@@ -861,7 +861,7 @@
                     <div class="tab-content">
                         <!-- All Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 allFlightTab" id="AllFlightTab">
-                                <form class="w-100 position-relative p-3" autocomplete="off">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                     <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
                                 </form>
@@ -871,7 +871,7 @@
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                                         data-kt-scroll-offset="5px">
-                                        <div class="card card-flush mx-1" id="checking">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
                                             <div class="header-container fw-bold">
                                                 <span class="text-danger headerDate"></span>
@@ -894,7 +894,7 @@
 
                         <!-- Arrival Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
-                                <form class="w-100 position-relative p-3" autocomplete="off">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                     <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
                                 </form>
@@ -904,7 +904,7 @@
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                                         data-kt-scroll-offset="5px">
-                                        <div class="card card-flush mx-1" id="checking">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
 
                                                 <div class="header-container fw-bold">
@@ -928,7 +928,7 @@
 
                         <!-- Departure Flights Begin -->
                             <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
-                                <form class="w-100 position-relative p-3" autocomplete="off">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                     <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
                                 </form>
@@ -938,7 +938,7 @@
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                                         data-kt-scroll-offset="5px">
-                                        <div class="card card-flush mx-1" id="checking">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
 
                                                 <div class="header-container fw-bold">
@@ -962,7 +962,7 @@
 
                         <!-- Cancelled Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
-                                <form class="w-100 position-relative p-3" autocomplete="off">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
                                     <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
                                     <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
                                 </form>
@@ -972,7 +972,7 @@
                                         data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                                         data-kt-scroll-offset="5px">
-                                        <div class="card card-flush mx-1" id="checking">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
                                             <div class="header-container fw-bold">
                                                 <span class="text-danger headerDate"></span>
