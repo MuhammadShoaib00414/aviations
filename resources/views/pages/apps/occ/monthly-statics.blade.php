@@ -3,6 +3,17 @@
     @section('title')
         Monthly Statistics
     @endsection
+    <style>
+        label {
+    display: inline-block;
+    max-width: 100%;
+    margin-bottom: 5px;
+    text-align: end;
+    margin-top: 0.15rem;
+    padding-right: 8px;
+    font-weight: 500;
+}
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">

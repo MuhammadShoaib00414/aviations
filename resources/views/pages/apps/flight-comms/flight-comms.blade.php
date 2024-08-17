@@ -61,6 +61,7 @@
         }
         .darkBlueBtnHover {
             background-color: #2e4362 !important;
+            background-color: #2e4362 !important;
             /*            border: 2px solid #032e66 !important;*/
         }
         /*****************CHAT BODY *******************/
@@ -678,6 +679,8 @@
         .darkBlueBtnHover:disabled{
             background-color: #2e4362 !important;
             border: 2px solid #2e4362 !important;
+            background-color: #2e4362 !important;
+            border: 2px solid #2e4362 !important;
         }
         table#flights-container td {
             padding: 0px;
@@ -923,7 +926,7 @@
                             </div>
                         <!-- Arrival Flights End -->
 
-                        <!-- Departure Flights Begin --> 
+                        <!-- Departure Flights Begin -->
                             <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
                                 <form class="w-100 position-relative p-3" autocomplete="off">
                                     <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
@@ -970,7 +973,7 @@
                                         data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
                                         data-kt-scroll-offset="5px">
                                         <div class="card card-flush mx-1" id="checking">
-                                            
+
                                             <div class="header-container fw-bold">
                                                 <span class="text-danger headerDate"></span>
                                                 <span class="px-2 timeNow" id="timeNow"></span>
