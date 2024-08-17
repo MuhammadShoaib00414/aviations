@@ -483,7 +483,9 @@ td {
 #tabgeneral td,
 .airlineDetailsTable td {
     font-size: 0.85rem !important;
-    text-align: center;
+    text-align: left;
+    text-wrap: nowrap;
+    padding: 3px 20px !important;
     font-weight: 400;
     vertical-align: middle;
     border: none !important;
@@ -1007,6 +1009,7 @@ table.table-responsive {
 .w-115px{
     width: 115px !important;
 }
-.BlueBg{
+.BlueBg
+{
     background-color: #2e4362 !important;
 }

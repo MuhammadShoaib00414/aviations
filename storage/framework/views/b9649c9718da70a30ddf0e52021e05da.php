@@ -14,10 +14,12 @@
 
     </style>
     <?php $__env->startSection('title'); ?>
-
+        Show Flight
     <?php $__env->stopSection(); ?>
 
-    <button type="button" class="submitButton submitButton-red">Delete</button>
+    <button type="button" class="submitButton submitButton-red" data-aircraft-id="<?php echo e($aircraft_id); ?>"
+            onclick="deleteAircraft(this)">Delete
+    </button>
     <h2>Found Flights <?php echo e($count_flights); ?></h2>
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
@@ -131,12 +133,23 @@
             </thead>
             <tbody>
 
-            <tr>
+
             <?php $__currentLoopData = $flights; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $flight): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                 <tr>
                     <td class="text-nowrap"><?php echo e($loop->iteration); ?></td>
                     <td class="text-nowrap"><?php echo e($flight->flight_info); ?></td>
-                    <td class="text-nowrap"><?php echo e($flight->sector); ?></td>
+
+                    <td class="text-nowrap">
+                        <?php $__currentLoopData = $flight->sector_ldm; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $sectorLdm): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <div>
+                                <strong>PAX Booked:</strong> <?php echo e($sectorLdm->pax_c_booked); ?>, <?php echo e($sectorLdm->pax_y_booked); ?> <br>
+                                <strong>PAX Actual:</strong> <?php echo e($sectorLdm->pax_c_actual); ?>, <?php echo e($sectorLdm->pax_y_actual); ?> <br>
+                                <strong>Baggage:</strong> <?php echo e($sectorLdm->baggage); ?> pcs <br>
+                                <strong>Cargo:</strong> <?php echo e($sectorLdm->cargo); ?> kg
+                            </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+
+                    </td>
                     <td class="text-nowrap"><?php echo e($flight->aircraft->name); ?></td>
                     <td class="text-nowrap">
                         STD: <?php echo e(date('d/M/y H:i', strtotime($flight->std))); ?> <br>
@@ -157,8 +170,10 @@
                         FR : <?php echo e(date('d/M/y H:i', strtotime($flight->fr))); ?> <br>
                         FRB : <?php echo e(date('d/M/y H:i', strtotime($flight->frb))); ?> <br>
                     </td>
+
                     <td class="text-nowrap">
                         <div class="d-flex">
+
                             <?php $__currentLoopData = $flight->messages; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                 <?php
 
@@ -169,13 +184,15 @@
                                     <?php if(Str::contains($part, 'PRL')): ?>
                                         <span class="py-1 w-50px label bg-color-pink">PRL</span>
                                     <?php elseif(Str::contains($part, 'MVT D')): ?>
-                                        <span class="py-1 w-50px label bg-color-green">MVT D<span class="py-1 label rounded bg-color-grayDark">5</span></span>
+                                        <span class="py-1 w-50px label bg-color-green">MVT D<span
+                                                class="py-1 label rounded bg-color-grayDark">5</span></span>
                                     <?php elseif(Str::contains($part, 'MVT A')): ?>
                                         <span class="py-1 w-50px label bg-color-blue">MVT A</span>
                                     <?php elseif(Str::contains($part, 'PSM')): ?>
                                         <span class="py-1 w-50px label bg-color-yellow">PSM</span>
                                     <?php elseif(Str::contains($part, 'PTM')): ?>
-                                        <span class="py-1 w-50px label bg-color-pink">PTM<span class="py-1 label rounded bg-color-grayDark">2</span></span>
+                                        <span class="py-1 w-50px label bg-color-pink">PTM<span
+                                                class="py-1 label rounded bg-color-grayDark">2</span></span>
                                     <?php elseif(Str::contains($part, 'CPM')): ?>
                                         <span class="py-1 w-50px label bg-color-green">CPM</span>
                                     <?php elseif(Str::contains($part, 'LDM')): ?>
@@ -194,19 +211,70 @@
                     <td class="text-nowrap"><?php echo e($flight->pax_y_actual); ?></td>
                     <td class="text-nowrap"><?php echo e($flight->pax_inf_actual); ?></td>
                 </tr>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-
-                </tr>
+            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
 
             </tbody>
-            <?php echo e($flights->links()); ?>
-
         </table>
+        <div class="col-lg-12 col-md-12 col-12">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-start mb-2">
+                    <?php echo e($flights->links('pagination::bootstrap-5')); ?>
+
+                </ul>
+            </nav>
+        </div>
     </div>
 
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script>
+        function deleteAircraft(button) {
+            var aircraftId = $(button).data('aircraft-id');
+
+            // Show a confirmation dialog
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'You are about to delete this.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/delete-aircraft_id/' + aircraftId,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            // Show a success message
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: 'Deleted successfully.',
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+
+                            window.location.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'Failed to delete: ' + xhr.responseText
+                            });
+                        }
+                    });
+                }
+            });
+        }
+
+    </script>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>

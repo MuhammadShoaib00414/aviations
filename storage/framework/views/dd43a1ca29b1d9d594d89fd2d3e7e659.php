@@ -12,12 +12,39 @@
         Pax Report Detail
     <?php $__env->stopSection(); ?>
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">OCC</a></li>
                 <li><a href="#" aria-current="page">Pax Report</a></li>
-                <li><a href="#">Deatails</a></li>
+                <li><a href="#">Details</a></li>
             </ul>
         </div>
     </div>
@@ -116,25 +143,9 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex pe-2">
-            <input class="form-check-input w-20px h-15px mt-1" type="radio">
-            <label class="w-55px mt-4 fs-5">From</label>
-            <input type="date" class=" input rounded h-25px" placeholder="">
-        </div>
-        <div class="col-lg-2 col-sm-6 mt-4 d-flex  ">
-            <label class="w-75px">To </label>
-            <input type="date" placeholder="" class="input rounded h-25px" id="input4">
-        </div>
-        <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
-            <button type="submit" class="submitButton">
-                Submit
-            </button>
-        </div>
-    </div>
-    <div class="row">
         <div class="col-6 px-1">
             <div class="card p-3">
-                <div class="darkbluebg px-2 py-1 text-light">Arrivals</div>
+                <div class="BlueBg px-2 py-1 text-light">Arrivals</div>
                 <div class="row mt-2">
                     <div class="col searchCol">
                         <div class="d-flex align-items-center position-relative my-1">
@@ -1844,7 +1855,7 @@
         </div>
         <div class="col-6 px-1">
             <div class="card p-3">
-                <div class="darkbluebg px-2 py-1 text-light">Departures</div>
+                <div class="BlueBg px-2 py-1 text-light">Departures</div>
                 <div class="row mt-2">
                     <div class="col searchCol">
                         <div class="d-flex align-items-center position-relative my-1">

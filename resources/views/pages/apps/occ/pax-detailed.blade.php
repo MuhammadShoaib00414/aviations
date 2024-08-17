@@ -115,8 +115,8 @@
             <label class="w-60px">To </label>
             <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-60px">Month</label>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-115px ">Month</label>
 
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
