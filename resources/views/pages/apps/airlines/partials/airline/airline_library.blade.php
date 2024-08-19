@@ -492,118 +492,115 @@
 
 @push('scripts')
     <script>
-$('#toggleInputButton').change(function() {
-    if ($(this).is(":checked")) {
-        $('#readAndsignModal').modal('show');
-    } else {
-        $('#readAndsignModal').modal('hide');
-        clearInputs();
-    }
-});
-function clearInputs() {
-    document.getElementById('userSelect').value = '';
-    document.getElementById('timeLimit').value = '';
-}
-// Add click event handler to the button
-$('#addLibraryButton').on('click', function() {
-
-    $('#library_id').val('');
-    $('#library_name').val('');
-    $('#library_abbr').val('');
-    $('#folder_id').val('');
-    $('#new_folder').val('');
-    $('#type').val('');
-    $('#issue_date').val('');
-    $('#effective_date').val('');
-    $('#edition').val('');
-    $('#details').val('');
-    $('#userSelect').val('');
-    $('#timeLimit').val('');
-    $('.location-checkbox').prop('checked', false);
-    $('#location' + location.location_id).prop('checked', false);
-});
-
-$('#assignForm').submit(function(e) {
-    e.preventDefault();
-    $('#readAndsignModal').modal('hide');
-    $('#addnewlibrarymodal').modal('show');
-});
-
-function library_save() {
-    const selectedUser = $('#userSelect').val();
-    const timeLimit = $('#timeLimit').val();
-
-    var selectedLocations = [];
-    $('input[type=checkbox].dropdown-item:checked').each(function() {
-        var value = $(this).val();
-        if (value !== 'on') {
-            selectedLocations.push(value);
+        $('#toggleInputButton').change(function() {
+            if ($(this).is(":checked")) {
+                $('#readAndsignModal').modal('show');
+            } else {
+                $('#readAndsignModal').modal('hide');
+                clearInputs();
+            }
+        });
+        function clearInputs() {
+            document.getElementById('userSelect').value = '';
+            document.getElementById('timeLimit').value = '';
         }
-    });
-    var airlineId = window.location.pathname.split('/').pop();
-    var id = $('#library_id').val();
-    var name = $('#library_name').val();
-    var abb = $('#library_abbr').val();
-    var folder_id = $('#folder_id').val();
-    var new_folder = $('#new_folder').val();
-    var type = $('#type').val();
-    var issue_date = $('#issue_date').val();
-    var effective_date = $('#effective_date').val();
-    var edition = $('#edition').val();
-    var details = $('#details').val();
 
-    console.log('the selected locations are', selectedLocations);
+        // Add click event handler to the button
+        $('#addLibraryButton').on('click', function() {
 
-    var data = {
-        id: id,
-        airline_id: airlineId,
-        location: selectedLocations,
-        name: name,
-        abbr: abb,
-        folder_id: folder_id,
-        new_folder: new_folder,
-        type: type,
-        issue_date: issue_date,
-        effective_date: effective_date,
-        edition: edition,
-        details: details,
-        selectedUser: selectedUser,
-        timeLimit: timeLimit
-    };
+            $('#library_id').val('');
+            $('#library_name').val('');
+            $('#library_abbr').val('');
+            $('#folder_id').val('');
+            $('#new_folder').val('');
+            $('#type').val('');
+            $('#issue_date').val('');
+            $('#effective_date').val('');
+            $('#edition').val('');
+            $('#details').val('');
+            $('#userSelect').val('');
+            $('#timeLimit').val('');
+            $('.location-checkbox').prop('checked', false);
+            $('#location' + location.location_id).prop('checked', false);
+        });
 
-    $.ajax({
-        type: 'POST',
-        url: "{{ route('admin.airline.airline_library_save') }}",
-        data: data,
-        headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        },
-        success: function(response) {
-            console.log(response);
-            $('#addnewlibrarymodal').modal('hide');
+        $('#assignForm').submit(function(e) {
+            e.preventDefault();
             $('#readAndsignModal').modal('hide');
-            $('.modal-backdrop').remove();
-            Airline_LibraryTable.ajax.reload();
-            Swal.fire({
-                icon: 'success',
-                title: response.message,
-                confirmButtonText: 'OK',
+            $('#addnewlibrarymodal').modal('show');
+        });
+
+        function library_save() {
+            const selectedUser = $('#userSelect').val();
+            const timeLimit = $('#timeLimit').val();
+
+            var selectedLocations = [];
+            $('input[type=checkbox].dropdown-item:checked').each(function() {
+                var value = $(this).val();
+                if (value !== 'on') {
+                    selectedLocations.push(value);
+                }
             });
-        },
-        error: function() {
-            Swal.fire({
-                icon: 'error',
-                title: 'Error occurred.',
-                confirmButtonText: 'OK',
-            });
-        },
-    });
-}
+            var airlineId = window.location.pathname.split('/').pop();
+            var id = $('#library_id').val();
+            var name = $('#library_name').val();
+            var abb = $('#library_abbr').val();
+            var folder_id = $('#folder_id').val();
+            var new_folder = $('#new_folder').val();
+            var type = $('#type').val();
+            var issue_date = $('#issue_date').val();
+            var effective_date = $('#effective_date').val();
+            var edition = $('#edition').val();
+            var details = $('#details').val();
 
 
+            var data = {
+                id: id,
+                airline_id: airlineId,
+                location: selectedLocations,
+                name: name,
+                abbr: abb,
+                folder_id: folder_id,
+                new_folder: new_folder,
+                type: type,
+                issue_date: issue_date,
+                effective_date: effective_date,
+                edition: edition,
+                details: details,
+                selectedUser: selectedUser,
+                timeLimit: timeLimit
+            };
+
+            $.ajax({
+                type: 'POST',
+                url: "{{ route('admin.airline.airline_library_save') }}",
+                data: data,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    console.log(response);
+                    $('#addnewlibrarymodal').modal('hide');
+                    $('#readAndsignModal').modal('hide');
+                    $('.modal-backdrop').remove();
+                    Airline_LibraryTable.ajax.reload();
+                    Swal.fire({
+                        icon: 'success',
+                        title: response.message,
+                        confirmButtonText: 'OK',
+                    });
+                },
+                error: function() {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error occurred.',
+                        confirmButtonText: 'OK',
+                    });
+                },
+            });
+        }
 
         function editFolder(id) {
-            console.log('Edit folder clicked with id:', id);
 
             $.ajax({
                 type: 'get',
@@ -671,285 +668,7 @@ function library_save() {
             }
         });
 
-        $(document).ready(function() {
-            var selectAllCheckbox = document.getElementById('selectAll');
-            var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
-
-            selectAllCheckbox.addEventListener('change', function() {
-                locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.checked = selectAllCheckbox.checked;
-                });
-            });
-
-            locationCheckboxes.forEach(function(checkbox) {
-                checkbox.addEventListener('change', function() {
-                    if (!this.checked) {
-                        selectAllCheckbox.checked = false;
-                    } else {
-                        var allChecked = true;
-                        locationCheckboxes.forEach(function(locationCheckbox) {
-                            if (!locationCheckbox.checked) {
-                                allChecked = false;
-                            }
-                        });
-                        selectAllCheckbox.checked = allChecked;
-                    }
-                });
-            });
-        });
-
-        $(document).ready(function() {
-            var Airlinelibrarytable;
-
-            var selectedfolderId;
-
-            $('.nav-tabs a:first').tab('show');
-
-            $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                var targetTabId = $(e.target).attr('href');
-                $(targetTabId).find('.nav-tabs a:first').tab('show');
-            });
-
-            $('.nav-link').on('click', function () {
-                var folderId = $(this).data('folder-id');
-                fetchSubfolders(folderId);
-
-                selectedfolderId = $(this).data('folder-id');
-                Airlinelibrarytable.ajax.reload();
-            });
-            $('#searchlibrary').on('keyup', function() {
-
-                var searchValue = $(this).val();
-
-                Airlinelibrarytable.search(searchValue).draw();
-            });
-
-            function fetchSubfolders(folderId) {
-                $.ajax({
-                    url: '/get-subfolders',
-                    method: 'GET',
-                    data: { folder_id: folderId },
-                    success: function (response) {
-                        renderSubfolders(response.subfolders);
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('Error fetching subfolders:', error);
-                    }
-                });
-            }
-
-            function renderSubfolders(subfolders) {
-                var subfoldersTabList = $('#subfoldersTabList');
-                subfoldersTabList.empty();
-
-                $.each(subfolders, function (index, subfolder) {
-                    var listItem = $('<li>', {
-                        class: 'nav-item-inner',
-                        role: 'presentation'
-                    });
-
-                    var link = $('<a>', {
-                        class: 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0',
-                        role: 'tab',
-                        'data-bs-toggle': 'tab',
-                        href: '#subfolder-' + subfolder.id,
-                        text: subfolder.name
-                    });
-
-                    link.on('click', function () {
-                        selectedfolderId = $(this).data('folder-id');
-                        Airlinelibrarytable.ajax.reload();
-                    });
-
-                    link.attr('data-folder-id', subfolder.id);
-
-                    listItem.append(link);
-                    subfoldersTabList.append(listItem);
-                });
-            }
-
-            function initializeDataTable() {
-                if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
-                    $('#kt_table_airline_library2').DataTable().destroy();
-                }
-                var airlineId = window.location.pathname.split('/').pop();
-
-                Airlinelibrarytable = $('#kt_table_airline_library2').DataTable({
-                    processing: true,
-                    serverSide: true,
-                    searching: false,
-                    ajax: {
-                        url: "/admin/airline/library/index",
-                        type: "GET",
-                        data: function (d) {
-                            d.airline_id = airlineId;
-                            d.folder_id = selectedfolderId;
-                        },
-                    },
-                    columns: [{
-                        data: 'select',
-                        name: 'select',
-                        orderable: false,
-                        searchable: false,
-                        render: function(data, type, row, meta) {
-                            return '<input type="checkbox" class="select-row" data-id="' + row
-                                .id + '">';
-                        }
-                    },
-                        {
-                            data: 'DT_RowIndex',
-                            name: 'DT_RowIndex',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'name',
-                            name: 'name',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'abbr',
-                            name: 'abbr',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'type',
-                            name: 'type',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'read_and_sign',
-                            name: 'read_and_sign',
-                            render: function(data, type, row, meta) {
-                                return data !== null ? data : 'x';
-                            }
-                        },
-                        {
-                            data: 'location',
-                            name: 'location',
-                            class: 'text-nowrap',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'issue_date',
-                            name: 'issue_date',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'effective_date',
-                            name: 'effective_date',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'edition_no',
-                            name: 'edition_no',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'created_at',
-                            name: 'created_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                return row.created_by_user !== null ? data : '';
-                            }
-                        },
-                        {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'uploaded_at',
-                            name: 'uploaded_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                return row.uploaded_by_user !== null ? data : '';
-                            }
-                        },
-                        {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'updated_at',
-                            name: 'updated_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                return row.updated_by_user !== null ? data : '';
-                            }
-                        },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'document_id',
-                            name: 'attachments',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                if (data === null) {
-                                    return '<button class="btn btn-sm btn-outline-primary blueBtn" data-id="' +
-                                        row.id +
-                                        '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
-                                } else {
-                                    var viewUrl =
-                                        '{{ route('admin.documents.show', ':libraryId') }}';
-                                    viewUrl = viewUrl.replace(':libraryId', row.id);
-
-                                    var downloadUrl =
-                                        '{{ route('admin.documents.download', ':libraryId') }}';
-                                    downloadUrl = downloadUrl.replace(':libraryId', row.id);
-
-                                    return '<div class="btn-group" role="group">' +
-                                        '<a href="' + viewUrl +
-                                        '" target="_blank" class="btn btn-sm btn-outline-primary editBtn">View</a>' +
-                                        '<a href="' + downloadUrl +
-                                        '" class="btn btn-sm btn-outline-secondary blueBtn">Download</a>' +
-                                        '<button type="button" class="btn btn-sm btn-outline-danger deleteBtn" data-id="' +
-                                        row.id + '" onclick="destroy_document(' + row.id +
-                                        ')">Delete</button>' +
-                                        '</div>';
-                                }
-                            }
-                        },
-                        {
-                            data: 'actions',
-                            name: 'actions',
-                            class: 'text-nowrap',
-                            orderable: false,
-                            searchable: false
-                        },
-                    ],
-                    columnDefs: [
-                        {
-                            targets: [0, 1],
-                            width: "5%"
-                        }
-                    ],
-                    order: [[1, 'asc']],
-                    rawColumns: [0, 15]
-                });
-            }
-
-            $('[href="#tablibrary"]').on('shown.bs.tab', function(e) {
-                initializeDataTable();
-            });
-
-            $(document).on('click', '#uploadButton', function() {
-                $('#uploadModal').modal('show');
-                var libraryId = $(this).data('id');
-                $('#library_id').val(libraryId);
-            });
-
-
-
-
-        });
-
-
+        
 
         function upload_document() {
             var library_id = $('#library_id').val();

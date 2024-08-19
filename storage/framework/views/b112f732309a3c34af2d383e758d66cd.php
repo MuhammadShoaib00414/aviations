@@ -70,6 +70,7 @@
         }
         .darkBlueBtnHover {
             background-color: #2e4362 !important;
+            background-color: #2e4362 !important;
             /*            border: 2px solid #032e66 !important;*/
         }
         /*****************CHAT BODY *******************/
@@ -687,6 +688,8 @@
         .darkBlueBtnHover:disabled{
             background-color: #2e4362 !important;
             border: 2px solid #2e4362 !important;
+            background-color: #2e4362 !important;
+            border: 2px solid #2e4362 !important;
         }
         table#flights-container td {
             padding: 0px;
@@ -787,6 +790,9 @@
             margin-bottom: 0px;
             margin-top: 0px;
         }
+        .tab-content{
+            overflow :unset;
+        }
     </style>
 
     <?php $__env->stopPush(); ?>
@@ -794,8 +800,7 @@
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide" >
                 <div class="card card-flush leftSideSticky">
-                    <div class="card-header p-2 pt-4 mx-1" id="kt_chat_contacts_header">
-
+                    <div class="card-header p-2 pt-4" id="kt_chat_contacts_header">
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
@@ -819,14 +824,12 @@
                                 <div class="m-demo__preview m-demo__preview--btn ">
                                     <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 w-65px darkBlueBtnHover dateSubmitButton">Submit</button>
 
-                                    <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn today_flights">Today</button>
+                                    <button type="button" id="today_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 deleteBtn btn-active-danger btn-active-color-white filterBtn">Today</button>
 
                                     <button type="button" id="refresh" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 editBtn btn-active-warning btn-active-color-white">Refresh</button>
                                 </div>
                             </div>
                         </div>
-
-                        
                         <div class="w-100 position-relative nav nav-tabs" style="border-bottom:none;">
                             <a role="tab" id="all_flights" aria-selected="false" href="#AllFlightTab" data-bs-toggle="tab">
                                 <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 filterBtn text-dark" style="margin-left: 0px!important;">All</button>
@@ -849,110 +852,144 @@
                             </a>
                         </div>
 
+                        
+
+
                     </div>
+                    <div class="tab-content">
+                        <!-- All Flights Begin -->
+                            <div class="tab-pane bg-color-white w-100 allFlightTab" id="AllFlightTab">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
+                                </form>
+                                <div class="card-body p-1 " id="kt_chat_contacts_body">
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
+                                        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                                        data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                        data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                        data-kt-scroll-offset="5px">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
-                    <div class="card-body py-2 px-0">
-                        <div class="tab-content w-100">
+                                            <div class="header-container fw-bold">
+                                                <span class="text-danger headerDate"></span>
+                                                <span class="px-2 timeNow" id="timeNow"></span>
+                                            </div>
 
-                            <!-- All Flights Begin -->
-                                <div class="tab-pane bg-color-white allFlightTab" id="AllFlightTab">
-                                    <div class="sticky mx-3">
-                                        <form class="w-100 position-relative" autocomplete="off">
-                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
-                                        </form>
-
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
-                                    </div>
-                                    <div class="timeline-container ps-3 ">
-                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh" >
-                                            <div class="timeline-items">
-                                                <table id="allFlightTable"></table>
-                                                <p class="total-flights-heading" id="all-total-flights"></p>
+                                            <div class="card-body p-0 pt-0">
+                                                <div class="timeline timeline-5">
+                                                    <div class="timeline-items">
+                                                        <table id="allFlightTable"></table>
+                                                        <p class="total-flights-heading" id="all-total-flights"></p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            <!-- All Flights End -->
+                            </div>
+                        <!-- All Flights End -->
 
-                            <!-- Arrival Flights Begin -->
-                                <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
-                                    <div class="sticky mx-3">
-                                        <form class="w-100 position-relative" autocomplete="off">
-                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
-                                        </form>
+                        <!-- Arrival Flights Begin -->
+                            <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
+                                </form>
+                                <div class="card-body p-1 " id="kt_chat_contacts_body">
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
+                                        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                                        data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                        data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                        data-kt-scroll-offset="5px">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
-                                    </div>
-                                    <div class="timeline-container ps-3">
-                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
-                                            <div class="timeline-items">
-                                                <table id="allArrivalsFlightTable"></table>
-                                                <p class="total-flights-heading" id="arr-total-flights"></p>
+
+                                                <div class="header-container fw-bold">
+                                                    <span class="text-danger headerDate"></span>
+                                                    <span class="px-2 timeNow" id="timeNow"></span>
+                                                </div>
+
+                                            <div class="card-body p-0 pt-0">
+                                                <div class="timeline timeline-5">
+                                                    <div class="timeline-items">
+                                                        <table id="allArrivalsFlightTable"></table>
+                                                        <p class="total-flights-heading" id="arr-total-flights"></p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            <!-- Arrival Flights End -->
+                            </div>
+                        <!-- Arrival Flights End -->
 
-                            <!-- Departure Flights Begin -->
-                                <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
-                                    <div class="sticky mx-3">
-                                        <form class="w-100 position-relative" autocomplete="off">
-                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
-                                        </form>
+                        <!-- Departure Flights Begin -->
+                            <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
+                                </form>
+                                <div class="card-body p-1 " id="kt_chat_contacts_body">
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
+                                        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                                        data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                        data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                        data-kt-scroll-offset="5px">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
 
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
-                                    </div>
-                                    <div class="timeline-container ps-3">
-                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
-                                            <div class="timeline-items">
-                                                <table id="allDeparturesFlightTable"></table>
-                                                <p class="total-flights-heading" id="dep-total-flights"></p>
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                    
-                                </div>
-                            <!-- Departure Flights End -->
+                                                <div class="header-container fw-bold">
+                                                    <span class="text-danger headerDate"></span>
+                                                    <span class="px-2 timeNow" id="timeNow"></span>
+                                                </div>
 
-                            <!-- Cancelled Flights Begin -->
-                                <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
-                                    <div class="sticky mx-3">
-                                        <form class="w-100 position-relative" autocomplete="off">
-                                            <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                            <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
-                                        </form>
-
-                                        <div class="header-container fw-bold">
-                                            <span class="text-danger headerDate"></span>
-                                            <span class="px-2 timeNow" id="timeNow"></span>
-                                        </div>
-                                    </div>
-                                    <div class="timeline-container ps-3">
-                                        <div class="timeline w-100 timeline-5 scroll-y" style="height:70vh">
-                                            <div class="timeline-items">
-                                                <table id="cancelledFlightTable"></table>
-                                                <p class="total-flights-heading" id="cancelled-total-flights"></p>
+                                            <div class="card-body p-0 pt-0">
+                                                <div class="timeline timeline-5">
+                                                    <div class="timeline-items">
+                                                        <table id="allDeparturesFlightTable"></table>
+                                                        <p class="total-flights-heading" id="dep-total-flights"></p>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            <!-- Cancelled Flights End -->
+                            </div>
+                        <!-- Departure Flights End -->
 
-                        </div>
+                        <!-- Cancelled Flights Begin -->
+                            <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
+                                <form class="w-100 position-relative py-3 px-2" autocomplete="off">
+                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
+                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
+                                </form>
+                                <div class="card-body p-1 " id="kt_chat_contacts_body">
+                                    <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
+                                        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+                                        data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_toolbar, #kt_app_toolbar, #kt_footer, #kt_app_footer, #kt_chat_contacts_header"
+                                        data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_contacts_body"
+                                        data-kt-scroll-offset="5px">
+                                        <div class="card card-flush ms-1 me-2" id="checking">
+
+                                            <div class="header-container fw-bold">
+                                                <span class="text-danger headerDate"></span>
+                                                <span class="px-2 timeNow" id="timeNow"></span>
+                                            </div>
+
+                                            <div class="card-body p-0 pt-0">
+                                                <div class="timeline timeline-5">
+                                                    <div class="timeline-items">
+                                                        <table id="cancelledFlightTable"></table>
+                                                        <p class="total-flights-heading" id="cancelled-total-flights"></p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <!-- Cancelled Flights End -->
                     </div>
                 </div>
             </div>
