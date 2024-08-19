@@ -101,6 +101,14 @@
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('FHR')); ?>" target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">FHR</span>
+                                </a>
+                            </div>
+                            <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('License-approval')); ?>" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
@@ -292,6 +300,14 @@
                             <span class="menu-title">Upload Staff List</span>
                         </a>
                     </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">My duties</span>
+                        </a>
+                    </div>
                 </div>
             </div>
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
@@ -350,6 +366,14 @@
 								<span class="bullet bullet-dot "></span>
 							</span>
                             <span class="menu-title">Flight Watch</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0"  href="<?php echo e(route('turnaround-watch')); ?>" target="_blank">
+                            <span class="menu-icon  ms-6 me-0">
+								<span class="bullet bullet-dot "></span>
+							</span>
+                            <span class="menu-title">Turnaround Watch</span>
                         </a>
                     </div>
                     <div class="menu-item pt-1">
@@ -455,22 +479,8 @@
                 </div>
             </div>
 
-            <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
-                    <span class="menu-icon">
-                        <i class="fa fa-lg fa-fw fa fa-tasks"></i>
-                    </span>
-                    <span class="menu-title">My Duties</span>
-                </a>
-            </div>
-            <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
-                    <span class="menu-icon">
-                        <i class="fa fa-lg fa-fw fa fa-user-check"></i>
-                    </span>
-                    <span class="menu-title">Staff Watch</span>
-                </a>
-            </div>
+
+
             <div class="menu-item pt-1 pe-1 pt-5">
                 <div class="menu-content border-bottom border-light">
                     <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
@@ -506,6 +516,22 @@
                         <i class="fa fa-lg fa-fw fa fa-plane-arrival"></i>
                     </span>
                     <span class="menu-title">Turnaround Watch</span>
+                </a>
+            </div>
+            <div class="menu-item pt-1 pe-1">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa fa-user-check"></i>
+                    </span>
+                    <span class="menu-title">Staff Watch</span>
+                </a>
+            </div>
+            <div class="menu-item pt-1 pe-1">
+                <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa fa-tasks"></i>
+                    </span>
+                    <span class="menu-title">My Duties</span>
                 </a>
             </div>
         </div>

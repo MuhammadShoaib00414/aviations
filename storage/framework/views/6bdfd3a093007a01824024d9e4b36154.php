@@ -2,28 +2,28 @@
     <ul class="nav nav-tabs nav-line-tabs fs-6 p-0" id="flight_watch_main_tab" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0 active "
                 id="flightMessagesTab-tab_1" data-bs-toggle="tab" data-bs-target="#flightMessagesTab_1" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flights</button>
         </li>
         <li class="nav-item-inner" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
                 id="flightMessagesTab-tab" data-bs-toggle="tab" data-bs-target="#flightMessagesTab" type="button"
                 role="tab" aria-controls="home" aria-selected="false" tabindex="-1">
                 Flight Messages</button>
         </li>
         <li class="nav-item-inner" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
                 id="flightInformationTab-tab" data-bs-toggle="tab" data-bs-target="#flightInformationTab" type="button"
                 role="tab" aria-controls="home" aria-selected="true"> Flight
                 Information</button>
         </li>
         <li class="nav-item-inner" role="presentation">
             <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-0 flightwatchTab ms-1 text-dark rounded border-0"
                 id="mvtTab-tab" data-bs-toggle="tab" data-bs-target="#mvtTab" type="button" role="tab"
                 aria-controls="home" aria-selected="false" tabindex="-1">MVT</button>
         </li>
@@ -34,14 +34,14 @@
         <div class="tab-pane active show fade" id="flightMessagesTab_1">
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
                         role="tab" aria-selected="true" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
                         Departure
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#arrivalTab" data-bs-toggle="tab" tabindex="-1">
                         Arrival
                         <span class="underline"></span>
@@ -49,7 +49,7 @@
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
                         All
                         <span class="underline"></span>
@@ -167,14 +167,14 @@
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                         <th class="text-center align-middle px-3 text-nowrap">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-                                        
+
                                         <th class="text-center align-middle px-3 text-nowrap">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STA</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ARR</th>
@@ -302,14 +302,14 @@
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                         <th class="text-center align-middle px-3 text-nowrap">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-                                        
+
                                         <th class="text-center align-middle px-3 text-nowrap">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STA</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ARR</th>
@@ -437,14 +437,14 @@
                                             (TYPE)</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>                                        
+                                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
                                         <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TIME</th>
                                         <th class="text-center align-middle px-3 text-nowrap">GATE</th>
                                         <th class="text-center align-middle px-3 text-nowrap">POS</th>
                                         <th class="text-center align-middle px-3 text-nowrap">PAX</th>
                                         <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-                                        
+
                                         <th class="text-center align-middle px-3 text-nowrap">ADES</th>
                                         <th class="text-center align-middle px-3 text-nowrap">STA</th>
                                         <th class="text-center align-middle px-3 text-nowrap">ARR</th>

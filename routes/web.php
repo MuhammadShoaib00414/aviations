@@ -172,7 +172,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('admin.airline-settings.index');*/
         Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
-        
+
 
         Route::get('/sla_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_sla_setting');
@@ -181,6 +181,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
         });
         Route::view('/License-approval','pages.apps.emailNotification.license-approval');
+        Route::view('FHR','pages.apps.emailNotification.fhr');
 
         //FlightNumber-Crud Operation
         Route::resource('/admin/flight-number', FlightNumberController::class);
