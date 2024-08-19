@@ -31,6 +31,7 @@
                 </a>
             </li>
         </ul>
+      
         <div class="tab-content">
             <div class="tab-pane fade show active " id="Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <form id="generateReportForm">
@@ -45,7 +46,7 @@
                                     <option value="">Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
-                                            {{ $airport->iata_code }}
+                                           {{$airport->icao_code}} | {{ $airport->iata_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -4256,9 +4257,9 @@
         </script>
     @endpush
 </x-default-layout>
-<script>
+{{-- <script>
     < script src = "https://code.jquery.com/jquery-3.6.0.min.js" >
-</script>
+</script> --}}
 <script>
     $(document).ready(function() {
         $('#generateReportButton').on('click', function() {

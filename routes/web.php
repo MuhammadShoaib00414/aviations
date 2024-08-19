@@ -147,6 +147,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/Leave-management','pages.apps.hr-module.leave-management.index');
         Route::get('/hr/leave-management/details/{leaveId}', [LeaveController::class, 'getLeaveDetails'])->name('leave.details');
+        Route::get('/hr/leave-management/user-details/{leaveId}', [LeaveController::class, 'getUserLeaveDetailApproval'])->name('leave.user-details');
+
 
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
 
