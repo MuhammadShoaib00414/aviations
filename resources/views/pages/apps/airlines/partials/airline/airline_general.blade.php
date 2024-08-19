@@ -4,25 +4,7 @@
     <div class="container-fluid">
         <div class="row mt-3 justify-content-between">
             <div class="col-lg-5 col-sm-6">
-                <!-- <div class="d-flex content-center mt-2">
-                    <label class="w-175px">Logo</label>
-                    <input name="logo" type="file" class="input rounded ">
-                </div> -->
-                <div class="d-flex content-center mb-3">
-                    <label class="w-175px">Logo</label>
-                    <input id="logo-input" name="logo" type="file" class="input rounded ">
-                </div>
-                <div class="d-flex content-center">
-                    <label class="w-175px">Logo Preview</label>
-                    <img id="logo-preview" src="" alt="Logo Preview" style="max-width: 100%; display: none;">
-                </div>
-                <button type="button" id="edit-button" class="button mt-2">Edit Image</button>
-                <div id="editor-container" style="display: none;">
-                    <div>
-                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
-                    </div>
-                    <button type="button" id="save-button" class="button mt-2">Save Image</button>
-                </div>
+
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Airline</label>
                     <input type="text" name="group_name" autocomplete="off" class="input rounded"
@@ -118,75 +100,6 @@
 </form>
 
 @push('scripts')
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const fileInput = document.getElementById('logo-input');
-            const logoPreview = document.getElementById('logo-preview');
-            const editButton = document.getElementById('edit-button');
-            const editorContainer = document.getElementById('editor-container');
-            const imageToEdit = document.getElementById('image-to-edit');
-            const saveButton = document.getElementById('save-button');
-            let cropper;
-
-            logoPreview.style.display = 'none';
-            editButton.style.display = 'none';
-
-            fileInput.addEventListener('change', function (event) {
-                const file = event.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function (e) {
-                        logoPreview.src = e.target.result;
-                        logoPreview.style.display = 'block';
-                        editButton.style.display = 'block';
-                    };
-                    reader.readAsDataURL(file);
-                } else {
-                    logoPreview.style.display = 'none';
-                    editButton.style.display = 'none';
-                }
-            });
-
-            editButton.addEventListener('click', function () {
-                if (logoPreview.src) {
-                    imageToEdit.src = logoPreview.src;
-                    editorContainer.style.display = 'block';
-
-                    cropper = new Cropper(imageToEdit, {
-                        aspectRatio: 1,
-                        viewMode: 1,
-                        autoCropArea: 1
-                    });
-                }
-            });
-
-            saveButton.addEventListener('click', function () {
-                if (cropper) {
-                    const canvas = cropper.getCroppedCanvas({
-                        width: 800,
-                        height: 800
-                    });
-                    const dataURL = canvas.toDataURL('image/png');
-                    logoPreview.src = dataURL;
-                    editorContainer.style.display = 'none';
-                    cropper.destroy();
-
-                    canvas.toBlob(function (blob) {
-
-                        const editedFile = new File([blob], fileInput.files[0].name, {
-                            type: 'image/png'
-                        });
-
-                        const dataTransfer = new DataTransfer();
-                        dataTransfer.items.add(editedFile);
-                        fileInput.files = dataTransfer.files;
-                    });
-                }
-            });
-        });
-    </script>
   <script>
         $(document).ready(function() {
             var contactCounter = {{ $contact_airline->count() }};

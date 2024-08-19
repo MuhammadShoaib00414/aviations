@@ -14,7 +14,7 @@ class AirlineSetting extends Model
 
     protected $fillable = [
         'airline_id', 
-        'keywords',
+        'description',
     ];
 
     public function airline()
