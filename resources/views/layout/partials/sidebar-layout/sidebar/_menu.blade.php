@@ -64,7 +64,7 @@
                             <span class="menu-title">Airlines</span>
                         </a>
                     </div>
-                    {{-- 
+                    {{--
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft') }}" target="_blank">
                             <span class="menu-bullet ms-8">
@@ -139,6 +139,14 @@
                                         <span class="bullet bullet-dot"></span>
                                     </span>
                                     <span class="menu-title">Delay Diversion</span>
+                                </a>
+                            </div>
+                            <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('FHR')}}" target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">FHR</span>
                                 </a>
                             </div>
                             <div class="menu-item pt-1">
