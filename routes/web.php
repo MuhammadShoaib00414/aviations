@@ -185,6 +185,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
         Route::post('/hr/leave-management/{id}', [LeaveController::class, 'update']);
 
+        // staff turnover
+        Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
+
         // web.php
         Route::delete('/hr/leave-management/destroy/{id}', [LeaveController::class, 'destroy'])->name('leave.destroy');
 
