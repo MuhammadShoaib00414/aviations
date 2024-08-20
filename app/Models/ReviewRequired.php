@@ -10,7 +10,7 @@ class ReviewRequired extends Model
     use HasFactory;
 
     protected $table="review_requireds";
-    protected $fillable=['user_id','leave_id','status_notes','status','employee_id'];
+    protected $fillable=['user_id','leave_id','level','status_notes','status','employee_id'];
 
     public function user()
     {

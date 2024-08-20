@@ -657,7 +657,7 @@
                                     'label-warning-ActStaff text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'bg-info text-light px-2 rounded text-nowrap';
+                                    'action-btn bg-danger text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-light rounded w-75px fs-8';
@@ -731,7 +731,7 @@
                                     'bg-info text-light px-2 rounded text-nowrap';
                                 statusText =
                                 'Review Required'; // Show "Review Required" instead of "review-required"
-                            } else if (detail.status === 'Reject') {
+                            } else if (detail.status === 'Rejected') {
                                 statusClass =
                                     'action-btn bg-danger text-light rounded w-75px fs-8';
                                 statusText =
