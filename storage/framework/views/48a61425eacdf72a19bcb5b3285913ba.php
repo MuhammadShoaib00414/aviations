@@ -2938,7 +2938,7 @@
                             <div class="col-sm-12 d-flex mt-2">
                                 <label class=" w-200px">From <span class="text-danger">*</span></label>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airline" data-allow-clear="true" id="departure_airport_id" name="departure_airport_id">
+                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airport" data-allow-clear="true" id="departure_airport_id" name="departure_airport_id">
                                         <option value=""></option>
                                         <?php $__currentLoopData = $all_airport; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                             <option value="<?php echo e($item->id); ?>"><?php echo e($item->icao_code); ?> | <?php echo e($item->iata_code); ?></option>
@@ -2952,7 +2952,7 @@
                                 <label class=" w-200px">To <span class="text-danger">*</span></label>
                                 <div class="input-group">
 
-                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airline" data-allow-clear="true" id="arrival_airport_id" name="arrival_airport_id">
+                                    <select class="input rounded h-25px fs-8 required" data-control="select2" data-close-on-select="false" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; " data-placeholder="Select Airport" data-allow-clear="true" id="arrival_airport_id" name="arrival_airport_id">
                                         <option value=""></option>
                                         <?php $__currentLoopData = $all_airport; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $item): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                             <option value="<?php echo e($item->id); ?>"><?php echo e($item->icao_code); ?> | <?php echo e($item->iata_code); ?></option>

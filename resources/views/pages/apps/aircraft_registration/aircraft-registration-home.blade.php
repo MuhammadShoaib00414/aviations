@@ -13,6 +13,14 @@
             font-size: 0.875rem;
             margin-top: 0.25rem;
         }
+        .scroll-buttons {
+            /* display: none; */ /* Temporarily commented out */
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
     </style>
     @section('title')
         Aircraft Registration
@@ -66,7 +74,8 @@
                     </div>
                 </div>
                 <div class="modal-body">
-                    <div class="row d-flex">
+                    <form id="aircraftRegForm">
+                         <div class="row d-flex">
                         <div class="col-sm-12 col-lg-5">
                             <div class="row">
                                 <div class="col-sm-10 d-flex mt-4">
@@ -97,33 +106,43 @@
 
                                 </div>
                                 <div class="col-sm-10 d-flex mt-4">
-                                    <label class="w-325px">Type</label>
-                                    <div class="input-group">
-                                        <select id="type_select" class="input rounded w-200px">
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-sm-10 d-flex mt-4">
-
                                     <label class=" w-325px">Airline</label>
                                     <div class="input-group">
-                                        <select type="text" class="input rounded w-200px" id="airline_id">
-                                            <option selected="" disabled="">Airline</option>
+                                        <select type="text" class="input rounded w-200px" data-control="select2" id="airline_id">
+                                            <option value="" selected="" disabled="">Airline</option>
                                             @foreach($airlines as $airline)
                                                 <option
                                                     value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>
                                             @endforeach
                                         </select>
                                     </div>
-
+                                </div>
+{{--                                <div class="col-sm-10 d-flex mt-4">--}}
+{{--                                    <label class=" w-325px">Airline</label>--}}
+{{--                                    <div class="input-group">--}}
+{{--                                        <select type="text" class="input rounded w-200px" id="airline_id">--}}
+{{--                                            <option selected="" disabled="">Airline</option>--}}
+{{--                                            @foreach($airlines as $airline)--}}
+{{--                                                <option--}}
+{{--                                                    value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>--}}
+{{--                                            @endforeach--}}
+{{--                                        </select>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+                                <div class="col-sm-10 d-flex mt-4">
+                                    <label class="w-325px">Type</label>
+                                    <div class="input-group">
+                                        <select id="aircraft_type" class="input rounded w-200px" data-control="select2" >
+                                            <option value="" selected disabled="">Select Type</option>
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="col-sm-10 d-flex mt-4">
 
                                     <label class=" w-325px">Engine</label>
                                     <div class="input-group">
-                                        <select type="text" class="input rounded w-200px" id="engine_id">
-                                            <option selected="" disabled="">Select Engine</option>
+                                        <select type="text" class="input rounded w-200px" data-control="select2" id="engine_id">
+                                            <option value=""  selected="" disabled="">Select Engine</option>
                                             @foreach($engines as $engine)
                                                 <option value="{{$engine->id}}">{{$engine->name}}</option>
                                             @endforeach
@@ -174,7 +193,9 @@
                                 <div class="col-sm-10 d-flex mt-4">
                                     <label class=" w-325px">Airline Status</label>
                                     <div class="input-group">
-                                        <select id="status_select" type="text" class="input rounded w-200px">
+                                        <select id="status_select" data-control="select2" type="text" class="input rounded w-200px">
+                                            <option value="" selected="" disabled="">Select Status</option>
+
                                         </select>
                                     </div>
                                 </div>
@@ -471,7 +492,6 @@
                                 </div>
                             </div>
 
-
                             <div class="tab-content">
                                 <div class="tab-pane fade" id="premiumeconomyclass" role="tabpanel"
                                      aria-labelledby="flightsTab-tab">
@@ -562,7 +582,6 @@
                                     </div>
                                 </div>
                             </div>
-
 
                             <div class="tab-content">
                                 <div class="tab-pane fade" id="economyclass" role="tabpanel"
@@ -658,6 +677,7 @@
 
                         </div>
                     </div>
+                    </form>
 
                 </div>
                 <div class="modal-footer pt-0">
@@ -681,20 +701,21 @@
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Bulk Change
                         </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        <button type="button" class="close w-30px rounded-circle closebulk deleteBtn" data-bs-dismiss="modal"
                                 aria-label="Close">
                             <span class="fs-3 pt-0" aria-hidden="true">×</span>
                         </button>
                     </div>
                 </div>
                 <div class="modal-body">
-                    <div class="row">
+                    <form id="bulkchangeForm">
+                        <div class="row">
                         <input type="hidden" id="QeditAcreg">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px">Airline</label>
                             <div class="input-group ms-6">
-                                <select type="text" class="input rounded" id="airlineID">
-                                    <option selected disabled>Airline</option>
+                                <select type="text" class="input rounded" data-control="select2" id="airlineID">
+                                    <option value="" selected disabled>Airline</option>
                                     @foreach($airlines as $airline)
                                         <option
                                             value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>
@@ -705,8 +726,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-150px">Type</label>
                             <div class="input-group ms-6" id="type">
-                                <select id="aircraftType" class="input rounded">
-                                    <option selected disabled>Select Type</option>
+                                <select id="aircraftType" data-control="select2" class="input rounded">
+                                   <option value="" selected disabled>Select Type</option>
                                 </select>
                             </div>
                         </div>
@@ -740,6 +761,7 @@
                             </div>
                         </div>
                     </div>
+                    </form>
                 </div>
 
                 <div class="modal-footer pt-0">
@@ -893,7 +915,15 @@
                     </div>
                 </div>
             </div>
-            <div class=" table-responsive  ">
+            <div class="data-table table-responsive  ">
+                <div class="scroll-buttons">
+                    <button type="button" class="btn btn-primary btn-sm" id="scrollLeft">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="scrollRight">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
                 <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
                        id="kt_table_aircraft_registration">
                     <thead class="text-center">
@@ -905,7 +935,6 @@
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
                         <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
                         <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Fleet Type</th>
                         <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
                         <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
@@ -937,9 +966,12 @@
             </div>
 
         </div>
-        <div class="tab-pane fade " id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-
+        <div class="tab-pane fade" id="certificates" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="container mt-3">
+                <h3 id="certificates-heading" class="d-none">Certificates</h3>
+                <p class="mt-2">Feature to be added</p>
+                <!-- Your tab content goes here -->
+            </div>
         </div>
 
         {{-- Enging Tab--}}
@@ -1046,16 +1078,16 @@
                     </tr>
                     </thead>
                     <tbody>
-                        @foreach($engines as $engine)
-                            <tr>
-                                <td class="text-nowrap">{{ $loop->iteration }}</td>
-                                <td class="text-nowrap">{{ $engine->name }}</td>
-                                <td class="text-nowrap">
-                                    <a href="#" class="btn btn-sm btn-primary" onclick="editEngine({{ $engine->id }})">Edit</a>
-                                    <a href="#" class="btn btn-sm btn-danger deleteEngineBtn" data-id="{{ $engine->id }}">Delete</a>
-                                </td>
-                            </tr>
-                        @endforeach
+                    @foreach($engines as $engine)
+                        <tr>
+                            <td class="text-nowrap">{{ $loop->iteration }}</td>
+                            <td class="text-nowrap">{{ $engine->name }}</td>
+                            <td class="text-nowrap">
+                                <a href="#" class="editBtn" onclick="editEngine({{ $engine->id }})">Edit</a>
+                                <a href="#" class="deleteBtn deleteEngineBtn" data-id="{{ $engine->id }}">Delete</a>
+                            </td>
+                        </tr>
+                    @endforeach
                     </tbody>
                 </table>
             </div>
@@ -1072,10 +1104,24 @@
 
     </div>
 
+
     @push('scripts')
 
         <script>
             $(document).ready(function () {
+                $('#addNewaircraftreg').on('hide.bs.modal', function () {
+                    $("#aircraftRegForm")[0].reset();
+                    $('#airline_id').val(null).trigger('change');
+                    $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger('change');
+                });
+
+                $('#quickeditaircraft').on('hide.bs.modal', function () {
+                    $("#bulkchangeForm")[0].reset();
+                    $('#airlineID').val(null).trigger('change');
+                    $('#aircraftType').html('<option value="" selected disabled>Select Type</option>').trigger('change');
+                });
+
+
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
                     "processing": true,
                     "serverSide": true,
@@ -1137,10 +1183,6 @@
                             "render": function (data, type, row) {
                                 return data ? data : "-";
                             }
-                            // "render": function(data, type, row) {
-                            //     var Subfleet = ["-"];
-                            //     return Subfleet;
-                            // }
                         },
                         {
                             "data": "airline_name",
@@ -1161,15 +1203,6 @@
                             }
                         },
 
-
-                        {
-                            "render": function (data, type, row) {
-                                var fleetTypes = ["NB", "WB"];
-                                var randomFleetType = fleetTypes[Math.floor(Math.random() * fleetTypes.length)];
-
-                                return randomFleetType;
-                            }
-                        },
                         {
                             "data": "config_a",
                             "class": "text-nowrap px-5",
@@ -1319,7 +1352,7 @@
                         url: '/aircraft/types/' + airlineId,
                         method: 'GET',
                         success: function (data) {
-                            var $typeSelect = $('#type_select');
+                            var $typeSelect = $('#aircraft_type');
                             var $statusSelect = $('#status_select');
 
                             $typeSelect.empty();
@@ -1330,7 +1363,7 @@
                                 $typeSelect.append('<option value="' + type.id + '">' + type.name + '</option>');
                             });
 
-                            $statusSelect.append('<option selected disabled>Select Status</option>');
+                            $statusSelect.append();
                             if (data.airline_status === 'Y') {
                                 $statusSelect.append('<option value="Y">Active</option>');
                             } else {
@@ -1358,7 +1391,7 @@
                             var $typeSelect = $('#aircraftType');
                             $typeSelect.empty(); // Clear previous options
 
-                            $typeSelect.append('<option selected disabled>Select Type</option>');
+                            $typeSelect.append();
 
                             $.each(data, function (index, type) {
                                 $typeSelect.append('<option value="' + type.id + '">' + type.name + '</option>');
@@ -1380,7 +1413,7 @@
                 const mvt_name = document.getElementById('mvt_name').value;
                 const hex_code = document.getElementById('hex_code').value;
                 const airline_id = document.getElementById('airline_id').value;
-                const type_select = document.getElementById('type_select').value;
+                const type_select = document.getElementById('aircraft_type').value;
                 const engine_id = document.getElementById('engine_id').value;
                 const delivery_date = document.getElementById('delivery_date').value;
                 const status_select = document.getElementById('status_select').value;
@@ -1537,6 +1570,11 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function (response) {
+                        $("#aircraftRegForm")[0].reset();
+                        $('#airline_id').val(null).trigger('change');
+                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger('change');
+                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                        $('#addNewaircraftreg').modal('hide');
                         Swal.fire({
                             icon: 'success',
                             title: 'Success',
@@ -1545,8 +1583,6 @@
                             timer: 1500
                         });
 
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-                        $('#addNewaircraftreg').modal('hide');
                     },
                     error: function (xhr, status, error) {
                         Swal.fire({
@@ -1583,7 +1619,7 @@
                         $('#name').val(aircraftreg.name);
                         $('#mvt_name').val(aircraftreg.mvt_name);
                         $('#hex_code').val(aircraftreg.hex_code);
-                        $('#type_select').val(aircraftreg.type_select);
+                        $('#aircraft_type').val(aircraftreg.type_select);
                         $('#airline_id').val(aircraftreg.airline_id);
                         $('#engine_id').val(aircraftreg.engine_id);
                         $('#delivery_date').val(aircraftreg.delivery_date);
@@ -1597,7 +1633,7 @@
                         $('#cargo_volume').val(aircraftreg.cargo_volume);
                         $('#hourly_fuel_consumption').val(aircraftreg.hourly_fuel_consumption);
                         $('#email_recipients').val(aircraftreg.email_recipients);
-                        $('#stop_emails').prop('checked', aircraftreg.stop_emails);
+                        $('#stop_emails').val(aircraftreg.stop_emails);
 
                         // Populate class-specific fields
                         aircraftClasses.forEach(function (aircraftClass) {
@@ -1718,8 +1754,12 @@
                         flexi_config: flexiConfig
                     },
                     success: function(response) {
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
                         $('#quickeditaircraft').modal('hide');
+                        $('#bulkchangeForm')[0].reset();
+                        $('#airline_id').val(null).trigger('change');
+                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger('change');
+                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+
                     },
                     error: function(xhr) {
                         console.error('Failed to apply bulk changes', xhr);
@@ -1884,9 +1924,20 @@
                 });
             });
 
+            $('#scrollLeft').click(function() {
+                var container = $('.data-table .table-responsive');
+                container.scrollLeft(container.scrollLeft() - 100);
+            });
+
+            $('#scrollRight').click(function() {
+                var container = $('.data-table .table-responsive');
+                container.scrollLeft(container.scrollLeft() + 100);
+            });
 
 
 
         </script>
     @endpush
 </x-default-layout>
+
+

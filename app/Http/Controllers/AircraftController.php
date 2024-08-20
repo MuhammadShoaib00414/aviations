@@ -6,6 +6,7 @@ use App\DataTables\AircraftDataTable;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\AircraftType;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AircraftDimension;
 use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\SubFleet;
 use Illuminate\Http\Request;
@@ -16,32 +17,17 @@ use Yajra\DataTables\Facades\DataTables;
 
 class AircraftController extends Controller
 {
+
     public function index(Request $request)
     {
-
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
-
-        if ($request->ajax()) {
-            $data = Aircraft::all();
-
-            return DataTables::of($data)
-                ->addIndexColumn()
-                ->addColumn('actions', function ($row) {
-
-                    return '<a href="" class="btn btn-sm btn-primary">Edit</a>
-                    <button class="btn btn-sm btn-danger delete-btn" data-id="' . $row->id . '">Delete</button>';
-                })
-                ->rawColumns(['actions'])
-                ->make(true);
-        }
-
-        return view('pages.apps.aircraft.aircraft-home');
+        dd($request->all());
     }
+
 
     public function Aircraft_save(Request $request)
     {
-        dd($request->all());
+//        dd($request->all());
+
     }
 
     public function Fleet_save(Request $request)
@@ -55,79 +41,45 @@ class AircraftController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
-
         $airlines = Airline::all();
         $engines = Engine::paginate(10);
 
 
         if ($request->ajax()) {
-            $data = Aircraft::with('airline', 'aircraft_type.sub_fleet', 'engine')->get();
+            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->get();
 
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('airline_name', function ($row) {
-                    if ($row->airline) {
-                        return $row->airline->name;
-                    } else {
-                        return '';
-                    }
+                    return $row->airline ? $row->airline->name : '';
                 })
                 ->addColumn('airline_iata', function ($row) {
-                    if ($row->airline) {
-                        return $row->airline->iata;
-                    } else {
-                        return '';
-                    }
+                    return $row->airline ? $row->airline->iata : '';
                 })
                 ->addColumn('airline_icao', function ($row) {
-                    if ($row->airline) {
-                        return $row->airline->icao;
-                    } else {
-                        return '';
-                    }
+                    return $row->airline ? $row->airline->icao : '';
                 })
                 ->addColumn('type_iata_code', function ($row) {
-                    if ($row->aircraft_type) {
-                        return $row->aircraft_type->iata_name;
-                    } else {
-                        return '';
-                    }
+                    return $row->aircraft_type ? $row->aircraft_type->iata_name : '';
                 })
                 ->addColumn('type_icao_code', function ($row) {
-                    if ($row->aircraft_type) {
-                        return $row->aircraft_type->icao;
-                    } else {
-                        return '';
-                    }
+                    return $row->aircraft_type ? $row->aircraft_type->icao : '';
                 })
+
                 ->addColumn('type_subfleet', function ($row) {
                     return $row->aircraft_type && $row->aircraft_type->sub_fleet
                         ? $row->aircraft_type->sub_fleet->name
                         : '';
                 })
+
                 ->addColumn('engine_name', function ($row) {
                     return $row->engine ? $row->engine->name : '';
                 })
-
-
-
-                // ->addColumn('actions', function ($row) {
-                //     return '<a href="' . url('/show-flight') . '"><button type="button" class="blueBtn rounded-start">Show Flight</button></a>' .
-                //            '<a href="' . route('admin.AircraftReg_edit', $row->id) . '" class="editBtn">Edit</a>' .
-                //             '<button type="button" class="greenBtn">View</button>' .
-                //            '<button type="button" class="editBtn" data-toggle="modal" data-target="#quickeditaircraft">Quick Edit</button>' .
-                //            '<button type="button" class="deleteBtn rounded-end">Remove</button>';
-                // })
-
-
-                // ->rawColumns(['actions'])
                 ->make(true);
         }
 
-        return view('pages.apps.aircraft_registration.aircraft-registration-home',
-            compact('airlines', 'engines'));
+        return view('pages.apps.aircraft_registration.aircraft-registration-home', compact('airlines', 'engines'));
     }
-
 
 
     // Aircraft types and airline status based on the airline ID
@@ -207,7 +159,7 @@ class AircraftController extends Controller
             }
 
     }
-    
+
     public function Aircraftreg_save(Request $request)
     {
 

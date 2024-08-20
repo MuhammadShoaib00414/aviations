@@ -86,18 +86,18 @@
     </div>
     <div id="fleetwatch_message_block" style="clear: both"></div>
     <div id="timeline-container">
-        <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%; margin-bottom: 20px;"></div>
+        <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
-    <div class="col-sm-12">
-        <span class="color_item"><span class="flight_color available"></span> - Scheduled</span>
-        <span class="color_item"><span class="flight_color on_time"></span> - On Time</span>
-        <span class="color_item"><span class="flight_color delayed"></span> - Delayed</span>
-        <span class="color_item"><span class="flight_color et_delayed"></span> - ETD/ETA</span>
-        <span class="color_item"><span class="flight_color diversion"></span> - Diversion</span>
-        <span class="color_item"><span class="flight_color created_by_email"></span> - Auto Created</span>
-        <span class="color_item"><span class="flight_color edited_by_email"></span> - Auto Edited</span>
-        <span class="color_item"><span class="flight_color edited"></span> - Schedule Update</span>
-        <span class="color_item"><span class="flight_color manually_created"></span> - Manually Created</span>
+    <div class="col-sm-12 d-flex justify-content-center">
+        <span class="color_item flight_color w-125px available h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Scheduled</span>
+        <span class="color_item flight_color w-125px on_time h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">On Time</span>
+        <span class="color_item flight_color w-125px delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Delayed</span>
+        <span class="color_item flight_color w-125px et_delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ETD/ETA</span>
+        <span class="color_item flight_color w-125px diversion h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Diversion</span>
+        <span class="color_item flight_color w-125px created_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Created</span>
+        <span class="color_item flight_color w-125px edited_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Edited</span>
+        <span class="color_item flight_color w-125px edited h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Schedule Update</span>
+        <span class="color_item flight_color w-125px manually_created h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manually Created</span>
         <span style="display: none;" class="my-2" id="loading-fleetwatch-form">
             <div class="d-flex align-items-center">
                 <?php echo getSvgIcon('custom/loader.svg', 'svg-icon svg-icon-3hx svg-icon-primary'); ?> Loading, please wait...
@@ -105,7 +105,7 @@
         </span>
     </div>
     <div class="clearfix"></div>
-    <hr>
+    <hr class="my-3">
     <?php echo $__env->make('partials.widgets.custom.flight_watch_details', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>
 </div>
 <?php echo $__env->make('partials.modals.flight_details_popup', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

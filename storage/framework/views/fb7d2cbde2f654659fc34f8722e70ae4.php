@@ -20,7 +20,7 @@
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
 
     <style>
-    .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.45rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+    .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
     .showAddFlightFields{display:flex !important;}
 
     /*
@@ -28,11 +28,11 @@
     table.dataTable tbody td.td-alignment{
         text-align: center;       /* Center content horizontally */
         vertical-align: middle;   /* Center content vertically */
-        padding: 0;  
+        padding: 0;
     }
 
     .td-flt-no{
-        width: 35px;               
+        width: 35px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -40,7 +40,7 @@
     }
 
     .td-ac_registration{
-        width: 85px;               
+        width: 85px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -48,7 +48,7 @@
     }
 
     .td-adep{
-        width: 25px;               
+        width: 25px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -56,13 +56,13 @@
     }
 
     .td-STD{
-        width: 45px;               
+        width: 45px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
         justify-content: flex-start;
     }
-    
+
     .td-dep_time {
         width: 75px;
         margin: 0 auto;
@@ -72,7 +72,7 @@
     }
 
     .td-gate {
-        width: 25px;               
+        width: 25px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -80,7 +80,7 @@
     }
 
     .td-pax_string {
-        width: 80px;               
+        width: 80px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -112,7 +112,7 @@
     }
 
     .td-ades{
-        width: 25px;               
+        width: 25px;
         margin: 0 auto;
         display: flex;
         align-items: flex-start;
@@ -217,7 +217,10 @@
     }
     .fade {
         transition: none !important;
-    } 
+    }
+    .text-white{
+        color: #ffff !important
+    }
     </style>
     <?php $__env->stopPush(); ?>
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

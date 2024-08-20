@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\Delay;
 use App\Models\AirportTerminal;
 use App\Models\TimeZone;
 use App\Models\Admin\Airline;
+use App\Models\Admin\SubFleet;
 use Validator,DB,Auth;
+
 
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -130,9 +133,9 @@ class AirportController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
                     $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                            <button type="button" class="greenBtn text-nowrap ">Licenses Approvals</button>
-                            <button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
+                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                            <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
+                            <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
                         </div>';
                     return $actions;
                 })
@@ -171,7 +174,7 @@ class AirportController extends Controller
 
                     $name =  $icao. $iata . $name;
 
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
                 })
                 ->addColumn('h_airports', function ($row) use ($h_airports) {
                     $handling_airports = [];
@@ -324,8 +327,8 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start greenBtn p-2 text-nowrap editAirport">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
                                 </div>';
 
                     return $actions;
@@ -774,97 +777,92 @@ class AirportController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
         return view('pages.apps.airport.partials.airport_detail',['id' => $id]);
     }
+
     public function aircraft(Request $request,$id) {
 
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $instance = Aircraft::query()
-            ->where('airport_id',$id)
-
-            ->orderBy('id', 'desc');
-
-            // if ($request->has('filter_status')) {
-            //     $instance->whereActive($request->get('filter_status'));
-            // }else {
-            //     $instance->whereActive('Y');
-            // }
-
+            $instance = AircraftType::where('airline_id',$id)->get();
             return DataTables::of($instance)
             ->addIndexColumn()
 
-            // ->addColumn('picture', function ($row){
-            //     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-            //     return '<div class="btn-group btn-group-sm" role="group">
-            //                  <img src="' . $image_path . '" alt="' . $row->name . '" width="100" height="25"/>
-            //             </div>';
-            // })
             ->editColumn('name', function ($row){
-                return $row->name ?: '--';
+                return $row->name ?: '-';
             })
             ->editColumn('icao', function ($row){
-                return $row->icao_code ?: '--';
+                return $row->icao ?: '-';
             })
             ->editColumn('iata', function ($row){
-                return $row->iata_code ?: '--';
+                return $row->iata_name ?: '-';
             })
-            ->editColumn('sub_fleet', function ($row){
-                return '--';
+
+            ->addColumn('sub_fleet', function ($row) {
+                $sub_fleet = "-";
+                if (!empty($row->sub_fleet)) {
+                    $sub_fleet = $row->sub_fleet->name;
+                }
+                return $sub_fleet;
             })
-            ->editColumn('num_aircraft', function ($row){
-                return '--';
-            })
+
             ->editColumn('airline_name', function ($row){
-                return $row->airline->name  ?: '--';
+                return $row->airline->name  ?: '-';
             })
             ->editColumn('airline_iata', function ($row){
-                return  $row->airline->iata  ?: '--';
+                return  $row->airline->iata  ?: '-';
             })
             ->editColumn('airline_icao', function ($row){
-                return  $row->airline->icao ?: '--';
+                return  $row->airline->icao ?: '-';
             })
+            ->rawColumns(['id','actions'])
+            ->make();
+        }
 
-            ->editColumn('fleet_type', function ($row){
-                return '--';
-            })
+    }
 
-            ->editColumn('config_f', function ($row){
-                return '--';
-            })
+    public function subFleet(Request $request, $id)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+        if ($request->ajax()) {
+            $instance = AircraftType::where('airline_id',$id)
+                ->where('sub_fleet_id','!=',null)->with('sub_fleet')->get();
 
-            ->editColumn('config_c', function ($row){
-                return $row->config_c ? : '--';
-            })
+            return DataTables::of($instance)
+                ->addIndexColumn()
 
-            ->editColumn('config_w', function ($row){
-                return $row->config_w ? : '--';
-            })
+                ->editColumn('name', function ($row){
+                    return $row->name ?: '--';
+                })
+                ->editColumn('icao', function ($row){
+                    return $row->icao ?: '--';
+                })
+                ->editColumn('iata', function ($row){
+                    return $row->iata_name ?: '--';
+                })
+                ->editColumn('sub_fleet', function ($row){
+                    $sub_fleet = "-";
 
-            ->editColumn('config_y', function ($row){
-                return $row->config_y ? : '--';
-            })
-            ->editColumn('flexi_config', function ($row){
-                return $row->flexi_config ? : '--';
-            })
+                    if (!empty($row->sub_fleet)) {
+                        $sub_fleet = $row->sub_fleet->name;
 
-            ->editColumn('min_fcm', function ($row){
-                return $row->min_fcm ? : '--';
-            })
+                    }
+                    return $sub_fleet;
+                })
 
-            ->editColumn('poi_fcm', function ($row){
-                return  '--';
-            })
-            ->editColumn('min_ccm', function ($row){
-                return $row->min_ccm ? : '--';
+                ->editColumn('airline_name', function ($row){
+                    return $row->airline->name  ?: '--';
+                })
+                ->editColumn('airline_iata', function ($row){
+                    return  $row->airline->iata  ?: '--';
+                })
+                ->editColumn('airline_icao', function ($row){
+                    return  $row->airline->icao ?: '--';
+                })
 
-            })
-
-            ->editColumn('poi_ccm', function ($row){
-                return  '--';
-            })
-            ->addColumn('actions', function ($row) {
-                return '<td>
+                ->addColumn('actions', function ($row) {
+                    return '<td>
                 <div class="btn-group btn-group-sx" role="group"
                     aria-label="Basic example" style="padding: 0px;">
                     <button type="button" class="editBtn"
@@ -875,18 +873,70 @@ class AirportController extends Controller
                 </div>
             </td>';
 
-            })
+                })
+                ->rawColumns(['id','actions'])
+                ->make();
 
-            // ->filterColumn('country', function($query, $keyword) {
-            //     $query->whereHas("country",function ($q) use ($keyword){
-            //         $q->where("name", $keyword);
-            //     });
-            // })
-            ->rawColumns(['id','actions'])
-            ->make();
         }
 
     }
+
+    public function aircraftRegistration(Request $request,$id)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Aircraft::where('airline_id', $id)
+                ->with('aircraft_type.sub_fleet','engine')
+                ->get();
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+
+                ->editColumn('name', function ($row){
+                    return $row->name ?: '-';
+                })
+                ->editColumn('icao', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->icao;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->editColumn('iata', function ($row){
+                    if ($row->aircraft_type) {
+                        return $row->aircraft_type->iata_name;
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('type_subfleet', function ($row) {
+                    return $row->aircraft_type && $row->aircraft_type->sub_fleet
+                        ? $row->aircraft_type->sub_fleet->name
+                        : '-';
+                })
+
+                ->editColumn('airline_name', function ($row){
+                    return $row->airline->name  ?: '--';
+                })
+                ->editColumn('airline_iata', function ($row){
+                    return  $row->airline->iata  ?: '--';
+                })
+                ->editColumn('airline_icao', function ($row){
+                    return  $row->airline->icao ?: '--';
+                })
+                ->addColumn('engine_name', function ($row) {
+                    return $row->engine ? $row->engine->name : '';
+                })
+
+                ->rawColumns(['id','actions'])
+                ->make();
+
+        }
+    }
+
+
 
 
     // public function deleycode(Request $request) {

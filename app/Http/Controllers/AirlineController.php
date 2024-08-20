@@ -331,6 +331,7 @@ class AirlineController extends Controller
         $delayCodeGroups = DelayCodeGroup::all();
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
+        $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
         return view(
             'pages.apps.airlines.partials.list',
             [
@@ -358,6 +359,7 @@ class AirlineController extends Controller
                 'countries' => $countries,
                 'contact_airline' => $contact_airline,
                 'airlineAirports'   =>  $airlineAirports,
+                'aircraft_types'    =>  $aircraft_types,
             ]
         );
     }
