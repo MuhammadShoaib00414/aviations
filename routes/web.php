@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\AirlineController;
 use App\Http\Controllers\AirportController;
+use App\Http\Controllers\RosterController;
 use App\Http\Controllers\GeneralController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\ServiceController;
@@ -134,6 +135,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
 
+        Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
+        Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
+
         Route::get('/admin/impersonate/{user}', [StaffController::class, 'impersonate'])->name('user.admin.impersonate');
         Route::post('/admin/stop-impersonate', [StaffController::class, 'stopImpersonate'])->name('user.admin.stopImpersonate');
 
@@ -143,6 +147,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/Leave-management','pages.apps.hr-module.leave-management.index');
         Route::get('/hr/leave-management/details/{leaveId}', [LeaveController::class, 'getLeaveDetails'])->name('leave.details');
+        Route::get('/hr/leave-management/user-details/{leaveId}', [LeaveController::class, 'getUserLeaveDetailApproval'])->name('leave.user-details');
+
 
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
 
@@ -386,6 +392,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('public-holiday', PublicHolidayController::class);
         //leave
         Route::resource('leave-type', LeaveTypeController::class);
+
+        Route::resource('staff-roster', RosterController::class);
+
+        Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
+        Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
 
         //department

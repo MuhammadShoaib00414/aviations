@@ -3,7 +3,14 @@
         Department Positions
     @endsection
     @include('pages.apps.inner-navbar')
+    <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+            data-bs-target="#addNewPosition">
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Position
+        </button>
 
+    </div>
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
@@ -107,14 +114,15 @@
                             style="cursor:pointer;">
                             <span class="report-to-text">{{ $position->report_to ?? 'N/A' }}</span>
                             <select class="form-control report-to-dropdown d-none">
-
+                                <option value="" >N/A
+                                </option>
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
-                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
-                                </option>
+                                {{-- <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
+                                </option> --}}
                             </select>
                         </td>
 
@@ -125,15 +133,16 @@
                                 id="alternate_report">
                             <span class="alternate-report-to-text">{{ $position->alternate_report_to ?? 'N/A' }}</span>
                             <select class="form-control alternate-report-to-dropdown d-none">
-
+                                <option value="" >N/A
+                                </option>
                                 @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
                                         {{ $pos->id == $position->alternate_report_to ? 'selected' : '' }}>
                                         {{ $pos->name }}
                                     </option>
                                 @endforeach
-                                <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
-                                </option>
+                                {{-- <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
+                                </option> --}}
                             </select>
                         </td>
                         <td class="text-start text-nowrap">{{ $position->department->name ?? 'N/A' }}</td>

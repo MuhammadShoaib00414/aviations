@@ -89,7 +89,10 @@
                 changeMonth: true,
                 changeYear: true,
                 showOtherMonths: true,
-                selectOtherMonths: true
+                selectOtherMonths: true,
+                yearRange: "1900:2030", // Set the year range
+                minDate: new Date(1900, 0, 1), // Optional: Set minimum selectable date
+                maxDate: new Date(2030, 11, 31) // Optional: Set maximum selectable date
             });
         });
     </script>

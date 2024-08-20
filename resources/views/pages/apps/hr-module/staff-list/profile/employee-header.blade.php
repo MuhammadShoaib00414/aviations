@@ -181,25 +181,23 @@
             </div>
             <div class="col-lg-4 col-sm-6 border-start">
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
-
+                   
                     <div class="d-flex flex-column">
-                        <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? '' }}</h4>
+                        <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
 
                         <h5 class="mb-0 text-muted p-1">
                             <i class="fa fa-user"></i>
                             @php
                                 $positions = null;
-                                if ($employeesReportingTo) {
-                                    $positions = DB::table('positions')
-                                        ->where('id', $employeesReportingTo->designation_id)
-                                        ->first();
+                                if($employeesReportingTo) {
+                                    $positions = DB::table('positions')->where('id', $employeesReportingTo->designation_id)->first();
                                 }
                             @endphp
                             {{ $positions->name ?? 'N/A' }}
                         </h5>
 
                         <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
-                            {{ $employeesReportingTo->email ?? '' }}</h5>
+                            {{ $employeesReportingTo->email ?? 'N/A' }}</h5>
 
                         <h5 class="mb-0 text-muted p-1">
                             <i class="fa fa-map-marker" aria-hidden="true"></i>

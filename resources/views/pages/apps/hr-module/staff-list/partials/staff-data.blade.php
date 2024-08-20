@@ -63,7 +63,7 @@
 
                         @php
                             $airport_name = DB::table('airports')
-                                ->where('id', $employee->user->airport_id)
+                                ->where('id', $employee->user?->airport_id)
                                 ->first();
 
                             if ($airport_name) {
@@ -110,7 +110,7 @@
                         #EMP00{{ $employee->id }}
                     </td>
                     <td class="text-start text-nowrap">
-                        {{ $employee->user->email }}
+                        {{ $employee->user?->email }}
                         <br>
                         <div>
                             <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
@@ -138,7 +138,7 @@
                     @if (Gate::check('Edit Employee') || Gate::check('Delete Employee'))
                         <td class="Action">
 
-                            @if ($employee->user->is_active == 1 && $employee->user->is_disable == 1)
+                            @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
                                 <span>
                                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                                         @can('Edit Employee')

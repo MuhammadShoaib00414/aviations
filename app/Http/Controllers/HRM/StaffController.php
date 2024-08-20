@@ -96,7 +96,7 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-
+        // dd($request->all());
         if (\Auth::user()->can('Create Employee')) {
             $validator = \Validator::make(
                 $request->all(),
@@ -113,7 +113,7 @@ class StaffController extends Controller
                     'password' => 'required',
                     'report_id' => 'required',
                     'airports_id' => 'required',
-                    'branch_id' => 'required',
+                    // 'city' => 'required',
                     'department_id' => 'required',
                     'designation_id' => 'required',
                     // 'document.*' => 'required',
@@ -215,7 +215,7 @@ class StaffController extends Controller
                     'email' => $request['email'],
                     'password' => Hash::make($request['password']),
                     'employee_id' => $this->employeeNumber(),
-                    'branch_id' => $request['branch_id'],
+                    'branch_id' => $request['city'],
                     'department_id' => $request['department_id'],
                     'designation_id' => $request['designation_id'],
                     'company_doj' => $request['company_doj'],
@@ -236,7 +236,7 @@ class StaffController extends Controller
                     'created_by' => Auth::user()->id,
                     'emergency_contact_name' => $request->input('emergency_contact_name'),
                     'emergency_contact_number' => $request->input('emergency_contact_number'),
-                    'designated_approver' => $request->input('designated_approver'),
+                    // 'designated_approver' => $request->input('designated_approver'),jn
 
                 ]
 
@@ -322,6 +322,7 @@ class StaffController extends Controller
             $documents    = Document::where('created_by', \Auth::user()->id)->get();
             $branches     = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $departments  = Department::get()->pluck('name', 'id');
+            $positionName  = Department::get()->pluck('name', 'id');
             // $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -341,11 +342,11 @@ class StaffController extends Controller
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
             $allLeaveQuery = LocalLeave::query()
-            ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
-            ->where('hrm_leaves.employee_id', $id)
-            ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
-            ->withTrashed()
-            ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
+                ->join('leave_approvals', 'hrm_leaves.id', '=', 'leave_approvals.leave_id')
+                ->where('hrm_leaves.employee_id', $id)
+                ->select('hrm_leaves.*', \DB::raw('MAX(leave_approvals.leave_approved_by) as leave_approved_by')) // Using MAX to handle the non-aggregated column
+                ->withTrashed()
+                ->groupBy('hrm_leaves.id'); // Group by hrm_leaves.id to ensure unique results
 
             $allLeave = $allLeaveQuery->get(); // Execute the query and retrieve the results
 
@@ -359,14 +360,16 @@ class StaffController extends Controller
             $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
             $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
-            $reportToPositionId =$userDetail->report_id;
+            $reportToPositionId = $userDetail->report_id;
 
-        //   Fetch employees reporting to these positions
-            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
-            ->where('id','!=',$id)
-            ->first();
+            //   Fetch employees reporting to these positions
+            $employeesReportingTo = Employee::where('designation_id', $reportToPositionId)
+                // ->where('user_id','!=',$id)
+                ->first();
+            // dd($employeesReportingTo);
+
             $leavetypes = LeaveType::get();
-            return view('pages.apps.hr-module.staff-list.edit', compact('allLeave','employeesReportingTo','employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents','leavetypes'));
+            return view('pages.apps.hr-module.staff-list.edit', compact('positionName','allLeave', 'employeesReportingTo', 'employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents', 'leavetypes'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -438,9 +441,14 @@ class StaffController extends Controller
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
                 ->orderByDesc('picture')->get();
+            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $reportToPositionId = $userDetail->report_id;
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id', '!=', $id)
+                ->first();
 
             // return view('assets.index', compact('assets'));
-            return view('pages.apps.hr-module.staff-list.staff-services', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            return view('pages.apps.hr-module.staff-list.staff-services', compact('employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -850,7 +858,33 @@ class StaffController extends Controller
         return response()->json($formattedEmployees);
     }
 
+    public function selecedPositions(Request $request)
+    {
 
+        $selectedPosition = Position::find($request->designation_id);
+        $reportToPosition = Position::where('name', $selectedPosition->report_to)->first();
+        $alternateReportToPosition = Position::where('name', $selectedPosition->alternate_report_to)->first();
+
+        $reportToPositionId = $selectedPosition ? $reportToPosition->id : null;
+        $alternateReportToPositionId = $alternateReportToPosition ? $alternateReportToPosition->id : null;
+        $formattedEmployees = [
+            'id' => $selectedPosition->id,
+            'selectedPosition' => $selectedPosition,
+            'reportToPositionId' => $reportToPositionId,
+            'alternateReportToPositionId' => $alternateReportToPositionId,
+            'name_position' => $selectedPosition->report_to,
+            'alternate_name_position' => $selectedPosition->alternate_report_to, // Initialize alternate name position as empty
+        ];
+
+        return response()->json($formattedEmployees);
+    }
+
+    public function getPositions(Request $request)
+    {
+
+        $selectedPosition = Position::where('department_id',$request->department_id)->get();
+        return response()->json($selectedPosition);
+    }
 
 
 

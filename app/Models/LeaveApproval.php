@@ -2,7 +2,7 @@
 
 // LeaveApproval.php
 namespace App\Models;
-use App\Models\Leave as LocalLeave;
+use App\Models\HRM\Leave as LocalLeave;
 use Illuminate\Database\Eloquent\Model;
 
 class LeaveApproval extends Model

@@ -119,7 +119,7 @@
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'id' => 'datepicker', 'autocomplete' => 'off']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -202,7 +202,7 @@
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::number('max_hours', $maxHour, ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
+                                                    {{ Form::number('max_hours', $maxHour, ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Max Hours'), 'step' => '0.01']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -228,7 +228,7 @@
                                     <div class="col-12 ps-14 mt-4">
                                         <div class="row w-100">
                                             <div class="col-5 pe-0">
-                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!}
+                                                {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"> *</span>
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="d-flex mt-n3">
@@ -256,7 +256,7 @@
                                     </div>
 
 
-                                    <div class="col-12 ps-14 my-2">
+                                    <div class="col-12 ps-14 my-2" style="display: none;">
                                         <div class="row w-100">
                                             <div class="col-5 pe-0">
                                                 {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
@@ -264,19 +264,21 @@
                                             <div class="col-5 px-0">
                                                 <div class="d-flex mt-n3">
                                                     <div class="form-check d-flex ps-2">
-                                                        {!! Form::radio('designated_approver', '1', [
+                                                        {!! Form::radio('designated_approver', '1', false, [
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_yes',
                                                         ]) !!}
                                                         {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
+
                                                     <div class="form-check d-flex ps-8">
-                                                        {!! Form::radio('designated_approver', '0', [
+                                                        {!! Form::radio('designated_approver', '0', false, [
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_no',
                                                         ]) !!}
                                                         {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
                                                     </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -288,7 +290,7 @@
                                                 {!! Form::label('name', __('ID Card Number'), ['class' => 'text-dark']) !!}
                                             </div>
                                             <div class="col-5 px-0">
-                                                {!! Form::text('id_card', old('id_card'), [
+                                                {!! Form::number('id_card', old('id_card'), [
                                                     'class' => 'input h-25px rounded',
 
                                                     'placeholder' => 'Enter id card number',
@@ -303,9 +305,14 @@
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('id_card_expiry', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('id_card_expiry', null, [
+                                                        'class' => 'input h-25px rounded d_week current_date datepicker',
+                                                        'autocomplete' => 'off',
+                                                        'required' => 'required',
+                                                    ]) }}
                                                 </div>
                                             </div>
+
                                         </div>
                                     </div>
                                     <div class="col-12 ps-14 mt-4">
@@ -465,26 +472,6 @@
                                         </div>
                                     </div>
 
-
-
-
-
-                                    <div class=" col-12 ps-14 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
-                                            </div>
-                                            <div class="col-5 px-0">
-                                                <div class="form-icon-user">
-                                                    {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-
-
                                     {{-- <div class=" col-md-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -520,7 +507,21 @@
                                             </div>
                                         </div>
                                     </div> --}}
-                                    <div class="col-md-12 ps-14 mt-4">
+                                    <div class=" col-12 ps-14 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('department_id', __('Select Department'), ['class' => 'text-dark']) }}
+                                                <span class="text-danger pl-1"> *</span>
+                                            </div>
+                                            <div class="col-5 px-0">
+                                                <div class="form-icon-user">
+                                                    {{ Form::select('department_id', $departments, null, ['class' => 'input h-25px rounded department_id', 'placeholder' => 'Select Department', 'id' => 'department_id']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {{-- <div class="col-md-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
                                                 {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
@@ -529,6 +530,22 @@
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user designation_div">
                                                     {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div> --}}
+
+                                    <div class="col-md-12 ps-14 mt-4">
+                                        <div class="row">
+                                            <div class="col-5">
+                                                {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
+                                            </div>
+                                            <div class="col-5 px-0">
+                                                <div class="form-icon-user">
+                                                    <select name="designation_id" id="designation_id"
+                                                        class="input h-25px rounded">
+                                                        <option value=""> {{ __('Select Position') }} </option>
+                                                    </select>
                                                 </div>
                                             </div>
                                         </div>
@@ -543,7 +560,7 @@
                                                 <div class="form-icon-user">
                                                     <select name="report_id" id="report_id"
                                                         class="input h-25px rounded">
-                                                        <option value=""> {{ __('Select Report To') }}  </option>
+                                                        <option value=""> {{ __('Select Report To') }} </option>
                                                     </select>
                                                 </div>
                                             </div>
@@ -592,13 +609,13 @@
                                     <div class=" col-12 ps-14 mt-4">
                                         <div class="row">
                                             <div class="col-5">
-                                                {{ Form::label('branch_id', __('Enter Location (City)'), ['class' => 'text-dark']) }}
+                                                {{ Form::label('city', __('Enter Location (City)'), ['class' => 'text-dark']) }}
                                             </div>
                                             <div class="col-5 px-0">
                                                 <div class="form-icon-user">
-                                                    <input  type="text"   class="input h-25px rounded" name="branch_id"
-                                                   value="" placeholder="Enter Location (city)"
-                                                    autocomplete="off">
+                                                    <input type="text" class="input h-25px rounded" name="city"
+                                                        value="" placeholder="Enter Location (city)"
+                                                        autocomplete="off">
 
                                                 </div>
                                             </div>
@@ -846,527 +863,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
 
     <script src="{{ asset('hrm/datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-    <script>
-        jQuery(document).ready(function() {
-            // 'use strict';
-
-            jQuery('#from_date').datetimepicker({
-                format: 'Y-m-d',
-                // onShow:function( ct ){
-                //  this.setOptions({
-                //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
-                //  })
-                // },
-                timepicker: false
-            });
-
-            jQuery(".cancellation_received_at").datetimepicker({
-                format: 'Y-m-d H:i',
-                step: 5,
-            });
-
-            function initDateTimePicker() {
-                jQuery(".datetimepicker-input").datetimepicker({
-                    format: 'Y-m-d H:i',
-                    step: 5,
-                    closeOnDateSelect: true,
-                    // onChangeDateTime: function(ct, $i) {
-                    //     var formattedDate = moment(ct).format("DMMMYY H:mm").toUpperCase();
-                    //     if (formattedDate != "Invalid date") {
-                    //         $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                    //     }
-                    //     $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
-                    //     $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                    //     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-                    // }
-                });
-            }
-
-            jQuery(document).ready(function() {
-                jQuery('.selectAllCheckbox').change(function() {
-                    var flight_for = jQuery(this).attr('flight-for');
-                    jQuery('.' + flight_for + '-select-checkbox').prop('checked', jQuery(this).prop(
-                        'checked'));
-                });
-
-                jQuery(document).on('change', '.select-checkbox', function() {
-                    var flight_for = jQuery(this).attr('flight-for');
-
-                    if (jQuery('.' + flight_for + '-select-checkbox:checked').length === jQuery(
-                            '.' + flight_for + '-select-checkbox').length) {
-                        jQuery("." + flight_for + "-selectAllCheckbox").prop('checked', true);
-                    } else {
-                        jQuery("." + flight_for + "-selectAllCheckbox").prop('checked', false);
-                    }
-                });
-            });
-
-            //Edit Flight Begin
-            $(document).on('click', '.editFlight', function() {
-                var flight_id = $(this).attr('data-id');
-                var edit_from = $(this).attr('edit-from');
-                var flight_info = $(this).attr('flight-info');
-                $("#edit_heading").text('Edit Flight (' + flight_info + ')')
-                $("#edit_flight_id").val(flight_id);
-                $("#eidt_action_from").val(edit_from);
-
-                $.ajax({
-                    url: "{{ route('flights.editFlight') }}",
-                    method: 'GET',
-                    data: {
-                        'flight_id': flight_id,
-                    },
-                    success: function(data) {
-                        $("#editReponseBody").empty();
-                        $("#editReponseBody").html(data);
-                        $('[data-control="select2"]').select2({
-                            dropdownParent: "#edit_flight_form"
-                        })
-                        initDateTimePicker();
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-
-                $('#editFlightModal').modal('show');
-
-            });
-
-            $("#edit_flight_form").submit(function(e) {
-                e.preventDefault();
-                var form_fields = $(this).serializeArray();
-                var manualFlightNoValue = $('#manualFlightNo').is(':checked') ? '1' : '';
-                form_fields.push({
-                    name: 'manualFlightNo',
-                    value: manualFlightNoValue
-                });
-
-                var action_from = $("#eidt_action_from").val() ?? "";
-                $.ajax({
-                    url: "{{ route('flights.updateFlight') }}",
-                    method: 'POST',
-                    data: form_fields,
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                        } else {
-                            $("#editFlightModal").modal('hide');
-                            $("#edit_flight_form")[0].reset();
-                            toastr.success("Success", data.message, '');
-                            if (action_from == "Live") {
-                                loadLiveFlights();
-                            } else if (action_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (action_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-            });
-
-            $(document).on('click', '#manualFlightNo', function() {
-                $("#toggleInput").slideToggle(500);
-            });
-            //Edit Flight End
-
-            //Cancel Multiple Flight Begin
-            $(document).on('click', '.cancelFlightMultiple', function() {
-                var action_from = $(this).attr("action-from");
-                var checkedIds = []; // Array to store checked checkbox IDs
-                $('.select-checkbox:checked').each(function() {
-                    checkedIds.push($(this)
-                        .val()); // Push the value (ID) of checked checkboxes into the array
-                });
-
-                if (checkedIds.length > 0) {
-                    $('#cancelMultipleFlightModal').modal("show");
-                    $("#cm_action_from").val(action_from);
-                    $("#cm_flight_ids").val(checkedIds);
-
-                } else {
-                    toastr.error("Error", "Please checked the checkbox first", '');
-                }
-            });
-
-            $("#cancel_multiple_flight_form").submit(function(e) {
-                e.preventDefault();
-
-                var cancellation_reason = $('#cm_cancellation_reason').val() ?? '';
-                var cancellation_received_at = $('#cm_cancellation_received_at').val() ?? '';
-                var sod_completed = $('#cm_sod_completed').prop('checked') ? 1 : '';;
-                var flight_ids = $('#cm_flight_ids').val() ?? '';
-                var action_from = $("#cm_action_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.cancel_multiple_flights') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_ids': flight_ids,
-                        'cancellation_reason': cancellation_reason,
-                        'cancellation_received_at': cancellation_received_at,
-                        'sod_completed': sod_completed,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                        } else {
-                            $("#cancelMultipleFlightModal").modal('hide');
-                            toastr.success("Success", data.message, '');
-                            $("#cancel_multiple_flight_form")[0].reset();
-                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                            if (action_from == "Live") {
-                                loadLiveFlights();
-                            } else if (action_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (action_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            } else if (action_from == "Remove") {
-                                loadRemoveFlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-            });
-            //Cancel Multiple Flight End
-
-            //Remove Multiple Flights Begin
-            $(document).on('click', '.removeFlightMultiple', function() {
-                var action_from = $(this).attr("action-from");
-                var checkedIds = []; // Array to store checked checkbox IDs
-                $('.select-checkbox:checked').each(function() {
-                    checkedIds.push($(this).val());
-                });
-
-                if (checkedIds.length > 0) {
-                    $('#removeMultipleFlightModal').modal("show");
-                    $("#rm_action_from").val(action_from);
-                    $("#rm_flight_ids").val(checkedIds);
-
-                } else {
-                    toastr.error("Error", "Please checked the checkbox first", '');
-                }
-            });
-
-            $("#remove_multiple_flight_form").submit(function(e) {
-                e.preventDefault();
-
-                var removal_reason = $('#rm_removal_reason').val() ?? '';
-                var flight_ids = $('#rm_flight_ids').val() ?? '';
-                var action_from = $("#rm_action_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.remove_multiple_flights') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_ids': flight_ids,
-                        'removal_reason': removal_reason,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                        } else {
-                            $("#removeMultipleFlightModal").modal('hide');
-                            $("#remove_multiple_flight_form")[0].reset();
-                            toastr.success("Success", data.message, '');
-                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                            if (action_from == "Live") {
-                                loadLiveFlights();
-                            } else if (action_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (action_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            } else if (action_from == "Remove") {
-                                loadRemoveFlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-            });
-            //Remove Multiple Flights Begin
-
-            //Restore Multiple Flights Begin
-            $(document).on('click', '.restoreFlightMultiple', function() {
-                var action_from = $(this).attr("action-from");
-                var checkedIds = []; // Array to store checked checkbox IDs
-                $('.' + action_from + '-select-checkbox:checked').each(function() {
-                    checkedIds.push($(this)
-                        .val()); // Push the value (ID) of checked checkboxes into the array
-                });
-
-                if (checkedIds.length > 0) {
-                    $('#restoreMultipleFlightModal').modal("show");
-                    $("#restore_m_action_from").val(action_from);
-                    $("#restore_m_flight_ids").val(checkedIds);
-
-                } else {
-                    toastr.error("Error", "Please checked the checkbox first", '');
-                }
-            });
-
-            $("#restore_multiple_flight_form").submit(function(e) {
-                e.preventDefault();
-                var flight_ids = $('#restore_m_flight_ids').val() ?? '';
-                var action_from = $("#restore_m_action_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.restore_multiple_flights') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_ids': flight_ids,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                        } else {
-                            $("#restoreMultipleFlightModal").modal('hide');
-                            $("#restore_multiple_flight_form")[0].reset();
-                            toastr.success("Success", data.message, '');
-                            $("." + action_from + "-selectAllCheckbox").prop('checked', false);
-                            if (action_from == "Live") {
-                                loadLiveFlights();
-                            } else if (action_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (action_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            } else if (action_from == "Remove") {
-                                loadRemoveFlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-            });
-            //Restore Multiple Flights End
-
-            //Restore Flight Begin
-            $(document).on('click', '.restoreFlight', function() {
-                var flight_id = $(this).attr('data-id');
-                var flight_datetime = $(this).attr('data-date');
-                var restore_from = $(this).attr('restore-from');
-                var flight_info = $(this).attr('flight-info');
-                $("#restore_heading").text('Restore Flight (' + flight_info + ')')
-                $("#r_flight_id").val(flight_id);
-                $("#r_flight_datetime").val(flight_datetime);
-                $("#restore_from").val(restore_from);
-                $('#restoreFlightModal').modal('show');
-            });
-
-            $("#restore_flight_form").submit(function(e) {
-                e.preventDefault();
-                var flight_id = $('#r_flight_id').val() ?? '';
-                var flight_datetime = $('#r_flight_datetime').val() ?? '';
-                var restore_from = $("#restore_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.restore_flight') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_datetime': flight_datetime,
-                        'flight_id': flight_id,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                        } else {
-                            $("#restoreFlightModal").modal('hide');
-                            $("#restore_flight_form")[0].reset();
-                            toastr.success("Success", data.message, '');
-                            if (restore_from == "Live") {
-                                loadLiveFlights();
-                            } else if (restore_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (restore_from == "Remove") {
-                                loadRemoveFlights();
-                            } else if (restore_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-            });
-            //Restore Flight End
-
-            //Remove Flight Begin
-            $(document).on('click', '.removeFlight', function() {
-                var flight_id = $(this).attr('data-id');
-                var flight_datetime = $(this).attr('data-date');
-                var remove_from = $(this).attr('remove-from');
-                var flight_info = $(this).attr('flight-info');
-                $("#remove_heading").text('Remove Flight (' + flight_info + ')')
-                $("#r_flight_id").val(flight_id);
-                $("#r_flight_datetime").val(flight_datetime);
-                $("#remove_from").val(remove_from);
-                $('#removeFlightModal').modal('show');
-                if (remove_from == "Live") {
-                    $("#removal_reason").closest('.col-md-12 ps-14').find('.text-danger').show();
-                    // $("#removal_reason").attr('', '');
-                } else {
-                    $("#removal_reason").closest('.col-md-12 ps-14').find('.text-danger').hide();
-                    $("#removal_reason").removeAttr('');
-                }
-            });
-
-            $("#remove_flight_form").submit(function(e) {
-                e.preventDefault();
-                var removal_reason = $('#removal_reason').val() ?? '';
-                var flight_id = $('#r_flight_id').val() ?? '';
-                var flight_datetime = $('#r_flight_datetime').val() ?? '';
-                var remove_from = $("#remove_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.remove_flight') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_datetime': flight_datetime,
-                        'flight_id': flight_id,
-                        'removal_reason': removal_reason,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                            // if (data.error_code == "error_exception") {
-                            // } else {
-                            //     $("#error_note_1").text(data.message);
-                            // }
-                        } else {
-                            $("#removeFlightModal").modal('hide');
-                            $("#remove_flight_form")[0].reset();
-                            toastr.success("Success", data.message, '');
-                            if (remove_from == "Live") {
-                                loadLiveFlights();
-                            } else if (remove_from == "Cancel") {
-                                loadCancelFlights();
-                            } else if (remove_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-
-            });
-            //Remove Flight End
-
-            //Cancel Flight Begin
-            $(document).on('click', '.cancelFlight', function() {
-                var flight_id = $(this).attr('data-id');
-                var flight_datetime = $(this).attr('data-date');
-                var cancel_from = $(this).attr('cancel-from');
-                var flight_info = $(this).attr('flight-info');
-                $("#heading").text('Cancel Flight (' + flight_info + ')')
-                $("#c_flight_id").val(flight_id);
-                $("#c_flight_datetime").val(flight_datetime);
-                $("#cancel_from").val(cancel_from);
-                $('#cancelFlightModal').modal('show');
-                if (cancel_from == "Live") {
-                    $("#cancellation_reason").closest('.col-md-12 ps-14').find('.text-danger').show();
-                    $("#cancellation_reason").attr('', '');
-
-                    $("#cancellation_received_at").closest('.col-md-12 ps-14').find('.text-danger').show();
-                    $("#cancellation_received_at").attr('', '');
-                } else {
-                    $("#cancellation_reason").closest('.col-md-12 ps-14').find('.text-danger').hide();
-                    $("#cancellation_reason").removeAttr('');
-
-                    $("#cancellation_received_at").closest('.col-md-12 ps-14').find('.text-danger').hide();
-                    $("#cancellation_received_at").removeAttr('');
-                }
-            });
-
-            $("#cancel_flight_form").submit(function(e) {
-                e.preventDefault();
-                // var form_fields =   $(this).serializeArray();
-                // console.log(form_fields);
-
-                var cancellation_reason = $('#cancellation_reason').val() ?? '';
-                var cancellation_received_at = $('#cancellation_received_at').val() ?? '';
-                var sod_completed = $('#sod_completed').prop('checked') ? 1 : '';;
-                var flight_id = $('#c_flight_id').val() ?? '';
-                var flight_datetime = $('#c_flight_datetime').val() ?? '';
-                var cancel_from = $("#cancel_from").val() ?? "";
-
-                $.ajax({
-                    url: "{{ route('flight-watch.cancel_flight') }}",
-                    method: 'POST',
-                    data: {
-                        'flight_datetime': flight_datetime,
-                        'flight_id': flight_id,
-                        'cancellation_reason': cancellation_reason,
-                        'cancellation_received_at': cancellation_received_at,
-                        'sod_completed': sod_completed,
-                        'updated_by_id': "{{ \Auth::user()->id }}"
-                    },
-                    success: function(data) {
-                        if (data.status == false) {
-                            toastr.error("Error", data.message, '');
-                            // if (data.error_code == "error_exception") {
-                            // } else {
-                            //     $("#error_note_1").text(data.message);
-                            // }
-                        } else {
-                            $("#cancelFlightModal").modal('hide');
-                            $("#cancel_flight_form")[0].reset();
-                            toastr.success("", data.message, '');
-                            if (cancel_from == "Live") {
-                                loadLiveFlights();
-                            } else if (cancel_from == "Remove") {
-                                loadRemoveFlights();
-                            } else if (cancel_from == "AutoCreated") {
-                                loadAutoCreatedlights();
-                            }
-                        }
-                    },
-                    error: function(xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to cancel flight";
-                        toastr.error("Error", errorMessage, '');
-                    }
-                });
-
-            });
-            //Cancel Flight End
-
-        });
-    </script>
 @endpush
 <script>
+    jQuery(document).ready(function() {
+
+        // Optionally set current date
+        var now = new Date();
+        var month = (now.getMonth() + 1).toString().padStart(2, '0');
+        var day = now.getDate().toString().padStart(2, '0');
+        var today = now.getFullYear() + '-' + month + '-' + day;
+        $('#datepicker').val(today);
+    });
+
     // Function to initialize intlTelInput for a given input element and hidden input
     function initializeIntlTelInput(inputElement, hiddenInputElement) {
         let itiInstance = window.intlTelInput(inputElement, {
@@ -1467,70 +975,99 @@
 </script>
 <script>
     // $(document).ready(function() {
-    //     var b_id = $('#branch_id').val();
+    //     var b_id = $('#city').val();
     //     // getDepartment(b_id);
     // });
-    // $(document).on('change', 'select[name=branch_id]', function() {
-    //     var branch_id = $(this).val();
+    // $(document).on('change', 'select[name=city]', function() {
+    //     var city = $(this).val();
     // });
-    $(document).ready(function() {
-        var d_id = $('.designation_id').val();
-        getReportsto(d_id);
-    });
-    $(document).on('change', 'select[name=designation_id]', function() {
-        var designation_id = $(this).val();
-        getReportsto(designation_id);
-    });
-
-    function getReportsto(did) {
+    function getpositions(did) {
         $.ajax({
-            url: '{{ route('hr.getreportouser') }}',
+            url: '{{ route('hr.getPositions') }}',
             type: 'GET',
             data: {
-                "designation_id": did,
+                "department_id": did,
                 "_token": "{{ csrf_token() }}",
             },
             success: function(data) {
-                $('#report_id').empty();
-                // $('#report_id').append(
-                //     '<option value="" disabled selected>{{ __('Select Report To') }}</option>'
-                // );
-                $('#alternate_report_to').empty();
-                // $('#alternate_report_to').append(
-                //     '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
-                // );
+                $('#designation_id').empty().append(
+                    '<option value="">{{ __('Select Position') }}</option>');
 
-
-
-                if (data.name_position) {
-                    $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data
-                        .name_position + '</option>');
+                if (data.length > 0) {
+                    $.each(data, function(key, value) {
+                        $('#designation_id').append('<option value="' + value.id + '">' + value
+                            .name + '</option>');
+                    });
                 } else {
-                    $('#report_id').append('<option  value=""  selected>' + 'N/A' + '</option>');
-                }
-                if (data.alternate_name_position) {
-                    $('#alternate_report_to').append('<option value="' + data.alternateReportToPositionId + '" selected>' + data
-                        .alternate_name_position + '</option>');
-                } else {
-                    $('#alternate_report_to').append('<option  value="" selected>' + 'N/A' + '</option>');
+                    // Clear the "Reports To" and "Alternate Reports To" if no positions are available
+                    $('#report_id').empty().append('<option value="">{{ __('N/A') }}</option>');
+                    $('#alternate_report_to').empty().append(
+                        '<option value="">{{ __('N/A') }}</option>');
                 }
             },
             error: function(xhr, status, error) {
-                console.error('Error fetching report to users:', error);
+                console.error('Error fetching positions:', error);
             }
         });
     }
 
+    function getReportsto(did) {
+        if (did) {
+            $.ajax({
+                url: '{{ route('hr.getreportouser') }}',
+                type: 'GET',
+                data: {
+                    "designation_id": did,
+                    "_token": "{{ csrf_token() }}",
+                },
+                success: function(data) {
+                    $('#report_id').empty();
+                    $('#alternate_report_to').empty();
+                    if (data.name_position) {
+                        $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' +
+                            data.name_position + '</option>');
+                    } else {
+                        $('#report_id').append('<option value="" selected>{{ __('N/A') }}</option>');
+                    }
+                    if (data.alternate_name_position) {
+                        $('#alternate_report_to').append('<option value="' + data
+                            .alternateReportToPositionId + '" selected>' + data
+                            .alternate_name_position + '</option>');
+                    } else {
+                        $('#alternate_report_to').append(
+                            '<option value="" selected>{{ __('N/A') }}</option>');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error fetching report to users:', error);
+                }
+            });
+        } else {
+            // Clear "Reports To" and "Alternate Reports To" if no valid position is selected
+            $('#report_id').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
+            $('#alternate_report_to').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
+        }
+    }
+
+    $(document).ready(function() {
+        var department_id = $('.department_id').val();
+        if (department_id) {
+            getpositions(department_id);
+        }
+    });
+
+    $(document).on('change', 'select[name=department_id]', function() {
+        var department_id = $(this).val();
+        getpositions(department_id);
+    });
+
+    $(document).on('change', 'select[name=designation_id]', function() {
+        var designation_id = $(this).val();
+        getReportsto(designation_id);
+    });
 </script>
 
 <script>
-    jQuery(document).ready(function() {
-        var now = new Date();
-        var month = (now.getMonth() + 1).toString().padStart(2, '0');
-        var day = now.getDate().toString().padStart(2, '0');
-        var today = now.getFullYear() + '-' + month + '-' + day;
-        jQuery('.current_date').val(today);
-    });
     jQuery(document).ready(function() {
         function toggleFields() {
             if (jQuery('#contractor_yes').prop('checked')) {

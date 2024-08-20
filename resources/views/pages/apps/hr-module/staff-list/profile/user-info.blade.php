@@ -417,7 +417,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mt-2">
+                <div class="col-md-6 mt-2" style="display: none;">
                     <div class="row w-100">
                         <div class="col-5 ">
                             {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark mt-3']) !!}
