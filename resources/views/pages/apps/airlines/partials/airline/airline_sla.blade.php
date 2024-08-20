@@ -125,10 +125,8 @@
                                 Airport
                             </div>
                             <div class="input-group">
-
-
                                 <select class="form-select" data-control="select2" data-close-on-select="false"
-                                    data-placeholder="Select Airport" data-allow-clear="true" id="airportIds"
+                                    data-placeholder="Select" data-allow-clear="true" id="airportIds"
                                     multiple="multiple" name="airportIds">
                                     @foreach ($airlineAirports as $airport)
                                         <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} |
@@ -143,14 +141,12 @@
                                 Service
                             </div>
                             <div class="input-group">
-                                <select class="input rounded h-175px" id="service_id" name="service_id[]"
-                                    multiple="multiple">
-                                    <option disabled selected>Select Service</option>
-                                    @forelse($unassignedServices ?? [] as $service)
+                                <select class="form-select" data-control="select2" data-close-on-select="false"
+                                    data-placeholder="Select" data-allow-clear="true" id="service_id"
+                                    multiple="multiple" name="service_id">
+                                   @forelse($services as $service)
                                         <option value="{{ $service->id }}">{{ $service->abbr }}</option>
-                                    @empty
-                                        <option>No unassigned services available</option>
-                                    @endforelse
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
@@ -644,7 +640,7 @@
                 </div>
                 <div class="modal-body py-2">
                     @csrf
-                    <input type="text" name="airline_sla_service_id" id="airline_sla_service_id">
+                    <input type="hidden" name="airline_sla_service_id" id="airline_sla_service_id">
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
@@ -657,7 +653,7 @@
                     <div class="row ps-6 mb-2">
                         <div class="col-lg-3 px-0">
                             <div class="input-group">
-                                <select name="aircraft_type_id[0][]" id="aircraft_type_id" autocomplete="off" class="input rounded" multiple>
+                                <select name="aircraft_type_id[]" id="aircraft_type_id" autocomplete="off" class="input rounded">
                                     <option value="">Select</option>
                                     @if(isset($aircraft_types) && count($aircraft_types) > 0)
                                         @foreach($aircraft_types AS $aircraft_type)
@@ -811,7 +807,7 @@
             time_24hr: true,
         });
 
-        document.addEventListener('DOMContentLoaded', function() {
+        /*document.addEventListener('DOMContentLoaded', function() {
             var airlineId = window.location.pathname.split('/').pop();
             var airportSelect = document.querySelector('select[name="airport_id"]');
             var serviceSelect = document.getElementById('service_id');
@@ -860,7 +856,7 @@
             });
 
             fetchUnassignedServices(airlineId, airportSelect.value);
-        });
+        });*/
 
 
         var airlineId = window.location.pathname.split('/').pop();
@@ -1381,7 +1377,18 @@
                             toastr.error("", "No aircraft type is selected.", '');
                         }
                     } else if(type_val == "Body Type"){
+                        if ($('input[name="body_type"]:checked').length > 0) {
+                            var body_type = $('input[name="type"]:checked').val();
+                            if(body_type == "Wide Body"){
 
+                            } else if(body_type == "Narrow Body") {
+
+                            }
+
+                        } else {
+                            flag = false;
+                            toastr.error("", "No body type is selected.", '');
+                        }
                     } else if(type_val == "Booked Load") {
 
                     }
@@ -1393,13 +1400,13 @@
                             method: 'POST',
                             data: form_fields,
                             success: function(data) {
-                                // if (data.status == false) {
-                                //     toastr.error("Error", data.message, '');
-                                // } else {
-                                //     $("#serviceSettingModal").modal('hide');
-                                //     $("#serviceSettingForm")[0].reset();
-                                //     toastr.success("Success", data.message, '');
-                                // }
+                                if (data.status == false) {
+                                    toastr.error("Error", data.message, '');
+                                } else {
+                                    $("#serviceSettingModal").modal('hide');
+                                    $("#serviceSettingForm")[0].reset();
+                                    toastr.success("Success", data.message, '');
+                                }
                             },
                             error: function(xhr, status, error) {
                                 var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr

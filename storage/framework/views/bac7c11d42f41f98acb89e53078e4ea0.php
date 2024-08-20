@@ -52,15 +52,15 @@
                 <?php
 if (! isset($_instance)) {
     $html = \Livewire\Livewire::mount('aircraft.add-aircraft-modal', [])->html();
-} elseif ($_instance->childHasBeenRendered('t0XhjdT')) {
-    $componentId = $_instance->getRenderedChildComponentId('t0XhjdT');
-    $componentTag = $_instance->getRenderedChildComponentTagName('t0XhjdT');
+} elseif ($_instance->childHasBeenRendered('kwTSpLi')) {
+    $componentId = $_instance->getRenderedChildComponentId('kwTSpLi');
+    $componentTag = $_instance->getRenderedChildComponentTagName('kwTSpLi');
     $html = \Livewire\Livewire::dummyMount($componentId, $componentTag);
-    $_instance->preserveRenderedChild('t0XhjdT');
+    $_instance->preserveRenderedChild('kwTSpLi');
 } else {
     $response = \Livewire\Livewire::mount('aircraft.add-aircraft-modal', []);
     $html = $response->html();
-    $_instance->logRenderedChild('t0XhjdT', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
+    $_instance->logRenderedChild('kwTSpLi', $response->id(), \Livewire\Livewire::getRootElementTagName($html));
 }
 echo $html;
 ?></livewire:aircraft.add-aircraft-modal>

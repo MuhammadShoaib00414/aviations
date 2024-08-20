@@ -290,8 +290,8 @@ class AirlineController extends Controller
     public function list(Request $request, $id)
     {
 
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+        // addJavascriptFile('assets/js/custom/lodash.min.js');
+        // addJavascriptFile('assets/js/custom/crud.js');
         $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
         $airlineId = Airline::where('id', $id)->first(['id', 'name']);
