@@ -193,7 +193,7 @@
                 <tr>
                     <th class="px-4 align-middle">No </th>
                     <th class="px-4 align-middle text-nowrap">First Name </th>
-                    <th class="px-4 align-middle">Last Name </th>
+                    <th class="px-4 align-middle text-nowrap">Last Name </th>
                     <th class="px-4 align-middle">Station</th>
                     <th class="px-4 align-middle">Position </th>
                     <th class="px-4 align-middle">DOJ </th>
