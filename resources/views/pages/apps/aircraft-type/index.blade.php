@@ -1,6 +1,16 @@
-<x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
+<x-default-layout>
+    <style>
+        .scroll-buttons {
+            /* display: none; */ /* Temporarily commented out */
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+    </style>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Aircraft Type
     @endsection
@@ -19,7 +29,7 @@
         </button>
     </div>
 
-    <div class="row ">
+    <div class="row">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -29,71 +39,39 @@
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Aircraft Type">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-down fs-2">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
+        <div class="col-sm-7 mt-1 m-t-1">
+            <div class="d-flex justify-content-end">
+
+                <button type="button" class="btn btn-primary btn-sm me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2"></i>
                     Export Report
                 </button>
                 <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                            clipboard</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                            Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                            CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                            PDF</a>
-                    </div>
+                    <!-- Export options go here -->
                 </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
-                            </div>
-                        </div>
-                    </div>
+                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-filter fs-2"></i>
+                    Filters
+                </button>
+                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                    <!-- Filter options go here -->
                 </div>
             </div>
         </div>
     </div>
 
+
     <div class="data-table table-responsive  ">
-        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="aircraftTypeTable">
+        <div class="scroll-buttons">
+            <button type="button" class="btn btn-primary btn-sm" id="scrollLeft">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="scrollRight">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle airtable" id="aircraftTypeTable">
             <thead class="text-center">
                 <tr>
                     <th rowspan="2" class="px-1 align-middle">Id</th>
@@ -102,7 +80,6 @@
                     <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
 {{--                    <th rowspan="2" class="px-5 align-middle" nowrap="2">Fleet Type</th>--}}
                     <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Confog</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
                     <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
@@ -135,6 +112,7 @@
                 </tr>
             </thead>
             <tbody>
+
             </tbody>
         </table>
     </div>
@@ -144,7 +122,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" >
+                    <h5 class="modal-title fs-6 text-white fw-ligh" >
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Aircraft Type</span>
                     </h5>
@@ -163,9 +141,7 @@
                                         @foreach ($airlines as $airline)
                                             @php
                                                 $name = $airline->name;
-                                                /*if (strlen($name) > 2) {
-                                                    $name = substr($name, 0, 10) . '...';
-                                                }*/
+
                                             @endphp
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->icao }} |
@@ -351,6 +327,13 @@
     @push('scripts')
     <script>
         $(document).ready(function() {
+            $('#addAircraftTypeModal').on('hide.bs.modal', function () {
+                $("#aircraftTypeForm")[0].reset();
+                $("#airline_id").val(null).trigger('change');
+                $("#aircraft_type_master_id").val(null).trigger('change');
+                $("#sub_fleet_id").val(null).trigger('change');
+            });
+
             // 'use strict';
             var ATtable =   $('#aircraftTypeTable').DataTable({
                 "processing": true,
@@ -739,6 +722,17 @@
                 }
             });
         }
+
+        $('#scrollLeft').click(function() {
+            var container = $('.data-table .table-responsive');
+            container.scrollLeft(container.scrollLeft() - 100);
+        });
+
+        $('#scrollRight').click(function() {
+            var container = $('.data-table .table-responsive');
+            container.scrollLeft(container.scrollLeft() + 100);
+        });
+
 
 
     </script>
