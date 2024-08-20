@@ -7,7 +7,7 @@
         <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        
+
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -35,7 +35,7 @@
             </ul>
         </div>
     </div>
-    <div class="card">
+    <div class="card mt-5">
         <div class="card-body">
             <div class="main">
                 <div class="row justify-content-between">

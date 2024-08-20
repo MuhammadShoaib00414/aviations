@@ -88,14 +88,14 @@
     </div>
     <div class="col-sm-12 d-flex justify-content-center">
         <span class="color_item flight_color w-125px available h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Scheduled</span>
+        <span class="color_item flight_color w-125px edited h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manual Update</span>
+        <span class="color_item flight_color w-125px edited_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Update</span>
+        <span class="color_item flight_color w-125px created_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Created</span>
+        <span class="color_item flight_color w-125px manually_created h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manually Created</span>
         <span class="color_item flight_color w-125px on_time h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">On Time</span>
         <span class="color_item flight_color w-125px delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Delayed</span>
         <span class="color_item flight_color w-125px et_delayed h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ETD/ETA</span>
-        <span class="color_item flight_color w-125px diversion h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Diversion</span>
-        <span class="color_item flight_color w-125px created_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Created</span>
-        <span class="color_item flight_color w-125px edited_by_email h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Auto Edited</span>
-        <span class="color_item flight_color w-125px edited h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Schedule Update</span>
-        <span class="color_item flight_color w-125px manually_created h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Manually Created</span>
+        <span class="color_item flight_color w-125px diversion h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">Diverted</span>
         <span style="display: none;" class="my-2" id="loading-fleetwatch-form">
             <div class="d-flex align-items-center">
                 {!! getSvgIcon('custom/loader.svg', 'svg-icon svg-icon-3hx svg-icon-primary') !!} Loading, please wait...
