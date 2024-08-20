@@ -258,8 +258,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green" type="button"
-                                            data-bs-toggle="modal" data-bs-target="#aircraftConfig">Setting</button>
+                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -376,8 +375,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green" type="button"
-                                            data-bs-toggle="modal" data-bs-target="#aircraftConfig">Setting</button>
+                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -492,10 +490,7 @@
                                                 for="turnaround_service_n">No</label>
                                         </div>
                                     </div>
-                                    <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green" type="button"
-                                            data-bs-toggle="modal" data-bs-target="#aircraftConfig">Setting</button>
-                                    </div>
+                                    <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
                                 </div>
                                 <!-- Turnaround Services Details -->
                                 <div class="row">
@@ -632,12 +627,11 @@
     </div>
 </div>
 
-<div class="modal fade" id="aircraftConfig" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+<div class="modal fade" id="serviceSettingModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
-            <form method="POST" action="{{ route('admin.airlines.store') }}">
-                @csrf
+            <form method="POST" id="serviceSettingForm" action="{{ route('admin.airlines.store') }}">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
@@ -649,53 +643,53 @@
                     </button>
                 </div>
                 <div class="modal-body py-2">
+                    @csrf
+                    <input type="text" name="airline_sla_service_id" id="airline_sla_service_id">
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
-                                <input class="h-15px w-15px form-check-input" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault1">
-                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="flexRadioDefault1">A/C
-                                    Type</label>
+                                <input class="h-15px w-15px form-check-input" type="radio" name="type" id="ac_type" value="A/C Type">
+                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="ac_type">A/C Type</label>
                             </div>
                         </div>
                     </div>
-                    <div class="row ps-6">
+
+                    <div class="row ps-6 mb-2">
                         <div class="col-lg-3 px-0">
                             <div class="input-group">
-                                <select type="text" name="text" autocomplete="off" class="input rounded"
-                                    id="lr" fdprocessedid="zy6s4g">
-                                    <option>L</option>
-                                    <option>R</option>
+                                <select name="aircraft_type_id[0][]" id="aircraft_type_id" autocomplete="off" class="input rounded" multiple>
+                                    <option value="">Select</option>
+                                    @if(isset($aircraft_types) && count($aircraft_types) > 0)
+                                        @foreach($aircraft_types AS $aircraft_type)
+                                            <option value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
+                                        @endforeach
+                                    @endif
                                 </select>
                                 <label class="user-label">A/C Type</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded" value="">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded" value="">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-2 px-0 d-flex">
-                            {{-- <input type="text" name="text" autocomplete="off" class="input rounded h-25px" fdprocessedid="qsl0ti"> --}}
-                            <button class="button  px-2  border-0 bg-transparent" fdprocessedid="n74smr">
+                            <button type="button" class="button  px-2  border-0 bg-transparent aircraft_type_add_more">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                    <path
-                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                         stroke-width="1.5"></path>
                                     <path d="M8 12H16" stroke-width="1.5"></path>
                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                 </svg>
                             </button>
-                            <button class="button border-0 bg-transparent px-0" fdprocessedid="dkuuqn">
+                            <button type="button" class="button border-0 bg-transparent px-0 aircraft_type_remove">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -703,54 +697,50 @@
                             </button>
                         </div>
                     </div>
+
                     <div class="row mt-5">
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
-                                <input class="h-15px w-15px form-check-input" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault2">
+                                <input class="h-15px w-15px form-check-input" type="radio" name="type" id="body_type" value="Body Type">
                                 <label class="serviceHeading fs-5 bg-transparent mt-1"
-                                    for="flexRadioDefault2">Body Type</label>
+                                    for="body_type">Body Type</label>
                             </div>
                         </div>
                     </div>
                     <div class="row ps-6">
                         <div class="col-lg-3 px-0 d-flex">
-                            <input class="h-15px w-15px form-check-input" type="radio" name="flexRadioDefault"
-                                id="flexRadioDefault1">
-                            <span class="fs-8 ms-2" for="flexRadioDefault1">Wide Body</span>
+                            <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
+                                id="wide_body" value="Wide Body">
+                            <span class="fs-8 ms-2" for="wide_body">Wide Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="wb_staff_required" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="wb_staff_minimum" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
                     </div>
                     <div class="row mt-3 ps-6">
                         <div class="col-lg-3 px-0 d-flex">
-                            <input class="h-15px w-15px form-check-input" type="radio" name="flexRadioDefault"
-                                id="flexRadioDefault2">
-                            <span class="fs-8 ms-2" for="flexRadioDefault2">Narrow Body</span>
+                            <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
+                                id="narrow_body" value="Narrow Body">
+                            <span class="fs-8 ms-2" for="narrow_body">Narrow Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="nb_staff_required" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="nb_staff_minimum" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
@@ -758,38 +748,33 @@
                     <div class="row mt-5">
                         <div class="col-3 px-0 mt-2">
                             <div class=" d-flex">
-                                <input class="h-15px w-15px form-check-input" type="radio" name="flexRadioDefault"
-                                    id="flexRadioDefault3">
-                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="flexRadioDefault3">Booked
-                                    Load</label>
+                                <input class="h-15px w-15px form-check-input" type="radio" name="type" id="booked_load" value="Booked Load">
+                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="booked_load">Booked Load</label>
                             </div>
                         </div>
                     </div>
-                    <div class="row ps-6">
+                    <div class="row ps-6 mb-2">
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="passengers[]" autocomplete="off" class="input rounded"
+                                    value="" min="0">
                                 <label class="user-label">Passengers</label>
                             </div>
                         </div>
-                        <div class="col-lg-3 ">
+                        <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="p_staff_required[]" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Required</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
-                                <input type="number" name=" " autocomplete="off" class="input rounded"
-                                    value="" required="">
+                                <input type="number" name="p_staff_minimum[]" autocomplete="off" class="input rounded" value="" min="0">
                                 <label class="user-label">Staff Minimum</label>
                             </div>
                         </div>
                         <div class="col-2 px-0 d-flex">
-                            {{-- <input type="text" name="text" autocomplete="off" class="input rounded h-25px" fdprocessedid="qsl0ti"> --}}
-                            <button class="button  px-2  border-0 bg-transparent" fdprocessedid="n74smr">
+                            <button type="button" class="button  px-2  border-0 bg-transparent addMoreBookedLoad" fdprocessedid="n74smr">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                     <path
                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
@@ -798,7 +783,7 @@
                                     <path d="M12 16V8" stroke-width="1.5"></path>
                                 </svg>
                             </button>
-                            <button class="button border-0 bg-transparent px-0" fdprocessedid="dkuuqn">
+                            <button type="button" class="button border-0 bg-transparent px-0 removeBookedLoad" fdprocessedid="dkuuqn">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -808,7 +793,8 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton submitButton-red w-100px">Back</button>
+                    <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
+                        aria-label="Close">Back</button>
                     <button type="submit" class="submitButton w-100px">Save</button>
                 </div>
             </form>
@@ -1152,6 +1138,7 @@
 
                         $('#effective_from').val((data.effective_from));
                         $('#effective_to').val((data.effective_to));
+                        $(".serviceSetting").attr("airline_sla_service_id",data.id);
                         $("#editservicesSla").modal("show");
                     },
                     error: function(xhr, status, error) {
@@ -1353,6 +1340,78 @@
                             });
                     }
                 });
+            });
+
+            $(document).on('click','.serviceSetting',function(){
+                $("#editservicesSla").modal("hide");
+                var airline_sla_service_id = $(this).attr('airline_sla_service_id');
+                $("#airline_sla_service_id").val(airline_sla_service_id);
+                $("#serviceSettingModal").modal("show");
+            });
+            
+            $(document).on('click','.aircraft_type_add_more',function(){
+                var row = $(this).closest('.row');
+                var row_clone = row.clone();
+                row.after(row_clone);
+            });
+
+            $(document).on('click','.aircraft_type_remove',function(){
+                $(this).closest('.row').remove();
+            });
+
+            $(document).on('click','.addMoreBookedLoad',function(){
+                var row = $(this).closest('.row');
+                var row_clone = row.clone();
+                row.after(row_clone);
+            });
+
+            $(document).on('click','.removeBookedLoad',function(){
+                $(this).closest('.row').remove();
+            });
+
+            $(document).on('submit','#serviceSettingForm',function(e){
+                e.preventDefault();
+
+                if ($('input[name="type"]:checked').length > 0) {
+                    var flag = true;
+                    var type_val = $('input[name="type"]:checked').val();
+                    if(type_val == "A/C Type") {
+                        if ($('#aircraft_type_id').val().length < 1) {
+                            flag = false;
+                            toastr.error("", "No aircraft type is selected.", '');
+                        }
+                    } else if(type_val == "Body Type"){
+
+                    } else if(type_val == "Booked Load") {
+
+                    }
+
+                    if(flag == true){
+                        var form_fields = $(this).serializeArray();
+                        $.ajax({
+                            url: "{{route('admin.airline.sla-service.configSubmit')}}",
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                // if (data.status == false) {
+                                //     toastr.error("Error", data.message, '');
+                                // } else {
+                                //     $("#serviceSettingModal").modal('hide');
+                                //     $("#serviceSettingForm")[0].reset();
+                                //     toastr.success("Success", data.message, '');
+                                // }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to remove flight";
+                                toastr.error("Error", errorMessage, '');
+                            }
+                        });
+                    }
+                } else {
+                    toastr.error("", "No radio button is selected.", '');
+                }
+
             });
 
         });

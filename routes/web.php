@@ -124,6 +124,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/airports/remove-handling', [AirportController::class, 'remove_handling'])->name('airport.remove_handling');
 
         Route::get('/admin/airport/aircraft/{id}', [AirportController::class, 'aircraft'])->name('airport-aircraft.index');
+        Route::get('/admin/airport/subfleet/{id}', [AirportController::class, 'subFleet'])->name('airport-subfleet.index');
+        Route::get('/admin/airport/aircraft_registration/{id}', [AirportController::class, 'aircraftRegistration'])->name('airport-aircraft_registration.index');
+        
         Route::get('/admin/airport/terminals/{id}', [AirportController::class, 'allAirportTerminals'])->name('airport.allAirportTerminals');
         Route::post('/admin/airport/terminal/store', [AirportController::class, 'airportTerminalStore'])->name('airport.terminal.store');
         Route::post('/admin/airport/terminal/delete', [AirportController::class, 'airportTerminalDelete'])->name('airport.terminal.airportTerminalDelete');
@@ -212,6 +215,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/fetch-sla-data', [SlaController::class, 'fetch'])->name('airline.fetch');
         Route::delete('/admin/airline/delete-sla/{id}', [SlaController::class, 'delete'])->name('airline.delete-sla');
         Route::match(['get', 'post'], '/admin/airline/edit-sla/{id}', [SlaController::class, 'editSla'])->name('airline.edit-sla');
+        Route::post('/admin/airline/sla-service/configSubmit', [SlaController::class, 'configSubmit'])->name('airline.sla-service.configSubmit');
 
         Route::resource('/admin/aircraft', AircraftController::class);
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);

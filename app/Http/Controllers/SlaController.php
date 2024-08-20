@@ -7,6 +7,8 @@ use App\Models\Admin\Sla;
 use App\Models\Admin\AirlineSlaService;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
+use App\Models\Admin\AirlineSlaServiceConfig;
+
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 
@@ -317,5 +319,10 @@ class SlaController extends Controller
             'message' => 'Airline SLA service updated successfully',
             'status' => 'success',
         ]);
+    }
+
+    public function configSubmit(Request $request)
+    {
+        return $request->all();
     }
 }

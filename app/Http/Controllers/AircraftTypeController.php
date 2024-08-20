@@ -170,7 +170,7 @@ class AircraftTypeController extends Controller
                 'created_by'    =>  auth()->user()->id??0,
             ]);
 
-
+            AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
             return response()->json(['message' => 'Aircraft type saved successfully'], 201);
         } catch (\Exception $e) {
@@ -225,16 +225,24 @@ class AircraftTypeController extends Controller
             $aircraft_type->landing_weight = $request->landing_weight;
             $aircraft_type->save();
 
-            $subfleet = SubFleet::findOrFail($request->sub_fleet_id);
-            $subfleetname = $request->sub_fleet_name;
-            if ($subfleetname == null) {
-                $subfleet->name = $subfleet->name;
-            } else {
-                $subfleet->name = $subfleetname;
+
+             if($request->sub_fleet_id == null){
+                $sub_fleet = SubFleet::create([
+                    'airline_id'  =>  $request->airline_id,
+                    'name'  =>  $request->sub_fleet_name,
+                    'created_by'    =>  auth()->user()->id??0,
+                ]);
+                AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
+            }else{
+                $subfleet = SubFleet::findOrFail($request->sub_fleet_id);
+                $subfleetname = $request->sub_fleet_name;
+                if ($subfleetname == null) {
+                    $subfleet->name = $subfleet->name;
+                } else {
+                    $subfleet->name = $subfleetname;
+                }
+                $subfleet->save();
             }
-            $subfleet->save();
-
-
 
             return response()->json(['message' => 'Aircraft type update successfully'], 201);
         } catch (\Exception $e) {
