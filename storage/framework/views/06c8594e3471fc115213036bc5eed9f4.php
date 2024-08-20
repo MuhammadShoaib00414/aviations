@@ -1,5 +1,5 @@
 <!--begin::Toolbar-->
-<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+<div id="kt_app_toolbar" class="app-toolbar py-4">
 	<!--begin::Toolbar container-->
 	<div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
 		<?php echo $__env->make(config('settings.KT_THEME_LAYOUT_DIR').'/partials/sidebar-layout/_page-title', \Illuminate\Support\Arr::except(get_defined_vars(), ['__data', '__path']))->render(); ?>

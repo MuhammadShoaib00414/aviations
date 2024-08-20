@@ -11,6 +11,8 @@ use App\Models\Admin\AirlineSlaServiceConfig;
 
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class SlaController extends Controller
 {
@@ -323,6 +325,93 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-        return $request->all();
+        $validator = Validator::make($request->all(),[
+            'type'        =>  ['required'],
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $type   =   $request->type;
+
+            if ($type == "A/C Type") {
+                if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
+                    for ($i=0; $i < count($request->aircraft_type_id); $i++) { 
+                        if (!empty($request->aircraft_type_id[$i])) {
+                            $data   =   [
+                                'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                                'type'                      =>  $type,
+                                'aircraft_type_id'          =>  $request->aircraft_type_id[$i],
+                                'staff_required'            =>  $request->staff_required[$i]??0,
+                                'staff_minimum'             =>  $request->staff_minimum[$i]??0,
+                                'created_by_id'             =>  Auth::user()->id??0,
+                            ];
+                            AirlineSlaServiceConfig::create($data);
+                        }
+                    }
+                }
+            } elseif ($type == "Body Type") {
+                $staff_required     =   0;
+                $staff_minimum      =   0;
+                $body_type          =   $request->body_type;
+
+                if ($body_type == "Wide Body") {
+                    $staff_required     =   $request->wb_staff_required;
+                    $staff_minimum      =   $request->wb_staff_minimum;
+                } elseif ($body_type == "Narrow Body") {
+                    $staff_required     =   $request->nb_staff_required;
+                    $staff_minimum      =   $request->nb_staff_minimum;
+                }
+
+                $data   =   [
+                    'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                    'type'                      =>  $type,
+                    'body_type'                 =>  $body_type,
+                    'staff_required'            =>  $staff_required,
+                    'staff_minimum'             =>  $staff_minimum,
+                    'created_by_id'             =>  Auth::user()->id??0,
+                ];
+                AirlineSlaServiceConfig::create($data);
+            } elseif ($type == "Booked Load") {
+                if (isset($request->passengers) && count($request->passengers) > 0) {
+                    for ($i=0; $i < count($request->passengers); $i++) { 
+                        if (!empty($request->passengers[$i])) {
+                            $data   =   [
+                                'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                                'type'                      =>  $type,
+                                'passengers'                =>  $request->passengers[$i],
+                                'staff_required'            =>  $request->p_staff_required[$i]??0,
+                                'staff_minimum'             =>  $request->p_staff_minimum[$i]??0,
+                                'created_by_id'             =>  Auth::user()->id??0,
+                            ];
+                            AirlineSlaServiceConfig::create($data);
+                        }
+                    }
+                }
+            }
+            $reply = 1;
+            $msg = "Config added successfully.";
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($msg, true, '');
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
     }
 }

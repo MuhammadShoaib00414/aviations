@@ -128,13 +128,13 @@
                     <td class="text-nowrap">BA-FHR</td>
                     <td class="text-nowrap"><img src="{{ asset('storage/airline_img/BA.png') }}" width="100px">
                     </td>
-                    <td>
+                    <td class="text-nowrap">
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">MUC</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero</div>
                     </td>
-                    <td>180</td>
+                    <td class="text-nowrap">180</td>
                     <td class="text-center"><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                             class="bi bi-x-lg text-danger w-15px h-15px" viewBox="0 0 16 16">
                             <path
@@ -162,7 +162,7 @@
                     <td class="text-nowrap">IB-FHR</td>
                     <td class="text-nowrap"><img src="{{ asset('storage/airline_img/IB.png') }}" width="100px">
                     </td>
-                    <td>
+                    <td class="text-nowrap">
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
@@ -198,7 +198,7 @@
                     <td class="text-nowrap">EI-FHR</td>
                     <td class="text-nowrap"><img src="{{ asset('storage/airline_img/EI.png') }}" width="100px">
                     </td>
-                    <td>
+                    <td class="text-nowrap">
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">FRA</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">HAM</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>
                         <div class="d-flex"><p class="fw-bold w-35px mb-0">DUS</p> my.name@demo.aero; your.name@demo.aero; demo.demo@demo.aero<br></div>

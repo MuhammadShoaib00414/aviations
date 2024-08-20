@@ -126,9 +126,9 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             <tr>
                 <th class="text-center align-middle" style="width: 15px!important;">No</th>
                 <th class="text-start">Airline</th>
-                <?php $__empty_1 = true; $__currentLoopData = $h_airports; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $h_airport): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                <?php $__empty_2 = true; $__currentLoopData = $h_airports; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $h_airport): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                     <th class="text-center align-middle px-5 text-nowrap"><?php echo e($h_airport->iata_code); ?></th>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                 <?php endif; ?>              
             </tr>
 
