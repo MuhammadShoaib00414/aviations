@@ -126,6 +126,14 @@
                             </a>
                         </li>
                         <li class="nav-item-inner ms-2" role="presentation">
+                            <a target="_blank"
+                                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                                href="/hr/leave-management-request">
+                                {{ __('Employee Leave Request') }}
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                        <li class="nav-item-inner ms-2" role="presentation">
                             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                                 href="#attendance">

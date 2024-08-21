@@ -343,7 +343,7 @@ class LeaveController extends Controller
                 'position' => Position::find($approvers->designation_id)->name ?? '-',
                 'message' => $review->status_notes ?? '-',
                 'leaveType' => $leaveType,
-                'notes' => '-' . $review->status  . ' (' . $review->user->name . ', ' . $review->created_at->format('d M y H:i') . ')',
+                'notes' => '-' . $status  . ' (' . $review->user->name . ', ' . $review->created_at->format('d M y H:i') . ')',
                 'reviewed_at' => $review->created_at->format('d M y H:i'),
                 'status' => $status,
             ];
@@ -588,6 +588,11 @@ class LeaveController extends Controller
                     $leaveType = LocalLeave::withTrashed()->find($leaveId);
                     $leaveStatus = $reviewRequiredRecords->firstWhere('user_id', $userId);
 
+                    if ($leaveStatus && $leaveStatus->status == 'Rejected') {
+                        $status = 'Declined';
+                    } else {
+                        $status = $leaveStatus ? $leaveStatus->status : null;
+                    }
 
 
                     $leaveDetails[] = [
@@ -596,7 +601,7 @@ class LeaveController extends Controller
                         'position' => Position::find($employee->designation_id)->name ?? '-',
                         'message' => $leaveType->leave_reason ?? '',
                         'leaveType' => LeaveType::find($leaveType->leave_type_id)->title ?? '-',
-                        'notes' => '-' . $leaveApproval->status . ' (' . $employee->name . ', ' . $leaveApproval->created_at->format('d M y H:i') . ')',
+                        'notes' => '-' .$status . ' (' . $employee->name . ', ' . $leaveApproval->created_at->format('d M y H:i') . ')',
                         'reviewed_at' => $leaveApproval->created_at->format('d M y H:i'),
                         'status' => $leaveStatus->status ?? 'Pending',
                     ];
@@ -620,6 +625,13 @@ class LeaveController extends Controller
                     }
                 }
 
+                if ($leaveStatus && $leaveStatus->status == 'Rejected') {
+                    $status = 'Declined';
+                } else {
+                    $status = $leaveStatus ? $leaveStatus->status : null;
+                }
+
+
                 // If the record does not exist, add it to leaveDetails
                 if (!$exists) {
                     $leaveDetails[] = [
@@ -628,7 +640,7 @@ class LeaveController extends Controller
                         'position' => Position::find($employee->designation_id)->name ?? '-',
                         'message' => $leaveType->leave_reason ?? '',
                         'leaveType' => LeaveType::find($leaveType->leave_type_id)->title ?? '-',
-                        'notes' => '-' . $reviewRequired->status . ' (' . $employee->name . ', ' . $reviewRequired->created_at->format('d M y H:i') . ')',
+                        'notes' => '-' . $status . ' (' . $employee->name . ', ' . $reviewRequired->created_at->format('d M y H:i') . ')',
                         'reviewed_at' => $reviewRequired->created_at->format('d M y H:i'),
                         'status' => $reviewRequired->status ?? 'Pending',
                     ];
@@ -795,6 +807,8 @@ class LeaveController extends Controller
                     $existingRecord = ReviewRequired::where('leave_id', $leave->id)->first();
                     $existingRecordLeave = LocalLeave::where('id', $leave->id)->first();
 
+                    $currentEmployee = HRMEmployee::where('user_id',Auth::user()->id)->first();
+
                     if ($existingRecordLeave) {
                         // Update the status to 'Pending' if the leave record exists
                         $existingRecordLeave->status = 'Pending';
@@ -804,11 +818,12 @@ class LeaveController extends Controller
                     if ($existingRecord) {
                         // Update the existing ReviewRequired record
                         $existingRecord->level = 1; // Assuming 'level' needs to be updated
+                        $existingRecord->status = 'Pending'; // Assuming 'level' needs to be updated
                         $existingRecord->save();
 
                         // Optionally create a new ReviewRequired record (if needed)
                         $reviewRequired = new LeaveLog();
-                        $reviewRequired->user_id = $existingRecord->user_id; // Use the correct user_id
+                        $reviewRequired->user_id =  $currentEmployee->user_id; // Use the correct user_id
                         $reviewRequired->leave_id = $existingRecord->leave_id;
                         $reviewRequired->status_notes = $existingRecord->status_notes;
                         $reviewRequired->status = 'Pending';
@@ -1223,7 +1238,7 @@ class LeaveController extends Controller
                 LeaveLog::create([
                     'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => $leave->leave_reason,
+                    'status_notes' => $leave->remark,
                     'status' => $request->status,
                     'level' => 1,
                 ]);
@@ -1234,19 +1249,19 @@ class LeaveController extends Controller
                 LeaveLog::create([
                     'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => $leave->leave_reason,
+                    'status_notes' => $leave->remark,
                     'status' => $request->status,
                     'level' => 2,
                 ]);
             } elseif ($leave_override) {
                 $leave_override->level = 3;
-                $leave_override->employee_id = Auth::user()->id;
+                // $leave_override->employee_id = Auth::user()->id;
                 $leave_override->status = 'review-required';
                 $leave_override->save();
                 LeaveLog::create([
                     'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
                     'leave_id' => $request->leave_id,
-                    'status_notes' => $leave->leave_reason,
+                    'status_notes' => $request->remark,
                     'status' => 'review-required',
                     'level' => 3,
                 ]);
@@ -1314,8 +1329,8 @@ class LeaveController extends Controller
                     ]);
                 } elseif ($leave_override) {
                     // Update the existing record in the ReviewRequired table
-                    ReviewRequired::where('leave_id', $request->leave_id)
-                        ->update(['status' => $request->status]);
+                    // ReviewRequired::where('leave_id', $request->leave_id)
+                    //     ->update(['status' => $request->status]);
                     // Update the status in the leave_override object and save it
                     $leave_override->status = $request->status;
                     $leave_override->save();
