@@ -26,7 +26,7 @@ class FlightAware
             case 200:
                 return $response->json(); // Success
             case 400:
-                throw new \Exception('Incorrect parameter(s). Please check your request and try again.');
+                throw new \Exception('Incorrect parameter(s). Please check your request and try again. ' . $response->body());
             case 404:
                 throw new \Exception('No record found for this request.');
             case 500:
@@ -37,9 +37,9 @@ class FlightAware
     }
 
     // Get a Flight by its ID
-    public function getFlightById($flightId)
+    public function getFlightById($ident, $params = [])
     {
-        return $this->request("flights/{$flightId}");
+        return $this->request("flights/{$ident}", $params);
     }
 
     // Get Airport Information
