@@ -1227,10 +1227,3 @@ Route::get('test_flight',function(){
 Route::get('flightaware/{flight_id}', function($flight_id) {
     getFlightDataApi($flight_id);
 });
-
-Route::get('test-pnl', function() {
-    $imap_msg = \App\Models\Admin\IMAPMsgs::find(158511);
-    $raw_msg  = $imap_msg->message;
-    $parsedMessage  = (new App\libraries\PNLMessageParser($raw_msg))->parse();
-    dd(PNLHandler($parsedMessage, $imap_msg, $raw_msg));
-});
