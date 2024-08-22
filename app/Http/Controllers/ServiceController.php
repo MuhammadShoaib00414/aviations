@@ -137,8 +137,8 @@ class ServiceController extends Controller
         DB::beginTransaction();
 
         $request->validate([
-            'abbr' => 'nullable',
-            'name' => 'nullable',
+            'abbr' => 'required',
+            'name' => 'required',
             'include_all_stations' => 'nullable',
             'arrival_service' => 'nullable',
             'arr_staff_req' => 'nullable',
@@ -178,6 +178,7 @@ class ServiceController extends Controller
             'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
             'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
             'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
+            
             'departure_service' => $request->input('departure_service'),
             'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
             'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
