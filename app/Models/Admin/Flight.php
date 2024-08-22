@@ -146,7 +146,13 @@ class Flight extends Model
         'removal_reason',
         'stand',
         'baggage_belt',
-        'original_arrival_id'
+        'original_arrival_id',
+        'actual_runway_off',
+        'actual_runway_on',
+        'terminal_origin',
+        'terminal_destination',
+        'codeshares',
+        'codeshares_iata'
     ];
 
 

@@ -4143,6 +4143,22 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
+                            if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
+                                $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
+                                $update_data['atd'] = $atd;
+
+                                $history_data['atd'] = $atd;
+                                $history_data['old_atd'] = $flight_q->atd;
+                            }
+
+                            if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
+                                $ata = Carbon::parse($flight_data['actual_in'])->toDateTimeString();
+                                $update_data['ata'] = $ata;
+
+                                $history_data['ata'] = $ata;
+                                $history_data['old_ata'] = $flight_q->ata;
+                            }
+
                             if (!empty($flight_data) && !empty($flight_data['scheduled_in']) and ($flight_q->sta === "" || $flight_q->sta === null)) {
                                 $update_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
                                 $history_data['sta'] = Carbon::parse($flight_data['scheduled_in'])->toDateTimeString();
@@ -4207,25 +4223,42 @@ if (!function_exists('decimalToTime')) {
                             }
 
                             if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
-                                if (empty($flight_q->gate_dep) && !empty($flight_data['gate_origin'])) {
-                                    $update_data['gate_dep'] = $flight_data['gate_origin'];
+                                $update_data['gate_dep'] = $flight_data['gate_origin'];
 
-                                    $history_data['gate_dep'] = $flight_data['gate_origin'];
-                                    $history_data['old_gate_dep'] = $flight_q->gate_dep;
-                                }
+                                $history_data['gate_dep'] = $flight_data['gate_origin'];
+                                $history_data['old_gate_dep'] = $flight_q->gate_dep;
+                            }
 
-                                $flight_q->update($update_data);
-                                Log::info('getFlightDataAPI called #' . $flight_q->id);
-                                $flight_q->update(['scrapper_failed' => 2]);
+                            /*New Fields*/
+                            if (empty($flight_q->actual_runway_off) && !empty($flight_data['actual_runway_off'])) {
+                                $update_data['actual_runway_off'] = $flight_data['actual_runway_off'];
+                            }
+                            if (empty($flight_q->actual_runway_on) && !empty($flight_data['actual_runway_on'])) {
+                                $update_data['actual_runway_on'] = $flight_data['actual_runway_on'];
+                            }
+                            if (empty($flight_q->terminal_origin) && !empty($flight_data['terminal_origin'])) {
+                                $update_data['terminal_origin'] = $flight_data['terminal_origin'];
+                            }
+                            if (empty($flight_q->terminal_destination) && !empty($flight_data['terminal_destination'])) {
+                                $update_data['terminal_destination'] = $flight_data['terminal_destination'];
+                            }
+                            if (empty($flight_q->codeshares) && !empty($flight_data['codeshares'])) {
+                                $update_data['codeshares'] = implode(',', $flight_data['codeshares']);
+                            }
+                            if (empty($flight_q->codeshares_iata) && !empty($flight_data['codeshares_iata'])) {
+                                $update_data['codeshares_iata'] = implode(',', $flight_data['codeshares_iata']);
+                            }
 
-                                if ($history_data) {
-                                    $history_data['flight_id'] = $flight_id;
-                                    $history_data['created_at'] = now();
-                                    $history_data['updated_at'] = now();
-                                    $history_data['function_name'] = 'getFlightDataApi';
-                                    CrawlerHistory::create($history_data);
-                                }
+                            $flight_q->update($update_data);
+                            Log::info('getFlightDataAPI called #' . $flight_q->id);
+                            $flight_q->update(['scrapper_failed' => 2]);
 
+                            if ($history_data) {
+                                $history_data['flight_id'] = $flight_id;
+                                $history_data['created_at'] = now();
+                                $history_data['updated_at'] = now();
+                                $history_data['function_name'] = 'getFlightDataApi';
+                                CrawlerHistory::create($history_data);
                             }
                         }
                     }
