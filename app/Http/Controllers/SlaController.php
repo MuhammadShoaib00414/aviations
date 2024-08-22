@@ -11,6 +11,8 @@ use App\Models\Admin\AirlineSlaServiceConfig;
 
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class SlaController extends Controller
 {
@@ -22,10 +24,100 @@ class SlaController extends Controller
 
         $airlineId = $request->input('airline_id');
         $airportId = $request->input('airport_id');
-
         if ($request->ajax()) {
             $query = AirlineSlaService::query();
+                $query->with('airlineSlaServiceConfigs');
+                $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
+                    $subquery->where('airline_id', $airlineId);
+                    if ($airportId && $airportId != 'all_airports') {
+                        $subquery->where('airport_id', $airportId);
+                    }
+                });
 
+            return DataTables::of($query)
+            ->addIndexColumn()
+            ->editColumn('include_all_stations', function ($row) {
+                return $row->include_all_stations == 1 ? '✔' : '✘';
+            })
+            ->addColumn('turnaround_services', function ($row) {
+                $configs = $row->airlineSlaServiceConfigs;
+                $html = "";
+                if ($row->turnaround_service == 1 && isset($configs) && count($configs) > 0) {
+                    $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
+                    foreach ($configs as $config) {
+                        $html .= '<tr>';
+                        $html .= '<td>' . $config->type . '</td>';
+                        $html .= '<td>' . $row->turn_staff_required . '</td>';
+                        $html .= '<td>' . $row->turn_staff_minimum . '</td>';
+                        $html .= '<td>' . ($row->turn_report_time ? formatMinutes($row->turn_report_time) : null) . '</td>';
+                        $html .= '<td class="inner-td">' . ($row->turn_release_time ? formatMinutes($row->turn_release_time) : null) . '</td>';
+                        $html .= '<td class="inner-td">' . $this->calculateDuration($row->turn_report_time, $row->turn_release_time) . '</td>';
+                        $html .= '</tr>';
+                    }
+                    
+                    $html .= '</table>';
+                } else {
+                    $html = "";
+                }
+                return $html;
+            })
+            ->addColumn('arrival_services', function ($row) {
+                $configs = $row->airlineSlaServiceConfigs;
+                $html = "";
+                if (isset($configs) && count($configs) > 0) {
+                    $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
+                    foreach ($configs as $config) {
+                        $html .= '<tr>';
+                        $html .= '<td>' . $config->type . '</td>';
+                        $html .= '<td>' . $config->arr_staff_req . '</td>';
+                        $html .= '<td>' . $row->arr_staff_minimum . '</td>';
+                        $html .= '<td>' . ($row->arr_report_time ? formatMinutes($row->arr_report_time) : null) . '</td>';
+                        $html .= '<td class="inner-td">' . ($row->arr_release_time ? formatMinutes($row->arr_release_time) : null) . '</td>';
+                        $html .= '<td class="inner-td">' . $this->calculateDuration($row->arr_report_time, $row->arr_release_time) . '</td>';
+                        $html .= '</tr>';
+                    }
+                    
+                    $html .= '</table>';
+                } else {
+                    $html = "";
+                }
+                return $html; // Set colspan to 5
+            })
+
+            ->addColumn('departure_services', function ($row) {
+                $configs = $row->airlineSlaServiceConfigs;
+                $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
+                
+                foreach ($configs as $config) {
+                    $html .= '<tr>';
+                    $html .= '<td>' . $config->type . '</td>';
+                    $html .= '<td>' . $row->dep_staff_req . '</td>';
+                    $html .= '<td>' . $row->dep_staff_minimum . '</td>';
+                    $html .= '<td>' . ($row->dep_report_time ? formatMinutes($row->dep_report_time) : null) . '</td>';
+                    $html .= '<td class="inner-td">' . ($row->dep_release_time ? formatMinutes($row->dep_release_time) : null) . '</td>';
+                    $html .= '<td class="inner-td">' . $this->calculateDuration($row->dep_report_time, $row->dep_release_time) . '</td>';
+                    $html .= '</tr>';
+                }
+                
+                $html .= '</table>';
+                return $html;
+            })
+            ->addColumn('actions', function ($row) {
+                return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
+                       '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
+            })
+            ->rawColumns(['turnaround_services', 'arrival_services','departure_services', 'actions'])
+            ->make(true);
+        }
+
+        return view('pages.apps.airlines.partials.airline.list', [
+            'airlineId' => $airlineId,
+        ]);
+    }
+
+        /*if ($request->ajax()) {
+            $query = AirlineSlaService::query();
+            $query->with('airlineSlaServiceConfigs');
             $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
                 $subquery->where('airline_id', $airlineId);
                 if ($airportId && $airportId != 'all_airports') {
@@ -38,6 +130,9 @@ class SlaController extends Controller
                 ->addIndexColumn()
                 ->editColumn('include_all_stations', function ($row) {
                     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
+                })
+                ->addColumn('type', function ($row) {
+                    return $row->type;
                 })
                 ->addColumn('turn_report_time', function ($row) {
                     return $row->turn_report_time?formatMinutes($row->turn_report_time):null;
@@ -94,14 +189,18 @@ class SlaController extends Controller
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
                         '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
                 })
-                ->rawColumns(['turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
+                ->rawColumns(['type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
                 ->make(true);
-        }
+        }*/
 
-        return view('pages.apps.airlines.partials.airline.list', [
-            'airlineId' => $airlineId,
-        ]);
+    function calculateDuration($start, $end) {
+        if ($start && $end) {
+            $duration = ($start - $end);
+            return formatMinutes($duration);
+        }
+        return ' ';
     }
+
     public function Add(Request $request)
     {
         DB::beginTransaction();
@@ -323,6 +422,98 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-        return $request->all();
+        // return $request->all();
+        $validator = Validator::make($request->all(),[
+            'type'        =>  ['required'],
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
+        try {
+            $type   =   $request->type;
+
+            if ($type == "A/C Type") {
+                if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
+                    for ($i=0; $i < count($request->aircraft_type_id); $i++) { 
+                        if (isset($request->aircraft_type_id[$i]) && count($request->aircraft_type_id[$i])) {
+                            foreach ($request->aircraft_type_id[$i] as $key2 => $aircraft_type_id) {
+                                if (!empty($aircraft_type_id)) {
+                                    $data   =   [
+                                        'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                                        'type'                      =>  $type,
+                                        'aircraft_type_id'          =>  $aircraft_type_id,
+                                        'staff_required'            =>  $request->staff_required[$i]??0,
+                                        'staff_minimum'             =>  $request->staff_minimum[$i]??0,
+                                        'created_by_id'             =>  Auth::user()->id??0,
+                                    ];
+                                    AirlineSlaServiceConfig::create($data);
+                                }
+                            }
+                        }
+                    }
+                }
+            } elseif ($type == "Body Type") {
+                $staff_required     =   0;
+                $staff_minimum      =   0;
+                $body_type          =   $request->body_type;
+
+                if ($body_type == "Wide Body") {
+                    $staff_required     =   $request->wb_staff_required;
+                    $staff_minimum      =   $request->wb_staff_minimum;
+                } elseif ($body_type == "Narrow Body") {
+                    $staff_required     =   $request->nb_staff_required;
+                    $staff_minimum      =   $request->nb_staff_minimum;
+                }
+
+                $data   =   [
+                    'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                    'type'                      =>  $type,
+                    'body_type'                 =>  $body_type,
+                    'staff_required'            =>  $staff_required,
+                    'staff_minimum'             =>  $staff_minimum,
+                    'created_by_id'             =>  Auth::user()->id??0,
+                ];
+                AirlineSlaServiceConfig::create($data);
+            } elseif ($type == "Booked Load") {
+                if (isset($request->passengers) && count($request->passengers) > 0) {
+                    for ($i=0; $i < count($request->passengers); $i++) { 
+                        if (!empty($request->passengers[$i])) {
+                            $data   =   [
+                                'airline_sla_service_id'    =>  $request->airline_sla_service_id,
+                                'type'                      =>  $type,
+                                'passengers'                =>  $request->passengers[$i],
+                                'staff_required'            =>  $request->p_staff_required[$i]??0,
+                                'staff_minimum'             =>  $request->p_staff_minimum[$i]??0,
+                                'created_by_id'             =>  Auth::user()->id??0,
+                            ];
+                            AirlineSlaServiceConfig::create($data);
+                        }
+                    }
+                }
+            }
+            $reply = 1;
+            $msg = "Config added successfully.";
+            
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($msg, true, '');
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
     }
 }

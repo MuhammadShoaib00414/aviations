@@ -1529,7 +1529,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                     <div id="departure-msg">
                         <div class="departureBody p-3 mb-2 fs-8 text-dark min-h-100px">
-                            <?php $__empty_1 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                            <?php $__empty_2 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                                 <div class="departureBody p-3 mb-2">
                                     <?php echo nl2br($mvt_message['message']); ?>
 
@@ -1539,7 +1539,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                     Updated: <?php echo e($mvt_message['received_datetime']); ?>
 
                                 </div>
-                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                             <?php endif; ?>
                             
                         </div>
@@ -1551,7 +1551,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                     <div id="arrival-msg">
                         <div class="arrivalBody p-3 mb-2 fs-8 text-dark min-h-100px">
-                            <?php $__empty_1 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                            <?php $__empty_2 = true; $__currentLoopData = $flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',1); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $mvt_message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                                 <div class="arrivalBody p-3 mb-2">
                                     <?php echo nl2br($mvt_message['message']); ?>
 
@@ -1561,7 +1561,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                     Updated: <?php echo e($mvt_message['received_datetime']); ?>
 
                                 </div>
-                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                            <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                             <?php endif; ?>
 
                             
@@ -1574,7 +1574,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
 
                 
-                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','LDM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                <?php $__empty_2 = true; $__currentLoopData = $flight_messages->where('message_type','LDM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                     <div class="popupYellowBody ldm-body p-3 mb-2">
                         <?php echo nl2br($message['message']); ?>
 
@@ -1584,7 +1584,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         Updated: <?php echo e($message['received_datetime']); ?>
 
                     </div>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                     <div class="popupYellowBody ldm-body p-3 mb-2">No LDM data available</div>
                 <?php endif; ?>
                 
@@ -1678,7 +1678,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_12">
             <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
                 
-                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','PSM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                <?php $__empty_2 = true; $__currentLoopData = $flight_messages->where('message_type','PSM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                     <div class=" p-3 mb-2">
                         <?php echo nl2br($message['message']); ?>
 
@@ -1688,7 +1688,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         Updated: <?php echo e($message['received_datetime']); ?>
 
                     </div>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                     <div class="popupYellowBody psm-body p-3 mb-2">No PSM data available</div>
                 <?php endif; ?>
                 
@@ -1697,7 +1697,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         <div class="upperLdm tab-pane scroller" id="kt_tab_pane_13">
             <div class="popupYellowBodyFlightComm min-h-100px fs-8 m-3 p-3 mb-2">
                 
-                <?php $__empty_1 = true; $__currentLoopData = $flight_messages->where('message_type','PTM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                <?php $__empty_2 = true; $__currentLoopData = $flight_messages->where('message_type','PTM'); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $message): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_2 = false; ?>
                     <div class=" p-3 mb-2">
                         <?php echo nl2br($message['message']); ?>
 
@@ -1707,7 +1707,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         Updated: <?php echo e($message['received_datetime']); ?>
 
                     </div>
-                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_2): ?>
                     <div class="popupYellowBody ptm-body p-3 mb-2">No PTM data available</div>
                 <?php endif; ?>
                 

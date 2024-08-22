@@ -145,12 +145,6 @@
 
     <div class="d-flex align-items-start">
 
-        <!-- <button type="button" id="edit-button" class="button mt-2">Edit Image</button> -->
-
-
-
-        <!-- <button type="button" id="edit-button" class="button mt-2">Edit Image</button> -->
-
 
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -160,11 +154,6 @@
             </ul>
         </div>
     </div>
-
-    <!-- Modal Structure -->
-
-
-    <!-- Modal Structure -->
 
 
 
@@ -275,20 +264,6 @@
                             <img class="logo-img w-125px" src="<?php echo e($imagePath); ?>" alt="">
                         <?php endif; ?>
                     </div>
-
-                    <!-- <label for="keywords">Keywords:</label>
-                <select class="form-control" id="keywords" name="keywords[]" multiple="multiple">
-                    <?php if($airlineSetting && $airlineSetting->keywords): ?>
-                        <?php $__currentLoopData = $airlineSetting->keywords; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $keyword): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <option value="<?php echo e($keyword); ?>" selected><?php echo e($keyword); ?></option>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    <?php endif; ?>
-                    <?php if($airlineSetting && $airlineSetting->keywords): ?>
-                        <?php $__currentLoopData = $airlineSetting->keywords; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $keyword): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                            <option value="<?php echo e($keyword); ?>" selected><?php echo e($keyword); ?></option>
-                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
-                    <?php endif; ?>
-                </select> -->
                     <div class="form-group">
                         <label for="description">Description:</label>
                         <textarea class="form-control" id="description" name="description"
@@ -313,161 +288,183 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
     <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const fileInput = document.getElementById('logo-input');
-            const logoPreview = document.getElementById('logo-preview');
-            const imageToEdit = document.getElementById('image-to-edit');
-            const saveButton = document.getElementById('save-button');
-            const croppedPreview = document.getElementById('cropped-preview');
-            let cropper;
-            let imageSaved = false;
+  document.addEventListener('DOMContentLoaded', function () {
+    const fileInput = document.getElementById('logo-input');
+    const logoPreview = document.getElementById('logo-preview');
+    const imageToEdit = document.getElementById('image-to-edit');
+    const saveButton = document.getElementById('save-button');
+    const croppedPreview = document.getElementById('cropped-preview');
+    let cropper;
+    let imageSaved = false;
 
-            logoPreview.style.display = 'none';
+    logoPreview.style.display = 'none';
 
-            function openModalWithCropper(imageSrc) {
-                imageToEdit.src = imageSrc;
-                $('#imageEditorModal').modal('show');
-                $('#imageEditorModal').on('shown.bs.modal', function () {
-                    if (cropper) {
-                        cropper.destroy();
-                    }
-                    cropper = new Cropper(imageToEdit, {
-                        aspectRatio: 1,
-                        viewMode: 1,
-                        autoCropArea: 1,
-                        scalable: true,
-                        zoomable: true,
-                        movable: true,
-                        rotatable: true,
-                        crop: function () {
-                            updatePreview();
-                        }
+    function openModalWithCropper(imageSrc) {
+        imageToEdit.src = imageSrc;
+        $('#imageEditorModal').modal('show');
+        $('#imageEditorModal').on('shown.bs.modal', function () {
+            if (cropper) {
+                cropper.destroy();
+            }
+            cropper = new Cropper(imageToEdit, {
+                aspectRatio: NaN, // Allows free aspect ratio
+                viewMode: 1,
+                autoCropArea: 1, // Start with the entire image covered
+                scalable: true,
+                zoomable: true,
+                movable: true,
+                rotatable: true,
+                responsive: true,
+                ready: function () {
+                    const containerData = cropper.getContainerData();
+                    const cropBoxData = cropper.getCropBoxData();
+                    const imageData = cropper.getImageData();
+
+                    // Set the crop box to cover the entire image
+                    cropper.setCropBoxData({
+                        left: 0,
+                        top: 0,
+                        width: imageData.width,
+                        height: imageData.height
                     });
 
-                    // Reattach event listeners to cropper controls
-                    attachCropperEventListeners();
-                });
-            }
-
-            function updatePreview() {
-                if (cropper) {
-                    const canvas = cropper.getCroppedCanvas({
-                        width: 150,
-                        height: 150
+                    cropper.setCanvasData({
+                        left: 0,
+                        top: 0,
+                        width: containerData.width,
+                        height: containerData.height
                     });
-                    const dataURL = canvas.toDataURL('image/png');
-                    croppedPreview.src = dataURL;
-                }
-            }
-
-            fileInput.addEventListener('change', function (event) {
-                const file = event.target.files[0];
-                if (file) {
-                    imageSaved = false; // Reset the flag when a new image is selected
-                    const reader = new FileReader();
-                    reader.onload = function (e) {
-                        openModalWithCropper(e.target.result);
-                    };
-                    reader.readAsDataURL(file);
+                },
+                crop: function () {
+                    updatePreview();
                 }
             });
 
-            saveButton.addEventListener('click', function () {
-                if (cropper) {
-                    const canvas = cropper.getCroppedCanvas({
-                        width: 800,
-                        height: 800
-                    });
-                    const dataURL = canvas.toDataURL('image/png');
-                    logoPreview.src = dataURL;
-                    logoPreview.style.display = 'block';
-
-                    imageSaved = true; // Set the flag to true when the image is saved
-                    $('#imageEditorModal').modal('hide');
-
-                    canvas.toBlob(function (blob) {
-                        const editedFile = new File([blob], fileInput.files[0].name, {
-                            type: 'image/png'
-                        });
-
-                        const dataTransfer = new DataTransfer();
-                        dataTransfer.items.add(editedFile);
-                        fileInput.files = dataTransfer.files;
-                    });
-
-                    cropper.destroy();
-                    cropper = null;
-                }
-            });
-
-            function attachCropperEventListeners() {
-                document.getElementById('rotate-left').addEventListener('click', function () {
-                    if (cropper) cropper.rotate(-90);
-                });
-
-                document.getElementById('rotate-right').addEventListener('click', function () {
-                    if (cropper) cropper.rotate(90);
-                });
-
-                document.getElementById('zoom-in').addEventListener('click', function () {
-                    if (cropper) cropper.zoom(0.1);
-                });
-
-                document.getElementById('zoom-out').addEventListener('click', function () {
-                    if (cropper) cropper.zoom(-0.1);
-                });
-
-                document.getElementById('move-left').addEventListener('click', function () {
-                    if (cropper) cropper.move(-10, 0);
-                });
-
-                document.getElementById('move-right').addEventListener('click', function () {
-                    if (cropper) cropper.move(10, 0);
-                });
-
-                document.getElementById('move-up').addEventListener('click', function () {
-                    if (cropper) cropper.move(0, -10);
-                });
-
-                document.getElementById('move-down').addEventListener('click', function () {
-                    if (cropper) cropper.move(0, 10);
-                });
-
-                document.getElementById('scale-x').addEventListener('click', function () {
-                    if (cropper) {
-                        const scaleX = cropper.getData().scaleX * -1;
-                        cropper.scaleX(scaleX);
-                    }
-                });
-
-                document.getElementById('scale-y').addEventListener('click', function () {
-                    if (cropper) {
-                        const scaleY = cropper.getData().scaleY * -1;
-                        cropper.scaleY(scaleY);
-                    }
-                });
-
-                document.getElementById('reset').addEventListener('click', function () {
-                    if (cropper) cropper.reset();
-                });
-            }
-
-            $('#imageEditorModal').on('hidden.bs.modal', function () {
-                if (cropper) {
-                    cropper.destroy();
-                    cropper = null;
-                }
-
-                if (!imageSaved) {
-                    // Clear the file input if the image was not saved
-                    fileInput.value = '';
-                    logoPreview.style.display = 'none';
-                }
-            });
-
-            // Initially attach event listeners when the script runs
+            // Reattach event listeners to cropper controls
             attachCropperEventListeners();
         });
+    }
+
+    function updatePreview() {
+        if (cropper) {
+            const canvas = cropper.getCroppedCanvas({
+                width: 150,
+                height: 150
+            });
+            const dataURL = canvas.toDataURL('image/png');
+            croppedPreview.src = dataURL;
+        }
+    }
+
+    fileInput.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        if (file) {
+            imageSaved = false; 
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                openModalWithCropper(e.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    saveButton.addEventListener('click', function () {
+        if (cropper) {
+            const canvas = cropper.getCroppedCanvas({
+                width: 800,
+                height: 800
+            });
+            const dataURL = canvas.toDataURL('image/png');
+            logoPreview.src = dataURL;
+            logoPreview.style.display = 'block';
+
+            imageSaved = true; 
+            $('#imageEditorModal').modal('hide');
+
+            canvas.toBlob(function (blob) {
+                const editedFile = new File([blob], fileInput.files[0].name, {
+                    type: 'image/png'
+                });
+
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(editedFile);
+                fileInput.files = dataTransfer.files;
+            });
+
+            cropper.destroy();
+            cropper = null;
+        }
+    });
+
+    function attachCropperEventListeners() {
+        document.getElementById('rotate-left').addEventListener('click', function () {
+            if (cropper) cropper.rotate(-90);
+        });
+
+        document.getElementById('rotate-right').addEventListener('click', function () {
+            if (cropper) cropper.rotate(90);
+        });
+
+        document.getElementById('zoom-in').addEventListener('click', function () {
+            if (cropper) cropper.zoom(0.1);
+        });
+
+        document.getElementById('zoom-out').addEventListener('click', function () {
+            if (cropper) cropper.zoom(-0.1);
+        });
+
+        document.getElementById('move-left').addEventListener('click', function () {
+            if (cropper) cropper.move(-10, 0);
+        });
+
+        document.getElementById('move-right').addEventListener('click', function () {
+            if (cropper) cropper.move(10, 0);
+        });
+
+        document.getElementById('move-up').addEventListener('click', function () {
+            if (cropper) cropper.move(0, -10);
+        });
+
+        document.getElementById('move-down').addEventListener('click', function () {
+            if (cropper) cropper.move(0, 10);
+        });
+
+        document.getElementById('scale-x').addEventListener('click', function () {
+            if (cropper) {
+                const scaleX = cropper.getData().scaleX * -1;
+                cropper.scaleX(scaleX);
+            }
+        });
+
+        document.getElementById('scale-y').addEventListener('click', function () {
+            if (cropper) {
+                const scaleY = cropper.getData().scaleY * -1;
+                cropper.scaleY(scaleY);
+            }
+        });
+
+        document.getElementById('reset').addEventListener('click', function () {
+            if (cropper) cropper.reset();
+        });
+    }
+
+    $('#imageEditorModal').on('hidden.bs.modal', function () {
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+
+        if (!imageSaved) {
+            // Clear the file input if the image was not saved
+            fileInput.value = '';
+            logoPreview.style.display = 'none';
+        }
+    });
+
+    // Initially attach event listeners when the script runs
+    attachCropperEventListeners();
+});
+
 
 
     </script>

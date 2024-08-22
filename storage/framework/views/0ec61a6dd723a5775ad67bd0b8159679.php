@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
         <link rel="stylesheet" href="<?php echo e(asset('datetimepicker/jquery.datetimepicker.css')); ?>">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-        
+
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -44,27 +44,27 @@
             </ul>
         </div>
     </div>
-    <div class="card">
+
+
+    <div class="card mt-5">
         <div class="card-body">
             <div class="main">
                 <div class="row justify-content-between">
                     <div class="col-lg-2 col-sm-6">
                         <?php
-
                             $id = request('id');
-
                             $GLOBALS['airline'] = $airlines->where('id', $id)->first();
-
                             $imagePath = $GLOBALS['airline']
                                 ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
                                 : null;
                         ?>
 
-
                         <?php if($imagePath): ?>
                             <img class="logo-img w-125px" src="<?php echo e($imagePath); ?>" alt="">
                         <?php endif; ?>
                     </div>
+
+
                     <div class="col-lg-6 col-sm-12">
                         <div class="row">
                             <div class="col">
@@ -120,7 +120,7 @@
                         </a>
                     </div>
                 </div>
-
+                
                 <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
@@ -187,267 +187,6 @@
 
 
                 <div class="row px-2 align-items-center mt-md-1">
-
-                    <div class="modal fade" id="addaircraft" tabindex="-1" role="dialog"
-                        aria-labelledby="toddlersLabel" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <form id="create-modal-form">
-                                <div class="modal-content" style="background: #F4F6FC;">
-                                    <div class="modal-header"
-                                        style="background: #4e54c8;color: white !important;font-weight: 0 !important;padding: 5px !important;">
-                                        <h5 class="modal-title" id="toddlersLabel"
-                                            style="width: 39%;color: white;font-size: 14px;font-weight: 100 !important;white-space: nowrap;">
-                                            <img src="<?php echo e(image('assets/media/modal-icon.png')); ?>"
-                                                style="width: 9%;padding: 0px 2px 3px 2px;">
-                                            Add New Aircraft
-                                        </h5>
-
-                                        <button type="button" class="close" data-bs-dismiss="modal"
-                                            aria-label="Close"
-                                            style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
-                                            <span aria-hidden="true"
-                                                style="font-size: 22px;position: relative;top: -6px;left:-2px">×</span>
-                                        </button>
-                                    </div>
-                                    <div class="modal-body">
-
-                                        <div class="row">
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">A/C
-                                                    Registration</label>
-
-
-                                                <input type="text" name="registration"
-                                                    style="width:55%;border: none;">
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">A/C
-                                                    Type</label>
-
-
-
-                                                <select type="text" style="width:55%;border: none;height: 22px;"
-                                                    name="type"></select>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Sub
-                                                    Fleet</label>
-
-
-
-                                                <select type="text" style="width:55%;border: none;height: 22px;"
-                                                    name="subfleet"></select>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Airline</label>
-
-
-                                                <select type="text" style="width:55%;border: none;height: 22px;"
-                                                    name="airline"></select>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Engine</label>
-
-
-                                                <select type="text" style="width:55%;border: none;height: 22px;"
-                                                    name="engine"></select>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Cons.
-                                                    Number MSN</label>
-
-
-                                                <input type="text" style="width:55%;border: none;" name="msn">
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Line
-                                                    Number</label>
-
-
-                                                <input type="text" style="width:55%;border: none;"
-                                                    name="linenumber">
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">First
-                                                    Flight</label>
-
-
-                                                <input type="text" style="width:55%;border: none;"
-                                                    name="firstflight">
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Airframe
-                                                    Status</label>
-
-
-
-                                                <select type="text" style="width:55%;border: none;height: 22px;"
-                                                    name="airframe"></select>
-                                            </div>
-                                            <div class="col-sm-12">
-                                                <label
-                                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Config</label>
-
-
-
-                                                <label
-                                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">F</label><input
-                                                    type="text" style="width: 7%;border: none;"><label
-                                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">C</label><input
-                                                    type="text" style="width: 7%;border: none;"><label
-                                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">W</label><input
-                                                    type="text" style="width: 7%;border: none;"><label
-                                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">Y</label><input
-                                                    type="text" style="width: 7%;border: none;">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="modal-footer">
-
-                                        <button type="button" class="" id="submitForm"
-                                            style="float: inline-end;color: white;background: green;border: none;padding: 2px 16px;">Add</button>
-                                        <button type="button" class=""
-                                            style="float: inline-end;color: white;background: #004fc4;border: none;padding: 2px 16px;">Back</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-
-                    <div class="modal fade" id="editflightnumbermodal" tabindex="-1" role="dialog"
-                        aria-labelledby="toddlersLabel" aria-hidden="true">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-content" style="background: #F4F6FC;">
-                                <div class="modal-header"
-                                    style="background: #4e54c8;color: white !important;font-weight: 0 !important;padding: 5px !important;">
-                                    <h5 class="modal-title" id="toddlersLabel"
-                                        style="width: 39%;color: white;font-size: 14px;font-weight: 100 !important;white-space: nowrap;">
-                                        <img src="<?php echo e(image('assets/media/modal-icon.png')); ?>"
-                                            style="width: 9%;padding: 0px 2px 3px 2px;">
-                                        Edit Flight Number
-                                    </h5>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"
-                                        style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
-                                        <span aria-hidden="true"
-                                            style="font-size: 22px;position: relative;top: -6px;left:-2px">×</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body">
-
-                                    <div class="row">
-
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Flight Type</label>
-
-
-                                            <select type="text"
-                                                style="width:55%;border: none;height: 22px;"></select>
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Airline</label>
-
-
-
-                                            <select type="text" style="width:55%;border: none;height: 22px;">
-                                                <option>Aer Lingus (EIN)</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Flight Number</label>
-
-
-
-                                            <input type="text" style="width:55%;border: none;" value="656">
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                ATC C/S</label>
-
-
-
-                                            <input type="text" style="width:55%;border: none;">
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Departure Airport</label>
-
-
-                                            <select type="text" style="width:55%;border: none;height: 22px;">
-                                                <option>EIDW</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Arrival Airport</label>
-
-
-                                            <select type="text" style="width:55%;border: none;height: 22px;">
-                                                <option>EDDF</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Direction</label>
-
-
-                                            <select type="text" style="width:55%;border: none;height: 22px;">
-                                                <option>Inbound</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Duration (mins)</label>
-
-
-                                            <input type="time" style="width:55%;border: none;">
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <label
-                                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
-                                                Distance (km)<span style="color:red">*</span></label>
-
-
-                                            <input type="text" style="width:55%;border: none;height: 22px;"
-                                                value="1085.43">
-                                        </div>
-                                        <div class="col-sm-12">
-                                            <p style="margin-left:6%;font-size: 0.66rem;color: red;">*Note that the
-                                                distance is calculated based on latitude and longitude points at
-                                                airports and may not be precised</p>
-                                        </div>
-
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-
-                                    <button type="button" class=""
-                                        style="float: inline-end;color: white;background: green;border: none;padding: 2px 16px;">Save
-                                        Changes</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     <div class="tab-content" id="">
                         <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
@@ -498,10 +237,271 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="addaircraft" tabindex="-1" role="dialog"
+                        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form id="create-modal-form">
+                <div class="modal-content" style="background: #F4F6FC;">
+                    <div class="modal-header"
+                        style="background: #4e54c8;color: white !important;font-weight: 0 !important;padding: 5px !important;">
+                        <h5 class="modal-title" id="toddlersLabel"
+                            style="width: 39%;color: white;font-size: 14px;font-weight: 100 !important;white-space: nowrap;">
+                            <img src="<?php echo e(image('assets/media/modal-icon.png')); ?>"
+                                style="width: 9%;padding: 0px 2px 3px 2px;">
+                            Add New Aircraft
+                        </h5>
+
+                        <button type="button" class="close" data-bs-dismiss="modal"
+                            aria-label="Close"
+                            style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
+                            <span aria-hidden="true"
+                                style="font-size: 22px;position: relative;top: -6px;left:-2px">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">A/C
+                                    Registration</label>
+
+
+                                <input type="text" name="registration"
+                                    style="width:55%;border: none;">
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">A/C
+                                    Type</label>
+
+
+
+                                <select type="text" style="width:55%;border: none;height: 22px;"
+                                    name="type"></select>
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Sub
+                                    Fleet</label>
+
+
+
+                                <select type="text" style="width:55%;border: none;height: 22px;"
+                                    name="subfleet"></select>
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Airline</label>
+
+
+                                <select type="text" style="width:55%;border: none;height: 22px;"
+                                    name="airline"></select>
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Engine</label>
+
+
+                                <select type="text" style="width:55%;border: none;height: 22px;"
+                                    name="engine"></select>
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Cons.
+                                    Number MSN</label>
+
+
+                                <input type="text" style="width:55%;border: none;" name="msn">
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Line
+                                    Number</label>
+
+
+                                <input type="text" style="width:55%;border: none;"
+                                    name="linenumber">
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">First
+                                    Flight</label>
+
+
+                                <input type="text" style="width:55%;border: none;"
+                                    name="firstflight">
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Airframe
+                                    Status</label>
+
+
+
+                                <select type="text" style="width:55%;border: none;height: 22px;"
+                                    name="airframe"></select>
+                            </div>
+                            <div class="col-sm-12">
+                                <label
+                                    style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">Config</label>
+
+
+
+                                <label
+                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">F</label><input
+                                    type="text" style="width: 7%;border: none;"><label
+                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">C</label><input
+                                    type="text" style="width: 7%;border: none;"><label
+                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">W</label><input
+                                    type="text" style="width: 7%;border: none;"><label
+                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">Y</label><input
+                                    type="text" style="width: 7%;border: none;">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+
+                        <button type="button" class="" id="submitForm"
+                            style="float: inline-end;color: white;background: green;border: none;padding: 2px 16px;">Add</button>
+                        <button type="button" class=""
+                            style="float: inline-end;color: white;background: #004fc4;border: none;padding: 2px 16px;">Back</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editflightnumbermodal" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content" style="background: #F4F6FC;">
+                <div class="modal-header"
+                    style="background: #4e54c8;color: white !important;font-weight: 0 !important;padding: 5px !important;">
+                    <h5 class="modal-title" id="toddlersLabel"
+                        style="width: 39%;color: white;font-size: 14px;font-weight: 100 !important;white-space: nowrap;">
+                        <img src="<?php echo e(image('assets/media/modal-icon.png')); ?>"
+                            style="width: 9%;padding: 0px 2px 3px 2px;">
+                        Edit Flight Number
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"
+                        style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
+                        <span aria-hidden="true"
+                            style="font-size: 22px;position: relative;top: -6px;left:-2px">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Flight Type</label>
+
+
+                            <select type="text"
+                                style="width:55%;border: none;height: 22px;"></select>
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Airline</label>
+
+
+
+                            <select type="text" style="width:55%;border: none;height: 22px;">
+                                <option>Aer Lingus (EIN)</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Flight Number</label>
+
+
+
+                            <input type="text" style="width:55%;border: none;" value="656">
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                ATC C/S</label>
+
+
+
+                            <input type="text" style="width:55%;border: none;">
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Departure Airport</label>
+
+
+                            <select type="text" style="width:55%;border: none;height: 22px;">
+                                <option>EIDW</option>
+                            </select>
+                        </div>
+
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Arrival Airport</label>
+
+
+                            <select type="text" style="width:55%;border: none;height: 22px;">
+                                <option>EDDF</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Direction</label>
+
+
+                            <select type="text" style="width:55%;border: none;height: 22px;">
+                                <option>Inbound</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Duration (mins)</label>
+
+
+                            <input type="time" style="width:55%;border: none;">
+                        </div>
+                        <div class="col-sm-12">
+                            <label
+                                style="margin-left:6%;background: #f0f0f0;padding: 0px 0px 0px 10px;width: 30%;text-align: left;">
+                                Distance (km)<span style="color:red">*</span></label>
+
+
+                            <input type="text" style="width:55%;border: none;height: 22px;"
+                                value="1085.43">
+                        </div>
+                        <div class="col-sm-12">
+                            <p style="margin-left:6%;font-size: 0.66rem;color: red;">*Note that the
+                                distance is calculated based on latitude and longitude points at
+                                airports and may not be precised</p>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+
+                    <button type="button" class=""
+                        style="float: inline-end;color: white;background: green;border: none;padding: 2px 16px;">Save
+                        Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <?php $__env->startPush('scripts'); ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
     <script src="<?php echo e(asset('datetimepicker/jquery.datetimepicker.full.min.js')); ?>"></script>
 
         <script>

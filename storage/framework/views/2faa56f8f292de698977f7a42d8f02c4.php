@@ -88,8 +88,8 @@
                 <button type="submit" class="submitButton">Submit</button>
                 <button type="button" class="submitButton submitButton-red resetSearchForm">Reset</button>
             </div>
-        </div>
-    </form>
+        </form>
+    </div>
 
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">

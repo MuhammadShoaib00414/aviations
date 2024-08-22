@@ -24,16 +24,16 @@
                 <div class="row mt-5 mb-3">
                     <div class="col-2 no-left-padding">
                         <div class="input-group">
-                            <input type="text" name="abbr" autocomplete="off" class="input rounded" value=""
+                            <input type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded" value=""
                                  oninput="capitalizeInput(this)">
-                            <label class="user-label">Abbrivation*</label>
+                            <label class="user-label" for="abbr">Abbrivation*</label>
                         </div>
                     </div>
                     <div class="col-2 no-left-padding">
                         <div class="input-group">
-                            <input type="text" name="name" autocomplete="off" class="input rounded" value=""
+                            <input type="text" name="name" id="name" autocomplete="off" class="input rounded" value=""
                                  oninput="capitalizeInput(this)">
-                            <label class="user-label">Name*</label>
+                            <label class="user-label" for="name">Name*</label>
                         </div>
                     </div>
                 </div>
@@ -43,13 +43,13 @@
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                name="include_all_stations" id="include_all_stations" value="yes">
-                            <label class="form-check-label serviceLabel mt-2" for="include_all_stations">Yes</label>
+                                name="include_all_stations" id="yes" value="yes">
+                            <label class="form-check-label serviceLabel mt-2" for="yes">Yes</label>
                         </div>
                         <div class="form-check form-check-inline h-20px mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                name="include_all_stations" id="include_all_stations" value="no">
-                            <label class="form-check-label serviceLabel mt-2" for="include_all_stations">No</label>
+                                name="include_all_stations" id="no" value="no">
+                            <label class="form-check-label serviceLabel mt-2" for="no">No</label>
                         </div>
                     </div>
                 </div>
@@ -95,15 +95,15 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_time_check" id="arr_report_time_check" value="1">
+                                            name="arr_report_time_check" id="before_arr_report_time_check" value="1">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_report_time_check">Before Arrival</label>
+                                            for="before_arr_report_time_check">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_time_check" id="arr_report_time_check" value="0">
+                                            name="arr_report_time_check" id="after_arr_report_time_check" value="0">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
-                                            for="arr_report_time_check">After Arrival</label>
+                                            for="after_arr_report_time_check">After Arrival</label>
                                     </div>
                                 </div>
                             </div>
@@ -239,6 +239,7 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="row tabLowerTrc1 rounded mt-5 mb-3 p-3">
                     <div class="col no-left-padding">
                         <div class="serviceHead d-flex mb-2">
@@ -367,7 +368,7 @@
         });
 
         $("#btnsla").on("click", function () {
-    // Check specific fields for emptiness
+            // Check specific fields for emptiness
             var emptyFields = [];
 
             if ($("#abbr").val() === '') {
@@ -379,7 +380,11 @@
             if ($("input[name='include_all_stations']:checked").val() === undefined) {
                 emptyFields.push('Include All Stations');
             }
-            if ($("input[name='arrival_service']:checked").val() === undefined) {
+
+            if ($("input[name='arrival_service']:checked").val() === undefined && $("input[name='departure_service']:checked").val() === undefined && $("input[name='turnaround_service']:checked").val() === undefined) {
+                emptyFields.push('Arrival or Departure or Turnaround Service');
+            }
+            /*if ($("input[name='arrival_service']:checked").val() === undefined) {
                 emptyFields.push('Arrival Service');
             }
             if ($("input[name='departure_service']:checked").val() === undefined) {
@@ -387,7 +392,7 @@
             }
             if ($("input[name='turnaround_service']:checked").val() === undefined) {
                 emptyFields.push('Turnaround Service');
-            }
+            }*/
 
             if (emptyFields.length > 0) {
                 Swal.fire({
