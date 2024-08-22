@@ -97,6 +97,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
     Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+    Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
@@ -296,6 +297,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/delete-library/{id}',[AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
         Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
+        Route::view('/User-Tracking','pages.apps.user-tracking.index');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station','pages.apps.occ.punctuality.by-station');

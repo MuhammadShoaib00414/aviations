@@ -667,7 +667,7 @@
                                         @endforeach
                                     @endif
                                 </select>
-                                {{-- 
+                                {{--
                                 <select name="aircraft_type_id[]" id="aircraft_type_id" autocomplete="off" class="input rounded">
                                     <option value="">Select</option>
                                     @if(isset($aircraft_types) && count($aircraft_types) > 0)
@@ -905,23 +905,23 @@
                     { data: 'abbr', name: 'abbr' },
                     { data: 'name', name: 'name' },
                     { data: 'include_all_stations', name: 'include_all_stations' },
-                    { 
-                        data: 'turnaround_services', 
-                        name: 'turnaround_services', 
+                    {
+                        data: 'turnaround_services',
+                        name: 'turnaround_services',
                         render: function(data, type, row) {
                             return data;
                         }
                     },
-                    { 
-                        data: 'arrival_services', 
-                        name: 'arrival_services', 
+                    {
+                        data: 'arrival_services',
+                        name: 'arrival_services',
                         render: function(data, type, row) {
                             return data;
                         }
                     },
-                    { 
-                        data: 'departure_services', 
-                        name: 'departure_services', 
+                    {
+                        data: 'departure_services',
+                        name: 'departure_services',
                         render: function(data, type, row) {
                             return data;
                         }
@@ -940,7 +940,7 @@
                     $('#kt_table_handling_airline_sla tbody tr').each(function() {
                         // Find the specific <td> elements within the current row
                         var $tds = $(this).children('td');
-                        
+
                         // Remove previous colspan settings
                         $tds.removeAttr('colspan');
 
@@ -1446,7 +1446,7 @@
                 $("#airline_sla_service_id").val(airline_sla_service_id);
                 $("#serviceSettingModal").modal("show");
             });
-            
+
             // $(document).on('click','.aircraft_type_add_more',function(){
             //     var row = $(this).closest('.row');
             //     var row_clone = row.clone();

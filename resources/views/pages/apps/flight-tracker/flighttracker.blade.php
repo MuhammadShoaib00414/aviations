@@ -72,7 +72,7 @@
                 <input class="input w-115px rounded h-25px">
             </div>
             <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
-                <button type="submit" class="submitButton">
+                <button type="submit" class="submitButton" >
                     Submit
                 </button>
             </div>
@@ -83,11 +83,11 @@
         <div class="col-lg-8 col-sm-6">
             <div class="container m-0 ps-0">
                 <div class="row mt-4">
-                    <div class="col-3"><img class="ops-airline-logo w-150px" src="{{ asset('storage/airline_img/lot.png') }}">
+                    <div class="col-3"><img class="ops-airline-logo w-150px" src="{{ asset('storage/airline_img/BA.png') }}">
                     </div>
                     <div class="col-lg-4 col-sm-6">
-                        <h3 class="w-275px">LOT POLISH Airline 381 <br>
-                            <h6 class="flights-trckers-9">LOT381/LO381</h6>
+                        <h3 class="w-275px">British Airways 120 <br>
+                            <h6 class="flights-trckers-9">BA120 | BAW9WQ</h6>
                             <h6 class="flights-trckers-9">SVC TYPE;</h6>
                         </h3>
                     </div>
@@ -225,7 +225,7 @@
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
-                NOLOAD
+                ONLOAD
             </a>
         </li>
 
@@ -251,10 +251,9 @@
         </li>
     </ul>
     <span class="p-2">
-        <button type="submit" class="submitButton submitButton-green mt-0 w-100px">
+        <a class="submitButton submitButton-green mt-0 w-100px pt-3 ps-3" href="{{url('Flight-History')}}">
             Flight History
-
-        </button>
+        </a>
     </span>
 </div>
     <div class="tab-content">
@@ -370,10 +369,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                src="{{ asset('storage/airline_img/lot.png') }}">
+                                src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -404,10 +403,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -438,10 +437,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -472,10 +471,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -506,10 +505,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -540,10 +539,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -574,10 +573,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -608,10 +607,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -642,10 +641,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -678,10 +677,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -712,10 +711,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="{{ asset('storage/airline_img/lot.png') }}">
+                                                    src="{{ asset('storage/airline_img/BA.png') }}">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>

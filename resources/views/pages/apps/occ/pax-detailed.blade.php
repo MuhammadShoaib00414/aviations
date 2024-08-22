@@ -126,7 +126,7 @@
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-100px">Year</label>
+            <label class="w-60px">Year</label>
 
             <select class="input w-115px rounded h-25px">
                 <option value="" disabled="" selected="">None</option>
@@ -136,11 +136,11 @@
             </select>
         </div>
         <div class="col-lg-4 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-125px">First Name</label>
+            <label class="w-95px">First Name</label>
             <input class="input rounded h-25px" type="text">
         </div>
         <div class="col-lg-4 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-125px">Last Name</label>
+            <label class="w-95px">Last Name</label>
             <input class="input rounded h-25px" type="text">
         </div>
     </div>
@@ -149,82 +149,82 @@
         <h4>Add Details</h4>
         <hr class="m-0">
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">SOURCE</label>
+            <label class="mt-0">SOURCE</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">GENDER</label>
+            <label class="mt-0">GENDER</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="text-nowrap">TKT NO</label>
+            <label class="text-nowrap mt-0">TKT NO</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">CPN</label>
+            <label class="mt-0">CPN</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">GRP</label>
+            <label class="mt-0">GRP</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">PNR</label>
+            <label class="mt-0">PNR</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">FQTV</label>
+            <label class="mt-0">FQTV</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">SPML</label>
+            <label class="mt-0">SPML</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">I/B</label>
+            <label class="mt-0">I/B</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">O/B</label>
+            <label class="mt-0">O/B</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="text-nowrap">Code-Share</label>
+            <label class="text-nowrap mt-0">Code-Share</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">SSR</label>
+            <label class="mt-0">SSR</label>
         </div>
         <div class="col d-flex mt-4">
-            <div class="input-group w-25px pe-2">
-                <input type="checkbox" autocomplete="off" class="input rounded h-20px w-20px " value="">
+            <div class="mt-1 input-group w-25px pe-2">
+                <input type="checkbox" autocomplete="off" class="input rounded h-15px w-15px " value="">
             </div>
-            <label class="">BAGGAGE</label>
+            <label class="mt-0">BAGGAGE</label>
         </div>
     </div>
     <div class="row mt-2">

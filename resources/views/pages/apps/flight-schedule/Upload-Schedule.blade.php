@@ -8,7 +8,7 @@
         @csrf
 
         <div class="row">
-            {{-- 
+            {{--
             <div class="col-sm-8 d-flex mt-4">
                 <label class="w-175px">Airline</label>
                 <div class="input-group">
@@ -41,7 +41,7 @@
                 </div>
             </div>
 
-            {{-- 
+            {{--
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">From Date</label>
                 <div class="input-group">
@@ -56,7 +56,7 @@
                 </div>
             </div>
             --}}
-            
+
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Type</label>
                 <div class="input-group">
@@ -104,7 +104,7 @@
     <hr>
     <div class="data-table table-responsive align-middle mt-3">
         <h4>Template For Flight Schedule</h4>
-        <div class="row tempHeader darkbluebg text-Light w-100">
+        <div class="row tempHeader BlueBg text-Light w-100">
             <div class="col-11">
                 <h5 class="text-light mt-2 ms-2">Type-FLT No</h5>
             </div>
@@ -191,7 +191,7 @@
                 </tr>
             </tbody>
         </table>
-        <div class="row tempHeader darkbluebg text-Light w-100">
+        <div class="row tempHeader BlueBg text-Light w-100">
             <div class="col-11">
                 <h5 class="text-light mt-2 ms-2">Type-Ariline-FLT No</h5>
             </div>
