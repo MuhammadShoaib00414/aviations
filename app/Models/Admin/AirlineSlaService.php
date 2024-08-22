@@ -44,6 +44,11 @@ class AirlineSlaService extends Model
         'arr_release_time_check',
     ];
 
+    public function airlineSlaServiceConfigs()
+    {
+        return $this->hasMany(AirlineSlaServiceConfig::class);
+    }
+
     public function airlineSla()
     {
         return $this->belongsTo(Sla::class, 'airline_sla_id');
