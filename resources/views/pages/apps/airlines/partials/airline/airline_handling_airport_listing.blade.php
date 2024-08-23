@@ -13,7 +13,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         border: 1px solid #ddd !important;
         padding: 2px!important;
     }
-    
+
     .form-check-input:checked {
         background-color: #0075ff!important;
         border-color: #0075ff!important;
@@ -35,7 +35,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineHandlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+            <input type="text" data-kt-docs-table-filter="search" id="airlineHandlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -110,12 +110,12 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airline_listing">
         <thead>
             <tr>
-                <th class="text-center align-middle" style="width: 15px!important;">No</th>
+                <th class="text-center align-middle w-1" style="width: 15px!important;">No</th>
                 <th class="text-center align-middle py-3 px-5">Airline</th>
                 @forelse($h_airports as $h_airport)
                     <th class="text-center align-middle px-5 text-nowrap">{{ $h_airport->iata_code }}</th>
                 @empty
-                @endforelse              
+                @endforelse
             </tr>
 
         </thead>
@@ -149,11 +149,11 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 type: "GET",
             },
             columns: [
-                    { 
+                    {
                         data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
                     },
                     { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
-                
+
                      @foreach($h_airports as $h_airport)
                         @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))
                             {
@@ -180,7 +180,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                                     if (type === 'display') {
                                         return $('<span/>').html(data).text();
                                     }
-                                    return data; 
+                                    return data;
                                     return data ? data : '';
                                 }
                             },
@@ -220,7 +220,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
 
         //     DataTable.ajax.reload();
         // });
-            
+
     };
 
     $('#airline_handling_airports').on('click', function () {

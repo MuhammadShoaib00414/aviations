@@ -30,6 +30,7 @@ use App\Http\Controllers\Occ\FlightScheduleController;
 use App\Http\Controllers\AirlineLibraryController;
 use App\Http\Controllers\FlightController;
 use App\Http\Controllers\AirlineSettingController;
+use App\Http\Controllers\LicenseApprovalController;
 
 use App\Models\Admin\Flight;
 use App\Models\FlightSequence;
@@ -95,7 +96,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
-    Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.flighttracker');
+    Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+    Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+    Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
@@ -239,6 +242,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/documents/{libraryId}', [LibraryController::class, 'destroy_document'])->name('documents.destroy');
         Route::view('/Read&SignInner','pages.apps.library.innerScreen');
 
+        Route::get('/departments', [LibraryController::class, 'getDepartments']);
+        Route::get('/positions-by-department', [LibraryController::class, 'getPositionsByDepartment']);
+        Route::get('/employees-by-positions', [LibraryController::class, 'getEmployeesByPositions']);
+
         //Aircraft
         Route::get('/aircraft',[AircraftController::class, 'index'])->name('aircraft.index');
         Route::get('/add-aircraft',[AircraftController::class, 'aircraft_save'])->name('aircraft.aircraft_save');
@@ -294,7 +301,31 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}',[AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}',[AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
+        // Licence-Approval
+
+        Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index');
+        Route::get('/get-positions', [LicenseApprovalController::class, 'getPositions']);
+        Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
+        Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
+        Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
+        Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
+        Route::delete('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
+
+        //show License Tab Data
+        Route::get('/airline-index',[LicenseApprovalController::class,'airlineIndex'])->name('airline-index');
+        Route::get('/airport-index',[LicenseApprovalController::class,'airportIndex'])->name('airport-index');
+        Route::get('/otherType-index',[LicenseApprovalController::class,'otherIndex'])->name('otherType-index');
+        Route::get('/gsrm-index',[LicenseApprovalController::class,'gsrmIndex'])->name('gsrmIndex');
+
+        //Approved Airline Licence
+        Route::get('/airline/license/{id}', [LicenseApprovalController::class, 'airlineLicenseIndex'])->name('airline-approved.index');
+        Route::get('/fetch-services/{airlineId}', [LicenseApprovalController::class, 'fetchServices'])->name('fetch.services');
+        Route::get('/fetch-license/{id}', [LicenseApprovalController::class, 'fetchLicense'])->name('fetch.license');
+        Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
+        Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
+
         Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
+        Route::view('/User-Tracking','pages.apps.user-tracking.index');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station','pages.apps.occ.punctuality.by-station');

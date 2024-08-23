@@ -99,7 +99,7 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="masterAircraftTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th  class="px-1 align-middle">Id</th>
+                    <th  class="px-1 align-middle w-1">Id</th>
                     <th  class="px-5 align-middle">Name</th>
                     <th  class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th  class="px-5 align-middle" nowrap="nowrap">ICAO</th>

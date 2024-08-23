@@ -133,9 +133,9 @@ class AirportController extends Controller
                 ->addColumn('actions', function ($row) {
                     $actions    =   "";
                     $actions .= '<div class="btn-group btn-group-sm" role="group">
-                            <button type="button" class="blueBtn p-2 text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
-                            <button type="button" class="greenBtn p-2 text-nowrap ">Licenses Approvals</button>
-                            <button type="button" class="editBtn removeHandlingAirport btn-disable p-2 text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
+                            <button type="button" class="blueBtn text-nowrap rounded-start airportTerminal" data-id="'.$row->id.'" airport-name="'.$row->name.'">Edit Terminal</button>
+                            <button type="button" class="greenBtn text-nowrap ">Licenses Approvals</button>
+                            <button type="button" class="editBtn removeHandlingAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.remove_handling').'" data-id="'.$row->id.'">Remove</button>
                         </div>';
                     return $actions;
                 })

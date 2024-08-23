@@ -1,7 +1,7 @@
 <div class="row">
     <div class="col ms-0 searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <div class="add-button px-1 col-11 ms-2 col-lg-4 text-md-start">
+            <div class="add-button px-1 col-11 col-lg-4 text-md-start">
                 <button id="addFlightButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
                     data-bs-toggle="modal" href="#exampleModalToggle" role="button">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -84,7 +84,7 @@
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
     <div class="width100">
         <div class="col-sm-7 d-flex ps-1">
-            <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
+            <input class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
                 type="checkbox" id="newSelectAllCheckbox" aria-label="Select All">
             <p class="pt-5">Select All</p>
             <button id="newDeleteSelectedBtn"

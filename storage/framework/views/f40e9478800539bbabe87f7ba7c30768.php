@@ -136,7 +136,7 @@
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5">No</th>
+                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Picture</th>
                     <th class="text-center align-middle text-nowrap px-5">Full Name</th>
                     <th class="text-center align-middle text-nowrap px-5">Base</th>

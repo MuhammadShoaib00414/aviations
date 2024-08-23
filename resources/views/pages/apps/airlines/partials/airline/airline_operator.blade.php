@@ -6,7 +6,7 @@
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
-                class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                class="input rounded py-2 w-250px ps-15" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -81,7 +81,7 @@
     <table class="table mt-4 align-middle" id="kt_table_handling_airlines">
         <thead>
             <tr>
-                <th class="text-center text-nowrap align-middle py-3 px-5">No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 w-1">No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">logo</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Name</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>

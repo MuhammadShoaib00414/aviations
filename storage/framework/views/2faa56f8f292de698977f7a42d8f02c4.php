@@ -84,7 +84,7 @@
                 </div>
             </div> -->
 
-            <div class="col ps-3 mt-3">
+            <div class="col ps-3">
                 <button type="submit" class="submitButton">Submit</button>
                 <button type="button" class="submitButton submitButton-red resetSearchForm">Reset</button>
             </div>

@@ -106,7 +106,7 @@
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
             <div class="col-sm-7 d-flex ps-4">
                 <input
-                    class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
+                    class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
                     type="checkbox" id="selectAllCheckbox" aria-label="Select All">
                 <p class="pt-5">Select All</p>
                 <button

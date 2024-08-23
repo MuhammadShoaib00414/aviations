@@ -36,7 +36,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineHandlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+            <input type="text" data-kt-docs-table-filter="search" id="airlineHandlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -111,7 +111,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
     <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_airlines">
         <thead>
             <tr>
-                <th class="text-center align-middle" style="width: 15px!important;">No</th>
+                <th class="text-center align-middle w-1">No</th>
                 <th class="text-start align-middle py-3 px-5">Airline</th>
                 @forelse($h_airports as $h_airport)
                     <th class="text-center align-middle px-5 text-nowrap">{{ $h_airport->iata_code }}</th>
@@ -150,9 +150,9 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             },
             columns: [
                     {
-                        data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0 h-35px',width: '15px',
+                        data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
                     },
-                    { data: 'name', class:'text-start text-nowrap h-35px',searchable: true,sortable: true },
+                    { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
 
                      @foreach($h_airports as $h_airport)
                 @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))

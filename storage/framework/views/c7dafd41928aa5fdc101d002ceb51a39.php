@@ -13,102 +13,124 @@
     <?php $__env->startSection('title'); ?>
     Flight Tracker
     <?php $__env->stopSection(); ?>
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
 
-    <ul class="nav nav-tabs nav-line-tabs mb-5 " role="tablist">
-        <li class="nav-item" role="presentation">
-            <a class="nav-link active" data-bs-toggle="tab" href="#handlingairport" aria-selected="true" role="tab"
-                tabindex="-1">FlightTracker</a>
-        </li>
-    </ul>
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">OCC</a></li>
+                <li><a href="#" class="secondStep">Flight Tracker</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="container-fluid">
-        <div class="row  align-items-center mt-4">
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-3">Airline</label>
-                <div class="input-group">
-                    <select type="text" class="input rounded w-125px h-25px">
-                        <option selected disabled>Select Airline</option>
-                        <option value="1">Airline 1</option>
-                        <option value="2">Airline 2</option>
-                        <option value="3">Airline 3</option>
-                        <option value="4">Airline 4</option>
-                    </select>
-                    <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
-                </div>
-            </div>
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-3">Airport</label>
-                <div class="input-group">
-                    <select type="text" class="input rounded w-125px h-25px">
-                        <option selected disabled>Select Airport</option>
-                        <option value="1">Airport 1</option>
-                        <option value="2">Airport 2</option>
-                        <option value="3">Airport 3</option>
-                        <option value="4">Airport 4</option>
-                    </select>
-                </div>
-            </div>
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-3">From</label>
-                <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off"
-                        class="input rounded w-125px h-25px" value="">
-                </div>
-            </div>
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                <label class="w-50px me-3">To</label>
-                <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off"
-                        class="input rounded w-125px h-25px" value="">
-                </div>
-            </div>
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center pe-0">
-                <label class="w-100px me-3">Flight ID</label>
-                <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off"
-                        class="input rounded w-125px h-25px">
-                </div>
-            </div>
-            <div class="col-lg-1 col-sm-6 ps-3">
-                <button class="submitButton">Submit</button>
-            </div>
-        </div>
-    </div>
-    <div class="container m-0 ps-0">
         <div class="row mt-4">
-            <div class="col-2"><img class="ops-airline-logo w-150px" src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+                <label class="w-60px">Airline</label>
+                <select class="input w-115px rounded h-25px">
+                    <option value="" disabled="" selected="">Select Airline</option>
+                    <option value="airline1">Airline 1</option>
+                    <option value="airline2">Airline 2</option>
+                    <option value="airline3">Airline 3</option>
+                </select>
             </div>
-            <div class="col-lg-4 col-sm-6">
-                <h1 class="w-275px">LOT POLISH Airline 381 <br>
-                    <h4 class="flights-trckers-9">LOT381/LO381</h4>
-                    <h4 class="flights-trckers-9">SVC TYPE;</h4>
-                </h1>
+            <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                <label class="w-60px">Airport</label>
+                <select class="input w-115px rounded h-25px">
+                    <option value="" disabled="" selected="">Select Airport</option>
+                    <option value="airline1">Airport 1</option>
+                    <option value="airline2">Airport 2</option>
+                    <option value="airline3">Airport 3</option>
+                </select>
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+                <label class="w-55px">From</label>
+                <input type="date" class=" input w-115px rounded h-25px" placeholder="">
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+                <label class="w-40px">To </label>
+                <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                <label class="w-60px">Year</label>
+                <input class="input w-115px rounded h-25px">
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+                <button type="submit" class="submitButton" >
+                    Submit
+                </button>
             </div>
         </div>
     </div>
-    <div class="container-fluid m-0 ps-0">
-        <div class="row">
-            <div class="col-md-2">
-                <h1 class="flights-trckers-12">SAW &nbsp;&nbsp;&nbsp;</h1>
-                <P><B>Istanbul, Turkey</B><br>
-                    Sabha Gorgen International Airport <br><b>STD:</b> 20 Sep 23 09:23
-                </P>
-                <P class="mb-0">
-                    <b>ATD:</b> 20 Sep 23 09:23
-                </P>
+    <hr>
+    <div class="row">
+        <div class="col-lg-8 col-sm-6">
+            <div class="container m-0 ps-0">
+                <div class="row mt-4">
+                    <div class="col-3"><img class="ops-airline-logo w-150px" src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
+                    </div>
+                    <div class="col-lg-4 col-sm-6">
+                        <h3 class="w-275px">British Airways 120 <br>
+                            <h6 class="flights-trckers-9">BA120 | BAW9WQ</h6>
+                            <h6 class="flights-trckers-9">SVC TYPE;</h6>
+                        </h3>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-8">
-                <hr class="flights-trckers-14">
-                <img src="assets/media/1.png" class="air-logo-1 flights-trckers-15 mt-0">
+            <div class="container-fluid m-0 ps-0">
+                <div class="row">
+                    <div class="col-lg-3 col-sm-6">
+                        <h1 class="flights-trckers-12">SAW &nbsp;&nbsp;&nbsp;</h1>
+                        <P><B>Istanbul, Turkey</B><br>
+                            Sabha Gorgen International Airport <br><b>STD:</b> 20 Sep 23 09:23
+                        </P>
+                        <P class="mb-0">
+                            <b>ATD:</b> 20 Sep 23 09:23
+                        </P>
+                    </div>
+                    <div class="col-6">
+                        <hr class="flights-trckers-14">
+                        <img src="assets/media/1.png" class="air-logo-1 flights-trckers-15 mt-3">
+                    </div>
+                    <div class="col-lg-3 col-sm-6 text-end">
+                        <h1 class="flights-trckers-12">
+                            FRA</h1>
+                        <P><B>Franfur Ar-mn, Germany</B><br>
+                            Franfur Ar-mn International Airport <br> <b>STD:</b> 20 Sep 23 09:23
+                        </P>
+                        <P class="mb-0"> <b>ETA:</b> 20 Sep 23 09:23
+                        </P>
+                    </div>
+                </div>
             </div>
-            <div class="col-md-2 text-end">
-                <h1 class="flights-trckers-12">
-                    FRA</h1>
-                <P><B>Franfur Ar-mn, Germany</B><br>
-                    Franfur Ar-mn International Airport <br> <b>STD:</b> 20 Sep 23 09:23
-                </P>
-                <P class="mb-0"> <b>ETA:</b> 20 Sep 23 09:23
-                </P>
-            </div>
+        </div>
+        <div class="col-lg-4 col-sm-6">
+
         </div>
     </div>
 <div class="d-flex justify-content-between">
@@ -212,7 +234,7 @@
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
                 role="tab" aria-selected="false" href="#tabsubfleet-l" data-bs-toggle="tab" tabindex="-1">
-                NOLOAD
+                ONLOAD
             </a>
         </li>
 
@@ -238,10 +260,9 @@
         </li>
     </ul>
     <span class="p-2">
-        <button type="submit" class="submitButton submitButton-green mt-0 w-100px">
+        <a class="submitButton submitButton-green mt-0 w-100px pt-3 ps-3" href="<?php echo e(url('Flight-History')); ?>">
             Flight History
-
-        </button>
+        </a>
     </span>
 </div>
     <div class="tab-content">
@@ -357,10 +378,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -391,10 +412,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -425,10 +446,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -459,10 +480,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -493,10 +514,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -527,10 +548,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -561,10 +582,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -595,10 +616,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -629,10 +650,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -665,10 +686,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>
@@ -699,10 +720,10 @@
                         <tr class="ops-body  even" role="row">
                             <td class="fs-7" data-center="">
                                 <img class="ops-airline-logo w-70px"
-                                                    src="<?php echo e(asset('storage/airline_img/lot.png')); ?>">
+                                                    src="<?php echo e(asset('storage/airline_img/BA.png')); ?>">
                             </td>
                             <td class="fs-7">
-                                <a target="_blank" href="#">LO381</a>
+                                <a target="_blank" href="#">BA120</a>
                             </td>
                             <td class="fs-7">
                                 <span class="text-danger"></span>

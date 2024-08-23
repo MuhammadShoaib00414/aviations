@@ -127,7 +127,7 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="tableFltDepartures" aria-describedby="tableFltDepartures_info">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle">No</th>
+                            <th class="text-center align-middle w-1">No</th>
                             <th class="text-center align-middle">Name</th>
                             <th class="text-center align-middle">Date</th>
                             <th class="text-center align-middle">All Station</th>

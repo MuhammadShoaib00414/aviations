@@ -1,3 +1,13 @@
+<?php $__env->startPush('styles'); ?>
+<style>
+.select2-container{
+    z-index: 9998;
+}
+.user-label.aircraft_type{
+    z-index:9999;
+}
+</style>
+<?php $__env->stopPush(); ?>
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
@@ -50,13 +60,13 @@
                 <th class="px-5" rowspan="2">Service</th>
                 <th class="px-5" rowspan="2">Decode</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
-                    Services
+                <th nowrap="nowrap" class="px-5 text-center" colspan="6">
+                    Turnaround Services
                 </th>
-                <th nowrap="nowrap" colspan="5" class="text-center">
+                <th nowrap="nowrap" colspan="6" class="text-center">
                     Arrival Services
                 </th>
-                <th nowrap="nowrap" colspan="5" class="text-center">
+                <th nowrap="nowrap" colspan="6" class="text-center">
                     Departure Services
                 </th>
                 <th nowrap="nowrap" colspan="2" class="px-5 text-center">
@@ -65,40 +75,29 @@
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
-                    Time
-                </td>
+                <td nowrap="nowrap" class="px-5">Config </td>
+                <td nowrap="nowrap" class="px-5">Staff Req </td>
+                <td nowrap="nowrap" class="px-5">Staff Min </td>
+                <td nowrap="nowrap" class="px-6">Report Time </td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
-                    Time
-                </td>
+                <td nowrap="nowrap"> &nbsp;Duration </td>
+
+                <td nowrap="nowrap" class="px-5">Config </td>
+                <td nowrap="nowrap" class="px-5">Staff Req</td>
+                <td nowrap="nowrap" class="px-5">Staff Min</td>
+                <td nowrap="nowrap" class="px-6">Report Time</td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
-                    Time
-                </td>
+                <td nowrap="nowrap"> &nbsp;Duration</td>
+
+                <td nowrap="nowrap" class="px-5">Config </td>
+                <td nowrap="nowrap" class="px-5">Staff Req</td>
+                <td nowrap="nowrap" class="px-5">Staff Min</td>
+                <td nowrap="nowrap" class="px-6">Report Time</td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">
-                    From</td>
-                <td nowrap="nowrap" class="px-5">To
-                </td>
+                <td nowrap="nowrap"> &nbsp;Duration</td>
+
+                <td nowrap="nowrap" class="px-5">From</td>
+                <td nowrap="nowrap" class="px-5">To</td>
             </tr>
         </thead>
     </table>
@@ -234,7 +233,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row border border-dark rounded mt-3 mb-2 p-3">
+
+                        <div class="row arrivalServiceContent border border-dark rounded mt-3 mb-2 p-3">
                             <div class="col no-left-padding ">
                                 <div class="serviceHead d-flex mb-2">
                                     <div class="w-150px">
@@ -350,7 +350,8 @@
                             </div>
 
                         </div>
-                        <div class="row border border-dark rounded mt-3 mb-2 p-3">
+
+                        <div class="row departureServiceContent border border-dark rounded mt-3 mb-2 p-3">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
                                     <div class="w-150px">
@@ -469,7 +470,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row border border-dark rounded mt-3 mb-2 p-3">
+
+                        <div class="row turnaroundServiceContent border border-dark rounded mt-3 mb-2 p-3">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
                                     <label class="serviceHeading">Turnaround Services</label>
@@ -487,7 +489,9 @@
                                                 for="turnaround_service_n">No</label>
                                         </div>
                                     </div>
-                                    <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
+                                    <div class="col d-flex justify-content-end">
+                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
+                                    </div>
                                 </div>
                                 <!-- Turnaround Services Details -->
                                 <div class="row">
@@ -585,6 +589,7 @@
                             </div>
 
                         </div>
+
                         <div class="row border border-dark rounded mt-3 mb-2 p-3">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
@@ -654,15 +659,17 @@
                     <div class="row ps-6 mb-2">
                         <div class="col-lg-3 px-0">
                             <div class="input-group">
-                                <select name="aircraft_type_id[]" id="aircraft_type_id" autocomplete="off" class="input rounded">
-                                    <option value="">Select</option>
+                                <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
+                                    data-placeholder="Select" data-allow-clear="true" id="aircraft_type_id"
+                                    multiple="multiple" name="aircraft_type_id[0][]">
                                     <?php if(isset($aircraft_types) && count($aircraft_types) > 0): ?>
                                         <?php $__currentLoopData = $aircraft_types; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $aircraft_type): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                                             <option value="<?php echo e($aircraft_type->id); ?>"><?php echo e($aircraft_type->name); ?></option>
                                         <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                                     <?php endif; ?>
                                 </select>
-                                <label class="user-label">A/C Type</label>
+                                
+                                <label class="user-label aircraft_type">A/C Type</label>
                             </div>
                         </div>
                         <div class="col-lg-3">
@@ -801,6 +808,8 @@
 
 <?php $__env->startPush('scripts'); ?>
     <script>
+
+
         $(".kt_datepicker_8").flatpickr({
             enableTime: true,
             noCalendar: true,
@@ -870,6 +879,75 @@
             Slatables = $('#kt_table_handling_airline_sla').DataTable({
                 processing: true,
                 serverSide: true,
+                ajax: {
+                    url: "<?php echo e(route('admin.airline.showSla')); ?>",
+                    data: {
+                        airline_id: airlineId,
+                        airport_id: selectedAirportId
+                    },
+                    type: "GET",
+                },
+                columns: [
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold dtr-control'
+                    },
+                    { data: 'abbr', name: 'abbr' },
+                    { data: 'name', name: 'name' },
+                    { data: 'include_all_stations', name: 'include_all_stations' },
+                    {
+                        data: 'turnaround_services',
+                        name: 'turnaround_services',
+                        render: function(data, type, row) {
+                            return data;
+                        }
+                    },
+                    {
+                        data: 'arrival_services',
+                        name: 'arrival_services',
+                        render: function(data, type, row) {
+                            return data;
+                        }
+                    },
+                    {
+                        data: 'departure_services',
+                        name: 'departure_services',
+                        render: function(data, type, row) {
+                            return data;
+                        }
+                    },
+                    {
+                        data: 'effective_from',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'effective_to',
+                        class: 'text-nowrap'
+                    },
+                    { data: 'actions', name: 'actions', orderable: false, searchable: false }
+                ],
+                drawCallback: function(settings) {
+                    $('#kt_table_handling_airline_sla tbody tr').each(function() {
+                        // Find the specific <td> elements within the current row
+                        var $tds = $(this).children('td');
+
+                        // Remove previous colspan settings
+                        $tds.removeAttr('colspan');
+
+                        // Apply colspan to specific columns (0-based index)
+                        if(!$tds.hasClass('inner-td')){
+                            $tds.eq(4).attr('colspan', '6'); // Adjust index and colspan as needed
+                            $tds.eq(5).attr('colspan', '6'); // Adjust index and colspan as needed
+                            $tds.eq(6).attr('colspan', '6'); // Adjust index and colspan as needed
+                        }
+                    });
+                }
+            });
+            /*Slatables = $('#kt_table_handling_airline_sla').DataTable({
+                processing: true,
+                serverSide: true,
                 searching: false,
                 paging: false,
                 lengthChange: false,
@@ -902,6 +980,9 @@
                                 '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
                                 '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path></svg>';
                         }
+                    },
+                    {
+                        data: 'type'
                     },
                     {
                         data: 'turn_staff_req'
@@ -1046,10 +1127,12 @@
                     },
                 ],
 
-            });
+            });*/
         }
 
         $(document).ready(function() {
+
+
             function getCurrentUTCTime() {
                 const now = new Date();
                 const hours = now.getUTCHours();
@@ -1099,6 +1182,10 @@
                         $('#name').val(data.name);
                         $('input[name="include_all_stations"][value="' + data
                             .include_all_stations + '"]').prop('checked', true);
+                        if(data.arrival_service != 1){
+                            $(".arrivalServiceContent").hide();
+                        }
+
                         $('input[name="arrival_service"][value="' + data.arrival_service + '"]')
                             .prop('checked', true);
                         $('input[name="arr_staff_min"]').val(data.arr_staff_min);
@@ -1110,6 +1197,9 @@
                         $('input[name="arr_release_time_check"][value="' + data
                             .arr_release_time_check + '"]').prop('checked', true);
 
+                        if(data.departure_service != 1){
+                            $(".departureServiceContent").hide();
+                        }
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -1121,6 +1211,9 @@
                         $('input[name="dep_release_time_check"][value="' + data
                             .dep_release_time_check + '"]').prop('checked', true);
 
+                        if(data.departure_service != 1){
+                            $(".turnaroundServiceContent").hide();
+                        }
                         $('input[name="turnaround_service"][value="' + data.turnaround_service +
                             '"]').prop('checked', true);
                         $('input[name="turn_staff_min"]').val(data.turn_staff_min);
@@ -1345,12 +1438,82 @@
                 $("#airline_sla_service_id").val(airline_sla_service_id);
                 $("#serviceSettingModal").modal("show");
             });
-            
-            $(document).on('click','.aircraft_type_add_more',function(){
+
+            // $(document).on('click','.aircraft_type_add_more',function(){
+            //     var row = $(this).closest('.row');
+            //     var row_clone = row.clone();
+            //     row.after(row_clone);
+            //     $('#serviceSettingForm select[data-control="select2"]').select2();
+            // });
+
+            $(document).on('click', '.aircraft_type_add_more', function () {
                 var row = $(this).closest('.row');
+
+                // Destroy the Select2 instance before cloning
+                row.find('select[data-control="select2"]').select2('destroy');
+
+                // Clone the row
                 var row_clone = row.clone();
+
+                // Reinitialize Select2 on the original row
+                row.find('select[data-control="select2"]').select2({
+                    dropdownParent: $('#serviceSettingModal'), // Optional: Add if used in a modal
+                    closeOnSelect: false,
+                    allowClear: true,
+                    placeholder: "Select"
+                });
+
+                // Reattach the change event listener to update selected count
+                row.find('select.aircraft_type_id').on('change', function() {
+                    updateSelect2Count($(this));
+                });
+
+                // Update the index in the cloned row
+                row_clone.find('select').each(function () {
+                    var name = $(this).attr('name'); // e.g., "aircraft_type_id[0][]"
+                    var newIndex = parseInt(name.match(/\d+/)) + 1; // Increment index by 1
+                    var newName = name.replace(/\d+/, newIndex); // Replace the index in the name
+                    $(this).attr('name', newName);
+                    $(this).attr('id', 'aircraft_type_id_' + newIndex); // Update ID if necessary
+                });
+
+                // Insert the cloned row after the current row
                 row.after(row_clone);
+
+                // Initialize Select2 on the cloned row
+                row_clone.find('select[data-control="select2"]').select2({
+                    dropdownParent: $('#serviceSettingModal'), // Optional: Add if used in a modal
+                    closeOnSelect: false,
+                    allowClear: true,
+                    placeholder: "Select"
+                });
+
+                // Reattach the change event listener to the cloned select
+                row_clone.find('select.aircraft_type_id').on('change', function() {
+                    updateSelect2Count($(this));
+                });
             });
+
+            $(document).on('change', '.aircraft_type_id', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('.select2-selection__clear').css('right','5px');
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
+            function updateSelect2Count($select) {
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('.select2-selection__clear').css('right','5px');
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            }
 
             $(document).on('click','.aircraft_type_remove',function(){
                 $(this).closest('.row').remove();

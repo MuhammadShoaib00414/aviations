@@ -242,17 +242,17 @@
 
                     <div class="tab-pane fade bg-color-white editable_div " id="pts" role="tabpanel">
                         <div class="timeRadioBtns d-flex justify-content-center mt-4">
-                            <div class="form-check">
+                            <div class="form-check d-flex">
                                 <input class="form-check-input ms-1 w-15px h-15px" type="radio"
                                     name="flexRadioDefault" id="utc_or_local" checked value="utc"> &nbsp;
-                                <label class="form-check-label text-danger fw-bold" for="flexRadioDefault2">
+                                <label class="form-check-label text-danger fw-bold mt-1" for="flexRadioDefault2">
                                     UTC TIME
                                 </label>
                             </div>
-                            <div class="form-check">
+                            <div class="form-check d-flex">
                                 <input class="form-check-input ms-1 w-15px h-15px" type="radio"
                                     name="flexRadioDefault" id="utc_or_local" id="local"> &nbsp;
-                                <label class="form-check-label text-danger fw-bold" for="flexRadioDefault1">
+                                <label class="form-check-label text-danger fw-bold mt-1" for="flexRadioDefault1">
                                     LOCAL TIME
                                 </label>
                             </div>

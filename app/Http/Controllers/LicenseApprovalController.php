@@ -1,0 +1,352 @@
+<?php
+
+namespace App\Http\Controllers;
+use App\Models\Admin\LicenseApproval;
+use App\Models\Admin\Position;
+use App\Models\Admin\Service;
+use App\Models\Admin\AirlineLicense;
+use App\Models\Admin\Sla;
+
+use Illuminate\Http\Request;
+
+class LicenseApprovalController extends Controller
+{
+    public function index(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = LicenseApproval::all();  // No need to eager load relationships here
+
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('position_name', function($row) {
+                    $positionIds = json_decode($row->position_id);
+                    if ($positionIds) {
+                        $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+                        return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('service_name', function($row) {
+                    $serviceIds = json_decode($row->service_id);
+                    if ($serviceIds) {
+                        $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+                        return implode(', ', $services);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->make(true);
+        }
+
+        return view('pages.apps.license-approval.index');
+    }
+
+    public function getPositions() {
+        $positions = Position::all();
+        return response()->json(['positions' => $positions]);
+    }
+
+    public function getServices() {
+        $services = Service::all();
+        return response()->json(['services' => $services]);
+    }
+
+    public function LicenseApprovalSave(Request $request)
+    {
+//        dd($request->all());
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string|max:255',
+            ]);
+            $licenseApproval = new LicenseApproval();
+            $licenseApproval->name = $request->name;
+            $licenseApproval->abbr = $request->abbr;
+            $licenseApproval->type = $request->type;
+            $licenseApproval->require_position = $request->isPositionRequired ? true : false;
+            $licenseApproval->position_id = json_encode($request->position_id);
+            $licenseApproval->require_service = $request->isServiceRequired ? true : false;
+            $licenseApproval->service_id = json_encode($request->service_id);
+            $licenseApproval->notification = $request->notification ? true : false;
+            $licenseApproval->save();
+
+            return response()->json(['message' => 'License approval saved successfully'], 201);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Internal server error'], 500);
+        }
+    }
+
+    public function edit($id)
+    {
+        try {
+            $licenseApproval = LicenseApproval::findOrFail($id);
+            $positions = Position::all();  // Fetch all positions
+            $services = Service::all();    // Fetch all services
+
+//            dd($licenseApproval);
+            return response()->json([
+                'license_approval' => $licenseApproval,
+                'positions' => $positions,
+                'services' => $services,
+            ]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'License not found'], 404);
+        }
+    }
+
+    public function update(Request $request, $id)
+    {
+
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        try {
+            $license_approval = LicenseApproval::findOrFail($id);
+            $license_approval->name = $request->name;
+            $license_approval->abbr = $request->abbr;
+            $license_approval->type = $request->type;
+            $license_approval->require_position = $request->isPositionRequired ? true : false;
+            $license_approval->position_id = json_encode($request->position_id);
+            $license_approval->require_service = $request->isServiceRequired ? true : false;
+            $license_approval->service_id = json_encode($request->service_id);
+            $license_approval->notification = $request->notification ?? false;
+            $license_approval->save();
+
+            return response()->json([
+                'message' => 'License approval updated successfully!',
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'License approval not found or update failed'
+            ], 404);
+        }
+    }
+
+    public function delete($id)
+    {
+        try {
+            $license_approval = LicenseApproval::findOrFail($id);
+            $license_approval->delete();
+
+            return response()->json([
+                'message' => 'License approval deleted successfully!'
+            ], 200);
+
+        } catch (\Exception $e) {
+            return response()->json([
+                'error' => 'License approval not found or deletion failed.'
+            ], 404);
+        }
+    }
+
+    // Show airline Table Data
+    public function airlineIndex(Request $request)
+    {
+
+
+        if ($request->ajax()) {
+            $data = LicenseApproval::where('type', 'airline')->get();
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('position_name', function($row) {
+                    $positionIds = json_decode($row->position_id);
+                    if ($positionIds) {
+                        $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+                        return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('service_name', function($row) {
+                    $serviceIds = json_decode($row->service_id);
+                    if ($serviceIds) {
+                        $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+                        return implode(', ', $services);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->make(true);
+
+        }
+        return view('pages.apps.license-approval.index');
+    }
+
+    // Show airport Table Data
+    public function airportIndex(Request $request)
+    {
+
+        if ($request->ajax()) {
+            $data = LicenseApproval::where('type', 'airport')->get();
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('position_name', function($row) {
+                    $positionIds = json_decode($row->position_id);
+                    if ($positionIds) {
+                        $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+                        return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('service_name', function($row) {
+                    $serviceIds = json_decode($row->service_id);
+                    if ($serviceIds) {
+                        $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+                        return implode(', ', $services);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->make(true);
+
+        }
+        return view('pages.apps.license-approval.index');
+    }
+
+    // Show Other Type Table Index
+    public function otherIndex(Request $request)
+    {
+
+        if ($request->ajax()) {
+            $data = LicenseApproval::where('type', 'others')->get();
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('position_name', function($row) {
+                    $positionIds = json_decode($row->position_id);
+                    if ($positionIds) {
+                        $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+                        return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('service_name', function($row) {
+                    $serviceIds = json_decode($row->service_id);
+                    if ($serviceIds) {
+                        $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+                        return implode(', ', $services);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->make(true);
+
+        }
+        return view('pages.apps.license-approval.index');
+    }
+
+    public function gsrmIndex(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = LicenseApproval::where('type', 'gsrm')->get();
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('position_name', function($row) {
+                    $positionIds = json_decode($row->position_id);
+                    if ($positionIds) {
+                        $positions = Position::whereIn('id', $positionIds)->pluck('name')->toArray();
+                        return implode(', ', $positions);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->addColumn('service_name', function($row) {
+                    $serviceIds = json_decode($row->service_id);
+                    if ($serviceIds) {
+                        $services = Service::whereIn('id', $serviceIds)->pluck('abbr')->toArray();
+                        return implode(', ', $services);
+                    } else {
+                        return '-';
+                    }
+                })
+                ->make(true);
+        }
+        return view('pages.apps.license-approval.index');
+    }
+
+    public function airlineLicenseIndex(Request $request, $id)
+    {
+
+        if ($request->ajax()) {
+            $data= Sla::where('airline_id', $id)->with('services')->get();
+
+            return datatables()->of($data)
+                ->addIndexColumn()
+                ->addColumn('name', function ($row) {
+                    return $row->services->name ?? '-';
+                })
+                ->addColumn('abbr', function ($row) {
+                    return $row->services->abbr ?? '-';
+                })
+                ->addColumn('licence_name', function ($row) use ($id){
+                    $serviceIds = $row->services->id ?? null;
+                    $attachLicense = AirlineLicense::where('service_id', $serviceIds)->where('airline_id', $id)->first();
+                    if ($attachLicense) {
+                        $licenseIds = json_decode($attachLicense->license_id, true);
+                        if (is_array($licenseIds)) {
+                            $licenses = LicenseApproval::whereIn('id', $licenseIds)->pluck('name')->toArray();
+                            return implode(', ', $licenses);
+                        }
+                    }
+                    return '-';
+                })
+                ->addColumn('action', function ($row) {
+                    $editBtnId = 'editBtn_' . $row->id;
+                    $deleteBtnId = 'deleteBtn_' . $row->id;
+
+                    return '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editBtn" ' .
+                        'data-id="' . $row->services->id . '" data-service-id="' . $row->services->id. '">Edit/Attach Licenses</button>' .
+                        '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
+                        'data-id="' . $row->services->id . '" data-service-id="' . $row->services->id . '">Detach All Licenses</button>';
+                })
+                ->rawColumns(['action'])
+
+                ->make(true);
+        }
+    }
+
+
+
+    public function fetchLicense($service_id)
+    {
+        $service = Service::find($service_id);
+        $licenses = LicenseApproval::all();
+        return response()->json([
+            'service' => $service,
+            'licenses' => $licenses
+        ]);
+    }
+
+    public function attachLicense(Request $request)
+    {
+        $attchLicense = new AirlineLicense();
+        $attchLicense->license_id = json_encode($request->license_ids);
+        $attchLicense->airline_id = $request->airline_id;
+        $attchLicense->service_id = $request->service_id;
+        $attchLicense->save();
+        return response()->json([
+            'success' => true,
+            'message' => 'License updated successfully.'
+        ]);
+    }
+
+    public function detachLicense($id)
+    {
+
+        try {
+            $airlineLicense = AirlineLicense::where('service_id', $id)->first();
+            if ($airlineLicense) {
+                $airlineLicense->delete();
+            }
+
+            return response()->json(['success' => true]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+        }
+    }
+
+}

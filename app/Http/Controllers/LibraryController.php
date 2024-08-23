@@ -20,74 +20,78 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 class LibraryController extends Controller
 {
 
-  
+
     public function index(Request $request)
     {
-        
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-        
+
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
 
-        $folders = LibraryClosure::where('airline_id',null)->get();
-
-
+        $folders = LibraryClosure::where('airline_id', null)->get();
         $selectedFolderId = $request->get('folder_id');
-    
-        if ($request->ajax()) {
-            $libraries = Library::where('airline_id', null);
-            
-            if ($selectedFolderId !== null) {
-                $libraries->where('folder_id', $selectedFolderId);
-            }
-        
-            $data = $libraries->get();
-            
-            foreach ($data as $library) {
-                 
-                $library->read_and_sign = $library->read_and_sign ?? 'x';
-    
-               
-                $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
-                $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
-                $locationNames = $locationNames->map(function ($airport) {
-                    return $airport->icao_code . '-' . $airport->iata_code;
-                })->toArray();
 
-                $handlingAirports = Airport::where('handling_airport', 1)->pluck('name')->toArray();
-                
-                if (count($locations) == count($handlingAirports)) {
-                    $library->location = "All";
-                } else {
-                    $library->location = implode(', ', $locationNames);
-                }
-            }
+        $librariesQuery = Library::with(['readAndSign.user', 'libraryLocations'])
+            ->where('airline_id', null);
 
-            return DataTables::of($data)
-                    ->addIndexColumn()
-                    ->addColumn('location', function ($row) {
-                        return $row->location;
-                    })
-                    ->addColumn('actions', function ($row) {
-                        $editUrl = route('admin.editLibrary', $row->id);
-                        return '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">
-                                        Edit
-                                    </button>' .
-                            '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
-                    })
-                    ->rawColumns(['actions'])
-                    ->make(true);
+        if ($selectedFolderId !== null) {
+            $librariesQuery->where('folder_id', $selectedFolderId);
         }
-    
-        return view('pages.apps.library.Library', compact('folders', 'locations'));
+
+        $libraries = $librariesQuery->get();
+
+        foreach ($libraries as $library) {
+            // Process read_and_sign data
+            $readSignRecords = $library->readAndSign;
+
+            if ($readSignRecords->isEmpty()) {
+                $library->read_and_sign = 'x';
+            } else {
+                $library->read_and_sign = $readSignRecords->map(function ($record) {
+                    return optional($record->user)->name ?: 'Unknown User';
+                })->implode(', ');
+            }
+
+            // Process location data
+            $locationIds = $library->libraryLocations->pluck('location_id')->toArray();
+            $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
+            $locationNames = $locationNames->map(function ($airport) {
+                return $airport->icao_code . '-' . $airport->iata_code;
+            })->toArray();
+
+            // Display all location names instead of "All"
+            $library->location = implode(', ', $locationNames);
+        }
+
+        if ($request->ajax()) {
+            return DataTables::of($libraries)
+                ->addIndexColumn()
+                ->addColumn('location', function ($row) {
+                    return $row->location;
+                })
+                ->addColumn('read_and_sign', function ($row) {
+                    return $row->read_and_sign ?? 'x';
+                })
+                ->addColumn('actions', function ($row) {
+                    $editUrl = route('admin.editLibrary', $row->id);
+                    return '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>' .
+                        '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                })
+                ->rawColumns(['actions'])
+                ->make(true);
+        }
+
+        return view('pages.apps.library.Library', compact('folders', 'locations', 'libraries'));
     }
+
+
     public function delete_library($id)
     {
         try {
-            
-            $library = Library::findOrFail($id); 
+
+            $library = Library::findOrFail($id);
             Document::where('library_id', $id)->delete();
             $library->delete();
 
@@ -110,18 +114,40 @@ class LibraryController extends Controller
     }
 
 
+    // public function editLibrary($id)
+    // {
+    //     // $library = Library::with('libraryLocations')->findOrFail($id);
+    //     $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
+
+
+    //     $folders = LibraryClosure::whereNull('airline_id')
+    //         ->whereDoesntHave('parent.airline')
+    //         ->get();
+    //     // $users = User::select('id', 'name')->get();
+    //     $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
+    //     $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+    //         ->where('handling_airport', 1)
+    //         ->get();
+    //     // return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations', 'users'));
+    //     return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations', 'employees'));
+
+    // }
     public function editLibrary($id)
     {
-        $library = Library::with('libraryLocations')->findOrFail($id);
+        $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
 
-        $folders = LibraryClosure::whereNull('airline_id') 
-        ->whereDoesntHave('parent.airline') 
-        ->get();
-        $users = User::select('id','name')->get();
+        $folders = LibraryClosure::whereNull('airline_id')
+            ->whereDoesntHave('parent.airline')
+            ->get();
+
+        $departments = DB::table('departments')->select('id', 'name')->get();
+        $positions = DB::table('positions')->select('id', 'name')->get();
+        $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
-        return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations','users'));
+
+        return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations', 'employees', 'departments', 'positions'));
     }
 
     public function folder_save(Request $request)
@@ -135,7 +161,7 @@ class LibraryController extends Controller
         try {
             if ($request->id !== null) {
                 $folder = LibraryClosure::findOrFail($request->id);
-                $oldParentId = $folder->parent_id; 
+                $oldParentId = $folder->parent_id;
                 $folder->update($validatedData);
 
                 if ($oldParentId !== $validatedData['parent_id']) {
@@ -163,13 +189,15 @@ class LibraryController extends Controller
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
-        
-        $folders = LibraryClosure::whereNull('airline_id') 
-            ->whereDoesntHave('parent.airline') 
+
+        $folders = LibraryClosure::whereNull('airline_id')
+            ->whereDoesntHave('parent.airline')
             ->get();
-        
-        $users = User::select('id','name')->get();
-        return view('pages.apps.library.add-library', compact('folders', 'locations','users'));
+
+        // $users = User::select('id', 'name')->get();
+        // return view('pages.apps.library.add-library', compact('folders', 'locations', 'users'));
+        $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
+        return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees'));
     }
 
     public function upload_document(Request $request)
@@ -260,7 +288,7 @@ class LibraryController extends Controller
             $document = Document::findOrFail($library->document_id);
             $document->delete();
 
-            $library->update(['document_id' => null ,'uploaded_at' => null, 'uploaded_by_user' => null]);
+            $library->update(['document_id' => null, 'uploaded_at' => null, 'uploaded_by_user' => null]);
         }
 
 
@@ -277,30 +305,34 @@ class LibraryController extends Controller
     }
 
 
+
     public function library_save(Request $request)
     {
         // dd($request->all());
         $name = Auth::user()->name;
-    
+
         try {
             DB::beginTransaction();
-            
+
             $validatedData = $request->validate([
                 'location' => 'required|array',
-                'name' => 'required',
-                'abbr' => 'nullable',
-                'folder_id' => 'required_without:new_folder',
-                'new_folder' => 'required_without:folder_id',                
-                'type' => 'nullable',
-                'issue_date' => 'required',
-                'effective_date' => 'nullable',
-                'edition' => 'nullable',
-                'details' => 'nullable',
-                'selectedUser' => 'nullable',
-                'timeLimit' => 'nullable',
-                'id' => 'nullable',
+                'name' => 'required|string',
+                'abbr' => 'nullable|string',
+                'folder_id' => 'required_without:new_folder|nullable|integer',
+                'new_folder' => 'required_without:folder_id|nullable|string',
+                'type' => 'nullable|string',
+                'issue_date' => 'required|date',
+                'effective_date' => 'nullable|date',
+                'edition' => 'nullable|string',
+                'details' => 'nullable|string',
+                'timeLimit' => 'nullable|date_format:Y-m-d\TH:i',
+                'department_id' => 'nullable|integer',
+                'position_id' => 'nullable|array',
+                'employee_id' => 'nullable|array',
+                'id' => 'nullable|integer',
             ]);
-            
+
+            // Create or update the library record
             $libraryData = [
                 'name' => $validatedData['name'],
                 'abbr' => $validatedData['abbr'] ?? null,
@@ -310,59 +342,110 @@ class LibraryController extends Controller
                 'edition_no' => $validatedData['edition'] ?? null,
                 'details' => $validatedData['details'] ?? null,
             ];
-            
+
             if (!is_null($validatedData['new_folder'])) {
                 $folder = LibraryClosure::create([
                     'name' => $validatedData['new_folder'],
                     'parent_id' => $validatedData['folder_id'],
                 ]);
                 $folderId = $folder->id;
-                $libraryData['folder_id'] = $folderId; 
+                $libraryData['folder_id'] = $folderId;
             } else {
                 $folderId = $validatedData['folder_id'];
+                $libraryData['folder_id'] = $folderId;
             }
-            
+
             if ($request->filled('id')) {
                 $library = Library::findOrFail($request->input('id'));
                 $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
-              
-                $library->libraryLocations()->delete(); 
-                foreach ($validatedData['location'] as $locationId) {
-                    LibraryLocation::create([
-                        'library_id' => $library->id,
-                        'location_id' => $locationId,
-                    ]);
-                }
             } else {
                 $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
-                foreach ($validatedData['location'] as $locationId) {
-                    LibraryLocation::create([
+            }
+            // Save the locations
+            $library->libraryLocations()->delete();  // Remove existing locations
+            foreach ($validatedData['location'] as $locationId) {
+                LibraryLocation::create([
+                    'library_id' => $library->id,
+                    'location_id' => $locationId,
+                ]);
+            }
+
+            // Scenario 1: Only Department Selected
+            if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+                $library->readAndSign()->delete();
+                $employees = DB::table('hrm_employees')->where('department_id', $validatedData['department_id'])->get();
+
+                foreach ($employees as $employee) {
+                    ReadAndSign::create([
                         'library_id' => $library->id,
-                        'location_id' => $locationId,
+                        'user_id' => $employee->user_id,
+                        'time_limit' => $validatedData['timeLimit'],
+                        'assigned_by' => $request->input('assigned_by'),
+                        'department_id' => $validatedData['department_id'],
+                        'employee_id' => $employee->id,
+                        'position_id' => $employee->designation_id,
                     ]);
                 }
             }
-            
-            if (!is_null($validatedData['selectedUser'])) {
-                ReadAndSign::create([
-                    'library_id' => $library->id,
-                    'user_id' => $validatedData['selectedUser'],
-                    'time_limit' => $validatedData['timeLimit'],
-                ]);
-            }
-            
-            DB::commit();
-            
-            $message = 'Library ' . ($request->has('id') ? 'updated' : 'added') . ' successfully';
-                    $redirectUrl = url('/Library');
-        
-                    return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
-                } catch (\Exception $e) {
-                    DB::rollback();
-                    return response()->json(['error' => 'Failed to ' . ($request->has('id') ? 'update' : 'add') . ' Library and associated Folder. Error: ' . $e->getMessage()], 500);
+            // Scenario 2: Department and Positions Selected
+            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+                $library->readAndSign()->delete();
+                $employees = DB::table('hrm_employees')
+                    ->where('department_id', $validatedData['department_id'])
+                    ->whereIn('designation_id', $validatedData['position_id'])
+                    ->get();
+
+                foreach ($employees as $employee) {
+                    ReadAndSign::create([
+                        'library_id' => $library->id,
+                        'user_id' => $employee->user_id,
+                        'time_limit' => $validatedData['timeLimit'],
+                        'assigned_by' => $request->input('assigned_by'),
+                        'department_id' => $validatedData['department_id'],
+                        'employee_id' => $employee->id,
+                        'position_id' => $employee->designation_id,
+                    ]);
                 }
+            }
+            // Scenario 3: Department, Positions, and Employees Selected
+            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
+                $library->readAndSign()->delete();
+                foreach ($validatedData['employee_id'] as $employeeId) {
+                    $employee = DB::table('hrm_employees')->where('id', $employeeId)->first();
+                    if ($employee) {
+                        ReadAndSign::create([
+                            'library_id' => $library->id,
+                            'user_id' => $employee->user_id,
+                            'time_limit' => $validatedData['timeLimit'],
+                            'assigned_by' => $request->input('assigned_by'),
+                            'department_id' => $validatedData['department_id'],
+                            'employee_id' => $employee->id,
+                            'position_id' => $employee->designation_id,
+                        ]);
+                    }
+                }
+            } else {
+                dd('Conditions not met for ReadAndSign creation', $validatedData);
+            }
+
+            DB::commit();
+
+            $message = 'Library added successfully';
+            $redirectUrl = url('/Library');
+
+            return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
+        } catch (\Exception $e) {
+            DB::rollback();
+            dd('Failed to save Library and associated Read and Sign data. Error: ' . $e->getMessage());
+        }
     }
-        
+
+
+
+
+
+
+
 
 
     function edit_library(Request $request)
@@ -420,75 +503,178 @@ class LibraryController extends Controller
     }
 
     public function airlines_index(Request $request)
-{
-    addJavascriptFile('assets/js/custom/lodash.min.js');
-    addJavascriptFile('assets/js/custom/crud.js');
-    
-    if ($request->ajax()) {
-        $data = Airline::with('country')->orderByDesc('picture')->get(); 
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
 
-        foreach ($data as $airline) {
-            $documentCount = Document::where('airline_id', $airline->id)->count();
-            $lastUpdated = Library::where('airline_id', $airline->id)->max('updated_at');
-            $airline->document_count = $documentCount;
-            $airline->last_updated = $lastUpdated;
-        }
-        
-        return DataTables::of($data)
-            ->addIndexColumn()
-            ->addColumn('document_count', function ($airline) {
-                return $airline->document_count;
-            })
-            ->addColumn('picture', function ($row) {
-                $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                $route_url = route('admin.airline-list.index', ['id' => $row->id]);
-                return '<div class="btn-group btn-group-sm my-2" role="group">
+        if ($request->ajax()) {
+            $data = Airline::with('country')->orderByDesc('picture')->get();
+
+            foreach ($data as $airline) {
+                $documentCount = Document::where('airline_id', $airline->id)->count();
+                $lastUpdated = Library::where('airline_id', $airline->id)->max('updated_at');
+                $airline->document_count = $documentCount;
+                $airline->last_updated = $lastUpdated;
+            }
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('document_count', function ($airline) {
+                    return $airline->document_count;
+                })
+                ->addColumn('picture', function ($row) {
+                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
+                    return '<div class="btn-group btn-group-sm my-2" role="group">
                             <a href="' . $route_url . '#libraryTab" onclick="redirectToPage(event, \'' . $route_url . '\')"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
                         </div>';
-            })
-            
-            ->editColumn('name', function ($row) {
-                $route_url = route('admin.airline-list.index', ['id' => $row->id]);
-                return '<a class="text-nowrap" href="' . $route_url . '#libraryTab">' . ($row->name ?: '--') . '</a>';
-            })
-            
-            ->editColumn('icao', function ($row) {
-                return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-            })
-            ->editColumn('iata', function ($row) {
-                return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-            })
-            ->addColumn('last_updated', function ($airline) {
-                return $airline->last_updated ? $airline->last_updated : '--'; 
-            })
-            ->rawColumns(['picture', 'name', 'icao', 'iata'])
-            ->make(true);
+                })
+
+                ->editColumn('name', function ($row) {
+                    $route_url = route('admin.airline-list.index', ['id' => $row->id]);
+                    return '<a class="text-nowrap" href="' . $route_url . '#libraryTab">' . ($row->name ?: '--') . '</a>';
+                })
+
+                ->editColumn('icao', function ($row) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                })
+                ->editColumn('iata', function ($row) {
+                    return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                })
+                ->addColumn('last_updated', function ($airline) {
+                    return $airline->last_updated ? $airline->last_updated : '--';
+                })
+                ->rawColumns(['picture', 'name', 'icao', 'iata'])
+                ->make(true);
+        }
+
+        return view('pages.apps.library.Library');
     }
-    
-    return view('pages.apps.library.Library');
-}
 
-function ReadAndSign_index (Request $request)
-{
-    return view('pages.apps.library.innerScreen');
+    function ReadAndSign_index(Request $request)
+    {
+        return view('pages.apps.library.innerScreen');
 
-}
-
-function ReadAndSign_filter(Request $request)
-{
-    addJavascriptFile('assets/js/custom/lodash.min.js');
-    addJavascriptFile('assets/js/custom/crud.js');
-
-    if ($request->ajax()) {
-        $data = ReadAndSign::with('Users')->get(); 
- 
-        return DataTables::of($data)
-            ->addIndexColumn()
-          
-          
-            ->make(true);
     }
-}
+
+    // function ReadAndSign_filter(Request $request)
+    // {
+    //     if ($request->ajax()) {
+    //         $data = ReadAndSign::join('hrm_employees', 'read_and_sign.user_id', '=', 'hrm_employees.user_id')
+    //             ->join('departments', 'hrm_employees.department_id', '=', 'departments.id')
+    //             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+    //             ->join('users as assignee', 'read_and_sign.user_id', '=', 'assignee.id')  // For the assigned user
+    //             ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
+    //             ->select(
+    //                 'read_and_sign.*',
+    //                 'departments.name as department',
+    //                 'positions.name as position',
+    //                 'hrm_employees.name as staff',  
+    //                 'assigner.name as user_name'  
+    //             )
+    //             ->get();
+
+    //         return DataTables::of($data)
+    //             ->addIndexColumn()
+    //             ->addColumn('department', function ($row) {
+    //                 return $row->department;
+    //             })
+    //             ->addColumn('position', function ($row) {
+    //                 return $row->position;
+    //             })
+    //             ->addColumn('staff', function ($row) {
+    //                 return $row->staff;
+    //             })
+    //             ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
+    //                 return $row->user_name;
+    //             })
+    //             ->addColumn('created_at', function ($row) {
+    //                 return $row->created_at;  // Show the creation date/time
+    //             })
+    //             ->make(true);
+    //     }
+    // }
+    function ReadAndSign_filter(Request $request)
+    {
+        if ($request->ajax()) {
+            $data = ReadAndSign::join('hrm_employees', 'read_and_sign.user_id', '=', 'hrm_employees.user_id')
+                ->join('users', 'users.id', '=', 'hrm_employees.user_id')
+                ->join('airports', 'airports.id', '=', 'users.airport_id') // Join with airports table
+                ->join('departments', 'hrm_employees.department_id', '=', 'departments.id')
+                ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+                ->join('users as assignee', 'read_and_sign.user_id', '=', 'assignee.id')  // For the assigned user
+                ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
+                ->select(
+                    'read_and_sign.*',
+                    'airports.name as station', // Use the name column from airports table
+                    'departments.name as department',
+                    'positions.name as position',
+                    'hrm_employees.name as staff',  // Assigned employee's name
+                    'assigner.name as user_name',  // Get the name of the user who assigned the task
+                    'read_and_sign.created_at'
+                )
+                ->get();
+
+            return DataTables::of($data)
+                ->addIndexColumn()
+                ->addColumn('station', function ($row) {
+                    return $row->station;
+                })
+                ->addColumn('department', function ($row) {
+                    return $row->department;
+                })
+                ->addColumn('position', function ($row) {
+                    return $row->position;
+                })
+                ->addColumn('staff', function ($row) {
+                    return $row->staff;
+                })
+                ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
+                    return $row->user_name;
+                })
+                ->addColumn('created_at', function ($row) {
+                    return $row->created_at;  // Show the creation date/time
+                })
+                ->make(true);
+        }
+    }
+
+
+
+    public function getDepartments()
+    {
+        $departments = DB::table('departments')
+            ->select('id', 'name')
+            ->get();
+
+        return response()->json($departments);
+    }
+
+
+    public function getPositionsByDepartment(Request $request)
+    {
+        $departmentId = $request->input('department_id');
+        $positions = DB::table('positions')
+            ->where('department_id', $departmentId)
+            ->select('id', 'name')
+            ->get();
+
+        return response()->json($positions);
+    }
+
+    public function getEmployeesByPositions(Request $request)
+    {
+        $positionIds = $request->input('position_ids');
+        $employees = DB::table('hrm_employees')
+            ->whereIn('designation_id', $positionIds)
+            ->select('id as id', 'name')
+            ->get();
+
+        return response()->json($employees);
+    }
+
+
+
 
 
 }

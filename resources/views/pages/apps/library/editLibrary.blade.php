@@ -12,7 +12,8 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class="w-175px me-2">Location</label>
                 <div class="dropdown">
-                    <input type="text" class="form-control dropdown-toggle" id="location" data-bs-toggle="dropdown"aria-expanded="false"  value="" >
+                    <input type="text" class="form-control dropdown-toggle" id="location" data-bs-toggle="dropdown"
+                        aria-expanded="false" value="" autocomplete="off">
                     <ul class="dropdown-menu" aria-labelledby="location">
                         <li>
                             <input type="checkbox" id="selectAll" class="dropdown-item">
@@ -21,11 +22,13 @@
                         @foreach ($locations as $location)
                         <li>
                             <input type="checkbox" id="location{{ $location->id }}" class="dropdown-item"
-                                value="{{ $location->id }}" 
-                                @if($library->libraryLocations->pluck('location_id')->contains($location->id)) checked @endif>
-                            <label for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
+                                value="{{ $location->id }}"
+                                @if($library->libraryLocations->pluck('location_id')->contains($location->id)) checked
+                            @endif>
+                            <label
+                                for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
                         </li>
-                    @endforeach
+                        @endforeach
                     </ul>
                 </div>
             </div>
@@ -34,7 +37,7 @@
                 <label class="w-175px">Name</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->name??''}}" id="name">
+                        value="{{$library->name ?? ''}}" id="name">
                 </div>
             </div><br>
 
@@ -42,7 +45,7 @@
                 <label class=" w-175px">Abbr</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->abbr??''}}" id="abbr">
+                        value="{{$library->abbr ?? ''}}" id="abbr">
                 </div>
 
             </div><br>
@@ -50,19 +53,19 @@
                 <label class=" w-425px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
-                    <option value="" selected>Select Folder</option>
-                            @foreach($folders as $folder)
-                                <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                @foreach($folder->children as $child)
-                                    <option value="{{ $child->id }}">-- {{ $child->name }}</option>
-                                @endforeach
-                            @endforeach
+                        <option value="" selected>Select Folder</option>
+                        @foreach($folders as $folder)
+                        <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                        @foreach($folder->children as $child)
+                        <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                        @endforeach
+                        @endforeach
                     </select>
                 </div>
                 <label class=" w-350px">New Folder</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="new_folder">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="new_folder">
                 </div>
             </div>
             <br>
@@ -70,7 +73,7 @@
                 <label class=" w-175px">Type</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->type??''}}" id="type">
+                        value="{{$library->type ?? ''}}" id="type">
                 </div>
 
             </div><br>
@@ -79,7 +82,7 @@
                 <label class=" w-175px">Issue Date</label>
                 <div class="input-group">
                     <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->issue_date??''}}" id="issue_date">
+                        value="{{$library->issue_date ?? ''}}" id="issue_date">
                 </div>
 
             </div>
@@ -88,7 +91,7 @@
                 <label class=" w-175px">Effective Date</label>
                 <div class="input-group">
                     <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->effective_date??''}}" id="effective_date">
+                        value="{{$library->effective_date ?? ''}}" id="effective_date">
                 </div>
 
             </div><br>
@@ -104,7 +107,7 @@
                 <label class=" w-175px">Edition No</label>
                 <div class="input-group ">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="{{$library->edition_no??''}}" id="edition">
+                        value="{{$library->edition_no ?? ''}}" id="edition">
                 </div>
 
             </div><br>
@@ -113,159 +116,328 @@
                 <label class=" w-175px">Details / Notes</label>
                 <div class="input-group">
                     <textarea required="" name="text" autocomplete="off" class="input rounded w-200px"
-                        id="details">{{$library->details??''}}</textarea>
+                        id="details">{{$library->details ?? ''}}</textarea>
                 </div>
 
 
             </div>
+            <input type="hidden" id="assigned_by"
+                value="{{ $library->readAndSign->first()->assigned_by ?? Auth::user()->id }}">
+
             <div class="col-sm-8 d-flex mt-4 ps-0">
                 <button class="submitButton w-80px" onclick="library_save()">Update</button>
             </div>
 
         </div>
     </div>
+    <!-- Modal content -->
     <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="assignForm">
-                    <div class="form-group">
-                        <label for="userSelect">Select User:</label>
-                        <select class="form-control target-dropdown" id="userSelect">
-                        <option value="" selected>Select User</option>
-                         @foreach ($users ?? [] as $user)
-                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="timeLimit">Time Limit:</label>
-                        <input type="datetime-local" class="form-control target-time-limit" id="timeLimit">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Assign</button>
-                </form>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignForm">
+                        <div class="form-group">
+                            <div class="form-group">
+                                <label for="departmentSelect">Department</label>
+                                <select class="form-control" id="departmentSelect">
+                                    <option value="">Select Department</option>
+                                    @foreach($departments as $department)
+                                    <option value="{{ $department->id }}"
+                                        {{ isset($library->readAndSign->first()->department_id) && $library->readAndSign->first()->department_id == $department->id ? 'selected' : '' }}>
+                                        {{ $department->name }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="positionSelect">Position</label>
+                                <select class="form-control" id="positionSelect" multiple="multiple">
+                                    <option value="">Select Position</option>
+                                    @foreach($positions as $position)
+                                    <option value="{{ $position->id }}"
+                                        {{ isset($library->readAndSign->first()->position_id) && in_array($position->id, $library->readAndSign->pluck('position_id')->toArray()) ? 'selected' : '' }}>
+                                        {{ $position->name }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="employeeSelect">Employee</label>
+                                <select class="form-control" id="employeeSelect" multiple="multiple">
+                                    <option value="">Select Employee</option>
+                                    @foreach($employees as $employee)
+                                    <option value="{{ $employee->id }}"
+                                        {{ isset($library->readAndSign->first()->employee_id) && in_array($employee->id, $library->readAndSign->pluck('employee_id')->toArray()) ? 'selected' : '' }}>
+                                        {{ $employee->name }}
+                                    </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeLimit">Time Limit:</label>
+                            <input type="datetime-local" class="form-control target-time-limit" id="timeLimit"
+                                value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Assign</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
 
 
     @push('scripts')
+    <!-- Add these in your layout file if not already included -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
     <script>
-       $(document).ready(function() {
-                var selectAllCheckbox = document.getElementById('selectAll');
-                var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
+    $(document).ready(function() {
+        $('#userSelect').select2({
+            dropdownParent: $('#readAndsignModal'), // Ensures the dropdown is within the modal
+            width: '100%' // Adjusts the width to fit the container
+        });
+        var selectAllCheckbox = document.getElementById('selectAll');
+        var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
+        var locationInput = document.getElementById('location');
+        var folderSelect = document.getElementById('folder_id');
 
-                selectAllCheckbox.addEventListener('change', function() {
-                    locationCheckboxes.forEach(function(checkbox) {
-                        checkbox.checked = selectAllCheckbox.checked;
-                    });
-                });
-
-                locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.addEventListener('change', function() {
-                        if (!this.checked) {
-                            selectAllCheckbox.checked = false;
-                        } else {
-                            var allChecked = true;
-                            locationCheckboxes.forEach(function(locationCheckbox) {
-                                if (!locationCheckbox.checked) {
-                                    allChecked = false;
-                                }
-                            });
-                            selectAllCheckbox.checked = allChecked;
-                        }
-                    });
-                });
-            });
- $('#toggleInputButton').change(function() {
-                if ($(this).is(":checked")) {
-                    $('#readAndsignModal').modal('show');
-                } else {
-                    $('#readAndsignModal').modal('hide');
+        // Function to update the input field with selected locations
+        function updateLocationInput() {
+            var selectedLocations = [];
+            locationCheckboxes.forEach(function(checkbox) {
+                if (checkbox.checked) {
+                    var label = checkbox.nextElementSibling.textContent;
+                    selectedLocations.push(label);
                 }
             });
+            locationInput.value = selectedLocations.join(', ');
+        }
 
-        $('#assignForm').submit(function(e) {
-            e.preventDefault();
-            $('#readAndsignModal').modal('hide'); 
-            $('#addnewlibrarymodal').modal('show'); 
+        // Function to set the selected folder in the dropdown
+        function updateFolderSelect() {
+            // Set the folder dropdown to the selected folder
+            var selectedFolderId = "{{ $library->folder_id ?? '' }}";
+            if (selectedFolderId) {
+                folderSelect.value = selectedFolderId;
+            }
+        }
+
+        // Initialize the input field with selected locations
+        updateLocationInput();
+
+        // Initialize the folder select with the selected folder
+        updateFolderSelect();
+
+        selectAllCheckbox.addEventListener('change', function() {
+            locationCheckboxes.forEach(function(checkbox) {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+            updateLocationInput(); // Update the input field when "Select All" is toggled
         });
-function library_save() {
-                const selectedUser = $('#userSelect').val();
-                const timeLimit = $('#timeLimit').val();
 
-                var selectedLocations = [];
-                $('input[type=checkbox].dropdown-item:checked').each(function() {
-                    var value = $(this).val();
-                    if (value !== 'on') {
-                        selectedLocations.push(value);
+        locationCheckboxes.forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                if (!this.checked) {
+                    selectAllCheckbox.checked = false;
+                } else {
+                    var allChecked = true;
+                    locationCheckboxes.forEach(function(locationCheckbox) {
+                        if (!locationCheckbox.checked) {
+                            allChecked = false;
+                        }
+                    });
+                    selectAllCheckbox.checked = allChecked;
+                }
+                updateLocationInput(); // Update the input field when any checkbox is toggled
+            });
+        });
+    });
+    $('#toggleInputButton').change(function() {
+        if ($(this).is(":checked")) {
+            $('#readAndsignModal').modal('show');
+        } else {
+            $('#readAndsignModal').modal('hide');
+        }
+    });
+
+    $('#assignForm').submit(function(e) {
+        e.preventDefault();
+        $('#readAndsignModal').modal('hide');
+        $('#addnewlibrarymodal').modal('show');
+    });
+
+    function library_save() {
+        const selectedUser = $('#userSelect').val();
+        const timeLimit = $('#timeLimit').val();
+        const assignedBy = $('#assigned_by').val();
+
+        var selectedLocations = [];
+        $('input[type=checkbox].dropdown-item:checked').each(function() {
+            var value = $(this).val();
+            if (value !== 'on') {
+                selectedLocations.push(value);
+            }
+        });
+
+        // Outside modal fields
+        var id = "{{ $library->id }}";
+        var name = $('#name').val();
+        var abb = $('#abbr').val();
+        var folder_id = $('#folder_id').val();
+        var new_folder = $('#new_folder').val();
+        var type = $('#type').val();
+        var issue_date = $('#issue_date').val();
+        var effective_date = $('#effective_date').val();
+        var edition = $('#edition').val();
+        var details = $('#details').val();
+
+        // Inside modal fields
+        var department_id = $('#departmentSelect').val();
+        var position_id = $('#positionSelect').val(); // This returns an array
+        var employee_id = $('#employeeSelect').val(); // This returns an array
+
+        console.log('The selected locations are', selectedLocations);
+
+        var data = {
+            id: id,
+            location: selectedLocations,
+            name: name,
+            abbr: abb,
+            folder_id: folder_id,
+            new_folder: new_folder,
+            type: type,
+            issue_date: issue_date,
+            effective_date: effective_date,
+            edition: edition,
+            details: details,
+            selectedUser: selectedUser,
+            timeLimit: timeLimit,
+            assigned_by: assignedBy,
+            department_id: department_id,
+            position_id: position_id,
+            employee_id: employee_id
+        };
+
+        $.ajax({
+            type: 'POST',
+            url: '{{ route('
+            admin.library_save ') }}', // Ensure this route exists
+            data: data,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log(response);
+                $('#readAndsignModal').modal('hide');
+                Swal.fire({
+                    icon: 'success',
+                    title: response.message,
+                    confirmButtonText: 'OK',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = response.redirect;
                     }
                 });
-                var id = {{$library->id}}
-                var name = $('#name').val();
-                var abb = $('#abbr').val();
-                var folder_id = $('#folder_id').val();
-                var new_folder = $('#new_folder').val();
-                var type = $('#type').val();
-                var issue_date = $('#issue_date').val();
-                var effective_date = $('#effective_date').val();
-                var edition = $('#edition').val();
-                var details = $('#details').val();
+            },
+            error: function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error occurred.',
+                    confirmButtonText: 'OK',
+                });
+            },
+        });
+    }
+    </script>
+    <script>
+    $(document).ready(function() {
+        // Initialize Select2 for multiple selections
+        $('#positionSelect').select2({
+            width: '100%',
+            multiple: true,
+            placeholder: 'Select Positions'
+        });
+        $('#employeeSelect').select2({
+            width: '100%',
+            multiple: true,
+            placeholder: 'Select Employees'
+        });
 
-                console.log('the selected locations are', selectedLocations);
-
-                var data = {
-                    id: id,
-                    location: selectedLocations,
-                    name: name,
-                    abbr: abb,
-                    folder_id: folder_id,
-                    new_folder: new_folder,
-                    type: type,
-                    issue_date: issue_date,
-                    effective_date: effective_date,
-                    edition: edition,
-                    details: details,
-                    selectedUser: selectedUser,
-                    timeLimit: timeLimit
-                };
-
+        // When a department is selected, load the related positions
+        $('#departmentSelect').change(function() {
+            let departmentId = $(this).val();
+            if (departmentId) {
                 $.ajax({
-                    type: 'POST',
-                    url: '{{ route('admin.library_save') }}',
-                    data: data,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    url: '/positions-by-department', // Direct URL instead of route name
+                    method: 'GET',
+                    data: {
+                        department_id: departmentId
                     },
-                    success: function(response) {
-                        console.log(response);
-                        $('#readAndsignModal').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: response.message,
-                            confirmButtonText: 'OK',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.href = response.redirect;
-                            }
+                    success: function(positions) {
+                        let positionDropdown = $('#positionSelect');
+                        positionDropdown.empty();
+                        $.each(positions, function(key, position) {
+                            positionDropdown.append('<option value="' + position
+                                .id + '">' + position.name + '</option>');
                         });
-                    },
-                    error: function() {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error occurred.',
-                            confirmButtonText: 'OK',
-                        });
-                    },           
+                    }
                 });
             }
+        });
+
+        // When positions are selected, load the related employees
+        $('#positionSelect').change(function() {
+            let positionIds = $(this).val();
+            if (positionIds.length > 0) {
+                $.ajax({
+                    url: '/employees-by-positions', // Direct URL instead of route name
+                    method: 'GET',
+                    data: {
+                        position_ids: positionIds
+                    },
+                    success: function(employees) {
+                        let employeeDropdown = $('#employeeSelect');
+                        employeeDropdown.empty();
+                        $.each(employees, function(key, employee) {
+                            employeeDropdown.append('<option value="' + employee
+                                .id + '">' + employee.name + '</option>');
+                        });
+                    }
+                });
+            }
+        });
+
+        // Toggle the modal based on the checkbox state
+        $('#toggleInputButton').change(function() {
+            if ($(this).is(":checked")) {
+                $('#readAndsignModal').modal('show');
+            } else {
+                $('#readAndsignModal').modal('hide');
+            }
+        });
+
+        // Handle form submission for assigning documents
+        $('#assignForm').submit(function(e) {
+            e.preventDefault();
+            $('#readAndsignModal').modal('hide');
+            $('#addnewlibrarymodal').modal('show');
+        });
+    });
     </script>
+
     @endpush
 </x-default-layout>

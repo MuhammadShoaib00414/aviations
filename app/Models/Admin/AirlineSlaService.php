@@ -42,6 +42,8 @@ class AirlineSlaService extends Model
         'arr_release_time',
         'arr_report_time_check',
         'arr_release_time_check',
+        'type',
+        'status',
     ];
 
     public function airlineSlaServiceConfigs()
