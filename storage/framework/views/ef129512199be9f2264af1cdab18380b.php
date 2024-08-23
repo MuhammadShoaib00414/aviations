@@ -113,7 +113,7 @@
             aria-describedby="flightMessages_info">
             <thead class="text-center">
                 <tr>
-                    <th class="text-center align-middle px-3 text-nowrap">No
+                    <th class="text-center align-middle px-3 text-nowrap w-1">No
                     </th>
                     <th class="text-center align-middle px-3 text-nowrap">Airline
                     </th>

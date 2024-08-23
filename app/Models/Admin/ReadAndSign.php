@@ -18,6 +18,10 @@ class ReadAndSign extends Model
         'time_limit',
         'viewed_at',
         'signed_at',
+        'assigned_by',
+        'department_id',
+        'employee_id',
+        'position_id'
     ];
     protected $casts = [
         'created_at' => 'datetime:Y-m-d H:i:s',
@@ -35,6 +39,18 @@ class ReadAndSign extends Model
     {
         return $this->belongsto(ReadAndSign::class);
     }
-   
+    // public function library()
+    // {
+    //     return $this->belongsTo(Library::class, 'library_id');
+    // }
+        public function library()
+    {
+        return $this->belongsTo(Library::class, 'library_id');
+    }
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id'); // Assuming you have a User model
+}
+    
 }
 

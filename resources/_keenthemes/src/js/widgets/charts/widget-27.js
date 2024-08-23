@@ -228,7 +228,7 @@ var KTChartsWidget27_1 = function () {
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#50CD89', '#50CD89', '#50CD89', '#50CD89'],
+            colors: ['rgba(80, 205, 137,0.5)', 'rgba(80, 205, 137,0.5)', 'rgba(80, 205, 137,0.5)', 'rgba(80, 205, 137,0.5)', 'rgba(80, 205, 137,0.5)'],
             xaxis: {
                 categories: ["FRA", "HAM", 'DUS', 'MUC', 'STR'],
                 labels: {
@@ -391,7 +391,7 @@ var KTChartsWidget27_2 = function () {
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#50CD89', '#50CD89', '#50CD89', '#50CD89'],
+            colors: ['rgba(241, 65, 108,0.25)', 'rgba(241, 65, 108,0.25)', 'rgba(241, 65, 108,0.25)', 'rgba(241, 65, 108,0.25)', 'rgba(241, 65, 108,0.25)'],
             xaxis: {
                 categories: ["FRA", "HAM", 'DUS', 'MUC', 'STR'],
                 labels: {
@@ -553,7 +553,7 @@ var KTChartsWidget27_3 = function () {
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#50CD89', '#50CD89', '#50CD89', '#50CD89'],
+            colors: ['rgba(241, 65, 108,0.5)', 'rgba(241, 65, 108,0.5)', 'rgba(241, 65, 108,0.5)', 'rgba(241, 65, 108,0.5)', 'rgba(241, 65, 108,0.5)'],
             xaxis: {
                 categories: ["FRA", "HAM", 'DUS', 'MUC', 'STR'],
                 labels: {
@@ -715,7 +715,7 @@ var KTChartsWidget27_4 = function () {
             legend: {
                 show: false
             },
-            colors: ['#50CD89', '#50CD89', '#50CD89', '#50CD89', '#50CD89'],
+            colors: ['rgb(241, 65, 108)', 'rgb(241, 65, 108)', 'rgb(241, 65, 108)', 'rgb(241, 65, 108)', 'rgb(241, 65, 108)'],
             xaxis: {
                 categories: ["FRA", "HAM", 'DUS', 'MUC', 'STR'],
                 labels: {

@@ -3,7 +3,7 @@
         <div class="width100 h-lg-30px">
             <div class="col-sm-1 w-125px ps-1 d-flex">
                 <input
-                    class="form-check-input border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px "
+                    class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px "
                     type="checkbox" id="selectAllCheckbox" aria-label="Select All">
                 <label style="margin-top: 1rem !important;font-size: 20px;margin: 0px;">Select All</label>
             </div>

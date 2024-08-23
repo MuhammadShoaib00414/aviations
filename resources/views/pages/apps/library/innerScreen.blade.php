@@ -12,7 +12,8 @@
             <div class="col-12">
                 <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab" tabindex="-1">WING 04_2024 views </a>
+                        <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab"
+                            tabindex="-1">WING 04_2024 views </a>
                     </li>
                 </ul>
                 <h5>
@@ -32,15 +33,14 @@
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
                             class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                            id="airline_info" role="tab" aria-selected="false" href="#tabsubfleet"
-                            data-bs-toggle="tab" tabindex="-1">
+                            id="airline_info" role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab"
+                            tabindex="-1">
                             Staff
                         </a>
                     </li>
                 </ul>
                 <div class="tab-content">
-                    <div class="tab-pane fade active show" id="filter" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
+                    <div class="tab-pane fade active show" id="filter" role="tabpanel" aria-labelledby="flightsTab-tab">
                         <div class="add-search row align-items-center mt-md-1">
                             <div class="row mb-2 mt-4">
                                 <div class="col ms-0 searchCol">
@@ -49,9 +49,8 @@
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
-                                        <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                            placeholder="Search">
+                                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
@@ -105,8 +104,7 @@
                                                     <section class="mb-10">
                                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select
-                                                                class="form-select form-select-sm form-select-solid"
+                                                            <select class="form-select form-select-sm form-select-solid"
                                                                 name="filter_status" id="filter_status">
                                                                 <option selected="" value="Y">Online</option>
                                                                 <option value="N">Offline</option>&gt;
@@ -151,8 +149,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="staff" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
+                    <div class="tab-pane fade" id="staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                         <div class="add-search row align-items-center mt-md-1">
                             <div class="row mb-2 mt-4">
                                 <div class="col ms-0 searchCol">
@@ -161,9 +158,8 @@
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
-                                        <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                            placeholder="Search">
+                                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
@@ -217,8 +213,7 @@
                                                     <section class="mb-10">
                                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select
-                                                                class="form-select form-select-sm form-select-solid"
+                                                            <select class="form-select form-select-sm form-select-solid"
                                                                 name="filter_status" id="filter_status">
                                                                 <option selected="" value="Y">Online</option>
                                                                 <option value="N">Offline</option>&gt;
@@ -264,57 +259,56 @@
 
     </main>
 
-@push('scripts')
-<script>
-const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
-    processing: true,
-    serverSide: true,
-    searching: true,
-    ajax: {
-        url: "{{ route('admin.ReadAndSign_filter.index') }}",
-        type: "GET",
-    },
-    columns: [
-        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-        { data: 'station', name: 'station', class: 'text-nowrap' },
-        { data: 'users.department', name: 'users.department', class: 'text-nowrap' },
-        { data: 'users.position', name: 'users.position', class: 'text-nowrap' },
-        { data: 'users.staff', name: 'users.staff', class: 'text-nowrap' },
-        { data: 'users.name', name: 'users.name', class: 'text-nowrap' },
-        { data: 'created_at', name: 'created', class: 'text-nowrap' },
-    ],
-    columnDefs: [
-        { targets: [0], width: "5%" },
+    @push('scripts')
+        <script>
+            const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ajax: {
+                    url: "{{ route('admin.ReadAndSign_filter.index') }}",
+                    type: "GET",
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'station', name: 'station', class: 'text-nowrap' }, // Station column
+                    { data: 'department', name: 'department', class: 'text-nowrap' },
+                    { data: 'position', name: 'position', class: 'text-nowrap' },
+                    { data: 'staff', name: 'staff', class: 'text-nowrap' },
+                    { data: 'user_name', name: 'user_name', class: 'text-nowrap' },
+                    { data: 'created_at', name: 'created_at', class: 'text-nowrap' },
+                ],
 
-    ],
-    order: [[1, 'asc']],
-    rawColumns: [0],
-});
-const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
-    processing: true,
-    serverSide: true,
-    searching: true,
-    ajax: {
-        url: "{{ route('admin.ReadAndSign_filter.index') }}",
-        type: "GET",
-    },
-    columns: [
-        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-        { data: 'users.name', name: 'users.name', class: 'text-nowrap' },
-        { data: 'station', name: 'station', class: 'text-nowrap' },
+                columnDefs: [
+                    { targets: [0], width: "5%" },
+                ],
+                order: [[1, 'asc']],
+                rawColumns: [0],
+            });
+            const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
+                processing: true,
+                serverSide: true,
+                searching: true,
+                ajax: {
+                    url: "{{ route('admin.ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
+                    type: "GET",
+                },
+                columns: [
+                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                    { data: 'staff', name: 'staff', class: 'text-nowrap' }, // Use 'staff' instead of 'users.name'
+                    { data: 'station', name: 'station', class: 'text-nowrap' },
+                    { data: 'viewed_at', name: 'viewed_at', class: 'text-nowrap' },
+                    { data: 'signed_at', name: 'signed_at', class: 'text-nowrap' },
+                ],
+                columnDefs: [
+                    { targets: [0], width: "5%" },
+                    { targets: [1], width: "5%" },
+                ],
+                order: [[1, 'asc']],
+                rawColumns: [0],
+            });
 
-        { data: 'viewed_at', name: 'viewed_at', class: 'text-nowrap' },
-        { data: 'signed_at', name: 'signed_at', class: 'text-nowrap' },
-    ],
-    columnDefs: [
-        { targets: [0], width: "5%" },
-        { targets: [1], width: "5%" },
-
-    ],
-    order: [[1, 'asc']],
-    rawColumns: [0],
-});
-</script>
-@endpush
+        </script>
+    @endpush
 
 </x-default-layout>

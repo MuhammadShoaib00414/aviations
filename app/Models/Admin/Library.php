@@ -37,6 +37,16 @@ class Library extends Model
     {
         return $this->belongsTo(Library::class, 'folder_id');
     }
+    public function libraryLocations()
+    {
+        return $this->hasMany(LibraryLocation::class, 'library_id');
+    }
+    public function readAndSign()
+    {
+        return $this->hasMany(ReadAndSign::class, 'library_id');
+    }
+    
+    
 
    
 }

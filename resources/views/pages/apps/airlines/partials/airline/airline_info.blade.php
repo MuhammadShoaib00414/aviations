@@ -1,7 +1,7 @@
 <table class="table  dataTable no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
     <thead>
         <tr>
-            <th rowspan="2" class="text-center align-middle px-0">No.</th>
+            <th rowspan="2" class="text-center align-middle px-0 w-1">No.</th>
             <th rowspan="2" class="text-center align-middle px-0">Logo</th>
             <th rowspan="2" class="text-center align-middle px-0">Name</th>
             <th rowspan="2" class="text-center align-middle px-0">IATA</th>
