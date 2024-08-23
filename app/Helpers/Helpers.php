@@ -2836,13 +2836,14 @@ if (!function_exists('decimalToTime')) {
             }
             if($flight_exist and $flight_exist->std) {
                 $flight_std = Carbon::parse($flight_exist->std);
-                if ($final_destination_airport_id) {
-                    $final_destination_airport_timezone = Airport::select('id','timezone')->where('id', $final_destination_airport_id)->first();
-                    $final_destination_airport_timezone = $final_destination_airport_timezone->timezone ?? 0;
-                    if($final_destination_airport_timezone > 0) {
-                        $flight_std = $flight_std->addHours($final_destination_airport_timezone);
-                    }else if($final_destination_airport_timezone < 0) {
-                        $flight_std = $flight_std->subHours($final_destination_airport_timezone);
+                $destination_airport_timezone = Airport::select('id','timezone')->where('id', $flight_exist->departure_airport_id)->first();
+
+                if ($destination_airport_timezone) {
+                    $destination_airport_timezone = $destination_airport_timezone->timezone ?? 0;
+                    if($destination_airport_timezone > 0) {
+                        $flight_std = $flight_std->addHours($destination_airport_timezone);
+                    }else if($destination_airport_timezone < 0) {
+                        $flight_std = $flight_std->subHours($destination_airport_timezone);
                     }
                 }
 
