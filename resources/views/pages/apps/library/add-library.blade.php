@@ -2,15 +2,16 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-        Add Library
+    Add Library
     @endsection
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-8 d-flex mt-4">
                 <label class="w-175px">Location</label>
                 <div class="dropdown w-100">
-                    <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px" id="location" data-bs-toggle="dropdown"
-                        aria-expanded="false" placeholder="Select Location">
+                    <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px" id="location"
+                        data-bs-toggle="dropdown" aria-expanded="false" placeholder="Select Location"
+                        autocomplete="off">
                     <ul class="dropdown-menu" aria-labelledby="location">
                         <li>
                             <input type="checkbox" id="selectAll" class="dropdown-item">
@@ -26,21 +27,22 @@
                         @endforeach
                     </ul>
                 </div>
+
             </div>
 
             <div class="col-sm-8 d-flex mt-4" id="nameDiv">
                 <label class="w-175px">Name</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="name">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="name">
                 </div>
             </div>
 
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Abbr</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="abbr">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="abbr">
                 </div>
 
             </div>
@@ -48,27 +50,27 @@
                 <label class=" w-450px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
-                    <option value="" selected>Select Folder</option>
-                            @foreach($folders as $folder)
-                                <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                @foreach($folder->children as $child)
-                                    <option value="{{ $child->id }}">-- {{ $child->name }}</option>
-                                @endforeach
+                        <option value="" selected>Select Folder</option>
+                        @foreach($folders as $folder)
+                            <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                            @foreach($folder->children as $child)
+                                <option value="{{ $child->id }}">-- {{ $child->name }}</option>
                             @endforeach
+                        @endforeach
                     </select>
                 </div>
                 <label class=" w-350px">New Folder</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="new_folder">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="new_folder">
                 </div>
             </div>
 
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Type</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="type">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="type">
                 </div>
 
             </div>
@@ -76,8 +78,8 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Issue Date</label>
                 <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="issue_date">
+                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="issue_date">
                 </div>
 
             </div>
@@ -85,8 +87,8 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Effective Date</label>
                 <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
-                        value="" id="effective_date">
+                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="effective_date">
                 </div>
 
             </div>
@@ -101,8 +103,8 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Edition No</label>
                 <div class="input-group ">
-                    <input required="" type="text" name="text" autocomplete="off"
-                        class="input rounded w-200px" value="" id="edition">
+                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
+                        id="edition">
                 </div>
 
             </div>
@@ -110,10 +112,12 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Details / Notes</label>
                 <div class="input-group">
-                    <textarea required="" name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
+                    <textarea required="" name="text" autocomplete="off" class="input rounded w-200px"
+                        id="details"></textarea>
                 </div>
 
             </div>
+            <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
             <div class="col-sm-8 d-flex mt-4 ps-0">
                 <button class="submitButton w-50px" onclick="library_save()">Add</button>
             </div>
@@ -121,63 +125,110 @@
         </div>
     </div>
     <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form id="assignForm">
-                    <div class="form-group">
-                        <label for="userSelect">Select User:</label>
-                        <select class="form-control target-dropdown" id="userSelect">
-                            @foreach ($users ?? [] as $user)
-                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="timeLimit">Time Limit:</label>
-                        <input type="datetime-local" class="form-control target-time-limit" id="timeLimit">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Assign</button>
-                </form>
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="assignForm">
+                        <div class="form-group">
+                            <div class="form-group">
+                                <label for="departmentSelect">Department</label>
+                                <select class="form-control" id="departmentSelect">
+                                    <option value="">Select Department</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="positionSelect">Position</label>
+                                <select class="form-control" id="positionSelect" multiple="multiple">
+                                    <option value="">Select Position</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="employeeSelect">Employee</label>
+                                <select class="form-control" id="employeeSelect" multiple="multiple">
+                                    <option value="">Select Employee</option>
+                                    <!-- Employees will be dynamically populated -->
+                                </select>
+                            </div>
+
+
+                        </div>
+                        <div class="form-group">
+                            <label for="timeLimit">Time Limit:</label>
+                            <input type="datetime-local" class="form-control target-time-limit" id="timeLimit">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Assign</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
-</div>
-    @push('scripts')
-        <script>
-            $(document).ready(function() {
-                var selectAllCheckbox = document.getElementById('selectAll');
-                var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
 
-                selectAllCheckbox.addEventListener('change', function() {
-                    locationCheckboxes.forEach(function(checkbox) {
+    @push('scripts')
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+        <script>
+            $(document).ready(function () {
+                $('#userSelect').select2({
+                    dropdownParent: $('#readAndsignModal'),
+                    width: '100%'
+                });
+                var selectAllCheckbox = document.getElementById('selectAll');
+                var locationCheckboxes = document.querySelectorAll('.dropdown-menu input[type=checkbox]:not(#selectAll)');
+
+
+                selectAllCheckbox.addEventListener('change', function () {
+                    locationCheckboxes.forEach(function (checkbox) {
                         checkbox.checked = selectAllCheckbox.checked;
                     });
+                    updateLocationInput();
                 });
 
-                locationCheckboxes.forEach(function(checkbox) {
-                    checkbox.addEventListener('change', function() {
+
+                locationCheckboxes.forEach(function (checkbox) {
+                    checkbox.addEventListener('change', function () {
                         if (!this.checked) {
                             selectAllCheckbox.checked = false;
                         } else {
                             var allChecked = true;
-                            locationCheckboxes.forEach(function(locationCheckbox) {
+                            locationCheckboxes.forEach(function (locationCheckbox) {
                                 if (!locationCheckbox.checked) {
                                     allChecked = false;
                                 }
                             });
                             selectAllCheckbox.checked = allChecked;
                         }
+                        updateLocationInput();
                     });
                 });
+
+
+                function updateLocationInput() {
+                    var selectedLocations = [];
+                    locationCheckboxes.forEach(function (checkbox) {
+                        if (checkbox.checked) {
+                            selectedLocations.push($(checkbox).next('label').text().trim());
+                        }
+                    });
+
+                    if (selectAllCheckbox.checked) {
+                        $('#location').val('All Locations');
+                    } else {
+                        $('#location').val(selectedLocations.join(', '));
+                    }
+                }
             });
-            $('#toggleInputButton').change(function() {
+            $('#toggleInputButton').change(function () {
                 if ($(this).is(":checked")) {
                     $('#readAndsignModal').modal('show');
                 } else {
@@ -185,83 +236,25 @@
                 }
             });
 
-        $('#assignForm').submit(function(e) {
-            e.preventDefault();
-            $('#readAndsignModal').modal('hide');
-            $('#addnewlibrarymodal').modal('show');
-        });
+            $('#assignForm').submit(function (e) {
+                e.preventDefault();
+                $('#readAndsignModal').modal('hide');
+                $('#addnewlibrarymodal').modal('show');
+            });
 
-            // function library_save() {
-            //     var selectedLocations = [];
-            //     $('input[type=checkbox].dropdown-item:checked').each(function() {
-            //         var value = $(this).val();
-            //         if (value !== 'on') {
-            //             selectedLocations.push(value);
-            //         }
-            //     });
-
-            //     var name = $('#name').val();
-            //     var abb = $('#abbr').val();
-            //     var folder_id = $('#folder_id').val();
-            //     var new_folder = $('#new_folder').val();
-            //     var type = $('#type').val();
-            //     var issue_date = $('#issue_date').val();
-            //     var effective_date = $('#effective_date').val();
-            //     var edition = $('#edition').val();
-            //     var details = $('#details').val();
-
-            //     console.log('the selected locations are', selectedLocations);
-            //     $.ajax({
-            //         type: 'POST',
-            //         url: 'library/library_save',
-            //         data: {
-            //             location: selectedLocations,
-            //             name: name,
-            //             abbr: abb,
-            //             folder_id: folder_id,
-            //             new_folder: new_folder,
-            //             type: type,
-            //             issue_date: issue_date,
-            //             effective_date: effective_date,
-            //             edition: edition,
-            //             details: details,
-            //         },
-            //         headers: {
-            //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //         },
-                    // success: function(response) {
-                    //     console.log(response);
-
-                    //     Swal.fire({
-                    //         icon: 'success',
-                    //         title: response.message,
-                    //         confirmButtonText: 'OK',
-                    //     }).then((result) => {
-                    //         if (result.isConfirmed) {
-                    //             window.location.href = response.redirect;
-                    //         }
-                    //     });
-                    // },
-            //         error: function() {
-            //             Swal.fire({
-            //                 icon: 'error',
-            //                 title: 'Error occurred.',
-            //                 confirmButtonText: 'OK',
-            //             });
-            //         },
-            //     });
-            // }
             function library_save() {
-                const selectedUser = $('#userSelect').val();
+                const selectedUser = $('#employeeSelect').val();
                 const timeLimit = $('#timeLimit').val();
+                const assignedBy = $('#assigned_by').val();
 
                 var selectedLocations = [];
-                $('input[type=checkbox].dropdown-item:checked').each(function() {
+                $('input[type=checkbox].dropdown-item:checked').each(function () {
                     var value = $(this).val();
                     if (value !== 'on') {
                         selectedLocations.push(value);
                     }
                 });
+
                 var id = $('#library_id').val();
                 var name = $('#name').val();
                 var abb = $('#abbr').val();
@@ -272,8 +265,30 @@
                 var effective_date = $('#effective_date').val();
                 var edition = $('#edition').val();
                 var details = $('#details').val();
+                var department_id = $('#departmentSelect').val();
+                var employee_id = $('#employeeSelect').val();
+                var position_id = $('#positionSelect').val(); // Corrected to match the Select2 multiple selection
 
-                console.log('the selected locations are', selectedLocations);
+                // Log the collected data
+                console.log({
+                    id: id,
+                    location: selectedLocations,
+                    name: name,
+                    abbr: abb,
+                    folder_id: folder_id,
+                    new_folder: new_folder,
+                    type: type,
+                    issue_date: issue_date,
+                    effective_date: effective_date,
+                    edition: edition,
+                    details: details,
+                    selectedUser: selectedUser,
+                    timeLimit: timeLimit,
+                    assigned_by: assignedBy,
+                    department_id: department_id,
+                    employee_id: employee_id,
+                    position_id: position_id
+                });
 
                 var data = {
                     id: id,
@@ -288,7 +303,11 @@
                     edition: edition,
                     details: details,
                     selectedUser: selectedUser,
-                    timeLimit: timeLimit
+                    timeLimit: timeLimit,
+                    assigned_by: assignedBy,
+                    department_id: department_id,
+                    employee_id: employee_id,
+                    position_id: position_id
                 };
 
                 $.ajax({
@@ -298,7 +317,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         console.log(response);
                         $('#readAndsignModal').modal('hide');
                         Swal.fire({
@@ -311,7 +330,7 @@
                             }
                         });
                     },
-                    error: function() {
+                    error: function () {
                         Swal.fire({
                             icon: 'error',
                             title: 'Error occurred.',
@@ -320,6 +339,78 @@
                     },
                 });
             }
+
+
+
+
+        </script>
+
+        <script>
+            $(document).ready(function () {
+                // Fetch all departments on modal load
+                $.ajax({
+                    url: '/departments',
+                    method: 'GET',
+                    success: function (departments) {
+                        let departmentDropdown = $('#departmentSelect');
+                        departmentDropdown.empty();
+                        departmentDropdown.append('<option value="">Select Department</option>');
+                        $.each(departments, function (key, department) {
+                            departmentDropdown.append('<option value="' + department.id + '">' + department.name + '</option>');
+                        });
+                    }
+                });
+
+                // Fetch positions when a department is selected
+                $('#departmentSelect').change(function () {
+                    let departmentId = $(this).val();
+                    if (departmentId) {
+                        $.ajax({
+                            url: '/positions-by-department',
+                            method: 'GET',
+                            data: { department_id: departmentId },
+                            success: function (positions) {
+                                let positionDropdown = $('#positionSelect');
+                                positionDropdown.empty();
+                                $.each(positions, function (key, position) {
+                                    positionDropdown.append('<option value="' + position.id + '">' + position.name + '</option>');
+                                });
+                            }
+                        });
+                    }
+                });
+
+                // Fetch employees when positions are selected
+                $('#positionSelect').change(function () {
+                    let positionIds = $(this).val(); // Get selected position IDs (array)
+                    if (positionIds.length > 0) {
+                        $.ajax({
+                            url: '/employees-by-positions',
+                            method: 'GET',
+                            data: { position_ids: positionIds },
+                            success: function (employees) {
+                                let employeeDropdown = $('#employeeSelect');
+                                employeeDropdown.empty();
+                                $.each(employees, function (key, employee) {
+                                    employeeDropdown.append('<option value="' + employee.id + '">' + employee.name + '</option>');
+                                });
+                            }
+                        });
+                    }
+                });
+
+                // Initialize Select2 for multiple position selection
+                $('#positionSelect').select2({
+                    width: '100%',
+                    multiple: true,
+                    placeholder: 'Select Positions'
+                });
+                $('#employeeSelect').select2({
+                    width: '100%',
+                    multiple: true,
+                    placeholder: 'Select Employees'
+                });
+            });
 
 
         </script>

@@ -21,4 +21,9 @@ class AirlineSlaServiceConfig extends Model
         'type',
         'created_by_id'
     ];
+
+    public function aircraftType()
+    {
+        return $this->belongsTo(AircraftType::class, 'aircraft_type_id');
+    }
 }

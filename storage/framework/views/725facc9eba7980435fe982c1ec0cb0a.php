@@ -113,7 +113,7 @@
         <table class="table  dataTable mt-4 tableStandard" id="emailGroupsTable">
             <thead>
                 <tr>
-                    <th class="text-nowrap px-5">No</th>
+                    <th class="text-nowrap px-5 w-1">No</th>
                     <th class="text-nowrap px-5">Group Name</th>
                     <th class="text-nowrap px-5">Email Address</th>
                     <th class="text-nowrap px-5">Diverted Flights</th>

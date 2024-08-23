@@ -1,14 +1,12 @@
-<div class="add-search row align-items-center mt-md-1">
-    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal" data-target="#editflightnumbermodal">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add New Flight No.
-        </button>
-    </div>
-    <div class="tab-content">
-        <div class="tab-pane fade show active admin-depart-4" role="tabpanel" aria-labelledby="flightsTab-tab">
+
             <div class="row">
-                <div class="col ms-0 searchCol">
+                <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal" data-target="#editflightnumbermodal">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Flight No.
+                    </button>
+                </div>
+                {{-- <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
@@ -17,8 +15,8 @@
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                             class="input rounded py-2 w-250px ps-15" placeholder="Search ">
                     </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
+                </div> --}}
+                <div class="col mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
@@ -86,13 +84,11 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</div>
+
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
     <div class="width100">
         <div class="col-sm-7 d-flex ps-1">
-            <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px " type="checkbox" id="selectAllCheckbox" aria-label="Select All">
+            <input class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px " type="checkbox" id="selectAllCheckbox" aria-label="Select All">
             <p class="pt-5">Select All</p>
             <button class="material-icons ms-4 text-danger fs-3 rounded  delete-selected-btn bg-transparent border-0 ">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="red" viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="w-6 h-6">

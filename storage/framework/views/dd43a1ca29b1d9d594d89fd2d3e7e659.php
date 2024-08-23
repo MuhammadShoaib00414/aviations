@@ -142,3445 +142,3446 @@
             </button>
         </div>
     </div>
-    <div class="row">
-        <div class="col-6 px-1">
-            <div class="card p-3">
-                <div class="BlueBg px-2 py-1 text-light">Arrivals</div>
-                <div class="row mt-2">
-                    <div class="col searchCol">
-                        <div class="d-flex align-items-center position-relative my-1">
-                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                class="input rounded py-2 w-250px ps-15" placeholder="Search">
-                        </div>
-                    </div>
-                    <div class="col mt-1 ">
-                        <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-exit-down fs-2">
+    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        <li class="nav-item-inner px-0" role="presentation">
+            <button
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                data-bs-toggle="tab" href="#Arrival" aria-selected="true" role="tab" tabindex="-1">
+                Arrivals</button>
+        </li>
+        <li class="nav-item-inner px-0" role="presentation">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" href="#Departure" aria-selected="false" role="tab" tabindex="-1">
+                Departures</button>
+        </li>
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane show  active" id="Arrival" role="Arrival">
+                    <div class="row mt-2">
+                        <div class="col searchCol">
+                            <div class="d-flex align-items-center position-relative my-1">
+                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                Export Report
-                            </button>
-                            <div id="kt_datatable_export_menu"
-                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                        Excel</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                                </div>
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
-                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                            <div data-kt-docs-table-toolbar="base">
-                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2">
+                                    <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Filters
+                                    Export Report
                                 </button>
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                    id="kt-toolbar-filter">
-                                    <div class="px-7 py-5">
-                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                                     </div>
-                                    <div class="separator border-gray-200"></div>
-                                    <div class="px-7 py-5">
-                                        <section class="mb-10">
-                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                <select class="form-select form-select-sm form-select-solid"
-                                                    name="filter_status" id="filter_status">
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                            Excel</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                    </div>
+                                </div>
+                                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                <div data-kt-docs-table-toolbar="base">
+                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                        data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Filters
+                                    </button>
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
+                                        <div class="px-7 py-5">
+                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                        </div>
+                                        <div class="separator border-gray-200"></div>
+                                        <div class="px-7 py-5">
+                                            <section class="mb-10">
+                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
 
-                                                    <option selected="" value="Y">Online</option>
-                                                    <option value="N">Offline</option>&gt;
-                                                </select>
+                                                        <option selected="" value="Y">Online</option>
+                                                        <option value="N">Offline</option>&gt;
+                                                    </select>
+                                                </div>
+                                            </section>
+
+                                            <div class="d-flex justify-content-end">
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
-                                        </section>
-
-                                        <div class="d-flex justify-content-end">
-                                            <button
-                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="data-table table-responsive  ">
-                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-                        <thead>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-1" rowspan="2">No</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2"> Flight Number
-                                </th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">Sector</th>
-                                <th class="text-center align-middle text-nowrap px-2" rowspan="2">Departures</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">A/C</th>
-                                <th class="text-center align-middle text-nowrap px-3"colspan="3">Capacity</th>
-                                <th class="text-center align-middle text-nowrap px-3"colspan="3">Pax</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">SF</th>
-                            </tr>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-3">C</th>
-                                <th class="text-center align-middle text-nowrap px-3">Y</th>
-                                <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
-                                <th class="text-center align-middle text-nowrap px-3">C</th>
-                                <th class="text-center align-middle text-nowrap px-3">Y</th>
-                                <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                    <div class="data-table table-responsive  ">
+                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-1 w-1" rowspan="2">No</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2"> Flight Number
+                                    </th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">Sector</th>
+                                    <th class="text-center align-middle text-nowrap px-2" rowspan="2">Departures</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">A/C</th>
+                                    <th class="text-center align-middle text-nowrap px-3"colspan="3">Capacity</th>
+                                    <th class="text-center align-middle text-nowrap px-3"colspan="3">Pax</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">SF</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-3">C</th>
+                                    <th class="text-center align-middle text-nowrap px-3">Y</th>
+                                    <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
+                                    <th class="text-center align-middle text-nowrap px-3">C</th>
+                                    <th class="text-center align-middle text-nowrap px-3">Y</th>
+                                    <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-        <div class="col-6 px-1">
-            <div class="card p-3">
-                <div class="BlueBg px-2 py-1 text-light">Departures</div>
-                <div class="row mt-2">
-                    <div class="col searchCol">
-                        <div class="d-flex align-items-center position-relative my-1">
-                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                class="input rounded py-2 w-250px ps-15" placeholder="Search">
-                        </div>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="col mt-1 ">
-                        <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-exit-down fs-2">
+                    <div class="card py-3">
+                        <h4>PAX ACT</h4>
+                        <div class="BlueBg px-2 py-1 text-light">Seat Factors (Arrival), %</div>
+                        <div id="kt_charts_widget_18_chart" class="h-325px w-100 min-h-auto"></div>
+                    </div>
+        </div>
+        <div class="tab-pane" id="Departure">
+                    <div class="row mt-2">
+                        <div class="col searchCol">
+                            <div class="d-flex align-items-center position-relative my-1">
+                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                Export Report
-                            </button>
-                            <div id="kt_datatable_export_menu"
-                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                        clipboard</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                        Excel</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                                </div>
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
-                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                            <div data-kt-docs-table-toolbar="base">
-                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        </div>
+                        <div class="col mt-1 ">
+                            <div class="d-flex justify-content-end exportBtns">
+                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                     data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2">
+                                    <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Filters
+                                    Export Report
                                 </button>
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                    id="kt-toolbar-filter">
-                                    <div class="px-7 py-5">
-                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                            clipboard</a>
                                     </div>
-                                    <div class="separator border-gray-200"></div>
-                                    <div class="px-7 py-5">
-                                        <section class="mb-10">
-                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                <select class="form-select form-select-sm form-select-solid"
-                                                    name="filter_status" id="filter_status">
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                            Excel</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                    </div>
+                                </div>
+                                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                <div data-kt-docs-table-toolbar="base">
+                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                        data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Filters
+                                    </button>
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
+                                        <div class="px-7 py-5">
+                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                        </div>
+                                        <div class="separator border-gray-200"></div>
+                                        <div class="px-7 py-5">
+                                            <section class="mb-10">
+                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
 
-                                                    <option selected="" value="Y">Online</option>
-                                                    <option value="N">Offline</option>&gt;
-                                                </select>
+                                                        <option selected="" value="Y">Online</option>
+                                                        <option value="N">Offline</option>&gt;
+                                                    </select>
+                                                </div>
+                                            </section>
+
+                                            <div class="d-flex justify-content-end">
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
-                                        </section>
-
-                                        <div class="d-flex justify-content-end">
-                                            <button
-                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply</button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="data-table table-responsive  ">
-                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
-                        <thead>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-1" rowspan="2">No</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2"> Flight Number
-                                </th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">Sector</th>
-                                <th class="text-center align-middle text-nowrap px-2" rowspan="2">Departures</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">A/C</th>
-                                <th class="text-center align-middle text-nowrap px-3"colspan="3">Capacity</th>
-                                <th class="text-center align-middle text-nowrap px-3"colspan="3">Pax</th>
-                                <th class="text-center align-middle text-nowrap px-3" rowspan="2">SF</th>
-                            </tr>
-                            <tr>
-                                <th class="text-center align-middle text-nowrap px-3">C</th>
-                                <th class="text-center align-middle text-nowrap px-3">Y</th>
-                                <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
-                                <th class="text-center align-middle text-nowrap px-3">C</th>
-                                <th class="text-center align-middle text-nowrap px-3">Y</th>
-                                <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                    <div class="data-table table-responsive  ">
+                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-1 w-1" rowspan="2">No</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2"> Flight Number
+                                    </th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">Sector</th>
+                                    <th class="text-center align-middle text-nowrap px-2" rowspan="2">Departures</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">A/C</th>
+                                    <th class="text-center align-middle text-nowrap px-3"colspan="3">Capacity</th>
+                                    <th class="text-center align-middle text-nowrap px-3"colspan="3">Pax</th>
+                                    <th class="text-center align-middle text-nowrap px-3" rowspan="2">SF</th>
+                                </tr>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-3">C</th>
+                                    <th class="text-center align-middle text-nowrap px-3">Y</th>
+                                    <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
+                                    <th class="text-center align-middle text-nowrap px-3">C</th>
+                                    <th class="text-center align-middle text-nowrap px-3">Y</th>
+                                    <th class="text-center align-middle text-nowrap  px-2">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
 
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    3
-                                </td>
-                                <td>
-                                    HY-231
-                                </td>
-                                <td>
-                                    ATH-HAM
-                                </td>
-                                <td>
-                                    17:26
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    UK-70701
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        3
+                                    </td>
+                                    <td>
+                                        HY-231
+                                    </td>
+                                    <td>
+                                        ATH-HAM
+                                    </td>
+                                    <td>
+                                        17:26
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        UK-70701
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
-                                    0
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
+                                        0
+                                    </td>
+                                    <td>
 
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    1
-                                </td>
-                                <td>
-                                    SK-1655
-                                </td>
-                                <td class="text-start">
-                                    -STR
-                                </td>
-                                <td>
-                                    04:00
-                                </td>
-                                <td class="text-start">
-                                    EI-FPI
-                                </td>
-                                <td>
-                                    14
-                                </td>
-                                <td>
-                                    76
-                                </td>
-                                <td>
-                                    90
-                                </td>
-                                <td class="bg-success">
-                                    06
-                                </td>
-                                <td class="bg-success">
-                                    60
-                                </td>
-                                <td class="bg-success">
-                                    66
-                                </td>
-                                <td>
-                                    73%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        1
+                                    </td>
+                                    <td>
+                                        SK-1655
+                                    </td>
+                                    <td class="text-start">
+                                        -STR
+                                    </td>
+                                    <td>
+                                        04:00
+                                    </td>
+                                    <td class="text-start">
+                                        EI-FPI
+                                    </td>
+                                    <td>
+                                        14
+                                    </td>
+                                    <td>
+                                        76
+                                    </td>
+                                    <td>
+                                        90
+                                    </td>
+                                    <td class="bg-success">
+                                        06
+                                    </td>
+                                    <td class="bg-success">
+                                        60
+                                    </td>
+                                    <td class="bg-success">
+                                        66
+                                    </td>
+                                    <td>
+                                        73%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    2
-                                </td>
-                                <td>
-                                    VY-1995
-                                </td>
-                                <td class="text-start">
-                                    BCN-DUS
-                                </td>
-                                <td>
-                                    06:55
-                                </td>
-                                <td class="text-nowrap text-start">
-                                    EC-MUM
-                                </td>
-                                <td>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        2
+                                    </td>
+                                    <td>
+                                        VY-1995
+                                    </td>
+                                    <td class="text-start">
+                                        BCN-DUS
+                                    </td>
+                                    <td>
+                                        06:55
+                                    </td>
+                                    <td class="text-nowrap text-start">
+                                        EC-MUM
+                                    </td>
+                                    <td>
 
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td>
-                                    100
-                                </td>
-                                <td class="bg-success">
-                                    0
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td class="bg-success">
-                                    162
-                                </td>
-                                <td>
-                                    90%
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-6 px-1">
-            <div class="card py-3">
-                <h4>PAX ACT</h4>
-                <div class="darkbluebg px-2 py-1 text-light">Seat Factors (Arrival), %</div>
-                <div id="kt_charts_widget_18_chart" class="h-325px w-100 min-h-auto"></div>
-            </div>
-        </div>
-        <div class="col-6 px-1">
-            <div class="card py-3">
-                <h4>PAX ACT</h4>
-                <div class="darkbluebg px-2 py-1 text-light">Seat Factors (Departure), %</div>
-                <div id="kt_charts_widget_18_chart_1" class="h-325px w-100 min-h-auto"></div>
-            </div>
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td>
+                                        100
+                                    </td>
+                                    <td class="bg-success">
+                                        0
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td class="bg-success">
+                                        162
+                                    </td>
+                                    <td>
+                                        90%
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card py-3">
+                        <h4>PAX ACT</h4>
+                        <div class="BlueBg px-2 py-1 text-light">Seat Factors (Departure), %</div>
+                        <div id="kt_charts_widget_18_chart_1" class="h-325px w-100 min-h-auto"></div>
+                    </div>
         </div>
     </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>

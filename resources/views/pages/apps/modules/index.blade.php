@@ -124,7 +124,7 @@
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Hidden</th>
                             <th class="text-center align-middle text-nowrap px-5">Link</th>
@@ -373,7 +373,7 @@
                 <table class="table  dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Department Name</th>
                             <th class="text-center align-middle text-nowrap px-5 w-75">List Of Modules</th>
                         </tr>
@@ -731,27 +731,27 @@
                         </div>
 
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Hiden</label>
+                            <label class="w-125px">Hiden</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class=" border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">New Tab</label>
+                            <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class=" border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Quick Links</label>
+                            <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class=" border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-3">
                             <label class="w-175px">Department</label>
                             <div class="input-group">
                                 <select class=" input rounded">
@@ -768,7 +768,7 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex mt-3">
                             <label class="w-175px">New Category</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
@@ -828,23 +828,23 @@
                         </div>
 
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Hiden</label>
+                            <label class="w-125px">Hiden</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class="border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">New Tab</label>
+                            <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class="border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Quick Links</label>
+                            <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50 h-20px w-20px"
+                                <input class="border-dark border-opacity-50 h-15px w-15px"
                                     type="checkbox" value="" id="defaultCheck1">
                             </div>
                         </div>
@@ -927,19 +927,19 @@
                                     <td>View</td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault" id="flexRadioDefault1">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault" id="flexRadioDefault2">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault" id="flexRadioDefault3">
                                         </div>
                                     </td>
@@ -956,19 +956,19 @@
                                     <td>Create</td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault4" id="flexRadioDefault4">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault4" id="flexRadioDefault5">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault4" id="flexRadioDefault6">
                                         </div>
                                     </td>
@@ -985,19 +985,19 @@
                                     <td>Edit</td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault7" id="flexRadioDefault7">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault7" id="flexRadioDefault8">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault7" id="flexRadioDefault9">
                                         </div>
                                     </td>
@@ -1014,19 +1014,19 @@
                                     <td>Delete</td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault10" id="flexRadioDefault10">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault10" id="flexRadioDefault11">
                                         </div>
                                     </td>
                                     <td>
                                         <div class="form-check d-flex justify-content-center">
-                                            <input class="form-check-input h-15px w-15px" type="radio"
+                                            <input class="form-check-input h-15px w-15px mt-1" type="radio"
                                                 name="flexRadioDefault10" id="flexRadioDefault12">
                                         </div>
                                     </td>

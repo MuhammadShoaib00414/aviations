@@ -43,7 +43,8 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">OCC</a></li>
-                <li><a href="#" class="secondStep">Report</a></li>
+                <li><a href="#" aria-current="page">Uld Report</a></li>
+                <li><a href="#" >Report</a></li>
             </ul>
         </div>
     </div>
@@ -118,8 +119,8 @@
                 <option value="flight3">2021</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-            <label class="w-60px">Month</label>
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-115px">Month</label>
 
             <select class="input w-115px rounded h-25px" fdprocessedid="hz4ws8">
                 <option value="" disabled="" selected="">None</option>
@@ -128,7 +129,7 @@
                 <option value="flight3">Mar</option>
             </select>
         </div>
-        <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton" fdprocessedid="el6qr">
                 Submit
             </button>
@@ -216,7 +217,7 @@
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5" rowspan="2">No</th>
+                    <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="4">Flight Details</th>
                     <th class="text-center align-middle text-nowrap px-5" colspan="4">Container Details</th>
                     <th class="text-center align-middle text-nowrap px-5" rowspan="2">CPT</th>

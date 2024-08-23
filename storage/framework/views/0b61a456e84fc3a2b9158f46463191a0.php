@@ -8,7 +8,7 @@ $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
             <tr>
-                <th class="text-center align-middle py-3 px-5">No</th>
+                <th class="text-center align-middle py-3 px-5 w-1">No</th>
                 <th class="text-center align-middle py-3 px-5">logo</th>
                 <th class="text-center align-middle py-3 px-5">Name</th>
                 <th class="text-center align-middle py-3 px-5">Airport</th>

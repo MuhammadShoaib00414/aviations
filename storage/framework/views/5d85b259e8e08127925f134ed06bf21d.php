@@ -150,7 +150,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -224,13 +224,13 @@
                 <table class="table  dataTable mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle" rowspan="2">No</th>
+                            <th class="text-center align-middle w-1" rowspan="2">No</th>
                             <th colspan="4">Flight Details</th>
                             <th colspan="4">Container Details</th>
                         </tr>
                         <tr>
                             <th>Status</th>
-                            <th>Fkight No</th>
+                            <th>Flight No</th>
                             <th>Sector</th>
                             <th>Date</th>
                             <th>Id</th>
@@ -240,7 +240,7 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>1</td>
+                            <td class="w-1">1</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -255,7 +255,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>2</td>
+                            <td class="w-1">2</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -270,7 +270,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>3</td>
+                            <td class="w-1">3</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -285,7 +285,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>4</td>
+                            <td class="w-1">4</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -300,7 +300,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>5</td>
+                            <td class="w-1">5</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -315,7 +315,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>6</td>
+                            <td class="w-1">6</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -330,7 +330,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>7</td>
+                            <td class="w-1">7</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -345,7 +345,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>8</td>
+                            <td class="w-1">8</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -360,7 +360,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>9</td>
+                            <td class="w-1">9</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -375,7 +375,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>10</td>
+                            <td class="w-1">10</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -390,7 +390,7 @@
                             <td>AI</td>
                         </tr>
                         <tr>
-                            <td>11</td>
+                            <td class="w-1">11</td>
                             <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                                     class="bi bi-arrow-right text-success h-15px w-15px" viewBox="0 0 16 16">
                                     <path fill-rule="evenodd"
@@ -417,7 +417,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -491,7 +491,7 @@
                 <table class="table  dataTable mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th rowspan="3">No</th>
+                            <th rowspan="3" class="w-1">No</th>
                             <th rowspan="3">Type</th>
                             <th rowspan="3">Qty</th>
                         </tr>
@@ -535,7 +535,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -609,7 +609,7 @@
                 <table class="table  dataTable mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle" rowspan="2">No</th>
+                            <th class="text-center align-middle w-1" rowspan="2">No</th>
                             <th class="text-center align-middle" rowspan="2">ID</th>
                             <th class="text-center align-middle" rowspan="2">Type</th>
                             <th class="text-center align-middle" rowspan="2">Owner</th>
@@ -690,7 +690,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
