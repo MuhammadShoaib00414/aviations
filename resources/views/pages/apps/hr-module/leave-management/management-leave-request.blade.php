@@ -1301,8 +1301,8 @@
                             @php $i = 1; @endphp
 
                             @foreach ($allApprovedLeave as $data)
-                                {{-- {{ $data->leave}} --}}
-                                @if ($data->status == 'Approved')
+                                {{-- {{ $data->leave->status}} --}}
+                                @if ($data->status == 'Approved' &&  $data->leave->status != 'Rejected' )
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
@@ -1499,9 +1499,9 @@
                                     $userId,
                                 )->exists();
                             @endphp
-
+{{-- && !$isOverrideApprover --}}
                             @foreach ($allLeaveDeclined as $data)
-                                @if ($data->status == 'Rejected' && !$isOverrideApprover)
+                                @if ($data->status == 'Rejected' )
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>

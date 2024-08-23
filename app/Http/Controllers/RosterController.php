@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
+use App\Models\HRM\Roaster;
+use App\Models\HRM\RoasterService;
+use App\Models\HRM\RoasterServiceClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
@@ -133,7 +136,7 @@ class RosterController extends Controller
             })
             ->select('airline_sla.*', 'services.*', 'services.name as service_name', 'services.abbr as service_abbr')
             ->get();
-    // dd($departureAirlineSlaData->pluck('turnaround_service'));
+        // dd($departureAirlineSlaData->pluck('turnaround_service'));
         $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
             $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
             $flight->services = $services->values();
@@ -145,12 +148,53 @@ class RosterController extends Controller
         if ($departureCombinedData->isEmpty()) {
             return response()->json(['message' => 'No records found.'], 404);
         }
-
+        // dd($departureCombinedData);
         $airportName = Airport::find($airportId);
         return response()->json([
-            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName'))->render()
+            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate'))->render()
         ]);
     }
+
+
+    public function saveFlightData(Request $request)
+    {
+        $roaster = Roaster::create([
+            'airport_id' => $request->airport_id,
+            'airline_id' => json_encode($request->airline_ids), // Storing as JSON
+            'from' => $request->fromDate,
+            'to' => $request->toDate,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        foreach ($request->users_ids as $flightId => $services) {
+            foreach ($services as $serviceId => $userIds) {
+                $userIds = array_unique($userIds);
+                $roasterService = RoasterService::create([
+                    'roaster_id' => $roaster->id,
+                    'flight_id' => $flightId,
+                    'service_id' => $serviceId,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                foreach ($userIds as $userId) {
+                    RoasterServiceClient::create([
+                        'roaster_id' => $roaster->id,
+                        'roaster_service_id' => $roasterService->id,
+                        'employee_id' => $userId,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+            }
+        }
+
+        session()->flash('success', 'Roaster created successfully.');
+
+        return response()->json(['success' => true]);
+    }
+
 
 
 

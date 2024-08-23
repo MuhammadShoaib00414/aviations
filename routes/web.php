@@ -398,6 +398,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
+    
+        Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
 
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
