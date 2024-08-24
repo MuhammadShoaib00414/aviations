@@ -1,0 +1,103 @@
+<?php
+
+namespace App\Models\HRM;
+
+use App\Models\Admin\Sla;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Airline extends Model
+{
+    use HasFactory;
+
+    protected $table = 'airline';
+
+    protected $fillable = [
+        'id',
+        'unique_id',
+        'name',
+        'alias',
+        'iata',
+        'icao',
+        'flag_mvt_ldm',
+        'callsign',
+        'country_id',
+        'operator',
+        'handling_airline',
+        'delay_tolerance',
+        'picture',
+        'thumb',
+        'founded',
+        'commenced',
+        'operating_bases',
+        'hubs',
+        'secondary_hubs',
+        'ffp',
+        'fleet_size',
+        'destinations',
+        'slogan',
+        'parent_company',
+        'headquarters',
+        'key_people',
+        'employees',
+        'website',
+        'focus_cities',
+        'alliance',
+        'subsidiaries',
+        'active',
+        'created_ip',
+        'updated_ip',
+        'created_by',
+        'updated_by',
+    ];
+
+    public function airlineHandlingAirports()
+    {
+        return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id');
+    }
+
+    public function airlineSlas()
+    {
+        return $this->hasMany(Sla::class, 'airline_id');
+    }
+
+    public function sla()
+    {
+        return $this->hasMany(Sla::class, 'airline_id');
+    }
+
+    public function country()
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public static function getAirlineList()
+    {
+        return self::pluck('name', 'id')->toArray();
+    }
+
+    public function aircraft()
+    {
+        return $this->hasMany(Aircraft::class);
+    }
+
+    public function airline()
+    {
+        return $this->belongsTo(Airport::class, 'airport_id');
+    }
+
+    public function generals()
+    {
+        return $this->hasMany(General::class, 'airline_id');
+    }
+
+    public function flightSchedule()
+    {
+        return $this->hasMany(FlightSchedule::class);
+    }
+
+    public function delayCodes()
+    {
+        return $this->hasMany(DelayCode::class);
+    }
+}

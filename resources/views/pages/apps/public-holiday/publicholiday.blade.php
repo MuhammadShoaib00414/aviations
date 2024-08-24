@@ -1,40 +1,30 @@
 <x-default-layout>
+
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
         Public Holiday
     @endsection
-
-    <div class=" d-flex align-items-start">
-        <div aria-label="Breadcrumb" class="steps rounded">
-            <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Public Holiday</a></li>
-            </ul>
-        </div>
-    </div>
-    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+    @include('pages.apps.inner-navbar')
+    {{-- <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
         <li class="nav-item-inner px-0" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                data-bs-toggle="tab" href="#taball" aria-selected="true"
-                role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#taball" aria-selected="true" role="tab" tabindex="-1">
                 All</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" id="service_sla" href="#yearTab"
-                aria-selected="false" role="tab" tabindex="-1">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" id="service_sla" href="#yearTab" aria-selected="false" role="tab"
+                tabindex="-1">
                 2023</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" id="service_sla" href="#yearTab"
-                aria-selected="false" role="tab" tabindex="-1">
+            <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                data-bs-toggle="tab" id="service_sla" href="#yearTab" aria-selected="false" role="tab"
+                tabindex="-1">
                 2023</button>
         </li>
-    </ul>
+    </ul> --}}
     <div class="tab-content">
         <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button  col-11  col-lg-2  text-md-start mt-3">
@@ -44,7 +34,8 @@
                     Add Holiday
                 </button>
             </div>
-            <div class="row mt-2">
+
+            {{-- <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -52,21 +43,21 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export Report
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -84,8 +75,8 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-filter fs-2">
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -101,8 +92,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
 
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
@@ -111,20 +102,34 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> --}}
 
+            <div class="col ms-0 searchCol">
+                <div class="d-flex align-items-center position-relative my-1">
+                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15"
+                        placeholder="Search">
+                </div>
+            </div>
             <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="tableFltDepartures" aria-describedby="tableFltDepartures_info">
+
+                    <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="example">
                     <thead>
                         <tr>
                             <th class="text-center align-middle w-1">No</th>
@@ -137,408 +142,177 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                                <td>10:01</td>
-                                <td>10:01</td>
+                        @php
+                            $i = 1;
+                        @endphp
+                        @foreach ($publicHolidays as $data)
+                            <tr>
+                                <td>{{ $i++ }}</td>
+                                <td>{{ $data->name }}</td>
+                                <td>{{ $data->date }}</td>
+                                @if ($data->station_id == 1)
+                                    <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
+                                            fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
+                                            viewBox="0 0 16 16">
+                                            <path
+                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                            </path>
+                                        </svg></td>
+                                @else
+                                    <td>
+                                        <i style="color: #ff0000;">
+                                            <span class="">x</span>
+                                        </i>
+                                    </td>
+                                @endif
+                                @php
+                                    $createdAt = $data->created_at;
+                                    $updatedAt = $data->updated_at;
+                                    // Ensure $createdAt and $updatedAt are instances of DateTime
+                                    $createdAtObject = new DateTime($createdAt);
+                                    $updatedAtObject = new DateTime($updatedAt);
+                                    // Modify the dates
+                                    $createdAtObject->modify('+2 days');
+                                    $updatedAtObject->modify('+2 days');
+                                    // Format the dates
+                                    $newCreatedAt = $createdAtObject->format('Y-m-d');
+                                    $newUpdatedAt = $updatedAtObject->format('Y-m-d');
+                                @endphp
+
+                                <td>{{ $newCreatedAt }}</td>
+                                <td>{{ $newUpdatedAt }}</td>
+
                                 <td>
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                        <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
+                                        @can('Edit Leave Type')
+                                            <button type="button" class="editBtn" data-bs-toggle="modal"
+                                                data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
+                                        @endcan
+                                        @can('Delete Leave Type')
+                                            <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
+                                                data-bs-target="#confirmDelete{{ $data->id }}">Delete</button>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Delete confirmation modal -->
+                            <div class="modal fade" id="confirmDelete{{ $data->id }}" tabindex="-1" role="dialog"
+                                aria-labelledby="confirmDeleteLabel{{ $data->id }}" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content bg-light">
+                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                            <h5 class="modal-title fs-6 text-white fw-light"
+                                                id="confirmDeleteLabel{{ $data->id }}">
+                                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                                    height="35px">
+                                                Confirm Delete
+                                            </h5>
+                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                data-bs-dismiss="modal" aria-label="Close">
+                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body py-2 p-10"
+                                            style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
+                                            Are you sure you want to delete public holiday "{{ $data->name }}"?
+                                        </div>
+                                        <div class="modal-footer pt-0">
+                                            <!-- Delete button -->
+                                            <form action="{{ route('admin.public-holiday.destroy', $data->id) }}"
+                                                method="POST">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                            </form>
+                                            <!-- Cancel button -->
+                                            <button type="button" class="btn btn-secondary btn-sm"
+                                                data-bs-dismiss="modal" aria-label="Close">Cancel</button>
+                                        </div>
+                                    </div>
                                 </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                                <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                                <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
+                            </div>
 
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                                <td>10:01</td>
-                                <td>10:01</td>
-                                <td>
-                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                                <td>10:01</td>
-                                <td>10:01</td>
-                                <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>1</td>
-                            <td>RIX</td>
-                            <td>18 Aug 23 09:45</td>
-                            <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg></td>
-                            <td>10:01</td>
-                            <td>10:01</td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
+                            <!-- Edit leave type modal -->
+                            <div class="modal fade" id="editpublicholiday{{ $data->id }}" tabindex="-1"
+                                role="dialog" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content bg-light">
+                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                            <h5 class="modal-title fs-6 text-white fw-light">
+                                                <img class="py-2 px-1"
+                                                    src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                                Edit Leave Type
+                                            </h5>
+                                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                data-bs-dismiss="modal" aria-label="Close">
+                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body py-2">
+                                            <form action="{{ route('admin.public-holiday.update', $data->id) }}"
+                                                method="POST">
+                                                @csrf
+                                                @method('PUT')
+                                                <div class="row">
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Name</label>
+                                                        <div class="input-group">
+                                                            <input required type="text" name="name"
+                                                                autocomplete="off" class="input rounded"
+                                                                value="{{ old('name', $data->name) }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Abbr</label>
+                                                        <div class="input-group">
+                                                            <input required type="text" name="abbr"
+                                                                autocomplete="off" class="input rounded"
+                                                                value="{{ old('abbr', $data->abbr) }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Station</label>
+                                                        <div class="input-group">
+                                                            <select required name="station_id" class="input rounded">
+                                                                <option value="">Select Station/Airport</option>
+                                                                <option value="0"
+                                                                    {{ old('station_id', $data->station_id) == 0 ? 'selected' : '' }}>
+                                                                    No</option>
+                                                                <option value="1"
+                                                                    {{ old('station_id', $data->station_id) == 1 ? 'selected' : '' }}>
+                                                                    Yes</option>
+                                                            </select>
 
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Date</label>
+                                                        <div class="input-group">
+                                                            <input required type="text" name="date"
+                                                                autocomplete="off"
+                                                                class="input rounded current_date datepicker"
+                                                                value="{{ old('date', $data->date) }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Notes</label>
+                                                        <div class="input-group">
+                                                            <textarea name="notes" autocomplete="off" class="input rounded">{{ old('notes', $data->notes) }}</textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary btn-sm"
+                                                        data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="submit"
+                                                        class="btn btn-primary btn-sm">Update</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -556,74 +330,100 @@
 
                     </tbody>
                 </table>
-            </table>
+                </table>
             </div>
         </div>
     </div>
-    <div class="modal fade" id="holiday" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-bold">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add Holiday
-                </h5>
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
-            </div>
-            <div class="modal-body py-2">
-                <div class="row">
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Name</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value="">
+    <form action="{{ route('admin.public-holiday.store') }}" method="POST">
+        @csrf
+        <div class="modal fade" id="holiday" tabindex="-1" role="dialog" aria-labelledby="holidayLabel"
+            aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-light">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add Holiday
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group">
+                                    <input required type="text" name="name" autocomplete="off"
+                                        class="input rounded" value="{{ old('name') }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Abbr</label>
+                                <div class="input-group">
+                                    <input required type="text" name="abbr" autocomplete="off"
+                                        class="input rounded" value="{{ old('abbr') }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <select required name="station_id" class="input rounded">
+                                        <option value="">Select Station/Airport</option>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Date</label>
+                                <div class="input-group">
+                                    <input required type="text" name="date" autocomplete="off"
+                                        class="input rounded  current_date datepicker" value="{{ old('date') }}">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Notes</label>
+                                <div class="input-group">
+                                    <textarea name="notes" autocomplete="off" class="input rounded">{{ old('notes') }}</textarea>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Abbr</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value="">
-                        </div>
-                    </div>
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Station</label>
-                        <div class="input-group">
-                            <select required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value="">
-                            <option>
-                                Select Station
-                            </option>
-                        </select>
-                        </div>
-                    </div>
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Date</label>
-                        <div class="input-group">
-                            <input required="" type="date" name="text" autocomplete="off"
-                                class="input rounded" value="">
-                        </div>
-                    </div>
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Notes</label>
-                        <div class="input-group">
-                            <textarea required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value=""></textarea>
-                        </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" class="submitButton w-100px">Save Changes</button>
                     </div>
                 </div>
             </div>
-            <div class="modal-footer pt-0">
-                <button class="submitButton w-100px">Save Changes</button>
-            </div>
         </div>
-    </div>
-</div>
+    </form>
+
 
 </x-default-layout>
+<script>
+    $(document).ready(function() {
+        var now = new Date();
+        var month = (now.getMonth() + 1).toString().padStart(2, '0');
+        var day = now.getDate().toString().padStart(2, '0');
+        var today = now.getFullYear() + '-' + month + '-' + day;
+        $('.current_dates').val(today);
+    });
+    $(document).ready(function() {
+        // $("#toggleInput").hide();
 
+        // $("#toggleInputButton").click(function() {
+        //     $("#toggleInput").slideToggle(500);
+        // });
+        $('#search-input').on('keyup', function() {
+            var value = $(this).val().toLowerCase();
+            $('#example tbody tr').filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
 
+    });
+</script>

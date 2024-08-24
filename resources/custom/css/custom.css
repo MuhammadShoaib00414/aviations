@@ -704,7 +704,7 @@ textarea:valid ~ label {
     background: #00abf1 !important;
 }
 .tabLowerTrc1 {
-    border: 1px solid #2e4362 !important;
+    border: 1px solid #00abf1 !important;
 }
 .checkbox-container:has(> input:disabled:checked)::after {
     width: 18px;

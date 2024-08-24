@@ -1,0 +1,329 @@
+@extends('layouts.admin')
+@php
+    // $profile = asset(Storage::url('uploads/avatar/'));
+    $profile = \App\Models\Utility::get_file('uploads/avatar/');
+
+@endphp
+@push('script-page')
+    <script>
+        var scrollSpy = new bootstrap.ScrollSpy(document.body, {
+            target: '#useradd-sidenav',
+            offset: 300
+        })
+    </script>
+@endpush
+
+
+@section('page-title pb-3')
+    {{ __('Edit Staff') }}
+@endsection
+
+@section('breadcrumb pb-5')
+    <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Home') }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ url('employee') }}">{{ __('Staff') }}</a></li>
+    <li class="breadcrumb-item">{{ __('Edit Staff') }}</li>
+@endsection
+
+@section('content')
+    <style>
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+    @php
+        use Illuminate\Support\Facades\DB;
+        // $profile = asset(Storage::url('uploads/avatar/'));
+        // $airport = \App\Models\Airport::where('id', $userDetail->user->airport_id)->first();
+        // dd($userDetail->report_id);
+        $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
+
+        $reported_to_airport = DB::table('airport_employee')
+            ->where('employee_id', $report_user->id)
+            ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
+        $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
+    @endphp
+    <div class="row">
+        <div class="col-xl-12">
+
+            @include('user.profile.employee-header')
+            <div class="card">
+                <ul class="nav nav-tabs nav-line-tabs px-3" role="tablist" id="useradd-sidenav">
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#useradd-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative active">
+                            {{ __('Profile') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab"
+                            tabindex="-1"class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#details">
+                            {{ __('Details') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#not_available_for_work">
+                            {{ __('Not Available') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#my_leave_information">
+                            {{ __('My Leave Information') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"href="#request_leave">
+                            {{ __('Request Leave') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#leave_entitlement">
+                            {{ __('Leave Entitlement') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#attendance">
+                            {{ __('Attendance') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#skills">
+                            {{ __('Skills') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#assets">
+                            {{ __('Assets') }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content mb-1">
+                    <div class="tab-pane fade show active" id="useradd-1">
+                        @include('user.profile.user-info')
+                    </div>
+                    <div class="tab-pane fade" id="details">
+                        @include('user.profile.details')
+                    </div>
+                    <div class="tab-pane fade" id="not_available_for_work">
+                        @include('user.profile.not_work_days', [
+                            'employeenotavailability' => $employeenotavailability,
+                        ])
+                    </div>
+                    <div class="tab-pane fade" id="my_leave_information">
+                        @include('user.profile.my_leave_information')
+                    </div>
+                    <div class="tab-pane fade" id="request_leave">
+                        @include('user.profile.request_leave')
+                    </div>
+                    <div class="tab-pane fade" id="leave_entitlement">
+                        @include('user.profile.leave_entitlement')
+                    </div>
+                    <div class="tab-pane fade" id="attendance">
+                        {{-- <div class="card-header">
+                            <h5 class="mb-0">{{ __('Attendance') }}</h5>
+                            <small>{{ __('Coming soon') }}</small>
+                        </div> --}}
+                        <div class="card-body">
+                            <strong>Coming soon page</strong>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="skills">
+                        {{-- <div class="card-header">
+                            <h5 class="mb-0">{{ __('Skills') }}</h5>
+                            <small>{{ __('Coming soon') }}</small>
+                        </div> --}}
+                        <div class="card-body">
+                            <strong>Coming soon page</strong>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="assets">
+                        @include('user.profile.assets')
+                    </div>
+                    <div class="tab-pane fade" id="useradd-2">
+                        {{-- <div class="card-header">
+                            <h5 class="mb-0">{{ __('Change Password') }}</h5>
+                            <small> {{ __('Details about your account password change') }}</small>
+                        </div> --}}
+                        <div class="card-body">
+                            {{ Form::model($userDetail, ['route' => ['update.password', $userDetail->id], 'method' => 'post']) }}
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {{ Form::label('current_password', __('Current Password'), ['class' => 'col-form-label text-dark']) }}
+                                        {{ Form::password('current_password', ['class' => 'form-control', 'placeholder' => __('Enter Current Password')]) }}
+                                        @error('current_password')
+                                            <span class="invalid-current_password" role="alert">
+                                                <strong class="text-danger">{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {{ Form::label('new_password', __('New Password'), ['class' => 'col-form-label text-dark']) }}
+                                        {{ Form::password('new_password', ['class' => 'form-control', 'placeholder' => __('Enter New Password')]) }}
+                                        @error('new_password')
+                                            <span class="invalid-new_password" role="alert">
+                                                <strong class="text-danger">{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        {{ Form::label('confirm_password', __('Re-type New Password'), ['class' => 'col-form-label text-dark']) }}
+                                        {{ Form::password('confirm_password', ['class' => 'form-control', 'placeholder' => __('Enter Re-type New Password')]) }}
+                                        @error('confirm_password')
+                                            <span class="invalid-confirm_password" role="alert">
+                                                <strong class="text-danger">{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal-footer pr-0">
+                                {{ Form::submit(__('Save Changes'), ['class' => 'btn  btn-primary']) }}
+                            </div>
+                            {{ Form::close() }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Add more sections as needed -->
+        </div>
+        {{-- <div class="col-xl-12">
+                    <div id="useradd-Readnsign">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">{{ __('Personal Information') }}</h5>
+                                <small> {{ __('Details about your personal information') }}</small>
+                            </div>
+                            General Info
+                        </div>
+                    </div>
+                </div> --}}
+    </div>
+@endsection
+
+@push('script-page')
+    <script type="text/javascript">
+        function getDesignation(did) {
+
+            $.ajax({
+                url: '{{ route('employee.json') }}',
+                type: 'POST',
+                data: {
+                    "department_id": did,
+                    "_token": "{{ csrf_token() }}",
+                },
+                success: function(data) {
+                    $('.designation_id').empty();
+                    // var emp_selct = ` <select class="form-control  designation_id" name="designation_id" id="choices-multiple"
+                //                         placeholder="Select Designation" >
+                //                         </select>`;
+                    var emp_selct = `<select class="form-control designation_id" name="designation_id"
+                                                 placeholder="Select Designation" required>
+                                            </select>`;
+                    $('.designation_div').html(emp_selct);
+                    $('.designation_id').append('<option value="">{{ __('Select Designation') }}</option>');
+                    $.each(data, function(key, value) {
+                        var select = '';
+                        if (key == '{{ $employee->designation_id }}') {
+                            select = 'selected';
+                        }
+
+                        $('.designation_id').append('<option value="' + key + '"  ' + select + '>' +
+                            value + '</option>');
+                    });
+                    new Choices('#choices-multiple', {
+                        removeItemButton: true,
+                    });
+                }
+            });
+        }
+
+        function getdepartment(bid) {
+
+            $.ajax({
+                url: '{{ route('employee.getdepartment') }}',
+                type: 'POST',
+                data: {
+                    "branch_id": bid,
+                    "_token": "{{ csrf_token() }}",
+                },
+                success: function(data) {
+                    $('#department_id').empty();
+                    // var emp_selct = ` <select class="form-control department_id" name="department_id" id="choices-multiple"
+                //                         placeholder="Select Department" >
+                //                         </select>`;
+                    var emp_selct = `<select class="form-control select department_id" name="department_id"
+                                            id="department_id" placeholder="Select Department" required>
+                                        </select>`;
+                    $('.department_div').html(emp_selct);
+                    $('.department_id').append('<option value="">{{ __('Select Department') }}</option>');
+                    $.each(data, function(key, value) {
+                        var select = '';
+                        if (key == '{{ $employee->department_id }}') {
+                            select = 'selected';
+                        }
+
+                        $('.department_id').append('<option value="' + key + '"  ' + select + '>' +
+                            value + '</option>');
+                    });
+                    new Choices('#choices-multiple', {
+                        removeItemButton: true,
+                    });
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            var d_id = $('#department_id').val();
+            var designation_id = '{{ $employee->designation_id }}';
+            getDesignation(d_id);
+        });
+
+        $(document).on('change', 'select[name=department_id]', function() {
+            var department_id = $(this).val();
+            getDesignation(department_id);
+        });
+
+        $(document).ready(function() {
+            var b_id = $('#branch_id').val();
+            var department_id = '{{ $employee->department_id }}';
+            getdepartment(b_id);
+        });
+
+        $(document).on('change', 'select[name=branch_id]', function() {
+            var branch_id = $(this).val();
+            getdepartment(branch_id);
+        });
+    </script>
+@endpush

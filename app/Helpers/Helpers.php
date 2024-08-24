@@ -139,6 +139,24 @@ if (!function_exists('printHtmlClasses')) {
     }
 }
 
+if (!function_exists('priceFormat')) {
+    /**
+     * Print HTML classes for the HTML template
+     *
+     * @param $scope
+     * @param $full
+     *
+     * @return string
+     */
+    
+    function priceFormat($price)
+    {
+        $settings = \App\Models\HRM\Utility::settings();
+
+        return (($settings['site_currency_symbol_position'] == "pre") ? $settings['site_currency_symbol'] : '') . number_format($price, 2) . (($settings['site_currency_symbol_position'] == "post") ? $settings['site_currency_symbol'] : '');
+    }
+}
+
 
 if (!function_exists('getSvgIcon')) {
     /**

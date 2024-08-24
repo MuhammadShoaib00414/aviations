@@ -59,6 +59,23 @@ class User extends Authenticatable
         'last_login_at',
         'last_login_ip',
         'profile_photo_path',
+        'name',
+        'company_name',
+        'email',
+        'password',
+        'type',
+        'avatar',
+        'lang',
+        'plan',
+        'storage_limit',
+        'trial_expire_date',
+        'is_trial_done',
+        'is_login_enable',
+        'created_by',
+        'email_verified_at',
+        'max_hours',
+        'min_hours',
+        'airport_id'
     ];
 
     /**
@@ -88,5 +105,47 @@ class User extends Authenticatable
         }
 
         return $this->profile_photo_path;
+    }
+
+    public function creatorId()
+    {
+
+        if ($this->type == 'company' || $this->type == 'super admin') {
+            return $this->id;
+        } else {
+            return $this->created_by;
+        }
+    }
+    public static function employeeIdFormat($number)
+    {
+        $settings = Utility::settings();
+
+        return $settings["employee_prefix"] . sprintf("%05d", $number);
+    }
+    public function countEmployees()
+    {
+        return Employee::where('created_by', '=', $this->creatorId())->count();
+    }
+    public function airport()
+    {
+        return $this->hasOne('App\Models\HRM\Airport', 'id', 'airport_id');
+    }
+    public function staffAirlineServices()
+    {
+        return $this->hasMany('App\Models\HRM\StaffAirlineSla', 'staff_id');
+    }
+
+    public function priceFormat($price)
+    {
+        $settings = Utility::settings();
+
+        return (($settings['site_currency_symbol_position'] == "pre") ? $settings['site_currency_symbol'] : '') . number_format($price, 2) . (($settings['site_currency_symbol_position'] == "post") ? $settings['site_currency_symbol'] : '');
+    }
+
+    public function dateFormat($date)
+    {
+        $settings = Utility::settings();
+
+        return date($settings['site_date_format'], strtotime($date));
     }
 }
