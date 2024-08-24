@@ -18,11 +18,7 @@ class StaffLocationController extends Controller
                 ->where('staff_locations', 'Active')
             ->where('status', 'Active');
 
-//            if ($request->has('filter_status')) {
-//                $instance->whereStatus($request->get('filter_status'));
-//            }else {
-//                $instance->whereStatus('Active');
-//            }
+
 
             return DataTables::of($instance)
                 ->addIndexColumn()

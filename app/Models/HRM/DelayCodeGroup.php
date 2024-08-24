@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class DelayCodeGroup extends Model
+{
+    protected $table = 'delay_code_groups';
+
+    protected $fillable = [
+        'id',
+        'group_name',
+    ];
+
+    public function delayCodes()
+    {
+        return $this->hasMany(DelayCode::class, 'delay_code_group_id');
+    }
+}

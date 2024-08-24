@@ -1,0 +1,234 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Catering;
+use App\Models\ZoneSeating;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Arr;
+use App\Models\TRC;
+use App\Models\FlightSectorLdm;
+use App\Models\ChatSsr;
+use App\Models\User;
+
+class Flight extends Model
+{
+    use HasFactory;
+    use SoftDeletes;
+
+    protected $fillable = [
+        'temp_flight_schedule_id',
+        'master_id',
+        'flight_info',
+        'flight_number_id',
+        'flight_day',
+        'ldm',
+        'pnl',
+        'edited_by_email',
+        'created_by_email',
+        'airline_id',
+        'aircraft_id',
+        'aircraft_type_id',
+        'departure_airport_id',
+        'arrival_airport_id',
+        'scheduled_arrival_time',
+        'scheduled_departure_time',
+        'flight_datetime',
+        'departure_date',
+        'std',
+        'ptd',
+        'etd',
+        'atd',
+        'abn',
+        'etot',
+        'arrival_date',
+        'sta',
+        'pta',
+        'eta',
+        'tdn',
+        'ata',
+        'capacity_f',
+        'capacity_c',
+        'capacity_w',
+        'capacity_s',
+        'capacity_m',
+        'capacity_y',
+        'pax_a_booked',
+        'pax_c_booked',
+        'pax_w_booked',
+        'pax_y_booked',
+        'pax_inf_booked',
+        'pax_a_actual',
+        'pax_c_actual',
+        'pax_w_actual',
+        'pax_y_actual',
+        'pax_jmp_actual',
+        'pax_inf_actual',
+        'pax_adults_actual',
+        'pax_m_actual',
+        'pax_f_actual',
+        'pax_ch_actual',
+        'pax_mvt_total',
+        'pax_mvt_inf',
+        'baggage',
+        'baggage_pcs',
+        'cargo',
+        'cargo_pcs',
+        'eic',
+        'mail',
+        'mail_pcs',
+        'fuel',
+        'crew',
+        'deadhead_crew',
+        'cargo_in_cabin',
+        'cmp_total_wt',
+        'cmp_1_wt',
+        'cmp_2_wt',
+        'cmp_3_wt',
+        'cmp_4_wt',
+        'cmp_5_wt',
+        'taxi',
+        'trip',
+        'eet',
+        'remark',
+        'gate',
+        'gate_dep',
+        'hex',
+        'pos',
+        'ckin_desk_no',
+        'ckin_secured',
+        'ckin_desk_used',
+        'secured_gate',
+        'ckin_opened',
+        'ckin_closed',
+        'bdg_gate_opened',
+        'bdg_gate_started',
+        'bdg_gate_completed',
+        'ckin_staff',
+        'gate_staff',
+        'spvr',
+        'spvr_remarks',
+        'flight_other',
+        'flight_ramp',
+        'flight_docs_check',
+        'flight_schedule_info',
+        'flight_booking_status',
+        'flight_special',
+        'create_type',
+        'created_by_id',
+        'updated_by_id',
+        'call_sign',
+        'ptd',
+        'ctot',
+        'tobt',
+        'eibt',
+        'tsat',
+        'eic_pcs',
+        'transit_pcs',
+        'created_at',
+        'scrapper_failed',
+        'note_1',
+        'note_2',
+        'status',
+        'cancellation_reason',
+        'cancellation_received_at',
+        'sod_completed',
+        'removal_reason',
+    ];
+
+
+    public function departureAirport()
+    {
+        return $this->belongsTo(Airport::class, 'departure_airport_id');
+    }
+
+    public function arrivalAirport()
+    {
+        return $this->belongsTo(Airport::class, 'arrival_airport_id');
+    }
+
+    public function aircraft()
+    {
+        return $this->belongsTo(Aircraft::class, 'aircraft_id');
+    }
+
+    public function aircraftType()
+    {
+        return $this->belongsTo(AircraftType::class, 'aircraft_type_id');
+    }
+
+    public function flightNumber()
+    {
+        return $this->belongsTo(FlightNumber::class, 'flight_number_id');
+    }
+
+    public function messages()
+    {
+        return $this->hasMany(Messages::class, 'flight_id');
+    }
+
+    public function ssr()
+    {
+        return $this->hasOne(SSR::class, 'flight_id');
+    }
+
+    public function flightDelays()
+    {
+        return $this->hasMany(FlightDelays::class, 'flight_id');
+    }
+
+    public function delay()
+    {
+        return $this->hasOne(Delay::class, 'flight_id');
+    }
+
+    public function arr()
+    {
+        return $this->hasOne(Arr::class, 'flight_id','id');
+    }
+
+    public function trcs()
+    {
+        return $this->hasOne(TRC::class, 'flight_id','id');
+    }
+    public function airline(): BelongsTo
+    {
+        return $this->belongsTo(Airline::class, 'airline_id');
+    }
+
+
+    public function sector_ldm()
+    {
+        return $this->hasMany(FlightSectorLdm::class, 'flight_id');
+    }
+
+    public function chat_ssr()
+    {
+        return $this->hasOne(ChatSsr::class, 'flight_id');
+    }
+
+    public function catering()
+    {
+        return $this->hasOne(Catering::class, 'flight_id');
+    }
+
+    public function zone_seating()
+    {
+        return $this->hasOne(ZoneSeating::class, 'flight_id');
+    }
+
+    public function updatedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'updated_by_id');
+    }
+
+    public function createdBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by_id');
+    }
+
+}
