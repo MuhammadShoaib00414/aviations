@@ -334,8 +334,7 @@
 
         $.ajax({
             type: 'POST',
-            url: '{{ route('
-            admin.library_save ') }}', // Ensure this route exists
+            url: '{{ route('admin.library_save') }}', // Ensure this route exists
             data: data,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

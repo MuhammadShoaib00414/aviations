@@ -16,9 +16,10 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-175px">License/Approval</a></li>
+                <li><a href="#" class="secondStep">License/Approval</a></li>
             </ul>
         </div>
+
     </div>
     <div class="navigation my-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
@@ -40,17 +41,26 @@
                     data-bs-toggle="tab" href="#tabairport" aria-selected="false" role="tab" tabindex="-1">
                     Airport</button>
             </li>
+
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
+                    GSRM</button>
+            </li>
+
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                     data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab" tabindex="-1">
                     Others</button>
             </li>
+
+
         </ul>
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-            data-bs-target="#addNewLicense">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New License Approval
         </button>
@@ -135,357 +145,806 @@
     </div>
     <div class="tab-content">
         <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+            <div class="data-table table-responsive align-middle">
+                <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="licenceApprovalTable">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">License Approval</th>
+                            <th class="text-center align-middle text-nowrap px-5">No</th>
+                            <th class="text-center align-middle text-nowrap px-5">Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Abbr</th>
                             <th class="text-center align-middle text-nowrap px-5">Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Required for Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Send Notification</th>
+                            <th class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5">Service</th>
+                            <th class="text-center align-middle text-nowrap px-5">Notification</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td class="text-start">ZUEP-Background Check</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td class="text-start">Airport ID Validity</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td class="text-start">11.2.6 Aviation Security</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>4</td>
-                            <td class="text-start">Airport SMS</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>5</td>
-                            <td class="text-start">Apron Drivers License</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>6</td>
-                            <td class="text-start">Dangerous Goods</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>7</td>
-                            <td class="text-start">11.2.3.8-Baggage Reconciliation</td>
-                            <td>ALL</td>
-                            <td>Airport</td>
-                            <td></td>
-                            <td>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px"
-                                    viewBox="0 0 16 16">
-                                    <path
-                                        d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                    </path>
-                                </svg>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
-                                        data-bs-target="#editNewLicense">Edit</button>
-                                    <button type="button" class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
+
                     </tbody>
                 </table>
             </div>
         </div>
+        
         <div class="tab-pane fade" id="tabairline" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="data-table table-responsive align-middle">
+                <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airlineTable">
+                    <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Abbr</th>
+                        <th class="text-center align-middle text-nowrap px-5">Type</th>
+                        <th class="text-center align-middle text-nowrap px-5">Position</th>
+                        <th class="text-center align-middle text-nowrap px-5">Service</th>
+                        <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
+                    </tbody>
+                </table>
+            </div>
         </div>
+            
         <div class="tab-pane fade" id="tabairport" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="data-table table-responsive align-middle">
+                <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="airportTable">
+                    <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Abbr</th>
+                        <th class="text-center align-middle text-nowrap px-5">Type</th>
+                        <th class="text-center align-middle text-nowrap px-5">Position</th>
+                        <th class="text-center align-middle text-nowrap px-5">Service</th>
+                        <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
+                    </tbody>
+                </table>
+            </div>
         </div>
+             
         <div class="tab-pane fade" id="tabothers" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="data-table table-responsive align-middle">
+                <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="otherTypeTable">
+                    <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Abbr</th>
+                        <th class="text-center align-middle text-nowrap px-5">Type</th>
+                        <th class="text-center align-middle text-nowrap px-5">Position</th>
+                        <th class="text-center align-middle text-nowrap px-5">Service</th>
+                        <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
 
+                    </tbody>
+                </table>
+            </div>
         </div>
+            
+        <div class="tab-pane fade" id="tabgsrm" role="tabpanel">
+            <div class="data-table table-responsive align-middle">
+                <table class="table dataTable no-footer mt-4 align-middle tableStandard" id="gsrmTable">
+                    <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Abbr</th>
+                        <th class="text-center align-middle text-nowrap px-5">Type</th>
+                        <th class="text-center align-middle text-nowrap px-5">Position</th>
+                        <th class="text-center align-middle text-nowrap px-5">Service</th>
+                        <th class="text-center align-middle text-nowrap px-5">Notification</th>
+                        <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- GSRM data rows will go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
     </div>
-    <div class="modal fade" id="addNewLicense" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
-                        Add New License Approval
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Abbr</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Type</label>
-                            <div class="input-group">
-                                <select class=" input rounded">
-                                    <option value="">Airline</option>
-                                    <option value="">Airport</option>
-                                    <option value="">Others</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4 h-40px">
-                            <div class="form-check">
-                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
-                                    type="checkbox" value="" id="defaultCheck2">
-                            </div>
-                            <label class="w-125px text-dark">Required for Positions</label>
-                            <div class="input-group ps-2">
-                                <select class=" input rounded">
-                                    <option value="">Finance | Finance Assistant</option>
-                                    <option value="">Finance | Head of Finance</option>
-                                    <option value="">HR | Head of HR</option>
-                                    <option value="">HR | HR Assistant</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4 h-35px">
-                            <div class="form-check">
-                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
-                                    type="checkbox" value="" id="defaultCheck2">
-                            </div>
-                            <label class="w-125px text-dark">Required for Service</label>
-                            <div class="input-group ps-2">
-                                <select class=" input rounded">
-                                    <option value="">choose Service</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Send Notification</label>
-                            <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50" type="checkbox"
-                                    value="" id="defaultCheck1">
-                            </div>
-                        </div>
+    <div class="modal fade" id="addNewLicenseModal" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-light">
+                            <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
+                            Add New License Approval
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button class="submitButton">Create</button>
+                    <div class="modal-body py-2">
+                        <form id="approvalLicenceForm">
+                            <input type="hidden" id="license_id">
+                            <div class="row">
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Name</label>
+                                    <div class="input-group">
+                                        <input required type="text" name="name" id="name" autocomplete="off" class="input rounded">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Abbr</label>
+                                    <div class="input-group">
+                                        <input required type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-175px">Type</label>
+                                    <div class="input-group">
+                                        <select class="input rounded" data-control="select2" id="type" name="type">
+                                            <option value="" selected disabled>Type</option>
+                                            <option value="airline">Airline</option>
+                                            <option value="airport">Airport</option>
+                                            <option value="gsrm">Gsrm</option>
+                                            <option value="others">Others</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4 h-40px">
+                                    <div class="form-check">
+                                        <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                               type="checkbox" id="positionCheckBox">
+                                    </div>
+                                    <label class="w-150px text-dark">Required for Positions</label>
+                                    <div class="input-group">
+                                        <select class="input rounded" data-control="select2" id="position_id" name="position_id[]" multiple>
+                                            <option value="" disabled>Select Positions</option>
+                                            <!-- Options will be populated dynamically -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="col-sm-12 d-flex mt-4 h-35px">
+                                    <div class="form-check">
+                                        <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                               type="checkbox" id="serviceCheckBox">
+                                    </div>
+                                    <label class="w-150px text-dark">Required for Service</label>
+                                    <div class="input-group">
+                                        <select class="input rounded" data-control="select2" id="service_id" name="service_id[]" multiple="multiple">
+                                            <option value="" disabled>Select Services</option>
+                                            <!-- Options will be populated dynamically -->
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-3">
+                                    <label class="w-175px">Send Notification</label>
+                                    <div class="input-group form-check">
+                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" id="notificationCheckBox">
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="button" class="submitButton" id="submitlicenseform">Create</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="modal fade" id="editNewLicense" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
-                        Edit License Approval
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Abbr</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded " value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Type</label>
-                            <div class="input-group">
-                                <select class=" input rounded">
-                                    <option value="">Airline</option>
-                                    <option value="">Airport</option>
-                                    <option value="">Others</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4 h-40px">
-                            <div class="form-check">
-                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
-                                    type="checkbox" value="" id="defaultCheck2">
-                            </div>
-                            <label class="w-125px text-dark">Required for Positions</label>
-                            <div class="input-group ps-2">
-                                <select class=" input rounded">
-                                    <option value="">Finance | Finance Assistant</option>
-                                    <option value="">Finance | Head of Finance</option>
-                                    <option value="">HR | Head of HR</option>
-                                    <option value="">HR | HR Assistant</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4 h-35px">
-                            <div class="form-check">
-                                <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
-                                    type="checkbox" value="" id="defaultCheck2">
-                            </div>
-                            <label class="w-125px text-dark">Required for Service</label>
-                            <div class="input-group ps-2">
-                                <select class=" input rounded">
-                                    <option value="">choose Service</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-3">
-                            <label class="w-175px">Send Notification</label>
-                            <div class="input-group form-check">
-                                <input class="form-check-input border-dark border-opacity-50" type="checkbox"
-                                    value="" id="defaultCheck1">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
-                </div>
-            </div>
-        </div>
-    </div>
+
+
+
+    <?php $__env->startPush('scripts'); ?>
+            <script>
+                $(document).ready(function() {
+                    $('#position_id').select2({
+                        placeholder: "Select Positions",
+                        dropdownParent: $("#addNewLicenseModal")
+                    });
+
+                    $('#service_id').select2({
+                        placeholder: "Select Services",
+                        dropdownParent: $("#addNewLicenseModal")
+                    });
+
+                    $(document).on('click','#addNewLicense',function(){
+                        $("#addNewLicenseModal").modal("show");
+                        $('#approvalLicenceForm [data-control="select2"]').select2({ dropdownParent: "#addNewLicenseModal" });
+                    });
+
+                    var licenceapprovaltable = $('#licenceApprovalTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "<?php echo e(url('/admin/licence-approval')); ?>",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data":"name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editBtn_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+
+                        ],
+
+                        order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                    $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                        var searchText = $(this).val();
+                        licenceapprovaltable.search(searchText).draw();
+                    });
+
+                    $('#positionCheckBox').on('change', function() {
+                        if ($(this).is(':checked')) {
+                            $.ajax({
+                                type: 'GET',
+                                url: '/get-positions',  // Adjust the URL for your backend route
+                                success: function(response) {
+                                    let positionSelect = $('#position_id');
+                                    positionSelect.empty();  // Clear previous options
+                                    positionSelect.append('<option value="" disabled selected>Choose Position</option>');
+
+                                    response.positions.forEach(function(position) {
+                                        positionSelect.append('<option value="' + position.id + '">' + position.name + '</option>');
+                                    });
+
+                                    // Reinitialize Select2 after content change
+                                    positionSelect.select2();
+                                },
+                                error: function(xhr, status, error) {
+                                    console.error('Failed to fetch positions:', error);
+                                }
+                            });
+                        } else {
+                            $('#position_id').empty().append('<option value="" disabled selected>Position</option>');
+                            $('#position_id').select2();
+                        }
+                    });
+                    $('#serviceCheckBox').on('change', function() {
+                        if ($(this).is(':checked')) {
+                            $.ajax({
+                                type: 'GET',
+                                url: '/get-services',  // Adjust the URL for your backend route
+                                success: function(response) {
+                                    let serviceSelect = $('#service_id');
+                                    serviceSelect.empty();  // Clear previous options
+                                    serviceSelect.append('<option value="" disabled selected>Choose Service</option>');
+
+                                    response.services.forEach(function(service) {
+                                        serviceSelect.append('<option value="' + service.id + '">' + service.abbr + '</option>');
+                                    });
+
+                                    // Reinitialize Select2 after content change
+                                    serviceSelect.select2();
+                                },
+                                error: function(xhr, status, error) {
+                                    console.error('Failed to fetch services:', error);
+                                }
+                            });
+                        } else {
+                            $('#service_id').empty().append('<option value="" disabled selected>Service</option>');
+                            $('#service_id').select2();
+                        }
+                    });
+
+                    $('#submitlicenseform').on('click', function() {
+                        const id = $('#license_id').val();
+                        const name = $('#name').val();
+                        const abbr = $('#abbr').val();
+                        const type = $('#type').val();
+                        const isPositionRequired = $('#positionCheckBox').is(':checked');
+                        const isServiceRequired = $('#serviceCheckBox').is(':checked');
+                        const notification = $('#notificationCheckBox').is(':checked');
+
+                        // Collect selected values or empty arrays if not required
+                        const positionIds = isPositionRequired ? $('#position_id').val() || [] : [];
+                        const serviceIds = isServiceRequired ? $('#service_id').val() || [] : [];
+
+                        const payload = {
+                            name: name,
+                            abbr: abbr,
+                            type: type,
+                            isPositionRequired: isPositionRequired,
+                            position_id: positionIds,
+                            isServiceRequired: isServiceRequired,
+                            service_id: serviceIds,
+                            notification: notification
+                        };
+
+                        const method = id ? 'PUT' : 'POST';
+                        const url = '/license-approval/' + (id ? 'update/' + id : 'add');
+
+                        $.ajax({
+                            type: method,
+                            url: url,
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            data: JSON.stringify(payload),
+                            contentType: 'application/json',
+                            success: function(response) {
+                                $("#approvalLicenceForm")[0].reset();
+                                $('#position_id').val(null).trigger('change');
+                                $('#service_id').val(null).trigger('change');
+                                $('#positionCheckBox').prop('checked', false);
+                                $('#serviceCheckBox').prop('checked', false);
+                                $('#notificationCheckBox').prop('checked', false);
+
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: 'License approval ' + (id ? 'updated' : 'saved') + ' successfully',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+
+                                $('#addNewLicenseModal').modal('hide');
+                                $('#licenceApprovalTable').DataTable().ajax.reload();
+                                $('#airlineTable').DataTable().ajax.reload();
+                                $('#airportTable').DataTable().ajax.reload();
+                                $('#otherTypeTable').DataTable().ajax.reload();
+                            },
+                            error: function(xhr, status, error) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Failed to ' + (id ? 'update' : 'save') + ' license approval'
+                                });
+                            }
+                        });
+                    });
+
+
+                    $(document).on('click', '.editBtn', function() {
+                        var id = $(this).data('id');
+
+                        $.ajax({
+                            url: '/license-approval/edit/' + id,
+                            type: 'GET',
+                            success: function(response) {
+                                var license = response.license_approval;
+                                var positions = response.positions;
+                                var services = response.services;
+
+
+                                $('#license_id').val(license.id);
+                                $('#name').val(license.name);
+                                $('#abbr').val(license.abbr);
+                                $('#type').val(license.type).trigger('change');  // Trigger Select2 change event
+                                $('#positionCheckBox').prop('checked', license.require_position);
+                                $('#serviceCheckBox').prop('checked', license.require_service);
+
+                                // Populate the position select
+                                var positionSelect = $('#position_id');
+                                positionSelect.empty();  // Clear previous options
+                                positionSelect.append('<option value="" disabled>Select Positions</option>');
+
+                                if (positions && positions.length > 0) {
+                                    positions.forEach(function(position) {
+                                        var selected = license.position_id.includes(position.id) ? 'selected' : '';
+                                        positionSelect.append('<option value="' + position.id + '" ' + selected + '>' + position.name + '</option>');
+                                    });
+                                }
+
+                                // Reinitialize Select2 after content change
+                                positionSelect.trigger('change');  // Update Select2 UI
+
+                                // Populate the service select
+                                var serviceSelect = $('#service_id');
+                                serviceSelect.empty();
+                                serviceSelect.append('<option value="" disabled>Select Services</option>');
+
+                                if (services && services.length > 0) {
+                                    services.forEach(function(service) {
+                                        var selected = license.service_id.includes(service.id) ? 'selected' : '';
+                                        serviceSelect.append('<option value="' + service.id + '" ' + selected + '>' + service.abbr + '</option>');
+                                    });
+                                }
+
+                                // Reinitialize Select2 after content change
+                                serviceSelect.trigger('change');  // Update Select2 UI
+
+
+                                $('#notificationCheckBox').prop('checked', license.notification);
+
+
+                                $(".modal-title").text("Edit License Approval");
+                                $("#submitlicenseform").text("Update");
+
+                                // Show the modal
+                                $('#addNewLicenseModal').modal('show');
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error fetching license approval:', error);
+                            }
+                        });
+                    });
+
+
+                    $('#licenceApprovalTable').on('click', '.deleteLicense', function() {
+                        var id = $(this).data('id');
+                        Swal.fire({
+                            title: 'Are you sure?',
+                            text: 'You are about to delete this license approval.',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Yes, delete it!',
+                            cancelButtonText: 'Cancel'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                $.ajax({
+                                    url: '/license-approval/delete/' + id,
+                                    type: 'DELETE',
+                                    headers: {
+                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                    },
+                                    success: function(response) {
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Success',
+                                            text: 'License approval deleted successfully.',
+                                            showConfirmButton: false,
+                                            timer: 1500
+                                        });
+                                        // Reload the table after deletion
+                                        $('#licenceApprovalTable').DataTable().ajax.reload();
+                                        $('#airlineTable').DataTable().ajax.reload();
+                                        $('#airportTable').DataTable().ajax.reload();
+                                        $('#otherTypeTable').DataTable().ajax.reload();
+                                    },
+                                    error: function(xhr, status, error) {
+                                        Swal.fire({
+                                            icon: 'error',
+                                            title: 'Error',
+                                            text: 'Failed to delete license approval: ' + error
+                                        });
+                                    }
+                                });
+                            }
+                        });
+                    });
+
+
+                    $('#addNewLicenseModal').on('hide.bs.modal', function () {
+                        $("#approvalLicenceForm")[0].reset();
+                        $('#position_id').val(null).trigger('change');
+                        $('#service_id').val(null).trigger('change');
+                        $('#positionCheckBox').prop('checked', false);
+                        $('#serviceCheckBox').prop('checked', false);
+                        $('#notificationCheckBox').prop('checked', false);
+                    });
+
+                  // Show Airline Type Index
+                    var airlinetable = $('#airlineTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "<?php echo e(url('/airline-index')); ?>",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data":"name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editBtn_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+
+                        ],
+
+                        order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                  // Show Airport Type Index
+                   var airporttable  = $('#airportTable').DataTable({
+                       "processing": true,
+                       "serverSide": true,
+                       "ajax": "<?php echo e(url('/airport-index')); ?>",
+                       "pageLength": 500,
+                       "columns": [
+                           {
+                               "data": "DT_RowIndex",
+                               "orderable": true,
+                           },
+                           {
+                               "data":"name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data":"abbr",
+                               "class": "text-nowrap",
+                               render: function (data, type, row) {
+                                   return data ? data : "-";
+                               }
+                           },
+                           {
+                               "data":"type",
+                               "class": "text-nowrap",
+                               render: function (data, type, row) {
+                                   return data ? data : "-";
+                               }
+                           },
+                           {
+                               "data":"position_name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data":"service_name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data": "notification",
+                               class: "text-nowrap px-5",
+                               render: function (data, type, row) {
+                                   if (data === 1) {
+                                       return '<span class="badge badge-light-success">Yes</span>';
+                                   } else {
+                                       return '<span class="badge badge-light-danger">No</span>';
+                                   }
+                               }
+                           },
+
+                           {
+                               "data": null,
+                               "class": "text-nowrap",
+                               "orderable": false,
+                               "searchable": false,
+
+                               "render": function(data, type, row) {
+                                   var editBtnId = 'editBtn_' + row.id;
+                                   var deleteBtnId = 'deleteBtn_' + row.id;
+                                   return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
+                                       '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                               }
+                           }
+
+                       ],
+
+                       order: [[1, 'ASC']] // Initial sorting
+                   });
+
+                   //Show otherTypeTable Index
+                    var othertypetable = $('#otherTypeTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "<?php echo e(url('/otherType-index')); ?>",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data":"name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editBtn_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+
+                        ],
+
+                        order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                    // Show GSRM Type Index
+                    var gsrmtable = $('#gsrmTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "<?php echo e(url('/gsrm-index')); ?>",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    return data === 1
+                                        ? '<span class="badge badge-light-success">Yes</span>'
+                                        : '<span class="badge badge-light-danger">No</span>';
+                                }
+                            },
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editBtn_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+                        ],
+                        "order": [[1, 'ASC']] // Initial sorting
+                    });
+
+                });
+            </script>
+
+    <?php $__env->stopPush(); ?>
+
+
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
 <?php if (isset($__attributesOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>

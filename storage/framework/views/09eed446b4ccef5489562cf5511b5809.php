@@ -58,15 +58,15 @@
             <tr class="align-middle">
                 <th class="align-middle text-center px-5" rowspan="2">No.</th>
                 <th class="px-5" rowspan="2">Service</th>
-                <th class="px-5" rowspan="2">Decode</th>
+                <th class="px-5" rowspan="2">Configuration Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="6">
-                    Turnaround Services
+                <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
+                    Services
                 </th>
-                <th nowrap="nowrap" colspan="6" class="text-center">
+                <th nowrap="nowrap" colspan="5" class="text-center">
                     Arrival Services
                 </th>
-                <th nowrap="nowrap" colspan="6" class="text-center">
+                <th nowrap="nowrap" colspan="5" class="text-center">
                     Departure Services
                 </th>
                 <th nowrap="nowrap" colspan="2" class="px-5 text-center">
@@ -75,32 +75,44 @@
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td nowrap="nowrap" class="px-5">Config </td>
-                <td nowrap="nowrap" class="px-5">Staff Req </td>
-                <td nowrap="nowrap" class="px-5">Staff Min </td>
-                <td nowrap="nowrap" class="px-6">Report Time </td>
+                <td nowrap="nowrap" class="px-5">Staff Req
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Min
+                </td>
+                <td nowrap="nowrap" class="px-6">Report
+                    Time
+                </td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration </td>
-
-                <td nowrap="nowrap" class="px-5">Config </td>
-                <td nowrap="nowrap" class="px-5">Staff Req</td>
-                <td nowrap="nowrap" class="px-5">Staff Min</td>
-                <td nowrap="nowrap" class="px-6">Report Time</td>
+                <td nowrap="nowrap"> &nbsp;Duration
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Req
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Min
+                </td>
+                <td nowrap="nowrap" class="px-6">Report
+                    Time
+                </td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration</td>
-
-                <td nowrap="nowrap" class="px-5">Config </td>
-                <td nowrap="nowrap" class="px-5">Staff Req</td>
-                <td nowrap="nowrap" class="px-5">Staff Min</td>
-                <td nowrap="nowrap" class="px-6">Report Time</td>
+                <td nowrap="nowrap"> &nbsp;Duration
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Req
+                </td>
+                <td nowrap="nowrap" class="px-5">Staff Min
+                </td>
+                <td nowrap="nowrap" class="px-6">Report
+                    Time
+                </td>
                 <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration</td>
-
-                <td nowrap="nowrap" class="px-5">From</td>
-                <td nowrap="nowrap" class="px-5">To</td>
+                <td nowrap="nowrap"> &nbsp;Duration
+                </td>
+                <td nowrap="nowrap" class="px-5">
+                    From</td>
+                <td nowrap="nowrap" class="px-5">To
+                </td>
             </tr>
         </thead>
     </table>
+    
 </div>
 
 <div class="modal fade" id="addServicesToAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
@@ -876,7 +888,7 @@
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_sla')) {
                 $('#kt_table_handling_airline_sla').DataTable().destroy();
             }
-            Slatables = $('#kt_table_handling_airline_sla').DataTable({
+            /*Slatables = $('#kt_table_handling_airline_sla').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: {
@@ -944,8 +956,9 @@
                         }
                     });
                 }
-            });
-            /*Slatables = $('#kt_table_handling_airline_sla').DataTable({
+            });*/
+
+            Slatables = $('#kt_table_handling_airline_sla').DataTable({
                 processing: true,
                 serverSide: true,
                 searching: false,
@@ -970,8 +983,11 @@
                         class: 'text-nowrap text-start h-40px'
                     },
                     {
-                        data: 'name',
-                        class: 'text-nowrap text-start'
+                        data: 'configuration_type',
+                        class: 'text-nowrap text-start',
+                        render: function(data) {
+                            return data ?data:"";
+                        }
                     },
                     {
                         data: 'include_all_stations',
@@ -980,9 +996,6 @@
                                 '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
                                 '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path></svg>';
                         }
-                    },
-                    {
-                        data: 'type'
                     },
                     {
                         data: 'turn_staff_req'
@@ -1111,10 +1124,10 @@
                         name: 'Actions',
                         render: function(data, type, row) {
                             var actions = '';
-                            var editUrl = "<?php echo e(route('admin.airline.edit-sla', ':id')); ?>".replace(':id', row
-                                .id);
+                            // var editUrl = "<?php echo e(route('admin.airline.edit-sla', ':id')); ?>".replace(':id', row
+                            //     .id);
                             actions +=
-                                '<a href="javascript:void(0);" class="editBtn  editBtn-sla p-1 rounded-start" data-id="' +
+                                '<a href="javascript:void(0);" class="editBtn-sla p-1 rounded-start" data-id="' +
                                 row.id + '">Edit</a>';
                             var deleteUrl = "<?php echo e(route('admin.airline.delete-sla', ':id')); ?>".replace(':id',
                                 row.id);
@@ -1127,7 +1140,7 @@
                     },
                 ],
 
-            });*/
+            });
         }
 
         $(document).ready(function() {
@@ -1289,7 +1302,6 @@
                     },
                     success: function(data) {
                         if (data.status === 'success') {
-                            Slatables.ajax.reload();
                             $("#editservicesSla").modal("hide");
 
                             // $('#editservicesSla').removeClass('show');
@@ -1302,6 +1314,7 @@
                                 timer: 1500,
                                 showConfirmButton: false
                             });
+                            // Slatables.ajax.reload();
                         } else {
                             console.error('Update failed:', data.message);
                             Swal.fire({
@@ -1570,6 +1583,9 @@
                                     $("#serviceSettingModal").modal('hide');
                                     $("#serviceSettingForm")[0].reset();
                                     toastr.success("Success", data.message, '');
+                                    Slatables.ajax.reload();
+                                    // var $section = $('#airport-filter');
+                                    // $section.load(window.location.href + ' #airport-filter > *');
                                 }
                             },
                             error: function(xhr, status, error) {

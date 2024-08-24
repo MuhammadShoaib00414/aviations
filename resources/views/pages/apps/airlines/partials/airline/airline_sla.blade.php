@@ -1176,10 +1176,10 @@
                         name: 'Actions',
                         render: function(data, type, row) {
                             var actions = '';
-                            var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
-                                .id);
+                            // var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
+                            //     .id);
                             actions +=
-                                '<a href="javascript:void(0);" class="editBtn  editBtn-sla p-1 rounded-start" data-id="' +
+                                '<a href="javascript:void(0);" class="editBtn-sla p-1 rounded-start" data-id="' +
                                 row.id + '">Edit</a>';
                             var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}".replace(':id',
                                 row.id);
@@ -1354,7 +1354,6 @@
                     },
                     success: function(data) {
                         if (data.status === 'success') {
-                            Slatables.ajax.reload();
                             $("#editservicesSla").modal("hide");
 
                             // $('#editservicesSla').removeClass('show');
@@ -1367,6 +1366,7 @@
                                 timer: 1500,
                                 showConfirmButton: false
                             });
+                            // Slatables.ajax.reload();
                         } else {
                             console.error('Update failed:', data.message);
                             Swal.fire({
@@ -1636,6 +1636,8 @@
                                     $("#serviceSettingForm")[0].reset();
                                     toastr.success("Success", data.message, '');
                                     Slatables.ajax.reload();
+                                    // var $section = $('#airport-filter');
+                                    // $section.load(window.location.href + ' #airport-filter > *');
                                 }
                             },
                             error: function(xhr, status, error) {
