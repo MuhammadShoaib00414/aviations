@@ -12,7 +12,7 @@
     <script>
         var baseUrl = "{{ url('/') }}";
     </script>
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
     {!! includeFavicon() !!}
     {!! includeFonts() !!}
     @foreach (getGlobalAssets('css') as $path)
@@ -24,6 +24,7 @@
     @foreach (getCustomCss() as $path)
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @stack('styles')
     @livewireStyles
 </head>

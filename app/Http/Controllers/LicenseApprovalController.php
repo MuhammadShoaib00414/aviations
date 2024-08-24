@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Admin\LicenseApproval;
-use App\Models\Admin\Position;
+use App\Models\Position;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
@@ -54,7 +54,6 @@ class LicenseApprovalController extends Controller
 
     public function LicenseApprovalSave(Request $request)
     {
-//        dd($request->all());
         try {
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
@@ -72,7 +71,7 @@ class LicenseApprovalController extends Controller
 
             return response()->json(['message' => 'License approval saved successfully'], 201);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
+            return response()->json(['error' => $e->getMessage()], 500);
         }
     }
 
@@ -323,6 +322,13 @@ class LicenseApprovalController extends Controller
 
     public function attachLicense(Request $request)
     {
+        $savedLicense = AirlineLicense::where('service_id', $request->service_id)
+            ->where('airline_id', $request->airline_id)->first();
+
+        if($savedLicense) {
+            $savedLicense->delete();
+        }
+
         $attchLicense = new AirlineLicense();
         $attchLicense->license_id = json_encode($request->license_ids);
         $attchLicense->airline_id = $request->airline_id;

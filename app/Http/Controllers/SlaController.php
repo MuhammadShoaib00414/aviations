@@ -35,7 +35,7 @@ class SlaController extends Controller
                 }
             });
 
-            $data = $query->get();
+            $data = $query->where('status','Active')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->editColumn('configuration_type', function ($row) {
@@ -691,5 +691,14 @@ class SlaController extends Controller
             DB::rollback();
             return ajax_form_response($msg, false, 'error_exception');
         }
+    }
+
+    public function editConfig(Request $request)
+    {
+        $ass = AirlineSlaService::with('airlineSla')->where('id',$request->airline_sla_service_id)->first();
+        if (!empty($ass)) {
+            return $ass;
+        }
+        return view('pages.apps.airlines.partials.airline.edit_airline_sla_setting');
     }
 }

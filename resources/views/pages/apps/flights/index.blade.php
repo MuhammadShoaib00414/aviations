@@ -4,7 +4,6 @@
     @endsection
 
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <style>
             .width100 {

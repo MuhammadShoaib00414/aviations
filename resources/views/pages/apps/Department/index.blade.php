@@ -110,71 +110,246 @@
                     </thead>
 
                     <tbody>
-                        @foreach ($departments as $department)
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-                                <td class="text-nowrap text-start">{{ $department->name }}</td>
-                                <td>{{ $department->employees->count() }}</td>
-                                <td>
+                        @if(isset($departments) && count($departments) > 0)
+                            @foreach ($departments as $department)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td class="text-nowrap text-start">{{ $department->name }}</td>
+                                    <td>{{ $department->employees->count() }}</td>
+                                    <td>
 
-                                    @if ($department->sub_department)
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                        <path
-                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                        </path>
-                                    </svg>
-                                @else
-                                    <i  style="color: #ff0000;">
-                                        <span class="">x</span>
-                                    </i>
-                                @endif
-                                </td>
-                                <td>
-                                    @if ($department->library)
-                                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                        <path
-                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                        </path>
-                                    </svg>
-                                @else
-                                    <i  style="color: #ff0000;">
-                                        <span class="">x</span>
-                                    </i>
-                                @endif
-
-                                </td>
-                                <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
-                                <td class="text-start">
-                                    <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                        <a href="{{ url('organisation-department/' . $department->id) }}">
-                                            <button type="button" class="blueBtn rounded-start">Organisation</button>
-                                        </a>
-                                        <button type="button" class="editBtn" data-bs-toggle="modal"
-                                            data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
                                         @if ($department->sub_department)
-                                            <button type="button" class="bg-primary-active text-white border-0"
-                                                data-bs-toggle="modal" data-bs-target="#subDepartment"
-                                                data-department-id="{{ $department->id }}">Sub-Department</button>
-                                        @endif
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                            class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                            <path
+                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                            </path>
+                                        </svg>
+                                    @else
+                                        <i  style="color: #ff0000;">
+                                            <span class="">x</span>
+                                        </i>
+                                    @endif
+                                    </td>
+                                    <td>
+                                        @if ($department->library)
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                            class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                            <path
+                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                            </path>
+                                        </svg>
+                                    @else
+                                        <i  style="color: #ff0000;">
+                                            <span class="">x</span>
+                                        </i>
+                                    @endif
 
-                                        <a href="{{ url('positions-department/' . $department->id) }}">
-                                            <button type="button" class="greenBtn">Positions</button>
-                                        </a>
+                                    </td>
+                                    <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
+                                    <td class="text-start">
+                                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                            <a href="{{ url('organisation-department/' . $department->id) }}">
+                                                <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                            </a>
+                                            <button type="button" class="editBtn" data-bs-toggle="modal"
+                                                data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
+                                            @if ($department->sub_department)
+                                                <button type="button" class="bg-primary-active text-white border-0"
+                                                    data-bs-toggle="modal" data-bs-target="#subDepartment"
+                                                    data-department-id="{{ $department->id }}">Sub-Department</button>
+                                            @endif
+
+                                            <a href="{{ url('positions-department/' . $department->id) }}">
+                                                <button type="button" class="greenBtn">Positions</button>
+                                            </a>
 
 
-                                        <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                            data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
+                                            <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
+                                                data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
 
+                                        </div>
+                                    </td>
+                                    <form action="{{ route('admin.departments.update', $department->id) }}"
+                                        method="POST">
+                                        @csrf
+                                        @method('PUT')
+                                        <div class="modal fade" id="editDepartment{{ $department->id }}" tabindex="-1"
+                                            role="dialog" aria-labelledby="editDepartmentLabel{{ $department->id }}"
+                                            aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content bg-light">
+                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                        <h5 class="modal-title fs-6 text-white fw-light">
+                                                            <img class="py-2 px-1"
+                                                                src="{{ asset('assets/media/modal-icon.png') }}"
+                                                                height="35px">
+                                                            Edit Department
+                                                        </h5>
+                                                        <button type="button"
+                                                            class="close w-30px rounded-circle deleteBtn"
+                                                            data-bs-dismiss="modal" aria-label="Close">
+                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body py-2">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-175px">Name</label>
+                                                                <div class="input-group w-75">
+
+                                                                    <input type="text" class="input rounded"
+                                                                        id="name" name="name"
+                                                                        value="{{ $department->name }}">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-150px">Library</label>
+                                                                <div class="input-group w-25px ps-2">
+                                                                    <input class="input rounded h-20px w-20px"
+                                                                        type="checkbox" id="library" name="library"
+                                                                        {{ $department->library ? 'checked' : '' }}
+                                                                        value="1">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 d-flex mt-4">
+
+                                                                <label class="w-150px" for="sub_department">Sub
+                                                                    Department</label>
+                                                                <div class="input-group w-25px ps-2">
+
+                                                                    <input class="input rounded h-20px w-20px"
+                                                                        type="checkbox" id="toggleInputButton"
+                                                                        name="sub_department"
+                                                                        {{ $department->sub_department ? 'checked' : '' }}
+                                                                        value="1">
+                                                                </div>
+                                                            </div>
+                                                            <div id="toggleInput">
+                                                                <div class="row">
+                                                                    <div class="col-sm-12 d-flex mt-4">
+                                                                        <label class="w-175px"
+                                                                            for="sub_department_name">Sub Department
+                                                                            Name</label>
+                                                                        <div class="input-group w-75">
+                                                                            <input type="text" class="input rounded"
+                                                                                id="sub_department_name"
+                                                                                name="sub_department_name"
+                                                                                value="{{ $department->subDepartments->first()->name ?? '' }}">
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer pt-0">
+                                                        <button type="submit" class="submitButton">Update</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    <!-- Delete confirmation modal -->
+
+                                    <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
+                                        role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
+                                        aria-hidden="true">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content bg-light">
+                                                <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                    <h5 class="modal-title fs-6 text-white fw-light"
+                                                        id="confirmDeleteLabel{{ $department->id }}">
+                                                        <img class="py-2 px-1"
+                                                            src="{{ asset('assets/media/modal-icon.png') }}"
+                                                            height="35px">
+                                                        Confirm Delete
+                                                    </h5>
+                                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                        data-bs-dismiss="modal" aria-label="Close">
+                                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                    </button>
+                                                </div>
+                                                <div class="modal-body py-2 p-10"
+                                                    style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
+
+                                                    Are you sure you want to delete department "{{ $department->name }}"?
+
+                                                </div>
+
+                                                <div class="modal-footer pt-0">
+                                                    <!-- Delete button -->
+                                                    <form
+                                                        action="{{ route('admin.departments.destroy', $department->id) }}"
+                                                        method="POST">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit"
+                                                            class="btn btn-danger  btn-sm">Delete</button>
+                                                    </form>
+                                                    <!-- Cancel button -->
+                                                    <button type="button" class="btn btn-secondary  btn-sm"
+                                                        data-dismiss="modal" data-bs-dismiss="modal"
+                                                        aria-label="Close">Cancel</button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                </td>
-                                <form action="{{ route('admin.departments.update', $department->id) }}"
-                                    method="POST">
-                                    @csrf
-                                    @method('PUT')
-                                    <div class="modal fade" id="editDepartment{{ $department->id }}" tabindex="-1"
-                                        role="dialog" aria-labelledby="editDepartmentLabel{{ $department->id }}"
+
+                                    {{-- sub department add --}}
+                                    <form
+                                        action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
+                                        method="POST">
+                                        @csrf
+                                        <div class="modal fade" id="addSubdepartment" tabindex="-1" role="dialog"
+                                            aria-hidden="true">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content bg-light">
+                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                        <h5 class="modal-title fs-6 text-white fw-ligh">
+                                                            <img class="py-2 px-1"
+                                                                src="{{ asset('assets/media/modal-icon.png') }}"
+                                                                height="35px">
+                                                            Add New Sub Department
+                                                        </h5>
+                                                        <button type="button"
+                                                            class="close w-30px rounded-circle deleteBtn"
+                                                            data-bs-dismiss="modal" aria-label="Close">
+                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="modal-body py-2">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-175px">Name</label>
+                                                                <div class="input-group w-75">
+                                                                    <input required="" type="text" name="name"
+                                                                        autocomplete="off" class="input rounded "
+                                                                        value="" required>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-175px">Position</label>
+                                                                <div class="input-group w-75">
+                                                                    <input required="" type="text" name="position"
+                                                                        autocomplete="off" class="input rounded "
+                                                                        value="">
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer pt-0">
+                                                        <button class="submitButton submitButton-red"
+                                                            data-bs-toggle="modal" data-bs-target="#subDepartment"
+                                                            data-department-id="{{ $department->id }}">Back</button>
+                                                        <button class="submitButton">Add</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </form>
+                                    {{-- edit sub department --}}
+                                    <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog"
                                         aria-hidden="true">
                                         <div class="modal-dialog" role="document">
                                             <div class="modal-content bg-light">
@@ -183,221 +358,48 @@
                                                         <img class="py-2 px-1"
                                                             src="{{ asset('assets/media/modal-icon.png') }}"
                                                             height="35px">
-                                                        Edit Department
+                                                        Edit Sub Department
                                                     </h5>
-                                                    <button type="button"
-                                                        class="close w-30px rounded-circle deleteBtn"
+                                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
                                                         data-bs-dismiss="modal" aria-label="Close">
                                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                     </button>
                                                 </div>
                                                 <div class="modal-body py-2">
-                                                    <div class="row">
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-175px">Name</label>
-                                                            <div class="input-group w-75">
-
-                                                                <input type="text" class="input rounded"
-                                                                    id="name" name="name"
-                                                                    value="{{ $department->name }}">
+                                                    <form id="editSubdepartmentForm" method="POST">
+                                                        @csrf
+                                                        @method('PUT')
+                                                        <input type="hidden" name="subdepartment_id" value="">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-175px">Name</label>
+                                                                <div class="input-group w-75">
+                                                                    <input required="" type="text" name="name"
+                                                                        autocomplete="off" class="input rounded "
+                                                                        value="">
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-150px">Library</label>
-                                                            <div class="input-group w-25px ps-2">
-                                                                <input class="input rounded h-20px w-20px"
-                                                                    type="checkbox" id="library" name="library"
-                                                                    {{ $department->library ? 'checked' : '' }}
-                                                                    value="1">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-12 d-flex mt-4">
-
-                                                            <label class="w-150px" for="sub_department">Sub
-                                                                Department</label>
-                                                            <div class="input-group w-25px ps-2">
-
-                                                                <input class="input rounded h-20px w-20px"
-                                                                    type="checkbox" id="toggleInputButton"
-                                                                    name="sub_department"
-                                                                    {{ $department->sub_department ? 'checked' : '' }}
-                                                                    value="1">
-                                                            </div>
-                                                        </div>
-                                                        <div id="toggleInput">
-                                                            <div class="row">
-                                                                <div class="col-sm-12 d-flex mt-4">
-                                                                    <label class="w-175px"
-                                                                        for="sub_department_name">Sub Department
-                                                                        Name</label>
-                                                                    <div class="input-group w-75">
-                                                                        <input type="text" class="input rounded"
-                                                                            id="sub_department_name"
-                                                                            name="sub_department_name"
-                                                                            value="{{ $department->subDepartments->first()->name ?? '' }}">
-                                                                    </div>
+                                                            <div class="col-sm-12 d-flex mt-4">
+                                                                <label class="w-175px">Position</label>
+                                                                <div class="input-group w-75">
+                                                                    <input required="" type="text" name="position" autocomplete="off" class="input rounded" value="">
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer pt-0">
-                                                    <button type="submit" class="submitButton">Update</button>
+                                                        <div class="modal-footer pt-0">
+                                                            <button type="button" class="submitButton submitButton-red"
+                                                                data-bs-dismiss="modal">Back</button>
+                                                            <button type="submit" class="submitButton">Save</button>
+                                                        </div>
+                                                    </form>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                </form>
-                                <!-- Delete confirmation modal -->
 
-                                <div class="modal fade" id="confirmDelete{{ $department->id }}" tabindex="-1"
-                                    role="dialog" aria-labelledby="confirmDeleteLabel{{ $department->id }}"
-                                    aria-hidden="true">
-                                    <div class="modal-dialog" role="document">
-                                        <div class="modal-content bg-light">
-                                            <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                <h5 class="modal-title fs-6 text-white fw-light"
-                                                    id="confirmDeleteLabel{{ $department->id }}">
-                                                    <img class="py-2 px-1"
-                                                        src="{{ asset('assets/media/modal-icon.png') }}"
-                                                        height="35px">
-                                                    Confirm Delete
-                                                </h5>
-                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body py-2 p-10"
-                                                style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
-
-                                                Are you sure you want to delete department "{{ $department->name }}"?
-
-                                            </div>
-
-                                            <div class="modal-footer pt-0">
-                                                <!-- Delete button -->
-                                                <form
-                                                    action="{{ route('admin.departments.destroy', $department->id) }}"
-                                                    method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit"
-                                                        class="btn btn-danger  btn-sm">Delete</button>
-                                                </form>
-                                                <!-- Cancel button -->
-                                                <button type="button" class="btn btn-secondary  btn-sm"
-                                                    data-dismiss="modal" data-bs-dismiss="modal"
-                                                    aria-label="Close">Cancel</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- sub department add --}}
-                                <form
-                                    action="{{ route('admin.departments.sub_departments-store', ['departmentId' => $department->id]) }}"
-                                    method="POST">
-                                    @csrf
-                                    <div class="modal fade" id="addSubdepartment" tabindex="-1" role="dialog"
-                                        aria-hidden="true">
-                                        <div class="modal-dialog" role="document">
-                                            <div class="modal-content bg-light">
-                                                <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                    <h5 class="modal-title fs-6 text-white fw-ligh">
-                                                        <img class="py-2 px-1"
-                                                            src="{{ asset('assets/media/modal-icon.png') }}"
-                                                            height="35px">
-                                                        Add New Sub Department
-                                                    </h5>
-                                                    <button type="button"
-                                                        class="close w-30px rounded-circle deleteBtn"
-                                                        data-bs-dismiss="modal" aria-label="Close">
-                                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                    </button>
-                                                </div>
-                                                <div class="modal-body py-2">
-                                                    <div class="row">
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-175px">Name</label>
-                                                            <div class="input-group w-75">
-                                                                <input required="" type="text" name="name"
-                                                                    autocomplete="off" class="input rounded "
-                                                                    value="" required>
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-175px">Position</label>
-                                                            <div class="input-group w-75">
-                                                                <input required="" type="text" name="position"
-                                                                    autocomplete="off" class="input rounded "
-                                                                    value="">
-                                                            </div>
-                                                        </div>
-
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer pt-0">
-                                                    <button class="submitButton submitButton-red"
-                                                        data-bs-toggle="modal" data-bs-target="#subDepartment"
-                                                        data-department-id="{{ $department->id }}">Back</button>
-                                                    <button class="submitButton">Add</button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                                {{-- edit sub department --}}
-                                <div class="modal fade" id="editSubdepartment" tabindex="-1" role="dialog"
-                                    aria-hidden="true">
-                                    <div class="modal-dialog" role="document">
-                                        <div class="modal-content bg-light">
-                                            <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                <h5 class="modal-title fs-6 text-white fw-light">
-                                                    <img class="py-2 px-1"
-                                                        src="{{ asset('assets/media/modal-icon.png') }}"
-                                                        height="35px">
-                                                    Edit Sub Department
-                                                </h5>
-                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                                    data-bs-dismiss="modal" aria-label="Close">
-                                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                </button>
-                                            </div>
-                                            <div class="modal-body py-2">
-                                                <form id="editSubdepartmentForm" method="POST">
-                                                    @csrf
-                                                    @method('PUT')
-                                                    <input type="hidden" name="subdepartment_id" value="">
-                                                    <div class="row">
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-175px">Name</label>
-                                                            <div class="input-group w-75">
-                                                                <input required="" type="text" name="name"
-                                                                    autocomplete="off" class="input rounded "
-                                                                    value="">
-                                                            </div>
-                                                        </div>
-                                                        <div class="col-sm-12 d-flex mt-4">
-                                                            <label class="w-175px">Position</label>
-                                                            <div class="input-group w-75">
-                                                                <input required="" type="text" name="position" autocomplete="off" class="input rounded" value="">
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="modal-footer pt-0">
-                                                        <button type="button" class="submitButton submitButton-red"
-                                                            data-bs-dismiss="modal">Back</button>
-                                                        <button type="submit" class="submitButton">Save</button>
-                                                    </div>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </tr>
-                        @endforeach
+                                </tr>
+                            @endforeach
+                        @endif
                     </tbody>
                 </table>
             </div>

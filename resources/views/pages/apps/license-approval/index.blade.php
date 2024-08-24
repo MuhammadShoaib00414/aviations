@@ -7,7 +7,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">License/Approval</a></li>
+                <li><a href="#" class="secondStep">License/Approval</a></li>
             </ul>
         </div>
 
@@ -294,7 +294,7 @@
                                     </div>
                                     <label class="w-150px text-dark">Required for Positions</label>
                                     <div class="input-group">
-                                        <select class="input rounded" data-control="select2" id="position_id" name="position_id[]" multiple>
+                                        <select class="input rounded" id="position_id" name="position_id[]" multiple>
                                             <option value="" disabled>Select Positions</option>
                                             <!-- Options will be populated dynamically -->
                                         </select>
@@ -308,7 +308,7 @@
                                     </div>
                                     <label class="w-150px text-dark">Required for Service</label>
                                     <div class="input-group">
-                                        <select class="input rounded" data-control="select2" id="service_id" name="service_id[]" multiple="multiple">
+                                        <select class="input rounded"  id="service_id" name="service_id[]" multiple="multiple">
                                             <option value="" disabled>Select Services</option>
                                             <!-- Options will be populated dynamically -->
                                         </select>
@@ -337,12 +337,16 @@
                 $(document).ready(function() {
                     $('#position_id').select2({
                         placeholder: "Select Positions",
-                        dropdownParent: $("#addNewLicenseModal")
+                        width: '100%',
+                        dropdownParent: $("#addNewLicenseModal"),
+                        closeOnSelect: false,
                     });
 
                     $('#service_id').select2({
                         placeholder: "Select Services",
-                        dropdownParent: $("#addNewLicenseModal")
+                        width: '100%',
+                        dropdownParent: $("#addNewLicenseModal"),
+                        closeOnSelect: false,
                     });
 
                     $(document).on('click','#addNewLicense',function(){
@@ -430,14 +434,18 @@
                                 success: function(response) {
                                     let positionSelect = $('#position_id');
                                     positionSelect.empty();  // Clear previous options
-                                    positionSelect.append('<option value="" disabled selected>Choose Position</option>');
+                                    positionSelect.append();
 
                                     response.positions.forEach(function(position) {
                                         positionSelect.append('<option value="' + position.id + '">' + position.name + '</option>');
                                     });
 
                                     // Reinitialize Select2 after content change
-                                    positionSelect.select2();
+                                    positionSelect.select2({
+                                        width: '100%',
+                                        closeOnSelect: false,
+                                    });
+
                                 },
                                 error: function(xhr, status, error) {
                                     console.error('Failed to fetch positions:', error);
@@ -456,14 +464,17 @@
                                 success: function(response) {
                                     let serviceSelect = $('#service_id');
                                     serviceSelect.empty();  // Clear previous options
-                                    serviceSelect.append('<option value="" disabled selected>Choose Service</option>');
+                                    serviceSelect.append();
 
                                     response.services.forEach(function(service) {
                                         serviceSelect.append('<option value="' + service.id + '">' + service.abbr + '</option>');
                                     });
 
                                     // Reinitialize Select2 after content change
-                                    serviceSelect.select2();
+                                    serviceSelect.select2({
+                                        width: '100%',
+                                        closeOnSelect: false,
+                                    });
                                 },
                                 error: function(xhr, status, error) {
                                     console.error('Failed to fetch services:', error);
@@ -934,6 +945,5 @@
             </script>
 
     @endpush
-
 
 </x-default-layout>
