@@ -11,13 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('roaster_service_clients', function (Blueprint $table) {
+        Schema::create('roster_service_employee', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('roaster_id');
-            $table->unsignedBigInteger('roaster_service_id');
+            $table->unsignedBigInteger('roster_id');
+            $table->unsignedBigInteger('roster_service_id');
             $table->unsignedBigInteger('employee_id');
             // Improved column names
-            $table->integer('time_id')->notNullable();
+            $table->integer('time_id')->nullable();
             $table->dateTime('date')->nullable();
             $table->dateTime('time_in')->nullable();
             $table->dateTime('time_out')->nullable();
@@ -34,8 +34,8 @@ return new class extends Migration
             $table->dateTime('late_time')->nullable();
             $table->timestamps();
             // Foreign keys
-            $table->foreign('roaster_id')->references('id')->on('roasters')->onDelete('cascade');
-            $table->foreign('roaster_service_id')->references('id')->on('roaster_services')->onDelete('cascade');
+            $table->foreign('roster_id')->references('id')->on('rosters')->onDelete('cascade');
+            $table->foreign('roster_service_id')->references('id')->on('roster_services')->onDelete('cascade');
         });
     }
     /**
@@ -43,6 +43,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roaster_service_clients');
+        Schema::dropIfExists('roster_service_clients');
     }
 };

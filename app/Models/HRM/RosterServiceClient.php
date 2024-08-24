@@ -5,12 +5,13 @@ namespace App\Models\HRM;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class RoasterServiceClient extends Model
+class RosterServiceClient extends Model
 {
     use HasFactory;
+    protected $table = 'roster_service_employee';
     protected $fillable = [
-        'roaster_id',
-        'roaster_service_id',
+        'roster_id',
+        'roster_service_id',
         'employee_id',
         'created_at',
         'updated_at'
@@ -18,11 +19,11 @@ class RoasterServiceClient extends Model
 
     public function roasterService()
     {
-        return $this->belongsTo(RoasterService::class);
+        return $this->belongsTo(RosterService::class);
     }
 
     public function roaster()
     {
-        return $this->belongsTo(Roaster::class);
+        return $this->belongsTo(Roster::class);
     }
 }

@@ -5,10 +5,10 @@ namespace App\Models\HRM;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Roaster extends Model
+class Roster extends Model
 {
     use HasFactory;
-    protected $table = 'roasters';
+    protected $table = 'rosters';
 
     protected $fillable = [
         'airport_id',
@@ -20,7 +20,7 @@ class Roaster extends Model
     ];
     public function services()
     {
-        return $this->hasMany(RoasterService::class);
+        return $this->hasMany(RosterService::class);
     }
 }
 

@@ -11,15 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('roaster_services', function (Blueprint $table) {
+        Schema::create('roster_services', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('roaster_id');
+            $table->unsignedBigInteger('roster_id');
             $table->unsignedBigInteger('flight_id');
             $table->unsignedBigInteger('service_id');
             $table->timestamps();
 
             // Foreign keys
-            $table->foreign('roaster_id')->references('id')->on('roasters')->onDelete('cascade');
+            $table->foreign('roster_id')->references('id')->on('rosters')->onDelete('cascade');
         });
     }
 
@@ -28,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roaster_services');
+        Schema::dropIfExists('roster_services');
     }
 };

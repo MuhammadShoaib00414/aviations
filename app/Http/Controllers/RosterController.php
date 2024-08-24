@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
-use App\Models\HRM\Roaster;
-use App\Models\HRM\RoasterService;
-use App\Models\HRM\RoasterServiceClient;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
@@ -158,9 +158,20 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-        $roaster = Roaster::create([
+        $airlineIdsArray = explode(',', $request->airline_ids);
+        // Step 1: Validate the request
+        $validatedData = $request->validate([
+            'airport_id' => 'required|integer',
+            'airline_ids' => 'required',
+            'fromDate' => 'required|date',
+            'toDate' => 'required|date',
+            'flight_ids' => 'required|array',
+            'service_ids' => 'required|array',
+            'users_ids' => 'required|array',
+        ]);
+        $roster = Roster::create([
             'airport_id' => $request->airport_id,
-            'airline_id' => json_encode($request->airline_ids), // Storing as JSON
+            'airline_id' => json_encode($airlineIdsArray), // Storing as JSON
             'from' => $request->fromDate,
             'to' => $request->toDate,
             'created_at' => now(),
@@ -170,8 +181,8 @@ class RosterController extends Controller
         foreach ($request->users_ids as $flightId => $services) {
             foreach ($services as $serviceId => $userIds) {
                 $userIds = array_unique($userIds);
-                $roasterService = RoasterService::create([
-                    'roaster_id' => $roaster->id,
+                $rosterService = RosterService::create([
+                    'roster_id' => $roster->id,
                     'flight_id' => $flightId,
                     'service_id' => $serviceId,
                     'created_at' => now(),
@@ -179,9 +190,9 @@ class RosterController extends Controller
                 ]);
 
                 foreach ($userIds as $userId) {
-                    RoasterServiceClient::create([
-                        'roaster_id' => $roaster->id,
-                        'roaster_service_id' => $roasterService->id,
+                    RosterServiceClient::create([
+                        'roster_id' => $roster->id,
+                        'roster_service_id' => $rosterService->id,
                         'employee_id' => $userId,
                         'created_at' => now(),
                         'updated_at' => now(),
@@ -190,7 +201,7 @@ class RosterController extends Controller
             }
         }
 
-        session()->flash('success', 'Roaster created successfully.');
+        session()->flash('success', 'Roster created successfully.');
 
         return response()->json(['success' => true]);
     }
