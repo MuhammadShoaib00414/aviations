@@ -1,4 +1,4 @@
-    <?php if (isset($component)) { $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e = $component; } ?>
+<?php if (isset($component)) { $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal1c2e2f4f77e507b499e79defc0d48b7e = $attributes; } ?>
 <?php $component = App\View\Components\DefaultLayout::resolve([] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
 <?php $component->withName('default-layout'); ?>
@@ -8,34 +8,35 @@
 <?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
-        <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
-        <?php $__env->startSection('title'); ?>
-        Library
-        <?php $__env->stopSection(); ?>
-        <div class=" d-flex align-items-start">
-            <div aria-label="Breadcrumb" class="steps rounded">
-                <ul class="d-flex mb-0 list-style-none ps-0">
-                    <li><a href="#">Admin</a></li>
-                    <li><a href="#" class="secondStep">Library</a></li>
-                </ul>
-            </div>
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+    <?php $__env->startSection('title'); ?>
+    Library
+    <?php $__env->stopSection(); ?>
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep">Library</a></li>
+            </ul>
         </div>
-        <ul class="nav nav-tabs nav-line-tabs " role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                  class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
-                    DHS
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
-                    Airline
-                </a>
-            </li>
-        </ul>
+    </div>
+    <ul class="nav nav-tabs nav-line-tabs " role="tablist">
+        <li class="nav-item-inner" role="presentation">
+            <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                DHS
+            </a>
+        </li>
+        <li class="nav-item-inner" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
+                Airline
+            </a>
+        </li>
+    </ul>
     <div class="tab-content">
-        <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabDhs">
+        <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
+            id="tabDhs">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
                 <a href="<?php echo e(url('/add-library')); ?>">
@@ -72,16 +73,16 @@
                 </li>
 
                 <?php $__currentLoopData = $folders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $folder): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                <?php if($folder->parent_id === null): ?>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                        role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="<?php echo e($folder->id); ?>">
-                        <?php echo e($folder->name); ?>
+                    <?php if($folder->parent_id === null): ?>
+                        <li class="nav-item-inner" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                                role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="<?php echo e($folder->id); ?>">
+                                <?php echo e($folder->name); ?>
 
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <?php endif; ?>
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+                    <?php endif; ?>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
             </ul>
 
@@ -97,7 +98,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
@@ -239,19 +240,23 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export Report
                         </button>
-                        <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                     clipboard</a>
@@ -271,14 +276,16 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 Filters
                             </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                id="kt-toolbar-filter">
                                 <div class="px-7 py-5">
                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
@@ -287,15 +294,20 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
                                         </div>
                                     </section>
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
@@ -345,9 +357,9 @@
                                 <select required name="parent_id" id="parent_id" class="input rounded">
                                     <option value="">Select a parent directory</option>
                                     <?php $__currentLoopData = $folders; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $folder): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
-                                    <?php if($folder->parent_id === null): ?>
-                                    <option value="<?php echo e($folder->id); ?>"><?php echo e($folder->name); ?></option>
-                                    <?php endif; ?>
+                                        <?php if($folder->parent_id === null): ?>
+                                            <option value="<?php echo e($folder->id); ?>"><?php echo e($folder->name); ?></option>
+                                        <?php endif; ?>
                                     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                                 </select>
                             </div>
@@ -401,315 +413,322 @@
         </div>
     </div>
     <?php $__env->startPush('scripts'); ?>
-    <script>
-        var LibraryTable;
-        $(document).ready(function () {
-            $('.nav-tabs a:first').tab('show');
+        <script>
+            var LibraryTable;
+            $(document).ready(function () {
+                $('.nav-tabs a:first').tab('show');
 
-            $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                var targetTabId = $(e.target).attr('href');
-                $(targetTabId).find('.nav-tabs a:first').tab('show');
-            });
-
-            $('.nav-link').on('click', function () {
-                var folderId = $(this).data('folder-id');
-                fetchSubfolders(folderId);
-
-                selectedfolderId = $(this).data('folder-id');
-                LibraryTable.ajax.reload();
-
-            });
-
-            function fetchSubfolders(folderId) {
-                $.ajax({
-                    url: '/get-subfolders',
-                    method: 'GET',
-                    data: { folder_id: folderId },
-                    success: function (response) {
-                        renderSubfolders(response.subfolders);
-                    },
-                    error: function (xhr, status, error) {
-                        console.error('Error fetching subfolders:', error);
-                    }
+                $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                    var targetTabId = $(e.target).attr('href');
+                    $(targetTabId).find('.nav-tabs a:first').tab('show');
                 });
-            }
-            var selectedfolderId;
-            function renderSubfolders(subfolders) {
-                var subfoldersTabList = $('#subfoldersTabList');
-                subfoldersTabList.empty();
 
-                $.each(subfolders, function (index, subfolder) {
-                    var listItem = $('<li>', {
-                        class: 'nav-item-inner',
-                        role: 'presentation'
-                    });
+                $('.nav-link').on('click', function () {
+                    var folderId = $(this).data('folder-id');
+                    fetchSubfolders(folderId);
 
-                    var link = $('<a>', {
-                        class: 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0',
-                        role: 'tab',
-                        'data-bs-toggle': 'tab',
-                        href: '#subfolder-' + subfolder.id,
-                        text: subfolder.name
-                    });
+                    selectedfolderId = $(this).data('folder-id');
+                    LibraryTable.ajax.reload();
 
-                    link.on('click', function () {
-                        selectedfolderId = $(this).data('folder-id');
-                        LibraryTable.ajax.reload();
-                    });
-
-                    link.attr('data-folder-id', subfolder.id);
-
-                    listItem.append(link);
-                    subfoldersTabList.append(listItem);
                 });
-            }
 
-            LibraryTable = $('#kt_table_library').DataTable({
-                processing: true,
-                serverSide: true,
-                searching: true,
-                ajax: {
-                    url: "<?php echo e(route('admin.library.index')); ?>",
-                    data: function (d) {
-                        d.folder_id = selectedfolderId;
-                    },
-                    type: "GET",
-                },
-                columns: [
-
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'name', name: 'name', class: 'text-nowrap' },
-                    { data: 'abbr', name: 'abbr', class: 'text-nowrap' },
-                    { data: 'type', name: 'type', class: 'text-nowrap' },
-                    {
-                        data: 'read_and_sign',
-                        name: 'read_and_sign',
-                        render: function (data, type, row, meta) {
-                            return data !== null ? data : 'x';
+                function fetchSubfolders(folderId) {
+                    $.ajax({
+                        url: '/get-subfolders',
+                        method: 'GET',
+                        data: { folder_id: folderId },
+                        success: function (response) {
+                            renderSubfolders(response.subfolders);
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching subfolders:', error);
                         }
+                    });
+                }
+                var selectedfolderId;
+                function renderSubfolders(subfolders) {
+                    var subfoldersTabList = $('#subfoldersTabList');
+                    subfoldersTabList.empty();
+
+                    $.each(subfolders, function (index, subfolder) {
+                        var listItem = $('<li>', {
+                            class: 'nav-item-inner',
+                            role: 'presentation'
+                        });
+
+                        var link = $('<a>', {
+                            class: 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0',
+                            role: 'tab',
+                            'data-bs-toggle': 'tab',
+                            href: '#subfolder-' + subfolder.id,
+                            text: subfolder.name
+                        });
+
+                        link.on('click', function () {
+                            selectedfolderId = $(this).data('folder-id');
+                            LibraryTable.ajax.reload();
+                        });
+
+                        link.attr('data-folder-id', subfolder.id);
+
+                        listItem.append(link);
+                        subfoldersTabList.append(listItem);
+                    });
+                }
+
+                LibraryTable = $('#kt_table_library').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    searching: true,
+                    ajax: {
+                        url: "<?php echo e(route('admin.library.index')); ?>",
+                        data: function (d) {
+                            d.folder_id = selectedfolderId;
+                        },
+                        type: "GET",
                     },
-                    {
+                    columns: [
+                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
+                        { data: 'name', name: 'name', class: 'text-nowrap' },
+                        { data: 'abbr', name: 'abbr', class: 'text-nowrap' },
+                        { data: 'type', name: 'type', class: 'text-nowrap' },
+                        {
+                            data: 'read_and_sign',
+                            name: 'read_and_sign',
+                            render: function (data, type, row, meta) {
+                                if (data !== null && data !== 'x') {
+                                    // Return a tick mark if there's data (other than 'x')
+                                    return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
+                                } else {
+                                    // Return a cross if there's no data or data is 'x'
+                                    return '<span class="text-danger">&#10008;</span>'; // This will render a cross
+                                }
+                            }
+                        },
+
+                        {
                             data: 'location',
                             name: 'location',
                             class: 'text-nowrap',
                             orderable: false,
                             searchable: false
                         },
-                    { data: 'issue_date', name: 'issue_date', class: 'text-nowrap' },
-                    { data: 'effective_date', name: 'effective_date', class: 'text-nowrap' },
-                    { data: 'edition_no', name: 'edition_no', class: 'text-nowrap' },
-                    {
-                        data: 'created_at',
-                        name: 'created_at',
-                        class: 'text-nowrap',
-                        render: function (data, type, row, meta) {
-                            return row.created_by_user !== null ? data : '';
-                        }
-                    },
-                    {
-                        data: 'created_by_user',
-                        name: 'created_by_user',
-                        class: 'text-nowrap',
-                    },
-                    {
-                        data: 'uploaded_at',
-                        name: 'uploaded_at',
-                        class: 'text-nowrap',
-                        render: function (data, type, row, meta) {
-                            return row.uploaded_by_user !== null ? data : '';
-                        }
-                    },
-                    {
-                        data: 'uploaded_by_user',
-                        name: 'uploaded_by_user',
-                        class: 'text-nowrap',
-                    },
-
-                    {
-                        data: 'updated_at',
-                        name: 'updated_at',
-                        class: 'text-nowrap',
-                        render: function (data, type, row, meta) {
-                            return row.updated_by_user !== null ? data : '';
-                        }
-                    },
-                    {
-                        data: 'updated_by_user',
-                        name: 'updated_by_user',
-                        class: 'text-nowrap',
-                    },
-                    {
-                        data: 'document_id',
-                        name: 'attachments',
-                        class: 'text-nowrap',
-                        render: function (data, type, row, meta) {
-                            if (data === null) {
-                                return '<button class="btn btn-sm btn-outline-primary blueBtn" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
-                            } else {
-                                var viewUrl = '<?php echo e(route("admin.documents.show", ":libraryId")); ?>';
-                                viewUrl = viewUrl.replace(':libraryId', row.id);
-
-                                var downloadUrl = '<?php echo e(route("admin.documents.download", ":libraryId")); ?>';
-                                downloadUrl = downloadUrl.replace(':libraryId', row.id);
-
-                                return '<div class="btn-group" role="group">' +
-                                    '<a href="' + viewUrl + '" target="_blank" class="btn btn-sm btn-outline-primary editBtn">View</a>' +
-                                    '<a href="' + downloadUrl + '" class="btn btn-sm btn-outline-secondary blueBtn">Download</a>' +
-                                    '<button type="button" class="btn btn-sm btn-outline-danger deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
-                                    '</div>';
+                        { data: 'issue_date', name: 'issue_date', class: 'text-nowrap' },
+                        { data: 'effective_date', name: 'effective_date', class: 'text-nowrap' },
+                        { data: 'edition_no', name: 'edition_no', class: 'text-nowrap' },
+                        {
+                            data: 'created_at',
+                            name: 'created_at',
+                            class: 'text-nowrap',
+                            render: function (data, type, row, meta) {
+                                return row.created_by_user !== null ? data : ''; // Ensures created_at shows up only if created_by_user exists
                             }
-                        }
-                    },
-                    { data: 'actions', name: 'actions', class: 'text-nowrap', orderable: false, searchable: false },
-                ],
-                columnDefs: [
-                    { targets: [0], width: "5%" },
-                    { targets: [1], width: "5%" },
-                ],
-                order: [[1, 'asc']],
-                rawColumns: [0, 15],
+                        },
+                        {
+                            data: 'created_by_user',
+                            name: 'created_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
+                            data: 'uploaded_at',
+                            name: 'uploaded_at',
+                            class: 'text-nowrap',
+                            render: function (data, type, row, meta) {
+                                return row.uploaded_by_user !== null ? data : ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
+                            }
+                        },
+                        {
+                            data: 'uploaded_by_user',
+                            name: 'uploaded_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
+                            data: 'updated_at',
+                            name: 'updated_at',
+                            class: 'text-nowrap',
+                            render: function (data, type, row, meta) {
+                                return row.updated_by_user !== null ? data : ''; // Ensures updated_at shows up only if updated_by_user exists
+                            }
+                        },
+                        {
+                            data: 'updated_by_user',
+                            name: 'updated_by_user',
+                            class: 'text-nowrap',
+                        },
+                        {
+                            data: 'document_id',
+                            name: 'attachments',
+                            class: 'text-nowrap',
+                            render: function (data, type, row, meta) {
+                                if (data === null) {
+                                    return '<button class="btn btn-sm btn-outline-primary blueBtn" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                } else {
+                                    var viewUrl = '<?php echo e(route("admin.documents.show", ":libraryId")); ?>';
+                                    viewUrl = viewUrl.replace(':libraryId', row.id);
+
+                                    var downloadUrl = '<?php echo e(route("admin.documents.download", ":libraryId")); ?>';
+                                    downloadUrl = downloadUrl.replace(':libraryId', row.id);
+
+                                    return '<div class="btn-group" role="group">' +
+                                        '<a href="' + viewUrl + '" target="_blank" class="btn btn-sm btn-outline-primary editBtn">View</a>' +
+                                        '<a href="' + downloadUrl + '" class="btn btn-sm btn-outline-secondary blueBtn">Download</a>' +
+                                        '<button type="button" class="btn btn-sm btn-outline-danger deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
+                                        '</div>';
+                                }
+                            }
+                        },
+                        { data: 'actions', name: 'actions', class: 'text-nowrap', orderable: false, searchable: false },
+                    ],
+                    columnDefs: [
+                        { targets: [0], width: "5%" },
+                        { targets: [1], width: "5%" },
+                    ],
+                    order: [[1, 'asc']],
+                    rawColumns: [0, 15],
+                });
+
+
+
+                $('#uploadButton').on('click', function () {
+                    $('#uploadModal').modal('show');
+                });
+
+                $(document).on('click', '#uploadButton', function () {
+                    var libraryId = $(this).data('id');
+                    $('#library_id').val(libraryId);
+                });
+
+
             });
+            function upload_document() {
+                var library_id = $('#library_id').val();
+                var documentFile = $('#document')[0].files[0];
 
-            $('#uploadButton').on('click', function () {
-                $('#uploadModal').modal('show');
-            });
+                var formData = new FormData();
+                formData.append('document', documentFile);
+                formData.append('library_id', library_id);
 
-            $(document).on('click', '#uploadButton', function () {
-                var libraryId = $(this).data('id');
-                $('#library_id').val(libraryId);
-            });
-
-
-        });
-        function upload_document() {
-            var library_id = $('#library_id').val();
-            var documentFile = $('#document')[0].files[0];
-
-            var formData = new FormData();
-            formData.append('document', documentFile);
-            formData.append('library_id', library_id);
-
-            $.ajax({
-                type: 'POST',
-                url: 'library/upload_document',
-                data: formData,
-                contentType: false,
-                processData: false,
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function (response) {
-                    $('#uploadModal').modal('hide');
-                    LibraryTable.ajax.reload();
-
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'File uploaded successfully!',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                },
-                error: function (error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error uploading document',
-                        text: 'An error occurred while uploading the file.',
-                    });
-                    console.error('Error uploading document:', error);
-                }
-            });
-        }
-
-        function deleteLibrary(libraryId) {
-            if (confirm("Are you sure you want to delete this library?")) {
                 $.ajax({
-                    url: '/delete-library/' + libraryId,
-                    type: 'DELETE',
+                    type: 'POST',
+                    url: 'library/upload_document',
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (response) {
+                        $('#uploadModal').modal('hide');
+                        LibraryTable.ajax.reload();
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'File uploaded successfully!',
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    },
+                    error: function (error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error uploading document',
+                            text: 'An error occurred while uploading the file.',
+                        });
+                        console.error('Error uploading document:', error);
+                    }
+                });
+            }
+
+            function deleteLibrary(libraryId) {
+                if (confirm("Are you sure you want to delete this library?")) {
+                    $.ajax({
+                        url: '/delete-library/' + libraryId,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            console.log(response);
+                            LibraryTable.ajax.reload();
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(xhr.responseText);
+                        }
+                    });
+                }
+            }
+
+            function destroy_document(libraryId) {
+                if (confirm('Are you sure you want to delete this document?')) {
+                    var url = '<?php echo e(route("admin.documents.destroy", ":libraryId")); ?>'.replace(':libraryId', libraryId);
+                    console.log('Request URL:', url);
+
+                    $.ajax({
+                        type: 'DELETE',
+                        url: url,
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            console.log('Success:', response);
+                            LibraryTable.ajax.reload();
+                        },
+                        error: function (error) {
+                            console.error('Error deleting document:', error);
+                        }
+                    });
+                }
+            }
+
+            function folder_save() {
+                var name = document.getElementById('folder_name').value;
+                var parent_id = document.getElementById('parent_id').value;
+                var description = document.getElementById('description').value;
+
+                $.ajax({
+                    type: 'POST',
+                    url: 'library/folder_save',
+                    data: {
+                        name: name,
+                        parent_id: parent_id,
+                        description: description,
+                    },
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
                         console.log(response);
-                        LibraryTable.ajax.reload();
+
+                        if (response.message === 'Folder name saved successfully' || response.message === 'Subfolder is generated') {
+                            Swal.fire({
+                                icon: 'success',
+                                title: response.message,
+                                showConfirmButton: false,
+                                timer: 1500
+                            });
+
+                            $('#Create-Folder').modal('hide');
+
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error occurred.',
+                                text: response.message || 'Failed to add folder.',
+                            });
+                        }
                     },
-                    error: function (xhr, status, error) {
-                        console.error(xhr.responseText);
-                    }
-                });
-            }
-        }
-
-        function destroy_document(libraryId) {
-            if (confirm('Are you sure you want to delete this document?')) {
-                var url = '<?php echo e(route("admin.documents.destroy", ":libraryId")); ?>'.replace(':libraryId', libraryId);
-                console.log('Request URL:', url);
-
-                $.ajax({
-                    type: 'DELETE',
-                    url: url,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function (response) {
-                        console.log('Success:', response);
-                        LibraryTable.ajax.reload();
-                    },
-                    error: function (error) {
-                        console.error('Error deleting document:', error);
-                    }
-                });
-            }
-        }
-
-        function folder_save() {
-            var name = document.getElementById('folder_name').value;
-            var parent_id = document.getElementById('parent_id').value;
-            var description = document.getElementById('description').value;
-
-            $.ajax({
-                type: 'POST',
-                url: 'library/folder_save',
-                data: {
-                    name: name,
-                    parent_id: parent_id,
-                    description: description,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function (response) {
-                    console.log(response);
-
-                    if (response.message === 'Folder name saved successfully' || response.message === 'Subfolder is generated') {
-                        Swal.fire({
-                            icon: 'success',
-                            title: response.message,
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
-
-                        $('#Create-Folder').modal('hide');
-
-                    } else {
+                    error: function () {
                         Swal.fire({
                             icon: 'error',
                             title: 'Error occurred.',
-                            text: response.message || 'Failed to add folder.',
+                            text: 'Failed to add folder.',
                         });
-                    }
-                },
-                error: function () {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error occurred.',
-                        text: 'Failed to add folder.',
-                    });
-                },
-            });
-        }
+                    },
+                });
+            }
 
 
-        LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
+            LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
                 processing: true,
                 serverSide: true,
                 searching: true,
@@ -732,7 +751,7 @@
                 order: [[1, 'ASC']]
             });
 
-    </script>
+        </script>
     <?php $__env->stopPush(); ?>
  <?php echo $__env->renderComponent(); ?>
 <?php endif; ?>
@@ -743,5 +762,4 @@
 <?php if (isset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e)): ?>
 <?php $component = $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e; ?>
 <?php unset($__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e); ?>
-<?php endif; ?>
-<?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\library\Library.blade.php ENDPATH**/ ?>
+<?php endif; ?><?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\library\Library.blade.php ENDPATH**/ ?>
