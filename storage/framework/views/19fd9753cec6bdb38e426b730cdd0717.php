@@ -136,7 +136,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Licenses</label>
                             <div class="input-group">
-                                <select class="input rounded" data-control="select2" id="licenseName" name="licenseName[]" multiple="multiple">
+                                <select class="input rounded"  id="licenseName" name="licenseName[]" multiple="multiple">
 
                                 </select>
                             </div>
@@ -158,74 +158,235 @@
 
 <?php $__env->startPush('scripts'); ?>
     <script>
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+
+        
+        
+        
+        
+        
+
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+
+        
         $(document).ready(function () {
+            // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
             $('#editlicensemodal').on('hide.bs.modal', function () {
+                // Reset all modal fields
                 $('#serviceList').empty();
-                $('#licenseName').empty();
+                $('#licenseName').empty().select2('destroy'); // Properly destroy select2 instance
                 $('#attachlicense_id').val('');
             });
 
-
-            // Table Index Data
+            // Initialize DataTable only once
             var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
                 "processing": true,
                 "serverSide": true,
                 "ajax": "<?php echo e(route('admin.airline-approved.index', ['id' => $id])); ?>",
                 "pageLength": 500,
                 "columns": [
-                    {
-                        "data": "DT_RowIndex",
-                        "orderable": true
-                    },
-                    {
-                        "data": "name",
-                        "class": "text-nowrap"
-                    },
-                    {
-                        "data": "abbr",
-                        "class": "text-nowrap"
-                    },
-                    {
-                        "data": "licence_name",
-                        "class": "text-nowrap"
-                    },
-                    {
-                        "data": "action",
-                        "class": "text-nowrap",
-                        "orderable": false,
-                        "searchable": false
-                    }
+                    { "data": "DT_RowIndex", "orderable": true },
+                    { "data": "name", "class": "text-nowrap" },
+                    { "data": "abbr", "class": "text-nowrap" },
+                    { "data": "licence_name", "class": "text-nowrap" },
+                    { "data": "action", "class": "text-nowrap", "orderable": false, "searchable": false }
                 ],
                 order: [[1, 'ASC']]
             });
 
-            $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+            // Attach search functionality to the DataTable
+            $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
                 var searchText = $(this).val();
                 licenceapprovaltable.search(searchText).draw();
             });
 
+            // Handle the edit button click and fetch license data through AJAX
             $(document).on('click', '.editBtn', function () {
                 var service_id = $(this).data('id');
                 $.ajax({
                     url: '/fetch-license/' + service_id,
                     type: 'GET',
+                    beforeSend: function () {
+                        // Disable the button to prevent multiple requests
+                        $('.editBtn').prop('disabled', true);
+                    },
                     success: function (response) {
-
-                        var serviceList = $('#serviceList');
-                        serviceList.empty();
-                        serviceList.append('<option value="' + response.service.id + '">' + response.service.abbr + '</option>');
-
+                        // Populate service and license data
+                        $('#serviceList').empty().append('<option value="' + response.service.id + '">' + response.service.abbr + '</option>');
                         var licenseList = $('#licenseName');
                         licenseList.empty();
                         $.each(response.licenses, function (index, license) {
                             licenseList.append('<option value="' + license.id + '">' + license.name + '</option>');
                         });
 
-
                         $('#attachlicense_id').val(service_id);
 
-                        $('#editattchlicense [data-control="select2"]').select2({ dropdownParent: "#editlicensemodal" });
+                        // Re-initialize Select2 for the license list
+                        $('#licenseName').select2({
+                            dropdownParent: "#editlicensemodal",
+                            closeOnSelect: false,
+                        });
+
+                        // Show the modal
                         $('#editlicensemodal').modal('show');
+                    },
+                    complete: function () {
+                        // Re-enable the edit button after the request completes
+                        $('.editBtn').prop('disabled', false);
                     },
                     error: function (error) {
                         console.log('Error fetching license details:', error);
@@ -233,8 +394,12 @@
                 });
             });
 
+            // Handle the save button click event in the modal
             $(document).on('click', '#attachlicenseBtn', function (e) {
                 e.preventDefault();
+
+                // Disable the save button to prevent multiple submissions
+                $('#attachlicenseBtn').prop('disabled', true);
 
                 var attachlicense_id = $('#attachlicense_id').val();
                 var airlineId = $('#airline_id').val();
@@ -262,19 +427,27 @@
                                 showConfirmButton: false,
                                 timer: 1500
                             });
-                            // Reload table
+
+                            // Reload the DataTable
                             $('#licenseApprovalTable').DataTable().ajax.reload();
-                        } else {
-                            alert('Error updating license.');
                         }
+                    },
+                    complete: function () {
+                        // Re-enable the save button after the request completes
+                        $('#attachlicenseBtn').prop('disabled', false);
                     },
                     error: function (error) {
                         console.log('Error updating license:', error);
-                        alert('Failed to update license. Please try again.');
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: 'Failed to update license. Please try again.'
+                        });
                     }
                 });
             });
 
+            // Handle the delete button click event
             $(document).on('click', '.deleteLicenseBtn', function (e) {
                 e.preventDefault();
 
@@ -306,7 +479,7 @@
                                     timer: 1500
                                 });
 
-                                // Reload table after deletion
+                                // Reload the DataTable
                                 $('#licenseApprovalTable').DataTable().ajax.reload();
                             },
                             error: function (xhr, status, error) {
@@ -320,8 +493,8 @@
                     }
                 });
             });
-
         });
+
     </script>
 <?php $__env->stopPush(); ?>
 <?php /**PATH D:\laragon\www\ams_fr\resources\views\pages\apps\airlines\partials\airline\airline_approval.blade.php ENDPATH**/ ?>

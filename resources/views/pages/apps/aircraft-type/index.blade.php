@@ -1,16 +1,16 @@
-
 <x-default-layout>
-    <style>
-        .scroll-buttons {
-            /* display: none; */ /* Temporarily commented out */
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-        }
-    </style>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    @push('styles')
+        <style>
+            .scroll-buttons {
+                /* display: none; */ /* Temporarily commented out */
+                position: fixed;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+            }
+        </style>
+    @endpush
     @section('title')
         Aircraft Type
     @endsection
