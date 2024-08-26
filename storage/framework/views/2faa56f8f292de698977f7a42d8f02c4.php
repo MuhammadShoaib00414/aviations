@@ -13,7 +13,7 @@
     <?php $__env->stopSection(); ?>
 
     <?php $__env->startPush('styles'); ?>
-        <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+        
         <link rel="stylesheet" href="<?php echo e(asset('datetimepicker/jquery.datetimepicker.css')); ?>">
         <style>
             .width100 {

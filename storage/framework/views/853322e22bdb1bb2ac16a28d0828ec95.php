@@ -1,4 +1,3 @@
-
 <?php if (isset($component)) { $__componentOriginal1c2e2f4f77e507b499e79defc0d48b7e = $component; } ?>
 <?php if (isset($attributes)) { $__attributesOriginal1c2e2f4f77e507b499e79defc0d48b7e = $attributes; } ?>
 <?php $component = App\View\Components\DefaultLayout::resolve([] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? (array) $attributes->getIterator() : [])); ?>
@@ -9,17 +8,18 @@
 <?php $attributes = $attributes->except(collect($constructor->getParameters())->map->getName()->all()); ?>
 <?php endif; ?>
 <?php $component->withAttributes([]); ?>
-    <style>
-        .scroll-buttons {
-            /* display: none; */ /* Temporarily commented out */
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1000;
-        }
-    </style>
-    <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
+    <?php $__env->startPush('styles'); ?>
+        <style>
+            .scroll-buttons {
+                /* display: none; */ /* Temporarily commented out */
+                position: fixed;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 1000;
+            }
+        </style>
+    <?php $__env->stopPush(); ?>
     <?php $__env->startSection('title'); ?>
         Aircraft Type
     <?php $__env->stopSection(); ?>

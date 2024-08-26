@@ -959,7 +959,6 @@
             fetchUnassignedServices(airlineId, airportSelect.value);
         });*/
 
-
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
 
@@ -1274,6 +1273,8 @@
                             .include_all_stations + '"]').prop('checked', true);
                         if(data.arrival_service != 1){
                             $(".arrivalServiceContent").hide();
+                        } else {
+                            $(".arrivalServiceContent").show();
                         }
 
                         $('input[name="arrival_service"][value="' + data.arrival_service + '"]')
@@ -1289,7 +1290,10 @@
 
                         if(data.departure_service != 1){
                             $(".departureServiceContent").hide();
+                        } else {
+                            $(".departureServiceContent").show();
                         }
+                        
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -1301,9 +1305,12 @@
                         $('input[name="dep_release_time_check"][value="' + data
                             .dep_release_time_check + '"]').prop('checked', true);
 
-                        if(data.departure_service != 1){
+                        if(data.turnaround_service != 1){
                             $(".turnaroundServiceContent").hide();
+                        } else {
+                            $(".turnaroundServiceContent").show();
                         }
+
                         $('input[name="turnaround_service"][value="' + data.turnaround_service +
                             '"]').prop('checked', true);
                         $('input[name="turn_staff_min"]').val(data.turn_staff_min);
@@ -1538,6 +1545,7 @@
                             $("#serviceSettingEditModalBody").html(response);
                             //.val(airline_sla_service_id);
                             $("#serviceSettingEditModal").modal("show");
+                            $('#serviceSettingEditForm [data-control="select2"]').select2({ dropdownParent: "#serviceSettingEditModal" });
                         }
                     });
                 } else {
@@ -1557,7 +1565,6 @@
             $(document).on('click', '.aircraft_type_add_more', function () {
                 var row = $(this).closest('.row');
 
-                // Destroy the Select2 instance before cloning
                 row.find('select[data-control="select2"]').select2('destroy');
 
                 // Clone the row

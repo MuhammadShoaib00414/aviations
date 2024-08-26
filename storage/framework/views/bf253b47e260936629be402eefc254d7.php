@@ -25,7 +25,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airlines.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airlines.index')); ?>" target="_blank">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('admin.airlines.index') ? 'active' : ''); ?>" href="<?php echo e(route('admin.airlines.index')); ?>">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -76,7 +76,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Department')); ?>" target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.departments.index')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -143,7 +143,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.airline-index')); ?>" target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('admin.licence-approval.index')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -175,7 +175,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('publicholiday')); ?>" target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/public-holiday')); ?>" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -227,7 +227,8 @@
                     </div>
                 </div>
             </div>
-            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
+            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1 <?php echo e(request()->routeIs('hr.*') ? 'here show' : ''); ?>">
+
                 <span class="menu-link border border-light pe-2 rounded-0">
 					<span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa-sitemap"></i>
@@ -237,7 +238,7 @@
 				</span>
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('hr.staff.create')); ?>">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -245,7 +246,8 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#">
+
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('/hr/leave-management')); ?>">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -253,7 +255,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -261,7 +263,8 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0 <?php echo e(request()->routeIs('hr.staff.index') ? 'active' : ''); ?>" href="<?php echo e(route('hr.staff.index')); ?>">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -269,7 +272,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -277,7 +280,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('staff-roster')); ?>" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -285,7 +288,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -293,7 +296,15 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(url('Staff-Turnover')); ?>" >
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Staff Turnover</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -481,6 +492,19 @@
 
 
 
+            <div class="menu-item pt-1 pe-1 pt-5">
+                <div class="menu-content border-bottom border-light">
+                    <span class="menu-heading fw-bold text-uppercase fs-7">HRM System Setup</span>
+                </div>
+            </div>
+            <div class="menu-item pt-1 pe-1">
+                <a class="menu-link border border-light pe-2 rounded-0" href="<?php echo e(route('hr.location.index')); ?>" target="_blank">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa fa-envelope"></i>
+                    </span>
+                    <span class="menu-title">HRM Setting</span>
+                </a>
+            </div>
             <div class="menu-item pt-1 pe-1 pt-5">
                 <div class="menu-content border-bottom border-light">
                     <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>

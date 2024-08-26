@@ -645,7 +645,7 @@
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
-            <form method="POST" id="serviceSettingForm" action="<?php echo e(route('admin.airlines.store')); ?>">
+            <form method="POST" id="serviceSettingForm">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
@@ -818,6 +818,33 @@
     </div>
 </div>
 
+<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <form method="POST" id="serviceSettingEditForm">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="<?php echo e(asset('assets/media/modal-icon.png')); ?>" height="35px">
+                        Aircraft Configuration
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2" id="serviceSettingEditModalBody">
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
+                        aria-label="Close">Back</button>
+                    <button type="submit" class="submitButton w-100px">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <?php $__env->startPush('scripts'); ?>
     <script>
 
@@ -879,7 +906,6 @@
 
             fetchUnassignedServices(airlineId, airportSelect.value);
         });*/
-
 
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
@@ -1145,7 +1171,6 @@
 
         $(document).ready(function() {
 
-
             function getCurrentUTCTime() {
                 const now = new Date();
                 const hours = now.getUTCHours();
@@ -1160,7 +1185,6 @@
                 let parentDiv = $(this).parent();
                 parentDiv.find('.utcTimeInput').val(utcTime);
             });
-
 
             initializeDataTable();
 
@@ -1197,6 +1221,8 @@
                             .include_all_stations + '"]').prop('checked', true);
                         if(data.arrival_service != 1){
                             $(".arrivalServiceContent").hide();
+                        } else {
+                            $(".arrivalServiceContent").show();
                         }
 
                         $('input[name="arrival_service"][value="' + data.arrival_service + '"]')
@@ -1212,7 +1238,10 @@
 
                         if(data.departure_service != 1){
                             $(".departureServiceContent").hide();
+                        } else {
+                            $(".departureServiceContent").show();
                         }
+                        
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -1224,9 +1253,12 @@
                         $('input[name="dep_release_time_check"][value="' + data
                             .dep_release_time_check + '"]').prop('checked', true);
 
-                        if(data.departure_service != 1){
+                        if(data.turnaround_service != 1){
                             $(".turnaroundServiceContent").hide();
+                        } else {
+                            $(".turnaroundServiceContent").show();
                         }
+
                         $('input[name="turnaround_service"][value="' + data.turnaround_service +
                             '"]').prop('checked', true);
                         $('input[name="turn_staff_min"]').val(data.turn_staff_min);
@@ -1242,6 +1274,7 @@
                         $('#effective_from').val((data.effective_from));
                         $('#effective_to').val((data.effective_to));
                         $(".serviceSetting").attr("airline_sla_service_id",data.id);
+                        $(".serviceSetting").attr("airline_sla_service_type",data.type);
                         $("#editservicesSla").modal("show");
                     },
                     error: function(xhr, status, error) {
@@ -1446,10 +1479,27 @@
             });
 
             $(document).on('click','.serviceSetting',function(){
-                $("#editservicesSla").modal("hide");
                 var airline_sla_service_id = $(this).attr('airline_sla_service_id');
-                $("#airline_sla_service_id").val(airline_sla_service_id);
-                $("#serviceSettingModal").modal("show");
+                var airline_sla_service_type = $(this).attr('airline_sla_service_type');
+                if(airline_sla_service_type != 'Default') {
+                    $.ajax({
+                        url: "<?php echo e(route('admin.airline.sla-service.editConfig')); ?>",
+                        type: "GET",
+                        data: {
+                            airline_sla_service_id: airline_sla_service_id
+                        },
+                        success: function(response) {
+                            $("#editservicesSla").modal("hide");
+                            $("#serviceSettingEditModalBody").html(response);
+                            //.val(airline_sla_service_id);
+                            $("#serviceSettingEditModal").modal("show");
+                        }
+                    });
+                } else {
+                    $("#editservicesSla").modal("hide");
+                    $("#airline_sla_service_id").val(airline_sla_service_id);
+                    $("#serviceSettingModal").modal("show");
+                }
             });
 
             // $(document).on('click','.aircraft_type_add_more',function(){

@@ -20,7 +20,14 @@
     </div>
     <div class="separator my-2"></div>
     <div class="menu-item px-5">
-        <a href="<?php echo e(route('profile')); ?>" class="menu-link px-5">My Profile</a>
+
+        <?php
+            $employee = \DB::table('hrm_employees')->where('user_id',\Auth::user()->id)->first()
+        ?>
+
+
+
+        <a href="<?php echo e(route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))); ?>" class="menu-link px-5">My Profile</a>
     </div>
     <div class="menu-item px-5" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-placement="left-start" data-kt-menu-offset="-15px, 0">
         <a href="#" class="menu-link px-5">

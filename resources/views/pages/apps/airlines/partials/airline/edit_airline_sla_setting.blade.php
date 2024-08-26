@@ -1,9 +1,41 @@
-<input type="hidden" name="airline_sla_service_id" id="airline_sla_service_id">
+@php
+    $staff_required = "";
+    $staff_minimum = "";
+
+    $wb_staff_required = "";
+    $wb_staff_minimum = "";
+    $nb_staff_required = "";
+    $nb_staff_minimum = "";
+
+    $p_staff_required = "";
+    $p_staff_minimum = "";
+
+    $aircraft_type_ids  =   [];
+    if($ass->type == "A/C Type"){
+        $aircraft_type_ids = $airlineSlaServiceConfigs->pluck('aircraft_type_id')->toArray();
+        if($ass->arrival_service == 1){
+            $staff_required =   $ass->arr_staff_req;
+            $staff_minimum  =   $ass->arr_staff_min;
+        } elseif($ass->departure_service == 1){
+            $staff_required =   $ass->dep_staff_req;
+            $staff_minimum  =   $ass->dep_staff_min;
+        } elseif($ass->turnaround_service == 1){
+            $staff_required =   $ass->turn_staff_req;
+            $staff_minimum  =   $ass->turn_staff_min;
+        } 
+    } elseif($ass->type == "Body Type"){
+
+    } elseif($ass->type == "Booked Load"){
+        
+    }
+
+@endphp
+<input type="hidden" name="airline_sla_service_id" id="e_airline_sla_service_id" value="{{$ass->id}}">
 <div class="row mt-5">
     <div class="col-12 ps-0">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="ac_type" value="A/C Type">
-            <label class="serviceHeading fs-5 bg-transparent mt-1" for="ac_type">A/C Type</label>
+            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_ac_type" value="A/C Type">
+            <label class="serviceHeading fs-5 bg-transparent mt-1" for="e_ac_type">A/C Type</label>
         </div>
     </div>
 </div>
@@ -12,11 +44,17 @@
     <div class="col-lg-3 px-0">
         <div class="input-group">
             <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
-                data-placeholder="Select" data-allow-clear="true" id="aircraft_type_id"
+                data-placeholder="Select" data-allow-clear="true" id="e_aircraft_type_id"
                 multiple="multiple" name="aircraft_type_id[0][]">
-                @if(isset($aircraft_types) && count($aircraft_types) > 0)
+                @if(isset($aircraft_types) && count($aircraft_types) > 0)                    
                     @foreach($aircraft_types AS $aircraft_type)
-                        <option value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
+                        @php
+                            $selected = "";
+                            if(in_array($aircraft_type->id,$aircraft_type_ids)){
+                                $selected = "selected";
+                            }
+                        @endphp
+                        <option {{$selected}} value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
                     @endforeach
                 @endif
             </select>
@@ -26,13 +64,13 @@
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded" value="">
+            <input type="number" min="0" name="staff_required[]" autocomplete="off" class="input rounded" value="{{$staff_required}}">
             <label class="user-label">Staff Required</label>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded" value="">
+            <input type="number" min="0" name="staff_minimum[]" autocomplete="off" class="input rounded" value="{{$staff_minimum}}">
             <label class="user-label">Staff Minimum</label>
         </div>
     </div>
@@ -57,27 +95,27 @@
 <div class="row mt-5">
     <div class="col-12 ps-0">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="body_type" value="Body Type">
+            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_body_type" value="Body Type">
             <label class="serviceHeading fs-5 bg-transparent mt-1"
-                for="body_type">Body Type</label>
+                for="e_body_type">Body Type</label>
         </div>
     </div>
 </div>
 <div class="row ps-6">
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
-            id="wide_body" value="Wide Body">
-        <span class="fs-8 ms-2" for="wide_body">Wide Body</span>
+            id="e_wide_body" value="Wide Body">
+        <span class="fs-8 ms-2" for="e_wide_body">Wide Body</span>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="wb_staff_required" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="wb_staff_required" autocomplete="off" class="input rounded" value="{{$wb_staff_required}}" min="0">
             <label class="user-label">Staff Required</label>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="wb_staff_minimum" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="wb_staff_minimum" autocomplete="off" class="input rounded" value="{{$wb_staff_minimum}}" min="0">
             <label class="user-label">Staff Minimum</label>
         </div>
     </div>
@@ -85,27 +123,28 @@
 <div class="row mt-3 ps-6">
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
-            id="narrow_body" value="Narrow Body">
-        <span class="fs-8 ms-2" for="narrow_body">Narrow Body</span>
+            id="e_narrow_body" value="Narrow Body">
+        <span class="fs-8 ms-2" for="e_narrow_body">Narrow Body</span>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="nb_staff_required" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="nb_staff_required" autocomplete="off" class="input rounded" value="{{$nb_staff_required}}" min="0">
             <label class="user-label">Staff Required</label>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="nb_staff_minimum" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="nb_staff_minimum" autocomplete="off" class="input rounded" value="{{$nb_staff_minimum}}" min="0">
             <label class="user-label">Staff Minimum</label>
         </div>
     </div>
 </div>
+
 <div class="row mt-5">
     <div class="col-3 px-0 mt-2">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="booked_load" value="Booked Load">
-            <label class="serviceHeading fs-5 bg-transparent mt-1" for="booked_load">Booked Load</label>
+            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_booked_load" value="Booked Load">
+            <label class="serviceHeading fs-5 bg-transparent mt-1" for="e_booked_load">Booked Load</label>
         </div>
     </div>
 </div>
@@ -119,13 +158,13 @@
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="p_staff_required[]" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="p_staff_required[]" autocomplete="off" class="input rounded" value="{{$p_staff_required}}" min="0">
             <label class="user-label">Staff Required</label>
         </div>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
-            <input type="number" name="p_staff_minimum[]" autocomplete="off" class="input rounded" value="" min="0">
+            <input type="number" name="p_staff_minimum[]" autocomplete="off" class="input rounded" value="{{$p_staff_minimum}}" min="0">
             <label class="user-label">Staff Minimum</label>
         </div>
     </div>

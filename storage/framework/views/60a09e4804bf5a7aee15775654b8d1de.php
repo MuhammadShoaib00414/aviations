@@ -962,7 +962,7 @@
             var day = ('0' + currentDate.getDate()).slice(-2);
             return formattedDate = year + '-' + month + '-' + day;
         }
-        
+
         $.ajaxSetup({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

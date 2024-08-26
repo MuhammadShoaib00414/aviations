@@ -695,10 +695,11 @@ class SlaController extends Controller
 
     public function editConfig(Request $request)
     {
-        $ass = AirlineSlaService::with('airlineSla')->where('id',$request->airline_sla_service_id)->first();
+        $ass = AirlineSlaService::with('airlineSla','airlineSlaServiceConfigs')->where('id',$request->airline_sla_service_id)->first();
         if (!empty($ass)) {
-            return $ass;
+            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $ass->airlineSla?->airline_id)->get();
+            $airlineSlaServiceConfigs = $ass->airlineSlaServiceConfigs;
+            return view('pages.apps.airlines.partials.airline.edit_airline_sla_setting',compact('aircraft_types','ass','airlineSlaServiceConfigs'));
         }
-        return view('pages.apps.airlines.partials.airline.edit_airline_sla_setting');
     }
 }

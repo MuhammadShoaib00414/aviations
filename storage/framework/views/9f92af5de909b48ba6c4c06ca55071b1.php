@@ -25,6 +25,7 @@
         <?php echo sprintf('<link rel="stylesheet" href="%s">', asset($path)); ?>
 
     <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+    <link rel="stylesheet" href="<?php echo e(asset('assets/css/custom.mini.css')); ?>">
     <?php echo $__env->yieldPushContent('styles'); ?>
     <?php echo \Livewire\Livewire::styles(); ?>
 
