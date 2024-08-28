@@ -870,8 +870,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+<div class="modal fade" id="serviceSettingEditModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <form method="POST" id="serviceSettingEditForm">
@@ -1701,6 +1700,63 @@
                     toastr.error("", "No radio button is selected.", '');
                 }
 
+            });
+
+            $(document).on('submit','#serviceSettingEditForm',function(e){
+                e.preventDefault();
+                if ($('input[name="type"]:checked').length > 0) {
+                    var flag = true;
+                    var type_val = $('input[name="type"]:checked').val();
+                    if(type_val == "A/C Type") {
+                        if ($('#e_aircraft_type_id').val().length < 1) {
+                            flag = false;
+                            toastr.error("", "No aircraft type is selected.", '');
+                        }
+                    } else if(type_val == "Body Type"){
+                        if ($('input[name="body_type"]:checked').length > 0) {
+                            var body_type = $('input[name="type"]:checked').val();
+                            if(body_type == "Wide Body"){
+
+                            } else if(body_type == "Narrow Body") {
+
+                            }
+
+                        } else {
+                            flag = false;
+                            toastr.error("", "No body type is selected.", '');
+                        }
+                    } else if(type_val == "Booked Load") {
+
+                    }
+
+                    if(flag == true){
+                        var form_fields = $(this).serializeArray();
+                        $.ajax({
+                            url: "{{route('admin.airline.sla-service.configUpdate')}}",
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                if (data.status == false) {
+                                    toastr.error("Error", data.message, '');
+                                } else {
+                                    $("#serviceSettingEditModal").modal('hide');
+                                    $("#serviceSettingEditForm")[0].reset();
+                                    toastr.success("Success", data.message, '');
+                                    Slatables.ajax.reload();
+                                    // var $section = $('#airport-filter');
+                                    // $section.load(window.location.href + ' #airport-filter > *');
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                    .responseJSON.message : "Failed to remove flight";
+                                toastr.error("Error", errorMessage, '');
+                            }
+                        });
+                    }
+                } else {
+                    toastr.error("", "No radio button is selected.", '');
+                }
             });
 
         });

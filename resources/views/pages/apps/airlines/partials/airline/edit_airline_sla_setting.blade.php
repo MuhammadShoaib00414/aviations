@@ -2,11 +2,14 @@
     $staff_required = "";
     $staff_minimum = "";
 
+    $wb_checked = 0;
     $wb_staff_required = "";
     $wb_staff_minimum = "";
+    $nb_checked = 0;
     $nb_staff_required = "";
     $nb_staff_minimum = "";
 
+    $passengers = "";
     $p_staff_required = "";
     $p_staff_minimum = "";
 
@@ -24,17 +27,36 @@
             $staff_minimum  =   $ass->turn_staff_min;
         } 
     } elseif($ass->type == "Body Type"){
-
+        if(isset($airlineSlaServiceConfigs) && count($airlineSlaServiceConfigs) > 0){
+            foreach($airlineSlaServiceConfigs AS $airlineSlaServiceConfig){
+                if($airlineSlaServiceConfig->body_type == "Wide Body"){
+                    $wb_checked = 1;
+                    $wb_staff_required = $airlineSlaServiceConfig->staff_required;
+                    $wb_staff_minimum = $airlineSlaServiceConfig->staff_minimum;
+                } elseif($airlineSlaServiceConfig->body_type == "Narrow Body") {
+                    $nb_checked = 1;
+                    $nb_staff_required = $airlineSlaServiceConfig->staff_required;
+                    $nb_staff_minimum = $airlineSlaServiceConfig->staff_minimum;
+                }
+            }
+        }
     } elseif($ass->type == "Booked Load"){
-        
+        if(isset($airlineSlaServiceConfigs) && count($airlineSlaServiceConfigs) > 0){
+            foreach($airlineSlaServiceConfigs AS $airlineSlaServiceConfig){
+                $passengers = $airlineSlaServiceConfig->passengers;
+                $p_staff_required = $airlineSlaServiceConfig->staff_required;
+                $p_staff_minimum = $airlineSlaServiceConfig->staff_minimum;
+            }
+        }
     }
 
 @endphp
 <input type="hidden" name="airline_sla_service_id" id="e_airline_sla_service_id" value="{{$ass->id}}">
+@csrf
 <div class="row mt-5">
     <div class="col-12 ps-0">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_ac_type" value="A/C Type">
+            <input class="h-15px w-15px form-check-input" type="radio" {{($ass->type == 'A/C Type')?'checked':''}} name="type" id="e_ac_type" value="A/C Type">
             <label class="serviceHeading fs-5 bg-transparent mt-1" for="e_ac_type">A/C Type</label>
         </div>
     </div>
@@ -95,7 +117,7 @@
 <div class="row mt-5">
     <div class="col-12 ps-0">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_body_type" value="Body Type">
+            <input class="h-15px w-15px form-check-input" type="radio"  name="type" id="e_body_type" value="Body Type" {{($ass->type == 'Body Type')?'checked':''}}>
             <label class="serviceHeading fs-5 bg-transparent mt-1"
                 for="e_body_type">Body Type</label>
         </div>
@@ -104,7 +126,7 @@
 <div class="row ps-6">
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
-            id="e_wide_body" value="Wide Body">
+            id="e_wide_body" value="Wide Body" {{$wb_checked?'checked':''}}>
         <span class="fs-8 ms-2" for="e_wide_body">Wide Body</span>
     </div>
     <div class="col-lg-3">
@@ -123,7 +145,7 @@
 <div class="row mt-3 ps-6">
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
-            id="e_narrow_body" value="Narrow Body">
+            id="e_narrow_body" value="Narrow Body" {{$nb_checked?'checked':''}}>
         <span class="fs-8 ms-2" for="e_narrow_body">Narrow Body</span>
     </div>
     <div class="col-lg-3">
@@ -143,7 +165,7 @@
 <div class="row mt-5">
     <div class="col-3 px-0 mt-2">
         <div class=" d-flex">
-            <input class="h-15px w-15px form-check-input" type="radio" name="type" id="e_booked_load" value="Booked Load">
+            <input class="h-15px w-15px form-check-input" type="radio" {{($ass->type == 'Booked Load')?'checked':''}} name="type" id="e_booked_load" value="Booked Load">
             <label class="serviceHeading fs-5 bg-transparent mt-1" for="e_booked_load">Booked Load</label>
         </div>
     </div>
@@ -152,7 +174,7 @@
     <div class="col-lg-3">
         <div class="input-group">
             <input type="number" name="passengers[]" autocomplete="off" class="input rounded"
-                value="" min="0">
+                value="{{$passengers}}" min="0">
             <label class="user-label">Passengers</label>
         </div>
     </div>
