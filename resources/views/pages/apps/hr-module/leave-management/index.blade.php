@@ -13,81 +13,44 @@
             </ul>
         </div>
     </div>
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
-                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">
-                Entitlements
-            </a>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
+    <div class="navigation mt-1">
+        <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  {{ request()->is('hr/leave-management') ? 'active' : '' }}" role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1">
+                    Entitlements
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0{{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                 role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">
-                Leave Requests
-            </a>
-        </li>
-    </ul>
-
+                    Leave Requests
+                </a>
+            </li>
+        </ul>
+    </div>
 
     <div class="tab-content tableStandard">
         <div class="tab-pane fade show active " id="Entitlements" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-            <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-
-                <li class="nav-item-inner" role="presentation">
-                    <a class="{{ $airportFilter == 0 ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="true" href="{{ url('/hr/leave-management') }}">
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a role="tab" aria-selected="true"role="tab" aria-selected="true" href="{{ url('/hr/leave-management') }}" data-bs-toggle="tab" class="{{ $airportFilter == 0 ? 'active' : '' }} nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active" tabindex="-1">
                         All
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <ul class="nav">
 
                     @foreach ($airports as $airport)
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }} nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                                 role="tab" aria-selected="true"
                                 href="{{ url('/hr/leave-management', ['airport' => $airport->id]) }}">
                                 {{ $airport->iata_code }}
+                                <span class="underline"></span>
                             </a>
                         </li>
                     @endforeach
                 </ul>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="true" href="#all" data-bs-toggle="tab">
-                        All
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#DUS" data-bs-toggle="tab" tabindex="-1">
-                        DUS
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        FRA
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HAM
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        MUC
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HDQ
-                    </a>
-                </li> --}}
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">

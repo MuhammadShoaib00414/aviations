@@ -1204,7 +1204,7 @@
                             // var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
                             //     .id);
                             actions +=
-                                '<a href="javascript:void(0);" class="editBtn-sla p-1 rounded-start" data-id="' +
+                                '<a href="javascript:void(0);" class="editBtn editBtn-sla p-1 rounded-start" data-id="' +
                                 row.id + '">Edit</a>';
                             var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}".replace(':id',
                                 row.id);

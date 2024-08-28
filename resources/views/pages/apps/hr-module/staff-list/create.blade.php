@@ -57,8 +57,8 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="card em-card mt-4">
-                            <div class="card-header py-3 h-50px">
-                                <h5>{{ __('Personal Detail') }}</h5>
+                            <div class="card-header min-h-30px py-3 ">
+                                <h5 class="mb-0">{{ __('Personal Detail') }}</h5>
                             </div>
                             <div class="card-body pt-4">
                                 <div class="row">
@@ -335,8 +335,8 @@
                     </div>
                     <div class="col-md-6">
                         <div class="card em-card mt-4">
-                            <div class="card-header py-3 h-50px">
-                                <h5>{{ __('Company Detail') }}</h5>
+                            <div class="card-header min-h-30px py-3 ">
+                                <h5 class="mb-0">{{ __('Company Detail') }}</h5>
                             </div>
                             <div class="card-body pt-4 employee-detail-create-body">
                                 <div class="row">

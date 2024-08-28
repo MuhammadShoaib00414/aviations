@@ -14,24 +14,26 @@
         </div>
     </div>
 
-    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
-                role="tab" aria-selected="true" href="javascript:void(0);"
-                onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1"
-                data-bs-toggle="tab">
-                Entitlements
-            </a>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
-                role="tab" aria-selected="true" href="javascript:void(0);"
-                onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab"
-                tabindex="-1">
-                Leave Requests
-            </a>
-        </li>
-    </ul>
+    <div class="navigation mt-1">
+        <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  {{ request()->is('hr/leave-management') ? 'active' : '' }}"
+                    role="tab" aria-selected="true" href="javascript:void(0);"
+                    onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab"
+                    tabindex="-1">
+                    Entitlements
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0{{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
+                    role="tab" aria-selected="true" href="javascript:void(0);"
+                    onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab"
+                    tabindex="-1">
+                    Leave Requests
+                </a>
+            </li>
+        </ul>
+    </div>
 
     <div class="tab-content tableStandard">
         <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -59,56 +61,72 @@
                 </form>
 
             </div>
-            <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+            <ul class="nav nav-tabs nav-line-tabs" role="tablist">
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                         Pending
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1">
                         Review Overriden
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1">
                         In-Line
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1">
                         Approved
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Declined
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                {{-- <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Cancelled
+                                        <span class="underline"></span>
+
                     </a>
                 </li> --}}
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Void
+                        <span class="underline"></span>
+
                     </a>
                 </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner ms-1" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
+                        <span class="underline"></span>
+
                     </a>
                 </li>
             </ul>
@@ -703,9 +721,11 @@
                                     </div> --}}
                                     <div id="change-reason-container" style="display: none;">
                                         <label for="remark">{{ __('Remark') }}</label>
-                                        <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
+                                        <input type="hidden" name="changeStatus" id="changeStatus"
+                                            value="changeStatus">
                                         <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px" id="save-change-btn">Save</button>
+                                        <button type="button" class="submitButton h-25px"
+                                            id="save-change-btn">Save</button>
                                     </div>
 
                                 </div>
@@ -860,7 +880,9 @@
                                             ->count();
                                     }
 
-                                    $overriden = App\Models\ReviewRequired::where('leave_id',$data->leave_id)->where('user_id', \Auth::user()->id)->first();
+                                    $overriden = App\Models\ReviewRequired::where('leave_id', $data->leave_id)
+                                        ->where('user_id', \Auth::user()->id)
+                                        ->first();
                                 @endphp
 
                                 @if ($leave_override && $overriden?->level == 3)
@@ -1302,7 +1324,7 @@
 
                             @foreach ($allApprovedLeave as $data)
                                 {{-- {{ $data->leave->status}} --}}
-                                @if ($data->status == 'Approved' &&  $data->leave->status != 'Rejected' )
+                                @if ($data->status == 'Approved' && $data->leave->status != 'Rejected')
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
@@ -1488,7 +1510,7 @@
                             </tr>
                         @else
                             @php
-                            $i = 1;
+                                $i = 1;
                                 $isFirstApprover = App\Models\LeaveApproval::where(
                                     'leave_approved_by',
                                     $userId,
@@ -1499,9 +1521,9 @@
                                     $userId,
                                 )->exists();
                             @endphp
-{{-- && !$isOverrideApprover --}}
+                            {{-- && !$isOverrideApprover --}}
                             @foreach ($allLeaveDeclined as $data)
-                                @if ($data->status == 'Rejected' )
+                                @if ($data->status == 'Rejected')
                                     <tr>
                                         <td>{{ $i++ }}</td>
                                         <td>
@@ -2113,7 +2135,7 @@
                                                     data-leave-id="{{ $data->leave_id }}">
                                                     Declined
                                                 </div>
-                                            @elseif($data->status == 'Rejected' )
+                                            @elseif($data->status == 'Rejected')
                                                 <div class="action-btn bg-danger text-light rounded w-75px fs-8"
                                                     data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                                     data-leave-id="{{ $data->leave_id }}">
@@ -2287,29 +2309,30 @@
             }
 
             function submitForm(status, remark) {
-            showLoading(); // Show loading indicator and disable buttons
+                showLoading(); // Show loading indicator and disable buttons
 
-            $.ajax({
-                url: '/leave/changeaction',
-                method: 'POST',
-                data: {
-                    leave_id: $('#leave-id').val(),
-                    status: status,
-                    remark: remark, // Include the remark in the AJAX request
-                    _token: $('input[name="_token"]').val() // Include CSRF token
-                },
-                success: function(response) {
-                    $('#manageaction').modal('hide'); // Hide the modal on success
-                    setTimeout(function() {
-                        window.location.reload(); // Refresh the page after a delay
-                    }, 2000);
-                },
-                error: function(error) {
-                    alert('An error occurred. Please try again.'); // Show error message
-                    hideLoading(); // Hide loading indicator and enable buttons
-                }
-            });
-        }
+                $.ajax({
+                    url: '/leave/changeaction',
+                    method: 'POST',
+                    data: {
+                        leave_id: $('#leave-id').val(),
+                        status: status,
+                        remark: remark, // Include the remark in the AJAX request
+                        _token: $('input[name="_token"]').val() // Include CSRF token
+                    },
+                    success: function(response) {
+                        $('#manageaction').modal('hide'); // Hide the modal on success
+                        setTimeout(function() {
+                            window.location
+                        .reload(); // Refresh the page after a delay
+                        }, 2000);
+                    },
+                    error: function(error) {
+                        alert('An error occurred. Please try again.'); // Show error message
+                        hideLoading(); // Hide loading indicator and enable buttons
+                    }
+                });
+            }
 
             $('#approve-btn').on('click', function() {
                 submitForm('Approved');
@@ -2325,12 +2348,13 @@
             });
 
             $('#save-change-btn').on('click', function() {
-            var newLeaveReason = $('#remark').val(); // Get the new leave reason
+                var newLeaveReason = $('#remark').val(); // Get the new leave reason
 
-            $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
-            $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
-            submitForm('review-required', newLeaveReason); // Submit form with "review-required" status and the new remark
-        });
+                $('#leave-reason').text(newLeaveReason); // Update the leave reason in the table
+                $('#changeStatus').val('changeStatus'); // Set the status in the hidden input
+                submitForm('review-required',
+                newLeaveReason); // Submit form with "review-required" status and the new remark
+            });
         });
 
 

@@ -30,18 +30,18 @@
             id="tabDhs">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-                <a href="{{ url('/add-library') }}">
+                <a href="{{ url('/add-library') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                         data-target="#addaircraft">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                         Add Library
                     </button></a>
-                <a href="{{ url('/fold-structure') }}">
+                <a href="{{ url('/fold-structure') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                         data-target="">
                         Folder Structure
                     </button></a>
-                <a href="{{ url('/Read&Sign') }}">
+                <a href="{{ url('/Read&Sign') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                         data-target="">
                         Read & Sign
@@ -181,7 +181,7 @@
                         <thead class="text-center">
                             <tr class="align-middle">
 
-                                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                                <th class="px-5 align-middle text-center w-1" nowrap="nowrap" rowspan="2">No.</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
@@ -223,7 +223,7 @@
             </div>
         </div>
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row mb-4">
+            <div class="row my-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -305,17 +305,17 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle mt-3">
+            <div class="data-table table-responsive align-middle mt-1">
                 <table class="table align-middle tableStandard" id="kt_table_airline_library">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th rowspan="1">No</th>
-                            <th rowspan="1">Logo</th>
-                            <th rowspan="1">Airline</th>
-                            <th rowspan="1">IATA</th>
-                            <th rowspan="1">ICAO</th>
-                            <th rowspan="1">No of Documents</th>
-                            <th rowspan="1">Last Updated</th>
+                            <th rowspan="1" class="w-1">No</th>
+                            <th rowspan="1" class="px-5">Logo</th>
+                            <th rowspan="1" class="px-5">Airline</th>
+                            <th rowspan="1" class="px-5">IATA</th>
+                            <th rowspan="1" class="px-5">ICAO</th>
+                            <th rowspan="1" class="px-5">No of Documents</th>
+                            <th rowspan="1" class="px-5">Last Updated</th>
                         </tr>
                     </thead>
 
