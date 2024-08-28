@@ -7,7 +7,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">License/Approval</a></li>
+                <li><a href="#" class="secondStep w-175px">License/Approval</a></li>
             </ul>
         </div>
 
@@ -264,21 +264,21 @@
                             <input type="hidden" id="license_id">
                             <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">Name</label>
+                                    <label class="w-250px">Name</label>
                                     <div class="input-group">
                                         <input required type="text" name="name" id="name" autocomplete="off" class="input rounded">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">Abbr</label>
+                                    <label class="w-250px">Abbr</label>
                                     <div class="input-group">
                                         <input required type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-175px">Type</label>
+                                    <label class="w-250px">Type</label>
                                     <div class="input-group">
-                                        <select class="input rounded" data-control="select2" id="type" name="type">
+                                        <select class="input rounded h-25px" data-control="select2" id="type" name="type">
                                             <option value="" selected disabled>Type</option>
                                             <option value="airline">Airline</option>
                                             <option value="airport">Airport</option>
@@ -287,12 +287,12 @@
                                         </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4 h-40px">
-                                    <div class="form-check">
-                                        <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <div class="">
+                                        <input class="w-15px h-15px mt-2 border-dark border-opacity-50"
                                                type="checkbox" id="positionCheckBox">
                                     </div>
-                                    <label class="w-150px text-dark">Required for Positions</label>
+                                    <label class="w-225px ms-2 mt-2 text-dark">Required for Positions</label>
                                     <div class="input-group">
                                         <select class="input rounded" id="position_id" name="position_id[]" multiple>
                                             <option value="" disabled>Select Positions</option>
@@ -302,11 +302,11 @@
                                 </div>
                                 <br>
                                 <div class="col-sm-12 d-flex mt-4 h-35px">
-                                    <div class="form-check">
-                                        <input class="w-20px h-20px form-check-input mt-2 border-dark border-opacity-50"
+                                    <div class="">
+                                        <input class="w-15px h-15px mt-2 border-dark border-opacity-50"
                                                type="checkbox" id="serviceCheckBox">
                                     </div>
-                                    <label class="w-150px text-dark">Required for Service</label>
+                                    <label class="w-225px ms-2 mt-2 text-dark">Required for Service</label>
                                     <div class="input-group">
                                         <select class="input rounded"  id="service_id" name="service_id[]" multiple="multiple">
                                             <option value="" disabled>Select Services</option>
@@ -315,9 +315,9 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-3">
-                                    <label class="w-175px">Send Notification</label>
-                                    <div class="input-group form-check">
-                                        <input class="form-check-input border-dark border-opacity-50" type="checkbox" id="notificationCheckBox">
+                                    <label class="w-225px">Send Notification</label>
+                                    <div class="input-group ">
+                                        <input class="w-15px h-15px border-dark border-opacity-50" type="checkbox" id="notificationCheckBox">
                                     </div>
                                 </div>
                             </div>

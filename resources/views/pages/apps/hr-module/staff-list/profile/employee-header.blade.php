@@ -235,44 +235,44 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('General Info') }}
                     </a>
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('Read & Sign') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('Services') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#licenseapprovals"
-                        class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('License Approvals') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('Modules Permissions') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         {{ __('Rosters / Hours') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         Office Duties / Training
                     </a>
                 </li>

@@ -4,25 +4,39 @@
     @section('title')
     Add Library
     @endsection
+    <style>
+        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+    transform: translateY(0%) scale(0.8);
+}
+        </style>
+            <div class=" d-flex align-items-start mb-3">
+                <div aria-label="Breadcrumb" class="steps rounded">
+                    <ul class="d-flex mb-0 list-style-none ps-0">
+                        <li><a href="#">Admin</a></li>
+                        <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                            <li><a href="#" class="w-175px">  Add Library</a></li>
+                    </ul>
+                </div>
+            </div>
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-8 d-flex mt-4">
                 <label class="w-175px">Location</label>
                 <div class="dropdown w-100">
-                    <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px" id="location"
+                    <input type="text" class="dropdown-toggle input rounded w-200px" id="location"
                         data-bs-toggle="dropdown" aria-expanded="false" placeholder="Select Location"
                         autocomplete="off">
                     <ul class="dropdown-menu" aria-labelledby="location">
-                        <li>
-                            <input type="checkbox" id="selectAll" class="dropdown-item">
+                        <li class="d-flex ps-2">
+                            <input type="checkbox" id="selectAll" class="dropdown-item h-15px w-15px">
                             <label for="selectAll">Select All</label>
                         </li>
                         @foreach ($locations as $location)
-                            <li>
-                                <input type="checkbox" id="location{{ $location->id }}" class="dropdown-item"
+                            <li class="d-flex ps-2">
+                                <input type="checkbox" id="location{{ $location->id }}" class="dropdown-item h-15px w-15px"
                                     value="{{ $location->id }}">
-                                <label
-                                    for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
+                                <label class="d-flex"
+                                    for="location{{ $location->id }}"><p class=" mb-0 w-35px">{{ $location->iata_code }} </p> | <p class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</p></label>
                             </li>
                         @endforeach
                     </ul>
@@ -127,32 +141,34 @@
     <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                       Assign Document
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body py-3">
                     <form id="assignForm">
-                        <div class="form-group">
-                            <div class="form-group">
-                                <label for="departmentSelect">Department</label>
-                                <select class="form-control" id="departmentSelect">
+                        <div class="row">
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="departmentSelect">Department</label>
+                                <select class="input rounded" id="departmentSelect">
                                     <option value="">Select Department</option>
                                 </select>
                             </div>
 
-                            <div class="form-group">
-                                <label for="positionSelect">Position</label>
-                                <select class="form-control" id="positionSelect" multiple="multiple">
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="positionSelect">Position</label>
+                                <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label for="employeeSelect">Employee</label>
-                                <select class="form-control" id="employeeSelect" multiple="multiple">
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="employeeSelect">Employee</label>
+                                <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
@@ -160,12 +176,13 @@
 
 
                         </div>
-                        <div class="form-group">
-                            <label for="timeLimit">Time Limit:</label>
-                            <input type="datetime-local" class="form-control target-time-limit" id="timeLimit">
+                        <div class="col-12 d-flex mt-3">
+                            <label for="timeLimit"class="w-150px">Time Limit:</label>
+                            <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
                         </div>
-
-                        <button type="submit" class="btn btn-primary">Assign</button>
+                        <div class="modal-footer p-0">
+                            <button type="submit" class="submitButton">Assign</button>
+                        </div>
                     </form>
                 </div>
             </div>
