@@ -1493,6 +1493,7 @@
                             $("#serviceSettingEditModalBody").html(response);
                             //.val(airline_sla_service_id);
                             $("#serviceSettingEditModal").modal("show");
+                            $('#serviceSettingEditForm [data-control="select2"]').select2({ dropdownParent: "#serviceSettingEditModal" });
                         }
                     });
                 } else {
@@ -1512,7 +1513,6 @@
             $(document).on('click', '.aircraft_type_add_more', function () {
                 var row = $(this).closest('.row');
 
-                // Destroy the Select2 instance before cloning
                 row.find('select[data-control="select2"]').select2('destroy');
 
                 // Clone the row
