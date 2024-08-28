@@ -21,6 +21,7 @@
         {!! sprintf('<link rel="stylesheet" href="%s">', asset($path)) !!}
     @endforeach
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @stack('styles')
     @livewireStyles
 </head>
@@ -36,8 +37,19 @@
 @foreach(getCustomJs() as $path)
     {!! sprintf('<script src="%s"></script>', asset($path)) !!}
 @endforeach
+<script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 @stack('scripts')
 <script>
+    $('.datepicker').datetimepicker({
+        format:'Y-m-d',
+        timepicker:false
+    });
+
+    $(".datetimepicker").datetimepicker({
+        format:'Y-m-d H:i',
+        step:5,
+    });
+
     document.addEventListener('livewire:load', () => {
         Livewire.on('success', (message) => {
             toastr.success(message);
