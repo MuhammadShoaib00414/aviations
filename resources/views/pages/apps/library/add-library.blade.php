@@ -27,7 +27,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-8 d-flex mt-4">
-                <form id="assignForm">
+                <form id="assignForm" class="w-100">
                         <div class="row">
 
                         <div class="col-sm-8 d-flex mt-4">
@@ -36,13 +36,13 @@
                                 <select name="locations[]" multiple id="locations" class="multiselect w-100">
                                     @foreach ($locations as $location)
                                     <option value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
-                                       
+
                                     @endforeach
                                         </select>
                             </div>
                         </div>
-                
-                            
+
+
 
 
             <div class="col-sm-8 d-flex mt-4" id="nameDiv">
@@ -61,8 +61,8 @@
                 </div>
 
             </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-450px">Folder</label>
+            <div class="col-sm-12 d-flex mt-4">
+                <label class=" w-400px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
                         <option value="" selected>Select Folder</option>
@@ -109,7 +109,7 @@
             </div>
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-125px">Read & Sign</label>
-                <div class="input-group ms-6 w-25px">
+                <div class="input-group ms-1 w-25px">
                     <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
                         class="input rounded w-20px h-20px" value="">
                 </div>
@@ -151,8 +151,8 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-3">
-                    
+                <div class="modal-body">
+
 
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="departmentSelect">Department</label>
@@ -174,14 +174,12 @@
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-
-
+                            <div class="col-12 d-flex mt-3">
+                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
+                            </div>
                         </div>
-                        <div class="col-12 d-flex mt-3">
-                            <label for="timeLimit"class="w-150px">Time Limit:</label>
-                            <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
-                        </div>
-                        <div class="modal-footer p-0">
+                        <div class="modal-footer pt-0">
                             <button type="submit" class="submitButton">Assign</button>
                         </div>
                     </form>
@@ -197,7 +195,7 @@
         {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
 
         <script>
-            
+
             $('#toggleInputButton').change(function () {
                 if ($(this).is(":checked")) {
                     $('#readAndsignModal').modal('show');

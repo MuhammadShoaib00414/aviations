@@ -265,19 +265,19 @@
                             <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Name</label>
-                                    <div class="input-group">
+                                    <div class="input-group ms-1">
                                         <input required type="text" name="name" id="name" autocomplete="off" class="input rounded">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Abbr</label>
-                                    <div class="input-group">
+                                    <div class="input-group ms-1">
                                         <input required type="text" name="abbr" id="abbr" autocomplete="off" class="input rounded">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Type</label>
-                                    <div class="input-group">
+                                    <div class="input-group ms-1">
                                         <select class="input rounded h-25px" data-control="select2" id="type" name="type">
                                             <option value="" selected disabled>Type</option>
                                             <option value="airline">Airline</option>
@@ -315,8 +315,8 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-3">
-                                    <label class="w-225px">Send Notification</label>
-                                    <div class="input-group ">
+                                    <label class="w-250px">Send Notification</label>
+                                    <div class="input-group ms-1">
                                         <input class="w-15px h-15px border-dark border-opacity-50" type="checkbox" id="notificationCheckBox">
                                     </div>
                                 </div>

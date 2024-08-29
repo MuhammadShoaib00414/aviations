@@ -997,10 +997,18 @@ table.table-responsive {
 .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection_choice .select2-selectionchoice_display {
     font-size: 0.8rem !important;
 }
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice .select2-selection__choice__display {
+    font-size: 0.8rem !important;
+}
 .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
     padding: 0.25rem 0.5rem !important;
 }
 .ms-options-wrap
 {
     width: 100%;
+}
+.subTab{
+    background-color: #cde7ff;
+    background: #00abf1 !important;
+    color: white !important;
 }
