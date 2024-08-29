@@ -188,7 +188,7 @@
                                 Airport
                             </div>
                             <div class="input-group">
-                                <select name="airportIds" multiple id="airportIds" class="multiselect w-100">
+                                <select name="airportIds" multiple id="airportIds" class="input rounded multiselect w-100">
                                     @foreach ($airlineAirports as $airport)
                                         <option value="{{ $airport->id }}"><span class="w-35px">{{ $airport->icao_code ?? '' }} </span> | <span class="w-30px">{{ $airport->iata_code ?? '' }}</span></option>
                                     @endforeach
@@ -209,7 +209,7 @@
                                 Service
                             </div>
                             <div class="input-group">
-                                <select name="service_id" multiple id="service_id" class="multiselect w-100">
+                                <select name="service_id" multiple id="service_id" class="input rounded multiselect w-100">
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}">{{ $service->abbr }}</option>
                                     @endforeach
@@ -741,7 +741,7 @@
                                 </select>
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
-                          
+
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -1102,7 +1102,7 @@
         }
 
         $(document).ready(function() {
-            
+
 
             function getCurrentUTCTime() {
                 const now = new Date();
@@ -1174,7 +1174,7 @@
                         } else {
                             $(".departureServiceContent").show();
                         }
-                        
+
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -1428,13 +1428,13 @@
                         <div class="col-lg-3 px-0">
                             <div class="input-group">
                                 <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id" class="multiselect">
-                                    
+
                                             <option value="1">2</option>
-                                    
+
                                 </select>
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
-                          
+
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -1477,7 +1477,7 @@
                         });
             });
 
-          
+
             $(document).on('click','.aircraft_type_remove',function(){
                 $(this).closest('.row').remove();
             });
