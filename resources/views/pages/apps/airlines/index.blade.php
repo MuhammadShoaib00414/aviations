@@ -10,7 +10,6 @@
             </ul>
         </div>
     </div>
-        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
         <div class="navigation my-1 ">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">

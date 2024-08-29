@@ -165,7 +165,7 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Apply for Leave
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle  mt-1"
+                    <button type="button" class="close w-30px rounded-circle deleteBtn mt-1"
                         data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>

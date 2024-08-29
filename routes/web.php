@@ -304,7 +304,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/fetch-sla-data', [SlaController::class, 'fetch'])->name('airline.fetch');
         Route::delete('/admin/airline/delete-sla/{id}', [SlaController::class, 'delete'])->name('airline.delete-sla');
         Route::match(['get', 'post'], '/admin/airline/edit-sla/{id}', [SlaController::class, 'editSla'])->name('airline.edit-sla');
+        Route::get('/admin/airline/sla-service/edit-config', [SlaController::class, 'editConfig'])->name('airline.sla-service.editConfig');
         Route::post('/admin/airline/sla-service/configSubmit', [SlaController::class, 'configSubmit'])->name('airline.sla-service.configSubmit');
+        Route::post('/admin/airline/sla-service/configUpdate', [SlaController::class, 'configUpdate'])->name('airline.sla-service.configUpdate');
 
         Route::resource('/admin/aircraft', AircraftController::class);
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
@@ -327,8 +329,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/documents/{libraryId}', [LibraryController::class, 'download_document'])->name('documents.download');
         Route::delete('/documents/{libraryId}', [LibraryController::class, 'destroy_document'])->name('documents.destroy');
         Route::view('/Read&SignInner', 'pages.apps.library.innerScreen');
-
-        Route::get('/departments', [LibraryController::class, 'getDepartments']);
+        Route::get('/library-departments', [LibraryController::class, 'getDepartments'])->name('library.departments');
+        // Route::get('/departments', [LibraryController::class, 'getDepartments'])->name('departments');
         Route::get('/positions-by-department', [LibraryController::class, 'getPositionsByDepartment']);
         Route::get('/employees-by-positions', [LibraryController::class, 'getEmployeesByPositions']);
 
@@ -489,7 +491,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
-        Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
+        // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
@@ -509,7 +511,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation','pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory','pages.apps.telephone-directory.index');
         Route::view('/User-Modules','pages.apps.user-management.user-modules.index');
-        Route::view('/Department','pages.apps.Department.index');
+        // Route::view('/Department','pages.apps.Department.index');
         Route::view('/Department-position','pages.apps.Department.inner-position');
         Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
         Route::get('/Delay-codes',[AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');

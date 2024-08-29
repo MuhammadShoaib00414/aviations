@@ -4,10 +4,9 @@
     @endsection
 
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+        <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -491,6 +490,7 @@
     </div>
 
     @push('scripts')
+    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
@@ -505,7 +505,16 @@
 
             // Call the function on page load
             $(document).ready(function() {
-
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search     : 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+                
                 activateTabBasedOnURL();
             });
         </script>
