@@ -4,7 +4,7 @@ namespace App\Models\HRM;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Admin\Airport;
 class Roster extends Model
 {
     use HasFactory;
@@ -15,12 +15,36 @@ class Roster extends Model
         'airline_id', // Stored as JSON
         'from',
         'to',
+        'max_hours',
+        'min_hours',
+        'min_res_time',
+        'airport_license',
+        'airline_license',
         'created_at',
         'updated_at'
     ];
-    public function services()
+
+
+    public function rosterServices()
     {
-        return $this->hasMany(RosterService::class);
+        return $this->hasMany(RosterService::class, 'roster_id', 'id');
     }
+
+    /**
+     * Get the airport associated with the roster.
+     */
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class, 'airport_id', 'id');
+    }
+
+    /**
+     * Get the airline associated with the roster.
+     */
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id', 'id');
+    }
+
 }
 
