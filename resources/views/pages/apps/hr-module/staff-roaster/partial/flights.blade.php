@@ -235,6 +235,7 @@
             $i = 1;
         @endphp
         @foreach ($groupedFlightRosters->groupBy('flight_id') as $flightId => $employeeRosters)
+
             @php
                 // Initialize counters
                 $totalStaffReq = 0;
@@ -242,11 +243,21 @@
                 $totalStaffAct = 0;
 
                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
+
+                $airportid = \DB::table('rosters')->where('id', $roster_services->roster_id)->first();
+
+                $airport_name = \App\Models\Admin\Airport::find($airportid->airport_id);
+
+
                 $service = \DB::table('airline_sla_services')->find($roster_services->service_id);
                 $flight = \App\Models\Admin\Flight::find($flightId);
                 $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
                 $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
                 $airline_pic = \DB::table('airline')->find($flight->airline_id);
+
+
+
+
                 $flightsArrivalTime =
                     $service && $service->arrival_service == 1
                         ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)

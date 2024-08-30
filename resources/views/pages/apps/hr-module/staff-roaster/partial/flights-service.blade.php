@@ -285,6 +285,7 @@
 </style>
 
 <script>
+
     $(document).ready(function() {
         // Handle delete button click
         $('.deleteBtn').on('click', function() {
