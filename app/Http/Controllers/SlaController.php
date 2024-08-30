@@ -453,7 +453,6 @@ class SlaController extends Controller
 
     public function configSubmit(Request $request)
     {
-        // return $request->all();
         $validator = Validator::make($request->all(),[
             'type'        =>  ['required'],
         ]);
