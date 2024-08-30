@@ -47,7 +47,7 @@
                                     <option value="">Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
-                                           {{$airport->icao_code}} | {{ $airport->iata_code }}
+                                            {{ $airport->icao_code }} | {{ $airport->iata_code }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -61,7 +61,7 @@
                                 <select class="input rounded h-20px select2" name="airline_ids[]" multiple required>
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}">
-                                            {{ $airline->iata }}  | {{ $airline->icao }} |   {{ $airline->name }}
+                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
 
 
                                         </option>
@@ -231,7 +231,7 @@
                             <button type="button" class="submitButton submitButton-green w-100px">Add
                                 Flights</button>
                             <button type="button" class="submitButton ">Add all</button>
-                            <button  id="saveReportButton"  class="submitButton w-100px">Save Changes</button>
+                            <button id="saveReportButton" class="submitButton w-100px">Save Changes</button>
                             {{-- <button type="button" class="submitButton w-100px" id="saveReportButton">Save Changes</button> --}}
 
                         </div>
@@ -240,7 +240,8 @@
                 <hr>
                 <div class="flights-content px-3">
                     <div id="loader" style="display:none;text-align: center;">
-                        <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g" alt="">
+                        <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
+                            alt="">
                     </div>
                     <div id="reportResult">
                         @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
@@ -4238,18 +4239,25 @@
     < script src = "https://code.jquery.com/jquery-3.6.0.min.js" >
 </script> --}}
 @push('scripts')
-<script>
-    $(document).ready(function() {
-        $(".toggleTable").hide();
-        $(".toggleRow").click(function() {
-            $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+    <script>
+        $(document).ready(function() {
+            $(".toggleTable").hide();
+            $(".toggleRow").click(function() {
+                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+            });
         });
-    });
-</script>
+    </script>
 @endpush
 
 
 <script>
+    $(document).ready(function() {
+        $('.select2').select2();
+        $('#designation_id').select2();
+        $('#report_id').select2();
+        $('#department_id').select2();
+        $('#branch_id').select2();
+    });
     $(document).ready(function() {
         $('#generateReportButton').on('click', function() {
             // Show loader
@@ -4293,7 +4301,4 @@
             });
         });
     });
-
-
-
 </script>

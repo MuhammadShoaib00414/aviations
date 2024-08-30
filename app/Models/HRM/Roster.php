@@ -20,6 +20,7 @@ class Roster extends Model
         'min_res_time',
         'airport_license',
         'airline_license',
+        'type',
         'created_at',
         'updated_at'
     ];

@@ -29,82 +29,20 @@ class RosterController extends Controller
         $airlines = DB::table('airline')->get();
 
 
-
+        // staff roster
         $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
-
-        // Group rosters by employee ID
         $groupedRosters = $rosters->groupBy('employee_id');
 
-        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines','rosters', 'groupedRosters'));
+        // flight roster
+        $groupedFlightRosters = RosterService::with(['roster','service','rosterServiceEmployees'])->get();
+        // $groupedFlightRosters = $flightRosters->groupBy('flight_id');
+
+
+        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines','rosters', 'groupedRosters','groupedFlightRosters'));
 
 
     }
-    //     SELECT * FROM `flights` WHERE flight_day = 08 AND airline_id = 49 AND (departure_airport_id = 337 OR arrival_airport_id = 337)
-    // ORDER BY `flights`.`id` DESC;
-    // SELECT * FROM `flights`  WHERE DATE(flight_datetime) = '2024-08-08'
-    // AND airline_id = 49
-    // AND (departure_airport_id = 337  OR arrival_airport_id = 337)
-    // ORDER BY `flights`.`id` DESC;
-    // public function generateReport(Request $request)
-    // {
-    //     $validated = $request->validate([
-    //         'airport_id' => 'required|exists:airports,id',
-    //         'airline_ids' => 'required|array',
-    //         'airline_ids.*' => 'exists:airline,id',
-    //         'from_date' => 'required|date',
-    //         'to_date' => 'required|date|after_or_equal:from_date',
-    //         'time_zone' => 'required|in:UTC',
-    //     ]);
 
-    //     $airportId = $validated['airport_id'];
-    //     $airline_ids = $validated['airline_ids'];
-    //     $fromDate = $validated['from_date'];
-    //     $toDate = $validated['to_date'];
-
-    //     // dd($fromDate, $toDate);
-
-    //     // Fetch departure flights
-    //     $departureFlights = DB::table('flights')
-    //         ->where(function ($query) use ($airportId) {
-    //             $query->where('departure_airport_id', $airportId)
-    //                 ->orWhere('arrival_airport_id', $airportId);
-    //         })
-    //         ->whereIn('airline_id', $airline_ids)
-    //         ->whereBetween('flight_datetime', [$fromDate, $toDate])
-    //         ->get();
-
-
-
-    //     $departureAirlineSlaData = DB::table('airline_sla')
-    //         ->leftJoin('services', 'airline_sla.service_id', '=', 'services.id')
-    //         ->whereIn('airline_sla.airline_id', $airline_ids)
-    //         ->where('airline_sla.airport_id', $airportId)
-    //         ->where(function ($query) {
-    //             $query->where('services.departure_service', 1)
-    //                 ->orWhere('services.arrival_service', 1);
-    //         })
-    //         ->select('airline_sla.*', 'services.*', 'services.name as service_name', 'services.abbr as service_abbr')
-    //         ->get();
-    //     // dd(count($departureAirlineSlaData));
-    //     $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
-    //         // dd($departureAirlineSlaData);
-    //         $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
-    //         $flight->services = $services->values();
-    //         return $flight;
-    //     })->filter(function ($flight) {
-    //         return $flight->services->isNotEmpty();
-    //     });
-
-    //     $employees = User::where('type', 'employee')->get();
-
-    //     if ($departureCombinedData->isEmpty()) {
-    //         return response()->json(['message' => 'No records found.'], 404);
-    //     }
-    //     $airportName = Airport::find($airportId);
-    //     return response()->json([
-    //         'html' => view('pages.apps.staff-roaster.partiial.flights-service', compact('departureCombinedData', 'employees', 'airportName'))->render()
-    //     ]);
-    // }
 
 
     public function generateReport(Request $request)
@@ -135,15 +73,15 @@ class RosterController extends Controller
             ->get();
 
         $departureAirlineSlaData = DB::table('airline_sla')
-            ->leftJoin('services', 'airline_sla.service_id', '=', 'services.id')
+            ->leftJoin('airline_sla_services', 'airline_sla.service_id', '=', 'airline_sla_services.id')
             ->whereIn('airline_sla.airline_id', $airline_ids)
             ->where('airline_sla.airport_id', $airportId)
             ->where(function ($query) {
-                $query->where('services.departure_service', 1)
-                    ->orWhere('services.arrival_service', 1)
-                    ->orWhere('services.turnaround_service', 1);
+                $query->where('airline_sla_services.departure_service', 1)
+                    ->orWhere('airline_sla_services.arrival_service', 1)
+                    ->orWhere('airline_sla_services.turnaround_service', 1);
             })
-            ->select('airline_sla.*', 'services.*', 'services.name as service_name', 'services.abbr as service_abbr')
+            ->select('airline_sla.*', 'airline_sla_services.*', 'airline_sla_services.name as service_name', 'airline_sla_services.abbr as service_abbr')
             ->get();
         // dd($departureAirlineSlaData->pluck('turnaround_service'));
         $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
@@ -271,6 +209,7 @@ class RosterController extends Controller
                 'min_res_time' => $request->min_res_time,
                 'airport_license' => $request->airport_license,
                 'airline_license' => $request->airline_license,
+                'type' => 'Manual Roster',
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
