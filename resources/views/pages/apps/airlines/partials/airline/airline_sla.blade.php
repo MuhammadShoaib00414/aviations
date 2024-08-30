@@ -1,20 +1,25 @@
 @push('styles')
+    
     <style>
-    .select2-container{
-        z-index: 9998;
-    }
-    .user-label.aircraft_type{
-        z-index:9999;
-    }
-    .editBtn-sla {
-        background-color: rgb(240, 160, 11);
-        color: white;
-        border: none;
-    }
-    #serviceSettingModal .ms-options-wrap .ms-options {
-        min-width:170px!important;
-    }
-</style>
+        .select2-container{
+            z-index: 9998;
+        }
+        .user-label.aircraft_type{
+            z-index:9999;
+        }
+        .editBtn-sla {
+            background-color: rgb(240, 160, 11);
+            color: white;
+            border: none;
+        }
+        #serviceSettingModal .ms-options-wrap .ms-options {
+            min-width:170px!important;
+        }
+        #serviceSettingEditModal .ms-options-wrap .ms-options {
+            min-width:170px!important;
+        }
+        
+    </style>
 @endpush
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
@@ -59,7 +64,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle">
+<div class="table-responsive">
     <table class="table  mt-4 align-middle" id="kt_table_handling_airline_sla">
         <thead class="text-center">
             <tr class="align-middle">
@@ -119,51 +124,6 @@
             </tr>
         </thead>
     </table>
-    {{-- <table class="table  mt-4 align-middle" id="kt_table_handling_airline_sla">
-        <thead class="text-center">
-            <tr class="align-middle">
-                <th class="align-middle text-center px-5" rowspan="2">No.</th>
-                <th class="px-5" rowspan="2">Service</th>
-                <th class="px-5" rowspan="2">Decode</th>
-                <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
-                <th nowrap="nowrap" class="px-5 text-center" colspan="5">
-                    Turnaround Services
-                </th>
-                <th nowrap="nowrap" colspan="5" class="text-center">
-                    Arrival Services
-                </th>
-                <th nowrap="nowrap" colspan="5" class="text-center">
-                    Departure Services
-                </th>
-                <th nowrap="nowrap" colspan="2" class="px-5 text-center">
-                    Effective Time
-                </th>
-                <th nowrap="nowrap" class="px-5 text-center" rowspan="2">Actions</th>
-            </tr>
-            <tr>
-                <td nowrap="nowrap" class="px-5">Staff Req </td>
-                <td nowrap="nowrap" class="px-5">Staff Min </td>
-                <td nowrap="nowrap" class="px-6">Report Time </td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration </td>
-
-                <td nowrap="nowrap" class="px-5">Staff Req</td>
-                <td nowrap="nowrap" class="px-5">Staff Min</td>
-                <td nowrap="nowrap" class="px-6">Report Time</td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration</td>
-
-                <td nowrap="nowrap" class="px-5">Staff Req</td>
-                <td nowrap="nowrap" class="px-5">Staff Min</td>
-                <td nowrap="nowrap" class="px-6">Report Time</td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration</td>
-
-                <td nowrap="nowrap" class="px-5">From</td>
-                <td nowrap="nowrap" class="px-5">To</td>
-            </tr>
-        </thead>
-    </table> --}}
 </div>
 
 <div class="modal fade" id="addServicesToAirportModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
@@ -188,7 +148,7 @@
                                 Airport
                             </div>
                             <div class="input-group">
-                                <select name="airportIds" multiple id="airportIds" class="multiselect w-100">
+                                <select name="airportIds" multiple id="airportIds" class="input rounded multiselect w-100">
                                     @foreach ($airlineAirports as $airport)
                                         <option value="{{ $airport->id }}"><span class="w-35px">{{ $airport->icao_code ?? '' }} </span> | <span class="w-30px">{{ $airport->iata_code ?? '' }}</span></option>
                                     @endforeach
@@ -209,7 +169,7 @@
                                 Service
                             </div>
                             <div class="input-group">
-                                <select name="service_id" multiple id="service_id" class="multiselect w-100">
+                                <select name="service_id" multiple id="service_id" class="input rounded multiselect w-100">
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}">{{ $service->abbr }}</option>
                                     @endforeach
@@ -741,7 +701,6 @@
                                 </select>
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
-                          
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -925,6 +884,11 @@
                 searching: false,
                 paging: false,
                 lengthChange: false,
+                fixedColumns: {
+                    rightColumns: 1 // Number of columns to fix on the right
+                },
+                fixedHeader: true,
+                scrollX: true,
                 ajax: {
                     url: "{{ route('admin.airline.showSla') }}",
                     data: {
@@ -933,7 +897,8 @@
                     },
                     type: "GET",
                 },
-                columns: [{
+                columns: [
+                    {
                         data: 'DT_RowIndex',
                         searchable: false,
                         sortable: false,
@@ -1099,11 +1064,17 @@
                 ],
 
             });
+            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+
+            });
         }
 
         $(document).ready(function() {
-            
+            initializeDataTable();
+            // var headerHeight = $('#kt_app_header').outerHeight(); // Adjust the selector if needed
 
+            // $('.dataTables_scrollHead').css('top', headerHeight + 'px');
             function getCurrentUTCTime() {
                 const now = new Date();
                 const hours = now.getUTCHours();
@@ -1119,8 +1090,6 @@
                 parentDiv.find('.utcTimeInput').val(utcTime);
             });
 
-            initializeDataTable();
-
             $(document).on('click', '.airport-tab', function(e) {
                 if ($(".airport-tab").hasClass("active")) {
                     $(".airport-tab").removeClass("active");
@@ -1128,7 +1097,6 @@
                 $(this).addClass("active")
                 e.preventDefault();
                 var selectedAirportId = $(this).data('airport-id');
-                console.log('Selected Airport ID:', selectedAirportId);
                 initializeDataTable(selectedAirportId);
             });
 
@@ -1174,7 +1142,7 @@
                         } else {
                             $(".departureServiceContent").show();
                         }
-                        
+
                         $('input[name="departure_service"][value="' + data.departure_service +
                             '"]').prop('checked', true);
                         $('input[name="dep_staff_min"]').val(data.dep_staff_min);
@@ -1220,7 +1188,6 @@
             });
 
             $(document).on('click', '#btnservice_airport', function() {
-
                 $.ajax({
                     url: "{{ route('admin.airline.update', ['id' => ':id']) }}".replace(':id',
                         fetchedId),
@@ -1269,27 +1236,31 @@
                     success: function(data) {
                         if (data.status === 'success') {
                             $("#editservicesSla").modal("hide");
+                            toastr.success("", "Your record has been updated.", '');
+                            Slatables.ajax.reload();
+                            var $section = $('#airport-filter');
+                            $section.load(window.location.href + ' #airport-filter > *');
 
                             // $('#editservicesSla').removeClass('show');
                             // $('body').removeClass('modal-open');
                             // $('.modal-backdrop').remove();
-                            Swal.fire({
-                                title: 'Edited!',
-                                text: 'Your record has been Edited.',
-                                icon: 'success',
-                                timer: 1500,
-                                showConfirmButton: false
-                            });
+                            // Swal.fire({
+                            //     title: 'Edited!',
+                            //     text: 'Your record has been Edited.',
+                            //     icon: 'success',
+                            //     timer: 1500,
+                            //     showConfirmButton: false
+                            // });
                             // Slatables.ajax.reload();
                         } else {
-                            console.error('Update failed:', data.message);
-                            Swal.fire({
-                                title: 'Error!',
-                                text: 'Failed to edit record.',
-                                icon: 'error',
-                                timer: 1500,
-                                showConfirmButton: false
-                            });
+                            toastr.error("", 'Failed to edit record.', '');
+                            // Swal.fire({
+                            //     title: 'Error!',
+                            //     text: 'Failed to edit record.',
+                            //     icon: 'error',
+                            //     timer: 1500,
+                            //     showConfirmButton: false
+                            // });
                         }
                     },
                     error: function(xhr, status, error) {
@@ -1311,9 +1282,8 @@
             $('#addServicesBtn').click(function() {
                 var airportIds = $('#airportIds').val();
                 var serviceIds = $('#service_id').val();
-                var effectiveDate = $('input[type="date"][name="effective_from"]').val();
-                var discontinuationDate = $('input[type="date"][name="effective_to"]').val();
-
+                var effectiveDate = $('input[type="text"][name="effective_from"]').val();
+                var discontinuationDate = $('input[type="text"][name="effective_to"]').val();
 
                 var csrfToken = "{{ csrf_token() }}";
                 var data = {
@@ -1337,6 +1307,7 @@
                     .done(function(response) {
                         clearFormFields();
                         $("#addServicesToAirportModal").modal('hide');
+                        $("#addServicesToAirportForm")[0].reset();
                         toastr.success("", "Your record has been Added.", '');
                         Slatables.ajax.reload();
                         var $section = $('#airport-filter');
@@ -1349,11 +1320,11 @@
                     })
             });
 
-            function clearFormFields() {
-                $('select[name="airport_id"]').val('');
-                $('#service_id').val(null).trigger('change');
-                $('input[type="date"][name="effective_from"]').val('');
-                $('input[type="date"][name="effective_to"]').val('');
+            function clearFormFields() {                
+                $('.multiselect').val(null);
+                // $('.multiselect').val(null).trigger('change');
+                $('input[type="text"][name="effective_from"]').val('');
+                $('input[type="text"][name="effective_to"]').val('');
             }
 
             $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function(e) {
@@ -1409,9 +1380,17 @@
                         success: function(response) {
                             $("#editservicesSla").modal("hide");
                             $("#serviceSettingEditModalBody").html(response);
-                            //.val(airline_sla_service_id);
                             $("#serviceSettingEditModal").modal("show");
-                            $('#serviceSettingEditForm [data-control="select2"]').select2({ dropdownParent: "#serviceSettingEditModal" });
+                            // $('#serviceSettingEditForm [data-control="select2"]').select2({ dropdownParent: "#serviceSettingEditModal" });
+                            $('.multiselect').multiselect({
+                                columns: 1,
+                                texts: {
+                                    placeholder: 'Select',
+                                    search: 'Search'
+                                },
+                                search: true,
+                                selectAll: true
+                            });
                         }
                     });
                 } else {
@@ -1423,18 +1402,23 @@
 
             $(document).on('click', '.aircraft_type_add_more', function () {
                 var row = $(this).closest('.row');
+                var multiselect = row.find('.multiselect');
+                var aircraft_types = "";
+                multiselect.find('option').each(function() {
+                    var optionValue = $(this).val();
+                    var optionText = $(this).text();
+                    aircraft_types += '<option value="'+optionValue+'">'+optionText+'</option>';
+                });
+                var newIndex = $('.aircraft_type_add_more').length;
                 var row_clone = row.find('.multiselect');
                 var data = `<div class="row ps-6 mb-2">
                         <div class="col-lg-3 px-0">
                             <div class="input-group">
-                                <select name="aircraft_type_id[0][]" multiple id="aircraft_type_id" class="multiselect">
-                                    
-                                            <option value="1">2</option>
-                                    
+                                <select name="aircraft_type_id[${newIndex}][]" multiple id="aircraft_type_id" class="multiselect">
+                                    ${aircraft_types}
                                 </select>
                                 <label class="user-label aircraft_type">A/C Type</label>
                             </div>
-                          
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -1465,19 +1449,19 @@
                             </button>
                         </div>
                     </div>`
-                row.after(data);
-                        $('.multiselect').multiselect({
-                            columns: 1,
-                            texts: {
-                                placeholder: 'Select',
-                                search: 'Search'
-                            },
-                            search: true,
-                            selectAll: true
-                        });
+                    row.after(data);
+                    $('.multiselect').multiselect({
+                        columns: 1,
+                        texts: {
+                            placeholder: 'Select',
+                            search: 'Search'
+                        },
+                        search: true,
+                        selectAll: true
+                    });
             });
 
-          
+
             $(document).on('click','.aircraft_type_remove',function(){
                 $(this).closest('.row').remove();
             });
