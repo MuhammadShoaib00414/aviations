@@ -95,31 +95,6 @@ h3#m_arrv_airport {
     font-weight: bolder;
     color: #032e66;
 }
-a.header-btns {
-    font-size: 15px;
-    font-weight: 600;
-    border: 1px solid;
-    padding: 6px 25px;
-    margin: 6px;
-    background: #032e66;
-    color: white;
-}
-@media only screen and (max-width: 768px) {
-    a.header-btns {
-        font-size: 15px;
-        font-weight: 600;
-        border: 1px solid;
-        padding: 5px 2px;
-        margin: 6px;
-        background: #032e66;
-        color: white;
-    }
-}
-@media only screen and (min-width: 768px) {
-    a.header-btns {
-        padding: 6px 25px;
-    }
-}
 th.table-heading-bag {
     text-align: center;
     background: #686868;
@@ -450,10 +425,10 @@ td {
 .redTime {
     color: #ff0400;
 }
-.select2-container--bootstrap5
+/* .select2-container--bootstrap5
     .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) {
     min-height: calc(1em + 1.55rem + 2px) !important;
-}
+} */
 .width10 {
     width: 10% !important;
 }
@@ -503,14 +478,9 @@ td {
     ):not(.border-active):not(.btn-flush):not(.btn-icon) {
     padding: calc(0.55rem + 1px) calc(1.25rem + 1px);
 }
-@media (max-width: 756px) {
-    .cd-21 {
-        padding-left: 0px;
-    }
-}
-#serviceContent input {
+/* #serviceContent input {
     border: 1px solid #ddd !important;
-}
+} */
 #handlingairport a,
 #tabstaffloc a {
     color: black;
@@ -1015,4 +985,30 @@ table.table-responsive {
 }
 .w-1{
     width: 1% !important;
+}
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option {
+    padding: 0.25rem 0.5rem !important;
+}
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) {
+    min-height: 25px !important;
+    padding-top: 0rem !important;
+    padding-bottom: 0rem !important  ;
+}
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection_choice .select2-selectionchoice_display {
+    font-size: 0.8rem !important;
+}
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice .select2-selection__choice__display {
+    font-size: 0.8rem !important;
+}
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option {
+    padding: 0.25rem 0.5rem !important;
+}
+.ms-options-wrap
+{
+    width: 100%;
+}
+.subTab{
+    background-color: #cde7ff;
+    background: #00abf1 !important;
+    color: white !important;
 }

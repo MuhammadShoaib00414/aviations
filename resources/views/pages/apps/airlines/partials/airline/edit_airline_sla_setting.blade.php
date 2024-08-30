@@ -65,7 +65,7 @@
 <div class="row ps-6 mb-2">
     <div class="col-lg-3 px-0">
         <div class="input-group">
-            <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
+            {{-- <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
                 data-placeholder="Select" data-allow-clear="true" id="e_aircraft_type_id"
                 multiple="multiple" name="aircraft_type_id[0][]">
                 @if(isset($aircraft_types) && count($aircraft_types) > 0)                    
@@ -79,9 +79,24 @@
                         <option {{$selected}} value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
                     @endforeach
                 @endif
-            </select>
-        
+            </select> --}}
+            <div class="input-group">
+                <select name="aircraft_type_id[0][]" multiple id="e_aircraft_type_id" class="multiselect">
+                    @if(isset($aircraft_types) && count($aircraft_types) > 0)
+                        @foreach ($aircraft_types as $aircraft_type)
+                            @php
+                                $selected = "";
+                                if(in_array($aircraft_type->id,$aircraft_type_ids)){
+                                    $selected = "selected";
+                                }
+                            @endphp
+                            <option {{$selected}} value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
+                        @endforeach
+                    @endif
+                </select>
             <label class="user-label aircraft_type">A/C Type</label>
+            </div>
+        
         </div>
     </div>
     <div class="col-lg-3">
@@ -127,7 +142,7 @@
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
             id="e_wide_body" value="Wide Body" {{$wb_checked?'checked':''}}>
-        <span class="fs-8 ms-2" for="e_wide_body">Wide Body</span>
+        <label class="fs-8 ms-2" for="e_wide_body">Wide Body</label>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
@@ -146,7 +161,7 @@
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
             id="e_narrow_body" value="Narrow Body" {{$nb_checked?'checked':''}}>
-        <span class="fs-8 ms-2" for="e_narrow_body">Narrow Body</span>
+        <label class="fs-8 ms-2" for="e_narrow_body">Narrow Body</label>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
