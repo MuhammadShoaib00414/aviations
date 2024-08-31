@@ -4249,7 +4249,14 @@
     </script>
 @endpush
 
-
+<style>
+.tableStandard td, #tabgeneral td, .airlineDetailsTable td {
+    text-align: center!important;
+}
+.darkbluebg {
+    background-color: #032e66 !important;
+}
+</style>
 <script>
     $(document).ready(function() {
         $('.select2').select2();

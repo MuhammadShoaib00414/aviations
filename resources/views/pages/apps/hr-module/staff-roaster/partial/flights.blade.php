@@ -280,7 +280,7 @@
                 <td>{{ $i++ }}</td>
                 <td>
                     <div class="row">
-                        <div class="col-3">
+                        <div class="col-4">
                             <!-- Airline Picture and Flight Information -->
                             <div class="staff-img d-flex align-items-start mb-2">
                                 @if ($airline_pic && $airline_pic->picture)
@@ -311,7 +311,7 @@
                             @endif
 
                         </div>
-                        <div class="col-9">
+                        <div class="col-8">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
                                 <div class="w-125px fs-5 text-start">Station:</div>
