@@ -472,3 +472,74 @@
 
     </tbody>
 </table>
+<div class="container">
+    <h1>Service Times</h1>
+
+    @php
+
+        function calculateTotalTimeSpent(array $services)
+        {
+            usort($services, function ($a, $b) {
+                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+            });
+
+            $totalTimeSpent = [];
+            $lastEndTime = Carbon::createFromTimestamp(0);
+
+            foreach ($services as $index => $service) {
+                $start = $service['start_datetime'];
+                $end = $service['end_datetime'];
+
+                if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                    $start = $lastEndTime;
+                }
+
+                if ($start->lt($end)) {
+                    $totalTimeSpent[$index] = $start->diffInMinutes($end);
+                } else {
+                    $totalTimeSpent[$index] = 0;
+                }
+
+                $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+            }
+
+            return $totalTimeSpent;
+        }
+
+        // Example usage
+        $services = [
+            // ['start_datetime' => Carbon::parse('2024-08-29 01:00:00'), 'end_datetime' => Carbon::parse('2024-08-29 03:00:00')],
+            // ['start_datetime' => Carbon::parse('2024-08-29 02:00:00'), 'end_datetime' => Carbon::parse('2024-08-29 04:00:00')],
+            // ['start_datetime' => Carbon::parse('2024-08-29 05:00:00'), 'end_datetime' => Carbon::parse('2024-08-29 06:00:00')],
+            // Add more services as needed
+
+            ['start_datetime' => Carbon::parse('2024-08-01 10:48:00'), 'end_datetime' => Carbon::parse('2024-08-01 15:18:00')],
+            // ['start_datetime' => Carbon::parse('2024-08-01 08:16:00'), 'end_datetime' => Carbon::parse('2024-08-01 11:01:00')],
+            // ['start_datetime' => Carbon::parse('2024-08-01 10:16:00'), 'end_datetime' => Carbon::parse('2024-08-01 10:16:00')],
+
+        ];
+
+        $totalTimeSpent = calculateTotalTimeSpent($services);
+    @endphp
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Service #</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Total Time Spent (minutes)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($services as $index => $service)
+                <tr>
+                    <td>{{ $index + 1 }}</td>
+                    <td>{{ $service['start_datetime']->format('Y-m-d H:i:s') }}</td>
+                    <td>{{ $service['end_datetime']->format('Y-m-d H:i:s') }}</td>
+                    <td>{{ $totalTimeSpent[$index] }} minutes</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>

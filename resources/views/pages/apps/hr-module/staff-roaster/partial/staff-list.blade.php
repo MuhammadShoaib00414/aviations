@@ -45,6 +45,7 @@
         </a>
     </li>
 </ul>
+
 <div class="tab-content">
     <div class="tab-pane fade  show active" id="StaffListLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
@@ -152,6 +153,9 @@
                                                     </th>
                                                     <th rowspan="2" class="align-middle text-nowrap px-5">Rest Time
                                                     </th>
+                                                    <th rowspan="2" class="align-middle text-nowrap px-5">Overlap
+                                                        Time
+                                                    </th>
                                                     <th colspan="3" class="text-center">Setting (Hrs)</th>
                                                 </tr>
                                                 <tr>
@@ -237,6 +241,7 @@
                                                         ->first();
                                                 @endphp
                                                 @php
+                                                    $services = [];
                                                     $totalDurationMinutes = 0;
 
                                                     foreach ($rosters as $roster) {
@@ -292,6 +297,10 @@
                                                             [$hours, $minutes] = explode(':', $durationDifference);
                                                             $totalDurationMinutes += $hours * 60 + $minutes;
                                                         }
+                                                        $services[] = [
+                                                            'start_datetime' => $startTime,
+                                                            'end_datetime' => $endTime,
+                                                        ];
                                                     }
 
                                                     $totalHours = floor($totalDurationMinutes / 60);
@@ -312,8 +321,83 @@
                                                         $remainingHours,
                                                         $remainingMinutes,
                                                     );
+                                                    // $totalTimeSpent = calculateTotalTimeSpent($services);
+                                                    // usort($services, function ($a, $b) {
+                                                    //     return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+                                                    // });
+
+                                                    // $totalTimeSpent = [];
+                                                    // $lastEndTime = \Carbon\Carbon::createFromTimestamp(0);
+
+                                                    // foreach ($services as $index => $service) {
+                                                    //     $start = $service['start_datetime'];
+                                                    //     $end = $service['end_datetime'];
+
+                                                    //     // Ensure no overlap by adjusting the start time
+                                                    //     if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                                                    //         $start = $lastEndTime;
+                                                    //     }
+
+                                                    //     // Calculate time spent only if the adjusted start time is before the end time
+                                                    //     if ($start->lt($end)) {
+                                                    //         $minutesSpent = $start->diffInMinutes($end);
+                                                    //     } else {
+                                                    //         $minutesSpent = 0;
+                                                    //     }
+
+                                                    //     $hours = floor($minutesSpent / 60);
+                                                    //     $minutes = $minutesSpent % 60;
+                                                    //     $totalTimeSpent[$index] = sprintf(
+                                                    //         '%02d:%02d',
+                                                    //         $hours,
+                                                    //         $minutes,
+                                                    //     );
+
+                                                    //     // Update the last end time for the next iteration
+                                                    //     $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+                                                    // }
+
+                                                    usort($services, function ($a, $b) {
+                                                        return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+                                                    });
+
+                                                    $totalTimeSpentMinutes = 0;
+                                                    $lastEndTime = Carbon::createFromTimestamp(0);
+
+                                                    foreach ($services as $service) {
+                                                        $start = $service['start_datetime'];
+                                                        $end = $service['end_datetime'];
+
+                                                        // Ensure no overlap by adjusting the start time
+                                                        if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                                                            $start = $lastEndTime;
+                                                        }
+
+                                                        // Calculate time spent only if the adjusted start time is before the end time
+                                                        if ($start->lt($end)) {
+                                                            $totalTimeSpentMinutes += $start->diffInMinutes($end);
+                                                        }
+
+                                                        // Update the last end time for the next iteration
+                                                        $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+                                                    }
+
+                                                    // Total minutes in 24 hours
+                                                    $totalMinutes24Hours = 24 * 60; // 1440 minutes
+                                                    $remainingMinutes = $totalMinutes24Hours - $totalTimeSpentMinutes;
+
+                                                    // Format the remaining time
+                                                    $remainingHours = floor($remainingMinutes / 60);
+                                                    $remainingMinutes = $remainingMinutes % 60;
+                                                    $remainingTimeFormatted = sprintf(
+                                                        '%02d:%02d',
+                                                        $remainingHours,
+                                                        $remainingMinutes,
+                                                    );
+
                                                 @endphp
 
+                                                {{-- var_dump( $totalTimeSpent[0]); --}}
 
                                                 <tr data-bs-toggle="collapse"
                                                     data-bs-target="#collapse_{{ $date }}_{{ $index }}"
@@ -325,9 +409,17 @@
                                                     </td>
                                                     <td class="text-nowrap">{{ $formattedStartTime }}</td>
                                                     <td class="text-nowrap">{{ $formattedEndTime }}</td>
-                                                    <td>{{$totalDurationFormatted}}</td>
-                                                    <td> {{ $remainingDurationFormatted }}</td>
-
+                                                    <td>{{ $totalDurationFormatted }}</td>
+                                                    <td> 
+                                                        {{-- {{ $remainingDurationFormatted }} --}}
+                                                        {{ $remainingTimeFormatted}}
+                                                    </td>
+                                                    <td>
+                                                        
+                                                        {{ sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60) }} 
+                                                       
+                                                       
+                                                    </td>
                                                     <td>{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
                                                     <td>{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
                                                     <td>{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
@@ -335,7 +427,7 @@
 
                                                 <tr class="collapse"
                                                     id="collapse_{{ $date }}_{{ $index }}">
-                                                    <td colspan="9">
+                                                    <td colspan="10">
                                                         <div class="p-3">
                                                             <table
                                                                 class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
@@ -425,13 +517,16 @@
                                                                                 -
                                                                                 {{ $arrival_airport->iata_code ?? 'N/A' }}
                                                                             </td>
-                                                                            <td style="display: ruby-text;">{{ $flightsArrivalTime->format('d M y H:i') }}
+                                                                            <td style="display: ruby-text;">
+                                                                                {{ $flightsArrivalTime->format('d M y H:i') }}
                                                                                 @if ($service->arrival_service == 1)
-                                                                                <div class="darkbluebg text-light py-1 rounded me-2 w-55px" >
-                                                                                    STA</div>
+                                                                                    <div
+                                                                                        class="darkbluebg text-light py-1 rounded me-2 w-55px">
+                                                                                        STA</div>
                                                                                 @else
-                                                                                <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                                                                    STD </div>
+                                                                                    <div
+                                                                                        class="darkbluebg text-light py-1 rounded me-2 w-55px">
+                                                                                        STD </div>
                                                                                 @endif
 
                                                                             </td>
@@ -457,6 +552,7 @@
                     @endforeach
                 </tbody>
             </table>
+
 
         </div>
     </div>
