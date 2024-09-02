@@ -5,6 +5,7 @@ namespace App\Models\Admin;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
+use App\Models\HRM\RosterService;
 class Service extends Model
 {
     use HasFactory;
@@ -50,7 +51,7 @@ class Service extends Model
     {
         return self::pluck('id', 'name', 'abbr', 'position')->get()->toArray();
     }
-    
+
 
     public function aircraft()
     {
@@ -70,36 +71,41 @@ class Service extends Model
         if ($rawTime === null) {
             return null;
         }
-    
+
         $carbonTime = Carbon::parse($rawTime);
         return $carbonTime->format('H:i');
     }
-    
+    public function rosterServices()
+    {
+        return $this->hasMany(RosterService::class, 'service_id', 'id');
+    }
+
+
     // public function getTurnReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['turn_report_time']);
     // }
-    
+
     // public function getTurnReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['turn_release_time']);
     // }
-    
+
     // public function getDepReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['dep_report_time']);
     // }
-    
+
     // public function getDepReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['dep_release_time']);
     // }
-    
+
     // public function getArrReportTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['arr_report_time']);
     // }
-    
+
     // public function getArrReleaseTimeAttribute($value)
     // {
     //     return $this->formatTimeAttribute($this->attributes['arr_release_time']);

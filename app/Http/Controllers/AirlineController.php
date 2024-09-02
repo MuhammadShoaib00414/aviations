@@ -301,9 +301,9 @@ class AirlineController extends Controller
         $airline_name = Airline::select('name')->where('id', $airline->id)->first();
         $countries = Country::select('id', 'name')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code','iata_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-        $airport1 = Airport::select('id', 'name', 'iata_code')
+        $airport1 = Airport::select('id', 'name', 'iata_code','icao_code')
             ->where('handling_airport', 1)
             ->get();
 

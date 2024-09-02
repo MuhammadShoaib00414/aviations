@@ -23,58 +23,189 @@
 @endphp
 <link href="assets/plugins/custom/cropper/cropper.bundle.css" rel="stylesheet" type="text/css" />
 <script src="assets/plugins/custom/cropper/cropper.bundle.js"></script>
+{{--<style>--}}
+{{--    .btn-group-sm>.btn,--}}
+{{--    .btn-sm {--}}
+{{--        padding: .25rem .5rem;--}}
+{{--        font-size: .875rem;--}}
+{{--        line-height: 1.5;--}}
+{{--        border-radius: 0.425rem;--}}
+{{--    }--}}
+
+{{--    .page {--}}
+{{--        margin: 1em auto;--}}
+{{--        max-width: 768px;--}}
+{{--        display: flex;--}}
+{{--        align-items: flex-start;--}}
+{{--        flex-wrap: wrap;--}}
+{{--        height: 100%;--}}
+{{--    }--}}
+
+{{--    .box {--}}
+{{--        padding: 0.5em;--}}
+{{--        width: 100%;--}}
+{{--        margin: 0.5em;--}}
+{{--    }--}}
+
+{{--    .box-2 {--}}
+{{--        padding: 0.5em;--}}
+{{--        width: calc(100%/2 - 1em);--}}
+{{--    }--}}
+
+{{--    .options label,--}}
+{{--    .options input {--}}
+{{--        width: 4em;--}}
+{{--        padding: 0.5em 1em;--}}
+{{--    }--}}
+
+{{--    .btn {--}}
+{{--        background: white;--}}
+{{--        color: black;--}}
+{{--        border: 1px solid black;--}}
+{{--        padding: 0.5em 1em;--}}
+{{--        text-decoration: none;--}}
+{{--        margin: 0.8em 0.3em;--}}
+{{--        display: inline-block;--}}
+{{--        cursor: pointer;--}}
+{{--    }--}}
+
+{{--    .hide {--}}
+{{--        display: none;--}}
+{{--    }--}}
+
+{{--    img {--}}
+{{--        max-width: 100%;--}}
+{{--    }--}}
+{{--</style>--}}
+
 <style>
-    .btn-group-sm>.btn,
-    .btn-sm {
-        padding: .25rem .5rem;
-        font-size: .875rem;
-        line-height: 1.5;
-        border-radius: 0.425rem;
-    }
-
-    .page {
-        margin: 1em auto;
-        max-width: 768px;
+    #editor-preview-container {
         display: flex;
-        align-items: flex-start;
-        flex-wrap: wrap;
-        height: 100%;
     }
 
-    .box {
-        padding: 0.5em;
-        width: 100%;
-        margin: 0.5em;
+    #editor-container {
+        flex: 1;
     }
 
-    .box-2 {
-        padding: 0.5em;
-        width: calc(100%/2 - 1em);
+    #editor-preview {
+        flex: 1;
+        text-align: center;
+        padding-left: 20px;
     }
 
-    .options label,
-    .options input {
-        width: 4em;
-        padding: 0.5em 1em;
-    }
-
-    .btn {
-        background: white;
-        color: black;
-        border: 1px solid black;
-        padding: 0.5em 1em;
-        text-decoration: none;
-        margin: 0.8em 0.3em;
-        display: inline-block;
-        cursor: pointer;
-    }
-
-    .hide {
-        display: none;
-    }
-
-    img {
+    #cropped-preview {
         max-width: 100%;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .button-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .button-container .btn {
+        margin: 5px;
+    }
+
+    #imageEditorModal .modal-dialog {
+        max-width: 900px;
+    }
+
+    #editor-container {
+        flex: 2;
+    }
+
+    #editor-preview {
+        flex: 1;
+        text-align: center;
+        margin-left: 20px;
+    }
+
+    #cropped-preview {
+        max-width: 100%;
+        border: 1px solid #ccc;
+        padding: 5px;
+    }
+
+    .button-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .button-container .btn {
+        min-width: 100px;
+        margin: 5px;
+    }
+</style>
+<style>
+    #editor-preview-container {
+        display: flex;
+    }
+
+    #editor-container {
+        flex: 1;
+    }
+
+    #editor-preview {
+        flex: 1;
+        text-align: center;
+        padding-left: 20px;
+    }
+
+    #cropped-preview {
+        max-width: 100%;
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .button-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .button-container .btn {
+        margin: 5px;
+    }
+
+    #imageEditorModal .modal-dialog {
+        max-width: 900px;
+    }
+
+    #editor-container {
+        flex: 2;
+    }
+
+    #editor-preview {
+        flex: 1;
+        text-align: center;
+        margin-left: 20px;
+    }
+
+    #cropped-preview {
+        max-width: 100%;
+        border: 1px solid #ccc;
+        padding: 5px;
+    }
+
+    .button-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .button-container .btn {
+        min-width: 100px;
+        margin: 5px;
     }
 </style>
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
@@ -88,18 +219,18 @@
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row">
             <div class="col-lg-3 col-sm-6">
-                <div class="my-3 ">
-                    <div
-                        class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
+                <div class="my-3">
+                    <div class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
                         <img id="blah" width="100"
-                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'avatar.png' }}" />
-                        <button type="button" class="submitButton w-125px" data-bs-toggle="modal"
-                            data-bs-target="#profileModal">
+                             src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'avatar.png' }}" />
+                        <input type="file" name="profile" id="fileInput" style="display: none;" />
+                        <button type="button" class="submitButton uploadBtn w-125px" onclick="document.getElementById('fileInput').click();">
                             Upload Picture
                         </button>
                     </div>
                 </div>
             </div>
+
             <div class="col-lg-5 col-sm-6">
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2 ">
 
@@ -181,7 +312,7 @@
             </div>
             <div class="col-lg-4 col-sm-6 border-start">
                 <div class="d-flex justify-content-between align-items-start flex-wrap mb-2">
-                   
+
                     <div class="d-flex flex-column">
                         <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
 
@@ -235,44 +366,44 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('General Info') }}
                     </a>
                 </li>
 
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Read & Sign') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Services') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#licenseapprovals"
-                        class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('License Approvals') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Modules Permissions') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         {{ __('Rosters / Hours') }}
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a href="#useradd-1"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
                         Office Duties / Training
                     </a>
                 </li>
@@ -281,137 +412,221 @@
     </div>
 
 </div>
-<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content bg-light">
-            <div class="modal-header darkbluebg text-white px-2 py-0">
-                <h5 class="modal-title fs-6 text-white fw-ligh">
-                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Upload Picture
+<div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Edit Image
                 </h5>
-                <button type="button" class="w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                <button type="button" class="close closeBtn w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <div class="form-group">
-                    {{-- {{ Form::label('Profile', __('avatar'), ['class' => 'col-form-label']) }} --}}
-                    <div class="choose-files p-0 pt-4 ">
-
-                        <label for="profile pb-3">
-                            {{-- <div class="bg-primary profile text-xs " onclick="triggerFileInput(event)"> <i
-                                    class="ti ti-upload px-1"></i>{{ __('Choose file here') }}
-                            </div> --}}
-
-                            <input type="file" class="form-control file p-0 ps-1 h-25px w-200px rounded"
-                                name="profile" id="profile"
-                                onchange="document.getElementById('blah').src = window.URL.createObjectURL(this.files[0])">
-
-                            {{-- <span class="text-xs text-muted">{{ __('Please upload a valid image file. Size of image should not be more than 2MB.') }}</span> --}}
-                            @error('profile')
-                                <span class="invalid-feedback text-danger text-xs"
-                                    role="alert">{{ $message }}</span>
-                            @enderror
-
-                        </label>
-                        {{-- <div class="position-absolute translate-middle bottom-0 start-100 mb-6 bg-success rounded-circle border border-4 border-body h-20px w-20px">
-                      </div> --}}
-                    </div>
+            <div class="modal-body" style="display: flex; justify-content: space-between; align-items: center;">
+                <div id="editor-container" style="flex: 2;">
+                    <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
                 </div>
-                <main class="page">
-                    <!-- leftbox -->
-                    <div class="box-2">
-                        <div class="result"></div>
-                    </div>
-                    <!--rightbox-->
-                    <div class="box-2 img-result hide">
-                        <!-- result of crop -->
-                        <img class="cropped" src="" alt="">
-                    </div>
-                    <!-- input file -->
-                    <div class="box">
-                        <div class="options hide">
-                            <label> Width</label>
-                            <input type="number" class="input rounded w-125px img-w" value="300" min="100"
-                                max="1200" />
-                        </div>
-                        <div class="d-flex">
-
-
-                            <!-- save btn -->
-                            <button class="submitButton submitButton-green save hide">Save</button>
-                            <!-- download btn -->
-                            <a href=""
-                                class="submitButton submitButton-yellow download hide pt-3 ps-3">Download</a>
-                        </div>
-                    </div>
-                </main>
-                <div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+                <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
+                    <img id="cropped-preview" src="" alt="Cropped Image Preview" style="max-width: 100%; border: 1px solid #ccc;">
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="submitButton w-125px">Save changes</button>
+            <div class="modal-footer py-3">
+                <div class="button-container">
+                    <div class="row">
+                        <div class="col-9">
+                            <button class="submitButton w-100px" type="button" id="zoom-in">Zoom In</button>
+                            <button class="submitButton w-100px" type="button" id="move-up">Move Up</button>
+                            <button class="submitButton w-100px" type="button" id="move-right">Move Right</button>
+                            <button class="submitButton w-100px" type="button" id="rotate-right">Rotate Right</button>
+                            <button class="submitButton w-100px" type="button" id="scale-x">Flip Horizontal</button>
+                            <button class="submitButton w-100px" type="button" id="zoom-out">Zoom Out</button>
+                            <button class="submitButton w-100px" type="button" id="move-down">Move Down</button>
+                            <button class="submitButton w-100px" type="button" id="move-left">Move Left</button>
+                            <button class="submitButton w-100px" type="button" id="rotate-left">Rotate Left</button>
+                            <button class="submitButton w-100px" type="button" id="scale-y">Flip Vertical</button>
+                        </div>
+                        <div class="col-3">
+                            <button class="submitButton submitButton-red" type="button" id="reset">Reset</button>
+                            <button class="submitButton submitButton-green w-90px" type="button" id="save-button">Save Image</button>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
+
 <script src='https://cdnjs.cloudflare.com/ajax/libs/cropperjs/0.8.1/cropper.min.js'></script>
 <script src="./script.js"></script>
 
 <script>
-    // vars
-    let result = document.querySelector('.result'),
-        img_result = document.querySelector('.img-result'),
-        img_w = document.querySelector('.img-w'),
-        img_h = document.querySelector('.img-h'),
-        options = document.querySelector('.options'),
-        save = document.querySelector('.save'),
-        cropped = document.querySelector('.cropped'),
-        dwn = document.querySelector('.download'),
-        upload = document.querySelector('#profile'),
-        cropper = '';
+    // Image cropper
+    let cropper, imageSaved = false;
+    const fileInput = document.getElementById('fileInput');
+    const imageToEdit = document.getElementById('image-to-edit');
+    const croppedPreview = document.getElementById('cropped-preview');
 
-    // on change show image with crop options
-    upload.addEventListener('change', (e) => {
-        if (e.target.files.length) {
-            // start file reader
+    // Trigger file input click
+    fileInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            imageSaved = false;
             const reader = new FileReader();
-            reader.onload = (e) => {
-                if (e.target.result) {
-                    // create new image
-                    let img = document.createElement('img');
-                    img.id = 'image';
-                    img.src = e.target.result
-                    // clean result before
-                    result.innerHTML = '';
-                    // append new image
-                    result.appendChild(img);
-                    // show save btn and options
-                    save.classList.remove('hide');
-                    options.classList.remove('hide');
-                    // init cropper
-                    cropper = new Cropper(img);
-                }
+            reader.onload = function(e) {
+                openModalWithCropper(e.target.result);
             };
-            reader.readAsDataURL(e.target.files[0]);
+            reader.readAsDataURL(file);
         }
     });
 
-    // save on click
-    save.addEventListener('click', (e) => {
-        e.preventDefault();
-        // get result to data uri
-        let imgSrc = cropper.getCroppedCanvas({
-            width: img_w.value // input value
-        }).toDataURL();
-        // remove hide class of img
-        cropped.classList.remove('hide');
-        img_result.classList.remove('hide');
-        // show image cropped
-        cropped.src = imgSrc;
-        dwn.classList.remove('hide');
-        dwn.download = 'imagename.png';
-        dwn.setAttribute('href', imgSrc);
+
+    function openModalWithCropper(imageSrc) {
+        imageToEdit.src = imageSrc;
+        $('#imageEditorModal').modal('show');
+        $('#imageEditorModal').on('shown.bs.modal', function() {
+            if (cropper) {
+                cropper.destroy();
+            }
+            cropper = new Cropper(imageToEdit, {
+                aspectRatio: NaN, // Free aspect ratio
+                viewMode: 1,
+                autoCropArea: 1,
+                scalable: true,
+                zoomable: true,
+                movable: true,
+                rotatable: true,
+                responsive: true,
+                crop: function() {
+                    updatePreview();
+                }
+            });
+            attachCropperEventListeners();
+        });
+    }
+
+    function updatePreview() {
+        if (cropper) {
+            const canvas = cropper.getCroppedCanvas({
+                width: 150,
+                height: 150
+            });
+            const dataURL = canvas.toDataURL('image/png');
+            croppedPreview.src = dataURL;
+        }
+    }
+
+    function attachCropperEventListeners() {
+        // Rotate left
+        document.getElementById('rotate-left').addEventListener('click', function() {
+            if (cropper) cropper.rotate(-90);
+        });
+
+        // Rotate right
+        document.getElementById('rotate-right').addEventListener('click', function() {
+            if (cropper) cropper.rotate(90);
+        });
+
+        // Zoom in
+        document.getElementById('zoom-in').addEventListener('click', function() {
+            if (cropper) cropper.zoom(0.1);
+        });
+
+        // Zoom out
+        document.getElementById('zoom-out').addEventListener('click', function() {
+            if (cropper) cropper.zoom(-0.1);
+        });
+
+        // Move up
+        document.getElementById('move-up').addEventListener('click', function() {
+            if (cropper) cropper.move(0, -10);
+        });
+
+        // Move down
+        document.getElementById('move-down').addEventListener('click', function() {
+            if (cropper) cropper.move(0, 10);
+        });
+
+        // Move left
+        document.getElementById('move-left').addEventListener('click', function() {
+            if (cropper) cropper.move(-10, 0);
+        });
+
+        // Move right
+        document.getElementById('move-right').addEventListener('click', function() {
+            if (cropper) cropper.move(10, 0);
+        });
+
+        // Flip horizontally
+        let scaleX = 1;
+        document.getElementById('scale-x').addEventListener('click', function() {
+            scaleX = scaleX === 1 ? -1 : 1;
+            if (cropper) cropper.scaleX(scaleX);
+        });
+
+        // Flip vertically
+        let scaleY = 1;
+        document.getElementById('scale-y').addEventListener('click', function() {
+            scaleY = scaleY === 1 ? -1 : 1;
+            if (cropper) cropper.scaleY(scaleY);
+        });
+
+        // Reset
+        document.getElementById('reset').addEventListener('click', function() {
+            if (cropper) cropper.reset();
+        });
+    }
+
+    const saveButton = document.getElementById('save-button');
+    const avatarPreview = document.getElementById('blah');
+
+    saveButton.addEventListener('click', function () {
+        if (cropper) {
+            const canvas = cropper.getCroppedCanvas({
+                width: 800,
+                height: 800
+            });
+
+            const dataURL = canvas.toDataURL('image/png');
+
+            avatarPreview.src = dataURL;
+            avatarPreview.style.display = 'block';
+
+            imageSaved = true;
+
+            $('#imageEditorModal').modal('hide');
+
+            canvas.toBlob(function (blob) {
+                const editedFile = new File([blob], fileInput.files[0].name, {
+                    type: 'image/png'
+                });
+
+                const dataTransfer = new DataTransfer();
+                dataTransfer.items.add(editedFile);
+                fileInput.files = dataTransfer.files;
+            });
+
+            cropper.destroy();
+            cropper = null;
+        }
     });
+
+
+    // $('#imageEditorModal').on('hidden.bs.modal', function() {
+    //     if (cropper) {
+    //         cropper.destroy();
+    //         cropper = null;
+    //     }
+    //
+    //     if (!imageSaved) {
+    //         fileInput.value = '';
+    //     }
+    // });
+
+    $('.closeBtn').click(function () {
+        $('#imageEditorModal').modal('hide');
+    });
+
+
+
 </script>

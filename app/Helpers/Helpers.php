@@ -148,7 +148,7 @@ if (!function_exists('priceFormat')) {
      *
      * @return string
      */
-    
+
     function priceFormat($price)
     {
         $settings = \App\Models\HRM\Utility::settings();
@@ -7162,3 +7162,36 @@ if (!function_exists('decimalToTime')) {
             return $dateTime;
         }
     }
+
+// if (!function_exists('calculateTotalTimeSpent')) {
+//     function calculateTotalTimeSpent(array $services)
+//     {
+//         dd('sa');
+//         usort($services, function ($a, $b) {
+//             return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+//         });
+
+//         $totalTimeSpent = [];
+//         $lastEndTime = Carbon::createFromTimestamp(0);
+
+//         foreach ($services as $index => $service) {
+//             $start = $service['start_datetime'];
+//             $end = $service['end_datetime'];
+
+//             if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+//                 $start = $lastEndTime;
+//             }
+
+//             if ($start->lt($end)) {
+//                 $totalTimeSpent[$index] = $start->diffInMinutes($end);
+//             } else {
+//                 $totalTimeSpent[$index] = 0;
+//             }
+
+//             $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+//         }
+
+//         return $totalTimeSpent;
+//     }
+// }
+
