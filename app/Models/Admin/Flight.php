@@ -15,6 +15,9 @@ use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
 use App\Models\Chat;
 use App\Models\User;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+
 
 class Flight extends Model
 {
@@ -250,5 +253,14 @@ class Flight extends Model
     {
         return $this->belongsTo(User::class, 'created_by_id');
     }
+    public function rosters()
+    {
+        return $this->hasMany(Roster::class, 'airport_id', 'id');
+    }
+    public function rosterServices()
+    {
+        return $this->hasMany(RosterService::class, 'flight_id', 'id');
+    }
+
 
 }
