@@ -430,6 +430,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('staff-roster', RosterController::class);
 
+        Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
+
+
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 

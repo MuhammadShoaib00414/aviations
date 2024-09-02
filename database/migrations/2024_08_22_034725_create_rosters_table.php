@@ -18,11 +18,11 @@ return new class extends Migration
             $table->string('to');
             $table->json('airline_id')->nullable();
 
-            $table->integer('max_hour')->nullable();
+            $table->integer('max_hours')->nullable();
             $table->integer('min_hours')->nullable();
             $table->integer('min_res_time')->nullable();
             $table->boolean('airport_license')->default(0);
-            $table->boolean('line_license')->default(0);
+            $table->boolean('airline_license')->default(0);
             $table->timestamps();
         });
     }
