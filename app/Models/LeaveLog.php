@@ -16,6 +16,7 @@ class LeaveLog extends Model
         'status',
         'status_notes',
         'level',
+        'remark',
     ];
 
     // Relationships
