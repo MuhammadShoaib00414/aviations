@@ -122,8 +122,7 @@
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-125px">Read & Sign</label>
                 <div class="input-group ms-6 w-25px">
-                    <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
-                        class="input rounded w-20px h-20px" value="">
+                    <input required="" {{!empty($library->readAndSign)?"checked":""}} type="checkbox" id="toggleInputButton" name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
                 </div>
 
             </div>

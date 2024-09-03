@@ -24,6 +24,7 @@ class Library extends Model
         'updated_by_user',
         'document_id',
         'uploaded_by_user',
+        'airline_id',
         'uploaded_at',
         'created_at',
         'updated_at',

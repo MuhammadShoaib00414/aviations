@@ -388,7 +388,7 @@
                                     </div>
                                     <label class="w-200px text-dark ms-2">Required for Service</label>
                                     <div class="input-group">
-                                        <select class="input rounded" id="edit_service_id" name="service_id[]" multiple>
+                                        <select class="input rounded"  id="edit_service_id" name="service_id[]" multiple>
                                             <option value="" disabled>Select Services</option>
                                         </select>
                                     </div>
@@ -504,6 +504,276 @@
                         var searchText = $(this).val();
                         licenceapprovaltable.search(searchText).draw();
                     });
+
+                    // Show Airline Type Index
+                    var airlinetable = $('#airlineTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "{{ url('/airline-index') }}",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data":"name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+
+                            }
+
+                        ],
+
+                        order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                    // Show Airport Type Index
+                    var airporttable  = $('#airportTable').DataTable({
+                       "processing": true,
+                       "serverSide": true,
+                       "ajax": "{{ url('/airport-index') }}",
+                       "pageLength": 500,
+                       "columns": [
+                           {
+                               "data": "DT_RowIndex",
+                               "orderable": true,
+                           },
+                           {
+                               "data":"name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data":"abbr",
+                               "class": "text-nowrap",
+                               render: function (data, type, row) {
+                                   return data ? data : "-";
+                               }
+                           },
+                           {
+                               "data":"type",
+                               "class": "text-nowrap",
+                               render: function (data, type, row) {
+                                   return data ? data : "-";
+                               }
+                           },
+                           {
+                               "data":"position_name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data":"service_name",
+                               "class": "text-nowrap"
+                           },
+                           {
+                               "data": "notification",
+                               class: "text-nowrap px-5",
+                               render: function (data, type, row) {
+                                   if (data === 1) {
+                                       return '<span class="badge badge-light-success">Yes</span>';
+                                   } else {
+                                       return '<span class="badge badge-light-danger">No</span>';
+                                   }
+                               }
+                           },
+
+                           {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                           }
+
+                       ],
+
+                       order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                    //Show otherTypeTable Index
+                    var othertypetable = $('#otherTypeTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                        "ajax": "{{ url('/otherType-index') }}",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data":"name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data":"position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data":"service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    if (data === 1) {
+                                        return '<span class="badge badge-light-success">Yes</span>';
+                                    } else {
+                                        return '<span class="badge badge-light-danger">No</span>';
+                                    }
+                                }
+                            },
+
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+
+                        ],
+
+                        order: [[1, 'ASC']] // Initial sorting
+                    });
+
+                    // Show GSRM Type Index
+                    var gsrmtable = $('#gsrmTable').DataTable({
+                        "processing": true,
+                        "serverSide": true,
+                         "reload": true,
+                        "ajax": "{{ url('/gsrm-index') }}",
+                        "pageLength": 500,
+                        "columns": [
+                            {
+                                "data": "DT_RowIndex",
+                                "orderable": true,
+                            },
+                            {
+                                "data": "name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "abbr",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "type",
+                                "class": "text-nowrap",
+                                render: function (data, type, row) {
+                                    return data ? data : "-";
+                                }
+                            },
+                            {
+                                "data": "position_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "service_name",
+                                "class": "text-nowrap"
+                            },
+                            {
+                                "data": "notification",
+                                class: "text-nowrap px-5",
+                                render: function (data, type, row) {
+                                    return data === 1
+                                        ? '<span class="badge badge-light-success">Yes</span>'
+                                        : '<span class="badge badge-light-danger">No</span>';
+                                }
+                            },
+                            {
+                                "data": null,
+                                "class": "text-nowrap",
+                                "orderable": false,
+                                "searchable": false,
+
+                                "render": function(data, type, row) {
+                                    var editBtnId = 'editLicense_' + row.id;
+                                    var deleteBtnId = 'deleteBtn_' + row.id;
+                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
+                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                }
+                            }
+                        ],
+                        "order": [[1, 'ASC']] // Initial sorting
+                    });
+
 
                     $('#positionCheckBox').on('change', function() {
                         if ($(this).is(':checked')) {
@@ -772,322 +1042,65 @@
 
 
 
-                    $('#licenceApprovalTable').on('click', '.deleteLicense', function() {
-                        var id = $(this).data('id');
-                        Swal.fire({
-                            title: 'Are you sure?',
-                            text: 'You are about to delete this license approval.',
-                            icon: 'warning',
-                            showCancelButton: true,
-                            confirmButtonColor: '#3085d6',
-                            cancelButtonColor: '#d33',
-                            confirmButtonText: 'Yes, delete it!',
-                            cancelButtonText: 'Cancel'
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                $.ajax({
-                                    url: '/license-approval/delete/' + id,
-                                    type: 'DELETE',
-                                    headers: {
-                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                    },
-                                    success: function(response) {
-                                        Swal.fire({
-                                            icon: 'success',
-                                            title: 'Success',
-                                            text: 'License approval deleted successfully.',
-                                            showConfirmButton: false,
-                                            timer: 1500
-                                        });
-                                        // Reload the table after deletion
-                                        $('#licenceApprovalTable').DataTable().ajax.reload();
+                $(document).on('click', '.deleteLicense', function () {
+                    var id = $(this).data('id');
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: 'You are about to delete this license approval.',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            $.ajax({
+                                url: '/license-approval/delete/' + id,
+                                type: 'DELETE',
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                success: function (response) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Success',
+                                        text: 'License approval deleted successfully.',
+                                        showConfirmButton: false,
+                                        timer: 1500
+                                    });
+                                    // Reload the main table and other relevant tables if they exist
+                                    $('#licenceApprovalTable').DataTable().ajax.reload();
+                                    if ($('#airlineTable').length) {
                                         $('#airlineTable').DataTable().ajax.reload();
+                                    }
+                                    if ($('#airportTable').length) {
                                         $('#airportTable').DataTable().ajax.reload();
+                                    }
+                                    if ($('#otherTypeTable').length) {
                                         $('#otherTypeTable').DataTable().ajax.reload();
+                                    }
+                                    if ($('#gsrmTable').length) {
                                         $('#gsrmTable').DataTable().ajax.reload();
-                                    },
-                                    error: function(xhr, status, error) {
-                                        Swal.fire({
-                                            icon: 'error',
-                                            title: 'Error',
-                                            text: 'Failed to delete license approval: ' + error
-                                        });
                                     }
-                                });
-                            }
-                        });
+                                },
+                                error: function (xhr, status, error) {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: 'Failed to delete license approval: ' + error
+                                    });
+                                }
+                            });
+                        }
                     });
+                });
 
 
 
 
-                  // Show Airline Type Index
-                    var airlinetable = $('#airlineTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                        "ajax": "{{ url('/airline-index') }}",
-                        "pageLength": 500,
-                        "columns": [
-                            {
-                                "data": "DT_RowIndex",
-                                "orderable": true,
-                            },
-                            {
-                                "data":"name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data":"abbr",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data":"type",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data":"position_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data":"service_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data": "notification",
-                                class: "text-nowrap px-5",
-                                render: function (data, type, row) {
-                                    if (data === 1) {
-                                        return '<span class="badge badge-light-success">Yes</span>';
-                                    } else {
-                                        return '<span class="badge badge-light-danger">No</span>';
-                                    }
-                                }
-                            },
-
-                            {
-                                "data": null,
-                                "class": "text-nowrap",
-                                "orderable": false,
-                                "searchable": false,
-
-                                "render": function(data, type, row) {
-                                    var editBtnId = 'editBtn_' + row.id;
-                                    var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
-                                }
-                            }
-
-                        ],
-
-                        order: [[1, 'ASC']] // Initial sorting
-                    });
-
-                  // Show Airport Type Index
-                   var airporttable  = $('#airportTable').DataTable({
-                       "processing": true,
-                       "serverSide": true,
-                       "ajax": "{{ url('/airport-index') }}",
-                       "pageLength": 500,
-                       "columns": [
-                           {
-                               "data": "DT_RowIndex",
-                               "orderable": true,
-                           },
-                           {
-                               "data":"name",
-                               "class": "text-nowrap"
-                           },
-                           {
-                               "data":"abbr",
-                               "class": "text-nowrap",
-                               render: function (data, type, row) {
-                                   return data ? data : "-";
-                               }
-                           },
-                           {
-                               "data":"type",
-                               "class": "text-nowrap",
-                               render: function (data, type, row) {
-                                   return data ? data : "-";
-                               }
-                           },
-                           {
-                               "data":"position_name",
-                               "class": "text-nowrap"
-                           },
-                           {
-                               "data":"service_name",
-                               "class": "text-nowrap"
-                           },
-                           {
-                               "data": "notification",
-                               class: "text-nowrap px-5",
-                               render: function (data, type, row) {
-                                   if (data === 1) {
-                                       return '<span class="badge badge-light-success">Yes</span>';
-                                   } else {
-                                       return '<span class="badge badge-light-danger">No</span>';
-                                   }
-                               }
-                           },
-
-                           {
-                               "data": null,
-                               "class": "text-nowrap",
-                               "orderable": false,
-                               "searchable": false,
-
-                               "render": function(data, type, row) {
-                                   var editBtnId = 'editBtn_' + row.id;
-                                   var deleteBtnId = 'deleteBtn_' + row.id;
-                                   return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
-                                       '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
-                               }
-                           }
-
-                       ],
-
-                       order: [[1, 'ASC']] // Initial sorting
-                   });
-
-                   //Show otherTypeTable Index
-                    var othertypetable = $('#otherTypeTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                        "ajax": "{{ url('/otherType-index') }}",
-                        "pageLength": 500,
-                        "columns": [
-                            {
-                                "data": "DT_RowIndex",
-                                "orderable": true,
-                            },
-                            {
-                                "data":"name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data":"abbr",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data":"type",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data":"position_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data":"service_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data": "notification",
-                                class: "text-nowrap px-5",
-                                render: function (data, type, row) {
-                                    if (data === 1) {
-                                        return '<span class="badge badge-light-success">Yes</span>';
-                                    } else {
-                                        return '<span class="badge badge-light-danger">No</span>';
-                                    }
-                                }
-                            },
-
-                            {
-                                "data": null,
-                                "class": "text-nowrap",
-                                "orderable": false,
-                                "searchable": false,
-
-                                "render": function(data, type, row) {
-                                    var editBtnId = 'editBtn_' + row.id;
-                                    var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
-                                }
-                            }
-
-                        ],
-
-                        order: [[1, 'ASC']] // Initial sorting
-                    });
-
-                    // Show GSRM Type Index
-                    var gsrmtable = $('#gsrmTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                         "reload": true,
-                        "ajax": "{{ url('/gsrm-index') }}",
-                        "pageLength": 500,
-                        "columns": [
-                            {
-                                "data": "DT_RowIndex",
-                                "orderable": true,
-                            },
-                            {
-                                "data": "name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data": "abbr",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data": "type",
-                                "class": "text-nowrap",
-                                render: function (data, type, row) {
-                                    return data ? data : "-";
-                                }
-                            },
-                            {
-                                "data": "position_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data": "service_name",
-                                "class": "text-nowrap"
-                            },
-                            {
-                                "data": "notification",
-                                class: "text-nowrap px-5",
-                                render: function (data, type, row) {
-                                    return data === 1
-                                        ? '<span class="badge badge-light-success">Yes</span>'
-                                        : '<span class="badge badge-light-danger">No</span>';
-                                }
-                            },
-                            {
-                                "data": null,
-                                "class": "text-nowrap",
-                                "orderable": false,
-                                "searchable": false,
-                                "render": function(data, type, row) {
-                                    var editBtnId = 'editBtn_' + row.id;
-                                    var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
-                                }
-                            }
-                        ],
-                        "order": [[1, 'ASC']] // Initial sorting
-                    });
-
+                  
                 });
             </script>
 

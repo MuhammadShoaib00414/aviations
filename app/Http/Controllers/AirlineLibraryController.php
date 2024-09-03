@@ -83,7 +83,7 @@ class AirlineLibraryController extends Controller
                     return $row->location;
                 })
                 ->addColumn('actions', function ($row) {
-                    return '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>' .
+                    return '<button class="editBtn rounded-start editAirlineLibrary" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>' .
                         '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                 })
                 ->rawColumns(['actions'])
@@ -185,11 +185,9 @@ class AirlineLibraryController extends Controller
 // }
     public function editLibrary($id)
     {
-        // Fetch the library with its associated locations
         $library = Library::with('libraryLocations')->where('id', $id)->first();
-
-        // Extract the selected location IDs and add it to the library object
-        // $library->selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
+        // $locations = LibraryLocation::all();
+        // $folders = LibraryClosure::all();
 
         $readAndSign = DB::table('read_and_sign')
             ->leftJoin('positions', 'read_and_sign.position_id', '=', 'positions.id')
@@ -197,6 +195,16 @@ class AirlineLibraryController extends Controller
             ->select('read_and_sign.*', 'positions.name as position_name', 'hrm_employees.first_name', 'hrm_employees.last_name')
             ->where('read_and_sign.library_id', $id)
             ->get();
+
+        // $data = [
+        //     'airlineId' =>  $id,
+        //     'library' => $library,
+        //     'locations' =>  $locations,
+        //     'read_and_sign' => $readAndSign,
+        //     'folders'   =>  $folders,
+        // ];
+
+        // return view('pages.apps.airlines.partials.airline.edit_airline_library',$data);
 
         return response()->json([
             'library' => $library,

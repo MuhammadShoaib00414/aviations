@@ -135,7 +135,7 @@ class LibraryController extends Controller
     public function editLibrary($id)
     {
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
-
+        // dd($library);
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
             ->get();

@@ -509,6 +509,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal fade" id="addnewlibrarymodal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -526,29 +527,7 @@
             <div class="modal-body">
 
                 <div class="row">
-                    <!-- <div class="col-sm-12 d-flex mt-4">
-                        <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
-                        <label class="w-175px ">Location</label>
-                        <div class="dropdown w-100">
-                            <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px"
-                                id="selectedLocations" data-bs-toggle="dropdown" aria-expanded="false"
-                                placeholder="Select Location" readonly>
-                            <ul class="dropdown-menu" aria-labelledby="selectedLocations">
-                                <li>
-                                    <input type="checkbox" id="selectAll" class="dropdown-item">
-                                    <label for="selectAll">Select All</label>
-                                </li>
-                                @foreach ($locations as $location)
-                                    <li>
-                                        <input type="checkbox" id="location{{ $location->id }}"
-                                            class="dropdown-item location-checkbox" value="{{ $location->id }}">
-                                        <label
-                                            for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
-                                    </li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </div> -->
+                    
                     <div class="col-sm-12 d-flex mt-4">
                         <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
                         <label class="w-175px">Location</label>
@@ -583,12 +562,7 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class="w-175px">Folder</label>
                         <div class="input-group">
-                            <!-- <select class="form-select input rounded" id="folder_id">
-                                <option value="">Select a folder</option>
-                                @foreach ($folders ?? [] as $folder)
-                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                @endforeach
-                            </select> -->
+                            
                             <select class="form-select input rounded" id="folder_id"
                                 style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
                                 <option value="">Select a folder</option>
@@ -601,7 +575,7 @@
                         </div>
                     </div>
                     <div class="col-sm-12 d-flex">
-                        <input type="hidden" id="airline_id" name="airline_id" value="">
+                        {{-- <input type="hidden" id="airline_id" name="airline_id" value=""> --}}
                         <input type="hidden" id="library_id" name="library_id" value="">
                     </div>
 
@@ -673,6 +647,149 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="editLibraryModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content bg-light">
+            <div class="modal-header darkbluebg text-white py-0 px-2">
+                <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Edit Item in Library
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
+            </div>
+            <div class="modal-body editLibraryModalBody">
+
+                <div class="row">
+                    
+                    <div class="col-sm-12 d-flex mt-4">
+                        <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
+                        <label class="w-175px">Location</label>
+
+                        <div class="input-group w-100">
+                            <select id="locationMultiselect" class="form-control" multiple="multiple">
+                                @foreach ($locations as $location)
+                                    <option value="{{ $location->id }}">
+                                        {{ $location->iata_code . '-' . $location->icao_code }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4" id="nameDiv">
+                        <label class="w-175px">Name</label>
+                        <div class="input-group">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="library_name">
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Abbr</label>
+                        <div class="input-group">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="library_abbr">
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class="w-175px">Folder</label>
+                        <div class="input-group">
+                            <!-- <select class="form-select input rounded" id="folder_id">
+                                <option value="">Select a folder</option>
+                                @foreach ($folders ?? [] as $folder)
+                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @endforeach
+                            </select> -->
+                            <select class="form-select input rounded" id="folder_id"
+                                style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
+                                <option value="">Select a folder</option>
+                                <!-- Dynamic options will be populated here -->
+                                @foreach ($folders ?? [] as $folder)
+                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @endforeach
+                            </select>
+
+                        </div>
+                    </div>
+                    <div class="col-sm-12 d-flex">
+                        {{-- <input type="hidden" id="airline_id" name="airline_id" value=""> --}}
+                        <input type="hidden" id="library_id" name="library_id" value="">
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">New Folder</label>
+                        <div class="input-group">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="new_folder">
+                        </div>
+                    </div>
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Type</label>
+                        <div class="input-group">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="type">
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Issue Date</label>
+                        <div class="input-group">
+                            <input required="" name="text" autocomplete="off" class="input rounded " value=""
+                                id="issue_date">
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Effective Date</label>
+                        <div class="input-group">
+                            <input required="" name="text" autocomplete="off" class="input rounded " value=""
+                                id="effective_date">
+                        </div>
+
+                    </div>
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-125px">Read & Sign</label>
+                        <div class="input-group ms-6 w-25px">
+                            <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                                class="input rounded w-20px h-20px" value="">
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Edition No</label>
+                        <div class="input-group ">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="edition">
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class=" w-175px">Details / Notes</label>
+                        <div class="input-group">
+                            <textarea required="" name="text" autocomplete="off" class="input rounded "
+                                id="details"></textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
+            <div class="modal-footer pt-0">
+                <button class="submitButton" onclick="library_save()">Add</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -703,6 +820,7 @@
         </div>
     </div>
 </div> -->
+
 <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -804,6 +922,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -1030,7 +1149,7 @@
 
             // Fetch all departments on modal load
             $.ajax({
-                url: '/departments',
+                url: '/library-departments',
                 method: 'GET',
                 success: function (departments) {
                     let departmentDropdown = $('#departmentSelect');
@@ -1340,23 +1459,17 @@
         //         console.log('Edit route is not defined.');
         //     }
         // });
-        $(document).on('click', '[id^="editLib"]', function () {
-            // Get the ID of the library item to be edited
+        $(document).on('click', '.editAirlineLibrary', function () {
             var LibraryId = $(this).data('id');
-            console.log('Clicked Edit Button. Library ID:', LibraryId);
 
-            // Construct the edit route URL using the LibraryId
             var editRoute = "{{ route('admin.airlines.editLibrary', ['id' => ':id']) }}".replace(':id', LibraryId);
 
             if (editRoute) {
-                // Make an AJAX request to fetch the library data for the specified LibraryId
                 $.ajax({
                     type: 'GET',
                     url: editRoute,
                     success: function (response) {
-                        console.log('Data returned:', response);
-
-                        // Populate the library data into the modal fields
+                       
                         $('#library_name').val(response.library.name);
                         $('#library_abbr').val(response.library.abbr);
                         $('#airline_id').val(response.library.airline_id);
@@ -1368,17 +1481,18 @@
                         $('#details').val(response.library.details);
 
                         // Clear previous selections in the multi-select
-                        $('#locationMultiselect').val([]).multiselect('reload');
+                        // $('#locationMultiselect').val([]).multiselect('reload');
+                        $('#locationMultiselect').val(null);
 
                         // Handle selected locations
                         if (response.library.selected_locations && Array.isArray(response.library.selected_locations)) {
+                            console.log(response.library.selected_locations);
                             response.library.selected_locations.forEach(function (locationId) {
                                 console.log('Setting selected for:', locationId);
                                 $('#locationMultiselect option[value="' + locationId + '"]').prop('selected', true);
                             });
 
-                            // Refresh the multi-select to reflect changes
-                            $('#locationMultiselect').multiselect('reload');
+                            // $('#locationMultiselect').multiselect('reload');
                         } else {
                             console.error('selected_locations is undefined or not an array');
                         }

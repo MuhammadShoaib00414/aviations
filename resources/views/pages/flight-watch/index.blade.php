@@ -110,6 +110,13 @@
     .text-white{
         color: #ffff !important
     }
+    .dtfh-floatingparenthead
+    {
+        top: 0px !important;
+    }
+    .tableStandard td, #tabgeneral td, .airlineDetailsTable td{
+        padding: 3px 15px !important;
+    }
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

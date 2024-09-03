@@ -2,11 +2,13 @@
         <h5 class="mb-0">{{ __('Leave Request') }}</h5>
 
     </div> --}}
-    <style>
-        .p-20 {
-            padding: 8px 5px !important;
-        }
-    </style>
+    @push("styles")
+        <style>
+            .p-20 {
+                padding: 8px 5px !important;
+            }
+        </style>
+    @endpush
     @php
 
         // if (Auth::user()->type == 'employee') {
@@ -235,7 +237,10 @@
             {{ Form::close() }}
         </div>
     </div>
-
+@push('scripts')
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         $(document).ready(function() {
             setTimeout(() => {
@@ -247,63 +252,64 @@
         });
 
         $(document).ready(function() {
-    var now = new Date();
-    var month = (now.getMonth() + 1);
-    var day = now.getDate();
-    if (month < 10) month = "0" + month;
-    if (day < 10) day = "0" + day;
-    var today = now.getFullYear() + '-' + month + '-' + day;
-    $('.current_date').val(today);
+            var now = new Date();
+            var month = (now.getMonth() + 1);
+            var day = now.getDate();
+            if (month < 10) month = "0" + month;
+            if (day < 10) day = "0" + day;
+            var today = now.getFullYear() + '-' + month + '-' + day;
+            $('.current_date').val(today);
 
-    $('.datepickers').datepicker({
-        changeYear: true,
-        yearRange: "1900:2030",
-        dateFormat: "yy-mm-dd",
-        onSelect: function(dateText, inst) {
-            if (inst.id === "start_dates") {
-                var startDate = $(this).val();
-                $("#end_dates").datepicker("option", "minDate", startDate);
-                calculateTotalDays();
-            } else if (inst.id === "end_dates") {
-                calculateTotalDays();
+            $('.datepickers').datepicker({
+                changeYear: true,
+                yearRange: "1900:2030",
+                dateFormat: "yy-mm-dd",
+                onSelect: function(dateText, inst) {
+                    if (inst.id === "start_dates") {
+                        var startDate = $(this).val();
+                        $("#end_dates").datepicker("option", "minDate", startDate);
+                        calculateTotalDays();
+                    } else if (inst.id === "end_dates") {
+                        calculateTotalDays();
+                    }
+                }
+            });
+
+            $('#start_dates').val(today);
+
+            function calculateTotalDays() {
+                var startDate = $('#start_dates').val();
+                var endDate = $('#end_dates').val();
+
+                console.log("Start Date: ", startDate);
+                console.log("End Date: ", endDate);
+
+                if (startDate && endDate) {
+                    var start = new Date(startDate);
+                    var end = new Date(endDate);
+
+                    console.log("Parsed Start Date: ", start);
+                    console.log("Parsed End Date: ", end);
+
+                    if (!isNaN(start) && !isNaN(end) && end >= start) {
+                        var timeDiff = end - start;
+                        var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
+
+                        console.log("Total Days: ", daysDiff);
+
+                        $('#total_days_show').val(daysDiff);
+                    } else {
+                        $('#total_days_show').val('');
+                    }
+                } else {
+                    $('#total_days_show').val('');
+                }
             }
-        }
-    });
 
-    $('#start_dates').val(today);
-
-    function calculateTotalDays() {
-        var startDate = $('#start_dates').val();
-        var endDate = $('#end_dates').val();
-
-        console.log("Start Date: ", startDate);
-        console.log("End Date: ", endDate);
-
-        if (startDate && endDate) {
-            var start = new Date(startDate);
-            var end = new Date(endDate);
-
-            console.log("Parsed Start Date: ", start);
-            console.log("Parsed End Date: ", end);
-
-            if (!isNaN(start) && !isNaN(end) && end >= start) {
-                var timeDiff = end - start;
-                var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
-
-                console.log("Total Days: ", daysDiff);
-
-                $('#total_days_show').val(daysDiff);
-            } else {
-                $('#total_days_show').val('');
-            }
-        } else {
-            $('#total_days_show').val('');
-        }
-    }
-
-    $('#start_dates, #end_dates').on('change', function() {
-        calculateTotalDays();
-    });
-});
+            $('#start_dates, #end_dates').on('change', function() {
+                calculateTotalDays();
+            });
+        });
 
     </script>
+@endpush
