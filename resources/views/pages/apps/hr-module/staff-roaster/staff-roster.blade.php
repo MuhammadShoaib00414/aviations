@@ -952,6 +952,7 @@
                     </div>
                 </div>
             </div>
+            {{-- @dd($draftPublishedAirline); --}}
             <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish" role="tabpanel" aria-labelledby="publishTab-tab">
               
                 <div class="row mt-4">
@@ -960,43 +961,34 @@
                         <div class="input-group">
                             <select id="flightSelect" class="form-control">
                                 @php
-                                    // Fetch the airport IDs from the $draftPublishedAirline collection
+                                    // Get airport IDs and their details
                                     $airportIds = $draftPublishedAirline->pluck('airport_id');
-                
-                                    // Get all the airports in one query
                                     $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
-                
+                            
                                     // Get the current date formatted as "27/Jan/24"
                                     $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                                    
+                                    // Check if selectedRoster is a collection and get the ID of the first item if it exists
+                                    $selectedRosterId = $selectedRoster->first()->id ?? null;
                                 @endphp
-                
+                            
                                 <option value="" selected>Select</option>
                                 @foreach ($draftPublishedAirline as $key => $value)
-                                @php
-                               
-                                $airport = $airports->get($value->airport_id);
-                   
-                                $statusText = $value->status == 1 ? 'Published' : 'Draft';
-                    
-                               
-                                $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
-                                $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
-                    
-                        
-                                $encryptedId = encrypt($value->id);
-                            
-                                // $isSelected = $selectedRoster?->id == $value->id ? 'selected' : '';
-                                // {{ $isSelected }}
-                            @endphp
-                                    <option value="{{ $encryptedId }}" >
+                                    @php
+                                        $airport = $airports->get($value->airport_id);
+                                        $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                                        $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                        $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                                        $encryptedId = encrypt($value->id);
+                                        $isSelected = $selectedRosterId == $value->id ? 'selected' : '';
+                                    @endphp
+                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
                                         {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From:
                                         {{ $fromDate }} To: {{ $toDate }}
                                     </option>
                                 @endforeach
-                
-                
-
                             </select>
+                            
                         </div>
                     </div>
                     
