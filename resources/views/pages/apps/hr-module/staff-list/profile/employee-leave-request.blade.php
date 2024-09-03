@@ -1216,7 +1216,7 @@
                         <td>1</td>
                         <td></td>
                         <td class="d-flex justify-content-center">
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
@@ -1235,7 +1235,7 @@
                         <td>2</td>
                         <td></td>
                         <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
@@ -1292,7 +1292,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1356,7 +1356,7 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
+                                    <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
                                          data-leave-id="{{ $leaveApproval->leave_id }}">
                                         {{ $leaveApproval->status }}
 
@@ -1431,7 +1431,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1799,7 +1799,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'bg-info text-light text-center px-2 rounded text-nowrap';
+                                    'bg-info text-light text-center px-2 w-95px rounded text-nowrap';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

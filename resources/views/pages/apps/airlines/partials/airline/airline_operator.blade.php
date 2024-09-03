@@ -99,82 +99,109 @@
 </div>
 
 @push('scripts')
-<script>
-    $(window).on('load', function() {
-        Operatortables = $('#kt_table_handling_airlines').DataTable({
-            processing: true,
-            // serverSide: true,
-            // searching: false,
-            enableExport: true,
-            paging: false,
-            reportName: "Export Handling Airlines Services",
-            lengthChange: false,
-            ajax: {
-                url: "{{ route('admin.airlines.index') }}",
-                type: "GET",
-                data: function (d) {
-                    d.filter_status = $('[name="filter_status"]').val();
+    <script>
+        $(window).on('load', function() {
+            Operatortables = $('#kt_table_handling_airlines').DataTable({
+                processing: true,
+                enableExport: true,
+                paging: false,
+                searching: false,
+                lengthChange: false,
+                fixedHeader: true,
+                scrollX: true,
+                reportName: "Export Handling Airlines Services",
+
+                ajax: {
+                    url: "{{ route('admin.airlines.index') }}",
+                    type: "GET",
+                    data: function(d) {
+                        d.filter_status = $('[name="filter_status"]').val();
+                    }
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: true,
+                        class: 'fw-bold p-0'
+                    },
+                    {
+                        data: 'picture',
+                        class: ' p-0'
+                    },
+                    {
+                        data: 'name',
+                        class: 'text-start py-3'
+                    },
+                    {
+                        data: 'icao'
+                    },
+                    {
+                        data: 'iata'
+                    },
+                    {
+                        data: 'iata_form'
+                    },
+                    {
+                        data: 'contact1'
+                    },
+                    {
+                        data: 'contact2'
+                    },
+                    {
+                        data: 'contact3'
+                    },
+                    {
+                        data: 'contact4'
+                    },
+                    {
+                        data: 'actions'
+                    },
+                ]
+            });
+
+            $('#airlineOperatorSearch').on('keyup', function() {
+                Operatortables.search($('#airlineOperatorSearch').val()).draw();
+            });
+
+            $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
+                const btn = $(e.currentTarget);
+                const filter_status = $('[name="filter_status"]');
+
+                if (btn.is('.btn-filter-apply')) {
+                    Operatortables.settings()[0].ajax.data.filter_status = filter_status.val();
                 }
-            },
-            columns: [
-                { data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0' },
-                { data: 'picture', class: ' p-0' },
-                { data: 'name', class: 'text-start py-3' },
-                { data: 'icao' },
-                { data: 'iata' },
-                { data: 'iata_form' },
-                { data: 'contact1' },
-                { data: 'contact2' },
-                { data: 'contact3' },
-                { data: 'contact4' },
-                { data: 'actions' },
-            ]
-        });
 
-        $('#airlineOperatorSearch').on('keyup', function() {
-            Operatortables.search($('#airlineOperatorSearch').val()).draw();
-        });
+                if (btn.is('.btn-filter-reset')) {
+                    Operatortables.settings()[0].ajax.data.filter_status = 'Y';
+                    filter_status.eq(1).prop('selected', true);
+                }
 
-        $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
-            const btn = $(e.currentTarget);
-            const filter_status = $('[name="filter_status"]');
+                Operatortables.ajax.reload();
+            });
 
-            if (btn.is('.btn-filter-apply')) {
-                Operatortables.settings()[0].ajax.data.filter_status = filter_status.val();
-            }
-
-            if (btn.is('.btn-filter-reset')) {
-                Operatortables.settings()[0].ajax.data.filter_status = 'Y';
-                filter_status.eq(1).prop('selected', true);
-            }
-
-            Operatortables.ajax.reload();
-        });
-
-        $(document).on('click','.deleteBtn',function(){
-            if(confirm('Are you sure you want to delete this item?')) {
-                var id =  $(this).attr('data-id');
-                fetch('/admin/airlines/'+id, {
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                        'Content-Type': 'application/json'
-                    }
-                }).then(response => {
-                    if(response.ok) {
-                        toastr.success("", "Airline deleted successfully.", '');
-                        Operatortables.ajax.reload();
-                        // Optionally, remove the item from the DOM or refresh the page
-                    } else {
+            $(document).on('click', '.deleteBtn', function() {
+                if (confirm('Are you sure you want to delete this item?')) {
+                    var id = $(this).attr('data-id');
+                    fetch('/admin/airlines/' + id, {
+                        method: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                            'Content-Type': 'application/json'
+                        }
+                    }).then(response => {
+                        if (response.ok) {
+                            toastr.success("", "Airline deleted successfully.", '');
+                            Operatortables.ajax.reload();
+                            // Optionally, remove the item from the DOM or refresh the page
+                        } else {
+                            toastr.error("", "Failed to delete airline.", '');
+                        }
+                    }).catch(error => {
+                        console.error('Error:', error);
                         toastr.error("", "Failed to delete airline.", '');
-                    }
-                }).catch(error => {
-                    console.error('Error:', error);
-                    toastr.error("", "Failed to delete airline.", '');
-                });
-            }
+                    });
+                }
+            });
         });
-    });
-
-</script>
+    </script>
 @endpush

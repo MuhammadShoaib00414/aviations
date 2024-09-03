@@ -16,7 +16,7 @@
 
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);"
                onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1"
                data-bs-toggle="tab">
@@ -24,7 +24,7 @@
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);"
                onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab"
                tabindex="-1">
@@ -61,54 +61,66 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
+                    <a class="active nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
                         Pending
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1">
-                        Review Overriden
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
+                        Review Override
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
                         In-Line
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
                         Approved
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
-                       tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
                         Declined
+                        <span class="underline"></span>
                     </a>
                 </li>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Cancelled
-                    </a>
-                </li> --}}
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
-                       tabindex="-1">
-                        Void
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
+                        tabindex="-1">
+                        Void
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
+                        role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
+                        <span class="underline"></span>
                     </a>
                 </li>
             </ul>
@@ -330,37 +342,37 @@
                                 <div class="col-12">
                                     <table class="table modal-table tableStandard" id="leave-details">
                                         <tr role="row">
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Employee') }}</th>
                                             <td id="employee-name"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Leave Type ') }}</th>
                                             <td id="leave-type"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Applied On') }}</th>
                                             <td id="applied-on"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Start Date') }}</th>
                                             <td id="start-date"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('End Date') }}</th>
                                             <td id="end-date"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Leave Reason') }}</th>
                                             <td id="leave-reason"></td>
                                         </tr>
                                         <tr>
-                                            <th class="px-4 text-nowrap" style="text-align: start !important">
+                                            <th class="px-4 text-nowrap text-start" >
                                                 {{ __('Status') }}</th>
                                             <td id="leave-status"></td>
                                         </tr>
@@ -428,7 +440,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -469,7 +481,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5">Remarks</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -1217,7 +1229,7 @@
                         <td>1</td>
                         <td></td>
                         <td class="d-flex justify-content-center">
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
@@ -1236,7 +1248,7 @@
                         <td>2</td>
                         <td></td>
                         <td>
-                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
@@ -1293,7 +1305,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1359,7 +1371,7 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
+                                    <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                          data-leave-id="{{ $leaveApproval->leave_id }}">
                                         {{ $leaveApproval->status }}
 
@@ -1434,7 +1446,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1809,7 +1821,7 @@
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-center text-light rounded w-75px';
+                                    'label-warning-ActStaff text-center text-light rounded w-95px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
                                     'bg-info text-light px-2 text-center rounded text-nowrap';

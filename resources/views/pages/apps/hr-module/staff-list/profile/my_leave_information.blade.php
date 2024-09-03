@@ -264,18 +264,18 @@
             </div>
             <div class="modal-body">
                 <div class="data-table table-responsive">
-                    <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                    <table class="table table-bordered table-hover border-dark mt-0 align-middle tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Reason</th>
-                                <th class="align-middle px-5">Leave Type</th>
-                                <th class="align-middle px-5">Notes</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Reason</th>
+                                <th class="align-middle px-5 text-nowrap">Leave Type</th>
+                                <th class="align-middle px-5 text-nowrap">Notes</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody id="leaveDetailsTableBodyShow"></tbody>
@@ -306,16 +306,16 @@
                         <thead class="text-center">
                             <tr>
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Reason</th>
-                                <th class="align-middle px-5">Leave Type</th>
-                                <th class="align-middle px-5">Notes</th>
-                                <th class="align-middle px-5">Remarks</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Reason</th>
+                                <th class="align-middle px-5 text-nowrap">Leave Type</th>
+                                <th class="align-middle px-5 text-nowrap">Notes</th>
+                                <th class="align-middle px-5 text-nowrap">Remarks</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                             </tr>
                         </thead>
@@ -347,13 +347,13 @@
                     <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                         <thead class="text-center">
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Message</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Message</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -604,7 +604,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
+                                    'action-btn bg-info text-center text-light rounded w-95px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

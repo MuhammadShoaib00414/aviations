@@ -984,7 +984,7 @@ table.table-responsive {
     background-color: #2e4362 !important;
 }
 .w-1{
-    width: 1% !important;
+    width: 2% !important;
 }
 .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
     padding: 0.25rem 0.5rem !important;
@@ -994,8 +994,14 @@ table.table-responsive {
     padding-top: 0rem !important;
     padding-bottom: 0rem !important  ;
 }
+.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection_choice .select2-selectionchoice_display {
+    font-size: 0.8rem !important;
+}
 .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice .select2-selection__choice__display {
     font-size: 0.8rem !important;
+}
+.select2-container--bootstrap5 .select2-dropdown .select2-results__option {
+    padding: 0.25rem 0.5rem !important;
 }
 .ms-options-wrap
 {
@@ -1005,4 +1011,21 @@ table.table-responsive {
     background-color: #cde7ff;
     background: #00abf1 !important;
     color: white !important;
+    border-top: 3px solid #00abf1 !important;
+}
+.dtfh-floatingparenthead
+{
+    top: 72px !important;
+}
+.dataTables_scrollBody thead {
+    visibility: collapse;
+}
+table.dataTable thead > tr > th.sorting {
+    text-align: center;
+    border: 1px solid #ddd !important;
+}
+.ms-options-wrap > button:focus, .ms-options-wrap > button {
+    border: 1px solid #032e66 !important;
+    background-color: transparent !important;
+    padding: 1px 20px 0px 5px !important;
 }
