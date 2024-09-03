@@ -9,7 +9,16 @@
         }
     </style>
     <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+    <style>
+    .tableStandard td, #tabgeneral td, .airlineDetailsTable td {
+        text-align: center!important;
+    }
+    .darkbluebg {
+        background-color: #032e66 !important;
+    }
+    </style>
     @endpush
+
     @section('title')
         Staff Roster
     @endsection
@@ -2625,9 +2634,8 @@
         </div>
     </div>
 
-{{-- <script>
-    < script src = "https://code.jquery.com/jquery-3.6.0.min.js" >
-</script> --}}
+
+
 @push('scripts')
     <script>
         $(document).ready(function() {
@@ -2637,19 +2645,9 @@
             });
         });
     </script>
-@endpush
 
-<style>
-.tableStandard td, #tabgeneral td, .airlineDetailsTable td {
-    text-align: center!important;
-}
-.darkbluebg {
-    background-color: #032e66 !important;
-}
-</style>
-@push('scripts')
-{{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
-<script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+    {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
+    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
     <script>
         $(document).ready(function() {
             $('.multiselect').multiselect({
@@ -2672,59 +2670,69 @@
         });
     </script>
 
-<script>
-    $(document).ready(function() {
-        $('.select2').select2();
-        $('#designation_id').select2();
-        $('#report_id').select2();
-        $('#department_id').select2();
-        $('#branch_id').select2();
-    });
-    $(document).ready(function() {
-        $('#generateReportButton').on('click', function() {
-            // alert('tst');
-            // Show loader
-            $('#loader').show();
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2();
+            $('#designation_id').select2();
+            $('#report_id').select2();
+            $('#department_id').select2();
+            $('#branch_id').select2();
+        });
 
-            $.ajax({
-                url: '{{ route('admin.generateReport') }}',
-                type: 'POST',
-                data: $('#generateReportForm').serialize(),
-                success: function(response) {
-                    // Hide loader
-                    $('#loader').hide();
+        $(document).ready(function() {
+            $('#generateReportButton').on('click', function() {
+                // alert('tst');
+                // Show loader
+                $('#loader').show();
 
-                    if (response.html) {
-                        $('#reportResult').html(response.html);
-                    }
-                },
-                error: function(xhr) {
-                    // Hide loader
-                    $('#loader').hide();
+                $.ajax({
+                    url: '{{ route('admin.generateReport') }}',
+                    type: 'POST',
+                    data: $('#generateReportForm').serialize(),
+                    success: function(response) {
+                        // Hide loader
+                        $('#loader').hide();
 
-                    if (xhr.status === 422) {
-                        // Validation error
-                        let errors = JSON.parse(xhr.responseText).errors;
-                        let errorMessage = '';
-                        for (let key in errors) {
-                            errorMessage += errors[key].join('<br>');
+                        if (response.html) {
+                            $('#reportResult').html(response.html);
+                            $('.multiselect').multiselect({
+                                columns: 1,
+                                texts: {
+                                    placeholder: 'Select',
+                                    search: 'Search'
+                                },
+                                search: true,
+                                selectAll: true
+                            });
                         }
-                        // Show validation errors
-                        $('#reportResult').html('<div class="alert alert-danger">' +
-                            errorMessage + '</div>');
-                    } else if (xhr.status === 404) {
-                        // Show message if no records found
-                        $('#reportResult').html('<p>No records found.</p>');
-                    } else {
-                        console.log(xhr.responseText);
-                        alert('An error occurred. Please try again.');
-                    }
-                }
+                    },
+                    error: function(xhr) {
+                        // Hide loader
+                        $('#loader').hide();
 
+                        if (xhr.status === 422) {
+                            // Validation error
+                            let errors = JSON.parse(xhr.responseText).errors;
+                            let errorMessage = '';
+                            for (let key in errors) {
+                                errorMessage += errors[key].join('<br>');
+                            }
+                            // Show validation errors
+                            $('#reportResult').html('<div class="alert alert-danger">' +
+                                errorMessage + '</div>');
+                        } else if (xhr.status === 404) {
+                            // Show message if no records found
+                            $('#reportResult').html('<p>No records found.</p>');
+                        } else {
+                            console.log(xhr.responseText);
+                            alert('An error occurred. Please try again.');
+                        }
+                    }
+
+                });
             });
         });
-    });
-    document.getElementById('loadFlightsBtn').addEventListener('click', function() {
+        document.getElementById('loadFlightsBtn').addEventListener('click', function() {
             // Get the selected value from the dropdown
             var selectedValue = document.getElementById('flightSelect').value;
 
@@ -2738,36 +2746,36 @@
         });
         $(document).ready(function() {
             $('#publishBtn').on('click', function() {
-    var selectedOption = $('#flightSelect').val();
+                var selectedOption = $('#flightSelect').val();
 
-    if (selectedOption) {
-        $.ajax({
-            url: '{{ route("admin.updateStatus") }}', // The route to your controller method
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}', // Laravel CSRF token
-                key: selectedOption // The encrypted ID from the selected option
-            },
-            success: function(response) {
-                // Show a success message
-                alert(response.message);
+                if (selectedOption) {
+                    $.ajax({
+                        url: '{{ route("admin.updateStatus") }}', // The route to your controller method
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}', // Laravel CSRF token
+                            key: selectedOption // The encrypted ID from the selected option
+                        },
+                        success: function(response) {
+                            // Show a success message
+                            alert(response.message);
 
-                // Redirect to the new URL after 3 seconds
-                setTimeout(function() {
-                    window.location.href = '{{ url("staff-roster?staff-list=published") }}';
-                }, 3000);
-            },
-            error: function(xhr) {
-                // Handle error
-                alert('An error occurred: ' + xhr.responseText);
-            }
+                            // Redirect to the new URL after 3 seconds
+                            setTimeout(function() {
+                                window.location.href = '{{ url("staff-roster?staff-list=published") }}';
+                            }, 3000);
+                        },
+                        error: function(xhr) {
+                            // Handle error
+                            alert('An error occurred: ' + xhr.responseText);
+                        }
+                    });
+                } else {
+                    alert('Please select an option.');
+                }
+            });
+
         });
-    } else {
-        alert('Please select an option.');
-    }
-});
-
-    });
-</script>
+    </script>
 @endpush
 </x-default-layout>

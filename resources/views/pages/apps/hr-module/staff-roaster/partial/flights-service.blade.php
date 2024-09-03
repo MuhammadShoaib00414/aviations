@@ -305,20 +305,7 @@
 {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
 <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
     <script>
-        // $(document).ready(function() {
-        //     console.log('abcd');
-        //     $('.multiselect').multiselect({
-        //         columns: 1,
-        //         texts: {
-        //             placeholder: 'Select',
-        //             search: 'Search'
-        //         },
-        //         search: true,
-        //         selectAll: true
-        //     });
-            
-        // });
-
+        
         $(document).ready(function() {
             $(".toggleTable").hide();
             $(".toggleRow").click(function() {
