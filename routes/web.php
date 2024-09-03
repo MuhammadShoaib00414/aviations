@@ -439,6 +439,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
 
+
+        Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
+
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');

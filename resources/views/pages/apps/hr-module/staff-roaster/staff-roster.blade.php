@@ -1,5 +1,15 @@
-<x-fullscreen-layout>
-
+<x-default-layout>
+    @push('styles')
+    <style>
+        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+            transform: translateY(0%) scale(0.8);
+        }
+        div.ms-options-wrap {
+            width: 155px!important;
+        }
+    </style>
+    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+    @endpush
     @section('title')
         Staff Roster
     @endsection
@@ -10,7 +20,7 @@
 
         </div>
         <hr>
-        <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
+        {{-- <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#Roster"
                     class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
@@ -30,11 +40,32 @@
                     Load And Publish
                 </a>
             </li>
-        </ul>
+        </ul> --}}
+
+<ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab" href="#Roster"
+            class="{{ !request()->has('key') ? 'active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' : 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' }}">
+            Roster
+        </a>
+    </li>
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
+            class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
+            Trainings and Office Duties
+        </a>
+    </li>
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish" data-bs-toggle="tab"
+            class="{{ request()->has('key') ? 'active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' : 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' }}">
+            Load And Publish
+        </a>
+    </li>
+</ul>
 
         <div class="tab-content">
             {{-- tab-pane fade show active  --}}
-            <div class="tab-pane fade show active " id="Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                 <form id="generateReportForm">
                     @csrf
                     <div class="row mt-4">
@@ -57,13 +88,22 @@
                             <div class="w-60px mt-0">
                                 Airline
                             </div>
-                            <div class="input-group">
+                            {{-- <div class="input-group">
                                 <select class="input rounded h-20px select2" name="airline_ids[]" multiple required>
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}">
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
 
 
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div> --}}
+                            <div class="input-group">
+                                <select name="airline_ids[]" multiple  class="input rounded multiselect h-20px" required>
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}">
+                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                         </option>
                                     @endforeach
                                 </select>
@@ -246,10 +286,6 @@
                     <div id="reportResult">
                         @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                     </div>
-
-
-
-
                 </div>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner ms-2" role="presentation">
@@ -261,12 +297,18 @@
                         </a>
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                        {{-- <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                             role="tab" aria-selected="false" href="#StaffList" data-bs-toggle="tab"
                             tabindex="-1">
                             Staff List
                             <span class="underline"></span>
+                        </a> --}}
+                        <a href="{{ url('staff-roster?staff-list=published') }}" class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative">
+                            Staff List
+                            <span class="underline"></span>
                         </a>
+                        
+                        
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
@@ -297,1717 +339,7 @@
                     <div class="tab-pane fade  " id="Charts" role="tabpanel" aria-labelledby="flightsTab-tab">
                     </div>
                     <div class="tab-pane fade  " id="StaffList" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        <div class="data-table table-responsive align-top">
-                            <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
-                                <thead class="">
-                                    <tr>
-                                        <th class="px-5">No</th>
-                                        <th nowrap="nowrap" class="px-5">Details</th>
-                                        <th class="w-75">Roster</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <div class="darkbluebg text-light mb-1 rounded w-75px">
-                                                        FRA
-                                                    </div>
-                                                    <div class="staff-img d-flex align-items-start ">
-                                                        <img src="assets/media/avatars/300-20.jpg" height="75px"
-                                                            class="align-self-start rounded">
-                                                    </div>
-                                                </div>
-                                                <div class="col-10 d-flex">
-                                                    <div class="w-175px fs-5">
-
-                                                        Miguel
-                                                        Gael
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">
-                                                            40:00
-                                                        </div>
-                                                        Shifts:
-                                                        <div class="text-warning fw-bold">
-                                                            4
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex">
-                                                            <div class="w-175px h-50px fs-5">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold">
-                                                                    160:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-125px h-50px fs-5">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold">
-                                                                    00:00
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                                <span>Monthly Progress</span>
-                                                                <span>60%</span>
-                                                            </div>
-                                                            <div
-                                                                class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px"
-                                                                    role="progressbar" style="width: 60%;"
-                                                                    aria-valuenow="50" aria-valuemin="0"
-                                                                    aria-valuemax="100"></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-0">
-                                            <div class="data-table table-responsive align-top">
-                                                <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                No</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Shift</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Start Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                End Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Duration</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Rest Time</th>
-                                                            <th colspan="3">Setting (Hrs)</th>
-                                                        </tr>
-                                                        <tr>
-                                                            <th nowrap="nowrap" class="px-5">Max</th>
-                                                            <th nowrap="nowrap" class="px-5">Min</th>
-                                                            <th nowrap="nowrap" class="px-5">Min Rest Time</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr class="toggleRow">
-                                                            <td>1</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0 ">
-                                                                <div
-                                                                    class="data-table table-responsive align-top toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>2</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>3</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>4</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <div class="darkbluebg text-light mb-1 rounded w-75px">
-                                                        FRA
-                                                    </div>
-                                                    <div class="staff-img d-flex align-items-start ">
-                                                        <img src="assets/media/avatars/300-25.jpg" height="75px"
-                                                            class="align-self-start rounded">
-                                                    </div>
-                                                </div>
-                                                <div class="col-10 d-flex">
-                                                    <div class="w-175px fs-5">
-
-                                                        Daniel
-                                                        Théo
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">
-                                                            40:00
-                                                        </div>
-                                                        Shifts:
-                                                        <div class="text-warning fw-bold">
-                                                            3
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex">
-                                                            <div class="w-175px h-50px fs-5">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold">
-                                                                    160:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-125px h-50px fs-5">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold">
-                                                                    00:00
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                                <span>Monthly Progress</span>
-                                                                <span>50%</span>
-                                                            </div>
-                                                            <div
-                                                                class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px"
-                                                                    role="progressbar" style="width: 50%;"
-                                                                    aria-valuenow="50" aria-valuemin="0"
-                                                                    aria-valuemax="100"></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-0">
-                                            <div class="data-table table-responsive align-middle">
-                                                <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                No</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Shift</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Start Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                End Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Duration</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Rest Time</th>
-                                                            <th colspan="3">Setting (Hrs)</th>
-                                                        </tr>
-                                                        <tr>
-                                                            <th nowrap="nowrap" class="px-5">Max</th>
-                                                            <th nowrap="nowrap" class="px-5">Min</th>
-                                                            <th nowrap="nowrap" class="px-5">Min Rest Time</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr class="toggleRow">
-                                                            <td>1</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>2</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>3</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <div class="darkbluebg text-light mb-1 rounded w-75px">
-                                                        FRA
-                                                    </div>
-                                                    <div class="staff-img d-flex align-items-start ">
-                                                        <img src="assets/media/avatars/300-20.jpg" height="75px"
-                                                            class="align-self-start rounded">
-                                                    </div>
-                                                </div>
-                                                <div class="col-10 d-flex">
-                                                    <div class="w-175px fs-5">
-                                                        Julie Alvin
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">
-                                                            40:00
-                                                        </div>
-                                                        Shifts:
-                                                        <div class="text-warning fw-bold">
-                                                            4
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex">
-                                                            <div class="w-175px h-50px fs-5">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold">
-                                                                    160:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-125px h-50px fs-5">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold">
-                                                                    00:00
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                                <span>Monthly Progress</span>
-                                                                <span>72%</span>
-                                                            </div>
-                                                            <div
-                                                                class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px"
-                                                                    role="progressbar" style="width: 72%;"
-                                                                    aria-valuenow="50" aria-valuemin="0"
-                                                                    aria-valuemax="100"></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-0">
-                                            <div class="data-table table-responsive align-middle">
-                                                <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                No</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Shift</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Start Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                End Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Duration</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Rest Time</th>
-                                                            <th colspan="3">Setting (Hrs)</th>
-                                                        </tr>
-                                                        <tr>
-                                                            <th nowrap="nowrap" class="px-5">Max</th>
-                                                            <th nowrap="nowrap" class="px-5">Min</th>
-                                                            <th nowrap="nowrap" class="px-5">Min Rest Time</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr class="toggleRow">
-                                                            <td>1</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>2</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>3</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>4</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <div class="darkbluebg text-light mb-1 rounded w-75px">
-                                                        FRA
-                                                    </div>
-                                                    <div class="staff-img d-flex align-items-start ">
-                                                        <img src="assets/media/avatars/300-15.jpg" height="75px"
-                                                            class="align-self-start rounded">
-                                                    </div>
-                                                </div>
-                                                <div class="col-10 d-flex">
-                                                    <div class="w-175px fs-5">
-
-                                                        Bautista Dyllan
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">
-                                                            40:00
-                                                        </div>
-                                                        Shifts:
-                                                        <div class="text-warning fw-bold">
-                                                            3
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex">
-                                                            <div class="w-175px h-50px fs-5">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold">
-                                                                    160:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-125px h-50px fs-5">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold">
-                                                                    00:00
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                                <span>Monthly Progress</span>
-                                                                <span>72%</span>
-                                                            </div>
-                                                            <div
-                                                                class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px"
-                                                                    role="progressbar" style="width: 72%;"
-                                                                    aria-valuenow="50" aria-valuemin="0"
-                                                                    aria-valuemax="100"></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-0">
-                                            <div class="data-table table-responsive align-middle">
-                                                <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                No</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Shift</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Start Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                End Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Duration</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Rest Time</th>
-                                                            <th colspan="3">Setting (Hrs)</th>
-                                                        </tr>
-                                                        <tr>
-                                                            <th nowrap="nowrap" class="px-5">Max</th>
-                                                            <th nowrap="nowrap" class="px-5">Min</th>
-                                                            <th nowrap="nowrap" class="px-5">Min Rest Time</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr class="toggleRow">
-                                                            <td>1</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>2</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>3</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>
-                                            <div class="row">
-                                                <div class="col-2">
-                                                    <div class="darkbluebg text-light mb-1 rounded w-75px">
-                                                        FRA
-                                                    </div>
-                                                    <div class="staff-img d-flex align-items-start ">
-                                                        <img src="assets/media/avatars/300-14.jpg" height="75px"
-                                                            class="align-self-start rounded">
-                                                    </div>
-                                                </div>
-                                                <div class="col-10 d-flex">
-                                                    <div class="w-175px fs-5">
-                                                        Mateo Juan
-                                                        Max Weekly:
-                                                        <div class="text-warning fw-bold">
-                                                            40:00
-                                                        </div>
-                                                        Shifts:
-                                                        <div class="text-warning fw-bold">
-                                                            2
-                                                        </div>
-                                                    </div>
-                                                    <div class="d-flex flex-column align-items-center w-100">
-                                                        <div class="d-flex">
-                                                            <div class="w-175px h-50px fs-5">
-                                                                Max Monthly:
-                                                                <div class="text-warning fw-bold">
-                                                                    160:00
-                                                                </div>
-                                                            </div>
-                                                            <div class="w-125px h-50px fs-5">
-                                                                Actual:
-                                                                <div class="text-warning fw-bold">
-                                                                    00:00
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div
-                                                            class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                            <div
-                                                                class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                                <span>Monthly Progress</span>
-                                                                <span>15%</span>
-                                                            </div>
-                                                            <div
-                                                                class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                                <div class="bg-warning rounded h-8px"
-                                                                    role="progressbar" style="width: 15%;"
-                                                                    aria-valuenow="50" aria-valuemin="0"
-                                                                    aria-valuemax="100"></div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-0">
-                                            <div class="data-table table-responsive align-middle">
-                                                <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
-                                                    <thead>
-                                                        <tr>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                No</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Shift</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Start Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                End Time</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Duration</th>
-                                                            <th rowspan="2" class="align-middle text-nowrap px-5">
-                                                                Rest Time</th>
-                                                            <th colspan="3">Setting (Hrs)</th>
-                                                        </tr>
-                                                        <tr>
-                                                            <th nowrap="nowrap" class="px-5">Max</th>
-                                                            <th nowrap="nowrap" class="px-5">Min</th>
-                                                            <th nowrap="nowrap" class="px-5">Min Rest Time</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr class="toggleRow">
-                                                            <td>1</td>
-                                                            <td>
-                                                                <div class="deleteBtn rounded py-1 w-75px">Night</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                        <tr class="toggleRow">
-                                                            <td>2</td>
-                                                            <td>
-                                                                <div
-                                                                    class="label-warning-ActStaff text-light rounded py-1 w-75px">
-                                                                    Day</div>
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 15:05
-                                                            </td>
-                                                            <td class="text-nowrap">
-                                                                12 Feb 24 21:05
-                                                            </td>
-                                                            <td>
-                                                                06:00
-                                                            </td>
-                                                            <td>
-                                                                18:00
-                                                            </td>
-                                                            <td>
-                                                                10:00
-                                                            </td>
-                                                            <td>
-                                                                03:00
-                                                            </td>
-                                                            <td>
-                                                                10:30
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td colspan="9" class="p-0">
-                                                                <div
-                                                                    class="data-table table-responsive align-middle toggleTable">
-                                                                    <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
-                                                                        <thead class="">
-                                                                            <tr>
-                                                                                <th nowrap="nowrap" class="px-5">No
-                                                                                </th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Flight Number</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Sector</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Departure Arrival</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Service</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Report Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Release Time</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Duration</th>
-                                                                                <th nowrap="nowrap" class="px-5">
-                                                                                    Rest Time</th>
-                                                                            </tr>
-                                                                        </thead>
-                                                                        <tbody>
-                                                                            <tr>
-                                                                                <td>1</td>
-                                                                                <td>LA-8071</td>
-                                                                                <td class="text-nowrap">15 Feb 24 08:05
-                                                                                </td>
-                                                                                <td>TKGT</td>
-                                                                                <td class="text-nowrap">14 Feb 24 15:05
-                                                                                </td>
-                                                                                <td class="text-nowrap">14 Feb 24 21:05
-                                                                                </td>
-                                                                                <td>06:00</td>
-                                                                                <td>18:00</td>
-                                                                                <td></td>
-                                                                            </tr>
-                                                                        </tbody>
-                                                                    </table>
-                                                                </div>
-                                                            </td>
-
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
-
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-
-                        </div>
+                        @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
                     </div>
                     <div class="tab-pane fade  " id="StaffNotAvailable" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
@@ -3573,8 +1905,7 @@
                     </div>
                 </div>
             </div>
-            <div class="tab-pane fade  " id="TrainingsandOfficeDuties" role="tabpanel"
-                aria-labelledby="flightsTab-tab">
+            <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
@@ -4228,13 +2559,72 @@
                     </div>
                 </div>
             </div>
-            <div class="tab-pane fade " id="LoadAndPublish" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish" role="tabpanel" aria-labelledby="publishTab-tab">
+                <div class="row mt-4">
+                    <div class="col-lg-4 col-sm-6 d-flex">
+                        <label class="w-75px">Flights</label>
+                        <div class="input-group">
+                            <select id="flightSelect" class="form-control">
+                                @php
+                                    // Fetch the airport IDs from the $draftPublishedAirline collection
+                                    $airportIds = $draftPublishedAirline->pluck('airport_id');
+                
+                                    // Get all the airports in one query
+                                    $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
+                
+                                    // Get the current date formatted as "27/Jan/24"
+                                    $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                                @endphp
+                
+                                <option value="" selected>Select</option>
+                                @foreach ($draftPublishedAirline as $key => $value)
+                                @php
+                                // Get the airport data from the preloaded $airports collection
+                                $airport = $airports->get($value->airport_id);
+                    
+                                // Determine the status text
+                                $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                    
+                                // Format the "from" and "to" dates
+                                $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                    
+                                // Encrypt the ID
+                                $encryptedId = encrypt($value->id);
+                    
+                                // Check if this option should be selected
+                                $isSelected = $selectedRoster->id == $value->id ? 'selected' : '';
+                            @endphp
+                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                        {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From:
+                                        {{ $fromDate }} To: {{ $toDate }}
+                                    </option>
+                                @endforeach
+                
+                
+
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-sm-6 d-flex">
+                        <div class="mt-n2" role="group" aria-label="Basic example">
+                            {{-- <button type="button" class="submitButton submitButton-yellow w-100px">Load
+                                Flights</button> --}}
+                                <button type="button" id="loadFlightsBtn" class="submitButton submitButton-yellow w-100px">Load Flights</button>
+                                <button type="button" id="publishBtn" class="submitButton submitButton-green w-100px">Publish</button>
+
+                        </div>
+                    </div>
+                </div>
+                @if(request()->has('key'))
+                {{-- Include the specific partial Blade file --}}
                 @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+            @endif  
             </div>
         </div>
     </div>
 
-</x-fullscreen-layout>
 {{-- <script>
     < script src = "https://code.jquery.com/jquery-3.6.0.min.js" >
 </script> --}}
@@ -4257,6 +2647,31 @@
     background-color: #032e66 !important;
 }
 </style>
+@push('scripts')
+{{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
+<script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+    <script>
+        $(document).ready(function() {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+            
+        });
+
+        $(document).ready(function() {
+            $(".toggleTable").hide();
+            $(".toggleRow").click(function() {
+                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+            });
+        });
+    </script>
+
 <script>
     $(document).ready(function() {
         $('.select2').select2();
@@ -4267,6 +2682,7 @@
     });
     $(document).ready(function() {
         $('#generateReportButton').on('click', function() {
+            // alert('tst');
             // Show loader
             $('#loader').show();
 
@@ -4308,4 +2724,50 @@
             });
         });
     });
+    document.getElementById('loadFlightsBtn').addEventListener('click', function() {
+            // Get the selected value from the dropdown
+            var selectedValue = document.getElementById('flightSelect').value;
+
+            // Check if a value is selected
+            if (selectedValue) {
+                // Redirect to the URL with the selected key
+                window.location.href = "staff-roster" + selectedValue;
+            } else {
+                alert('Please select a flight first.');
+            }
+        });
+        $(document).ready(function() {
+            $('#publishBtn').on('click', function() {
+    var selectedOption = $('#flightSelect').val();
+
+    if (selectedOption) {
+        $.ajax({
+            url: '{{ route("admin.updateStatus") }}', // The route to your controller method
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}', // Laravel CSRF token
+                key: selectedOption // The encrypted ID from the selected option
+            },
+            success: function(response) {
+                // Show a success message
+                alert(response.message);
+
+                // Redirect to the new URL after 3 seconds
+                setTimeout(function() {
+                    window.location.href = '{{ url("staff-roster?staff-list=published") }}';
+                }, 3000);
+            },
+            error: function(xhr) {
+                // Handle error
+                alert('An error occurred: ' + xhr.responseText);
+            }
+        });
+    } else {
+        alert('Please select an option.');
+    }
+});
+
+    });
 </script>
+@endpush
+</x-default-layout>

@@ -39,7 +39,8 @@
 @endforeach
 <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
 @stack('scripts')
-<script>
+
+ <script>
     $('.datepicker').datetimepicker({
         format:'Y-m-d',
         timepicker:false
@@ -78,4 +79,4 @@
 </script>
 @livewireScripts
 </body>
-</html>
+</html> 

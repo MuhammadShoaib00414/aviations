@@ -285,6 +285,7 @@
 
 </x-default-layout>
 @push('script-page')
+
     <script type="text/javascript">
 
         // function getDesignation(did) {

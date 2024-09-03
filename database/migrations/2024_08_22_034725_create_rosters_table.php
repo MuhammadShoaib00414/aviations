@@ -23,6 +23,9 @@ return new class extends Migration
             $table->integer('min_res_time')->nullable();
             $table->boolean('airport_license')->default(0);
             $table->boolean('airline_license')->default(0);
+
+            $table->string('type')->nullable(); // Assuming 'type' will be a string. Adjust as necessary.
+            $table->boolean('status')->default(0); // 0 means draft, 1 means published.
             $table->timestamps();
         });
     }
@@ -36,5 +39,3 @@ return new class extends Migration
         Schema::dropIfExists('rosters');
     }
 };
-
-

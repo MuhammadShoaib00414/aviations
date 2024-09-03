@@ -310,6 +310,5 @@
                 calculateTotalDays();
             });
         });
-
     </script>
 @endpush

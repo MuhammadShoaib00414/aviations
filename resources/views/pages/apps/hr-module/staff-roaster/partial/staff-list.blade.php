@@ -2,26 +2,7 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
-<div class="row mt-4">
-    <div class="col-lg-4 col-sm-6 d-flex">
-        <label class="w-75px">Flights</label>
-        <div class="input-group">
-            <select autocomplete="off" class="input rounded h-25px">
-                <option selected>FRA | Published on: 27/Jan/24 | From: 01/Feb/24 To: 29/Feb/24</option>
-                <option>FRA | Published on: 27/Jan/24 | From: 15/Feb/24 To: 29/Feb/24</option>
-                <option>FRA | Published on: 22/Jan/24 | From: 01/Feb/24 To: 29/Feb/24</option>
-                <option>FRA | Published on: 20/Jan/24 | From: 01/Feb/24 To: 29/Feb/24</option>
-            </select>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 d-flex">
-        <div class="mt-n2" role="group" aria-label="Basic example">
-            <button type="button" class="submitButton submitButton-yellow w-100px">Load
-                Flights</button>
-            <button type="button" class="submitButton submitButton-green w-100px">Publish</button>
-        </div>
-    </div>
-</div>
+
 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
     <li class="nav-item-inner ms-2" role="presentation">
         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
@@ -66,7 +47,7 @@
                         @php
                             $employee = \App\Models\HRM\Employee::where('user_id', $employeeId)->first();
                         @endphp
-
+                      
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>
@@ -410,15 +391,15 @@
                                                     <td class="text-nowrap">{{ $formattedStartTime }}</td>
                                                     <td class="text-nowrap">{{ $formattedEndTime }}</td>
                                                     <td>{{ $totalDurationFormatted }}</td>
-                                                    <td> 
+                                                    <td>
                                                         {{-- {{ $remainingDurationFormatted }} --}}
-                                                        {{ $remainingTimeFormatted}}
+                                                        {{ $remainingTimeFormatted }}
                                                     </td>
                                                     <td>
-                                                        
-                                                        {{ sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60) }} 
-                                                       
-                                                       
+
+                                                        {{ sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60) }}
+
+
                                                     </td>
                                                     <td>{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
                                                     <td>{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
@@ -552,14 +533,11 @@
                     @endforeach
                 </tbody>
             </table>
-
-
         </div>
     </div>
     <div class="tab-pane fade  " id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
             @include('pages.apps.hr-module.staff-roaster.partial.flights')
-
         </div>
     </div>
     <div class="tab-pane fade  " id="SettingsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -744,6 +722,20 @@
                     targetElement.classList.toggle('show');
                 });
             });
+        });
+
+
+        document.getElementById('loadFlightsBtn').addEventListener('click', function() {
+            // Get the selected value from the dropdown
+            var selectedValue = document.getElementById('flightSelect').value;
+
+            // Check if a value is selected
+            if (selectedValue) {
+                // Redirect to the URL with the selected key
+                window.location.href = "staff-roster" + selectedValue;
+            } else {
+                alert('Please select a flight first.');
+            }
         });
     </script>
 @endpush
