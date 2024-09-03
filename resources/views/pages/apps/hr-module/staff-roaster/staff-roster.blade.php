@@ -2560,6 +2560,7 @@
                 </div>
             </div>
             <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish" role="tabpanel" aria-labelledby="publishTab-tab">
+              
                 <div class="row mt-4">
                     <div class="col-lg-4 col-sm-6 d-flex">
                         <label class="w-75px">Flights</label>
@@ -2579,23 +2580,22 @@
                                 <option value="" selected>Select</option>
                                 @foreach ($draftPublishedAirline as $key => $value)
                                 @php
-                                // Get the airport data from the preloaded $airports collection
+                               
                                 $airport = $airports->get($value->airport_id);
-                    
-                                // Determine the status text
+                   
                                 $statusText = $value->status == 1 ? 'Published' : 'Draft';
                     
-                                // Format the "from" and "to" dates
+                               
                                 $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
                                 $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
                     
-                                // Encrypt the ID
+                        
                                 $encryptedId = encrypt($value->id);
-                    
-                                // Check if this option should be selected
-                                $isSelected = $selectedRoster->id == $value->id ? 'selected' : '';
+                            
+                                // $isSelected = $selectedRoster?->id == $value->id ? 'selected' : '';
+                                // {{ $isSelected }}
                             @endphp
-                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                    <option value="{{ $encryptedId }}" >
                                         {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From:
                                         {{ $fromDate }} To: {{ $toDate }}
                                     </option>
@@ -2731,7 +2731,7 @@
             // Check if a value is selected
             if (selectedValue) {
                 // Redirect to the URL with the selected key
-                window.location.href = "staff-roster" + selectedValue;
+                window.location.href = "staff-roster?key=" + selectedValue;
             } else {
                 alert('Please select a flight first.');
             }

@@ -46,6 +46,7 @@ class RosterController extends Controller
     // }
     public function updateStatus(Request $request)
     {
+        // dd($request->input('key'));
         try {
             // Decrypt the roster ID
             $rosterId = decrypt($request->input('key'));
@@ -139,6 +140,7 @@ class RosterController extends Controller
                 abort(404, 'Invalid key.');
             }
         }
+        $selectedRoster = Roster::where('status',1)->pluck('id');
 
         // Existing code to fetch data
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
@@ -149,6 +151,8 @@ class RosterController extends Controller
         $groupedRosters = $rosters->groupBy('employee_id');
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+
+        
         // Pass all necessary data to the view, including the decrypted ID if available
         return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
             'airports',
@@ -157,7 +161,7 @@ class RosterController extends Controller
             'groupedRosters',
             'groupedFlightRosters',
             'draftPublishedAirline',
-            // 'selectedRoster' // This is the roster fetched using the decrypted ID
+            'selectedRoster' // This is the roster fetched using the decrypted ID
         ));
     }
 
