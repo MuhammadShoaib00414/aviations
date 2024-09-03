@@ -25,7 +25,7 @@
         } elseif($ass->turnaround_service == 1){
             $staff_required =   $ass->turn_staff_req;
             $staff_minimum  =   $ass->turn_staff_min;
-        } 
+        }
     } elseif($ass->type == "Body Type"){
         if(isset($airlineSlaServiceConfigs) && count($airlineSlaServiceConfigs) > 0){
             foreach($airlineSlaServiceConfigs AS $airlineSlaServiceConfig){
@@ -68,7 +68,7 @@
             {{-- <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
                 data-placeholder="Select" data-allow-clear="true" id="e_aircraft_type_id"
                 multiple="multiple" name="aircraft_type_id[0][]">
-                @if(isset($aircraft_types) && count($aircraft_types) > 0)                    
+                @if(isset($aircraft_types) && count($aircraft_types) > 0)
                     @foreach($aircraft_types AS $aircraft_type)
                         @php
                             $selected = "";
@@ -96,7 +96,7 @@
                 </select>
             <label class="user-label aircraft_type">A/C Type</label>
             </div>
-        
+
         </div>
     </div>
     <div class="col-lg-3">
@@ -142,7 +142,7 @@
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
             id="e_wide_body" value="Wide Body" {{$wb_checked?'checked':''}}>
-        <label class="fs-8 ms-2" for="e_wide_body">Wide Body</label>
+        <label class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="e_wide_body">Wide Body</label>
     </div>
     <div class="col-lg-3">
         <div class="input-group">
@@ -161,7 +161,7 @@
     <div class="col-lg-3 px-0 d-flex">
         <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
             id="e_narrow_body" value="Narrow Body" {{$nb_checked?'checked':''}}>
-        <label class="fs-8 ms-2" for="e_narrow_body">Narrow Body</label>
+        <label class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="e_narrow_body">Narrow Body</label>
     </div>
     <div class="col-lg-3">
         <div class="input-group">

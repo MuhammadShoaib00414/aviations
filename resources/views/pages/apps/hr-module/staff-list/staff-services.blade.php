@@ -70,16 +70,12 @@
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card">
-                <div class="">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="card-header card-body table-border-style">
-                                <div class="table-responsive table-container">
+
+                                <div class="table-responsive">
 
                                     <table class="table tableStandard" id="pc-dt-simple1">
                                         <thead class="text-center">
-                                            <tr class="sticky">
+                                            <tr>
                                                 <th class="px-4 py-1">No</th>
                                                 <th class="px-4 py-1">Name</th>
                                                 <th class="px-4 py-1 text-nowrap">Select All</th>
@@ -143,21 +139,18 @@
                                 <div class=" d-flex justify-content-end w-100">
                                     <button type="button" class="blueBtn submitButton" id="submitSelection">Submit</button>
                                 </div>
-                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-
-    </div>
 
 </x-default-layout>
 <script type="text/javascript">
     $(document).ready(function() {
         const options = {
-            pagination: true,
-            fixedHeader: true,
+            processing: true,
+                // serverSide: true,
+                searching: false,
+                paging: false,
+                lengthChange: false,
             perPage: 100,
             perPageSelect: [100, 50, 25, 10]
         };
@@ -329,65 +322,4 @@
 });
 
 </script>
-<style>
-    .dataTable-sorter::before,
-    .dataTable-sorter::after {
-        content: "";
-        height: 0;
-        width: 0;
-        position: absolute;
-        right: -14px !important;
-        border-left: 4px solid transparent;
-        border-right: 4px solid transparent;
-        opacity: 0.2;
-    }
 
-    #pc-dt-simple1 thead th {
-        position: sticky;
-        top: 0;
-        background-color: white;
-        /* Optional: Adjust background color as needed */
-        z-index: 100;
-        /* Optional: Ensure header stays above other content */
-    }
-
-    .table-container {
-        max-height: 600px;
-        /* Adjust the height as needed */
-        overflow-y: auto;
-        position: relative;
-    }
-
-    thead th {
-        position: sticky;
-        top: 0;
-        background-color: white;
-        /* Ensure header background color */
-        z-index: 1;
-        /* Ensure it is above the table rows */
-    }
-    .form-check-input {
-    position: absolute;
-    margin-top: 0rem !important;
-    margin-left: -1rem !important;
-}
-
-.form-check-input {
-    --bs-form-check-bg: transparent;
-    width: 1.5rem !important;
-    height: 1.5rem !important;
-    margin-top: -0.125rem;
-    vertical-align: top;
-    background-color: var(--bs-form-check-bg);
-    background-image: var(--bs-form-check-bg-image);
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-    border: 1px solid var(--bs-gray-300);
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    }
-</style>

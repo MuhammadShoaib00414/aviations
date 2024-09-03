@@ -15,13 +15,13 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  {{ request()->is('hr/leave-management') ? 'active' : '' }}"
                 role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">
                 Entitlements
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                 role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">
                 Leave Requests
             </a>
@@ -35,55 +35,57 @@
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
 
                 <li class="nav-item-inner" role="presentation">
-                    <a class="{{ $airportFilter == 0 ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="{{ $airportFilter == 0 ? 'active' : '' }}  nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="true" href="{{ url('/hr/leave-management') }}">
                         All
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <ul class="nav">
 
                     @foreach ($airports as $airport)
                         <li class="nav-item-inner" role="presentation">
-                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }}  nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                                 role="tab" aria-selected="true"
                                 href="{{ url('/hr/leave-management', ['airport' => $airport->id]) }}">
                                 {{ $airport->iata_code }}
+                                <span class="underline"></span>
                             </a>
                         </li>
                     @endforeach
                 </ul>
                 {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="active  nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="true" href="#all" data-bs-toggle="tab">
                         All
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#DUS" data-bs-toggle="tab" tabindex="-1">
                         DUS
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
                         FRA
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
                         HAM
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
                         MUC
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
                         HDQ
                     </a>
@@ -293,7 +295,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-            
+
                                 <tr>
                                     <td>1</td>
                                     <td></td>
@@ -311,7 +313,7 @@
                                     <td></td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -330,7 +332,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -349,7 +351,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-            
+
                                     <div class="data-table table-responsive">
                                         <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                                             <thead class="text-center">
@@ -365,7 +367,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-            
+
                                                 <tr>
                                                     <td>1</td>
                                                     <td>Dominica Doruch</td>
@@ -461,7 +463,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -480,9 +482,9 @@
                                     <td></td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
-            
+
                                 <tr>
                                     <td>3</td>
                                     <td></td>
@@ -500,7 +502,7 @@
                                     <td></td>
                                     <td>06 Feb 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>4</td>
@@ -519,7 +521,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>5</td>
@@ -538,7 +540,7 @@
                                     <td></td>
                                     <td>12 Mar 24 19:45</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -557,7 +559,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-            
+
                                     <div class="data-table table-responsive">
                                         <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                                             <thead class="text-center">
@@ -573,7 +575,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-            
+
                                                 <tr>
                                                     <td>1</td>
                                                     <td>Norbert Ricokzi</td>
@@ -627,7 +629,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-            
+
                                 <tr>
                                     <td>1</td>
                                     <td></td>
@@ -645,7 +647,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -664,7 +666,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -683,7 +685,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-            
+
                                     <div class="data-table table-responsive">
                                         <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                                             <thead class="text-center">
@@ -699,7 +701,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-            
+
                                                 <tr>
                                                     <td>1</td>
                                                     <td>Dominica Doruch</td>
@@ -753,12 +755,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-            
+
                                 <tr>
                                     <td>1</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                             data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
@@ -771,13 +773,13 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                             data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
@@ -790,7 +792,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -809,7 +811,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-            
+
                                     <div class="data-table table-responsive">
                                         <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                                             <thead class="text-center">
@@ -825,7 +827,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-            
+
                                                 <tr>
                                                     <td>1</td>
                                                     <td>Dominica Doruch</td>
@@ -834,7 +836,7 @@
                                                     <td></td>
                                                     <td>06 Feb 24 07:32</td>
                                                     <td>
-                                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                             Cancelled</div>
                                                     </td>
                                                 </tr>
@@ -879,12 +881,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-            
+
                                 <tr>
                                     <td>1</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
                                             Leave</a></td>
@@ -897,13 +899,13 @@
                                     <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
                                             Leave</a></td>
@@ -916,13 +918,13 @@
                                     <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>3</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Unpaid
                                             Leave</a></td>
@@ -935,13 +937,13 @@
                                     <td nowrap="nowrap">Declined By Employee, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>4</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#voidLeavesDetails">Annual
                                             Leave</a></td>
@@ -954,7 +956,7 @@
                                     <td nowrap="nowrap">Declined By Employee, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -973,7 +975,7 @@
                                     </button>
                                 </div>
                                 <div class="modal-body">
-            
+
                                     <div class="data-table table-responsive">
                                         <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                                             <thead class="text-center">
@@ -989,7 +991,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-            
+
                                                 <tr>
                                                     <td>1</td>
                                                     <td>Dominica Doruch</td>
@@ -998,7 +1000,7 @@
                                                     <td></td>
                                                     <td>06 Feb 24 07:32</td>
                                                     <td>
-                                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
+                                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
                                                             Cancelled</div>
                                                     </td>
                                                 </tr>
@@ -1043,7 +1045,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-            
+
                                 <tr>
                                     <td>1</td>
                                     <td></td>
@@ -1061,13 +1063,13 @@
                                     <td></td>
                                     <td>06 Feb 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>1</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Unpaid
                                             Leave</a></td>
@@ -1080,13 +1082,13 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
                                     <td></td>
                                     <td>
-                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
+                                        <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
                                     </td>
                                     <td nowrap="nowrap"> <a data-bs-toggle="modal" data-bs-target="#">Annual
                                             Leave</a></td>
@@ -1099,7 +1101,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -1118,7 +1120,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>3</td>
@@ -1137,7 +1139,7 @@
                                     <td></td>
                                     <td>12 Mar 24 19:45</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>1</td>
@@ -1156,7 +1158,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -1175,7 +1177,7 @@
                                     <td></td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>1</td>
@@ -1194,7 +1196,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 29 Jan 24 07:32</td>
                                     <td>29 Jan 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>2</td>
@@ -1213,7 +1215,7 @@
                                     <td nowrap="nowrap">Declined By Norbert Rakoczi, 09 Feb 24 11:24</td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>3</td>
@@ -1232,7 +1234,7 @@
                                     <td></td>
                                     <td>06 Feb 24 07:32</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>4</td>
@@ -1251,7 +1253,7 @@
                                     <td></td>
                                     <td>09 Feb 24 11:24</td>
                                     <td></td>
-            
+
                                 </tr>
                                 <tr>
                                     <td>5</td>
@@ -1270,7 +1272,7 @@
                                     <td></td>
                                     <td>12 Mar 24 19:45</td>
                                     <td></td>
-            
+
                                 </tr>
                             </tbody>
                         </table>
@@ -1306,58 +1308,66 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="active nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Pending
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Review Override
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         In-Line
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Approved
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Declined
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Cancelled
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
                         tabindex="-1">
                         Void
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 ms-1 fs-6 mt-2  text-dark border-0 position-relative text-center"
                         role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
+                        <span class="underline"></span>
                     </a>
                 </li>
             </ul>
