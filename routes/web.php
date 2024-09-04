@@ -65,6 +65,15 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
+   $command = 'composer update';
+        $output = shell_exec($command);
+
+        if ($output === null) {
+            return "Error: Could not execute the command.";
+        }
+
+        return "<pre>$output</pre>";
+
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
