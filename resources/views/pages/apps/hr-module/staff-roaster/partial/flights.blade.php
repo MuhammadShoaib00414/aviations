@@ -327,7 +327,7 @@
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-100px fs-5 text-start">STA/PTA:</div>
-                                <div class="darkbluebg text-light py-1 rounded me-2 ms-7 w-55px">
+                                <div class="darkbluebg text-light py-1 rounded me-2 ms-3 w-55px">
                                     {{ $service->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
                                 <div class="text-warning fs-5">
@@ -477,34 +477,34 @@
 
     @php
 
-        function calculateTotalTimeSpent(array $services)
-        {
-            usort($services, function ($a, $b) {
-                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
-            });
+        // function calculateTotalTimeSpent(array $services)
+        // {
+        //     usort($services, function ($a, $b) {
+        //         return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+        //     });
 
-            $totalTimeSpent = [];
-            $lastEndTime = Carbon::createFromTimestamp(0);
+        //     $totalTimeSpent = [];
+        //     $lastEndTime = Carbon::createFromTimestamp(0);
 
-            foreach ($services as $index => $service) {
-                $start = $service['start_datetime'];
-                $end = $service['end_datetime'];
+        //     foreach ($services as $index => $service) {
+        //         $start = $service['start_datetime'];
+        //         $end = $service['end_datetime'];
 
-                if ($lastEndTime !== null && $start->lt($lastEndTime)) {
-                    $start = $lastEndTime;
-                }
+        //         if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+        //             $start = $lastEndTime;
+        //         }
 
-                if ($start->lt($end)) {
-                    $totalTimeSpent[$index] = $start->diffInMinutes($end);
-                } else {
-                    $totalTimeSpent[$index] = 0;
-                }
+        //         if ($start->lt($end)) {
+        //             $totalTimeSpent[$index] = $start->diffInMinutes($end);
+        //         } else {
+        //             $totalTimeSpent[$index] = 0;
+        //         }
 
-                $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
-            }
+        //         $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+        //     }
 
-            return $totalTimeSpent;
-        }
+        //     return $totalTimeSpent;
+        // }
 
         // Example usage
         $services = [
@@ -519,7 +519,7 @@
 
         ];
 
-        $totalTimeSpent = calculateTotalTimeSpent($services);
+        // $totalTimeSpent = calculateTotalTimeSpent($services);
     @endphp
 
     <table class="table table-bordered">
@@ -532,14 +532,14 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($services as $index => $service)
+            {{-- @foreach ($services as $index => $service)
                 <tr>
                     <td>{{ $index + 1 }}</td>
                     <td>{{ $service['start_datetime']->format('Y-m-d H:i:s') }}</td>
                     <td>{{ $service['end_datetime']->format('Y-m-d H:i:s') }}</td>
                     <td>{{ $totalTimeSpent[$index] }} minutes</td>
                 </tr>
-            @endforeach
+            @endforeach --}}
         </tbody>
     </table>
 </div>

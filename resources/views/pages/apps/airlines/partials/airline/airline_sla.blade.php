@@ -1,5 +1,5 @@
 @push('styles')
-    
+
     <style>
         .select2-container{
             z-index: 9998;
@@ -18,7 +18,7 @@
         #serviceSettingEditModal .ms-options-wrap .ms-options {
             min-width:170px!important;
         }
-        
+
     </style>
 @endpush
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
@@ -65,7 +65,7 @@
 </div>
 
 <div class="table-responsive">
-    <table class="table  mt-4 align-middle" id="kt_table_handling_airline_sla">
+    <table class="table  mt-4 align-middle " id="kt_table_handling_airline_sla">
         <thead class="text-center">
             <tr class="align-middle">
                 <th class="align-middle text-center px-5" rowspan="2">No.</th>
@@ -87,40 +87,40 @@
                 <th nowrap="nowrap" class="px-5 text-center" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
+                <th nowrap="nowrap" class="px-5">Staff Req
+                </th>
+                <th nowrap="nowrap" class="px-5">Staff Min
+                </th>
+                <th nowrap="nowrap" class="px-6">Report
                     Time
-                </td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
+                </th>
+                <th nowrap="nowrap" class="px-6 w-125px">Release Time</th>
+                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                </th>
+                <th nowrap="nowrap" class="px-5">Staff Req
+                </th>
+                <th nowrap="nowrap" class="px-5">Staff Min
+                </th>
+                <th nowrap="nowrap" class="px-6">Report
                     Time
-                </td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Req
-                </td>
-                <td nowrap="nowrap" class="px-5">Staff Min
-                </td>
-                <td nowrap="nowrap" class="px-6">Report
+                </th>
+                <th nowrap="nowrap" class="px-6">Release Time</th>
+                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                </th>
+                <th nowrap="nowrap" class="px-5">Staff Req
+                </th>
+                <th nowrap="nowrap" class="px-5">Staff Min
+                </th>
+                <th nowrap="nowrap" class="px-6">Report
                     Time
-                </td>
-                <td nowrap="nowrap" class="px-6">Release Time</td>
-                <td nowrap="nowrap"> &nbsp;Duration
-                </td>
-                <td nowrap="nowrap" class="px-5">
-                    From</td>
-                <td nowrap="nowrap" class="px-5">To
-                </td>
+                </th>
+                <th nowrap="nowrap" class="px-6">Release Time</th>
+                <th nowrap="nowrap" class="px-6"> &nbsp;Duration
+                </th>
+                <th nowrap="nowrap" class="px-5">
+                    From</th>
+                <th nowrap="nowrap" class="px-5">To
+                </th>
             </tr>
         </thead>
     </table>
@@ -677,7 +677,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
+                <div class="modal-body py-2 ps-10">
                     @csrf
                     <input type="hidden" name="airline_sla_service_id" id="airline_sla_service_id">
                     <div class="row mt-5">
@@ -745,7 +745,7 @@
                         <div class="col-lg-3 px-0 d-flex">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="wide_body" value="Wide Body">
-                            <span class="fs-8 ms-2" for="wide_body">Wide Body</span>
+                            <span class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="wide_body">Wide Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -764,7 +764,7 @@
                         <div class="col-lg-3 px-0 d-flex">
                             <input class="h-15px w-15px form-check-input" type="radio" name="body_type"
                                 id="narrow_body" value="Narrow Body">
-                            <span class="fs-8 ms-2" for="narrow_body">Narrow Body</span>
+                            <span class="fs-6 ms-2 mt-2 bg-transparent text-dark" for="narrow_body">Narrow Body</span>
                         </div>
                         <div class="col-lg-3">
                             <div class="input-group">
@@ -850,7 +850,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2" id="serviceSettingEditModalBody">
+                <div class="modal-body py-2 ps-10" id="serviceSettingEditModalBody">
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
@@ -906,7 +906,7 @@
                     },
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px'
+                        class: 'text-nowrap text-start h-40px w-50px'
                     },
                     {
                         data: 'configuration_type',
@@ -1320,7 +1320,7 @@
                     })
             });
 
-            function clearFormFields() {                
+            function clearFormFields() {
                 $('.multiselect').val(null);
                 // $('.multiselect').val(null).trigger('change');
                 $('input[type="text"][name="effective_from"]').val('');

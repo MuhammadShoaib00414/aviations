@@ -736,7 +736,7 @@ function updateFlightTracker(data){
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-flt-no'>"+data+"</div>"
                 }
@@ -744,7 +744,7 @@ function updateFlightTracker(data){
             {
                 "data": "notes",
                 "title": "Notes",
-                className: "p-2 td-alignment",
+                className: "",
                 /*"render": function(data) {
                     return "<div class='td-flt-no'>saaaffd</div>"
                 }*/
@@ -752,7 +752,7 @@ function updateFlightTracker(data){
             {
                 "data": "ac_registration",
                 "title": "A/C REG (TYPE)",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-ac_registration'>"+data+"</div>"
                 }
@@ -760,7 +760,7 @@ function updateFlightTracker(data){
             {
                 "data": "adep",
                 "title": "ADEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-adep'>"+data+"</div>"
                 }
@@ -768,7 +768,7 @@ function updateFlightTracker(data){
             {
                 "data": null,
                 "title": "STD",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     if (data.std.day_time != '--') {
                         return "<div class='td-STD'>"+data.std.day_time+"</div>"
@@ -780,7 +780,7 @@ function updateFlightTracker(data){
             {
                 "data": "dep_time",
                 "title": "DEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-dep_time'>"+data+"</div>"
                 }
@@ -788,7 +788,7 @@ function updateFlightTracker(data){
             {
                 "data": "flight_delays",
                 "title": "DL CODE",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-flight_delays'>"+data+"</div>"
                 }
@@ -797,7 +797,7 @@ function updateFlightTracker(data){
             {
                 "data": "delayTime",
                 "title": "TIME",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-delayTime'>"+data+"</div>"
                 }
@@ -805,7 +805,7 @@ function updateFlightTracker(data){
             {
                 "data": "gate",
                 "title": "GATE",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data) {
                     if (data) {
                         return  "<div class='td-gate'>"+data+"</div>"
@@ -822,7 +822,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_string",
                 "title": "PAX",
-                className: " text-nowrap p-2 td-alignment",
+                className: " text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-pax_string'>"+data+"</div>"
                 }
@@ -831,7 +831,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_total",
                 "title": "TOTAL",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     if (data != 0) {
                         return  "<div class='td-pax_total'>"+data+"</div>"
@@ -844,7 +844,7 @@ function updateFlightTracker(data){
             {
                 "data": "ades",
                 "title": "ADES",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-ades'>"+data+"</div>"
                 }
@@ -864,7 +864,7 @@ function updateFlightTracker(data){
             {
                 "data": "arr_time",
                 "title": "ARR",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-arr_time'>"+data+"</div>"
                 }
@@ -908,7 +908,7 @@ function updateFlightTracker(data){
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-flt-no'>"+data+"</div>"
                 }
@@ -916,7 +916,7 @@ function updateFlightTracker(data){
             {
                 "data": "notes",
                 "title": "Notes",
-                className: "p-2 td-alignment",
+                className: "",
                 /*"render": function(data) {
                     return "<div class='td-flt-no'>saaaffd</div>"
                 }*/
@@ -924,7 +924,7 @@ function updateFlightTracker(data){
             {
                 "data": "ac_registration",
                 "title": "A/C REG (TYPE)",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-ac_registration'>"+data+"</div>"
                 }
@@ -932,7 +932,7 @@ function updateFlightTracker(data){
             {
                 "data": "adep",
                 "title": "ADEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-adep'>"+data+"</div>"
                 }
@@ -940,7 +940,7 @@ function updateFlightTracker(data){
             {
                 "data": null,
                 "title": "STD",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     if (data.std.day_time != '--') {
                         return "<div class='td-STD'>"+data.std.day_time+"</div>"
@@ -952,7 +952,7 @@ function updateFlightTracker(data){
             {
                 "data": "dep_time",
                 "title": "DEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-dep_time'>"+data+"</div>"
                 }
@@ -960,7 +960,7 @@ function updateFlightTracker(data){
             {
                 "data": "flight_delays",
                 "title": "DL CODE",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-flight_delays'>"+data+"</div>"
                 }
@@ -969,7 +969,7 @@ function updateFlightTracker(data){
             {
                 "data": "delayTime",
                 "title": "TIME",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-delayTime'>"+data+"</div>"
                 }
@@ -977,7 +977,7 @@ function updateFlightTracker(data){
             {
                 "data": "gate",
                 "title": "GATE",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data) {
                     if (data) {
                         return  "<div class='td-gate'>"+data+"</div>"
@@ -994,7 +994,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_string",
                 "title": "PAX",
-                className: " text-nowrap p-2 td-alignment",
+                className: " text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-pax_string'>"+data+"</div>"
                 }
@@ -1003,7 +1003,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_total",
                 "title": "TOTAL",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     if (data != 0) {
                         return  "<div class='td-pax_total'>"+data+"</div>"
@@ -1016,7 +1016,7 @@ function updateFlightTracker(data){
             {
                 "data": "ades",
                 "title": "ADES",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-ades'>"+data+"</div>"
                 }
@@ -1036,7 +1036,7 @@ function updateFlightTracker(data){
             {
                 "data": "arr_time",
                 "title": "ARR",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-arr_time'>"+data+"</div>"
                 }
@@ -1080,7 +1080,7 @@ function updateFlightTracker(data){
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-flt-no'>"+data+"</div>"
                 }
@@ -1088,7 +1088,7 @@ function updateFlightTracker(data){
             {
                 "data": "notes",
                 "title": "Notes",
-                className: "p-2 td-alignment",
+                className: "",
                 /*"render": function(data) {
                     return "<div class='td-flt-no'>saaaffd</div>"
                 }*/
@@ -1096,7 +1096,7 @@ function updateFlightTracker(data){
             {
                 "data": "ac_registration",
                 "title": "A/C REG (TYPE)",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-ac_registration'>"+data+"</div>"
                 }
@@ -1104,7 +1104,7 @@ function updateFlightTracker(data){
             {
                 "data": "adep",
                 "title": "ADEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return "<div class='td-adep'>"+data+"</div>"
                 }
@@ -1112,7 +1112,7 @@ function updateFlightTracker(data){
             {
                 "data": null,
                 "title": "STD",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     if (data.std.day_time != '--') {
                         return "<div class='td-STD'>"+data.std.day_time+"</div>"
@@ -1124,7 +1124,7 @@ function updateFlightTracker(data){
             {
                 "data": "dep_time",
                 "title": "DEP",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-dep_time'>"+data+"</div>"
                 }
@@ -1132,7 +1132,7 @@ function updateFlightTracker(data){
             {
                 "data": "flight_delays",
                 "title": "DL CODE",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-flight_delays'>"+data+"</div>"
                 }
@@ -1141,7 +1141,7 @@ function updateFlightTracker(data){
             {
                 "data": "delayTime",
                 "title": "TIME",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-delayTime'>"+data+"</div>"
                 }
@@ -1149,7 +1149,7 @@ function updateFlightTracker(data){
             {
                 "data": "gate",
                 "title": "GATE",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data) {
                     if (data) {
                         return  "<div class='td-gate'>"+data+"</div>"
@@ -1166,7 +1166,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_string",
                 "title": "PAX",
-                className: " text-nowrap p-2 td-alignment",
+                className: " text-nowrap ",
                 "render": function(data) {
                     return  "<div class='td-pax_string'>"+data+"</div>"
                 }
@@ -1175,7 +1175,7 @@ function updateFlightTracker(data){
             {
                 "data": "pax_total",
                 "title": "TOTAL",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     if (data != 0) {
                         return  "<div class='td-pax_total'>"+data+"</div>"
@@ -1188,7 +1188,7 @@ function updateFlightTracker(data){
             {
                 "data": "ades",
                 "title": "ADES",
-                className: "p-2 td-alignment",
+                className: "",
                 "render": function(data, type, row) {
                     return  "<div class='td-ades'>"+data+"</div>"
                 }
@@ -1208,7 +1208,7 @@ function updateFlightTracker(data){
             {
                 "data": "arr_time",
                 "title": "ARR",
-                className: "text-nowrap p-2 td-alignment",
+                className: "text-nowrap ",
                 "render": function(data, type, row) {
                     return  "<div class='td-arr_time'>"+data+"</div>"
                 }

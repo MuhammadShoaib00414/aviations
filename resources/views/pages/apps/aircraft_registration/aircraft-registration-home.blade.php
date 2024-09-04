@@ -814,7 +814,7 @@
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
                 <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                        data-bs-target="#addNewaircraftreg">
+                        data-bs-target="#quickeditaircraft">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Aircraft
                 </button>

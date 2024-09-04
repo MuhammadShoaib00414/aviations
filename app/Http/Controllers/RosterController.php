@@ -9,6 +9,7 @@ use App\Models\HRM\RosterServiceClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
+use Illuminate\Support\Facades\Crypt;
 
 class RosterController extends Controller
 {
@@ -23,27 +24,147 @@ class RosterController extends Controller
         return view('pages.apps.hr-module.staff-profile.roaster-profile', compact('airports'));
     }
 
-    public function index()
+    // public function index()
+    // {
+    //     $airports = DB::table('airports')->where('handling_airport', 1)->get();
+    //     $airlines = DB::table('airline')->get();
+    //     $draftPublishedAirline = Roster::get();
+    //     // staff roster
+    //     $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+    //     // dd( $rosters);
+    //     $groupedRosters = $rosters->groupBy('employee_id');
+    //     // dd($draftPublishedAirline);
+
+    //     // flight roster
+    //     $groupedFlightRosters = RosterService::with(['roster','service','rosterServiceEmployees'])->get();
+    //     // $groupedFlightRosters = $flightRosters->groupBy('flight_id');
+
+
+    //     return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines','rosters', 'groupedRosters','groupedFlightRosters','draftPublishedAirline'));
+
+
+    // }
+    public function updateStatus(Request $request)
     {
+        // dd($request->input('key'));
+        try {
+            // Decrypt the roster ID
+            $rosterId = decrypt($request->input('key'));
+    
+            // Find the roster and update its status
+            $roster = Roster::findOrFail($rosterId);
+            $roster->status = 1; // Assuming 1 is the 'Published' status
+            $roster->save();
+    
+            return response()->json(['message' => 'The airline has been published successfully.'], 200);
+    
+        } catch (\Exception $e) {
+            // Log error for debugging
+            \Log::error('Error updating status: ' . $e->getMessage());
+    
+            return response()->json(['message' => 'Failed to update status.'], 500);
+        }
+    }
+    
+    public function index(Request $request)
+    {
+        // Check if the encrypted key is present in the request
+        $decryptedId = null;
+        if ($request->has('key')) {
+            try {
+                // Decrypt the key to get the original ID
+                $decryptedId = decrypt($request->query('key'));
+                // Now you can use the decrypted ID, for example:
+                    $selectedRoster = Roster::find($decryptedId);
+                    
+                    $airports = DB::table('airports')->where('handling_airport', 1)->get();
+                    $airlines = DB::table('airline')->get();
+                    $draftPublishedAirline = Roster::get();
+                    // Staff roster
+                    $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+                    $groupedRosters = $rosters->where('roster_id',$decryptedId )->groupBy('employee_id');
+                    // dd($groupedRosters);
+                // Flight roster
+                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+                // Pass all necessary data to the view, including the decrypted ID if available
+                return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
+                    'airports',
+                    'airlines',
+                    'rosters',
+                    'groupedRosters',
+                    'groupedFlightRosters',
+                    'draftPublishedAirline',
+                    'selectedRoster' // This is the roster fetched using the decrypted ID
+                ));
+
+                // If needed, pass the selected roster or other details to the view
+            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+                // Handle the error if the decryption fails
+                abort(404, 'Invalid key.');
+            }
+        }
+        if ($request->has('staff-list')) {
+            try {
+                // dd('sa');
+                // Decrypt the key to get the original ID
+                // $decryptedId = decrypt($request->query('key'));
+                // Now you can use the decrypted ID, for example:
+                    $selectedRoster = Roster::where('status',1)->pluck('id');
+                    // dd($selectedRoster);
+                    $airports = DB::table('airports')->where('handling_airport', 1)->get();
+                    $airlines = DB::table('airline')->get();
+                    $draftPublishedAirline = Roster::get();
+                    // Staff roster
+                    $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+                    // $rosterID = DB::table('roster')->where('status', 1)->pluck('id');
+                            // dd($rosterID);
+                    $groupedRosters = $rosters->whereIn('roster_id',$selectedRoster)->groupBy('employee_id');
+                    // dd($groupedRosters);
+    
+                // Flight roster
+                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+                // Pass all necessary data to the view, including the decrypted ID if available
+                return view('pages.apps.hr-module.staff-roaster.staff-list', compact(
+                    'airports',
+                    'airlines',
+                    'rosters',
+                    'groupedRosters',
+                    'groupedFlightRosters',
+                    'draftPublishedAirline',
+                    'selectedRoster' // This is the roster fetched using the decrypted ID
+                ));
+
+                // If needed, pass the selected roster or other details to the view
+            } catch (\Illuminate\Contracts\Encryption\DecryptException $e) {
+                // Handle the error if the decryption fails
+                abort(404, 'Invalid key.');
+            }
+        }
+        // dd('sa');
+        $selectedRoster = Roster::where('status',1)->pluck('id');
+
+        // Existing code to fetch data
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         $airlines = DB::table('airline')->get();
-
-
-        // staff roster
+        $draftPublishedAirline = Roster::get();
+        // Staff roster
         $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
-        $groupedRosters = $rosters->groupBy('employee_id');
+        // $groupedRosters = $rosters->groupBy('employee_id');
+        // Flight roster
+        $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
-        // flight roster
-        $groupedFlightRosters = RosterService::with(['roster','service','rosterServiceEmployees'])->get();
-        // $groupedFlightRosters = $flightRosters->groupBy('flight_id');
-
-
-        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact('airports', 'airlines','rosters', 'groupedRosters','groupedFlightRosters'));
-
-
+        $groupedRosters = $rosters->whereIn('roster_id',$selectedRoster)->groupBy('employee_id');
+        // Pass all necessary data to the view, including the decrypted ID if available
+        return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
+            'airports',
+            'airlines',
+            'rosters',
+            'groupedRosters',
+            'groupedFlightRosters',
+            'draftPublishedAirline',
+            'selectedRoster' // This is the roster fetched using the decrypted ID
+        ));
     }
-
-
 
     public function generateReport(Request $request)
     {
@@ -92,9 +213,9 @@ class RosterController extends Controller
 
         $employees = User::where('type', 'employee')->get();
         $employeeDetails = \DB::table('hrm_employees')
-                        ->whereIn('user_id', $employees->pluck('id'))
-                        ->get()
-                        ->keyBy('user_id');
+            ->whereIn('user_id', $employees->pluck('id'))
+            ->get()
+            ->keyBy('user_id');
 
         if ($departureCombinedData->isEmpty()) {
             return response()->json(['message' => 'No records found.'], 404);
@@ -102,7 +223,7 @@ class RosterController extends Controller
         // dd($departureCombinedData);
         $airportName = Airport::find($airportId);
         return response()->json([
-            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate','employeeDetails'))->render()
+            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails'))->render()
         ]);
     }
 
@@ -260,7 +381,6 @@ class RosterController extends Controller
             session()->flash('success', 'Roster created successfully.');
 
             return response()->json(['success' => true]);
-
         } catch (\Exception $e) {
             \DB::rollBack();
 
