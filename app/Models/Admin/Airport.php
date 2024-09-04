@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
 use App\Models\Admin\Sla;
 use App\Models\AirportTerminal;
+use App\Models\HRm\Roster;
 class Airport extends Model
 {
     use HasFactory;
@@ -92,6 +93,11 @@ class Airport extends Model
     public function airport()
     {
         return $this->hasMany(Airline::class,'airport_id');
+    }
+
+    public function rosters()
+    {
+        return $this->hasMany(Roster::class, 'airport_id', 'id');
     }
 
 }

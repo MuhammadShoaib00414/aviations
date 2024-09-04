@@ -1,6 +1,6 @@
 <div class="data-table table-responsive  ">
     <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle staffListTable"
-        id="">
+           id="employeeTable">
         {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
         <thead class="text-center">
             <tr>
@@ -222,4 +222,26 @@
             document.getElementById('delete-form-' + formId).submit();
         });
     });
+
+    document.getElementById('search-input').addEventListener('keyup', function () {
+        let input = document.getElementById('search-input').value.toLowerCase();
+        let table = document.getElementById('employeeTable');
+        let rows = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < rows.length; i++) {  // Start at 1 to skip the table header
+            let cells = rows[i].getElementsByTagName('td');
+            let rowContainsSearchTerm = false;
+
+            for (let j = 0; j < cells.length; j++) {
+                let cellText = cells[j].textContent.toLowerCase();
+                if (cellText.indexOf(input) > -1) {
+                    rowContainsSearchTerm = true;
+                    break;
+                }
+            }
+
+            rows[i].style.display = rowContainsSearchTerm ? '' : 'none';
+        }
+    });
+
 </script>

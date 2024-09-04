@@ -36,6 +36,9 @@
     .choices__input:focus {
         border: 0px !important
     }
+    .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+    transform: translateY(0%) scale(0.8) !important;
+}
 </style>
 @php
     // use Illuminate\Support\Facades\DB;
@@ -400,19 +403,19 @@
                             {!! Form::label('contractor', __('Contractor'), ['class' => 'text-dark mt-3']) !!}
                         </div>
                         <div class="d-flex col-6 px-0" style="gap:15px;">
-                            <div class="d-flex">
+                            <div class="d-flex justify-content-center align-items-center">
                                 {!! Form::radio('contractor', '1', $userDetail->contractor == 1, [
                                     'class' => 'h-40px',
                                     'id' => 'contractor_yes',
                                 ]) !!}
-                                {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
                             </div>
-                            <div class="d-flex">
+                            <div class="d-flex justify-content-center align-items-center">
                                 {!! Form::radio('contractor', '0', $userDetail->contractor == 0, [
                                     'class' => 'h-40px',
                                     'id' => 'contractor_no',
                                 ]) !!}
-                                {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
                             </div>
                         </div>
                     </div>
@@ -428,40 +431,40 @@
                                     'class' => 'h-40px',
                                     'id' => 'designated_approver_yes',
                                 ]) !!}
-                                {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
                             </div>
                             <div class="d-flex">
                                 {!! Form::radio('designated_approver', '0', $userDetail->designated_approver == 0, [
                                     'class' => 'h-40px',
                                     'id' => 'designated_approver_no',
                                 ]) !!}
-                                {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-2 fs-5']) !!}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-6 mt-2">
+                <div class="col-md-6">
                     <div class="row w-100">
                         <div class="col-5">
                             {!! Form::label('gender', __('Gender'), ['class' => 'text-dark mt-3']) !!}<span class="text-danger pl-1 "> *</span>
                         </div>
                         <div class="d-flex col-6 px-0" style="gap:15px;">
-                            <div class="d-flex">
+                            <div class="d-flex justify-content-center align-items-center">
                                 <input type="radio" id="g_male" value="Male" name="gender" class="h-40px"
                                     {{ $userDetail->gender == 'Male' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                <label class="form-check-label bg-transparent mt-2 fs-5"
                                     for="g_male">{{ __('Male') }}</label>
                             </div>
-                            <div class="d-flex">
+                            <div class="d-flex justify-content-center align-items-center">
                                 <input type="radio" id="g_female" value="Female" name="gender" class="h-40px"
                                     {{ $userDetail->gender == 'Female' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                <label class="form-check-label bg-transparent mt-2 fs-5"
                                     for="g_female">{{ __('Female') }}</label>
                             </div>
-                            <div class="d-flex">
+                            <div class="d-flex justify-content-center align-items-center">
                                 <input type="radio" id="g_diver" value="Diver" name="gender" class="h-40px"
                                     {{ $userDetail->gender == 'Diver' ? 'checked' : '' }}>
-                                <label class="form-check-label bg-transparent mt-6 fs-5"
+                                <label class="form-check-label bg-transparent mt-2 fs-5"
                                     for="g_diver">{{ __('Diver') }}</label>
                             </div>
 

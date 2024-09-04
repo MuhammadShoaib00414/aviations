@@ -30,18 +30,18 @@
             id="tabDhs">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-                <a href="{{ url('/add-library') }}">
+                <a href="{{ url('/add-library') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                         data-target="#addaircraft">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                         Add Library
                     </button></a>
-                <a href="{{ url('/fold-structure') }}">
+                <a href="{{ url('/fold-structure') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                         data-target="">
                         Folder Structure
                     </button></a>
-                <a href="{{ url('/Read&Sign') }}">
+                <a href="{{ url('/Read&Sign') }}" target="_blank">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                         data-target="">
                         Read & Sign
@@ -54,7 +54,7 @@
                 </button>
             </div>
 
-            <ul class="nav nav-tabs nav-line-tabs border-0 mb-4" role="tablist">
+            <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
                         class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
@@ -66,7 +66,7 @@
                 @foreach($folders as $folder)
                     @if($folder->parent_id === null)
                         <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
                                 role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                                 {{ $folder->name }}
                                 <span class="underline"></span>
@@ -75,102 +75,94 @@
                     @endif
                 @endforeach
             </ul>
-
-
-            <div class="tab-content">
-                <div class="tab-pane fade show active mb-1 tableStandard" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
-                    <div class="row">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+            <div class="tab-content ">
+                <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col ms-0 searchCol">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
+                    </div>
+                </div>
+                <div class="col-sm-5 mt-1 m-t-1">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export Report
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                    clipboard</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                    Excel</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                    CSV</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                    PDF</a>
+                            </div>
+                        </div>
+                        <div id="kt_datatable_export_buttons" class="d-none"></div>
+                        <div data-kt-docs-table-toolbar="base">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search Airline">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Export Report
-                                </button>
-                                <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                            CSV</a>
-                                    </div>
-                                    <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                            PDF</a>
-                                    </div>
+                                Filters
+                            </button>
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                id="kt-toolbar-filter">
+                                <div class="px-7 py-5">
+                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
-                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-filter fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        Filters
-                                    </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                        id="kt-toolbar-filter">
-                                        <div class="px-7 py-5">
-                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                <div class="separator border-gray-200"></div>
+                                <div class="px-7 py-5">
+                                    <section class="mb-10">
+                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                        <div class="d-flex flex-column flex-wrap fw-semibold">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
+                                                <option selected="" value="Y">Online</option>
+                                                <option value="N">Offline</option>&gt;
+                                            </select>
                                         </div>
-                                        <div class="separator border-gray-200"></div>
-                                        <div class="px-7 py-5">
-                                            <section class="mb-10">
-                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-                                                        <option selected="" value="Y">Online</option>
-                                                        <option value="N">Offline</option>&gt;
-                                                    </select>
-                                                </div>
-                                            </section>
+                                    </section>
 
-                                            <div class="d-flex justify-content-end">
-                                                <button
-                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                            </div>
-                                        </div>
+                                    <div class="d-flex justify-content-end">
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="tab-content ">
-                <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                    <ul class="nav nav-tabs nav-line-tabs border-0 mb-4" role="tablist" id="subfoldersTabList">
-                    </ul>
                 </div>
             </div>
 
@@ -181,7 +173,7 @@
                         <thead class="text-center">
                             <tr class="align-middle">
 
-                                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                                <th class="px-5 align-middle text-center w-1" nowrap="nowrap" rowspan="2">No.</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
@@ -223,7 +215,7 @@
             </div>
         </div>
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row mb-4">
+            <div class="row my-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -305,17 +297,17 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive align-middle mt-3">
+            <div class="data-table table-responsive align-middle mt-1">
                 <table class="table align-middle tableStandard" id="kt_table_airline_library">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th rowspan="1">No</th>
-                            <th rowspan="1">Logo</th>
-                            <th rowspan="1">Airline</th>
-                            <th rowspan="1">IATA</th>
-                            <th rowspan="1">ICAO</th>
-                            <th rowspan="1">No of Documents</th>
-                            <th rowspan="1">Last Updated</th>
+                            <th rowspan="1" class="w-1">No</th>
+                            <th rowspan="1" class="px-5">Logo</th>
+                            <th rowspan="1" class="px-5">Airline</th>
+                            <th rowspan="1" class="px-5">IATA</th>
+                            <th rowspan="1" class="px-5">ICAO</th>
+                            <th rowspan="1" class="px-5">No of Documents</th>
+                            <th rowspan="1" class="px-5">Last Updated</th>
                         </tr>
                     </thead>
 
@@ -372,7 +364,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="submitButton" onclick="folder_save()">Add Folder</button>
+                    <button class="submitButton w-100px" onclick="folder_save()">Add Folder</button>
                 </div>
             </div>
         </div>
@@ -447,7 +439,7 @@
                         });
 
                         var link = $('<a>', {
-                            class: 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0',
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
                             role: 'tab',
                             'data-bs-toggle': 'tab',
                             href: '#subfolder-' + subfolder.id,
@@ -551,7 +543,7 @@
                             class: 'text-nowrap',
                             render: function (data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="btn btn-sm btn-outline-primary blueBtn" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                    return '<button class="blueBtn rounded" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                 } else {
                                     var viewUrl = '{{ route("admin.documents.show", ":libraryId") }}';
                                     viewUrl = viewUrl.replace(':libraryId', row.id);
@@ -560,9 +552,9 @@
                                     downloadUrl = downloadUrl.replace(':libraryId', row.id);
 
                                     return '<div class="btn-group" role="group">' +
-                                        '<a href="' + viewUrl + '" target="_blank" class="btn btn-sm btn-outline-primary editBtn">View</a>' +
-                                        '<a href="' + downloadUrl + '" class="btn btn-sm btn-outline-secondary blueBtn">Download</a>' +
-                                        '<button type="button" class="btn btn-sm btn-outline-danger deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
+                                        '<a href="' + viewUrl + '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
+                                        '<a href="' + downloadUrl + '" class=" blueBtn px-2">Download</a>' +
+                                        '<button type="button" class="rounded-end deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
                                         '</div>';
                                 }
                             }

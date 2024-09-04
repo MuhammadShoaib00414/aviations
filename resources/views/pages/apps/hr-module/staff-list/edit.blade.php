@@ -125,14 +125,23 @@
                                 <span class="underline"></span>
                             </a>
                         </li>
+
                         <li class="nav-item-inner ms-2" role="presentation">
-                            <a target="_blank"
-                                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
-                                href="/hr/leave-management-request">
+                            <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                               class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                               href="#employee_leave_request">
                                 {{ __('Employee Leave Request') }}
                                 <span class="underline"></span>
                             </a>
                         </li>
+{{--                        <li class="nav-item-inner ms-2" role="presentation">--}}
+{{--                            <a target="_blank"--}}
+{{--                                class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                                href="/hr/leave-management-request">--}}
+{{--                                {{ __('Employee Leave Request') }}--}}
+{{--                                <span class="underline"></span>--}}
+{{--                            </a>--}}
+{{--                        </li>--}}
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                                 class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
@@ -178,6 +187,10 @@
                         </div>
                         <div class="tab-pane fade" id="leave_entitlement">
                             @include('pages.apps.hr-module.staff-list.profile.leave_entitlement')
+                        </div>
+                        <div class="tab-pane fade" id="employee_leave_request">
+
+                           @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
                         </div>
                         <div class="tab-pane fade" id="attendance">
                             {{-- <div class="card-header">
@@ -272,6 +285,7 @@
 
 </x-default-layout>
 @push('script-page')
+
     <script type="text/javascript">
 
         // function getDesignation(did) {

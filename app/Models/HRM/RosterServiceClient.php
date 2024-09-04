@@ -26,4 +26,34 @@ class RosterServiceClient extends Model
     {
         return $this->belongsTo(Roster::class);
     }
+    public function roster()
+    {
+        return $this->belongsTo(Roster::class);
+    }
+
+    /**
+     * Get the roster service that owns the roster service employee.
+     */
+    public function rosterService()
+    {
+        return $this->belongsTo(RosterService::class, 'roster_service_id', 'id');
+    }
+
+    /**
+     * Get the employee associated with the roster service employee.
+     */
+    public function employee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id', 'user_id');
+    }
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class, 'airport_id', 'id');
+    }
+
+
+    public function service()
+    {
+        return $this->belongsTo(RosterService::class, 'roster_service_id');
+    }
 }

@@ -96,6 +96,9 @@ class Airport extends Model
         return $this->hasMany(FlightSchedule::class, 'departure_airport_id');
     }
 
-
+    public function rosters()
+    {
+        return $this->hasMany(Roster::class, 'airport_id', 'id');
+    }
 
 }

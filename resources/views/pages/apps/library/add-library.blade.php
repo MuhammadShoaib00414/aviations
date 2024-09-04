@@ -1,34 +1,49 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-    Add Library
+        Add Library
     @endsection
+    @push('styles')
+    <style>
+        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+            transform: translateY(0%) scale(0.8);
+        }
+        div.ms-options-wrap {
+            width: 200px!important;
+        }
+    </style>
+    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+    @endpush
+
+    <div class=" d-flex align-items-start mb-3">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                    <li><a href="#" class="w-175px">  Add Library</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-8 d-flex mt-4">
-                <label class="w-175px">Location</label>
-                <div class="dropdown w-100">
-                    <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px" id="location"
-                        data-bs-toggle="dropdown" aria-expanded="false" placeholder="Select Location"
-                        autocomplete="off">
-                    <ul class="dropdown-menu" aria-labelledby="location">
-                        <li>
-                            <input type="checkbox" id="selectAll" class="dropdown-item">
-                            <label for="selectAll">Select All</label>
-                        </li>
-                        @foreach ($locations as $location)
-                            <li>
-                                <input type="checkbox" id="location{{ $location->id }}" class="dropdown-item"
-                                    value="{{ $location->id }}">
-                                <label
-                                    for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
+                <form id="assignForm" class="w-100">
+                        <div class="row">
 
-            </div>
+                        <div class="col-sm-8 d-flex mt-4">
+                            <label class="w-175px">Location</label>
+                            <div class="input-group">
+                                <select name="locations[]" multiple id="locations" class="multiselect w-100">
+                                    @foreach ($locations as $location)
+                                    <option value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
+
+                                    @endforeach
+                                        </select>
+                            </div>
+                        </div>
+
+
+
 
             <div class="col-sm-8 d-flex mt-4" id="nameDiv">
                 <label class="w-175px">Name</label>
@@ -46,8 +61,8 @@
                 </div>
 
             </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-450px">Folder</label>
+            <div class="col-sm-12 d-flex mt-4">
+                <label class=" w-400px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
                         <option value="" selected>Select Folder</option>
@@ -94,7 +109,7 @@
             </div>
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-125px">Read & Sign</label>
-                <div class="input-group ms-6 w-25px">
+                <div class="input-group ms-1 w-25px">
                     <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
                         class="input rounded w-20px h-20px" value="">
                 </div>
@@ -127,45 +142,46 @@
     <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                       Assign Document
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form id="assignForm">
-                        <div class="form-group">
-                            <div class="form-group">
-                                <label for="departmentSelect">Department</label>
-                                <select class="form-control" id="departmentSelect">
+
+
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="departmentSelect">Department</label>
+                                <select class="input rounded" id="departmentSelect">
                                     <option value="">Select Department</option>
                                 </select>
                             </div>
 
-                            <div class="form-group">
-                                <label for="positionSelect">Position</label>
-                                <select class="form-control" id="positionSelect" multiple="multiple">
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="positionSelect">Position</label>
+                                <select class="input rounded" id="positionSelect" multiple="multiple">
                                     <option value="">Select Position</option>
                                 </select>
                             </div>
-                            <div class="form-group">
-                                <label for="employeeSelect">Employee</label>
-                                <select class="form-control" id="employeeSelect" multiple="multiple">
+                            <div class="col-12 d-flex mt-3">
+                                <label class="w-150px" for="employeeSelect">Employee</label>
+                                <select class="input rounded" id="employeeSelect" multiple="multiple">
                                     <option value="">Select Employee</option>
                                     <!-- Employees will be dynamically populated -->
                                 </select>
                             </div>
-
-
+                            <div class="col-12 d-flex mt-3">
+                                <label for="timeLimit"class="w-150px">Time Limit:</label>
+                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
+                            </div>
                         </div>
-                        <div class="form-group">
-                            <label for="timeLimit">Time Limit:</label>
-                            <input type="datetime-local" class="form-control target-time-limit" id="timeLimit">
+                        <div class="modal-footer pt-0">
+                            <button type="submit" class="submitButton">Assign</button>
                         </div>
-
-                        <button type="submit" class="btn btn-primary">Assign</button>
                     </form>
                 </div>
             </div>
@@ -173,61 +189,13 @@
     </div>
 
     @push('scripts')
-        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+        {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
 
-        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
 
         <script>
-            $(document).ready(function () {
-                $('#userSelect').select2({
-                    dropdownParent: $('#readAndsignModal'),
-                    width: '100%'
-                });
-                var selectAllCheckbox = document.getElementById('selectAll');
-                var locationCheckboxes = document.querySelectorAll('.dropdown-menu input[type=checkbox]:not(#selectAll)');
 
-
-                selectAllCheckbox.addEventListener('change', function () {
-                    locationCheckboxes.forEach(function (checkbox) {
-                        checkbox.checked = selectAllCheckbox.checked;
-                    });
-                    updateLocationInput();
-                });
-
-
-                locationCheckboxes.forEach(function (checkbox) {
-                    checkbox.addEventListener('change', function () {
-                        if (!this.checked) {
-                            selectAllCheckbox.checked = false;
-                        } else {
-                            var allChecked = true;
-                            locationCheckboxes.forEach(function (locationCheckbox) {
-                                if (!locationCheckbox.checked) {
-                                    allChecked = false;
-                                }
-                            });
-                            selectAllCheckbox.checked = allChecked;
-                        }
-                        updateLocationInput();
-                    });
-                });
-
-
-                function updateLocationInput() {
-                    var selectedLocations = [];
-                    locationCheckboxes.forEach(function (checkbox) {
-                        if (checkbox.checked) {
-                            selectedLocations.push($(checkbox).next('label').text().trim());
-                        }
-                    });
-
-                    if (selectAllCheckbox.checked) {
-                        $('#location').val('All Locations');
-                    } else {
-                        $('#location').val(selectedLocations.join(', '));
-                    }
-                }
-            });
             $('#toggleInputButton').change(function () {
                 if ($(this).is(":checked")) {
                     $('#readAndsignModal').modal('show');
@@ -247,13 +215,13 @@
                 const timeLimit = $('#timeLimit').val();
                 const assignedBy = $('#assigned_by').val();
 
-                var selectedLocations = [];
-                $('input[type=checkbox].dropdown-item:checked').each(function () {
-                    var value = $(this).val();
-                    if (value !== 'on') {
-                        selectedLocations.push(value);
-                    }
-                });
+                var selectedLocations = $("#locations").val();
+                // $('input[type=checkbox].dropdown-item:checked').each(function () {
+                //     var value = $(this).val();
+                //     if (value !== 'on') {
+                //         selectedLocations.push(value);
+                //     }
+                // });
 
                 var id = $('#library_id').val();
                 var name = $('#name').val();
@@ -347,9 +315,27 @@
 
         <script>
             $(document).ready(function () {
+                $(document).on('change','#folder_id',function(){
+                    var val = $(this).val();
+                    if(val !=""){
+                        $('#new_folder').removeAttr('required');
+                    } else {
+                        $('#new_folder').addAttr('required');
+                    }
+                });
+
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search     : 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
                 // Fetch all departments on modal load
                 $.ajax({
-                    url: '/departments',
+                    url: "{{url('/library-departments')}}",
                     method: 'GET',
                     success: function (departments) {
                         let departmentDropdown = $('#departmentSelect');

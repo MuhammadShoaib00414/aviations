@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\HRM;
 
+use App\Models\LeaveApproval;
 use File;
 use App\Models\NOC;
 use App\Models\User;
@@ -316,7 +317,10 @@ class StaffController extends Controller
 
     public function edit($id)
     {
+
+
         $id = Crypt::decrypt($id);
+
 
         if (\Auth::user()->can('Edit Employee')) {
             $documents    = Document::where('created_by', \Auth::user()->id)->get();
@@ -328,6 +332,100 @@ class StaffController extends Controller
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
             $assets =    Asset::where('employee_id', '=', $id)->get();
             $userDetail =  Employee::with('user', 'airports')->find($id);
+
+
+            // Employee Leave Request
+            $user = \Auth::user();
+
+            $pendingLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Pending')
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $pendingApprovalDeclineLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where(function ($query) {
+                    $query->where('status', 'Approved')
+                        ->orWhere('status', 'Declined');
+                })
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $reviewOverridenLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('level', 3)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $inlineLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Pending')
+                ->where('level', 1)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $approvedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Approved')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $finalApprovalApprovedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Approved')
+                ->where('level', 2)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $declinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $finalApprovalDeclinedLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('final_approver', $user->id);
+            })
+                ->where('status', 'Declined')
+                ->where('level', 2)
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            $voidLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->where('status', 'Cancelled')
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+            $allLeaves = LeaveApproval::where(function ($query) use ($user) {
+                $query->where('leave_approved_by', $user->id)
+                    ->orWhere('final_approver', $user->id)
+                    ->orWhere('leave_override', $user->id);
+            })
+                ->with('leave', 'leave.employee', 'leave.leaveType')
+                ->get();
+
+            // End Employee Leave Request
+
 
 
             $designations     = Position::get()->pluck('name', 'id');
@@ -369,7 +467,13 @@ class StaffController extends Controller
             // dd($employeesReportingTo);
 
             $leavetypes = LeaveType::get();
-            return view('pages.apps.hr-module.staff-list.edit', compact('positionName','allLeave', 'employeesReportingTo', 'employeeassets', 'users', 'allAirports', 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents', 'leavetypes'));
+            return view('pages.apps.hr-module.staff-list.edit', compact('positionName',
+                'allLeave', 'employeesReportingTo', 'employeeassets', 'users', 'allAirports',
+                'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability',
+                'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations',
+                'documents', 'leavetypes','pendingLeaves','pendingApprovalDeclineLeaves',
+                'reviewOverridenLeaves','inlineLeaves','approvedLeaves','declinedLeaves','voidLeaves',
+                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

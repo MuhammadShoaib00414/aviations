@@ -1335,7 +1335,7 @@
         let tab = getQueryParam('tab');
         if(tab != null){
             $('a[role="tab"].active').removeClass('active');
-            $('.card-body .tab-pane.active').removeClass('active');
+            $('.tab-pane.active').removeClass('active');
             $('a#'+tab+"_flights").addClass('active');
             $('.tab-pane.'+tab+"FlightTab").addClass('active');
             // url.searchParams.set('tab', tab);

@@ -4,7 +4,7 @@ namespace App\Models\HRM;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\Admin\Flight;
 class RosterService extends Model
 {
     use HasFactory;
@@ -23,6 +23,39 @@ class RosterService extends Model
     }
 
     public function clients()
+    {
+        return $this->hasMany(RosterServiceClient::class);
+    }
+
+    public function roster()
+    {
+        return $this->belongsTo(Roster::class, 'roster_id', 'id');
+    }
+
+    /**
+     * Get the flight associated with the roster service.
+     */
+    public function flight()
+    {
+        return $this->belongsTo(Flight::class);
+    }
+
+    /**
+     * Get the service associated with the roster service.
+     */
+    public function service()
+    {
+        return $this->belongsTo(Service::class, 'service_id', 'id');
+    }
+
+    /**
+     * Get the roster service employees associated with the roster service.
+     */
+    public function rosterServiceEmployees()
+    {
+        return $this->hasMany(RosterServiceClient::class, 'roster_service_id', 'id');
+    }
+    public function rosterServiceClients()
     {
         return $this->hasMany(RosterServiceClient::class);
     }

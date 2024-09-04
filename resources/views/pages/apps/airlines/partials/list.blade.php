@@ -4,9 +4,10 @@
     @endsection
 
     @push('styles')
+        <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-
+        <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -490,10 +491,12 @@
     </div>
 
     @push('scripts')
+    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-
+    <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script>
+    
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
             function activateTabBasedOnURL() {
@@ -504,7 +507,16 @@
 
             // Call the function on page load
             $(document).ready(function() {
-
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search     : 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+                
                 activateTabBasedOnURL();
             });
         </script>

@@ -66,6 +66,15 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
+   $command = 'composer update';
+        $output = shell_exec($command);
+
+        if ($output === null) {
+            return "Error: Could not execute the command.";
+        }
+
+        return "<pre>$output</pre>";
+
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
@@ -127,9 +136,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/user-management/permissions', PermissionManagementController::class);
     });
 
-    // Flight-Number
-    Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
-    Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
+    
     Route::name('hr.')->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -278,6 +285,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('FHR','pages.apps.emailNotification.fhr');
 
         //FlightNumber-Crud Operation
+        // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
+        Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
+        // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
+        
         Route::resource('/admin/flight-number', FlightNumberController::class);
         Route::post('admin/airline/flight-type/add', [FlightNumberController::class, 'add_flight_type'])->name('airline.flighttype-add');
         Route::post('admin/airline/flight-number/add', [FlightNumberController::class, 'add'])->name('airline.flightnum-add');
@@ -308,6 +319,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::match(['get', 'post'], '/admin/airline/edit-sla/{id}', [SlaController::class, 'editSla'])->name('airline.edit-sla');
         Route::get('/admin/airline/sla-service/edit-config', [SlaController::class, 'editConfig'])->name('airline.sla-service.editConfig');
         Route::post('/admin/airline/sla-service/configSubmit', [SlaController::class, 'configSubmit'])->name('airline.sla-service.configSubmit');
+        Route::post('/admin/airline/sla-service/configUpdate', [SlaController::class, 'configUpdate'])->name('airline.sla-service.configUpdate');
 
         Route::resource('/admin/aircraft', AircraftController::class);
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
@@ -330,7 +342,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/documents/{libraryId}', [LibraryController::class, 'download_document'])->name('documents.download');
         Route::delete('/documents/{libraryId}', [LibraryController::class, 'destroy_document'])->name('documents.destroy');
         Route::view('/Read&SignInner', 'pages.apps.library.innerScreen');
-
+        Route::get('/library-departments', [LibraryController::class, 'getDepartments'])->name('library.departments');
         // Route::get('/departments', [LibraryController::class, 'getDepartments'])->name('departments');
         Route::get('/positions-by-department', [LibraryController::class, 'getPositionsByDepartment']);
         Route::get('/employees-by-positions', [LibraryController::class, 'getEmployeesByPositions']);
@@ -429,11 +441,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('staff-roster', RosterController::class);
 
+        Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
+
+
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
+
+
+        Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
 
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
@@ -461,11 +479,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
 
 
-
-
-
-
-
         // Licence-Approval
 
         Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index');
@@ -488,6 +501,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/fetch-license/{id}', [LicenseApprovalController::class, 'fetchLicense'])->name('fetch.license');
         Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
+
+        
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');

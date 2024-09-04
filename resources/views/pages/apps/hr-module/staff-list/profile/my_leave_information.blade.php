@@ -16,64 +16,33 @@
                         <th class="px-4 py-1 text-nowrap">{{ __('End Date') }}</th>
                         <th class="px-4 py-1 text-nowrap">{{ __('Document') }}</th>
                         <th class="px-4 py-1 text-nowrap">{{ __('Leave Reason') }}</th>
-                        {{-- <th class="px-4 py-1 text-nowrap">{{ __('Notes') }}</th> --}}
-                        {{-- <th class="px-4 py-1 text-nowrap">{{ __('Remarks') }}</th> --}}
                         <th class="px-4 py-1 text-nowrap">{{ __('Last Update') }}</th>
                         <th class="px-4 py-1 text-nowrap" width="200px">{{ __('Action') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($allLeave as $leave)
+
                         <tr>
                             @if (\Auth::user()->type != 'employee')
                                 <td>{{ !empty($leave->employee_id) ? $leave->employees->name : '' }}
                                 </td>
                             @endif
-                            {{-- <td>
 
-                                    </td> --}}
 
                             <td class="">
-                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8" data-bs-toggle="modal"
+                                <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8" data-bs-toggle="modal"
                                     data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
                                     See Approval
                                 </div>
-                                {{-- @if ($leave->status == 'Pending')
-                                                <div class="label-warning-ActStaff text-light rounded w-75px" data-bs-toggle="modal"
-                                                    data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
-                                                    {{ $leave->status }}
-                                                </div>
-                                            @elseif($leave->status == 'Approved')
-                                                <div class="greenBtn text-light text-center rounded w-75px"  data-bs-toggle="modal"
-                                                data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
-                                                    {{ $leave->status }}
-                                                </div>
-                                            @elseif($leave->status == 'Cancelled')
-                                                <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"  data-bs-toggle="modal"
-                                                data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
-                                                    cancel
-                                                </div>
-                                            @elseif($leave->status == 'Reject')
-                                                <div class="action-btn bg-danger text-light rounded w-75px fs-8" data-bs-toggle="modal"
-                                                data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}">
-                                                    Declined
-                                                </div>
-                                            @elseif($leave->status == 'review-required')
-                                                <!-- The "Review Required" link -->
-                                                <a  data-bs-toggle="modal"
-                                                    data-bs-target="#userApprovalDetails" data-leave-id="{{ $leave->id }}"
-                                                    class="bg-info text-light px-2 rounded text-nowrap"
-                                                    style="padding-top: 0.05rem; padding-bottom:0.05rem">
-                                                    Review Required
-                                                </a>
-                                            @endif --}}
+
                             </td>
 
 
                             <td class="d-flex justify-content-center">
 
                                 @if ($leave->status == 'Pending')
-                                    <div class="label-warning-ActStaff text-light rounded w-75px" data-bs-toggle="modal"
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px" data-bs-toggle="modal"
                                         data-bs-target="#pendingLeavesDetails" data-leave-id="{{ $leave->id }}">
                                         {{ $leave->status }}
                                     </div>
@@ -83,23 +52,23 @@
                                         {{ $leave->status }}
                                     </div>
                                 @elseif($leave->status == 'Cancelled')
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
+                                    <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                         data-leave-id="{{ $leave->id }}">
-                                        cancel
+                                        Cancel
                                     </div>
-                                @elseif($leave->status == 'Rejected')
-                                    <div class="action-btn bg-danger text-light rounded w-75px fs-8"
+                                @elseif($leave->status == 'Declined')
+                                    <div class="action-btn bg-danger text-center text-light rounded w-75px fs-8"
                                         data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                         data-leave-id="{{ $leave->id }}">
-                                        Declined
+                                        {{ $leave->status }}
                                     </div>
 
                                 @elseif($leave->status == 'review-required')
                                     <!-- The "Review Required" link -->
                                     <a data-bs-toggle="modal" data-bs-target="#pendingLeavesDetails"
                                         data-leave-id="{{ $leave->id }}"
-                                        class="bg-info text-light px-2 rounded text-nowrap"
+                                        class="bg-info text-light text-center px-2 rounded text-nowrap"
                                         style="padding-top: 0.05rem; padding-bottom:0.05rem">
                                         Review Required
                                     </a>
@@ -131,29 +100,23 @@
                             <td>{{ \Auth::user()->dateFormat($leave->updated_at) }}</td>
 
                             <td class="Action">
-                                @php
-                                // Fetch the review record based on leave ID
-                                $review = App\Models\ReviewRequired::where('leave_id', $leave->id)->exists();
-                            @endphp
-
-                            @if (($review == 0 && $leave->status == 'Pending') || ($review  > 0  && $leave->status == 'review-required'))
-                                <span class="d-flex px-4">
-                                    @if ($leave->status != 'Approved')
-                                        @can('Edit Leave')
-                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editPositionModal" data-id="{{ $leave->id }}">Edit</button>
-                                            </div>
-                                        @endcan
-                                    @endif
-
-                                    @can('Delete Leave')
+                                @if($leave->status == 'Pending' || $leave->status =='review-required')
+                                    <span class="d-flex px-4">
                                         @if ($leave->status != 'Approved')
-                                            <button type="button" class="action-btn bg-danger align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $leave->id }}" data-bs-original-title="Delete" aria-label="Delete">Cancel</button>
+                                            @can('Edit Leave')
+                                                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editPositionModal" data-id="{{ $leave->id }}">Edit</button>
+                                                </div>
+                                            @endcan
                                         @endif
-                                    @endcan
-                                </span>
-                            @endif
 
+                                        @can('Delete Leave')
+                                            @if ($leave->status != 'Approved')
+                                                <button type="button" class="action-btn bg-danger align-items-center bs-pass-para deleteBtn leaveDelBtn text-white rounded-end ps-1 pe-2" data-bs-toggle="modal" data-bs-target="#confirmDeleteModal" data-form-id="{{ $leave->id }}" data-bs-original-title="Delete" aria-label="Delete">Cancel</button>
+                                            @endif
+                                        @endcan
+                                    </span>
+                                @endif
 
                             </td>
 
@@ -170,7 +133,7 @@
                                                     height="35px">
                                                 Apply for Leave
                                             </h5>
-                                            <button type="button" class=" w-30px rounded-circle  mt-1"
+                                            <button type="button" class=" w-30px rounded-circle  mt-1 deleteBtn"
                                                 data-bs-dismiss="modal" aria-label="Close">
                                                 <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                             </button>
@@ -251,33 +214,35 @@
                         </div>
                     @endforeach
                     <!-- Delete Confirmation Modal -->
-                    <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog"
-                        aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
+                     <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel" aria-hidden="true">
                         <div class="modal-dialog" role="document">
                             <div class="modal-content bg-light">
+
                                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                                    <h5 class="modal-title fs-6 text-white fw-ligh" id="confirmDeleteModalLabel">
-                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                            height="35px"> Confirm Deletion
+                                    <h5 class="modal-title fs-6 text-white fw-light" id="confirmDeleteModalLabel">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px"> Confirm Deletion
                                     </h5>
-                                    <button type="button" class="w-30px rounded-circle  mt-1"
-                                        data-bs-dismiss="modal" aria-label="Close">
+                                    <button type="button" class="w-30px rounded-circle mt-1 deleteBtn" data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
                                 </div>
                                 <div class="modal-body">
-                                    Are you sure you want to delete this leave request?
+                                    <p>Are you sure you want to delete this leave request?</p>
+                                    <!-- Remark field -->
+                                    <div class="form-group">
+                                        <label for="deleteRemark">Enter Remark</label>
+                                        <textarea class="form-control" id="deleteRemark" name="remark" placeholder="Enter a reason for cancellation"></textarea>
+                                    </div>
+                                    <!-- Error message placeholder -->
+                                    <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
                                 </div>
                                 <div class="modal-footer">
-                                    <button type="button" class="submitButton submitButton-red"
-                                        data-bs-dismiss="modal">cancel </button>
-                                    <button type="button" class="submitButton submitButton-green"
-                                        id="confirmDeleteBtn">confirm </button>
+                                    <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="submitButton submitButton-green" id="confirmDeleteBtn">Confirm</button>
                                 </div>
                             </div>
                         </div>
                     </div>
-
 
                 </tbody>
             </table>
@@ -292,26 +257,25 @@
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-1 px-2">
                 <h5 class="modal-title fs-6 text-white" id="toddlersLabel"></h5>
-                <button type="button" class="close w-30px rounded-circle " data-bs-dismiss="modal"
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
             <div class="modal-body">
                 <div class="data-table table-responsive">
-                    <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                    <table class="table table-bordered table-hover border-dark mt-0 align-middle tableStandard">
                         <thead class="text-center">
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Reason</th>
-                                <th class="align-middle px-5">Leave Type</th>
-
-                                <th class="align-middle px-5">Notes</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Reason</th>
+                                <th class="align-middle px-5 text-nowrap">Leave Type</th>
+                                <th class="align-middle px-5 text-nowrap">Notes</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody id="leaveDetailsTableBodyShow"></tbody>
@@ -331,7 +295,7 @@
                 <h5 class="modal-title fs-6 text-white" id="toddlersLabel">
                     <!-- Modal title will be set dynamically -->
                 </h5>
-                <button type="button" class="w-30px rounded-circle " data-bs-dismiss="modal"
+                <button type="button" class="w-30px rounded-circle deleteBtn " data-bs-dismiss="modal"
                     aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
@@ -342,16 +306,16 @@
                         <thead class="text-center">
                             <tr>
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Reason</th>
-                                <th class="align-middle px-5">Leave Type</th>
-                                {{-- <th class="align-middle px-5">Remark</th> --}}
-                                <th class="align-middle px-5">Notes</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Reason</th>
+                                <th class="align-middle px-5 text-nowrap">Leave Type</th>
+                                <th class="align-middle px-5 text-nowrap">Notes</th>
+                                <th class="align-middle px-5 text-nowrap">Remarks</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                             </tr>
                         </thead>
@@ -383,13 +347,13 @@
                     <table class="table table-bordered table-hover border-dark mt-0 align-middle">
                         <thead class="text-center">
                             <tr>
-                                <th class="align-middle px-5">No</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Pending With</th>
-                                <th class="align-middle px-5">Station</th>
-                                <th class="align-middle px-5">Position</th>
-                                <th class="align-middle px-5">Message</th>
-                                <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
-                                <th class="align-middle px-5">Status</th>
+                                <th class="align-middle px-5 text-nowrap">No</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Pending With</th>
+                                <th class="align-middle px-5 text-nowrap">Station</th>
+                                <th class="align-middle px-5 text-nowrap">Position</th>
+                                <th class="align-middle px-5 text-nowrap">Message</th>
+                                <th class="align-middle px-5 text-nowrap" nowrap="nowrap">Reviewed at</th>
+                                <th class="align-middle px-5 text-nowrap">Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -477,38 +441,52 @@
         });
 
 
-        var leaveIdToDelete;
-
         // Delete button click event
-        $('.deleteBtn').on('click', function() {
+        let leaveIdToDelete;
+        $('.leaveDelBtn').on('click', function() {
             leaveIdToDelete = $(this).data('form-id');
             $('#confirmDeleteModal').modal('show');
         });
 
         // Confirm delete button click event
         $('#confirmDeleteBtn').on('click', function() {
+            const remark = $('#deleteRemark').val();
+            const remarkError = $('#remarkError');
+
+            remarkError.text('').hide();
+
+            if (!remark.trim()) {
+                remarkError.text('Please enter a reason for cancelling the leave.').show();
+                return;
+            }
+
             $.ajax({
                 url: '/hr/leave-management/destroy/' + leaveIdToDelete,
                 method: 'DELETE',
                 data: {
-                    _token: $('meta[name="csrf-token"]').attr('content')
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    remark: remark
                 },
                 success: function(response) {
                     $('#confirmDeleteModal').modal('hide');
-                    if (response.success) {
-                        alert(response.success);
-                        location.reload();
-                    } else if (response.error) {
-                        alert(response.error);
-                    }
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Success',
+                        text: 'Leave deleted successfully.',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    location.reload();
                 },
                 error: function(xhr, status, error) {
                     $('#confirmDeleteModal').modal('hide');
-                    if (xhr.responseJSON && xhr.responseJSON.error) {
-                        alert(xhr.responseJSON.error);
-                    } else {
-                        alert('Failed to delete leave request');
-                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Failed to delete leave request.',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
                 }
             });
         });
@@ -599,39 +577,7 @@
             calculateTotalDays();
         });
     });
-    // $(document).ready(function() {
-    //     function calculateTotalDays() {
-    //         var startDate = $('#start_date').val();
-    //         var endDate = $('#end_date').val();
 
-    //         if (startDate && endDate) {
-    //             var start = new Date(startDate);
-    //             var end = new Date(endDate);
-    //             if (startDate > endDate) {
-    //                 alert(
-    //                     "The start date cannot be later than the end date. Please choose a valid date range."
-    //                 );
-    //                 $('.total_days').val('');
-    //                 return; // Exit the function if the date range is invalid
-    //             }
-
-    //             if (!isNaN(start) && !isNaN(end)) {
-    //                 var timeDiff = end - start;
-    //                 var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) +
-    //                     1; // Add 1 to include the end date in the count
-    //                 $('.total_days').val(daysDiff);
-    //             } else {
-    //                 $('.total_days').val('');
-    //             }
-    //         } else {
-    //             $('.total_days').val('');
-    //         }
-    //     }
-
-    //     $('#start_date, #end_date').on('change', function() {
-    //         calculateTotalDays();
-    //     });
-    // });
     $(document).ready(function() {
         $('#pendingLeavesDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
@@ -648,22 +594,23 @@
                 success: function(response) {
                     tbody.empty(); // Clear loading indicator
 
+                    console.log(response.leaveDetails);
                     if (response.leaveDetails.length > 0) {
                         response.leaveDetails.forEach(function(detail, index) {
                             var statusClass =
                                 'greenBtn text-light text-center rounded w-75px';
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-light rounded w-75px';
+                                    'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'action-btn bg-danger text-light rounded w-75px fs-8';
+                                    'action-btn bg-info text-center text-light rounded w-95px fs-8';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
-                                    'action-btn bg-danger text-light rounded w-75px fs-8';
+                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
                             } else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-light rounded w-75px fs-8';
+                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
                                 statusText =
                                 'Cancelled'; // Show "Declined" instead of "Reject"
                             }
@@ -676,6 +623,7 @@
                                 '<td>' + detail.message + '</td>' +
                                 '<td>' + detail.leaveType + '</td>' +
                                 '<td>' + detail.notes + '</td>' +
+                                '<td>'+ detail.remark +'</td>' +
                                 '<td>' + detail.reviewed_at + '</td>' +
                                 '<td><div class="' + statusClass + '">' + detail
                                 .status + '</div></td>' +
@@ -701,8 +649,6 @@
         });
     });
 
-
-
     $(document).ready(function() {
         $('#userApprovalDetails').on('show.bs.modal', function(event) {
             var button = $(event.relatedTarget); // Button that triggered the modal
@@ -725,21 +671,21 @@
 
                             if (detail.status === 'Pending') {
                                 statusClass =
-                                    'label-warning-ActStaff text-light rounded w-75px';
+                                    'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'review-required') {
                                 statusClass =
-                                    'bg-info text-light px-2 rounded text-nowrap';
+                                    'bg-info text-light px-2 text-center rounded text-nowrap';
                                 statusText =
                                 'Review Required'; // Show "Review Required" instead of "review-required"
                             } else if (detail.status === 'Rejected') {
                                 statusClass =
-                                    'action-btn bg-danger text-light rounded w-75px fs-8';
+                                    'action-btn bg-danger text-center text-light rounded w-75px fs-8';
                                 statusText =
                                 'Declined'; // Show "Declined" instead of "Reject"
                             }
                             else if (detail.status === 'Cancelled') {
                                 statusClass =
-                                    'bg-dark bg-opacity-50 text-light rounded w-75px fs-8';
+                                    'bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8';
                                 statusText =
                                 'Cancelled'; // Show "Declined" instead of "Reject"
                             }

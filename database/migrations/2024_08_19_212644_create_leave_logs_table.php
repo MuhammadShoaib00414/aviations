@@ -17,7 +17,8 @@ return new class extends Migration
             $table->unsignedBigInteger('leave_id');
             $table->string('status');
             $table->text('status_notes')->nullable();
-            $table->integer('level');
+            $table->integer('level')->default(0);
+            $table->text('remark')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

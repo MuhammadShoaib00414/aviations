@@ -135,7 +135,7 @@ class LibraryController extends Controller
     public function editLibrary($id)
     {
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
-
+        // dd($library);
         $folders = LibraryClosure::whereNull('airline_id')
             ->whereDoesntHave('parent.airline')
             ->get();
@@ -606,7 +606,8 @@ class LibraryController extends Controller
                 ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
                 ->select(
                     'read_and_sign.*',
-                    'airports.name as station', // Use the name column from airports table
+                    // 'airports.name as station', // Use the name column from airports table
+                    DB::raw("CONCAT(airports.icao_code, ' | ', airports.iata_code) as station"), // Concatenate icao_code and iata_code
                     'departments.name as department',
                     'positions.name as position',
                     'hrm_employees.name as staff',  // Assigned employee's name

@@ -145,8 +145,8 @@
     <div class="card-body pt-2">
         <div class="row">
             <div class="col">
-                <div>
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                <div class="h-100">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium  mt-4" data-bs-toggle="modal"
                         data-bs-target="#exampleModal">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span> Add Asset
                     </button>
@@ -155,7 +155,7 @@
             </div>
             <div class="col-sm-5 mt-1 ">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm mb-0  me-3" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                         <i class="ki-duotone ki-exit-down fs-2">
                             <span class="path1"></span>
@@ -181,7 +181,7 @@
                     </div>
                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                     <div data-kt-docs-table-toolbar="base">
-                        <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm mb-0" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
                             <i class="ki-duotone ki-filter fs-2">
                                 <span class="path1"></span>
