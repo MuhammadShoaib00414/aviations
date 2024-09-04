@@ -504,6 +504,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
+        Route::view('/License-History','pages.apps.hr-module.staff-list.license-history');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station','pages.apps.occ.punctuality.by-station');

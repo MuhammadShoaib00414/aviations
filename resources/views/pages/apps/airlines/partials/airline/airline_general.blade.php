@@ -48,7 +48,7 @@
                 </div>
             </div>
             <div class="col-lg-5 col-sm-6">
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
                         class="input rounded">
