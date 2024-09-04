@@ -207,6 +207,10 @@
         min-width: 100px;
         margin: 5px;
     }
+    .symbol > img {
+    width: 120px !important;
+    height: 120px !important;
+}
 </style>
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
 <link rel="stylesheet" href="./style.css">
@@ -217,10 +221,10 @@
         @csrf
         {{-- <h5 class="mb-0">{{ __('General Information') }}</h5> --}}
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
-        <div class="row">
+        <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3">
-                    <div class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
+                    <div class="symbol symbol-120px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
                         <img id="blah" width="100"
                              src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'avatar.png' }}" />
                         <input type="file" name="profile" id="fileInput" style="display: none;" />
