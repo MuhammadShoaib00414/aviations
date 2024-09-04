@@ -7550,6 +7550,7 @@
     </div>
     @push('scripts')
         <script>
+            var $ = jQuery;
             $(document).ready(function() {
                 $(".toggleTable").hide();
                 $(".toggleRow").click(function() {

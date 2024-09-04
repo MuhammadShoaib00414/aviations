@@ -711,7 +711,7 @@ function updateFlightTracker(data){
     //     airlinesSelector = $("#airline_id");
 
     var flightTables = data.flightTables;
-
+    
     var table_1 = $('#departure_all').DataTable();
     table_1.destroy();
     var table_1 = $('#departure_all').DataTable({
@@ -724,15 +724,15 @@ function updateFlightTracker(data){
             'copy', 'csv', 'excel', 'pdf', 'print'
         ],
         columns: [{
-            "data": null,
-            "title": "Airline",
-            className: "p-2 text-center",
-            "render": function(data) {
-                var url = "/storage/airline_img/" + data.logo;
-                return "<img class='w-65px mh-21px' src='" +
-                    url + "' alt='Airline Logo'/>";
-            }
-        },
+                "data": null,
+                "title": "Airline",
+                className: "p-2 text-center",
+                "render": function(data) {
+                    var url = "/storage/airline_img/" + data.logo;
+                    return "<img class='w-65px mh-21px' src='" +
+                        url + "' alt='Airline Logo'/>";
+                }
+            },
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
@@ -840,7 +840,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-
+            
             {
                 "data": "ades",
                 "title": "ADES",
@@ -896,15 +896,15 @@ function updateFlightTracker(data){
             'copy', 'csv', 'excel', 'pdf', 'print'
         ],
         columns: [{
-            "data": null,
-            "title": "Airline",
-            className: "p-2 text-center",
-            "render": function(data) {
-                var url = "/storage/airline_img/" + data.logo;
-                return "<img class='w-65px mh-21px' src='" +
-                    url + "' alt='Airline Logo'/>";
-            }
-        },
+                "data": null,
+                "title": "Airline",
+                className: "p-2 text-center",
+                "render": function(data) {
+                    var url = "/storage/airline_img/" + data.logo;
+                    return "<img class='w-65px mh-21px' src='" +
+                        url + "' alt='Airline Logo'/>";
+                }
+            },
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
@@ -1012,7 +1012,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-
+            
             {
                 "data": "ades",
                 "title": "ADES",
@@ -1068,15 +1068,15 @@ function updateFlightTracker(data){
             'copy', 'csv', 'excel', 'pdf', 'print'
         ],
         columns: [{
-            "data": null,
-            "title": "Airline",
-            className: "p-2 text-center",
-            "render": function(data) {
-                var url = "/storage/airline_img/" + data.logo;
-                return "<img class='w-65px mh-21px' src='" +
-                    url + "' alt='Airline Logo'/>";
-            }
-        },
+                "data": null,
+                "title": "Airline",
+                className: "p-2 text-center",
+                "render": function(data) {
+                    var url = "/storage/airline_img/" + data.logo;
+                    return "<img class='w-65px mh-21px' src='" +
+                        url + "' alt='Airline Logo'/>";
+                }
+            },
             {
                 "data": "fltflt_no",
                 "title": "Flt No",
@@ -1184,7 +1184,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-
+            
             {
                 "data": "ades",
                 "title": "ADES",
