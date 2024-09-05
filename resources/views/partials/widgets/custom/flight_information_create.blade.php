@@ -34,7 +34,7 @@
                     <div class="d-flex">
                         <div class="input-group">
                             <select class="form-select input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                            data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
+                            data-placeholder="" data-allow-clear="true" id="airline_id" name="airline_id">
                                 <option value=""></option>
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}">
@@ -66,8 +66,7 @@
                     <div class="d-flex">
                         <div class="input-group">
                             <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                                data-placeholder="Select Flight No" data-allow-clear="true" id="flight_number" name="flight_number">
-                                <option selected disabled>Select Flight No</option>
+                                data-placeholder="" data-allow-clear="true" id="flight_number" name="flight_number">
                             </select>
                         </div>
                         <div class="d-flex align-items-center">
@@ -111,11 +110,10 @@
                             <select class="input rounded h-25px fs-8"
                                     data-control="select2"
                                     data-close-on-select="false"
-                                    data-placeholder="Select A/C Type"
+                                    data-placeholder=""
                                     data-allow-clear="true"
                                     id="aircraft_type_id"
                                     name="aircraft_type_id">
-                                <option selected disabled>Select A/C Type</option>
                                 {{--
                                 @foreach ($aircraftTypes as $aircraftType)
                                 <option value="{{ $aircraftType->id }}">
@@ -146,8 +144,7 @@
                     <div class="d-flex">
                         <div class="input-group">
                             <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                                data-placeholder="Select A/C REGN" data-allow-clear="true" id="aircraft_regn_id" name="aircraft_regn_id">
-                                <option selected disabled>Select A/C Regn</option>
+                                data-placeholder="" data-allow-clear="true" id="aircraft_regn_id" name="aircraft_regn_id">
                                 {{--
                                 @foreach ($aircrafts as $aircraft)
                                     <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
@@ -209,7 +206,7 @@
                                     MVT</div>
                                 <div class="row">
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                        <div class="fs-8 text-dark pe-1 d-flex"><span class="w-30px me-1">SOBT</span> | <span class="w-30px ms-1">STD</span></div>
+                                        <div class="fs-8 text-dark pe-1 d-flex"><span class="w-35px me-1">SOBT</span> | <span class="w-35px ms-3">STD</span></div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="std_display" id="std_display"input class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8 " autocomplete="off"/>
                                             <input type="hidden" name="std" id="std"> -->
@@ -221,7 +218,7 @@
 
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">EOBT</div> | <div class="w-30px ms-1">ETD</div>
+                                            <div class="w-35px me-1">EOBT</div> | <div class="w-35px ms-3">ETD</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="etd_display" id="etd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -233,7 +230,7 @@
 
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">TSAT</div> | <div class="w-30px ms-1"></div>
+                                            <div class="w-35px me-1">TSAT</div> | <div class="w-35px ms-3"></div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="tsat_display" id="tsat_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -246,7 +243,7 @@
 
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">TOBT</div> | <div class="w-30px ms-1"></div>
+                                            <div class="w-35px me-1">TOBT</div> | <div class="w-35px ms-3"></div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="tobt_display" id="tobt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -257,7 +254,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">AOBT</div> | <div class="w-30px ms-1"> ATD</div>
+                                            <div class="w-35px me-1">AOBT</div> | <div class="w-35px ms-3"> ATD</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="atd_display" id="atd_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -268,7 +265,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">ETOT</div> | <div class="w-30px ms-1"></div>
+                                            <div class="w-35px me-1">ETOT</div> | <div class="w-35px ms-3"></div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="etot_display" id="etot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -279,7 +276,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">CTOT</div> | <div class="w-30px ms-1"></div>
+                                            <div class="w-35px me-1">CTOT</div> | <div class="w-35px ms-3"></div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="ctot_display" id="ctot_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -291,7 +288,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">ATOT</div> | <div class="w-30px ms-1"> ABN</div>
+                                            <div class="w-35px me-1">ATOT</div> | <div class="w-35px ms-3"> ABN</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="abn_display" id="abn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -304,7 +301,7 @@
                                 <div class="row">
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">SIBT</div> | <div class="w-30px ms-1">STA</div>
+                                            <div class="w-35px me-1">SIBT</div> | <div class="w-35px ms-3">STA</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="sta_display" id="sta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -317,7 +314,7 @@
 
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">ELDT</div> | <div class="w-30px ms-1">ETA</div>
+                                            <div class="w-35px me-1">ELDT</div> | <div class="w-35px ms-3">ETA</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="eta_display" id="eta_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -328,7 +325,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">ALDT</div> | <div class="w-30px ms-1">TDN</div>
+                                            <div class="w-35px me-1">ALDT</div> | <div class="w-35px ms-3">TDN</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="tdn_display" id="tdn_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -340,7 +337,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">EIBT</div> | <div class="w-30px ms-1"></div>
+                                            <div class="w-35px me-1">EIBT</div> | <div class="w-35px ms-3"></div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="eibt_display" id="eibt_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />
@@ -352,7 +349,7 @@
                                     </div>
                                     <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                         <div class="fs-8 text-dark pe-1 d-flex">
-                                            <div class="w-30px me-1">AIBT</div> | <div class="w-30px ms-1">ATA</div>
+                                            <div class="w-35px me-1">AIBT</div> | <div class="w-35px ms-3">ATA</div>
                                         </div>
                                         <div class="input-group">
                                             <!-- <input type="text" name="ata_display" id="ata_display" autocomplete="off" class="datetime input rounded border border-dark fs-8 border-opacity-50  fs-8" />

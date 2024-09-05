@@ -116,14 +116,7 @@
                             <span class="menu-title">Delay Codes</span>
                         </a>
                     </div>
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.departments.index')}}" target="_blank" >
-                            <span class="menu-bullet ms-8">
-								<span class="bullet bullet-dot"></span>
-							</span>
-                            <span class="menu-title">Departments</span>
-                        </a>
-                    </div>
+
                     <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
                         <span class="menu-link border border-light pe-2 rounded-0">
                             <span class="menu-bullet ms-8">
@@ -197,22 +190,6 @@
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">Modules</span>
-                        </a>
-                    </div>
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#"  target="_blank">
-                            <span class="menu-bullet ms-8">
-								<span class="bullet bullet-dot"></span>
-							</span>
-                            <span class="menu-title">My Duty</span>
-                        </a>
-                    </div>
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Organisation')}}" target="_blank" >
-                            <span class="menu-bullet ms-8">
-								<span class="bullet bullet-dot"></span>
-							</span>
-                            <span class="menu-title">Organisation</span>
                         </a>
                     </div>
                     <div class="menu-item pt-1">
@@ -350,6 +327,22 @@
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">Upload Staff List</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.departments.index')}}" target="_blank" >
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Departments</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Organisation')}}" target="_blank" >
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Organisation</span>
                         </a>
                     </div>
                     <div class="menu-item pt-1">
@@ -533,7 +526,7 @@
 
 
 
-            <div class="menu-item pt-1 pe-1 pt-5">
+            {{-- <div class="menu-item pt-1 pe-1 pt-5">
                 <div class="menu-content border-bottom border-light">
                     <span class="menu-heading fw-bold text-uppercase fs-7">HRM System Setup</span>
                 </div>
@@ -545,7 +538,7 @@
                     </span>
                     <span class="menu-title">HRM Setting</span>
                 </a>
-            </div>
+            </div> --}}
             <div class="menu-item pt-1 pe-1 pt-5">
                 <div class="menu-content border-bottom border-light">
                     <span class="menu-heading fw-bold text-uppercase fs-7">Quick Links</span>
