@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\FlightStaffController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -126,6 +127,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
+    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
     Route::name('user-management.')->group(function () {
@@ -1428,7 +1430,6 @@ Route::get('test_flight', function () {
         Log::info('ETA add for flight# ' . $flight->id);
     }
 });
-
 
 Route::get('flightaware/{flight_id}', function($flight_id) {
     getFlightDataApi($flight_id);

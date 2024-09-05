@@ -1,0 +1,331 @@
+<div class="flight_watch_container">
+    <div id="form_and_time_container">
+        <div id="time_container" class="text-center">
+            <span class="timeNow">Today: {{ date('D, d M y') }}</span>
+            <h4 class="timeNow redTime">
+                Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
+            </h4>
+        </div>
+        <div class="row align-items-center align-self-center">
+            <div class="col">
+                <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
+                    <option value="12">12 Hours</option>
+                    <option value="16">16 Hours</option>
+                    <option value="24" selected>24 Hours</option>
+                </select>
+            </div>
+        </div>
+        <div class="row justify-content-end my-3 rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+
+            <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
+                <div class="upperDateCol mt-1">
+                    <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
+                        <div class="input-group input-group-sm upperDate">
+                            <span class="input-group-text nextBtn">
+                                <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
+                                    {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
+                                </button>
+                            </span>
+
+                            <input class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter" value="{{date('d-M-Y')}}" style="margin:0px;text-align: center;" type="text">
+
+                            <span class="input-group-text rounded-end nextBtn">
+                                <button id="btn_next_date" class="btn fw-bold p-0" type="button">
+                                    {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
+                                </button>
+                            </span>
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1" type="submit"
+                                    value="submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-8 col-xl-8 col-sm-12 mt-md-2 displaynone">
+                <div class="d-flex flex-row weeklyDates">
+                    <div class="d-flex gap-4 justify-content-center flex-grow-1">
+                        @foreach ($dates as $date)
+                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date' : '' }}"
+                                 style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}">
+                                    <p class="m-0 p-0 fw-bold">{{ $date }}</p>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6 ">
+                <label for="airport" class="form-label d-none">Airports</label>
+                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport" multiple="multiple">
+                    @foreach ($airports as $airport)
+                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
+                    @endforeach
+                </select>
+            </div>
+            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
+                <label for="airline" class="form-label d-none">Airlines</label>
+                <select class="form-select" data-control="select2" data-close-on-select="false"
+                        data-placeholder="Select Airline" data-allow-clear="true" id="airline" multiple="multiple">
+                    @foreach ($airlines as $airline)
+                        @php
+                            $name = $airline->name;
+                            if (strlen($name) > 2) {
+                                $name = substr($name, 0, 3) . '...';
+                            }
+                        @endphp
+                        <option value="{{ $airline->id }}">{{ $airline->icao }} |
+                            {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span class="airline-name">{{ $name }}</span>
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+        </div>
+
+    </div>
+    <div id="fleetwatch_message_block" style="clear: both"></div>
+    <div id="timeline-container">
+        <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
+    </div>
+    <div class="clearfix"></div>
+    <hr class="my-3">
+</div>
+@include('partials.modals.flight_details_popup')
+@push('scripts')
+    <script type="text/javascript">
+        $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
+        var flight_with_icao = null;
+
+        $(function() {
+            document.getElementById('timeline_range').value = timeline_range;
+            $(".kt_datepicker_8").flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true,
+            });
+
+            $('.datetimepicker').datetimepicker({
+                format:'Y-m-d',
+                timepicker:false
+            });
+
+            var utcMoment = moment.utc();
+
+            $('.dateFilter').datetimepicker({
+                format:'d-M-Y',
+                timepicker:false
+            });
+
+            var inputDate = $(".dateFilter").val();
+
+            jQuery('#airline').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
+            jQuery('#airport').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
+            jQuery('#airline').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery(this).val();
+                customMethod(inputDate, airlines)
+            });
+
+            jQuery('#airport').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airports = jQuery(this).val();
+                customMethod(inputDate, [], airports)
+            });
+
+            jQuery('#go_to_date_form').on('submit', function(e) {
+                e.preventDefault();
+                var inputDate = $(".dateFilter").val();
+                customMethod(inputDate)
+            });
+
+            jQuery('.custom_date_selector').on('click', function(e) {
+                e.preventDefault();
+                let selected_date = jQuery(this).attr('id');
+                var currentDate = new Date(selected_date);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                customMethod(selected_date)
+            })
+
+            $('#btn_next_date').on('click', function() {
+                var currentDate = new Date($('.dateFilter').val());
+                currentDate.setDate(currentDate.getDate() + 1);
+                formatedDate = formatDate(currentDate)
+
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                customMethod(formatedDate)
+            })
+
+            $('#btn_prev_date').on('click', function() {
+                var currentDate = new Date($('.dateFilter').val());
+                currentDate.setDate(currentDate.getDate() - 1);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                customMethod(formatedDate)
+            });
+        });
+
+
+        function formatDate(currentDate) {
+            var year = currentDate.getFullYear();
+            var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
+            var day = ('0' + currentDate.getDate()).slice(-2);
+            return formattedDate = year + '-' + month + '-' + day;
+        }
+
+        function formatDateString(inputDate) {
+            const date = new Date(inputDate);
+            if (isNaN(date)) {
+                throw new Error('Invalid date');
+            }
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+
+            return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+
+        function customMethod(date, airline = [], airport = []) {
+
+            $('#flightMessages').find('tbody').empty();
+            let start_date = date + " 00:00:00";
+            let end_date = date + " 23:59:59";
+
+            if(timeline_range === 12) {
+                start_date = date + " 00:00:00";
+                end_date = date + " 11:59:59";
+            }else if(timeline_range === 16){
+                start_date = date + " 00:00:00";
+                end_date = date + " 15:59:59";
+            }
+
+            let formattedStartDate = formatDateString(start_date);
+            let formattedEndDate = formatDateString(end_date);
+            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+            timeline.redraw();
+            var request, loading = $("#loading-fleetwatch-data");
+            var requestData = {
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/staff-watch/ajax-get-range",
+                data: {
+                    start_date: formattedStartDate,
+                    end_date: formattedEndDate,
+                    airline: airline,
+                    airport: airport
+                }
+            };
+
+            loading.show();
+            request = $.ajax(requestData);
+            request.done(function(data) {
+                if (typeof data.success !== "undefined") {
+
+                    var flights = [],
+                        flightItem, maintenanceItem, flt, jsonData = data.jsonData,
+                        flight_message = data.flight_messages,
+                        flight_message = data.flight_messages;
+
+                    flights = prepareDataForTimeline(jsonData, true);
+                    timeline.setData(flights);
+                    timeline.redraw();
+                    updateFlightTracker(data);
+                }
+            });
+            request.fail(function(jqXHR, textStatus) {
+                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+            });
+            request.always(function() {
+                loading.delay(2000).fadeOut(500);
+            });
+        }
+
+        function _date_format(dateString) {
+            const date  = new Date(dateString);
+            const year  = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day   = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        $(function() {
+            $('#timeline_range').on('change', function () {
+                var timelineRangeValueNew = parseInt($(this).val());
+                timeline_range = timelineRangeValueNew;
+                document.cookie = "timelineRange=" + timelineRangeValueNew + ";path=/";
+
+                let start_date  = _date_format(timeline.start);
+                let end_date    = _date_format(timeline.end);
+
+                if(timelineRangeValueNew === 12) {
+                    timeline.setScale(3,30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 11:59:59";
+                }else if(timelineRangeValueNew === 16){
+                    timeline.setScale(3,30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 15:59:59";
+                }else if(timelineRangeValueNew === 24){
+                    timeline.setScale(4,1);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 23:59:59";
+                }
+
+                timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
+                timeline.redraw();
+            });
+            $(document).on('click', '#manual_entry', function(e) {
+                e.preventDefault();
+                $(this).attr('disabled', true);
+                $(this).html('Adding...');
+                let message = $("#message").val();
+                if (message) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('manual_entry') }}",
+                        data: {
+                            message: message,
+                            user_email: "{{ auth()->user()->email }}"
+                        },
+                        success: function(data) {
+                            toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
+                            var startDate = timeline.start;
+                            var day = startDate.getDate();
+                            var month = startDate.toLocaleString('default', {
+                                month: 'short'
+                            });
+                            var year = startDate.getFullYear().toString().substr(-2);
+                            var selected_date = day + ' ' + month + ' ' + year;
+                            customMethod(selected_date)
+                        }
+                    });
+                } else {
+                    toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                }
+                $(this).removeAttr('disabled');
+                $(this).html('Submit');
+            });
+        });
+    </script>
+@endpush
