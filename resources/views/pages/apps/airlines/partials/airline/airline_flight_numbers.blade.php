@@ -7,13 +7,10 @@
     .w-30px {
         width:30px !important;
     }
-    /*#kt_table_all_airports_processing {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1050; /* Ensures it is above other elements */
-    }*/
+    .select2-container .select2-selection--single .select2-selection__rendered {
+    padding-left: 5px !important;
+    padding-top: 5px !important;
+}
 </style>
 @endpush
 
@@ -142,9 +139,9 @@
                 <th class="px-5" scope="col">Direction</th>
                 <th class="px-5" scope="col">Duration</th>
                 <th class="px-5" scope="col">Distance (km)</th>
-                {{-- 
+                {{--
                 --}}
-                <th class="px-5" scope="col">Actions</th> 
+                <th class="px-5" scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -172,7 +169,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label style="width: 190px;" id="flight_type_id">Flight Type</label>
                             <div class="input-group ">
-                                <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="flight_type_id" name="flight_type_id">
+                                <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="flight_type_id" name="flight_type_id">
                                     @foreach($flighttypes ?? [] as $flighttype)
                                         <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
                                     @endforeach
@@ -193,11 +190,11 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="airline_id">Airline</label>
                             <div class="input-group">
-                                <select class="form-select  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="airline_id" name="airline_id">
+                                <select class="  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="airline_id" name="airline_id">
                                     @foreach($airlines ?? [] as $airline)
                                         <option value="{{ $airline->id }}">
-                                            {{ str_pad(!empty($airline->icao) ? $airline->icao : "", 10, " ") }} | 
-                                            {{ str_pad(!empty($airline->iata) ? $airline->iata : "", 10, " ") }} | 
+                                            {{ str_pad(!empty($airline->icao) ? $airline->icao : "", 10, " ") }} |
+                                            {{ str_pad(!empty($airline->iata) ? $airline->iata : "", 10, " ") }} |
                                             {{ $airline->name }}
                                         </option>
                                     @endforeach
@@ -227,7 +224,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="departure_airport">Departure Airport</label>
                             <div class="input-group">
-                                <select class="form-select  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="departure_airport" name="departure_airport"></select>
+                                <select class="  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="departure_airport" name="departure_airport"></select>
                             </div>
                         </div>
 
@@ -235,7 +232,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
-                                <select class="form-select  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="arrival_airport" name="arrival_airport"></select>
+                                <select class="  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="arrival_airport" name="arrival_airport"></select>
                             </div>
                         </div>
 
@@ -506,7 +503,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 var isChecked = $(this).prop('checked');
                 $('input[class^="select-fn-checkbox"]').prop('checked', isChecked);
             });
-            
+
             $(document).on('change', '.select-fn-checkbox', function() {
                 if ($('.select-fn-checkbox:checked').length === $('.select-fn-checkbox').length) {
                     $("#selectAllFNCheckbox").prop('checked', true);
@@ -625,7 +622,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                                     .responseJSON.message : "Failed to remove flight number";
                                 toastr.error("", errorMessage, '');
                             }
-                           
+
                         });
                     }
                 });
@@ -774,7 +771,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 });
 
             });
-            
+
             $('#submitBtn').click(function(event) {
                 event.preventDefault();
 
@@ -814,7 +811,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 $('form').submit();
             });
 
-            
+
             var editedServiceId;
 
             $(document).on('click', '[id^="editBtn_"]', function() {
@@ -899,6 +896,6 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
             });
         });
 
-        
+
     </script>
 @endpush
