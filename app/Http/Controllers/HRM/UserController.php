@@ -843,7 +843,7 @@ class UserController extends Controller
     }
     public function deleteAvatar($id)
     {
-        dd($id);
+        // dd($id);
         $user = User::find($id);
 
         if ($user && $user->avatar) {
@@ -852,15 +852,17 @@ class UserController extends Controller
             if (file_exists($imagePath)) {
                 unlink($imagePath);  // Delete the file
             }
-
             // Remove the image path from the database
             $user->avatar = null;
             $user->save();
+            // return redirect()->back()->with('success', 'File uploaded successfully.');`
+            session()->flash('success', 'File uploaded successfully.');
 
-            return response()->json(['success' => 'Image deleted successfully']);
+            return response()->json(['success' => true]);
         }
+        session()->flash('success', 'User or image not found.');
 
-        return response()->json(['error' => 'User or image not found'], 404);
-
+        return response()->json(['success' => true]);
+        // return response()->json(['success' => 'User or image not found']);
     }
 }
