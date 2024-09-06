@@ -506,6 +506,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
+        // Route::get('modulespermissions',function(){
+
+        //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);
+        //     $employeesReportingTo = \App\Models\HRM\Employee::where('report_id', $reportToPositionId)
+        //         ->where('id', '!=', 20)
+        //         ->first();
+        //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
+        // });
+        Route::view('/modulespermissions','pages.apps.hr-module.staff-list.module-permissions');
+        Route::view('/rostershours','pages.apps.hr-module.staff-list.roster-hours');
+        Route::view('/officedutiestraining','pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History','pages.apps.hr-module.staff-list.license-history');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
