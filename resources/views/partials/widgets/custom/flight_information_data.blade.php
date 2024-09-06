@@ -22,7 +22,7 @@
                 <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
                 <div class="d-flex">
                     <div class="input-group">
-                        <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airline_id">
+                        <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
                             @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}"
                                     {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
@@ -50,7 +50,7 @@
                 </div>
                 <div class="d-flex">
                     <div class="input-group">
-                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="Select Flight No" data-allow-clear="true" id="flight_number" name="flight_number">
+                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="flight_number" name="flight_number">
                             @foreach ($flight_numbers as $flight)
                                 @php
                                     $airport_detail = $flight->departureAirport?->iata_code ?? null;
@@ -89,14 +89,13 @@
                 <div class="table-heading-conf fw-semibold ps-2">A/C Type</div>
                 <div class="d-flex">
                     <div class="input-group">
-                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="Select A/C Type" data-allow-clear="true" id="aircraft_type_id">
+                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="aircraft_type_id">
                             @if (isset($flight_details['aircraft']['aircraftType']['id']))
                                 <option value="{{ $flight_details['aircraft']['aircraftType']['id'] }}">{{ $flight_details['aircraft']['aircraftType']['icao'] }}</option>
                             @elseif(isset($flight_details['flight']['aircraft_type_id']) && !empty($flight_details['flight']['aircraft_type_id']))
                                 <option value="{{ $flight_details['aircraftType']['id'] }}">{{ $flight_details['aircraftType']['icao'] }}</option>
                             @else
-                                <option disabled selected>Select A/C Type</option>
-                            @endif
+                             @endif
                             @foreach ($aircraftTypes as $aircraftType)
                                 <option value="{{ $aircraftType->id }}">{{ $aircraftType->icao }}</option>
                             @endforeach
@@ -117,12 +116,11 @@
                 <div class="table-heading-conf fw-semibold ps-2">A/C REGN</div>
                 <div class="d-flex">
                     <div class="input-group">
-                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="Select A/C REGN" data-allow-clear="true" id="aircraft_regn_id">
+                        <select class="input rounded h-25px fs-8" data-control="select2" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="aircraft_regn_id">
                             @if (isset($flight_details['aircraft_id']))
                                 <option selected value="{{ $flight_details['aircraft']['id'] }}">{{ $flight_details['aircraft']['name'] }}</option>
                             @else
-                                <option selected disabled>Select Aircraft Regn</option>
-                            @endif
+                             @endif
                             @foreach ($aircrafts as $aircraft)
                                 <option value="{{ $aircraft->id }}">{{ $aircraft->name }}</option>
                             @endforeach
@@ -269,7 +267,7 @@
                         <div class="table-heading-conf border-bottom py-0 border-dark fw-semibold">MVT</div>
                         <div class="row">
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
-                                <div class="fs-8 text-dark pe-1 d-flex"><span class="w-30px me-1">SOBT</span> | <span class="w-30px ms-1">STD</span></div>
+                                <div class="fs-8 text-dark pe-1 d-flex"><span class="w-35px me-1">SOBT</span> | <span class="w-35px ms-3">STD</span></div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['std']['day_time'] }}</div>
                                     <input type="hidden" name="std" id="std" autocomplete="off" class="input rounded border border-dark  border-opacity-50  fs-8 datetimepicker-input" value="{{ $flight_details['flight']['std']['date_time'] ?? '' }}">
@@ -277,7 +275,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">EOBT</div> | <div class="w-30px ms-1">ETD</div>
+                                    <div class="w-35px me-1">EOBT</div> | <div class="w-35px ms-3">ETD</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['etd']['day_time'] }}</div>
@@ -286,7 +284,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">TSAT</div> | <div class="w-30px ms-1"></div>
+                                    <div class="w-35px me-1">TSAT</div> | <div class="w-35px ms-3"></div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tsat']['day_time'] }}</div>
@@ -295,7 +293,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">TOBT</div> | <div class="w-30px ms-1"></div>
+                                    <div class="w-35px me-1">TOBT</div> | <div class="w-35px ms-3"></div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tobt']['day_time'] }}</div>
@@ -304,7 +302,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">AOBT</div> | <div class="w-30px ms-1"> ATD</div>
+                                    <div class="w-35px me-1">AOBT</div> | <div class="w-35px ms-3"> ATD</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['atd']['day_time'] }}</div>
@@ -313,7 +311,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">ETOT</div> | <div class="w-30px ms-1"></div>
+                                    <div class="w-35px me-1">ETOT</div> | <div class="w-35px ms-3"></div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['etot']['day_time'] }}</div>
@@ -322,7 +320,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">CTOT</div> | <div class="w-30px ms-1"></div>
+                                    <div class="w-35px me-1">CTOT</div> | <div class="w-35px ms-3"></div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['ctot']['day_time'] }}</div>
@@ -331,7 +329,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">ATOT</div> | <div class="w-30px ms-1"> ABN</div>
+                                    <div class="w-35px me-1">ATOT</div> | <div class="w-35px ms-3"> ABN</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['abn']['day_time'] }}</div>
@@ -342,7 +340,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">SIBT</div> | <div class="w-30px ms-1">STA</div>
+                                    <div class="w-35px me-1">SIBT</div> | <div class="w-35px ms-3">STA</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['sta']['day_time'] }}</div>
@@ -351,7 +349,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">ELDT</div> | <div class="w-30px ms-1">ETA</div>
+                                    <div class="w-35px me-1">ELDT</div> | <div class="w-35px ms-3">ETA</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['eta']['day_time'] }}</div>
@@ -360,7 +358,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">ALDT</div> | <div class="w-30px ms-1">TDN</div>
+                                    <div class="w-35px me-1">ALDT</div> | <div class="w-35px ms-3">TDN</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['tdn']['day_time'] }}</div>
@@ -369,7 +367,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">EIBT</div> | <div class="w-30px ms-1"></div>
+                                    <div class="w-35px me-1">EIBT</div> | <div class="w-35px ms-3"></div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['eibt']['day_time'] }}</div>
@@ -378,7 +376,7 @@
                             </div>
                             <div class="col-lg-3 col-sm-6 d-flex mt-4">
                                 <div class="fs-8 text-dark pe-1 d-flex">
-                                    <div class="w-30px me-1">AIBT</div> | <div class="w-30px ms-1">ATA</div>
+                                    <div class="w-35px me-1">AIBT</div> | <div class="w-35px ms-3">ATA</div>
                                 </div>
                                 <div class="input-group">
                                     <div class="input rounded border border-dark border-opacity-50  fs-8 datetimepicker-view" style="display: flex;align-items: center;height: 20px;" contenteditable="true">{{ $flight_details['flight']['ata']['day_time'] }}</div>

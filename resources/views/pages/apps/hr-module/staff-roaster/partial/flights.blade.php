@@ -327,7 +327,7 @@
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-100px fs-5 text-start">STA/PTA:</div>
-                                <div class="darkbluebg text-light py-1 rounded me-2 ms-3 w-55px">
+                                <div class="darkbluebg text-light py-1 rounded me-2 ms-7 w-55px">
                                     {{ $service->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
                                 <div class="text-warning fs-5">
@@ -441,7 +441,7 @@
                                                                     <div
                                                                         class="bg-warning text-light py-1 rounded w-40px me-2">
                                                                         {{ $airport_name->iata_code ?? 'N/A' }}</div>
-                                                                    <div class="fs-5 me-2 text-nowrap">
+                                                                    <div class="fs-6 w-150px text-start mx-2 text-nowrap ">
                                                                         {{ $employee?->first_name }}
                                                                         {{ $employee?->last_name }}</div>
                                                                     <div

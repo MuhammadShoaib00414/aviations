@@ -1,22 +1,25 @@
-<x-default-layout>
+<x-fullscreen-layout>
     @push('styles')
-    <style>
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
-            transform: translateY(0%) scale(0.8);
-        }
-        div.ms-options-wrap {
-            width: 155px!important;
-        }
-    </style>
-    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
-    <style>
-    .tableStandard td, #tabgeneral td, .airlineDetailsTable td {
-        text-align: center!important;
-    }
-    .darkbluebg {
-        background-color: #032e66 !important;
-    }
-    </style>
+        <style>
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+
+            .tableStandard td,
+            #tabgeneral td,
+            .airlineDetailsTable td {
+                text-align: center !important;
+            }
+        </style>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
 
     @section('title')
@@ -51,30 +54,33 @@
             </li>
         </ul> --}}
 
-<ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
-    <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab" href="#Roster"
-            class="{{ !request()->has('key') ? 'active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' : 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' }}">
-            Roster
-        </a>
-    </li>
-    <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
-            class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
-            Trainings and Office Duties
-        </a>
-    </li>
-    <li class="nav-item-inner" role="presentation">
-        <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish" data-bs-toggle="tab"
-            class="{{ request()->has('key') ? 'active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' : 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0' }}">
-            Load And Publish
-        </a>
-    </li>
-</ul>
+        <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab"
+                    href="#Roster"
+                    class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                    Roster
+                </a>
+            </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                    Trainings and Office Duties
+                </a>
+            </li>
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
+                    data-bs-toggle="tab"
+                    class="{{ request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                    Load And Publish
+                </a>
+            </li>
+        </ul>
 
         <div class="tab-content">
             {{-- tab-pane fade show active  --}}
-            <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
+            <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel"
+                aria-labelledby="flightsTab-tab">
                 <form id="generateReportForm">
                     @csrf
                     <div class="row mt-4">
@@ -109,7 +115,7 @@
                                 </select>
                             </div> --}}
                             <div class="input-group">
-                                <select name="airline_ids[]" multiple  class="input rounded multiselect h-20px" required>
+                                <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}">
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
@@ -296,9 +302,10 @@
                         @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                     </div>
                 </div>
-                
+
             </div>
-            <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
+            <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
+                aria-labelledby="trainingsTab-tab">
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
@@ -781,8 +788,7 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade  " id="Create" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
+                    <div class="tab-pane fade  " id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-middle">
                             <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
                                 <thead class="text-center">
@@ -929,8 +935,7 @@
                             <div class="col-lg-3 col-sm-6 d-flex">
                                 <div class="d-flex align-items-center mt-1 ">
                                     <button class="button bg-transparent border-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                            class="icon">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                             <path
                                                 d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                 stroke-width="1.5"></path>
@@ -953,25 +958,26 @@
                 </div>
             </div>
             {{-- @dd($draftPublishedAirline); --}}
-            <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish" role="tabpanel" aria-labelledby="publishTab-tab">
-              
+            <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
+                role="tabpanel" aria-labelledby="publishTab-tab">
+
                 <div class="row mt-4">
                     <div class="col-lg-4 col-sm-6 d-flex">
                         <label class="w-75px">Flights</label>
                         <div class="input-group">
-                            <select id="flightSelect" class="form-control">
+                            <select id="flightSelect" class="input rounded h-25px">
                                 @php
                                     // Get airport IDs and their details
                                     $airportIds = $draftPublishedAirline->pluck('airport_id');
                                     $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
-                            
+
                                     // Get the current date formatted as "27/Jan/24"
                                     $currentDate = \Carbon\Carbon::now()->format('d/M/y');
-                                    
+
                                     // Check if selectedRoster is a collection and get the ID of the first item if it exists
                                     $selectedRosterId = $selectedRoster->first()->id ?? null;
                                 @endphp
-                            
+
                                 <option value="" selected>Select</option>
                                 @foreach ($draftPublishedAirline as $key => $value)
                                     @php
@@ -983,175 +989,211 @@
                                         $isSelected = $selectedRosterId == $value->id ? 'selected' : '';
                                     @endphp
                                     <option value="{{ $encryptedId }}" {{ $isSelected }}>
-                                        {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From:
+                                        {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} |
+                                        From:
                                         {{ $fromDate }} To: {{ $toDate }}
                                     </option>
                                 @endforeach
                             </select>
-                            
+
                         </div>
                     </div>
-                    
+
                     <div class="col-lg-3 col-sm-6 d-flex">
                         <div class="mt-n2" role="group" aria-label="Basic example">
                             {{-- <button type="button" class="submitButton submitButton-yellow w-100px">Load
                                 Flights</button> --}}
-                                <button type="button" id="loadFlightsBtn" class="submitButton submitButton-yellow w-100px">Load Flights</button>
-                                <button type="button" id="publishBtn" class="submitButton submitButton-green w-100px">Publish</button>
+                            <button type="button" id="loadFlightsBtn"
+                                class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
+                            <button type="button" id="publishBtn"
+                                class="submitButton submitButton-green w-100px mt-1">Publish</button>
 
                         </div>
                     </div>
                 </div>
-                @if(request()->has('key'))
-                {{-- Include the specific partial Blade file --}}
-                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
-            @endif  
+                @if (request()->has('key'))
+                    {{-- Include the specific partial Blade file --}}
+                    @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                @endif
             </div>
         </div>
     </div>
 
 
 
-@push('scripts')
-    <script>
-        $(document).ready(function() {
-            $(".toggleTable").hide();
-            $(".toggleRow").click(function() {
-                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
-            });
-        });
-    </script>
-
-    {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
-    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
-    <script>
-        $(document).ready(function() {
-            $('.multiselect').multiselect({
-                columns: 1,
-                texts: {
-                    placeholder: 'Select',
-                    search: 'Search'
-                },
-                search: true,
-                selectAll: true
-            });
-            
-        });
-
-        $(document).ready(function() {
-            $(".toggleTable").hide();
-            $(".toggleRow").click(function() {
-                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
-            });
-        });
-    </script>
-
-    <script>
-        $(document).ready(function() {
-            $('.select2').select2();
-            $('#designation_id').select2();
-            $('#report_id').select2();
-            $('#department_id').select2();
-            $('#branch_id').select2();
-        });
-
-        $(document).ready(function() {
-            $('#generateReportButton').on('click', function() {
-                // alert('tst');
-                // Show loader
-                $('#loader').show();
-
-                $.ajax({
-                    url: '{{ route('admin.generateReport') }}',
-                    type: 'POST',
-                    data: $('#generateReportForm').serialize(),
-                    success: function(response) {
-                        // Hide loader
-                        $('#loader').hide();
-
-                        if (response.html) {
-                            $('#reportResult').html(response.html);
-                            $('.multiselect').multiselect({
-                                columns: 1,
-                                texts: {
-                                    placeholder: 'Select',
-                                    search: 'Search'
-                                },
-                                search: true,
-                                selectAll: true
-                            });
-                        }
-                    },
-                    error: function(xhr) {
-                        // Hide loader
-                        $('#loader').hide();
-
-                        if (xhr.status === 422) {
-                            // Validation error
-                            let errors = JSON.parse(xhr.responseText).errors;
-                            let errorMessage = '';
-                            for (let key in errors) {
-                                errorMessage += errors[key].join('<br>');
-                            }
-                            // Show validation errors
-                            $('#reportResult').html('<div class="alert alert-danger">' +
-                                errorMessage + '</div>');
-                        } else if (xhr.status === 404) {
-                            // Show message if no records found
-                            $('#reportResult').html('<p>No records found.</p>');
-                        } else {
-                            console.log(xhr.responseText);
-                            alert('An error occurred. Please try again.');
-                        }
-                    }
-
+    @push('scripts')
+        <script>
+            $(document).ready(function() {
+                $(".toggleTable").hide();
+                $(".toggleRow").click(function() {
+                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
                 });
             });
-        });
-        document.getElementById('loadFlightsBtn').addEventListener('click', function() {
-            // Get the selected value from the dropdown
-            var selectedValue = document.getElementById('flightSelect').value;
+        </script>
 
-            // Check if a value is selected
-            if (selectedValue) {
-                // Redirect to the URL with the selected key
-                window.location.href = "staff-roster?key=" + selectedValue;
-            } else {
-                alert('Please select a flight first.');
-            }
-        });
-        $(document).ready(function() {
-            $('#publishBtn').on('click', function() {
-                var selectedOption = $('#flightSelect').val();
+        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script>
+            $(document).ready(function() {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
 
-                if (selectedOption) {
-                    $.ajax({
-                        url: '{{ route("admin.updateStatus") }}', // The route to your controller method
-                        method: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}', // Laravel CSRF token
-                            key: selectedOption // The encrypted ID from the selected option
-                        },
-                        success: function(response) {
-                            // Show a success message
-                            alert(response.message);
-
-                            // Redirect to the new URL after 3 seconds
-                            setTimeout(function() {
-                                window.location.href = '{{ url("staff-roster?staff-list=published") }}';
-                            }, 3000);
-                        },
-                        error: function(xhr) {
-                            // Handle error
-                            alert('An error occurred: ' + xhr.responseText);
-                        }
-                    });
-                } else {
-                    alert('Please select an option.');
-                }
             });
 
-        });
-    </script>
-@endpush
-</x-default-layout>
+            $(document).ready(function() {
+                $(".toggleTable").hide();
+                $(".toggleRow").click(function() {
+                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+                });
+            });
+            $(document).ready(function() {
+                $('.select2').select2();
+                $('#designation_id').select2();
+                $('#report_id').select2();
+                $('#department_id').select2();
+                $('#branch_id').select2();
+            });
+
+            $(document).ready(function() {
+                $('#generateReportButton').on('click', function() {
+                    // alert('tst');
+                    // Show loader
+                    $('#loader').show();
+
+                    $.ajax({
+                        url: '{{ route('admin.generateReport') }}',
+                        type: 'POST',
+                        data: $('#generateReportForm').serialize(),
+                        success: function(response) {
+                            // Hide loader
+                            $('#loader').hide();
+
+                            if (response.html) {
+                                $('#reportResult').html(response.html);
+                                $('.multiselect').multiselect({
+                                    columns: 1,
+                                    texts: {
+                                        placeholder: 'Select',
+                                        search: 'Search'
+                                    },
+                                    search: true,
+                                    selectAll: true
+                                });
+                            }
+                        },
+                        error: function(xhr) {
+                            // Hide loader
+                            $('#loader').hide();
+
+                            if (xhr.status === 422) {
+                                // Validation error
+                                let errors = JSON.parse(xhr.responseText).errors;
+                                let errorMessage = '';
+                                for (let key in errors) {
+                                    errorMessage += errors[key].join('<br>');
+                                }
+                                // Show validation errors
+                                $('#reportResult').html('<div class="alert alert-danger">' +
+                                    errorMessage + '</div>');
+                            } else if (xhr.status === 404) {
+                                // Show message if no records found
+                                $('#reportResult').html('<p>No records found.</p>');
+                            } else {
+                                console.log(xhr.responseText);
+                                alert('An error occurred. Please try again.');
+                            }
+                        }
+
+                    });
+                });
+            });
+            document.getElementById('loadFlightsBtn').addEventListener('click', function() {
+                // Get the selected value from the dropdown
+                var selectedValue = document.getElementById('flightSelect').value;
+
+                // Check if a value is selected
+                if (selectedValue) {
+                    // Redirect to the URL with the selected key
+                    window.location.href = "staff-roster?key=" + selectedValue;
+                } else {
+                    alert('Please select a flight first.');
+                }
+            });
+            $(document).ready(function() {
+                $('#publishBtn').on('click', function() {
+                    var selectedOption = $('#flightSelect').val();
+
+                    if (selectedOption) {
+                        $.ajax({
+                            url: '{{ route('admin.updateStatus') }}', // The route to your controller method
+                            method: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}', // Laravel CSRF token
+                                key: selectedOption // The encrypted ID from the selected option
+                            },
+                            success: function(response) {
+                                // Show a success message
+                                alert(response.message);
+
+                                // Redirect to the new URL after 3 seconds
+                                setTimeout(function() {
+                                    window.location.href =
+                                        '{{ url('staff-roster?staff-list=published') }}';
+                                }, 3000);
+                            },
+                            error: function(xhr) {
+                                // Handle error
+                                alert('An error occurred: ' + xhr.responseText);
+                            }
+                        });
+                    } else {
+                        alert('Please select an option.');
+                    }
+                });
+
+            });
+            $('.datepicker').datetimepicker({
+                format: 'Y-m-d',
+                timepicker: false
+            });
+
+            $(".datetimepicker").datetimepicker({
+                format: 'Y-m-d H:i',
+                step: 5,
+            });
+
+            document.addEventListener('livewire:load', () => {
+                Livewire.on('success', (message) => {
+                    toastr.success(message);
+                });
+                Livewire.on('error', (message) => {
+                    toastr.error(message);
+                });
+                Livewire.on('swal', (message, icon, confirmButtonText) => {
+                    if (typeof icon === 'undefined') {
+                        icon = 'success';
+                    }
+                    if (typeof confirmButtonText === 'undefined') {
+                        confirmButtonText = 'Ok, got it!';
+                    }
+                    Swal.fire({
+                        text: message,
+                        icon: icon,
+                        buttonsStyling: false,
+                        confirmButtonText: confirmButtonText,
+                        customClass: {
+                            confirmButton: 'btn btn-primary'
+                        }
+                    });
+                });
+            });
+        </script>
+    @endpush
+</x-fullscreen-layout>

@@ -275,7 +275,7 @@
                                     <div class="input-group w-175px ms-3">
 
                                         <select name="service_{{ $service->id }}_users[]" multiple  class="input rounded multiselect h-20px" required>
-                                            <option>SELECT</option>
+                                            
                                             @foreach ($employees as $employee)
                                                 @php $userDetails = $employeeDetails->get($employee->id); @endphp
                                                 @if ($userDetails)

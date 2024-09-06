@@ -15,7 +15,7 @@
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
-                DHS
+                GSRM
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
@@ -363,7 +363,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer pt-1">
                     <button class="submitButton w-100px" onclick="folder_save()">Add Folder</button>
                 </div>
             </div>
@@ -373,22 +373,31 @@
     <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="uploadModalLabel">Upload Document</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                       Upload Library
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form id="uploadForm">
                         <input type="hidden" id="library_id" name="library_id" value="">
-                        <div class="mb-3">
-                            <label for="document" class="form-label">Choose Document:</label>
-                            <input type="file" class="form-control" id="document" name="document">
+                        <div class="row">
+                            <div class="col-5">
+                                <label for="document" class="form-label">Choose Document:</label>
+                            </div>
+                            <div class="col-7">
+                                <input type="file" class="input rounded" id="document" name="document">
+                            </div>
                         </div>
                     </form>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" id="uploadSubmit"
+                <div class="modal-footer pt-1">
+                    <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="submitButton" id="uploadSubmit"
                         onclick="upload_document()">Upload</button>
                 </div>
             </div>
