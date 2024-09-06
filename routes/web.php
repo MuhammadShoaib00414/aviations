@@ -436,6 +436,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
+// routes/web.php
+Route::delete('/hr/user/delete-image/{id}', [UserController::class, 'deleteAvatar'])->name('user.delete-avatar');
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
 

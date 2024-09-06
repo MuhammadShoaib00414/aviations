@@ -841,4 +841,26 @@ class UserController extends Controller
         session()->forget('adminId');
         return true;
     }
+    public function deleteAvatar($id)
+    {
+        dd($id);
+        $user = User::find($id);
+
+        if ($user && $user->avatar) {
+            // Delete the image file from the server
+            $imagePath = public_path('uploads/avatar/' . $user->avatar);
+            if (file_exists($imagePath)) {
+                unlink($imagePath);  // Delete the file
+            }
+
+            // Remove the image path from the database
+            $user->avatar = null;
+            $user->save();
+
+            return response()->json(['success' => 'Image deleted successfully']);
+        }
+
+        return response()->json(['error' => 'User or image not found'], 404);
+
+    }
 }
