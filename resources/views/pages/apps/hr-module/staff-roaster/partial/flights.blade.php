@@ -441,7 +441,7 @@
                                                                     <div
                                                                         class="bg-warning text-light py-1 rounded w-40px me-2">
                                                                         {{ $airport_name->iata_code ?? 'N/A' }}</div>
-                                                                    <div class="fs-5 me-2 text-nowrap">
+                                                                    <div class="fs-6 w-150px text-start mx-2 text-nowrap ">
                                                                         {{ $employee?->first_name }}
                                                                         {{ $employee?->last_name }}</div>
                                                                     <div

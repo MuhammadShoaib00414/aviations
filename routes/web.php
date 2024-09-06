@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\FlightStaffController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -65,6 +66,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
+   
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
@@ -117,6 +119,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
+    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
     Route::name('user-management.')->group(function () {
@@ -345,6 +348,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
         Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('ReadAndSign.index');
         Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
+        Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
 
         //Master Aircraft Type
         Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index');
@@ -497,6 +501,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
+        Route::view('/License-History','pages.apps.hr-module.staff-list.license-history');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station','pages.apps.occ.punctuality.by-station');
@@ -1420,7 +1425,6 @@ Route::get('test_flight', function () {
         Log::info('ETA add for flight# ' . $flight->id);
     }
 });
-
 
 Route::get('flightaware/{flight_id}', function($flight_id) {
     getFlightDataApi($flight_id);

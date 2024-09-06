@@ -240,7 +240,7 @@
                                     <label class="user-label">Abbrivation*</label>
                                 </div>
                             </div>
-                            <div class="col-2 no-left-padding ">
+                            <div class="col-3 no-left-padding ">
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" id="name" name="name"
                                         class="input rounded" value="" required="">
@@ -507,7 +507,7 @@
                         <div class="row turnaroundServiceContent border border-dark rounded mt-3 mb-2 p-3">
                             <div class="col no-left-padding">
                                 <div class="serviceHead d-flex mb-2">
-                                    <label class="serviceHeading">Turnaround Services</label>
+                                    <label class="serviceHeading h-20px">Turnaround Services</label>
                                     <div class="optionss ms-1 mt-1">
                                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
@@ -1066,7 +1066,6 @@
             });
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                 $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
-
             });
         }
 

@@ -74,7 +74,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer pt-1">
                     <button class="submitButton" onclick="folder_save()">Add Folder</button>
                 </div>
             </div>

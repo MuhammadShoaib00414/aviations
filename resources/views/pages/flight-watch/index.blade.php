@@ -115,7 +115,10 @@
         top: 0px !important;
     }
     .tableStandard td, #tabgeneral td, .airlineDetailsTable td{
-        padding: 3px 15px !important;
+        padding: 3px 11px !important;
+    }
+    #flightMessagesTab_1 tr{
+        height: 30px !important;
     }
     </style>
     @endpush
@@ -382,12 +385,27 @@
 
     @push('scripts')
     <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
     <script>
         function extractFlightID(inputString) {
             const regex = /flight-(\d+)/;
             const match = inputString.match(regex);
             return match ? match[1] : null;
         }
+        $(document).ready(function(){
+        $(".modal .modal-content").draggable({
+            handle: ".modal-header"
+        });
+
+        // Reset modal position when it is opened
+        $('.modal').on('show.bs.modal', function () {
+            $(this).find('.modal-content').css({
+                top: '',
+                left: ''
+            });
+        });
+    });
         $(function() {
 
             //Paired Flight Begin

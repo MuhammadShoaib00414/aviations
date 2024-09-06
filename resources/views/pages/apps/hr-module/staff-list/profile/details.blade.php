@@ -146,32 +146,7 @@
             </div>
         </div>
 
-        <div class="col-lg-6 col-sm-6 mt-4">
-            <div class="row">
-                <div class="col-4">
-                    <label for="address" class="text-dark">{{ __('Address') }}</label>
-                </div>
-                <div class="col-5 px-0">
-                    <input class="input rounded h-25px " name="address" type="text" id="address"
-                    value="{{ $userDetail->address }}" autocomplete="address">
 
-                </div>
-
-            </div>
-        </div>
-        <div class="col-lg-6 col-sm-6 mt-4">
-            <div class="row">
-                <div class="col-4">
-                    <label for="preferred_days_off" class="text-dark">{{ __('Preferred Days Off') }}</label>
-                </div>
-                <div class="col-5 px-0">
-                    <input class="input rounded h-25px " name="preferred_days_off" type="text"
-                    id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
-                    autocomplete="preferred_days_off">
-                </div>
-
-            </div>
-        </div>
         <div class="col-lg-6 col-sm-6 mt-4">
             <div class="row">
                 <div class="col-4">
@@ -224,9 +199,35 @@
 
             </div>
         </div>
+        <div class="col-lg-6 col-sm-6 mt-4">
+            <div class="row">
+                <div class="col-4">
+                    <label for="address" class="text-dark">{{ __('Address') }}</label>
+                </div>
+                <div class="col-5 px-0">
+                    <textarea class="input rounded " name="address" type="text" id="address" rows="4"
+                    value="{{ $userDetail->address }}" autocomplete="address"></textarea>
+
+                </div>
+
+            </div>
+        </div>
+        <div class="col-lg-6 col-sm-6 mt-4">
+            <div class="row">
+                <div class="col-4">
+                    <label for="preferred_days_off" class="text-dark">{{ __('Preferred Days Off') }}</label>
+                </div>
+                <div class="col-5 px-0">
+                    <input class="input rounded h-25px " name="preferred_days_off" type="text"
+                    id="preferred_days_off" value="{{ $userDetail->preferred_days_off }}"
+                    autocomplete="preferred_days_off">
+                </div>
+
+            </div>
+        </div>
         <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
         <input type="hidden" name="user_profile" value="profile_detail">
-        <div class="col-lg-12 text-end mt-4">
+        <div class="col-lg-12 text-end">
             <input type="submit" value="{{ __('Save Changes') }}"
             class="submitButton" style="width: 8rem !important">
         </div>
