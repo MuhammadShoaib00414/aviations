@@ -66,7 +66,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
-   
+
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
@@ -128,7 +128,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/user-management/permissions', PermissionManagementController::class);
     });
 
-    
+
     Route::name('hr.')->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -280,7 +280,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
-        
+
         Route::resource('/admin/flight-number', FlightNumberController::class);
         Route::post('admin/airline/flight-type/add', [FlightNumberController::class, 'add_flight_type'])->name('airline.flighttype-add');
         Route::post('admin/airline/flight-number/add', [FlightNumberController::class, 'add'])->name('airline.flightnum-add');
@@ -397,6 +397,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
+        Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
+        Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
@@ -497,7 +499,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
-        
+
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');

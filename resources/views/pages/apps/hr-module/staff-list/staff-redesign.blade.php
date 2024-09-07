@@ -58,7 +58,7 @@
             @csrf
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
 
-            <div class="card-body">
+            <div class="card">
                 <div class="row">
                     <div class="col-xl-12">
 

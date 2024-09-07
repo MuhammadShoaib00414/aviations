@@ -65,7 +65,7 @@
 
     // }
     ?>
-    <div class="row">
+    <div class="card row">
         <div class="col-xl-12">
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
