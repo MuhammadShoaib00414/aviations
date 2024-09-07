@@ -213,8 +213,8 @@
                             <div class="input-group">
                                 <select name="direction" id="direction" class="input rounded">
                                     <option value="">Select Direction</option>
-                                    <option value="Out-Bound">Out-Bound</option>
-                                    <option value="In-Bound">In-Bound</option>
+                                    <option value="In Bound">In-Bound</option>
+                                    <option value="Out Bound">Out-Bound</option>
                                 </select>
                             </div>
                         </div>
@@ -351,7 +351,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         {
                             data: 'DT_RowIndex',
                             searchable: false,
-                            sortable: false,
+                            // sortable: false,
                             class: 'fw-bold w-12'
                         },
                         {
@@ -602,7 +602,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
                 $("#departure_airport").append('<option value="">Select</option>');
                 $("#arrival_airport").append('<option value="">Select</option>');
-                if(direction == "In-Bound"){
+                if(direction == "In Bound"){
                     $.each(airports, function(index, airport) {
                         var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
                         $("#departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');

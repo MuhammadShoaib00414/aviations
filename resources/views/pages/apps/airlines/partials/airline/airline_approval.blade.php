@@ -336,8 +336,14 @@
             var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
                 "processing": true,
                 "serverSide": true,
-                "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3,
+                    rightColumns: 1
+                },
                 "pageLength": 500,
+                "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
                 "columns": [
                     { "data": "DT_RowIndex", "orderable": true },
                     { "data": "name", "class": "text-nowrap" },

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Flighttype extends Model
 {
-        public $table = "flight_types";
+    public $table = "flight_types";
     protected $fillable = [
         'id',
        'name',

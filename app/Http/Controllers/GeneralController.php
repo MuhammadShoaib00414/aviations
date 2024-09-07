@@ -36,7 +36,9 @@ class GeneralController extends Controller
                     'logo' => 'nullable|image|mimes:jpeg,png,jpg,gif',
                 ]);
                 $airline = Airline::find($id);
-
+                $airline->icao = $request->input('icao');
+                $airline->iata = $request->input('iata');
+                $airline->callsign = $request->input('callsign');
                 $airline->country_id = $request->input('country_id');
                 $airline->commenced = date('Y-m-d H:i:s', strtotime($request->input('commenced')));
                 $airline->founded = date('Y-m-d H:i:s', strtotime($request->input('founded')));
@@ -82,7 +84,7 @@ class GeneralController extends Controller
                 //         }
                 //     }
                 // }
-                echo json_encode($ar=["msg"=>true]);
+                echo json_encode($ar = ["msg" => true]);
                 // $request->session()->flash('success', 'Update successful');
 
                 // return redirect()->back();
@@ -92,5 +94,4 @@ class GeneralController extends Controller
             return response()->json(['message' => $e->getMessage()], 500);
         }
     }
-
 }

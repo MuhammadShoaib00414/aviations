@@ -33,6 +33,7 @@ use App\Http\Controllers\FlightController;
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\RosterController;
+use App\Http\Controllers\FlightTypeController;
 use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HRM\StaffController;
 use App\Http\Controllers\HRM\ReportController;
@@ -440,7 +441,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
-// routes/web.php
         Route::delete('/hr/user/delete-image/{id}', [UserController::class, 'deleteAvatar'])->name('user.delete-avatar');
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
@@ -497,7 +497,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
-        
+        //Flight Type Begin
+        Route::get('flight-types',[FlightTypeController::class,'index'])->name('flight-type.index');
+        Route::get('all-flight-type',[FlightTypeController::class,'allFlightType'])->name('flight-type.allFlightType');
+        Route::post('flight-type/save',[FlightTypeController::class,'store'])->name('flight-type.save');
+        Route::get('flight-type/edit',[FlightTypeController::class,'edit'])->name('flight-type.edit');
+        Route::post('flight-type/update',[FlightTypeController::class,'update'])->name('flight-type.update');
+        Route::delete('flight-type/delete',[FlightTypeController::class,'delete'])->name('flight-type.delete');
+        //Flight Type End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');

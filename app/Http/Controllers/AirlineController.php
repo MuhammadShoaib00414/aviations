@@ -23,7 +23,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 
-// use Validator,DB,Auth;
+use DB,Auth;
 
 class AirlineController extends Controller
 {
