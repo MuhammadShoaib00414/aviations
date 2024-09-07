@@ -393,9 +393,9 @@
             </div>
         </div>
     </div>
-    {{-- @push('scripts')
-        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-        <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
+    @push('scripts')
+        {{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
             $(document).ready(function() {
                 $('#editnewGroup').prop('disabled', true);
@@ -466,6 +466,11 @@
                     serverSide: true,
                     searching: false,
                     lengthChange: false,
+                    fixedHeader: true,  
+                    scrollX: true,  
+                    fixedColumns: {
+                        leftColumns:3,
+                    },
                     ajax: {
                         url: "{{ route('admin.airline.delaycodes.index') }}",
                         data: {
@@ -876,5 +881,5 @@
                 })
             });
         </script>
-    @endpush --}}
+    @endpush 
 </x-default-layout>

@@ -340,6 +340,11 @@
                 "serverSide": true,
                 "ajax": "{{ route('admin.aircraft-type.index') }}",
                 "pageLength": 500,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:2,
+                },
                 "columns": [{
                         "data": "DT_RowIndex",
                         "orderable": true,

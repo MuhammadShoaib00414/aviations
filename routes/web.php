@@ -158,6 +158,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
+        Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
+
+        //Attach License
+        Route::get('/hr/license-approvals/{id}', [StaffController::class, 'hrLicenseApprovals'])->name('hr-licenseapprovals');
+        Route::post('/hr/attach-license', [StaffController::class, 'hrAttachLicense'])->name('hrattachLicense');
+        Route::post('/hr/licenses/upload', [StaffController::class, 'uploadDocument']);
+        Route::post('/hr/licenses/remove', [StaffController::class, 'removeDocument']);
+        Route::get('hr/attach-licenses/history/{id}', [StaffController::class, 'showHistory']);
+        route::delete('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
+
+        // Staff-Roster-Hour
+        Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 

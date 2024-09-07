@@ -189,6 +189,11 @@
             paging: false,
             reportName: "Live Flights",
             lengthChange: false,
+            fixedHeader: true,  
+            scrollX: true,  
+            fixedColumns: {
+                leftColumns:4,
+            },
             ajax: {
                 url: "{{ route('flights.index') }}",
                 type: "GET",

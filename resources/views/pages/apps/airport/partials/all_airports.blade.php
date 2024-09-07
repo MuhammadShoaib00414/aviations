@@ -177,6 +177,12 @@
                 searching: true,
                 enableExport: true,
                 paging: true,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:3,
+                    rightColumns:1,
+                },
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 dom: '<"top"l>rt<"bottom"ip><"clear">',

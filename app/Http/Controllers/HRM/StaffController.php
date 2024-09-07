@@ -45,6 +45,11 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
 use App\Http\Controllers\Controller;
+use App\Models\HRM\AttachLicense;
+use App\Models\HRM\AttachLicenseHistory;
+use App\Models\Admin\ReadAndSign;
+use App\Models\HRM\RosterServiceClient;
+use App\Models\Admin\LicenseApproval;
 
 class StaffController extends Controller
 {
@@ -608,33 +613,30 @@ class StaffController extends Controller
         return response()->json(['success' => 'Service updated successfully'], 200);
     }
 
+    // Read&Sign
     public function readsign($id)
     {
 
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
-            // dd($assets );
-            $userDetail =  Employee::with('user')->find($id);
+            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $reportToPositionId = $userDetail->report_id;
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id', '!=', $id)
+                ->first();
 
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
-
-            $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
-            // dd( $leaves);
-            // return view('assets.index', compact('assets'));
-
-            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+            $readAndSigns = ReadAndSign::where('employee_id',$employee->id)->get();
+            
+            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail','employee','employeesId', 'employeesReportingTo','readAndSigns'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
     }
+
     public function update(Request $request, $id)
     {
 
@@ -945,18 +947,18 @@ class StaffController extends Controller
 
         $selectedPosition = Position::find($request->designation_id);
 
-        $reportToPosition = Position::where('name', $selectedPosition->report_to)->first();
-        $alternateReportToPosition = Position::where('name', $selectedPosition->alternate_report_to)->first();
+        $reportToPosition = Position::where('name', !empty($selectedPosition)?$selectedPosition->report_to:"")->first();
+        $alternateReportToPosition = Position::where('name', !empty($selectedPosition)?$selectedPosition->alternate_report_to:"")->first();
 
         $reportToPositionId = $selectedPosition ? $reportToPosition->id : null;
         $alternateReportToPositionId = $alternateReportToPosition ? $alternateReportToPosition->id : null;
 
         $formattedEmployees = [
-            'id' => $selectedPosition->id,
+            'id' => !empty($selectedPosition)?$selectedPosition->id:"",
             'reportToPositionId' => $reportToPositionId,
             'alternateReportToPositionId' => $alternateReportToPositionId,
-            'name_position' => $selectedPosition->report_to,
-            'alternate_name_position' => $selectedPosition->alternate_report_to, // Initialize alternate name position as empty
+            'name_position' => !empty($selectedPosition)?$selectedPosition->report_to:"",
+            'alternate_name_position' => !empty($selectedPosition)?$selectedPosition->alternate_report_to:"", // Initialize alternate name position as empty
         ];
 
         return response()->json($formattedEmployees);
@@ -1328,5 +1330,200 @@ class StaffController extends Controller
         auth()->loginUsingId(session('adminId'));
         session()->forget('adminId');
         return true;
+    }
+
+    public function updateLastViewedReadSign(Request $request)
+    {
+        $readAndSign = ReadAndSign::find($request->read_id);
+        $readAndSign->viewed_at = now();
+        $readAndSign->save();
+    }
+
+    public function updateSignReadSign(Request $request)
+    {
+        $readAndSign = ReadAndSign::find($request->read_id);
+        $readAndSign->signed_at = now();
+        $readAndSign->save();
+        return redirect()->back()->with('success', 'Signed document successfully');
+    }
+
+    // Staff License Approval
+    public function hrLicenseApprovals($id)
+    {
+        $id = Crypt::decrypt($id);
+        if (\Auth::user()->can('Edit Employee')) {
+            $employee     = Employee::find($id);
+            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $reportToPositionId = $userDetail->report_id;
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id', '!=', $id)
+                ->first();
+
+            $licenseApprovals = LicenseApproval::all();
+            // Show License Attachments
+            $attachLicenses = AttachLicense::where('employee_id', $id)->get();
+
+            return view('pages.apps.hr-module.staff-list.staff-license-approval',
+                compact('userDetail', 'employeesReportingTo', 'employee',
+                 'employeesId','licenseApprovals','attachLicenses'));
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+
+    }
+
+    public function hrAttachLicense(Request $request)
+    {
+
+        $employeeId = Auth::user()->id;
+
+        $employee = Employee::where('user_id', $employeeId)->first();
+        if ($employee == null) {
+            return redirect()->back()->withErrors('Employee does not exist in the HRM system.');
+        }
+
+        $attachLicense = new AttachLicense();
+        $attachLicense->license_id = $request->license_id;
+        $attachLicense->employee_id = $employee->id;
+        $attachLicense->doi = $request->doi;
+        $attachLicense->dex= $request->dex;
+        $attachLicense->created_by = now();
+        $attachLicense->save();
+
+        $getLicenseName = LicenseApproval::where('id', $request->license_id)->first();
+        $licenseName = $getLicenseName->name;
+
+        $attachLicenseHistory = new AttachLicenseHistory();
+        $attachLicenseHistory->attach_license_id = $attachLicense->id;
+        $attachLicenseHistory->previous = 'Added';
+        $attachLicenseHistory->new = 'License: ' . $licenseName .'|'
+            . ' Date of Issue: ' . $attachLicense->doi . '|'
+            . ' Date of Expiry: ' . $attachLicense->dex;
+        $attachLicenseHistory->created_by = $employee->id;
+        $attachLicenseHistory->date = now();
+        $attachLicenseHistory->save();
+
+        return redirect()->back()->with('success', 'License attached successfully');
+    }
+
+    // Upload Document For License
+    public function uploadDocument(Request $request)
+    {
+        $employeeId = Auth::user()->id;
+        $employee = Employee::where('user_id', $employeeId)->first();
+
+        $attachLicense = AttachLicense::find($request->attach_license_id);
+        $previousDocument = $attachLicense->document ?: 'no file';
+
+        if ($request->hasFile('document')) {
+            $file = $request->file('document');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/attach-license-document'), $filename);
+            $attachLicense->document= $filename;
+            $attachLicense->updated_by = now();
+            $attachLicense->save();
+
+
+            $history = new AttachLicenseHistory();
+            $history->attach_license_id= $attachLicense->id;
+            $history->previous = $previousDocument;
+            $history->new = 'Attachment File: ' . $filename;
+            $history->created_by = $attachLicense->employee_id;
+            $history->date = now();
+            $history->save();
+
+            return redirect()->back()->with('success', 'Document uploaded successfully');
+        }
+
+        return redirect()->back()->with('error', 'No file selected or invalid file');
+    }
+
+    // Remove Document For License
+    public function removeDocument(Request $request)
+    {
+        $employeeId = Auth::user()->id;
+        $employee = Employee::where('user_id', $employeeId)->first();
+
+        $attachLicense = AttachLicense::find($request->attach_license_id);
+        $previousDocument = $attachLicense->document;
+        if ($attachLicense) {
+
+            $filePath = public_path('uploads/attach-license-document/' . $previousDocument);
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+
+            $attachLicense->document = null;
+            $attachLicense->save();
+
+            $history = new AttachLicenseHistory();
+            $history->attach_license_id = $attachLicense->id;
+            $history->previous = $previousDocument;
+            $history->new = 'Removed';
+            $history->created_by = $employee->id;
+            $history->date = now();
+            $history->save();
+
+            return redirect()->back()->with('success', 'Document removed successfully');
+        }
+
+        return redirect()->back()->with('error', 'Document not found');
+    }
+
+    // Delete Attach License
+    public function deleteAttachLicense($id)
+    {
+        $attachLicense = AttachLicense::find($id);
+        if (!$attachLicense) {
+            return redirect()->back()->with('error', 'License not found');
+        }
+        $attachLicense->delete();
+
+        // Optionally add logic to track the deletion in history
+//        $history = new AttachLicenseHistory();
+//        $history->attach_license_id = $attachLicense->id;
+//        $history->previous = json_encode($attachLicense);
+//        $history->new = 'Deleted';
+//        $history->created_by = Auth::user()->id;
+//        $history->date = now();
+//        $history->save();
+
+        return redirect()->back()->with('success', 'License deleted successfully');
+    }
+
+// Show History
+    public function showHistory($id)
+    {
+        $attachLicenseHistory = AttachLicenseHistory::where('attach_license_id', $id)->get();
+        return view('pages.apps.hr-module.staff-list.license-history',
+            compact('attachLicenseHistory'));
+    }
+
+ // Staff Roster Hours
+
+    public function staffRosterHour($id)
+    {
+        $id = Crypt::decrypt($id);
+
+        if (\Auth::user()->can('Edit Employee')) {
+            $employee     = Employee::find($id);
+            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $reportToPositionId = $userDetail->report_id;
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id', '!=', $id)
+                ->first();
+            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+                ->with(['rosterService.flight', 'rosterService.slaService'])
+                ->get();
+
+            return view('pages.apps.hr-module.staff-list.staff-roster-hours',
+                compact('userDetail', 'employeesReportingTo', 'employee',
+                    'employeesId','rosterEmployees'));
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+
     }
 }

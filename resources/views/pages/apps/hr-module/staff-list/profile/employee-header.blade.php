@@ -390,7 +390,7 @@
 
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('Read & Sign') }}
                     </a>
                 </li>
@@ -401,8 +401,8 @@
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a href="#licenseapprovals"
-                        class="{{ request()->is('#licenseapprovals') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                    <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                       class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('License Approvals') }}
                     </a>
                 </li>
@@ -413,8 +413,8 @@
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a href="{{url('/rostershours')}}"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                    <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                       class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('Rosters / Hours') }}
                     </a>
                 </li>
@@ -426,6 +426,7 @@
                 </li>
             </ul>
         </div>
+        {{Form::close()}}
     </div>
 
 </div>

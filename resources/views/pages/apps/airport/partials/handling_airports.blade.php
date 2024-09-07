@@ -188,6 +188,11 @@
                 paging: false,
                 reportName: "Export Handling Airports",
                 pageLength: 50,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:4,
+                },
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airports.index') }}",
