@@ -1,21 +1,30 @@
 <div class="row">
-    
+
     @push('styles')
-    <style>
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
-            transform: translateY(0%) scale(0.8);
-        }
-        div.ms-options-wrap {
-            width: 155px!important;
-        }
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
-            transform: translateY(0%) scale(0.8);
-        }
-        div.ms-options-wrap {
-            width: 155px!important;
-        }
-    </style>
-    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+        <style>
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+        </style>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
     {{-- @if (isset($departureCombinedData))
         <form id="saveReportForm" method="POST">
@@ -261,8 +270,30 @@
                             $flights_number = \DB::table('flight_numbers')
                                 ->where('paired_id', $airportName->id)
                                 ->first();
+
+                            // $selected_employee_ids = \DB::table('roster_service_employee')
+                            // // ->where('flight_id', $flight->id)
+                            // ->pluck('employee_id', 'roster_service_id')
+                            // ->toArray();
+
                         @endphp
                         @foreach ($flight->services as $service)
+                            @php
+                                $rosterService = \DB::table('roster_services')
+                                    ->where('flight_id', $flight->id)
+                                    ->where('service_id', $service->id)
+                                    ->first();
+
+                                $selected_employee_ids = [];
+                                if ($rosterService) {
+                                    // Fetch employee_ids from roster_service_employee table where roster_service_id matches
+                                    $selected_employee_ids = \DB::table('roster_service_employee')
+                                        ->where('roster_service_id', $rosterService->id)
+                                        ->pluck('employee_id')
+                                        ->toArray();
+                                }
+                            @endphp
+
                             @if (
                                 ($service->departure_service == 1 && $flight->departure_airport_id == $airportName->id) ||
                                     ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportName->id) ||
@@ -274,12 +305,14 @@
                                     </div>
                                     <div class="input-group w-175px ms-3">
 
-                                        <select name="service_{{ $service->id }}_users[]" multiple  class="input rounded multiselect h-20px" required>
-                                            
+                                        <select name="service_{{ $service->id }}_users[]" multiple
+                                            class="input rounded multiselect h-20px" required>
+
                                             @foreach ($employees as $employee)
                                                 @php $userDetails = $employeeDetails->get($employee->id); @endphp
                                                 @if ($userDetails)
-                                                    <option value="{{ $employee->id }}">
+                                                    <option value="{{ $employee->id }}"
+                                                        {{ ($include_roster_staff == 1 && in_array($employee->id, $selected_employee_ids)) ? 'selected' : '' }}>
                                                         {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
                                                     </option>
                                                 @endif
@@ -302,10 +335,9 @@
     }
 </style>
 @push('scripts')
-{{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
-<script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+    {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        
         $(document).ready(function() {
             $(".toggleTable").hide();
             $(".toggleRow").click(function() {
@@ -314,102 +346,102 @@
         });
     </script>
 
-<script>
-
-    $(document).ready(function() {
-        // Handle delete button click
-        $('.deleteBtn').on('click', function() {
-            // Find the parent row and remove it
-            $(this).closest('.flight-row').remove();
+    <script>
+        $(document).ready(function() {
+            // Handle delete button click
+            $('.deleteBtn').on('click', function() {
+                // Find the parent row and remove it
+                $(this).closest('.flight-row').remove();
+            });
         });
-    });
-  
-    $(document).ready(function() {
-        $('#saveReportButton').on('click', function(event) {
-            event.preventDefault();
-            var formData = new FormData();
-            var hasValidFlight = false;
-            $('#loader').show();
 
-            // Get common form data
-            formData.append('_token', $('input[name="_token"]').val());
-            formData.append('airport_id', $('input[name="airport_id"]').val());
-            formData.append('airline_ids', $('input[name="airline_ids[]"]').val());
-            formData.append('fromDate', $('input[name="fromDate"]').val());
-            formData.append('toDate', $('input[name="toDate"]').val());
+        $(document).ready(function() {
+            $('#saveReportButton').on('click', function(event) {
+                event.preventDefault();
+                var formData = new FormData();
+                var hasValidFlight = false;
+                $('#loader').show();
 
-            formData.append('max_hours', $('input[name="max_hours"]').val());
-            formData.append('min_hours', $('input[name="min_hours"]').val());
-            formData.append('min_res_time', $('input[name="min_res_time"]').val());
-            formData.append('airport_license', $('input[name="airport_license"]').val());
-            formData.append('airline_license', $('input[name="airline_license"]').val());
+                // Get common form data
+                formData.append('_token', $('input[name="_token"]').val());
+                formData.append('airport_id', $('input[name="airport_id"]').val());
+                formData.append('airline_ids', $('input[name="airline_ids[]"]').val());
+                formData.append('fromDate', $('input[name="fromDate"]').val());
+                formData.append('toDate', $('input[name="toDate"]').val());
 
-            // Loop through each flight row
-            $('#saveReportForm .row').each(function() {
-                var row = $(this);
-                var flightId = row.find('input[name="flight_ids[]"]').val();
+                formData.append('max_hours', $('input[name="max_hours"]').val());
+                formData.append('min_hours', $('input[name="min_hours"]').val());
+                formData.append('min_res_time', $('input[name="min_res_time"]').val());
+                formData.append('airport_license', $('input[name="airport_license"]').val());
+                formData.append('airline_license', $('input[name="airline_license"]').val());
 
-                var hasSelectedUsers = false;
+                // Loop through each flight row
+                $('#saveReportForm .row').each(function() {
+                    var row = $(this);
+                    var flightId = row.find('input[name="flight_ids[]"]').val();
 
-                // Loop through each service for the flight
-                row.find('select[name^="service_"]').each(function() {
-                    var serviceSelect = $(this);
-                    var selectedUsers = serviceSelect.val(); // Get selected user IDs
-                    var serviceId = serviceSelect.attr('name').split('_')[
-                        1]; // Extract service_id
+                    var hasSelectedUsers = false;
 
-                    if (selectedUsers && selectedUsers.length > 0) {
-                        hasSelectedUsers = true;
+                    // Loop through each service for the flight
+                    row.find('select[name^="service_"]').each(function() {
+                        var serviceSelect = $(this);
+                        var selectedUsers = serviceSelect.val(); // Get selected user IDs
+                        var serviceId = serviceSelect.attr('name').split('_')[
+                            1]; // Extract service_id
 
-                        // Append flight_id, service_id, and users_id[] to FormData
-                        formData.append('flight_ids[]', flightId);
-                        formData.append(`service_ids[${flightId}][]`, serviceId);
-                        selectedUsers.forEach(function(userId) {
-                            formData.append(
-                                `users_ids[${flightId}][${serviceId}][]`,
-                                userId);
-                        });
+                        if (selectedUsers && selectedUsers.length > 0) {
+                            hasSelectedUsers = true;
+
+                            // Append flight_id, service_id, and users_id[] to FormData
+                            formData.append('flight_ids[]', flightId);
+                            formData.append(`service_ids[${flightId}][]`, serviceId);
+                            selectedUsers.forEach(function(userId) {
+                                formData.append(
+                                    `users_ids[${flightId}][${serviceId}][]`,
+                                    userId);
+                            });
+                        }
+                    });
+
+                    if (hasSelectedUsers) {
+                        hasValidFlight = true;
                     }
                 });
 
-                if (hasSelectedUsers) {
-                    hasValidFlight = true;
+                if (hasValidFlight) {
+                    // If there is at least one flight with selected users, send the form data via AJAX
+                    $.ajax({
+                        url: '{{ route('admin.saveFlightData') }}',
+                        type: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            // Handle success
+                            $('#loader').hide();
+                            location
+                                .reload(); // Optionally reload the page or handle success response
+                        },
+                        error: function(xhr) {
+                            // Handle error
+                            if (xhr.status === 422) {
+                                let errors = JSON.parse(xhr.responseText).errors;
+                                let errorMessage = '';
+                                for (let key in errors) {
+                                    errorMessage += errors[key].join('<br>');
+                                }
+                                $('#reportResult').html('<div class="alert alert-danger">' +
+                                    errorMessage + '</div>');
+                            } else {
+                                console.log(xhr.responseText);
+                                alert('An error occurred. Please try again.');
+                            }
+                        }
+                    });
+                } else {
+                    alert('Please select at least one user for a flight.');
                 }
             });
-
-            if (hasValidFlight) {
-                // If there is at least one flight with selected users, send the form data via AJAX
-                $.ajax({
-                    url: '{{ route('admin.saveFlightData') }}',
-                    type: 'POST',
-                    data: formData,
-                    processData: false,
-                    contentType: false,
-                    success: function(response) {
-                        // Handle success
-                        $('#loader').hide();
-                        location.reload(); // Optionally reload the page or handle success response
-                    },
-                    error: function(xhr) {
-                        // Handle error
-                        if (xhr.status === 422) {
-                            let errors = JSON.parse(xhr.responseText).errors;
-                            let errorMessage = '';
-                            for (let key in errors) {
-                                errorMessage += errors[key].join('<br>');
-                            }
-                            $('#reportResult').html('<div class="alert alert-danger">' +
-                                errorMessage + '</div>');
-                        } else {
-                            console.log(xhr.responseText);
-                            alert('An error occurred. Please try again.');
-                        }
-                    }
-                });
-            } else {
-                alert('Please select at least one user for a flight.');
-            }
         });
-    });
-</script>
+    </script>
 @endpush

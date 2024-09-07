@@ -13,6 +13,7 @@ class RosterServiceClient extends Model
         'roster_id',
         'roster_service_id',
         'employee_id',
+        'is_active',
         'created_at',
         'updated_at'
     ];
