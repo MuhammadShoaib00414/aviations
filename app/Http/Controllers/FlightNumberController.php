@@ -89,7 +89,36 @@ class FlightNumberController extends Controller
 
     public function add(Request $request)
     {   
+        $validator = Validator::make($request->all(),[
+            'type'        =>  ['required'],
+        ]);
+
+        if($validator->fails()){
+            $errors = $validator->errors()->toArray();
+            foreach($errors as $error){
+                return ajax_form_response($error[0], false, 'error_exception');
+            }
+        }
+
+        $msg    =   "";
+        $reply  =   0;
+        $data   =   [];
+        DB::beginTransaction();
         try {
+         
+        } catch (\Exception $e) {
+            DB::rollback();
+            return ajax_form_response($e->getMessage(), false, 'error_exception');
+        }
+
+        if ($reply == 1) {
+            DB::commit();
+            return ajax_form_response($msg, true, '');
+        } else {
+            DB::rollback();
+            return ajax_form_response($msg, false, 'error_exception');
+        }
+        /*try {
             $id = $request->input('id');
             $data = [
                 'id' => $request->id,
@@ -107,7 +136,6 @@ class FlightNumberController extends Controller
                 FlightNumber::where('id', $id)->update($data);
                 $message = 'Flight Number updated successfully';
             } else {
-             
                 FlightNumber::create($data);
                 $message = 'Flight Number created successfully';
             }
@@ -117,7 +145,7 @@ class FlightNumberController extends Controller
         } catch (\Exception $e) {
          
             return response()->json(['message' => 'Error creating record: ' . $e->getMessage()], 500);
-        }
+        }*/
     }
 
     public function edit($id) {

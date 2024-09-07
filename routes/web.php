@@ -66,15 +66,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
-   $command = 'composer update';
-        $output = shell_exec($command);
-
-        if ($output === null) {
-            return "Error: Could not execute the command.";
-        }
-
-        return "<pre>$output</pre>";
-
+   
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
@@ -356,6 +348,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
         Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('ReadAndSign.index');
         Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
+        Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
 
         //Master Aircraft Type
         Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index');
@@ -447,6 +440,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
+// routes/web.php
+        Route::delete('/hr/user/delete-image/{id}', [UserController::class, 'deleteAvatar'])->name('user.delete-avatar');
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
 
