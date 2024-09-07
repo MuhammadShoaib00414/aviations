@@ -7,13 +7,10 @@
     .w-30px {
         width:30px !important;
     }
-    /*#kt_table_all_airports_processing {
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1050; /* Ensures it is above other elements */
-    }*/
+    .select2-container .select2-selection--single .select2-selection__rendered {
+    padding-left: 5px !important;
+    padding-top: 5px !important;
+}
 </style>
 @endpush
 
@@ -142,9 +139,9 @@
                 <th class="px-5" scope="col">Direction</th>
                 <th class="px-5" scope="col">Duration</th>
                 <th class="px-5" scope="col">Distance (km)</th>
-                {{-- 
+                {{--
                 --}}
-                <th class="px-5" scope="col">Actions</th> 
+                <th class="px-5" scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -172,7 +169,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label style="width: 190px;" id="flight_type_id">Flight Type</label>
                             <div class="input-group ">
-                                <select class="form-select fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="flight_type_id" name="flight_type_id">
+                                <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="false" data-placeholder="Select" data-allow-clear="true" id="flight_type_id" name="flight_type_id">
                                     @foreach($flighttypes ?? [] as $flighttype)
                                         <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
                                     @endforeach
@@ -193,7 +190,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="airline_id">Airline</label>
                             <div class="input-group">
-                                <select class="form-select  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id">
+                                <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id">
                                     @foreach($airlines ?? [] as $airline)
                                         <option value="{{ $airline->id }}">{{!empty($airline->icao) ? $airline->icao : ""}} | {{!empty($airline->iata) ? $airline->iata : ""}} | {{ $airline->name }}</option>
                                     @endforeach
@@ -231,7 +228,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                             <div class="input-group">
-                                <select class="form-select  fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
+                                <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
                             </div>
                         </div>
 
@@ -464,7 +461,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 var isChecked = $(this).prop('checked');
                 $('input[class^="select-fn-checkbox"]').prop('checked', isChecked);
             });
-            
+
             $(document).on('change', '.select-fn-checkbox', function() {
                 if ($('.select-fn-checkbox:checked').length === $('.select-fn-checkbox').length) {
                     $("#selectAllFNCheckbox").prop('checked', true);
@@ -583,7 +580,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                                     .responseJSON.message : "Failed to remove flight number";
                                 toastr.error("", errorMessage, '');
                             }
-                           
+
                         });
                     }
                 });
@@ -626,7 +623,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
                 $('#addFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#addFlightNumberModal" });
             });
-            
+
             $(document).on("change","#departure_airport,#arrival_airport",function(){
                 var departure_airport = $("#departure_airport").val();
                 var arrival_airport = $("#arrival_airport").val();
@@ -644,14 +641,14 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 if(dep_air.length > 0 && arr_air.length > 0){
                     var dep_lat     =   dep_air[0].latitude;
                     var dep_long    =   dep_air[0].longitude;
-                    
+
                     var arr_lat     =   arr_air[0].latitude;
                     var arr_long    =   arr_air[0].longitude;
                     var distance = calculateDistance(dep_lat,dep_long,arr_lat,arr_long);
                     $("#distance").val(distance);
                 }
             });
-            
+
             function calculateDistance(lat1, lon1, lat2, lon2) {
                 var R = 6371;
                 var dLat = (lat2 - lat1) * (Math.PI / 180);
@@ -678,7 +675,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 var arrival_airport = $("#arrival_airport").val();
                 var duration = $("#duration").val();
                 var distance = $("#distance").val();
-               
+
                 if (airline_id == "") {
                     flag = false;
                     toastr.error("", "Airline is required.", '');
@@ -703,7 +700,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     flag = false;
                     toastr.error("", "Arrival airport is required.", '');
                 }
-                
+
                 if(flag == true){
                     var requestData = {
                         airline_id: airline_id,
@@ -744,9 +741,9 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
 
         $(document).ready(function() {
-            
 
-            
+
+
 
             /*$('#btnflightNumber').click(function() {
                 var departureAirportInput = $('input[name="departure_airport"]');
@@ -866,7 +863,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 });
 
             });*/
-            
+
             $('#submitBtn').click(function(event) {
                 event.preventDefault();
 
@@ -906,7 +903,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                 $('form').submit();
             });
 
-            
+
             var editedServiceId;
             $(document).on('click', '[id^="editBtn_"]', function() {
                 editedServiceId = $(this).data('service-id');
@@ -990,6 +987,6 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
             });
         });
 
-        
+
     </script>
 @endpush
