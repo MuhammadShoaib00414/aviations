@@ -1,11 +1,5 @@
 <div class="add-search row align-items-center mt-md-1">
-{{--    <div class="add-button px-0 col-11 ms-3 col-lg-3 text-md-start">--}}
-{{--        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"--}}
-{{--                data-bs-target="#addnewlicensemodal">--}}
-{{--            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>--}}
-{{--            Add New Licenses/Approval--}}
-{{--        </button>--}}
-{{--    </div>--}}
+
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
@@ -158,171 +152,7 @@
 
 @push('scripts')
     <script>
-        {{--$(document).ready(function () {--}}
-        {{--    $('#editlicensemodal').on('hide.bs.modal', function () {--}}
-        {{--        $('#serviceList').empty();--}}
-        {{--        $('#licenseName').empty().select2('destroy'); // Destroy the select2 instance--}}
-        {{--        $('#attachlicense_id').val('');--}}
-        {{--    });--}}
-
-        {{--    // Table Index Data--}}
-        {{--    var licenceapprovaltable = $('#licenseApprovalTable').DataTable({--}}
-        {{--        "processing": true,--}}
-        {{--        "serverSide": true,--}}
-        {{--        "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",--}}
-        {{--        "pageLength": 500,--}}
-        {{--        "columns": [--}}
-        {{--            {--}}
-        {{--                "data": "DT_RowIndex",--}}
-        {{--                "orderable": true--}}
-        {{--            },--}}
-        {{--            {--}}
-        {{--                "data": "name",--}}
-        {{--                "class": "text-nowrap"--}}
-        {{--            },--}}
-        {{--            {--}}
-        {{--                "data": "abbr",--}}
-        {{--                "class": "text-nowrap"--}}
-        {{--            },--}}
-        {{--            {--}}
-        {{--                "data": "licence_name",--}}
-        {{--                "class": "text-nowrap"--}}
-        {{--            },--}}
-        {{--            {--}}
-        {{--                "data": "action",--}}
-        {{--                "class": "text-nowrap",--}}
-        {{--                "orderable": false,--}}
-        {{--                "searchable": false--}}
-        {{--            }--}}
-        {{--        ],--}}
-        {{--        order: [[1, 'ASC']]--}}
-        {{--    });--}}
-
-        {{--    $('[data-kt-docs-table-filter="search"]').on('keyup', function() {--}}
-        {{--        var searchText = $(this).val();--}}
-        {{--        licenceapprovaltable.search(searchText).draw();--}}
-        {{--    });--}}
-
-        {{--    $(document).on('click', '.editBtn', function () {--}}
-        {{--        var service_id = $(this).data('id');--}}
-        {{--        $.ajax({--}}
-        {{--            url: '/fetch-license/' + service_id,--}}
-        {{--            type: 'GET',--}}
-        {{--            success: function (response) {--}}
-
-        {{--                var serviceList = $('#serviceList');--}}
-        {{--                serviceList.empty();--}}
-        {{--                serviceList.append('<option value="' + response.service.id + '">' + response.service.abbr + '</option>');--}}
-
-        {{--                var licenseList = $('#licenseName');--}}
-        {{--                licenseList.empty();--}}
-        {{--                $.each(response.licenses, function (index, license) {--}}
-        {{--                    licenseList.append('<option value="' + license.id + '">' + license.name + '</option>');--}}
-        {{--                });--}}
-
-
-        {{--                $('#attachlicense_id').val(service_id);--}}
-
-        {{--                $('#licenseName').select2({--}}
-        {{--                    dropdownParent: "#editlicensemodal",--}}
-        {{--                    closeOnSelect: false,--}}
-        {{--                });--}}
-        {{--                $('#editlicensemodal').modal('show');--}}
-        {{--            },--}}
-        {{--        });--}}
-        {{--    });--}}
-
-        {{--    $(document).on('click', '#attachlicenseBtn', function (e) {--}}
-        {{--        e.preventDefault();--}}
-
-        {{--        var attachlicense_id = $('#attachlicense_id').val();--}}
-        {{--        var airlineId = $('#airline_id').val();--}}
-        {{--        var licenseIds = $('#licenseName').val();--}}
-        {{--        var serviceId = $('#serviceList').val();--}}
-
-        {{--        $.ajax({--}}
-        {{--            url: '/attach-license',--}}
-        {{--            type: 'POST',--}}
-        {{--            data: {--}}
-        {{--                _token: '{{ csrf_token() }}',--}}
-        {{--                attachlicense_id: attachlicense_id,--}}
-        {{--                airline_id: airlineId,--}}
-        {{--                license_ids: licenseIds,--}}
-        {{--                service_id: serviceId--}}
-        {{--            },--}}
-        {{--            success: function (response) {--}}
-        {{--                if (response.success) {--}}
-        {{--                    // Close modal and show success message--}}
-        {{--                    $('#editlicensemodal').modal('hide');--}}
-        {{--                    Swal.fire({--}}
-        {{--                        icon: 'success',--}}
-        {{--                        title: 'Success',--}}
-        {{--                        text: 'License attached successfully.',--}}
-        {{--                        showConfirmButton: false,--}}
-        {{--                        timer: 1500--}}
-        {{--                    });--}}
-        {{--                    // Reload table--}}
-        {{--                    $('#licenseApprovalTable').DataTable().ajax.reload();--}}
-
-        {{--                }--}}
-        {{--            },--}}
-        {{--            error: function (xhr, status, error) {--}}
-        {{--                Swal.fire({--}}
-        {{--                    icon: 'error',--}}
-        {{--                    title: 'Error',--}}
-        {{--                    text: 'Failed to attach license: ' + error--}}
-        {{--                });--}}
-        {{--            }--}}
-        {{--        });--}}
-        {{--    });--}}
-
-        {{--    $(document).on('click', '.deleteLicenseBtn', function (e) {--}}
-        {{--        e.preventDefault();--}}
-
-        {{--        var id = $(this).data('id');--}}
-
-        {{--        Swal.fire({--}}
-        {{--            title: 'Are you sure?',--}}
-        {{--            text: 'You are about to detach all licenses from this approval.',--}}
-        {{--            icon: 'warning',--}}
-        {{--            showCancelButton: true,--}}
-        {{--            confirmButtonColor: '#3085d6',--}}
-        {{--            cancelButtonColor: '#d33',--}}
-        {{--            confirmButtonText: 'Yes, detach it!',--}}
-        {{--            cancelButtonText: 'Cancel'--}}
-        {{--        }).then((result) => {--}}
-        {{--            if (result.isConfirmed) {--}}
-        {{--                $.ajax({--}}
-        {{--                    url: '/license/detach/' + id,--}}
-        {{--                    type: 'DELETE',--}}
-        {{--                    headers: {--}}
-        {{--                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')--}}
-        {{--                    },--}}
-        {{--                    success: function (response) {--}}
-        {{--                        Swal.fire({--}}
-        {{--                            icon: 'success',--}}
-        {{--                            title: 'Success',--}}
-        {{--                            text: 'License detached successfully.',--}}
-        {{--                            showConfirmButton: false,--}}
-        {{--                            timer: 1500--}}
-        {{--                        });--}}
-
-        {{--                        // Reload table after deletion--}}
-        {{--                        $('#licenseApprovalTable').DataTable().ajax.reload();--}}
-        {{--                    },--}}
-        {{--                    error: function (xhr, status, error) {--}}
-        {{--                        Swal.fire({--}}
-        {{--                            icon: 'error',--}}
-        {{--                            title: 'Error',--}}
-        {{--                            text: 'Failed to detach license: ' + error--}}
-        {{--                        });--}}
-        {{--                    }--}}
-        {{--                });--}}
-        {{--            }--}}
-        {{--        });--}}
-        {{--    });--}}
-
-        {{--});--}}
+        
         $(document).ready(function () {
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
             $('#editlicensemodal').on('hide.bs.modal', function () {
@@ -361,14 +191,14 @@
             });
 
             // Handle the edit button click and fetch license data through AJAX
-            $(document).on('click', '.editBtn', function () {
+            $(document).on('click', '.editLicenseBtn', function () {
                 var service_id = $(this).data('id');
                 $.ajax({
                     url: '/fetch-license/' + service_id,
                     type: 'GET',
                     beforeSend: function () {
                         // Disable the button to prevent multiple requests
-                        $('.editBtn').prop('disabled', true);
+                        $('.editLicenseBtn').prop('disabled', true);
                     },
                     success: function (response) {
                         // Populate service and license data
@@ -392,7 +222,7 @@
                     },
                     complete: function () {
                         // Re-enable the edit button after the request completes
-                        $('.editBtn').prop('disabled', false);
+                        $('.editLicenseBtn').prop('disabled', false);
                     },
                     error: function (error) {
                         console.log('Error fetching license details:', error);
