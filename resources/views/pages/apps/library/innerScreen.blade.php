@@ -283,6 +283,11 @@
                 processing: true,
                 serverSide: true,
                 searching: true,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:3,
+                },
                 ajax: {
                     url: "{{ route('admin.ReadAndSign_filter.index') }}",
                     type: "GET",
@@ -338,6 +343,11 @@
                 processing: true,
                 serverSide: true,
                 searching: true,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:4,
+                },
                 ajax: {
                     url: "{{ route('admin.ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
                     type: "GET",

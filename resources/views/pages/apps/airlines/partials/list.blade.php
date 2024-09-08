@@ -4,7 +4,7 @@
     @endsection
 
     @push('styles')
-        <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
         {{-- <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css"> --}}
@@ -59,16 +59,14 @@
                     <div class="col-lg-6 col-sm-12">
                         <div class="row">
                             <div class="col">
-                                <label
-                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">ICAO</label>
+                                <label class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">ICAO</label>
                             </div>
                             <div class="col">
-                                <label
-                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA</label>
+                                <label class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA</label>
                             </div>
                             <div class="col">
-                                <label
-                                    class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA Form</label>
+                                <label class="h-25px w-100 text-center BlueBg text-white ms-2 py-1 mb-0">IATA
+                                    Form</label>
                             </div>
                             <div class="col">
                                 <label
@@ -78,23 +76,23 @@
                         <div class="row">
                             <div class="col">
                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
-                                    value="{{ $airline_code->icao }}">
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="icao"
+                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
-                                    value="{{ $airline_code->iata }}">
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata"
+                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name=""
                                     value="123">
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
-                                    value="{{ $airline_code->callsign }}">
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="callsign"
+                                    id="callsign_data" value="{{ $airline_code->callsign }}">
                             </div>
                         </div>
                     </div>
@@ -111,7 +109,7 @@
                         </a>
                     </div>
                 </div>
-                
+
                 <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
@@ -229,8 +227,8 @@
         </div>
     </div>
 
-    <div class="modal fade" id="addaircraft" tabindex="-1" role="dialog"
-                        aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addaircraft" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <form id="create-modal-form">
                 <div class="modal-content" style="background: #F4F6FC;">
@@ -243,8 +241,7 @@
                             Add New Aircraft
                         </h5>
 
-                        <button type="button" class="close" data-bs-dismiss="modal"
-                            aria-label="Close"
+                        <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close"
                             style="color: white;background: #f30012;border: none;border-radius: 100%;width: 25px;height: 25px;">
                             <span aria-hidden="true"
                                 style="font-size: 22px;position: relative;top: -6px;left:-2px">×</span>
@@ -259,8 +256,7 @@
                                     Registration</label>
 
 
-                                <input type="text" name="registration"
-                                    style="width:55%;border: none;">
+                                <input type="text" name="registration" style="width:55%;border: none;">
                             </div>
                             <div class="col-sm-12">
                                 <label
@@ -312,8 +308,7 @@
                                     Number</label>
 
 
-                                <input type="text" style="width:55%;border: none;"
-                                    name="linenumber">
+                                <input type="text" style="width:55%;border: none;" name="linenumber">
                             </div>
                             <div class="col-sm-12">
                                 <label
@@ -321,8 +316,7 @@
                                     Flight</label>
 
 
-                                <input type="text" style="width:55%;border: none;"
-                                    name="firstflight">
+                                <input type="text" style="width:55%;border: none;" name="firstflight">
                             </div>
                             <div class="col-sm-12">
                                 <label
@@ -340,8 +334,7 @@
 
 
 
-                                <label
-                                    style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">F</label><input
+                                <label style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">F</label><input
                                     type="text" style="width: 7%;border: none;"><label
                                     style="padding: 0px 0px 0px 10px;width: 6%;text-align: left;">C</label><input
                                     type="text" style="width: 7%;border: none;"><label
@@ -392,8 +385,7 @@
                                 Flight Type</label>
 
 
-                            <select type="text"
-                                style="width:55%;border: none;height: 22px;"></select>
+                            <select type="text" style="width:55%;border: none;height: 22px;"></select>
                         </div>
                         <div class="col-sm-12">
                             <label
@@ -469,8 +461,7 @@
                                 Distance (km)<span style="color:red">*</span></label>
 
 
-                            <input type="text" style="width:55%;border: none;height: 22px;"
-                                value="1085.43">
+                            <input type="text" style="width:55%;border: none;height: 22px;" value="1085.43">
                         </div>
                         <div class="col-sm-12">
                             <p style="margin-left:6%;font-size: 0.66rem;color: red;">*Note that the
@@ -491,12 +482,12 @@
     </div>
 
     @push('scripts')
-    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-    <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
-    {{-- <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
-    
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+        {{-- <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
+
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
             function activateTabBasedOnURL() {
@@ -511,12 +502,12 @@
                     columns: 1,
                     texts: {
                         placeholder: 'Select',
-                        search     : 'Search'
+                        search: 'Search'
                     },
                     search: true,
                     selectAll: true
                 });
-                
+
                 activateTabBasedOnURL();
             });
         </script>

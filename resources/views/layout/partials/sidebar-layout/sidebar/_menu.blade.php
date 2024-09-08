@@ -153,6 +153,14 @@
                         </div>
                     </div>
                     <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.flight-type.index') }}" target="_blank" >
+                            <span class="menu-bullet ms-8">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Flight Type</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Flight-Number') }}" target="_blank" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
@@ -290,7 +298,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="Staff-Reports" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -346,7 +354,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="#" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('My-duties')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>

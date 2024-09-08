@@ -154,6 +154,12 @@
                 paging: false,
                 reportName: "Export Handling Airlines Services",
                 lengthChange: false,
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2,
+                    rightColumns: 1
+                },
                 ajax: {
                     url: "{{ route('admin.services.index') }}",
                     data: {

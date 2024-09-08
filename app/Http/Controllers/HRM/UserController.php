@@ -856,11 +856,11 @@ class UserController extends Controller
             $user->avatar = null;
             $user->save();
             // return redirect()->back()->with('success', 'File uploaded successfully.');`
-            session()->flash('success', 'File uploaded successfully.');
+            session()->flash('success', 'Avatar deleted successfully.');
 
             return response()->json(['success' => true]);
         }
-        session()->flash('success', 'User or image not found.');
+        session()->flash('error', 'No avatar to delete.');
 
         return response()->json(['success' => true]);
         // return response()->json(['success' => 'User or image not found']);

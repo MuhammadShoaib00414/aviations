@@ -165,7 +165,7 @@
                             </div>
                         </div> --}}
                     </div>
-                </form>
+                
                 <div id="reportResults" class="mt-4"></div>
                 <hr>
                 <div class="row">
@@ -183,20 +183,22 @@
                             </p>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
+                    
+                    <div class="col-lg-3 col-sm-6 d-flex">
                         <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="radio"
-                                name="flexRadioDefault2" id="flexRadioDefault2">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
+                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                id="manual_roster" name="manual_roster">
+                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
                                 Manual Roster
                             </p>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
+
+                    <div class="col-lg-3 col-sm-6 d-flex">
                         <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value=""
-                                id="flexCheckDefault4">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexCheckDefault4">
+                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                id="include_roster_staff" name="include_roster_staff">
+                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
                                 Include Rostered Staff
                             </p>
                         </div>
@@ -291,6 +293,7 @@
 
                         </div>
                     </div>
+                </form>
                 </div>
                 <hr>
                 <div class="flights-content px-3">
