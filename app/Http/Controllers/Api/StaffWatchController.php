@@ -45,6 +45,9 @@ class StaffWatchController extends Controller
         $flights                = [];
         $response               = [];
 
+        $start_datetime         = [(string)$startDate->year, $startDate->month - 1, (string)$startDate->day, (string)$startDate->hour, $startDate->minute, 0];
+        $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
+
         $flightSchedules        = FlightSequences::with(
                                     'departureAirport', 'arrivalAirport','airline', 'aircraft',
                                     'aircraft.aircraftType:id,icao'
@@ -76,27 +79,58 @@ class StaffWatchController extends Controller
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
             $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+            $employee_name  = $employee->first_name.' '.$employee->last_name;
 
-            $start_datetime = [
-                (string)$startDate->year, $startDate->month - 1, (string)$startDate->day,
-                (string)$startDate->hour, $startDate->minute, 0
-            ];
-            $end_datetime   = [
-                (string)$endDate->year, $endDate->month - 1, (string)$endDate->day,
-                (string)$endDate->hour, $endDate->minute, 0
-            ];
+            /*$jsonData[] = [
+                'start_date'    => $start_datetime,
+                'end_date'      => $end_datetime,
+                "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                'className'     => "unassigned",
+                'content'       => "<div class='row fw-flight-item'>
+                                        <div class='col-12 flightStandard'>
+                                            <span class='staff_watch_box_center_100'>Unassigned Staff</span>
+                                        </div>
+                                    </div>"
+            ];*/
 
             $jsonData[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
-                "group"         => "<a data-id='{$employee->id}' target='_blank' href='#'>{$employee->first_name} {$employee->last_name}</a>",
-                'className'     => "unassigned",
-                'content'       => "<div class='row fw-flight-item'>
+                "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                'className'     => "leave",
+                'content'       => "<div class='row fw-flight-item' data-location='MUC' data-u data-staff='{$employee_name}' data-leave='NOT AVAILABLE' data-from='2024-09-05 00:00:00' data-to='2024-09-05 23:59:00' data-rmks='-' data-airline=''>
                                         <div class='col-12 flightStandard'>
-                                            <span class='staff_watch_box_center_100 text-center w-100'>Unassigned Staff</span>
+                                            <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                                         </div>
                                     </div>"
             ];
+
+            /*$jsonData[] = [
+                'start_date'    => $start_datetime,
+                'end_date'      => $end_datetime,
+                "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                'className'     => "day_off",
+                'content'       => "<div class='row fw-flight-item' data-location='MUC' data-u data-staff='{$employee_name}' data-leave='DAY OFF' data-from='2024-09-05 00:00:00' data-to='2024-09-05 23:59:00' data-rmks='-' data-airline=''>
+                                        <div class='col-12 flightStandard'>
+                                            <span class='staff_watch_box_center_100'>DAY OFF</span>
+                                        </div>
+                                    </div>"
+            ];*/
+
+            /*$jsonData[] = [
+                'start_date'    => $start_datetime,
+                'end_date'      => $end_datetime,
+                "group"         => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                'className'     => "GATE",
+                'content'       => "<div class='row fw-flight-item' data-id='{$employee->id}' data-service_type='departure_service' data-airline_service_id='1110' data-sla='GATE' data-flight_id='817020'>
+                                        <div class='col-12 flightStandard dep'>
+                                            <span class='staff_watch_box_left'>GATE</span>
+                                            <span class='staff_watch_box_center_empty'></span>
+                                            <span class='staff_watch_box_right'>BA 919</span>
+                                        </div>
+                                    </div>"
+            ];*/
+
         }
 
         $response['start_visible_period']       = $startDate;
