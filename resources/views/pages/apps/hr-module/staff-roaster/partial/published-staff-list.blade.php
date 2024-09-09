@@ -467,7 +467,7 @@
 
                                                                         <tr>
                                                                             <td>{{ $loop->iteration }}</td>
-                                                                            <td>{{ $flight->flight_info ?? 'N/A' }}
+                                                                        <td>{{ $flight->flight_info ?? 'N/A' }}
                                                                             </td>
                                                                             <td class="text-nowrap">
                                                                                 {{ $departure_airport->iata_code ?? 'N/A' }}
@@ -511,7 +511,7 @@
             </table>
         </div>
     </div>
-    <div class="tab-pane fade  " id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
+    <div class="tab-pane fade" id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
             @include('pages.apps.hr-module.staff-roaster.partial.flights')
         </div>

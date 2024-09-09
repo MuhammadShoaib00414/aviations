@@ -75,7 +75,7 @@ class RosterController extends Controller
                 $decryptedId = decrypt($request->query('key'));
                 // Now you can use the decrypted ID, for example:
                 $selectedRoster = Roster::find($decryptedId);
-
+// dd($selectedRoster);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 $airlines = DB::table('airline')->get();
                 $draftPublishedAirline = Roster::get();
@@ -140,7 +140,9 @@ class RosterController extends Controller
             }
         }
         // dd('sa');
-        $selectedRoster = Roster::where('status', 1)->pluck('id');
+        $selectedRosters = Roster::where('status', 1)->pluck('id');
+
+        $selectedRoster = Roster::first();
 
         // Existing code to fetch data
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
@@ -152,7 +154,7 @@ class RosterController extends Controller
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
-        $groupedRosters = $rosters->whereIn('roster_id', $selectedRoster)->groupBy('employee_id');
+        $groupedRosters = $rosters->whereIn('roster_id', $selectedRosters)->groupBy('employee_id');
         // Pass all necessary data to the view, including the decrypted ID if available
         return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
             'airports',
