@@ -323,9 +323,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Airline</option>
-                                    <option value="1">Airline 1</option>
-                                    <option value="2">Airline 2</option>
-                                    <option value="3">Airline 3</option>
+                                    <option value="1">AEE | A3</option>
+                                    <option value="2">EIN | EI</option>
+                                    <option value="3">BAW | BA</option>
                                     <option value="4">Airline 4</option>
                                 </select>
                             </div>
@@ -341,9 +341,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Departure Airport</option>
-                                    <option value="1">Departure Airport 1</option>
-                                    <option value="2">Departure Airport 2</option>
-                                    <option value="3">Departure Airport 3</option>
+                                    <option value="1">Departure EDDF | FRA</option>
+                                    <option value="2">Departure EDDH | HAM</option>
+                                    <option value="3">Departure EDDL | DUS</option>
                                     <option value="4">Departure Airport 4</option>
                                 </select>
                             </div>
@@ -353,9 +353,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Department</option>
-                                    <option value="1">Arrival Airport 1</option>
-                                    <option value="2">Arrival Airport 2</option>
-                                    <option value="3">Arrival Airport 3</option>
+                                    <option value="1">Arrival EDDF | FRA</option>
+                                    <option value="2">Arrival EDDH | HAM</option>
+                                    <option value="3">Arrival EDDL | DUS</option>
                                     <option value="4">Arrival Airport 4</option>
                                 </select>
                             </div>
@@ -434,9 +434,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Airline</option>
-                                    <option value="1">Airline 1</option>
-                                    <option value="2">Airline 2</option>
-                                    <option value="3">Airline 3</option>
+                                    <option value="1">AEE | A3</option>
+                                    <option value="2">EIN | EI</option>
+                                    <option value="3">BAW | BA</option>
                                     <option value="4">Airline 4</option>
                                 </select>
                             </div>
@@ -458,9 +458,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Departure Airport</option>
-                                    <option value="1">Departure Airport 1</option>
-                                    <option value="2">Departure Airport 2</option>
-                                    <option value="3">Departure Airport 3</option>
+                                    <option value="1">Departure EDDF | FRA</option>
+                                    <option value="2">Departure EDDH | HAM</option>
+                                    <option value="3">Departure EDDL | DUS</option>
                                     <option value="4">Departure Airport 4</option>
                                 </select>
                             </div>
@@ -470,9 +470,9 @@
                             <div class="input-group ms-6">
                                 <select type="text" class="input rounded">
                                     <option selected="" disabled="">Department</option>
-                                    <option value="1">Arrival Airport 1</option>
-                                    <option value="2">Arrival Airport 2</option>
-                                    <option value="3">Arrival Airport 3</option>
+                                    <option value="1">Arrival EDDF | FRA</option>
+                                    <option value="2">Arrival EDDH | HAM</option>
+                                    <option value="3">Arrival EDDL | DUS</option>
                                     <option value="4">Arrival Airport 4</option>
                                 </select>
                             </div>

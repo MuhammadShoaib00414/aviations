@@ -455,7 +455,7 @@
                                         <div class="row">
                                             <div class="col-5">
                                                 <label class="col-text-dark text-dark"
-                                                    for="emergency_contact_number">{{ __('Emergency Contact Num') }}</label>
+                                                    for="emergency_contact_number">{{ __('Emergency Contact No.') }}</label>
                                             </div>
                                             <div class="col-7 px-0">
                                                 <input type="tel" class="input h-25px rounded"

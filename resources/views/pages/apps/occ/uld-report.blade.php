@@ -42,26 +42,23 @@
         <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
             <label class="w-70px">Airline</label>
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">Select Airline</option>
-                <option value="airline1">Airline 1</option>
-                <option value="airline2">Airline 2</option>
-                <option value="airline3">Airline 3</option>
+                     <option value="airline1">AEE | A3</option>
+                <option value="airline2">EIN | EI</option>
+                <option value="airline3">BAW | BA</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-70px">Airport</label>
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">Select Airport</option>
-                <option value="airline1">Airport 1</option>
-                <option value="airline2">Airport 2</option>
-                <option value="airline3">Airport 3</option>
+                     <option value="airline1">EDDF | FRA</option>
+                <option value="airline2">EDDH | HAM</option>
+                <option value="airline3">EDDL | DUS</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-70px">Type</label>
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">Select Type</option>
-                <option value="airline1">Type 1</option>
+                     <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
@@ -755,17 +752,15 @@
                 <div class="col-lg-2 col-sm-6 mt-4 d-flex">
                     <label class="w-75px">Airline</label>
                     <select class="input rounded h-25px" >
-                        <option value="" disabled="" selected="">Select Airline</option>
-                        <option value="airline1">Airline 1</option>
-                        <option value="airline2">Airline 2</option>
-                        <option value="airline3">Airline 3</option>
+                                     <option value="airline1">AEE | A3</option>
+                        <option value="airline2">EIN | EI</option>
+                        <option value="airline3">BAW | BA</option>
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4  d-flex">
                     <label class="w-100px">Uld Type</label>
                     <select class="input rounded h-25px" >
-                        <option value="" disabled="" selected="">Select Type</option>
-                        <option value="airline1">Type 1</option>
+                                     <option value="airline1">Type 1</option>
                         <option value="airline2">Type 2</option>
                         <option value="airline3">Type 3</option>
                     </select>

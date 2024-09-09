@@ -53,10 +53,9 @@
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-60px">Airport</label>
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">Select Airport</option>
-                <option value="airline1">Airport 1</option>
-                <option value="airline2">Airport 2</option>
-                <option value="airline3">Airport 3</option>
+                     <option value="airline1">EDDF | FRA</option>
+                <option value="airline2">EDDH | HAM</option>
+                <option value="airline3">EDDL | DUS</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
@@ -87,8 +86,7 @@
             <label class="w-60px">Year</label>
 
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
+                     <option value="flight1">2023</option>
                 <option value="flight2">2022</option>
                 <option value="flight3">2021</option>
             </select>
@@ -97,8 +95,7 @@
             <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
             <label class="w-45px mt-4 fs-5">Month</label>
             <select class="input w-115px rounded h-25px">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">Jan</option>
+                     <option value="flight1">Jan</option>
                 <option value="flight2">Feb</option>
                 <option value="flight3">Mar</option>
             </select>

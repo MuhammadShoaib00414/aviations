@@ -31,7 +31,7 @@
     </div>
     <div class="data-table table-responsive align-middle mt-3">
         <h4>Template</h4>
-        <div class="row tempHeader darkbluebg text-Light w-100">
+        <div class="row tempHeader BlueBg text-Light w-100">
             <div class="col-11">
                 <h5 class="text-light mt-2 ms-2">Uploaded Staff</h5>
             </div>
@@ -50,23 +50,23 @@
         <table class="table align-middle tableStandard mt-4">
             <thead class="text-center" id="p1">
                 <tr class="align-middle">
-                    <th>Staff Number</th>
-
-                    <th>First Name, Last Name</th>
-
-                    <th>DOB</th>
-                    <th>DOJ</th>
-                    <th>Cost Center</th>
-                    <th>Station</th>
-                    <th>Email</th>
-                    <th>Department</th>
-                    <th>Position</th>
+                    <th class="px-5 text-nowrap">Staff Number</th>
+                    <th class="px-5 text-nowrap">First Name</th>
+                    <th class="px-5 text-nowrap">Last Name</th>
+                    <th class="px-5 text-nowrap">DOB</th>
+                    <th class="px-5 text-nowrap">DOJ</th>
+                    <th class="px-5 text-nowrap">Cost Center</th>
+                    <th class="px-5 text-nowrap">Station</th>
+                    <th class="px-5 text-nowrap">Email</th>
+                    <th class="px-5 text-nowrap">Department</th>
+                    <th class="px-5 text-nowrap">Position</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>0001</td>
-                    <td >Peter Krause</td>
+                    <td >Peter</td>
+                    <td >Krause</td>
                     <td >01 01 90</td>
                     <td>01 01 15 </td>
                     <td>105</td>

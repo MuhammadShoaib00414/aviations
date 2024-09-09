@@ -43,26 +43,23 @@
         <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
             <label class="w-60px">Airline</label>
             <select class="input w-115px rounded h-25px" fdprocessedid="a7x0d">
-                <option value="" disabled="" selected="">Select Airline</option>
-                <option value="airline1">Airline 1</option>
-                <option value="airline2">Airline 2</option>
-                <option value="airline3">Airline 3</option>
+                     <option value="airline1">AEE | A3</option>
+                <option value="airline2">EIN | EI</option>
+                <option value="airline3">BAW | BA</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-60px">Airport</label>
             <select class="input w-115px rounded h-25px" fdprocessedid="3zo7p7">
-                <option value="" disabled="" selected="">Select Airport</option>
-                <option value="airline1">Airport 1</option>
-                <option value="airline2">Airport 2</option>
-                <option value="airline3">Airport 3</option>
+                     <option value="airline1">EDDF | FRA</option>
+                <option value="airline2">EDDH | HAM</option>
+                <option value="airline3">EDDL | DUS</option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-60px">Type</label>
             <select class="input w-115px rounded h-25px" fdprocessedid="pf8wp2">
-                <option value="" disabled="" selected="">Select Type</option>
-                <option value="airline1">Type 1</option>
+                     <option value="airline1">Type 1</option>
                 <option value="airline2">Type 2</option>
                 <option value="airline3">Type 3</option>
             </select>
@@ -104,8 +101,7 @@
             <label class="w-60px">Year</label>
 
             <select class="input w-115px rounded h-25px" fdprocessedid="1ucp9a">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">2023</option>
+                     <option value="flight1">2023</option>
                 <option value="flight2">2022</option>
                 <option value="flight3">2021</option>
             </select>
@@ -114,8 +110,7 @@
             <label class="w-115px">Month</label>
 
             <select class="input w-115px rounded h-25px" fdprocessedid="hz4ws8">
-                <option value="" disabled="" selected="">None</option>
-                <option value="flight1">Jan</option>
+                     <option value="flight1">Jan</option>
                 <option value="flight2">Feb</option>
                 <option value="flight3">Mar</option>
             </select>

@@ -185,7 +185,7 @@
                                 <td>
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                         @can('Edit Leave Type')
-                                            <button type="button" class="editBtn" data-bs-toggle="modal"
+                                            <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                                 data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                         @endcan
                                         @can('Delete Leave Type')
