@@ -193,13 +193,7 @@
                            @include('pages.apps.hr-module.staff-list.profile.employee-leave-request')
                         </div>
                         <div class="tab-pane fade" id="attendance">
-                            {{-- <div class="card-header">
-                            <h5 class="mb-0">{{ __('Attendance') }}</h5>
-                            <small>{{ __('Coming soon') }}</small>
-                        </div> --}}
-                            <div class="card-body">
-                                <strong>Coming soon page</strong>
-                            </div>
+                            @include('pages.apps.hr-module.staff-list.profile.attendence')
                         </div>
                         <div class="tab-pane fade" id="skills">
                             {{-- <div class="card-header">

@@ -23,7 +23,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 
-// use Validator,DB,Auth;
+use DB,Auth;
 
 class AirlineController extends Controller
 {
@@ -319,7 +319,7 @@ class AirlineController extends Controller
         $iata_code = Airport::select('iata_code')->get();
         $services = Service::all();
         $airlineId = $airlineId->id;
-        // $flighttypes = Flighttype::all();
+        $flighttypes = Flighttype::all();
         $slaData = Sla::where('airline_id', $airlineId)->get();
         $folders = LibraryClosure::where('airline_id', $id)->get();
 
@@ -337,7 +337,7 @@ class AirlineController extends Controller
                 'users' => $users,
                 'locations' => $locations,
                 'folders' => $folders,
-                // 'flighttypes' => $flighttypes,
+                'flighttypes' => $flighttypes,
                 'generalInfo' => $generalInfo,
                 'slaData' => $slaData,
                 'id' => $id,

@@ -471,6 +471,11 @@
                     processing: true,
                     serverSide: true,
                     searching: true,
+                    fixedHeader: true,  
+                    scrollX: true,  
+                    fixedColumns: {
+                        leftColumns:4,
+                    },
                     ajax: {
                         url: "{{ route('admin.library.index') }}",
                         data: function (d) {

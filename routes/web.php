@@ -33,6 +33,7 @@ use App\Http\Controllers\FlightController;
 use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\RosterController;
+use App\Http\Controllers\FlightTypeController;
 use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HRM\StaffController;
 use App\Http\Controllers\HRM\ReportController;
@@ -66,7 +67,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 */
 
 Route::get('/clear-cache', function () {
-   
+
     Artisan::call('config:clear');
     Artisan::call('config:cache');
     Artisan::call('cache:clear');
@@ -128,7 +129,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/user-management/permissions', PermissionManagementController::class);
     });
 
-    
+
     Route::name('hr.')->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -157,6 +158,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+        Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
+        Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
+
+        //Attach License
+        Route::get('/hr/license-approvals/{id}', [StaffController::class, 'hrLicenseApprovals'])->name('hr-licenseapprovals');
+        Route::post('/hr/attach-license', [StaffController::class, 'hrAttachLicense'])->name('hrattachLicense');
+        Route::post('/hr/licenses/upload', [StaffController::class, 'uploadDocument']);
+        Route::post('/hr/licenses/remove', [StaffController::class, 'removeDocument']);
+        Route::get('hr/attach-licenses/history/{id}', [StaffController::class, 'showHistory']);
+        route::delete('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
+
+        // Staff-Roster-Hour
+        Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 
@@ -280,11 +294,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::get('/flight-numbers', [FlightNumberController::class, 'getPositions']);
         Route::view('/Flight-Number', 'pages.apps.flight-number.Flight-Number');
         // Route::view('/Show-Flight', 'pages.apps.flight-number.showflight');
-        
+
         Route::resource('/admin/flight-number', FlightNumberController::class);
         Route::post('admin/airline/flight-type/add', [FlightNumberController::class, 'add_flight_type'])->name('airline.flighttype-add');
         Route::post('admin/airline/flight-number/add', [FlightNumberController::class, 'add'])->name('airline.flightnum-add');
         Route::get('/admin/airline/flight-number/{id}', [FlightNumberController::class, 'edit'])->name('airline-flight-number.edit');
+        Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update');
         Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete');
         Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected');
 
@@ -397,6 +412,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
+        Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
+        Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
@@ -440,7 +457,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');
 
-// routes/web.php
         Route::delete('/hr/user/delete-image/{id}', [UserController::class, 'deleteAvatar'])->name('user.delete-avatar');
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
@@ -497,10 +513,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/attach-license', [LicenseApprovalController::class, 'attachLicense'])->name('attach.license');
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
-        
+        //Flight Type Begin
+        Route::get('flight-types',[FlightTypeController::class,'index'])->name('flight-type.index');
+        Route::get('all-flight-type',[FlightTypeController::class,'allFlightType'])->name('flight-type.allFlightType');
+        Route::post('flight-type/save',[FlightTypeController::class,'store'])->name('flight-type.save');
+        Route::get('flight-type/edit',[FlightTypeController::class,'edit'])->name('flight-type.edit');
+        Route::post('flight-type/update',[FlightTypeController::class,'update'])->name('flight-type.update');
+        Route::delete('flight-type/delete',[FlightTypeController::class,'delete'])->name('flight-type.delete');
+        //Flight Type End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
+        // Route::get('modulespermissions',function(){
+
+        //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);
+        //     $employeesReportingTo = \App\Models\HRM\Employee::where('report_id', $reportToPositionId)
+        //         ->where('id', '!=', 20)
+        //         ->first();
+        //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
+        // });
+        Route::view('/modulespermissions','pages.apps.hr-module.staff-list.module-permissions');
+        Route::view('/rostershours','pages.apps.hr-module.staff-list.roster-hours');
+        Route::view('/officedutiestraining','pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History','pages.apps.hr-module.staff-list.license-history');
         Route::view('/billingreport','pages.apps.Finance.billingreport');
         Route::view('/punctuality-network','pages.apps.occ.punctuality.punctuality-network');

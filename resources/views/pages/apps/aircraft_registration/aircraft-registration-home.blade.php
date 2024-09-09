@@ -1127,6 +1127,11 @@
                     "serverSide": true,
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     "pageLength": 500,
+                    fixedHeader: true,  
+                    scrollX: true,  
+                    fixedColumns: {
+                        leftColumns:3,
+                    },
                     "columns": [
                         {
                             "data": null,

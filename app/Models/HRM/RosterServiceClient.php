@@ -2,6 +2,7 @@
 
 namespace App\Models\HRM;
 
+use App\Models\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,7 +14,6 @@ class RosterServiceClient extends Model
         'roster_id',
         'roster_service_id',
         'employee_id',
-        'is_active',
         'created_at',
         'updated_at'
     ];
@@ -57,4 +57,6 @@ class RosterServiceClient extends Model
     {
         return $this->belongsTo(RosterService::class, 'roster_service_id');
     }
+
+
 }

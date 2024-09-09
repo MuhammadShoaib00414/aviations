@@ -398,6 +398,12 @@
             processing: true,
             serverSide: true,
             pageLength: 500,
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 3,
+                rightColumns: 1
+            },
             ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
             columns: [
                 { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold' },
