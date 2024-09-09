@@ -298,14 +298,14 @@
 
                 </div>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                    <li class="nav-item-inner ms-2" role="presentation">
+                    {{-- <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative "
                             role="tab" aria-selected="false" href="#Charts" data-bs-toggle="tab"
                             tabindex="-1">
                             Charts
                             <span class="underline"></span>
                         </a>
-                    </li>
+                    </li> --}}
                     <li class="nav-item-inner ms-2" role="presentation">
                         {{-- <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                             role="tab" aria-selected="false" href="#StaffList" data-bs-toggle="tab"
