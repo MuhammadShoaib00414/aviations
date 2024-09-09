@@ -304,7 +304,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="modal-footer pt-0">
+                            <div class="modal-footer py-2 pe-0">
                                 <button type="submit" class="submitButton">Add</button>
                             </div>
                         </form>

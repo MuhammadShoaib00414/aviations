@@ -9,7 +9,7 @@
             aria-labelledby="flightsTab-tab">
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewDepartment">
+                    data-bs-target="#addNewLeaveType">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Create Leave Type
                 </button>
@@ -126,7 +126,7 @@
         {{-- add leave --}}
         <form action="{{ route('admin.leave-type.store') }}" method="POST">
             @csrf
-            <div class="modal fade" id="addNewDepartment" tabindex="-1" role="dialog" aria-hidden="true">
+            <div class="modal fade" id="addNewLeaveType" tabindex="-1" role="dialog" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content bg-light">
                         <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -146,14 +146,14 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-175px">Name</label>
                                     <div class="input-group w-75">
-                                        {{ Form::text('title', null, ['class' => 'form-control', 'placeholder' => __('Enter Leave Type Name')]) }}
+                                        {{ Form::text('title', null, ['class' => 'input rounded', 'placeholder' => __('Enter Leave Type Name')]) }}
 
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-175px">Days Per Year</label>
                                     <div class="input-group w-75">
-                                        {{ Form::number('days', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
+                                        {{ Form::number('days', null, ['class' => 'input rounded', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
 
                                     </div>
                                 </div>
@@ -161,7 +161,7 @@
                             </div>
                         </div>
 
-                        <div class="modal-footer">
+                        <div class="modal-footer pt-2">
                             <input type="button" value="Cancel" class="btn btn-light" data-bs-dismiss="modal">
                             <input type="submit" value="{{ __('Create') }}" class="submitButton">
                         </div>

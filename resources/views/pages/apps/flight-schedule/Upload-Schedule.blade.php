@@ -88,9 +88,9 @@
                     <div class="input-group">
                         <select type="text" class="input rounded w-200px">
                             <option selected disabled>Select Airport</option>
-                            <option value="1">Airport 1</option>
-                            <option value="2">Airport 2</option>
-                            <option value="3">Airport 3</option>
+                            <option value="1">EDDF | FRA</option>
+                            <option value="2">EDDH | HAM</option>
+                            <option value="3">EDDL | DUS</option>
                             <option value="4">Airport 4</option>
                         </select>
                     </div>

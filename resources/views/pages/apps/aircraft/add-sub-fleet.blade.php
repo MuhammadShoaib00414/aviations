@@ -41,8 +41,8 @@
                     <div class="input-group w-150px">
                         <select required="" type="text" name="text" autocomplete="off"
                             class="input rounded h-25px w-150px" value="">
-                            <option>Airline 1 </option>
-                            <option>Airline 2</option>
+                            <option>AEE | A3 </option>
+                            <option>EIN | EI</option>
                         </select>
                     </div>
                     <div class="d-flex align-items-center ps-3">
