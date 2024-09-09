@@ -960,7 +960,7 @@
                     </div>
                 </div>
             </div>
-            {{-- @dd($draftPublishedAirline); --}}
+            {{-- @dd($selectedRoster); --}}
             <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
                 role="tabpanel" aria-labelledby="publishTab-tab">
 
@@ -971,16 +971,12 @@
                             <select id="flightSelect" class="input rounded h-25px">
                                 @php
                                     // Get airport IDs and their details
+                                    $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
                                     $airportIds = $draftPublishedAirline->pluck('airport_id');
                                     $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
-
-                                    // Get the current date formatted as "27/Jan/24"
                                     $currentDate = \Carbon\Carbon::now()->format('d/M/y');
-
-                                    // Check if selectedRoster is a collection and get the ID of the first item if it exists
-                                    $selectedRosterId = $selectedRoster->first()->id ?? null;
+                                    $selectedRosterId =  $selectedRoster && $selectedRoster->id ?? null;
                                 @endphp
-
                                 <option value="" selected>Select</option>
                                 @foreach ($draftPublishedAirline as $key => $value)
                                     @php
@@ -989,27 +985,32 @@
                                         $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
                                         $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
                                         $encryptedId = encrypt($value->id);
-                                        $isSelected = $selectedRosterId == $value->id ? 'selected' : '';
+                                        
+                                        // Check if the current value is the selected one
+                                        $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
                                     @endphp
                                     <option value="{{ $encryptedId }}" {{ $isSelected }}>
-                                        {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} |
-                                        From:
-                                        {{ $fromDate }} To: {{ $toDate }}
+                                      {{$selectedRosterId }} -   {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
                                     </option>
                                 @endforeach
                             </select>
-
+                            
                         </div>
                     </div>
 
                     <div class="col-lg-3 col-sm-6 d-flex">
                         <div class="mt-n2" role="group" aria-label="Basic example">
-                            {{-- <button type="button" class="submitButton submitButton-yellow w-100px">Load
-                                Flights</button> --}}
+                           
                             <button type="button" id="loadFlightsBtn"
                                 class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
-                            <button type="button" id="publishBtn"
-                                class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                                @php
+                                $rosterStatus = DB::table('rosters')->where('id', $selectedRoster->id)->first();
+                            @endphp
+                            @if ($rosterStatus && $rosterStatus->status == 0)
+                                <button type="button" id="publishBtn" class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                            @endif
+                            
+                                
 
                         </div>
                     </div>
