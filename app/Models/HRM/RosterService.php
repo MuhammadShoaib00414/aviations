@@ -2,9 +2,11 @@
 
 namespace App\Models\HRM;
 
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineSlaService;
 class RosterService extends Model
 {
     use HasFactory;
@@ -58,5 +60,11 @@ class RosterService extends Model
     public function rosterServiceClients()
     {
         return $this->hasMany(RosterServiceClient::class);
+    }
+
+    //
+    public function slaService()
+    {
+        return $this->belongsTo(AirlineSlaService::class, 'service_id', 'id');
     }
 }

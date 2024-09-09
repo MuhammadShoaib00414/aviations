@@ -109,13 +109,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="mt-4 col-lg-6 col-sm-12">
+                <div class="mt-4 col-lg-12 col-sm-12">
                     <div class="row w-100">
-                        <div class="col-5 pe-0">
+                        <div class="col-2">
                             <label class="text-nowrap text-dark">{{ __('Full Name') }}</label><span
                                 class="text-danger pl-1"> *</span>
                         </div>
-                        <div class="col-6 px-0">
+                        <div class="col-10 pe-13 ps-12">
                             <div class="input-group">
                                 <input class="input rounded h-25px @error('name') is-invalid @enderror" name="name"
                                     type="text" id="name" value="{{ $userDetail->name }}" autocomplete="off">
@@ -142,13 +142,14 @@
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            {{ Form::label('dob', __('Date Of Birth'), ['class' => 'text-nowrap text-dark']) }}
-                            {{-- <span class="text-danger pl-1"> *</span> --}}
+                            <label class="text-nowrap text-dark" for="personal_mobile">{{ __('Phone') }}</label>
                         </div>
                         <div class="col-6 px-0">
-                            <div class="form-icon-user">
-                                {{ Form::text('dob', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
-                            </div>
+                            <input type="tel" id="phone" class="input rounded h-25px" maxlength="15"
+                                value="{{ $userDetail->phone }}"
+                                title="Please enter a valid phone number with country code"
+                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress="">
+                            <input type="hidden" id="phoneHidden" name="phone" value="{{ $userDetail->phone }}">
                         </div>
                     </div>
                 </div>
@@ -168,17 +169,17 @@
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">
-                            <label class="text-nowrap text-dark" for="personal_mobile">{{ __('Phone') }}</label>
+                            {{ Form::label('dob', __('Date Of Birth'), ['class' => 'text-nowrap text-dark']) }}
+                            {{-- <span class="text-danger pl-1"> *</span> --}}
                         </div>
                         <div class="col-6 px-0">
-                            <input type="tel" id="phone" class="input rounded h-25px" maxlength="15"
-                                value="{{ $userDetail->phone }}"
-                                title="Please enter a valid phone number with country code"
-                                oninput="this.value = this.value.replace(/[^0-9+]/g, '')" onkeypress="">
-                            <input type="hidden" id="phoneHidden" name="phone" value="{{ $userDetail->phone }}">
+                            <div class="form-icon-user">
+                                {{ Form::text('dob', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                            </div>
                         </div>
                     </div>
                 </div>
+
                 <div class="mt-4 col-lg-6 col-sm-6">
                     <div class="row w-100">
                         <div class="col-5 pe-0">

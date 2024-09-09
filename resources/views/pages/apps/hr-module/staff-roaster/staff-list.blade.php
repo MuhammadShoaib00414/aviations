@@ -1,4 +1,4 @@
-<x-default-layout>
+<x-fullscreen-layout>
     
     @push('styles')
     <style>
@@ -21,28 +21,6 @@
 
         </div>
         <hr>
-        {{-- <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#Roster"
-                    class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
-                    Roster
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                    role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
-                    tabindex="-1">
-                    Trainings and Office Duties
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                    role="tab" aria-selected="false" href="#LoadAndPublish" data-bs-toggle="tab" tabindex="-1">
-                    Load And Publish
-                </a>
-            </li>
-        </ul> --}}
-
         <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab"
@@ -2723,4 +2701,4 @@
         }
     });
 </script>
-</x-default-layout>
+</x-fullscreen-layout>

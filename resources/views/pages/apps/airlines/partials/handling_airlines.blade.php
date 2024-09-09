@@ -1,3 +1,4 @@
+
 <div class="add-button  col-11  col-lg-2  text-md-start">
     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
         data-bs-target="#addairline">
@@ -150,8 +151,7 @@
 
 @push('scripts')
 <script>
-
-    $(document).on('change','#ahaSwitch',function(){
+$(document).on('change','#ahaSwitch',function(){
         if($(this).is(':checked')) {
             edit_airline_handling_airports();
             $("#edit_airline_handling_airports").click();
@@ -162,6 +162,13 @@
             $("#editAHA").css('display','none');
             $('#viewAHA').css('display','block');
         }
-    })
+    });
+
+    // Make the modal draggable
+    $(document).ready(function(){
+        $("#addairline .modal-content").draggable({
+            handle: ".modal-header"
+        });
+    });
 </script>
 @endpush

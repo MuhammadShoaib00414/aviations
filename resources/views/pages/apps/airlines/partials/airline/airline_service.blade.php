@@ -42,6 +42,12 @@ $('#airline_service').on('click', function () {
             paging: false,
             reportName: "Export Handling Airlines services",
             lengthChange: false,
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 3,
+                rightColumns: 1
+            },
             ajax: {
                 url: "{{ route('admin.airline-service.index') }}",
                 data: {

@@ -457,6 +457,12 @@
                 serverSide: true,
                 searching: false,
                 lengthChange: false,
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3,
+                    rightColumns: 1
+                },
                 ajax: {
                     url: "{{ route('admin.airline.delaycodes.index') }}",
                     data: {

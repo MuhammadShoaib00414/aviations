@@ -23,13 +23,14 @@
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Founded</label>
-                    <input type="datetime-local" name="founded"
-                    value="{{ !empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : '' }}" class="input rounded">
+                    <input name="founded" id="founded"
+                        value="{{ !empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : '' }}"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Frequent Flyer</label>
-                    <input type="text" name="frequent_flyer" value="{{ $airline->frequent_flyer }}" autocomplete="off"
-                        class="input rounded">
+                    <input type="text" name="frequent_flyer" value="{{ $airline->frequent_flyer }}"
+                        autocomplete="off" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Fleet Size</label>
@@ -48,7 +49,7 @@
                 </div>
             </div>
             <div class="col-lg-5 col-sm-6">
-                <div class="d-flex content-center mt-2">
+                <div class="d-flex content-center mt-4">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
                         class="input rounded">
@@ -61,8 +62,9 @@
 
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Commenced</label>
-                    <input type="datetime-local" name="commenced"
-                    value="{{ !empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : '' }}" class="input rounded">
+                    <input name="commenced" id="commenced"
+                        value="{{ !empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : '' }}"
+                        class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Hubs</label>
@@ -71,8 +73,8 @@
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Parent Company</label>
-                    <input type="text" name="parent_company" value="{{ $airline->parent_company }}" autocomplete="off"
-                        class="input rounded">
+                    <input type="text" name="parent_company" value="{{ $airline->parent_company }}"
+                        autocomplete="off" class="input rounded">
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Websites</label>
@@ -86,13 +88,16 @@
                 </div>
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Operation Bases</label>
-                    <input type="text" name="operation_base" value="{{ $airline->operating_bases }}" autocomplete="off"
-                        class="input rounded">
+                    <input type="text" name="operation_base" value="{{ $airline->operating_bases }}"
+                        autocomplete="off" class="input rounded">
                 </div>
             </div>
 
         </div>
         <input type="hidden" name="airline_id" value="{{ $airline->id }}">
+        <input type="hidden" name="icao" id="icao_save_data" value="">
+        <input type="hidden" name="iata" id="iata_save_data" value="">
+        <input type="hidden" name="callsign" id="callsign_save_data" value="">
         <button type="submit" create="" id="btnGeneral" class="submitButton mt-4 w-100px"> Edit
             Details</button>
 
@@ -100,30 +105,47 @@
 </form>
 
 @push('scripts')
-  <script>
+    <script>
         $(document).ready(function() {
+            $('#founded').datetimepicker({
+                format: 'Y-m-d H:i',
+                timepicker: true,
+                todayButton: true,
+            });
+            $('#commenced').datetimepicker({
+                format: 'Y-m-d H:i',
+                timepicker: true,
+                todayButton: true,
+            });
             var contactCounter = {{ $contact_airline->count() }};
             $('#addContact').on('click', function(e) {
                 e.preventDefault();
                 var clonedRow = $('.contact-row').first().clone();
-                clonedRow.find('input').val(''); 
-                $('#contact-container').append(clonedRow); 
-                $('.remove-contact').show(); 
-                contactCounter++; 
+                clonedRow.find('input').val('');
+                $('#contact-container').append(clonedRow);
+                $('.remove-contact').show();
+                contactCounter++;
             });
 
 
             $(document).on('click', '.remove-contact', function(e) {
                 e.preventDefault();
-                if (contactCounter > 0) { 
+                if (contactCounter > 0) {
                     $(this).closest('.contact-row').remove();
-                    contactCounter--; 
+                    contactCounter--;
                 }
             });
 
-         
+
             $('#updateGeneralForm').on('submit', function(e) {
                 e.preventDefault();
+                var icao_data = $('#icao_data').val();
+                var iata_data = $('#iata_data').val();
+                var callsign_data = $('#callsign_data').val();
+
+                $('#icao_save_data').val(icao_data);
+                $('#iata_save_data').val(iata_data);
+                $('#callsign_save_data').val(callsign_data);
                 $('#btnGeneral').prop('disabled', true).text('Saving...');
                 var formData = new FormData(this);
 

@@ -7,6 +7,33 @@
     @section('title')
         Staff Report
     @endsection
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -19,20 +46,20 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#Roster-&-Hours-Reports" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
                 Roster & Hours Reports
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Reports" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="airline_info" tabindex="-1">
                 Expiry Report
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Summary-Report" data-bs-toggle="tab"
-                class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="airline_service" tabindex="-1">
                 Expiry Summary Report
             </a>
@@ -41,167 +68,102 @@
     <div class="tab-content">
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
             aria-labelledby="flightsTab-tab">
-            <div class="row  align-items-center mt-4">
+            <div class="row mt-4">
+                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+                    <label class="w-60px">Airline</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Airline</option>
+                        <option value="airline1">Airline 1</option>
+                        <option value="airline2">Airline 2</option>
+                        <option value="airline3">Airline 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                    <label class="w-60px">Airport</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Airport</option>
+                        <option value="airline1">Airport 1</option>
+                        <option value="airline2">Airport 2</option>
+                        <option value="airline3">Airport 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                    <label class="w-60px">SLA</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Type</option>
+                        <option value="airline1">Type 1</option>
+                        <option value="airline2">Type 2</option>
+                        <option value="airline3">Type 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+                    <label class="w-100px mt-4 fs-5">Report Type</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Sector</option>
+                        <option value="airline1">Sector 1</option>
+                        <option value="airline2">Sector 2</option>
+                        <option value="airline3">Sector 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+                    <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
+                    <select class="input w-115px rounded h-25px ms-n3">
+                        <option value="" disabled="" selected="">Select Flight </option>
+                        <option value="airline1">Flight Number 1</option>
+                        <option value="airline2">Flight Number 2</option>
+                        <option value="airline3">Flight Number 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+                    <label class="w-150px">Export & Allocation Report</label>
+                    <input type="checkbox" class="input h-15px w-15px mt-2">
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+                    <label class="w-45px mt-4 fs-5">From</label>
+                    <input type="date" class=" input w-115px rounded h-25px" placeholder="">
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+                    <label class="w-60px">To </label>
+                    <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                    <label class="w-60px">Year</label>
 
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">None</option>
+                        <option value="flight1">2023</option>
+                        <option value="flight2">2022</option>
+                        <option value="flight3">2021</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                    <label class="w-60px">Month</label>
 
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-150px me-3">Airport</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Airport</option>
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-50px me-3">Airline</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Airline</option>
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-50px me-3">SLA</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select SLA</option>
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center pe-0">
-                    <label class="w-150px me-3">Flight Number</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Flight Number</option>
-                            <option value="2023">2023</option>
-                            <option value="2022">2022</option>
-                            <option value="2021">2021</option>
-                            <option value="2020">2020</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-150px me-3">Report Type</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Report Type</option>
-                            <option value="Airport 1">Los Angeles International Airport</option>
-                            <option value="Airport 2">John F. Kennedy International Airport</option>
-                            <option value="Airport 3">London Heathrow Airport</option>
-                            <option value="Airport 4">Dubai International Airport</option>
-                        </select>
-                        <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
-                    </div>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">None</option>
+                        <option value="flight1">Jan</option>
+                        <option value="flight2">Feb</option>
+                        <option value="flight3">Mar</option>
+                    </select>
                 </div>
 
-            </div>
-            <div class="row  align-items-center mt-4">
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class=" w-200px">Export & Allocation Report</label>
-                    <div class="input-group ms-0 w-25px">
-                        <input required="" type="checkbox" id="toggleInputButton" name="text"
-                            autocomplete="off" class="input rounded w-20px h-20px" value="">
-                    </div>
-
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
+                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+                    <label class="w-45px  mt-4 fs-5">Period</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">None</option>
+                        <option value="flight1">1</option>
+                        <option value="flight2">2</option>
+                        <option value="flight3">3</option>
+                    </select>
                 </div>
-
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-50px me-3">From</label>
-                    <div class="input-group">
-                        <input required="" type="date" name="text" autocomplete="off"
-                            class="input rounded w-125px h-25px" value="">
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-50px me-3">To</label>
-                    <div class="input-group">
-                        <input required="" type="date" name="text" autocomplete="off"
-                            class="input rounded w-125px h-25px" value="">
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-150px me-3">Month</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Month</option>
-                            <option value="January">January</option>
-                            <option value="February">February</option>
-                            <option value="March">March</option>
-                            <option value="April">April</option>
-                            <option value="May">May</option>
-                            <option value="June">June</option>
-                            <option value="July">July</option>
-                            <option value="August">August</option>
-                            <option value="September">September</option>
-                            <option value="October">October</option>
-                            <option value="November">November</option>
-                            <option value="December">December</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center pe-0">
-                    <label class="w-150px me-3">Year</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Year</option>
-                            <option value="2023">2023</option>
-                            <option value="2022">2022</option>
-                            <option value="2021">2021</option>
-                            <option value="2020">2020</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                    <label class="w-50px me-3">Period</label>
-                    <div class="input-group">
-                        <select type="text" class="input rounded w-125px h-25px">
-                            <option selected="" disabled="">Select Period</option>
-                            <option value="Airport 1">Los Angeles International Airport</option>
-                            <option value="Airport 2">John F. Kennedy International Airport</option>
-                            <option value="Airport 3">London Heathrow Airport</option>
-                            <option value="Airport 4">Dubai International Airport</option>
-                        </select>
-                        <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
-                    </div>
-                </div>
-                <div class="col-lg-1 col-sm-6 ps-3">
-                    <button class="submitButton">Submit</button>
+                <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+                    <button type="submit" class="submitButton">
+                        Submit
+                    </button>
                 </div>
             </div>
 
@@ -2047,7 +2009,99 @@
             Expiry-Reports
         </div>
         <div class="tab-pane fade" id="Expiry-Summary-Report" role="tabpanel" aria-labelledby="flightsTab-tab">
-            Expiry Summary Report
+            <div class="row mt-4">
+                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+                    <label class="w-60px">Airport</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Airport</option>
+                        <option value="airline1">Airport 1</option>
+                        <option value="airline2">Airport 2</option>
+                        <option value="airline3">Airport 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+                    <label class="w-100px mt-4 fs-5">Report Type</label>
+                    <select class="input w-115px rounded h-25px">
+                        <option value="" disabled="" selected="">Select Sector</option>
+                        <option value="airline1">Sector 1</option>
+                        <option value="airline2">Sector 2</option>
+                        <option value="airline3">Sector 3</option>
+                    </select>
+                </div>
+                <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+                    <button type="submit" class="submitButton">
+                        Submit
+                    </button>
+                </div>
+            </div>
+
+    <div class="table-responsive">
+        <table class="table mt-4 tableStandard" id="">
+            <thead class="text-center">
+                <tr>
+                    <th class="px-5 align-middle text-center w-1" rowspan="2">No.</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">First Name</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Last Name</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Station</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Department</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Position</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Email</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">DOJ</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Min Hrs</th>
+                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Max Hrs</th>
+                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">Dangerous Goods 9/1</th>
+                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">W&B/Load Controls</th>
+                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">Dangerous Goods 9/1</th>
+
+                </tr>
+                <tr>
+                    <th nowrap="nowrap">DOI</th>
+                    <th nowrap="nowrap">DEX</th>
+                    <th nowrap="nowrap">Status</th>
+                    <th nowrap="nowrap">DOI</th>
+                    <th nowrap="nowrap">DEX</th>
+                    <th nowrap="nowrap">Status</th>
+                    <th nowrap="nowrap">DOI</th>
+                    <th nowrap="nowrap">DEX</th>
+                    <th nowrap="nowrap">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Jane
+                    </td>
+                    <td>Moris</td>
+                    <td>FRA</td>
+                    <td>MyCompany</td>
+                    <td>Passenger Handling Services</td>
+                    <td>Passenger Handling Turnaround Coordnator</td>
+                    <td>3</td>
+                    <td>jane@gmail.com
+                    </td>
+                    <td>01 Jan 11
+                    </td>
+                    <td>80</td>
+                    <td>160</td>
+                    <td>Empty</td>
+                    <td>Empty</td>
+                    <td><div class="bg-dark bg-opacity-75 text-light text-center rounded w-75px fs-8 me-2 ">
+                        Not Required</div></td>
+                    <td>Empty</td>
+                    <td>Empty</td>
+                    <td><div class="bg-dark bg-opacity-75 text-light text-center rounded w-75px fs-8 me-2 ">
+                        Not Required</div></td>
+                    <td>29-Mar-2027</td>
+                    <td>29-Mar-2027</td>
+                    <td><div class="greenBtn text-light text-center rounded w-75px fs-8 me-2 ">
+                        Not Required</div></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
         </div>
     </div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>

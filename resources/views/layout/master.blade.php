@@ -38,9 +38,24 @@
     {!! sprintf('<script src="%s"></script>', asset($path)) !!}
 @endforeach
 <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+
 @stack('scripts')
 
  <script>
+            $(document).ready(function(){
+        $(".modal .modal-content").draggable({
+            handle: ".modal-header"
+        });
+
+        // Reset modal position when it is opened
+        $('.modal').on('show.bs.modal', function () {
+            $(this).find('.modal-content').css({
+                top: '',
+                left: ''
+            });
+        });
+    });
     $('.datepicker').datetimepicker({
         format:'Y-m-d',
         timepicker:false
@@ -79,4 +94,4 @@
 </script>
 @livewireScripts
 </body>
-</html> 
+</html>

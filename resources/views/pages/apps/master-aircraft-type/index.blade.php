@@ -213,6 +213,11 @@
                 "serverSide": true,
                 "ajax": "{{ route('admin.master-aircraft-type.index') }}",
                 "pageLength": 500,
+                fixedHeader: true,  
+                scrollX: true,  
+                fixedColumns: {
+                    leftColumns:2,
+                },
                 "columns": [{
                         "data": "id"
                     },

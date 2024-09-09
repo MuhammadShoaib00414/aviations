@@ -44,6 +44,12 @@
             paging: false,
             reportName: "Export Handling Airlines Infos",
             lengthChange: false,
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 3,
+                rightColumns: 1
+            },
             ajax: {
                 url: "{{ route('admin.airline-info.index') }}",
                 data: {
@@ -62,7 +68,7 @@
 
         });
 
-        $('.btn-filter-reset, .b        tn-filter-apply').on('click', (e) => {
+        $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
             const btn = $(e.currentTarget);
             const filter_status = $('[name="filter_status"]');
 

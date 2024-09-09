@@ -229,6 +229,12 @@
                 reportName: "Export Handling Deley code",
                 datatables: "#kt_table_deley_code",
                 pageLength: 50,
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3,
+                    rightColumns: 1
+                },
                 columns: [
                     { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
                     { data: 'delay_id', class: 'w-100px'  },
