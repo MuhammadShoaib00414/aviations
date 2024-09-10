@@ -414,7 +414,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
         Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
+        Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');

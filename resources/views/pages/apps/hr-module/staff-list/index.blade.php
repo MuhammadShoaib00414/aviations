@@ -36,11 +36,11 @@
             gap: 15px;
         }
         .staffListTable a{
-            color: black 
+            color: black
         }
     </style>
     @section('title')
-        Home
+    Staff List
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -65,6 +65,8 @@
 
                     </button>
                 </a>
+                <a href="{{ url('/upload-staff') }}" class="text-dark">
+                    <button type="button" class="submitButton rounded w-100px ms-2">Upload Staff</button></a>
             </div>
         </div>
         <div class="row mt-2">

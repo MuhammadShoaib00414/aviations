@@ -193,7 +193,7 @@
 
                             <td class="text-center align-middle">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
+                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal"
                                         data-id="{{ $position->id }}">Edit</button>
                                     {{-- <button type="button" class="deleteBtn deleteBtns rounded-end"
@@ -233,8 +233,8 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="modal-footer pt-0">
-                                                <button type="button" class="submitButton"
+                                            <div class="modal-footer py-0 pe-0">
+                                                <button type="button" class="submitButton submitButton-red"
                                                     data-bs-dismiss="modal">Back</button>
                                                 <button type="submit" class="submitButton">Update</button>
                                             </div>

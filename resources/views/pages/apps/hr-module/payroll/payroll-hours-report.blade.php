@@ -1,81 +1,82 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <style>
-
-    </style>
     @section('title')
     Payroll Hours Report
     @endsection
+    <style>
+        label {
+            display: inline-block;
+            max-width: 100%;
+            margin-bottom: 5px;
+            text-align: end;
+            margin-top: 0.15rem;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            display: inline-block !important;
+            max-width: 100% !important;
+            text-align: end !important;
+            padding-right: 8px !important;
+            font-weight: 500 !important;
+            color: black
+        }
+
+        .mt-1-3 {
+            margin-top: 0.35rem
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Payroll-Hours-Report</a></li>
+                <li><a href="#" class="w-200px">Payroll Hours Report</a></li>
             </ul>
         </div>
     </div>
-    <div class="row  align-items-center mt-4">
-        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-            <label class="w-50px me-3">Airport</label>
-            <div class="input-group">
-                <select type="text" class="input rounded w-125px h-25px">
-                    <option selected="" disabled="">Select Airport</option>
-                    <option value="Airport 1">Los Angeles International Airport</option>
-                    <option value="Airport 2">John F. Kennedy International Airport</option>
-                    <option value="Airport 3">London Heathrow Airport</option>
-                    <option value="Airport 4">Dubai International Airport</option>
-                </select>
-                <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
-            </div>
+    <div class="row mt-4">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Airport</label>
+            <select class="input w-115px rounded h-25px">
+                     <option value="airline1">EDDF | FRA</option>
+                <option value="airline2">EDDH | HAM</option>
+                <option value="airline3">EDDL | DUS</option>
+            </select>
         </div>
-        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-            <label class="w-50px me-3">From</label>
-            <div class="input-group">
-                <input required="" type="date" name="text" autocomplete="off" class="input rounded w-125px h-25px" value="">
-            </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+            <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+            <label class="w-45px mt-4 fs-5">From</label>
+            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
         </div>
-        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-            <label class="w-50px me-3">To</label>
-            <div class="input-group">
-                <input required="" type="date" name="text" autocomplete="off" class="input rounded w-125px h-25px" value="">
-            </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
+            <label class="w-60px">To </label>
+            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
         </div>
-        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-            <label class="w-50px me-3">Month</label>
-            <div class="input-group">
-                <select type="text" class="input rounded w-125px h-25px">
-                    <option selected="" disabled="">Select Month</option>
-                    <option value="January">January</option>
-                    <option value="February">February</option>
-                    <option value="March">March</option>
-                    <option value="April">April</option>
-                    <option value="May">May</option>
-                    <option value="June">June</option>
-                    <option value="July">July</option>
-                    <option value="August">August</option>
-                    <option value="September">September</option>
-                    <option value="October">October</option>
-                    <option value="November">November</option>
-                    <option value="December">December</option>
-                </select>
-            </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Year</label>
+
+            <select class="input w-115px rounded h-25px">
+                     <option value="flight1">2023</option>
+                <option value="flight2">2022</option>
+                <option value="flight3">2021</option>
+            </select>
         </div>
-        <div class="col-lg-2 col-sm-6 d-flex align-items-center pe-0">
-            <label class="w-100px me-3">Year</label>
-            <div class="input-group">
-                <select type="text" class="input rounded w-125px h-25px">
-                    <option selected="" disabled="">Select Year</option>
-                    <option value="2023">2023</option>
-                    <option value="2022">2022</option>
-                    <option value="2021">2021</option>
-                    <option value="2020">2020</option>
-                </select>
-            </div>
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Month</label>
+            <select class="input w-115px rounded h-25px">
+                     <option value="flight1">Jan</option>
+                <option value="flight2">Feb</option>
+                <option value="flight3">Mar</option>
+            </select>
         </div>
-        <div class="col-lg-1 col-sm-6 ps-3">
-            <button class="submitButton">Submit</button>
+        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+            <button type="submit" class="submitButton">
+                Submit
+            </button>
         </div>
     </div>
     <div class="row mt-2 mb-4">

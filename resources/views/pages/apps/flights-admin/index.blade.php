@@ -22,9 +22,9 @@
                     <div class="input-group">
                         <select type="text" class="input rounded w-125px h-25px">
                             <option selected disabled>Select Airline</option>
-                            <option value="1">Airline 1</option>
-                            <option value="2">Airline 2</option>
-                            <option value="3">Airline 3</option>
+                            <option value="1">AEE | A3</option>
+                            <option value="2">EIN | EI</option>
+                            <option value="3">BAW | BA</option>
                             <option value="4">Airline 4</option>
                         </select>
                         <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
@@ -35,9 +35,9 @@
                     <div class="input-group">
                         <select type="text" class="input rounded w-125px h-25px">
                             <option selected disabled>Select Airport</option>
-                            <option value="1">Airport 1</option>
-                            <option value="2">Airport 2</option>
-                            <option value="3">Airport 3</option>
+                            <option value="1">EDDF | FRA</option>
+                            <option value="2">EDDH | HAM</option>
+                            <option value="3">EDDL | DUS</option>
                             <option value="4">Airport 4</option>
                         </select>
                     </div>
