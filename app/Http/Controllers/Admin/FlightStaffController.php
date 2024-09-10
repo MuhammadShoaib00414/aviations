@@ -14,8 +14,8 @@ class FlightStaffController extends Controller
     public function index()
     {
         addCssFile('datetimepicker/jquery.datetimepicker.css');
-        addCssFile('assets/js/custom/timeline/timeline.css');
-        addCssFile('assets/js/custom/timeline/timeline-theme.css');
+        addCssFile('assets/js/custom/staff-timeline/timeline.css');
+        addCssFile('assets/js/custom/staff-timeline/timeline-theme.css');
         addCssFile('assets/css/custom.mini.css');
 
         addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js');
