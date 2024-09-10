@@ -81,6 +81,8 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
+// Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
@@ -413,7 +415,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
-        Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+        Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
