@@ -46,33 +46,33 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#Roster-&-Hours-Reports" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
                 Roster & Hours Reports
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Reports" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                id="airline_info" tabindex="-1">
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+               id="airline_info" tabindex="-1">
                 Expiry Report
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Summary-Report" data-bs-toggle="tab"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                id="airline_service" tabindex="-1">
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+               id="airline_service" tabindex="-1">
                 Expiry Summary Report
             </a>
         </li>
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
-            aria-labelledby="flightsTab-tab">
+             aria-labelledby="flightsTab-tab">
             <div class="row mt-4">
                 <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
                     <label class="w-60px">Airline</label>
                     <select class="input w-115px rounded h-25px">
-                                     <option value="airline1">AEE | A3</option>
+                        <option value="airline1">AEE | A3</option>
                         <option value="airline2">EIN | EI</option>
                         <option value="airline3">BAW | BA</option>
                     </select>
@@ -80,7 +80,7 @@
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">Airport</label>
                     <select class="input w-115px rounded h-25px">
-                                     <option value="airline1">EDDF | FRA</option>
+                        <option value="airline1">EDDF | FRA</option>
                         <option value="airline2">EDDH | HAM</option>
                         <option value="airline3">EDDL | DUS</option>
                     </select>
@@ -88,7 +88,7 @@
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">SLA</label>
                     <select class="input w-115px rounded h-25px">
-                                     <option value="airline1">Type 1</option>
+                        <option value="airline1">Type 1</option>
                         <option value="airline2">Type 2</option>
                         <option value="airline3">Type 3</option>
                     </select>
@@ -130,7 +130,7 @@
                     <label class="w-60px">Year</label>
 
                     <select class="input w-115px rounded h-25px">
-                                     <option value="flight1">2023</option>
+                        <option value="flight1">2023</option>
                         <option value="flight2">2022</option>
                         <option value="flight3">2021</option>
                     </select>
@@ -139,7 +139,7 @@
                     <label class="w-60px">Month</label>
 
                     <select class="input w-115px rounded h-25px">
-                                     <option value="flight1">Jan</option>
+                        <option value="flight1">Jan</option>
                         <option value="flight2">Feb</option>
                         <option value="flight3">Mar</option>
                     </select>
@@ -149,8 +149,9 @@
                     <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
                     <label class="w-45px  mt-4 fs-5">Period</label>
                     <select class="input w-115px rounded h-25px">
-                                     <option>Yearly</option>
-            <option>Monthly</option>                        <option>Daily</option>
+                        <option>Yearly</option>
+                        <option>Monthly</option>
+                        <option>Daily</option>
                     </select>
                 </div>
                 <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
@@ -163,30 +164,30 @@
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#Hours-Report" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
+                       class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
                         Hours Report
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#Export-Roster" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#Export-Roster" data-bs-toggle="tab"
+                       tabindex="-1">
                         Export Roster
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#Staff-Allocation-Report" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#Staff-Allocation-Report" data-bs-toggle="tab"
+                       tabindex="-1">
                         Staff Allocation Report
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#By-Staff" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#By-Staff" data-bs-toggle="tab" tabindex="-1">
                         By Staff
                         <span class="underline"></span>
                     </a>
@@ -194,31 +195,31 @@
 
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#Office-Duties" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#Office-Duties" data-bs-toggle="tab"
+                       tabindex="-1">
                         Office Duties
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#By-Airline" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#By-Airline" data-bs-toggle="tab"
+                       tabindex="-1">
                         By Airline
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#By-Flight" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#By-Flight" data-bs-toggle="tab" tabindex="-1">
                         By Flight
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#By-Flight-Date" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#By-Flight-Date" data-bs-toggle="tab"
+                       tabindex="-1">
                         By Flight Date
                         <span class="underline"></span>
                     </a>
@@ -227,255 +228,297 @@
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
+                     aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Flight Number</th>
-                                    <th class="px-5 align-middle" rowspan="2">Sector</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Service Type</th>
-                                    <th class="px-5 align-middle" rowspan="2">Type</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date Time</th>
-                                    <th class="px-5 align-middle" rowspan="2">Type</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Date Time</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
-                                    <th class="px-5 align-middle" rowspan="2">Postion</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time</th>
-                                </tr>
-                                <tr>
-                                    <th>PLN</th>
-                                    <th>ACT</th>
-                                    <th>PLN</th>
-                                    <th>ACT</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Flight Number</th>
+                                <th class="px-5 align-middle" rowspan="2">Sector</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Service Type</th>
+                                <th class="px-5 align-middle" rowspan="2">Type</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date Time</th>
+                                <th class="px-5 align-middle" rowspan="2">Type</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Date Time</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
+                                <th class="px-5 align-middle" rowspan="2">Postion</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time</th>
+                            </tr>
+                            <tr>
+                                <th>PLN</th>
+                                <th>ACT</th>
+                                <th>PLN</th>
+                                <th>ACT</th>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>1</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
+                            <tr>
+                                <td>1</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
 
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
-
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
 
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
 
-
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
-
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
-
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
 
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                    <td>EI-651</td>
-                                    <td>FRA-DUB</td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                DEPARTURE</div>
-                                    </td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                STD</div></td>
-                                    <td class="text-nowrap">9-Sep-24 09:50</td>
-                                    <td class="text-nowrap"><div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                ATD</div></td>
-                                    <td>9-Sep-24 09:55</td>
-                                    <td>880
-                                    </td>
-
-                                    <td class="text-nowrap">Jane</td>
-                                    <td class="text-nowrap">Moris</td>
-                                    <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap"><div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div></td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
-                                        <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
 
 
-                                </tr>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
+
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
+
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+
+
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
+
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+
+
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
+                                <td>EI-651</td>
+                                <td>FRA-DUB</td>
+                                <td>
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
+                                        DEPARTURE</div>
+                                </td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        STD</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        ATD</div>
+                                </td>
+                                <td>9-Sep-24 09:55</td>
+                                <td>880
+                                </td>
+
+                                <td class="text-nowrap">Jane</td>
+                                <td class="text-nowrap">Moris</td>
+                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">
+                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
+                                        GATE</div>
+                                </td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                                <td class="text-nowrap">9-Sep-24 09:50</td>
+
+
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -489,13 +532,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -503,8 +546,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -525,7 +568,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -533,7 +576,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -543,7 +586,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -556,8 +599,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -568,144 +611,144 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
-                                    <th class="px-5" nowrap="nowrap">STD</th>
-                                    <th nowrap="nowrap" class="px-5">STA</th>
-                                    <th class="px-5">SLA</th>
-                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                    <th class="px-5">SLA</th>
-                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                    <th class="px-5">SLA</th>
-                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                    <th class="px-5">SLA</th>
-                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
+                                <th class="px-5" nowrap="nowrap">STD</th>
+                                <th nowrap="nowrap" class="px-5">STA</th>
+                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                <th class="px-5" nowrap="nowrap">End - PLN</th>
 
 
 
-                                </tr>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap">TKTG-T-0</td>
-                                    <td class="text-nowrap">
-                                        02 Feb 24 10:20
-                                    </td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">TKTG-T-0</td>
+                                <td class="text-nowrap">
+                                    02 Feb 24 10:20
+                                </td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
 
-                                </tr>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap">TKTG-T-0</td>
-                                    <td class="text-nowrap">
-                                        02 Feb 24 10:20
-                                    </td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">TKTG-T-0</td>
+                                <td class="text-nowrap">
+                                    02 Feb 24 10:20
+                                </td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
 
 
-                                </tr>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td class="text-nowrap">TKTG-T-0</td>
-                                    <td class="text-nowrap">
-                                        02 Feb 24 10:20
-                                    </td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">TKTG-T-1</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
-                                    <td class="text-nowrap">02 Feb 24 08:20</td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">TKTG-T-0</td>
+                                <td class="text-nowrap">
+                                    02 Feb 24 10:20
+                                </td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
 
-                                </tr>
-                                <tr>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td class="text-nowrap">02 Feb 24 10:20</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="tab-pane fade" id="Staff-Allocation-Report" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
+                     aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
@@ -714,13 +757,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -728,8 +771,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -750,7 +793,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -758,7 +801,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -768,7 +811,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -781,8 +824,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -793,242 +836,242 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
-                                    <th class="px-5" nowrap="nowrap">STD</th>
-                                    <th nowrap="nowrap" class="px-5">STA</th>
-                                    <th nowrap="nowrap" class="px-5">ADMN-T</th>
-                                    <th nowrap="nowrap" class="px-5">CKIN</th>
-                                    <th class="px-5" nowrap="nowrap">CKIN-T</th>
-                                    <th class="px-5">GATE</th>
-                                    <th nowrap="nowrap" class="px-5">GATE-T</th>
-                                    <th class="px-5" nowrap="nowrap">ADMN</th>
-                                    <th class="px-5">SPVR</th>
-                                    <th nowrap="nowrap" class="px-5">SPVR-T</th>
-                                    <th class="px-5" nowrap="nowrap">TRC-T</th>
-                                    <th class="px-5" nowrap="nowrap">TRC2</th>
-                                    <th class="px-5" nowrap="nowrap">TRC</th>
-                                    <th class="px-5" nowrap="nowrap">LOFO-T</th>
-                                    <th class="px-5" nowrap="nowrap">LOFO</th>
-                                    <th class="px-5" nowrap="nowrap">TKTG</th>
-                                    <th class="px-5" nowrap="nowrap">TKTG-T</th>
-                                    <th class="px-5" nowrap="nowrap">ASVC</th>
-                                    <th class="px-5" nowrap="nowrap">SECG</th>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
+                                <th class="px-5" nowrap="nowrap">STD</th>
+                                <th nowrap="nowrap" class="px-5">STA</th>
+                                <th nowrap="nowrap" class="px-5">ADMN-T</th>
+                                <th nowrap="nowrap" class="px-5">CKIN</th>
+                                <th class="px-5" nowrap="nowrap">CKIN-T</th>
+                                <th class="px-5">GATE</th>
+                                <th nowrap="nowrap" class="px-5">GATE-T</th>
+                                <th class="px-5" nowrap="nowrap">ADMN</th>
+                                <th class="px-5">SPVR</th>
+                                <th nowrap="nowrap" class="px-5">SPVR-T</th>
+                                <th class="px-5" nowrap="nowrap">TRC-T</th>
+                                <th class="px-5" nowrap="nowrap">TRC2</th>
+                                <th class="px-5" nowrap="nowrap">TRC</th>
+                                <th class="px-5" nowrap="nowrap">LOFO-T</th>
+                                <th class="px-5" nowrap="nowrap">LOFO</th>
+                                <th class="px-5" nowrap="nowrap">TKTG</th>
+                                <th class="px-5" nowrap="nowrap">TKTG-T</th>
+                                <th class="px-5" nowrap="nowrap">ASVC</th>
+                                <th class="px-5" nowrap="nowrap">SECG</th>
 
 
 
 
-                                </tr>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
-                                <tr>
-                                    <td>A3-831 (FRA-ATH)</td>
-                                    <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                    <td></td>
-                                    <td></td>
+                            </tr>
+                            <tr>
+                                <td>A3-831 (FRA-ATH)</td>
+                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td></td>
+                                <td></td>
 
-                                </tr>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1042,13 +1085,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -1056,8 +1099,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1078,7 +1121,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -1086,7 +1129,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -1096,7 +1139,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -1109,8 +1152,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1121,234 +1164,234 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
-                                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
-                                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
-                                    <th class="px-5 align-middle" rowspan="2">Base</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">P/F</th>
-                                    <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Office Duties</th>
-                                    <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Planned Hours</th>
-                                    <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Actual Hours</th>
-                                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Office Breaks</th>
-                                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Total Hours</th>
-                                </tr>
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5">
-                                        With Overlap
-                                    </th>
-                                    <th nowrap="nowrap" class="px-5">
-                                        Without Overlap
-                                    </th>
-                                    <th nowrap="nowrap" class="px-5">
-                                        With Overlap
-                                    </th>
-                                    <th nowrap="nowrap" class="px-5">
-                                        Without Overlap
-                                    </th>
-                                    <th nowrap="nowrap" class="px-5">
-                                        With Overlap
-                                    </th>
-                                    <th nowrap="nowrap" class="px-5">
-                                        Without Overlap
-                                    </th>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
+                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
+                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
+                                <th class="px-5 align-middle" rowspan="2">Base</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">P/F</th>
+                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Office Duties</th>
+                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Planned Hours</th>
+                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Actual Hours</th>
+                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Office Breaks</th>
+                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Total Hours</th>
+                            </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5">
+                                    With Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    Without Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    With Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    Without Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    With Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    Without Overlap
+                                </th>
 
-                                </tr>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>1</td>
-                                    <td>1010</td>
-                                    <td>Donald</td>
-                                    <td>Liam</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
+                            <tr>
+                                <td>1</td>
+                                <td>1010</td>
+                                <td>Donald</td>
+                                <td>Liam</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
 
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-
-
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Adaora</td>
-                                    <td>Lens</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
-
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Ali</td>
-                                    <td>Khan</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Adaora</td>
+                                <td>Lens</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
 
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-
-
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Linda</td>
-                                    <td>John</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
-
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Jackie</td>
-                                    <td>Chan</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
-
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Jennifer</td>
-                                    <td>Jack</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Ali</td>
+                                <td>Khan</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
 
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
 
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-
-
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Peter</td>
-                                    <td>Krause</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td>F</td>
-                                    <td>29:35
-                                    </td>
-
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">31:05</td>
-                                    <td class="text-nowrap">31:05</td>
-
-                                    <td class="text-nowrap">00:00</td>
-                                    <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
 
 
-                                </tr>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Linda</td>
+                                <td>John</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
+
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Jackie</td>
+                                <td>Chan</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
+
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+
+
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Jennifer</td>
+                                <td>Jack</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
+
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+
+
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Peter</td>
+                                <td>Krause</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td>F</td>
+                                <td>29:35
+                                </td>
+
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">31:05</td>
+                                <td class="text-nowrap">31:05</td>
+
+                                <td class="text-nowrap">00:00</td>
+                                <td class="text-nowrap">00:00</td>
+
+
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1362,13 +1405,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -1376,8 +1419,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1398,7 +1441,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -1406,7 +1449,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -1416,7 +1459,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -1429,8 +1472,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1441,189 +1484,189 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5">No</th>
-                                    <th class="px-5" nowrap="nowrap">Staff No</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">Postion</th>
-                                    <th nowrap="nowrap" class="px-5">Cost Crnter</th>
-                                    <th class="px-5" nowrap="nowrap">Company</th>
-                                    <th class="px-5">Base</th>
-                                    <th nowrap="nowrap" class="px-5">Duty</th>
-                                    <th class="px-5" nowrap="nowrap">From</th>
-                                    <th class="px-5" nowrap="nowrap">To</th>
-                                    <th class="px-5" nowrap="nowrap">Duration</th>
-                                    <th class="px-5" nowrap="nowrap">RMKS</th>
-                                    <th class="px-5" nowrap="nowrap">Created At</th>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5">No</th>
+                                <th class="px-5" nowrap="nowrap">Staff No</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">Postion</th>
+                                <th nowrap="nowrap" class="px-5">Cost Crnter</th>
+                                <th class="px-5" nowrap="nowrap">Company</th>
+                                <th class="px-5">Base</th>
+                                <th nowrap="nowrap" class="px-5">Duty</th>
+                                <th class="px-5" nowrap="nowrap">From</th>
+                                <th class="px-5" nowrap="nowrap">To</th>
+                                <th class="px-5" nowrap="nowrap">Duration</th>
+                                <th class="px-5" nowrap="nowrap">RMKS</th>
+                                <th class="px-5" nowrap="nowrap">Created At</th>
 
 
 
 
 
-                                </tr>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>1</td>
-                                    <td>1010</td>
-                                    <td>Donald</td>
-                                    <td>Liam</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
+                            <tr>
+                                <td>1</td>
+                                <td>1010</td>
+                                <td>Donald</td>
+                                <td>Liam</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
 
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Adaora</td>
-                                    <td>Lens</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
-
-
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Ali</td>
-                                    <td>Khan</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Adaora</td>
+                                <td>Lens</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Linda</td>
-                                    <td>John</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
-
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Jackie</td>
-                                    <td>Chan</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Ali</td>
+                                <td>Khan</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Jennifer</td>
-                                    <td>Jack</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Linda</td>
+                                <td>John</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
+
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Jackie</td>
+                                <td>Chan</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td>Peter</td>
-                                    <td>Krause</td>
-                                    <td class="text-nowrap">
-                                        Passenger Handling - Turnaround Coordinator
-                                    </td>
-                                    <td class="text-nowrap">1010</td>
-                                    <td class="text-nowrap">Company</td>
-                                    <td class="text-nowrap">FRA</td>
-                                    <td class="text-nowrap">OTHER DUTIES</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">01 Feb 24 90:45
-                                    </td>
-                                    <td class="text-nowrap">90:45</td>
-                                    <td class="text-nowrap"></td>
-                                    <td class="text-nowrap">01 Feb 24 07:41
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Jennifer</td>
+                                <td>Jack</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
 
 
-                                </tr>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td class="text-nowrap">1010</td>
+                                <td>Peter</td>
+                                <td>Krause</td>
+                                <td class="text-nowrap">
+                                    Passenger Handling - Turnaround Coordinator
+                                </td>
+                                <td class="text-nowrap">1010</td>
+                                <td class="text-nowrap">Company</td>
+                                <td class="text-nowrap">FRA</td>
+                                <td class="text-nowrap">OTHER DUTIES</td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">01 Feb 24 90:45
+                                </td>
+                                <td class="text-nowrap">90:45</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
+
+
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1637,13 +1680,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -1651,8 +1694,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1673,7 +1716,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -1681,7 +1724,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -1691,7 +1734,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -1704,8 +1747,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1716,65 +1759,65 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Logo</th>
-                                    <th nowrap="nowrap" class="px-5">Airline</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5" nowrap="nowrap">Logo</th>
+                                <th nowrap="nowrap" class="px-5">Airline</th>
+                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-70px"
-                                            src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                    <td>Air Baltic</td>
-                                    <td>744:44</td>
-                                    <td class="text-nowrap">
-                                        692:20
-                                    </td>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-70px"
+                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>
+                                <td>Air Baltic</td>
+                                <td>744:44</td>
+                                <td class="text-nowrap">
+                                    692:20
+                                </td>
 
 
 
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-70px"
-                                            src="{{ asset('storage/airline_img/xc.png') }}"></td>
-                                    <td>Corendon Airlines</td>
-                                    <td>338:45</td>
-                                    <td class="text-nowrap">
-                                        313:30
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-70px"
+                                          src="{{ asset('storage/airline_img/xc.png') }}"></td>
+                                <td>Corendon Airlines</td>
+                                <td>338:45</td>
+                                <td class="text-nowrap">
+                                    313:30
+                                </td>
 
 
 
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-70px"
-                                            src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                    <td>Air Baltic</td>
-                                    <td>61:48</td>
-                                    <td class="text-nowrap">
-                                        93:20
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-70px"
+                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>
+                                <td>Air Baltic</td>
+                                <td>61:48</td>
+                                <td class="text-nowrap">
+                                    93:20
+                                </td>
 
 
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-70px"
-                                            src="{{ asset('storage/airline_img/xc.png') }}"></td>
-                                    <td>Corendon Airlines</td>
-                                    <td>58:20</td>
-                                    <td class="text-nowrap">
-                                        100:30
-                                    </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-70px"
+                                          src="{{ asset('storage/airline_img/xc.png') }}"></td>
+                                <td>Corendon Airlines</td>
+                                <td>58:20</td>
+                                <td class="text-nowrap">
+                                    100:30
+                                </td>
 
 
-                                </tr>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1788,13 +1831,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -1802,8 +1845,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1824,7 +1867,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -1832,7 +1875,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -1842,7 +1885,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -1855,8 +1898,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1867,87 +1910,87 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Flight</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5" nowrap="nowrap">Flight</th>
+                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
 
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
-
-
+                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
 
 
 
 
-                                </tr>
+
+
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>1</td>
-                                    <td>LOT Polish Airlines</td>
-                                    <td>103:20</td>
-                                    <td class="text-nowrap">
-                                        88:55
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Air Baltic</td>
-                                    <td>744:44</td>
-                                    <td class="text-nowrap">
-                                        692:20
-                                    </td>
+                            <tr>
+                                <td>1</td>
+                                <td>LOT Polish Airlines</td>
+                                <td>103:20</td>
+                                <td class="text-nowrap">
+                                    88:55
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Air Baltic</td>
+                                <td>744:44</td>
+                                <td class="text-nowrap">
+                                    692:20
+                                </td>
 
 
 
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Corendon Airlines</td>
-                                    <td>338:45</td>
-                                    <td class="text-nowrap">
-                                        313:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>LOT Polish Airlines</td>
-                                    <td>138:50</td>
-                                    <td class="text-nowrap">
-                                        87:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Air Baltic</td>
-                                    <td>61:48</td>
-                                    <td class="text-nowrap">
-                                        93:20
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td>Corendon Airlines</td>
-                                    <td>58:20</td>
-                                    <td class="text-nowrap">
-                                        100:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td>LOT Polish Airlines</td>
-                                    <td>991:80</td>
-                                    <td class="text-nowrap">
-                                        62:39
-                                    </td>
-                                </tr>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Corendon Airlines</td>
+                                <td>338:45</td>
+                                <td class="text-nowrap">
+                                    313:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>LOT Polish Airlines</td>
+                                <td>138:50</td>
+                                <td class="text-nowrap">
+                                    87:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Air Baltic</td>
+                                <td>61:48</td>
+                                <td class="text-nowrap">
+                                    93:20
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>Corendon Airlines</td>
+                                <td>58:20</td>
+                                <td class="text-nowrap">
+                                    100:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>LOT Polish Airlines</td>
+                                <td>991:80</td>
+                                <td class="text-nowrap">
+                                    62:39
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel"
-                    aria-labelledby="flightsTab-tab">
+                     aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
@@ -1956,13 +1999,13 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -1970,8 +2013,8 @@
                                     Export Report
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                    data-kt-menu="true">
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1992,7 +2035,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -2000,7 +2043,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                         data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -2010,7 +2053,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
+                                                            name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -2023,8 +2066,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -2035,83 +2078,83 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5" nowrap="nowrap">Flight Number</th>
-                                    <th nowrap="nowrap" class="px-5">STD</th>
-                                    <th class="px-5" nowrap="nowrap">ATD</th>
-                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5" nowrap="nowrap">Flight Number</th>
+                                <th nowrap="nowrap" class="px-5">STD</th>
+                                <th class="px-5" nowrap="nowrap">ATD</th>
+                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                            </tr>
                             </thead>
                             <tbody>
 
-                                <tr>
-                                    <td>1</td>
-                                    <td>EI-651 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>103:20</td>
-                                    <td class="text-nowrap">88:55</td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>EI-657 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>744:44</td>
-                                    <td class="text-nowrap">692:20</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>EI-651 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>338:45</td>
-                                    <td class="text-nowrap">
-                                        313:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>EI-651 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>138:50</td>
-                                    <td class="text-nowrap">
-                                        87:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>EI-657 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>61:48</td>
-                                    <td class="text-nowrap">
-                                        93:20
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td>EI-651 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>58:20</td>
-                                    <td class="text-nowrap">
-                                        100:30
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>7</td>
-                                    <td>EI-657 (FRA-DUB)</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td class="text-nowrap">01 Feb 24 90:45</td>
-                                    <td>991:80</td>
-                                    <td class="text-nowrap">
-                                        62:39
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>EI-651 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>103:20</td>
+                                <td class="text-nowrap">88:55</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>EI-657 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>744:44</td>
+                                <td class="text-nowrap">692:20</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>EI-651 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>338:45</td>
+                                <td class="text-nowrap">
+                                    313:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>EI-651 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>138:50</td>
+                                <td class="text-nowrap">
+                                    87:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>EI-657 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>61:48</td>
+                                <td class="text-nowrap">
+                                    93:20
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>EI-651 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>58:20</td>
+                                <td class="text-nowrap">
+                                    100:30
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>EI-657 (FRA-DUB)</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td>991:80</td>
+                                <td class="text-nowrap">
+                                    62:39
+                                </td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2123,7 +2166,7 @@
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">Airport</label>
                     <select class="input w-115px rounded h-25px">
-                                     <option value="airline1">EDDF | FRA</option>
+                        <option value="airline1">EDDF | FRA</option>
                         <option value="airline2">EDDH | HAM</option>
                         <option value="airline3">EDDL | DUS</option>
                     </select>
@@ -2138,117 +2181,117 @@
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#dailyReminder" data-bs-toggle="tab"
-                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
-                       Daily Reminder
+                       class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
+                        Daily Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
+                       tabindex="-1">
                         7 Days Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
+                       tabindex="-1">
                         14 Days Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
+                       role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
                         30 Days Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
+                       tabindex="-1">
                         60 Days Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                        role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
-                        tabindex="-1">
+                       role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
+                       tabindex="-1">
                         90 Days Reminder
                         <span class="underline"></span>
                     </a>
                 </li>
             </ul>
             <div class="tab-content">
-                <div class="tab-pane fade show active" id="dailyReminder" role="tabpanel"aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active" id="dailyReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 7Hrs</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 1Hr</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 18Hrs</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 20Hrs</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 7Hrs</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 1Hr</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 18Hrs</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 20Hrs</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2257,67 +2300,67 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 1 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 3 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 5 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 7 Days</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 1 Days</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 3 Days</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 5 Days</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 7 Days</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2326,43 +2369,43 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 10 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 13 Days</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 10 Days</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 13 Days</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2371,67 +2414,67 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 14 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 23 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 25 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 27 Days</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 14 Days</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 23 Days</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 25 Days</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 27 Days</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2440,67 +2483,67 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 34 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 43 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 55 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 57 Days</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 34 Days</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 43 Days</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 55 Days</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 57 Days</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2509,67 +2552,67 @@
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                                <tr>
-                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                    <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                    <th nowrap="nowrap" class="px-5">First Name</th>
-                                    <th nowrap="nowrap" class="px-5">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5">User Status</th>
-                                    <th nowrap="nowrap" class="px-5">Station</th>
-                                    <th nowrap="nowrap" class="px-5">License</th>
-                                    <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                    <th nowrap="nowrap" class="px-5">Status</th>
-                                </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
+                                <th nowrap="nowrap" class="px-5">First Name</th>
+                                <th nowrap="nowrap" class="px-5">Last Name</th>
+                                <th nowrap="nowrap" class="px-5">User Status</th>
+                                <th nowrap="nowrap" class="px-5">Station</th>
+                                <th nowrap="nowrap" class="px-5">License</th>
+                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
+                                <th nowrap="nowrap" class="px-5">Status</th>
+                            </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>2</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                    <td>Janglio Jane Yiu</td>
-                                    <td>Morito Despa Leo</td>
-                                    <td></td>
-                                    <td>FRA</td>
-                                    <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                    <td>21 Nov 24</td>
-                                    <td>Expires in 77 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 68 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 81 Days</td>
-                                </tr>
-                                <tr>
-                                    <td>6</td>
-                                    <td> <img class="ops-airline-logo w-35px"
-                                            src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                            <td>Janglio Jane Yiu</td>
-                                            <td>Morito Despa Leo</td>
-                                            <td></td>
-                                            <td>FRA</td>
-                                            <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                            <td>21 Nov 24</td>
-                                            <td>Expires in 89 Days</td>
-                                </tr>
+                            <tr>
+                                <td>2</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 77 Days</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 68 Days</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 81 Days</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td> <img class="ops-airline-logo w-35px"
+                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
+                                <td>Janglio Jane Yiu</td>
+                                <td>Morito Despa Leo</td>
+                                <td></td>
+                                <td>FRA</td>
+                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
+                                <td>21 Nov 24</td>
+                                <td>Expires in 89 Days</td>
+                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2577,98 +2620,7 @@
             </div>
         </div>
         <div class="tab-pane fade" id="Expiry-Summary-Report" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row mt-4">
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">Airport</label>
-                    <select class="input w-115px rounded h-25px">
-                                     <option value="airline1">EDDF | FRA</option>
-                        <option value="airline2">EDDH | HAM</option>
-                        <option value="airline3">EDDL | DUS</option>
-                    </select>
-                </div>
-                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
-                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                    <label class="w-100px mt-4 fs-5">Report Type</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="" disabled="" selected="">Select Sector</option>
-                        <option value="airline1">Sector 1</option>
-                        <option value="airline2">Sector 2</option>
-                        <option value="airline3">Sector 3</option>
-                    </select>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
-                    <button type="submit" class="submitButton">
-                        Submit
-                    </button>
-                </div>
-            </div>
-
-    <div class="table-responsive">
-        <table class="table mt-4 tableStandard" id="">
-            <thead class="text-center">
-                <tr>
-                    <th class="px-5 align-middle text-center w-1" rowspan="2">No.</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">First Name</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Last Name</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Station</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Department</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Position</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Email</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">DOJ</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Min Hrs</th>
-                    <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Max Hrs</th>
-                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">Dangerous Goods 9/1</th>
-                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">W&B/Load Controls</th>
-                    <th class="px-5 align-middle" colspan="3" nowrap="nowrap">Dangerous Goods 9/1</th>
-
-                </tr>
-                <tr>
-                    <th nowrap="nowrap">DOI</th>
-                    <th nowrap="nowrap">DEX</th>
-                    <th nowrap="nowrap">Status</th>
-                    <th nowrap="nowrap">DOI</th>
-                    <th nowrap="nowrap">DEX</th>
-                    <th nowrap="nowrap">Status</th>
-                    <th nowrap="nowrap">DOI</th>
-                    <th nowrap="nowrap">DEX</th>
-                    <th nowrap="nowrap">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Jane
-                    </td>
-                    <td>Moris</td>
-                    <td>FRA</td>
-                    <td>MyCompany</td>
-                    <td>Passenger Handling Services</td>
-                    <td>Passenger Handling Turnaround Coordnator</td>
-                    <td>3</td>
-                    <td>jane@gmail.com
-                    </td>
-                    <td>01 Jan 11
-                    </td>
-                    <td>80</td>
-                    <td>160</td>
-                    <td>Empty</td>
-                    <td>Empty</td>
-                    <td><div class="bg-dark bg-opacity-75 text-light text-center rounded w-75px fs-8 me-2 ">
-                        Not Required</div></td>
-                    <td>Empty</td>
-                    <td>Empty</td>
-                    <td><div class="bg-dark bg-opacity-75 text-light text-center rounded w-75px fs-8 me-2 ">
-                        Not Required</div></td>
-                    <td>29-Mar-2027</td>
-                    <td>29-Mar-2027</td>
-                    <td><div class="greenBtn text-light text-center rounded w-75px fs-8 me-2 ">
-                        Not Required</div></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+            @include('pages.apps.hr-module.Staff-Report.expiry_summary_reports')
         </div>
     </div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>

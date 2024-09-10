@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\HRM;
 
+use App\Models\HRM\Attendance;
 use App\Models\LeaveApproval;
 use File;
 use App\Models\NOC;
@@ -431,6 +432,12 @@ class StaffController extends Controller
 
             // End Employee Leave Request
 
+            // Show Attandanc
+            $attendances = Attendance::where('employee_id', $id)
+                ->with(['employee', 'roster', 'airline']) // Load related data
+                ->get();
+
+
 
 
             $designations     = Position::get()->pluck('name', 'id');
@@ -478,7 +485,7 @@ class StaffController extends Controller
                 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations',
                 'documents', 'leavetypes','pendingLeaves','pendingApprovalDeclineLeaves',
                 'reviewOverridenLeaves','inlineLeaves','approvedLeaves','declinedLeaves','voidLeaves',
-                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves'));
+                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves','attendances'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -613,29 +620,7 @@ class StaffController extends Controller
         return response()->json(['success' => 'Service updated successfully'], 200);
     }
 
-    // Read&Sign
-    public function readsign($id)
-    {
 
-        $id = Crypt::decrypt($id);
-
-        if (\Auth::user()->can('Edit Employee')) {
-
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $userDetail =  Employee::with('user', 'airports')->find($id);
-            $reportToPositionId = $userDetail->report_id;
-            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
-                ->where('id', '!=', $id)
-                ->first();
-
-            $readAndSigns = ReadAndSign::where('employee_id',$employee->id)->get();
-            
-            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail','employee','employeesId', 'employeesReportingTo','readAndSigns'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
-    }
 
     public function update(Request $request, $id)
     {
@@ -1332,6 +1317,30 @@ class StaffController extends Controller
         return true;
     }
 
+    // Read&Sign
+    public function readsign($id)
+    {
+
+        $id = Crypt::decrypt($id);
+
+        if (\Auth::user()->can('Edit Employee')) {
+
+            $employee     = Employee::find($id);
+            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $reportToPositionId = $userDetail->report_id;
+            $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
+                ->where('id', '!=', $id)
+                ->first();
+
+            $readAndSigns = ReadAndSign::where('employee_id',$employee->id)->get();
+
+            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail','employee','employeesId', 'employeesReportingTo','readAndSigns'));
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+    }
+
     public function updateLastViewedReadSign(Request $request)
     {
         $readAndSign = ReadAndSign::find($request->read_id);
@@ -1350,7 +1359,9 @@ class StaffController extends Controller
     // Staff License Approval
     public function hrLicenseApprovals($id)
     {
+
         $id = Crypt::decrypt($id);
+
         if (\Auth::user()->can('Edit Employee')) {
             $employee     = Employee::find($id);
             $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -1366,7 +1377,7 @@ class StaffController extends Controller
 
             return view('pages.apps.hr-module.staff-list.staff-license-approval',
                 compact('userDetail', 'employeesReportingTo', 'employee',
-                 'employeesId','licenseApprovals','attachLicenses'));
+                    'employeesId','licenseApprovals','attachLicenses'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1379,6 +1390,7 @@ class StaffController extends Controller
         $employeeId = Auth::user()->id;
 
         $employee = Employee::where('user_id', $employeeId)->first();
+
         if ($employee == null) {
             return redirect()->back()->withErrors('Employee does not exist in the HRM system.');
         }
@@ -1525,5 +1537,57 @@ class StaffController extends Controller
             return redirect()->back()->with('error', __('Permission denied.'));
         }
 
+    }
+
+    // My Duties
+    public function myDuties()
+    {
+        $user_id= Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->first();
+        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->get();
+
+
+        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees'));
+    }
+
+    public function storeMyDuties(Request $request)
+    {
+        $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
+
+        $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
+        $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
+        $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
+        $rosterEmployee->save();
+
+
+        $roster_id= $rosterEmployee->roster_id;
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $date = date('Y-m-d', strtotime($rosterEmployee->time_in));
+
+        // Check if the attendance record already exists for the employee, roster, and date
+        $attendance = Attendance::where('employee_id', $employee->id)
+        ->where('roster_id', $roster_id)
+        ->where('date', $date)
+        ->first();
+
+        if ($attendance) {
+            $attendance->time_in = $request->actual_start ?? $attendance->time_in;
+            $attendance->time_out = $request->actual_end ?? $attendance->time_out;
+            $attendance->save();
+        } else {
+            $attendance = new Attendance();
+            $attendance->employee_id = $employee->id;
+            $attendance->roster_id = $roster_id;
+            $attendance->date = $date;
+            $attendance->time_in = $request->actual_start;
+            $attendance->time_out = $request->actual_end;
+            $attendance->save();
+        }
+
+        return redirect()->back()->with('success', 'Duties updated successfully');
     }
 }

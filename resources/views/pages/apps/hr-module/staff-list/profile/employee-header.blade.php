@@ -208,9 +208,9 @@
         margin: 5px;
     }
     .symbol > img {
-    width: 140px !important;
-    height: 150px !important;
-}
+        width: 140px !important;
+        height: 150px !important;
+    }
 </style>
 <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/cropper/2.3.4/cropper.min.css'>
 <link rel="stylesheet" href="./style.css">
@@ -223,22 +223,21 @@
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
-                <div class="my-3">
-                    <div
-                        class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
-                        <img id="blah" width="100"
-                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'avatar.png' }}" />
+                <div class="my-3 d-flex justify-content-center align-items-center">
+                    <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                        <img id="blah" width="100" class="uploadBtn w-150px"
+                             onclick="document.getElementById('fileInput').click();"
+                             data-bs-toggle="tooltip" data-bs-placement="bottom"
+                             data-bs-custom-class="custom-tooltip"
+                             data-bs-title="Click here to upload image"
+                             src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
                         <input type="file" name="profile" id="fileInput" style="display: none;" />
-                        <button type="button" class="submitButton uploadBtn w-125px"
-                            onclick="document.getElementById('fileInput').click();">
-                            Upload Picture
-                        </button>
                         <button type="button" id="delImage" class="deleteBtn rounded px-0 mt-2"
-                            data-user-id="{{ $userDetail->user_id }}">
+                                data-user-id="{{ $userDetail->user_id }}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
+                                 stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                      d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                             </svg>
                         </button>
 
@@ -383,7 +382,7 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('General Info') }}
                     </a>
                 </li>
@@ -396,7 +395,7 @@
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                        class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('Services') }}
                     </a>
                 </li>
@@ -408,7 +407,7 @@
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a href="{{url('/modulespermissions')}}"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('Modules Permissions') }}
                     </a>
                 </li>
@@ -420,7 +419,7 @@
                 </li>
                 <li class="nav-item-inner" role="presentation">
                     <a href="{{url('/officedutiestraining')}}"
-                        class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         Office Duties / Training
                     </a>
                 </li>
@@ -431,7 +430,7 @@
 
 </div>
 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel"
-    aria-hidden="true">
+     aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -440,7 +439,7 @@
                     Image
                 </h5>
                 <button type="button" class="close closeBtn w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                        aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -450,7 +449,7 @@
                 </div>
                 <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
                     <img id="cropped-preview" src="" alt="Cropped Image Preview"
-                        style="max-width: 100%; border: 1px solid #ccc;">
+                         style="max-width: 100%; border: 1px solid #ccc;">
                 </div>
             </div>
             <div class="modal-footer py-3">
@@ -472,9 +471,9 @@
                         </div>
                         <div class="col-3">
                             <button class="submitButton submitButton-red" type="button"
-                                id="reset">Reset</button>
+                                    id="reset">Reset</button>
                             <button class="submitButton submitButton-green w-90px" type="button"
-                                id="save-button">Save Image</button>
+                                    id="save-button">Save Image</button>
                         </div>
                     </div>
                 </div>
@@ -501,21 +500,21 @@
                         type: 'DELETE',
                         data: {
                             _token: $('meta[name="csrf-token"]').attr(
-                            'content'), // Include the CSRF token
+                                'content'), // Include the CSRF token
                         },
                         success: function(response) {
                             if (response.success) {
                                 $('#blah').attr('src',
-                                '/storage/uploads/avatar/avatar.png'); // Change to default image
+                                    '/storage/uploads/avatar/avatar.png'); // Change to default image
                                 setTimeout(function () {
-                            location.reload();  // Reloads the page
-                        }, 3000);  
-                               
+                                    location.reload();  // Reloads the page
+                                }, 3000);
+
                             } else {
                                 setTimeout(function () {
-                            location.reload();  // Reloads the page
-                        }, 3000);  
-                               
+                                    location.reload();  // Reloads the page
+                                }, 3000);
+
                             }
                         },
                         error: function(xhr) {
