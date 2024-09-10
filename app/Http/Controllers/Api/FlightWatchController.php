@@ -273,17 +273,24 @@ class FlightWatchController extends Controller
             }
 
             $sort_order             = $HAFirstLetter.$schedule->row;
-            $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
-            $delays_html            = "";
-            if($flight_delays_master->isNotEmpty()) {
-                foreach ($flight_delays_master as $flight_delay) {
-                    $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.'</div>';
-                }
-            }
-
-            $tooltip_timings_dep = '';
+            
+            $delayTime              =   "";
+            $tooltip_timings_dep    =   '';
+            $delay_color            =   "";
             if(isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
                 $tooltip_timings_dep = 'ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['time'] . '</span>';
+                if (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                    $stdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->std)['time']);
+                    $atdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->atd)['time']);
+                    if ($atdC->greaterThan($stdC)) {
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                        $delay_color = "text-danger";
+
+                    } elseif($atdC->lessThan($stdC)){
+                        $delay_color = "text-success";
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                    }
+                }
             }elseif(isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
                 $tooltip_timings_dep = 'ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['time'] . '</span>';
             }elseif(isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
@@ -302,6 +309,39 @@ class FlightWatchController extends Controller
             }elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                 $tooltip_timings_arr = 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['time'] . '</span>';
             }
+
+            //Delay Code Begin
+            $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
+            $delays_html            = "";
+            if($flight_delays_master->isNotEmpty()) {
+                $delay_code_array = [];
+                if (count($flight_delays_master) > 1) {
+                    $flight_delays  =   "";
+                    foreach ($flight_delays_master as $key => $flight_delay) {
+                        if ($key == 0) {
+                            $flight_delays .= $flight_delay->delay_type;
+                        }
+                        if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
+                            $delay_code_array[] = $flight_delay->delay_code;
+                            $flight_delays .= '/'.$flight_delay->delay_code;
+                        }
+
+                    }
+                    if (!empty($delayTime)) {
+                        $delayTime = "<span> ".$delayTime."</span>";
+                    } 
+                    $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
+                } else {
+                    if (!empty($delayTime)) {
+                        $delayTime = "<span> ".$delayTime."</span>";
+                    }
+                    foreach ($flight_delays_master as $flight_delay) {
+                        $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
+                    }
+                }
+
+            }
+            //Delay Code End
 
             $pax_tooltip    = '';
             $total_value    = 0;
