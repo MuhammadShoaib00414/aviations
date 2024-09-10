@@ -165,146 +165,146 @@
                             </div>
                         </div> --}}
                     </div>
-                
-                <div id="reportResults" class="mt-4"></div>
-                <hr>
-                <div class="row">
-                    <div class="col-lg-2 col-sm-6">
-                        <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                            Type
+
+                    <div id="reportResults" class="mt-4"></div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-lg-2 col-sm-6">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                Type
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="form-check d-flex">
+                                <input class="form-check-input h-20px w-20px mt-1" type="radio"
+                                    name="flexRadioDefault2" id="flexRadioDefault2">
+                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
+                                    Auto Roster
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="form-check d-flex">
+                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                    id="manual_roster" name="manual_roster">
+                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
+                                    Manual Roster
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="form-check d-flex">
+                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                    id="include_roster_staff" name="include_roster_staff">
+                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
+                                    Include Rostered Staff
+                                </p>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-sm-6">
-                        <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="radio" name="flexRadioDefault2"
-                                id="flexRadioDefault2">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
-                                Auto Roster
-                            </p>
+                    <div class="row mt-4">
+                        <div class="col-lg-2 col-sm-6">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                Staff Setting
+                            </div>
                         </div>
-                    </div>
-                    
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                id="manual_roster" name="manual_roster">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
-                                Manual Roster
-                            </p>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-150px mt-1">Max Hours</label>
+                            <div class="input-group">
+                                <input required type="text" name="max_hours" autocomplete="off"
+                                    class="input rounded w-200px h-25px" id="max_hours">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-150px mt-1">Min Hours</label>
+                            <div class="input-group">
+                                <input required type="text" name="min_hours" autocomplete="off"
+                                    class="input rounded w-200px h-25px" id="min_hours">
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-sm-6 d-flex">
+                            <label class="w-200px mt-1">Min Rest Time</label>
+                            <div class="input-group">
+                                <input required type="text" name="min_res_time" autocomplete="off"
+                                    class="input rounded w-200px h-25px" id="min_res_time">
+                            </div>
                         </div>
                     </div>
 
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                id="include_roster_staff" name="include_roster_staff">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
-                                Include Rostered Staff
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mt-4">
-                    <div class="col-lg-2 col-sm-6">
-                        <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                            Staff Setting
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <label class="w-150px mt-1">Max Hours</label>
-                        <div class="input-group">
-                            <input required type="text" name="max_hours" autocomplete="off"
-                                class="input rounded w-200px h-25px" id="max_hours">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <label class="w-150px mt-1">Min Hours</label>
-                        <div class="input-group">
-                            <input required type="text" name="min_hours" autocomplete="off"
-                                class="input rounded w-200px h-25px" id="min_hours">
-                        </div>
-                    </div>
 
-                    <div class="col-lg-4 col-sm-6 d-flex">
-                        <label class="w-200px mt-1">Min Rest Time</label>
-                        <div class="input-group">
-                            <input required type="text" name="min_res_time" autocomplete="off"
-                                class="input rounded w-200px h-25px" id="min_res_time">
+                    <div class="row mt-6">
+                        <div class="col-lg-2 col-sm-6">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                Other Setting
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="form-check d-flex">
+                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                    id="airport_license" name="airport_license">
+                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airport_license">
+                                    Airport License Check
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="form-check d-flex">
+                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                    id="airline_license" name="airline_license">
+                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airline_license">
+                                    Airline License Check
+                                </p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                    <div class="row mt-4">
+                        <div class="col-lg-2 col-sm-6">
+                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                Manual Staff Assignment
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-150px mt-1">Date</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded w-200px h-25px" value="" id="name">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-100px mt-1">Flights</label>
+                            <div class="input-group w-200px">
+                                <select autocomplete="off" class="input rounded w-200px h-25px">
 
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-sm-6 d-flex">
+                            <div class="mt-n2" role="group" aria-label="Basic example">
+                                <button type="button" class="submitButton submitButton-yellow w-100px">Load
+                                    Flights</button>
+                                <button type="button" class="submitButton submitButton-green w-100px">Add
+                                    Flights</button>
+                                <button type="button" class="submitButton ">Add all</button>
+                                <button id="saveReportButton" class="submitButton w-100px">Save Changes</button>
+                                {{-- <button type="button" class="submitButton w-100px" id="saveReportButton">Save Changes</button> --}}
 
-                <div class="row mt-6">
-                    <div class="col-lg-2 col-sm-6">
-                        <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                            Other Setting
+                            </div>
                         </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                id="airport_license" name="airport_license">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airport_license">
-                                Airport License Check
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="form-check d-flex">
-                            <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                id="airline_license" name="airline_license">
-                            <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airline_license">
-                                Airline License Check
-                            </p>
-                        </div>
-                    </div>
-                </div>
-                <div class="row mt-4">
-                    <div class="col-lg-2 col-sm-6">
-                        <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                            Manual Staff Assignment
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <label class="w-150px mt-1">Date</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded w-200px h-25px" value="" id="name">
-                        </div>
-                    </div>
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <label class="w-100px mt-1">Flights</label>
-                        <div class="input-group w-200px">
-                            <select autocomplete="off" class="input rounded w-200px h-25px">
-
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-6 d-flex">
-                        <div class="mt-n2" role="group" aria-label="Basic example">
-                            <button type="button" class="submitButton submitButton-yellow w-100px">Load
-                                Flights</button>
-                            <button type="button" class="submitButton submitButton-green w-100px">Add
-                                Flights</button>
-                            <button type="button" class="submitButton ">Add all</button>
-                            <button id="saveReportButton" class="submitButton w-100px">Save Changes</button>
-                            {{-- <button type="button" class="submitButton w-100px" id="saveReportButton">Save Changes</button> --}}
-
-                        </div>
-                    </div>
                 </form>
+            </div>
+            <hr>
+            <div class="flights-content px-3">
+                <div id="loader" style="display:none;text-align: center;">
+                    <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
+                        alt="">
                 </div>
-                <hr>
-                <div class="flights-content px-3">
-                    <div id="loader" style="display:none;text-align: center;">
-                        <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
-                            alt="">
-                    </div>
-                    <div id="reportResult">
-                        @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
-                    </div>
-                    {{-- <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                <div id="reportResult">
+                    @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
+                </div>
+                {{-- <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
                                 role="tab" aria-selected="false" href="#Charts" data-bs-toggle="tab"
@@ -1895,721 +1895,721 @@
     
                         </div>
                     </div> --}}
-                </div>
-
             </div>
-            <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
-                aria-labelledby="trainingsTab-tab">
-                <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                            role="tab" aria-selected="false" href="#List" data-bs-toggle="tab"
-                            tabindex="-1">
-                            List
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab"
-                            tabindex="-1">
-                            Create
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
-                            tabindex="-1">
-                            Multiple Input
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                </ul>
-                <div class="tab-content">
-                    <div class="tab-pane fade show active" id="List" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
 
-                        <div class="data-table table-responsive align-middle mb-5">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="px-5">No</th>
-                                        <th class="px-5" nowrap="nowrap">Staff No</th>
-                                        <th class="px-5" nowrap="nowrap">First Name</th>
-                                        <th class="px-5" nowrap="nowrap">Last Name</th>
-                                        <th class="px-5" nowrap="nowrap">Position</th>
-                                        <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                        <th class="px-5">Company</th>
-                                        <th class="px-5">Base</th>
-                                        <th class="px-5">Condition</th>
-                                        <th class="px-5">Airline</th>
-                                        <th class="px-5">From</th>
-                                        <th class="px-5">To</th>
-                                        <th class="px-5">RMKS</th>
-                                        <th class="px-5 text-nowrap">Created at</th>
-                                        <th class="px-5 text-nowrap">Created by</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Feb 24 00:00</td>
-                                        <td class="text-nowrap">20 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>6</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">12 Feb 24 00:00</td>
-                                        <td class="text-nowrap">14 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>7</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">16 Feb 24 00:00</td>
-                                        <td class="text-nowrap">16 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                    <tr>
-                                        <td>8</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">20 Feb 24 00:00</td>
-                                        <td class="text-nowrap">21 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Feb 24 00:00</td>
-                                        <td class="text-nowrap">20 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>6</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">12 Feb 24 00:00</td>
-                                        <td class="text-nowrap">14 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>7</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">16 Feb 24 00:00</td>
-                                        <td class="text-nowrap">16 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                    <tr>
-                                        <td>8</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">20 Feb 24 00:00</td>
-                                        <td class="text-nowrap">21 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Feb 24 00:00</td>
-                                        <td class="text-nowrap">20 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>4</td>
-                                        <td>325</td>
-                                        <td class="text-start">Elijah </td>
-                                        <td class="text-start">Ryan </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DAY OFF</td>
-                                        <td></td>
-                                        <td class="text-nowrap">15 Feb 24 00:00</td>
-                                        <td class="text-nowrap">15 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>5</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">29 Feb 24 00:00</td>
-                                        <td class="text-nowrap">30 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>6</td>
-                                        <td>113</td>
-                                        <td class="text-start">James </td>
-                                        <td class="text-start">Patricia </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Passenger Service
-                                            Agent</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">DUTY OFFICER</td>
-                                        <td></td>
-                                        <td class="text-nowrap">12 Feb 24 00:00</td>
-                                        <td class="text-nowrap">14 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">William Richard </td>
-                                    </tr>
-                                    <tr>
-                                        <td>7</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">16 Feb 24 00:00</td>
-                                        <td class="text-nowrap">16 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                    <tr>
-                                        <td>8</td>
-                                        <td>121</td>
-                                        <td class="text-start">Bertram </td>
-                                        <td class="text-start">Ciaran </td>
-                                        <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
-                                        <td>1010</td>
-                                        <td class="text-nowrap">ABCDEFGHIJ</td>
-                                        <td>FRA</td>
-                                        <td class="text-nowrap text-start">NOT AVAILABLE</td>
-                                        <td></td>
-                                        <td class="text-nowrap">20 Feb 24 00:00</td>
-                                        <td class="text-nowrap">21 Feb 24 23:59</td>
-                                        <td></td>
-                                        <td class="text-nowrap">19 Jan 24 22:16</td>
-                                        <td class="text-nowrap">Farley Egon </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="tab-pane fade  " id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        <div class="data-table table-responsive align-middle">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="px-5">No</th>
-                                        <th class="px-5" nowrap="nowrap">Staff Name</th>
-                                        <th class="px-5">Condition</th>
-                                        <th class="px-5">Airline</th>
-                                        <th class="px-5">From</th>
-                                        <th class="px-5">To</th>
-                                        <th class="px-5">RMKS</th>
-                                        <th class="px-5" colspan="2">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>1</td>
-                                        <td>
-                                            <div class="input-group w-200px">
-                                                <select autocomplete="off" class="input rounded w-175px h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-group w-200px">
-                                                <select autocomplete="off" class="input rounded w-175px h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-group w-200px">
-                                                <select autocomplete="off" class="input rounded w-175px h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-group">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-200px h-25px"
-                                                    value="" id="name">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-group">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-200px h-25px"
-                                                    value="" id="name">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="input-group">
-                                                <input required="" type="text" name="text"
-                                                    autocomplete="off" class="input rounded w-200px h-25px"
-                                                    value="" id="name">
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                fill="currentColor" class="h-25px W-25PX bi bi-floppy"
-                                                viewBox="0 0 16 16">
-                                                <path d="M11 2H9v3h2z" />
-                                                <path
-                                                    d="M1.5 0h11.586a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0M1 1.5v13a.5.5 0 0 0 .5.5H2v-4.5A1.5 1.5 0 0 1 3.5 9h9a1.5 1.5 0 0 1 1.5 1.5V15h.5a.5.5 0 0 0 .5-.5V2.914a.5.5 0 0 0-.146-.353l-1.415-1.415A.5.5 0 0 0 13.086 1H13v4.5A1.5 1.5 0 0 1 11.5 7h-7A1.5 1.5 0 0 1 3 5.5V1H1.5a.5.5 0 0 0-.5.5m3 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V1H4zM3 15h10v-4.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5z" />
-                                            </svg>
-                                        </td>
-                                        <td>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                fill="currentColor" class="h-25px W-25PX bi bi-x-circle"
-                                                viewBox="0 0 16 16">
-                                                <path
-                                                    d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                                                <path
-                                                    d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
-                                            </svg>
-                                        </td>
-                                    </tr>
-                                </tbody>
+        </div>
+        <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
+            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+                        role="tab" aria-selected="false" href="#List" data-bs-toggle="tab" tabindex="-1">
+                        List
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab" tabindex="-1">
+                        Create
+                        <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
+                        tabindex="-1">
+                        Multiple Input
+                        <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="List" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
 
-                            </table>
-                        </div>
-                        <button type="button" class="submitButton ">Add</button>
+                    <div class="data-table table-responsive align-middle mb-5">
+                        <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="px-5">No</th>
+                                    <th class="px-5" nowrap="nowrap">Staff No</th>
+                                    <th class="px-5" nowrap="nowrap">First Name</th>
+                                    <th class="px-5" nowrap="nowrap">Last Name</th>
+                                    <th class="px-5" nowrap="nowrap">Position</th>
+                                    <th class="px-5" nowrap="nowrap">Cost Center</th>
+                                    <th class="px-5">Company</th>
+                                    <th class="px-5">Base</th>
+                                    <th class="px-5">Condition</th>
+                                    <th class="px-5">Airline</th>
+                                    <th class="px-5">From</th>
+                                    <th class="px-5">To</th>
+                                    <th class="px-5">RMKS</th>
+                                    <th class="px-5 text-nowrap">Created at</th>
+                                    <th class="px-5 text-nowrap">Created by</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Feb 24 00:00</td>
+                                    <td class="text-nowrap">20 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">12 Feb 24 00:00</td>
+                                    <td class="text-nowrap">14 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">16 Feb 24 00:00</td>
+                                    <td class="text-nowrap">16 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">20 Feb 24 00:00</td>
+                                    <td class="text-nowrap">21 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Feb 24 00:00</td>
+                                    <td class="text-nowrap">20 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">12 Feb 24 00:00</td>
+                                    <td class="text-nowrap">14 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">16 Feb 24 00:00</td>
+                                    <td class="text-nowrap">16 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">20 Feb 24 00:00</td>
+                                    <td class="text-nowrap">21 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Feb 24 00:00</td>
+                                    <td class="text-nowrap">20 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>325</td>
+                                    <td class="text-start">Elijah </td>
+                                    <td class="text-start">Ryan </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DAY OFF</td>
+                                    <td></td>
+                                    <td class="text-nowrap">15 Feb 24 00:00</td>
+                                    <td class="text-nowrap">15 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">29 Feb 24 00:00</td>
+                                    <td class="text-nowrap">30 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>113</td>
+                                    <td class="text-start">James </td>
+                                    <td class="text-start">Patricia </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Passenger Service
+                                        Agent</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">DUTY OFFICER</td>
+                                    <td></td>
+                                    <td class="text-nowrap">12 Feb 24 00:00</td>
+                                    <td class="text-nowrap">14 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">William Richard </td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">16 Feb 24 00:00</td>
+                                    <td class="text-nowrap">16 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>121</td>
+                                    <td class="text-start">Bertram </td>
+                                    <td class="text-start">Ciaran </td>
+                                    <td class="text-nowrap text-start">Passenger Handling - Duty Officer</td>
+                                    <td>1010</td>
+                                    <td class="text-nowrap">ABCDEFGHIJ</td>
+                                    <td>FRA</td>
+                                    <td class="text-nowrap text-start">NOT AVAILABLE</td>
+                                    <td></td>
+                                    <td class="text-nowrap">20 Feb 24 00:00</td>
+                                    <td class="text-nowrap">21 Feb 24 23:59</td>
+                                    <td></td>
+                                    <td class="text-nowrap">19 Jan 24 22:16</td>
+                                    <td class="text-nowrap">Farley Egon </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
-                    <div class="tab-pane fade  " id="MultipleInput" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
-                        <div class="row px-3">
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-75px">Staff</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px">
-                                        <option>SELECT</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-125px">Condition</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px">
-                                        <option>SELECT</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-75px">SLA</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px">
-                                        <option>SELECT</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-100px">Date</label>
-                                <div class="input-group">
-                                    <input required="" type="text" name="text" autocomplete="off"
-                                        class="input rounded h-25px" value="" id="name">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row px-3 mt-4">
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-75px">Airline</label>
-                                <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px">
-                                        <option>SELECT</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-125px">Start</label>
-                                <div class="input-group">
-                                    <input required="" type="date" name="text" autocomplete="off"
-                                        class="input rounded h-25px" value="" id="name">
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <label class="w-75px">End</label>
-                                <div class="input-group">
-                                    <input required="" type="date" name="text" autocomplete="off"
-                                        class="input rounded h-25px" value="" id="name">
-                                </div>
-                            </div>
-                            <div class="col-lg-3 col-sm-6 d-flex">
-                                <div class="d-flex align-items-center mt-1 ">
-                                    <button class="button bg-transparent border-0">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                </div>
+                <div class="tab-pane fade  " id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="data-table table-responsive align-middle">
+                        <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <thead class="text-center">
+                                <tr>
+                                    <th class="px-5">No</th>
+                                    <th class="px-5" nowrap="nowrap">Staff Name</th>
+                                    <th class="px-5">Condition</th>
+                                    <th class="px-5">Airline</th>
+                                    <th class="px-5">From</th>
+                                    <th class="px-5">To</th>
+                                    <th class="px-5">RMKS</th>
+                                    <th class="px-5" colspan="2">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>
+                                        <div class="input-group w-200px">
+                                            <select autocomplete="off" class="input rounded w-175px h-25px">
+                                                <option>SELECT</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group w-200px">
+                                            <select autocomplete="off" class="input rounded w-175px h-25px">
+                                                <option>SELECT</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group w-200px">
+                                            <select autocomplete="off" class="input rounded w-175px h-25px">
+                                                <option>SELECT</option>
+                                            </select>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded w-200px h-25px" value="" id="name">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded w-200px h-25px" value="" id="name">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="input-group">
+                                            <input required="" type="text" name="text" autocomplete="off"
+                                                class="input rounded w-200px h-25px" value="" id="name">
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            fill="currentColor" class="h-25px W-25PX bi bi-floppy"
+                                            viewBox="0 0 16 16">
+                                            <path d="M11 2H9v3h2z" />
                                             <path
-                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                stroke-width="1.5"></path>
-                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                                d="M1.5 0h11.586a1.5 1.5 0 0 1 1.06.44l1.415 1.414A1.5 1.5 0 0 1 16 2.914V14.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 14.5v-13A1.5 1.5 0 0 1 1.5 0M1 1.5v13a.5.5 0 0 0 .5.5H2v-4.5A1.5 1.5 0 0 1 3.5 9h9a1.5 1.5 0 0 1 1.5 1.5V15h.5a.5.5 0 0 0 .5-.5V2.914a.5.5 0 0 0-.146-.353l-1.415-1.415A.5.5 0 0 0 13.086 1H13v4.5A1.5 1.5 0 0 1 11.5 7h-7A1.5 1.5 0 0 1 3 5.5V1H1.5a.5.5 0 0 0-.5.5m3 4a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 .5-.5V1H4zM3 15h10v-4.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5z" />
                                         </svg>
-                                    </button>
-                                    <button class="button bg-transparent border-0 ps-2">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                            class="iconMinus">
-                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </td>
+                                    <td>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                            fill="currentColor" class="h-25px W-25PX bi bi-x-circle"
+                                            viewBox="0 0 16 16">
+                                            <path
+                                                d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path
+                                                d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708" />
                                         </svg>
-                                    </button>
-                                </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                    <button type="button" class="submitButton ">Add</button>
+                </div>
+                <div class="tab-pane fade  " id="MultipleInput" role="tabpanel" aria-labelledby="flightsTab-tab">
+                    <div class="row px-3">
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-75px">Staff</label>
+                            <div class="input-group">
+                                <select autocomplete="off" class="input rounded h-25px">
+                                    <option>SELECT</option>
+                                </select>
                             </div>
                         </div>
-                        <button type="button" class="submitButton mt-2">Submit</button>
-                    </div>
-                </div>
-            </div>
-            {{-- @dd($selectedRoster); --}}
-            <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
-                role="tabpanel" aria-labelledby="publishTab-tab">
-
-                <div class="row mt-4">
-                    <div class="col-lg-4 col-sm-6 d-flex">
-                        <label class="w-75px">Flights</label>
-                        <div class="input-group">
-                            <select id="flightSelect" class="input rounded h-25px">
-                                @php
-                                    // Get airport IDs and their details
-                                    $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
-                                    $airportIds = $draftPublishedAirline->pluck('airport_id');
-                                    $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
-                                    $currentDate = \Carbon\Carbon::now()->format('d/M/y');
-                                    $selectedRosterId =  $selectedRoster && $selectedRoster->id ?? null;
-                                @endphp
-                                <option value="" selected>Select</option>
-                                @foreach ($draftPublishedAirline as $key => $value)
-                                    @php
-                                        $airport = $airports->get($value->airport_id);
-                                        $statusText = $value->status == 1 ? 'Published' : 'Draft';
-                                        $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
-                                        $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
-                                        $encryptedId = encrypt($value->id);
-                                        
-                                        // Check if the current value is the selected one
-                                        $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
-                                    @endphp
-                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
-                                      {{$selectedRosterId }} -   {{ $airport->iata_code }} | {{ $statusText }} on: {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-125px">Condition</label>
+                            <div class="input-group">
+                                <select autocomplete="off" class="input rounded h-25px">
+                                    <option>SELECT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-75px">SLA</label>
+                            <div class="input-group">
+                                <select autocomplete="off" class="input rounded h-25px">
+                                    <option>SELECT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-100px">Date</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded h-25px" value="" id="name">
+                            </div>
                         </div>
                     </div>
+                    <div class="row px-3 mt-4">
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-75px">Airline</label>
+                            <div class="input-group">
+                                <select autocomplete="off" class="input rounded h-25px">
+                                    <option>SELECT</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-125px">Start</label>
+                            <div class="input-group">
+                                <input required="" type="date" name="text" autocomplete="off"
+                                    class="input rounded h-25px" value="" id="name">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <label class="w-75px">End</label>
+                            <div class="input-group">
+                                <input required="" type="date" name="text" autocomplete="off"
+                                    class="input rounded h-25px" value="" id="name">
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="d-flex align-items-center mt-1 ">
+                                <button class="button bg-transparent border-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button class="button bg-transparent border-0 ps-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="submitButton mt-2">Submit</button>
+                </div>
+            </div>
+        </div>
+        {{-- @dd($selectedRoster); --}}
+        <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
+            role="tabpanel" aria-labelledby="publishTab-tab">
 
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="mt-n2" role="group" aria-label="Basic example">
-                           
-                            <button type="button" id="loadFlightsBtn"
-                                class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
+            <div class="row mt-4">
+                <div class="col-lg-4 col-sm-6 d-flex">
+                    <label class="w-75px">Flights</label>
+                    <div class="input-group">
+                        <select id="flightSelect" class="input rounded h-25px">
+                            @php
+                                // Get airport IDs and their details
+                                $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
+                                $airportIds = $draftPublishedAirline->pluck('airport_id');
+                                $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
+                                $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                                $selectedRosterId = $selectedRoster && $selectedRoster->id ?? null;
+                            @endphp
+                            <option value="" selected>Select</option>
+                            @foreach ($draftPublishedAirline as $key => $value)
                                 @php
-                                $rosterStatus = DB::table('rosters')->where('id', $selectedRoster->id)->first();
+                                    $airport = $airports->get($value->airport_id);
+                                    $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                                    $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                    $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                                    $encryptedId = encrypt($value->id);
+
+                                    // Check if the current value is the selected one
+                                    $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
+                                @endphp
+                                <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                    {{ $selectedRosterId }} - {{ $airport->iata_code }} | {{ $statusText }} on:
+                                    {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-sm-6 d-flex">
+                    <div class="mt-n2" role="group" aria-label="Basic example">
+
+                        <button type="button" id="loadFlightsBtn"
+                            class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
+                        @if (isset($selectedRoster))
+                            @php
+                                $rosterStatus = DB::table('rosters')
+                                    ->where('id', $selectedRoster->id)
+                                    ->first();
                             @endphp
                             @if ($rosterStatus && $rosterStatus->status == 0)
-                                <button type="button" id="publishBtn" class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                                <button type="button" id="publishBtn"
+                                    class="submitButton submitButton-green w-100px mt-1">Publish</button>
                             @endif
-                        </div>
+                        @endif
+
+
                     </div>
                 </div>
-                @if (request()->has('key'))
-                    {{-- Include the specific partial Blade file --}}
-                    @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
-                @endif
             </div>
-            
+            @if (request()->has('key'))
+                {{-- Include the specific partial Blade file --}}
+                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+            @endif
         </div>
+
+    </div>
     </div>
 
 

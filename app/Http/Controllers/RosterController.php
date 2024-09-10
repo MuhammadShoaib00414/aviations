@@ -185,6 +185,7 @@ class RosterController extends Controller
         $fromDate = $validated['from_date'];
         $toDate = $validated['to_date'];
 
+        // dd($airportId, $airline_ids);
         // Fetch departure flights
         $departureFlights = DB::table('flights')
             ->where(function ($query) use ($airportId) {
@@ -192,12 +193,13 @@ class RosterController extends Controller
                     ->orWhere('arrival_airport_id', $airportId);
             })
             ->whereIn('airline_id', $airline_ids)
+            // ->whereNotNull('temp_flight_schedule_id')
             // ->whereBetween('flight_datetime', [$fromDate, $toDate])
             ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
             ->get();
 
-        $departureAirlineSlaData = DB::table('airline_sla')
-            ->leftJoin('airline_sla_services', 'airline_sla.service_id', '=', 'airline_sla_services.id')
+            $departureAirlineSlaData = DB::table('airline_sla')
+            ->leftJoin('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
             ->whereIn('airline_sla.airline_id', $airline_ids)
             ->where('airline_sla.airport_id', $airportId)
             ->where(function ($query) {
@@ -209,6 +211,7 @@ class RosterController extends Controller
             ->get();
         // dd($departureAirlineSlaData->pluck('turnaround_service'));
         $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
+            // dd( $flight->airline_id);
             $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
             $flight->services = $services->values();
             return $flight;

@@ -231,7 +231,9 @@
             @php $currentDate = null; @endphp
 
             @foreach ($departureCombinedData as $flight)
+
                 @php
+
                     $isDeparture = $flight->services->contains('departure_service', 1);
                     $isArrival = $flight->services->contains('arrival_service', 1);
                     $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
