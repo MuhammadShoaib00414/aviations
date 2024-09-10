@@ -86,7 +86,7 @@
             </div>
 
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-    <div class="width100">
+    <div class="w-100">
         <div class="col-sm-7 d-flex ps-1">
             <input class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px " type="checkbox" id="selectAllCheckbox" aria-label="Select All">
             <p class="pt-5">Select All</p>

@@ -24,6 +24,9 @@
             @if (Request::is('public-holiday*'))
             <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
         @endif
+            @if (Request::is('Shifts*'))
+            <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
+        @endif
         </ul>
     </div>
 </div>
@@ -63,6 +66,12 @@
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 href="{{ url('public-holiday') }}">
                 Public Holiday
+            </a>
+        </li>
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                href="{{ url('Shifts') }}">
+                Shifts
             </a>
         </li>
     </ul>

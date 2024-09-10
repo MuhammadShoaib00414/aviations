@@ -112,7 +112,7 @@
         <div class="tab-pane fade active show" id="LiveFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
@@ -823,7 +823,7 @@
         <div class="tab-pane fade " id="cancelFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
@@ -1331,7 +1331,7 @@
         <div class="tab-pane fade " id="removeFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "

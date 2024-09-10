@@ -495,7 +495,7 @@
 
     <div class="row">
         <div class="col pe-0 mt-3">
-            <table class="width100">
+            <table class="w-100">
                 <tbody>
                     <tr>
                         <td>
@@ -513,7 +513,7 @@
 
     <div class="row">
         <div class="col-12 pe-0 mt-3">
-            <table class="width100">
+            <table class="w-100">
                 <tbody>
                     <tr>
                         <td>
@@ -528,7 +528,7 @@
             </table>
         </div>
         <div class="col-12 pe-0 mt-3">
-            <table class="width100">
+            <table class="w-100">
                 <tbody>
                     <tr>
                         <td>
@@ -543,7 +543,7 @@
             </table>
         </div>
         <div class="col-12 pe-0 mt-3">
-            <table class="width100">
+            <table class="w-100">
                 <tbody>
                     <tr>
                         <td>
@@ -1445,7 +1445,7 @@
         </div>
 
     </div>
-    <table class="mt-5 width100">
+    <table class="mt-5 w-100">
         <thead>
             <tr>
                 <th colspan="5"
@@ -3234,7 +3234,7 @@
                             </div>
                             <div class="row">
                                 <div class="col pe-0">
-                                    <table class="width100">
+                                    <table class="w-100">
                                         <tbody>
                                             <tr>
                                                 <td>
@@ -3252,7 +3252,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-12 pe-0">
-                                    <table class="width100">
+                                    <table class="w-100">
                                         <tbody>
                                             <tr>
                                                 <td>
@@ -3267,7 +3267,7 @@
                                     </table>
                                 </div>
                                 <div class="col-12 pe-0">
-                                    <table class="width100">
+                                    <table class="w-100">
                                         <tbody>
                                             <tr>
                                                 <td>
@@ -3282,7 +3282,7 @@
                                     </table>
                                 </div>
                                 <div class="col-12 pe-0">
-                                    <table class="width100">
+                                    <table class="w-100">
                                         <tbody>
                                             <tr>
                                                 <td>
@@ -3618,7 +3618,7 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <table class="mt-5 width100">
+                        <table class="mt-5 w-100">
                             <thead>
                                 <tr>
                                     <th colspan="5" class="table-heading-conf border-bottom border-dark">

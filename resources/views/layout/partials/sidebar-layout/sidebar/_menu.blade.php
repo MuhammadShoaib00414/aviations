@@ -298,7 +298,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ route('hr.staff-reports')  }}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="Staff-Reports" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
