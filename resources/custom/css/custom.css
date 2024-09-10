@@ -39,14 +39,6 @@ td.g-row {
         width: 100% !important;
     }
 }
-.flight_watch_container
-    .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
-        .border-hover
-    ):not(.border-active):not(.btn-flush):not(.btn-icon) {
-    border: 0;
-    padding: calc(0.775rem + 1px) calc(1.5rem + 1px);
-    color: white;
-}
 .flight_watch_container td.b-row {
     background: #d5ffbe;
 }
@@ -89,11 +81,6 @@ h3#m_arrv_airport {
     color: #032e66 !important;
     font-size: 1.39rem;
     margin-top: 4px;
-}
-.atd {
-    font-size: 17px;
-    font-weight: bolder;
-    color: #032e66;
 }
 th.table-heading-bag {
     text-align: center;
@@ -231,11 +218,6 @@ tr.ops-body.odd {
 .table-bordered > thead > tr > td,
 .table-bordered > thead > tr > th {
     border: 1px solid #ddd;
-}
-@media (max-width: 768px) {
-    .releaseTime {
-        font-size: 0.9rem;
-    }
 }
 @media (max-width: 680px) {
     .weeklyDates {
@@ -425,16 +407,6 @@ td {
 .redTime {
     color: #ff0400;
 }
-/* .select2-container--bootstrap5
-    .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) {
-    min-height: calc(1em + 1.55rem + 2px) !important;
-} */
-.width10 {
-    width: 10% !important;
-}
-.width100 {
-    width: 100% !important;
-}
 .turnTableIcon {
     font-size: 21px !important;
     color: grey !important;
@@ -478,9 +450,6 @@ td {
     ):not(.border-active):not(.btn-flush):not(.btn-icon) {
     padding: calc(0.55rem + 1px) calc(1.25rem + 1px);
 }
-/* #serviceContent input {
-    border: 1px solid #ddd !important;
-} */
 #handlingairport a,
 #tabstaffloc a {
     color: black;
@@ -589,9 +558,6 @@ textarea:valid ~ label {
 .button:active .icon {
     fill: #006400;
     stroke: #c8e6c9;
-}
-.blueIcon {
-    stroke: #00abf1 !important;
 }
 .iconMinus {
     width: 25px;
@@ -707,10 +673,6 @@ input[type="file"]::file-selector-button {
     padding: 0.25rem;
     margin-top: 0px;
 }
-.flights-trckers-8 {
-    color: #191a67;
-    width: 189%;
-}
 .flights-trckers-9 {
     color: #135588;
 }
@@ -730,20 +692,8 @@ input[type="file"]::file-selector-button {
     margin-top: 0px;
 }
 @media (max-width: 770px) {
-    .form-control- {
-        width: 90%;
-    }
-    .sub-btn {
-        padding-left: 95px !important;
-    }
     .air-logo-1 {
         margin-top: 5px !important;
-    }
-    .x-flight-tracker-5 {
-        padding-left: 0px;
-    }
-    .x-flight-tracker-6 {
-        padding-left: 0px;
     }
     .steps a {
         width: 100px !important;
@@ -753,11 +703,6 @@ input[type="file"]::file-selector-button {
     }
     .steps .secondStep {
         min-width: 100px !important;
-    }
-}
-@media (max-width: 426px) {
-    .green-line {
-        margin-top: 12px !important;
     }
 }
 @media (max-width: 376px) {
@@ -776,14 +721,6 @@ input[type="file"]::file-selector-button {
 [data-bs-theme="light"] {
     --bs-scrollbar-color: #00abf1 !important;
     --bs-scrollbar-hover-color: #00abf1 !important;
-}
-.navfixed {
-    height: 40px;
-    background: #ffff;
-    position: fixed;
-    animation: uptodown 0.3s;
-    top: 9.5%;
-    z-index: 100;
 }
 .underline {
     position: absolute;
@@ -879,23 +816,21 @@ input[type="file"]::file-selector-button {
 .flightwatchTab.active {
     background-color: #cde7ff !important;
 }
-[data-kt-app-layout="dark-sidebar"] .app-sidebar {
-    background-color: #2e4362 !important;
-}
 .menu-sub-indention .menu-sub:not([data-popper-placement]) {
     margin-left: 0rem !important;
 }
 .menu-sub-indention .menu-item .menu-item .menu-link.active {
     margin-right: 0rem !important;
 }
-[data-kt-app-layout="dark-sidebar"]
+[data-kt-app-layout="dark-sidebar"] .app-sidebar {
+    background-color: #2e4362 !important;
+}
     .app-sidebar
     .menu
     > .menu-item
     .menu-link.active {
     background-color: #7a7ebb9e;
 }
-[data-kt-app-layout="dark-sidebar"]
     .app-sidebar
     .menu
     > .menu-item
@@ -903,7 +838,6 @@ input[type="file"]::file-selector-button {
     .menu-title {
     color: #ffffff !important;
 }
-[data-kt-app-layout="dark-sidebar"]
     .app-sidebar
     .menu
     > .menu-item
@@ -914,7 +848,6 @@ input[type="file"]::file-selector-button {
     color: #d2d3d5 !important;
     font-size: 0.9rem;
 }
-[data-kt-app-layout="dark-sidebar"]
     .app-sidebar
     .menu
     > .menu-item
@@ -935,7 +868,6 @@ input[type="file"]::file-selector-button {
     grid-template-columns: repeat(3, 1fr);
     grid-column-gap: 20px;
 }
-
 .level-4-wrapper::before {
     content: "";
     position: absolute;
@@ -945,11 +877,9 @@ input[type="file"]::file-selector-button {
     height: calc(100% + -26px);
     background: rgb(13, 100, 214);
 }
-
 .level-4-wrapper li + li {
     margin-top: 20px;
 }
-
 .level-4::before {
     content: "";
     position: absolute;
@@ -960,7 +890,6 @@ input[type="file"]::file-selector-button {
     height: 2px;
     background: rgb(13, 100, 214);
 }
-
 @media (max-width: 786px) {
     .level-3-wrapper {
         grid-template-columns: repeat(2, 1fr);
@@ -968,13 +897,6 @@ input[type="file"]::file-selector-button {
 }
 table.table-responsive {
     display: inline-table;
-}
-.crossbtn {
-    padding: 0px !important;
-}
-.crossbtn i {
-    font-size: 18px !important;
-    margin-right: -10px;
 }
 .w-115px{
     width: 115px !important;
@@ -1003,8 +925,7 @@ table.table-responsive {
 .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
     padding: 0.25rem 0.5rem !important;
 }
-.ms-options-wrap
-{
+.ms-options-wrap{
     width: 100%;
 }
 .subTab{
@@ -1013,8 +934,7 @@ table.table-responsive {
     color: white !important;
     border-top: 3px solid #00abf1 !important;
 }
-.dtfh-floatingparenthead
-{
+.dtfh-floatingparenthead{
     top: 72px !important;
 }
 .dataTables_scrollBody thead {

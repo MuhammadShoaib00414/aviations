@@ -25,10 +25,10 @@
                                 Flight Aware
                             </a>
                         </td>
-                        <td>
-                            <div class="btn btn-active-light-primary crossbtn" data-bs-dismiss="modal" aria-label="Close">
-                                <i class="fa-solid fa-circle-xmark" style="background-color: white;color:red;"></i>
-                            </div>
+                        <td class="d-flex justify-content-end">
+                            <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
                         </td>
                     </tr>
                     </tbody>
@@ -42,13 +42,13 @@
                 </div>
                 <div class="col p-0">
                     <div class="ata d-flex justify-content-between">
-                        <div class="atd" style="font-size:10px;color:black" id="std-heading">STD
+                        <div class="fw-bolder" style="font-size:10px;color:black" id="std-heading">STD
                             @if(isset($flight_details['flight']['std']['time']) and !empty($flight_details['flight']['std']['time']) and $flight_details['flight']['std']['time'] != "--")
                                 <span style="color: black; font-size: 10px">{{$flight_details['flight']['std']['time']}}</span>
                                 <span style="font-weight: lighter; color: #000">{{$flight_details['flight']['std']['date']}}</span>
                             @endif
                         </div>
-                        <div class="atd me-6 pe-6" style="font-size:10px;color:black" id="sta-heading">STA
+                        <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="sta-heading">STA
                             @if(isset($flight_details['flight']['sta']['time']) and !empty($flight_details['flight']['sta']['time']) and $flight_details['flight']['sta']['time'] != "--")
                                 <span style="color: black; font-size: 10px">{{$flight_details['flight']['sta']['time']}}</span>
                                 <span style="font-weight: lighter; color: #000">{{$flight_details['flight']['sta']['date']}}</span>
@@ -58,7 +58,7 @@
                     <hr class="m-0" style="border: 1.5px dashed #377d04;color: green;width: 96%;float: left;">
                     <img src="{{asset('assets/media/1.png')}}" alt="" style="width: 4%;height: auto;margin-top:-16px">
                     <div class="ata d-flex justify-content-between" style="margin-top: -15px">
-                        <div class="atd" style="font-size:10px;color:black" id="bottom-departure">
+                        <div class="fw-bolder" style="font-size:10px;color:black" id="bottom-departure">
                             @if(isset($flight_details['flight']['atd']['time']) and !empty($flight_details['flight']['atd']['time']) and $flight_details['flight']['atd']['time'] != "--")
                                 ATD <span style="color: black; font-size: 10px">{{$flight_details['flight']['atd']['time']}}</span> <span style="font-weight: lighter; color: #000">{{$flight_details['flight']['atd']['date']}}</span>
                             @elseif(isset($flight_details['flight']['etd']['time']) and !empty($flight_details['flight']['etd']['time']) and $flight_details['flight']['etd']['time'] != "--")
@@ -67,7 +67,7 @@
                                 PTD <span style="color: black; font-size: 10px">{{$flight_details['flight']['ptd']['time']}}</span> <span style="font-weight: lighter; color: #000">{{$flight_details['flight']['ptd']['date']}}</span>
                             @endif
                         </div>
-                        <div class="atd me-6 pe-6" style="font-size:10px;color:black" id="bottom-arrival">
+                        <div class="fw-bolder me-6 pe-6" style="font-size:10px;color:black" id="bottom-arrival">
                             @if(isset($flight_details['flight']['ata']['time']) and !empty($flight_details['flight']['ata']['time']) and $flight_details['flight']['ata']['time'] != "--")
                                 ATA <span style="color: black; font-size: 10px">{{$flight_details['flight']['ata']['time']}}</span> <span style="font-weight: lighter; color: #000">{{$flight_details['flight']['ata']['date']}}</span>
                             @elseif(isset($flight_details['flight']['eta']['time']) and !empty($flight_details['flight']['eta']['time']) and $flight_details['flight']['eta']['time'] != "--")

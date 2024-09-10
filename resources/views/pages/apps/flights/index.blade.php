@@ -4,10 +4,10 @@
     @endsection
 
     @push('styles')
-        
+
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <style>
-            .width100 {
+            .w-100 {
                 display: flex;
             }
         </style>

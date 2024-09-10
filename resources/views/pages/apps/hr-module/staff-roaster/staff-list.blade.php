@@ -1,5 +1,5 @@
 <x-default-layout>
-    
+
     @push('styles')
     <style>
         .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
@@ -77,8 +77,8 @@
                             <div class="w-60px mt-0">
                                 Airport
                             </div>
-                            
-                           
+
+
                             <div class="input-group">
                                 <select class="input rounded h-25px" name="airport_id" >
                                     <option value="">Select Airport</option>
@@ -1930,7 +1930,7 @@
                         aria-labelledby="flightsTab-tab">
 
                         <div class="data-table table-responsive align-middle mb-5">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
                                 <thead class="text-center">
                                     <tr>
                                         <th class="px-5">No</th>
@@ -2384,7 +2384,7 @@
                     <div class="tab-pane fade  " id="Create" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-middle">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
                                 <thead class="text-center">
                                     <tr>
                                         <th class="px-5">No</th>
@@ -2636,7 +2636,7 @@
                 search: true,
                 selectAll: true
             });
-            
+
         });
 
         $(document).ready(function() {

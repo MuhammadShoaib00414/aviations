@@ -105,7 +105,7 @@
 </div>
 
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-    <div class="width100 d-flex ">
+    <div class="w-100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
             <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectAllFNCheckbox">Select All</label>
@@ -234,7 +234,7 @@
                                 </a>
                             </div> --}}
                         </div>
-                        
+
                         {{-- <div class="flight_type_fields" style="display: none;">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="flight_type_name">Flight Type Name</label>
@@ -281,7 +281,7 @@
             </div>
             <form id="updateFlightNumberForm">
                 <div class="modal-body py-2" id="editFlightNumberForm">
-                    
+
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="submitButton">Update</button>
@@ -452,7 +452,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     }
                 });
             });
-            
+
             $(document).on('click', '.deleteFlightNumber', function() {
                 var Id = $(this).attr('data-id');
                 Swal.fire({
@@ -652,7 +652,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     $.ajax({
                         url: editRoute,
                         type: "GET",
-                        
+
                         success: function(data) {
                             $("#editFlightNumberForm").html(data);
                             $('#updateFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#editFlightNumberModal" });

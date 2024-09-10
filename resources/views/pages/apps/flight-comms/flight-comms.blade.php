@@ -433,7 +433,7 @@
             padding: 4px 4px 2px 4px !important;
             border-radius: 0.2rem
         }
-        .width100 {
+        .w-100 {
             width: 100% !important;
             font-size: 1rem
         }

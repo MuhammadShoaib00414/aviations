@@ -410,7 +410,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}', [AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}', [AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
-
+        Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
         Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
