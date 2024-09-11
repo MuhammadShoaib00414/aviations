@@ -239,6 +239,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
+        // dd($request->all());
         \DB::beginTransaction();
         try {
             $validatedData = $request->validate([

@@ -262,6 +262,7 @@
                                         d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
                                 </svg>
                             </div>
+                            {{-- {{$flight->services->where('departure_service', 1)}} --}}
                             {{ $loop->iteration }}.
                             /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                             ({{ $airportName->iata_code }})
@@ -279,13 +280,15 @@
                             // ->toArray();
 
                         @endphp
+
                         @foreach ($flight->services as $service)
+
                             @php
                                 $rosterService = \DB::table('roster_services')
                                     ->where('flight_id', $flight->id)
-                                    ->where('service_id', $service->id)
+                                    ->where('service_id', $service->airline_sla_id)
                                     ->first();
-
+// print_r($rosterService);
                                 $selected_employee_ids = [];
                                 if ($rosterService) {
                                     // Fetch employee_ids from roster_service_employee table where roster_service_id matches
@@ -294,11 +297,13 @@
                                         ->pluck('employee_id')
                                         ->toArray();
                                 }
-                            @endphp
 
+
+                            @endphp
+{{-- {{$include_roster_staff}} --}}
                             @if (
                                 ($service->departure_service == 1 && $flight->departure_airport_id == $airportName->id) ||
-                                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportName->id) ||
+                                    ($service->arrival_service == 0 && $flight->arrival_airport_id == $airportName->id) ||
                                     ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
                                 <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                     <div
