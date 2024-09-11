@@ -2,16 +2,11 @@
 <script src="https://example.com/fontawesome/v6.5.2/js/fontawesome.js" data-auto-replace-svg="nest"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
-
-{{-- <div class="card-header">
-        <h5 class="mb-0">{{ __('Not Available') }}</h5>
-    </div> --}}
-
 {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
 @csrf
 <div class="card-body">
-    <div class="row">
-        <div class="col-lg-3 col-sm-12">
+    <div class="row ps-10">
+        <div class="col-lg-2 col-sm-12">
             <div class="form-group">
                 <strong><label class="col-form-label text-dark">{{ __('Day') }}</label></strong>
             </div>
@@ -36,18 +31,18 @@
     @foreach ($employeenotavailability as $availability)
         @if ($currentDay !== $availability->days)
             @php $currentDay = $availability->days; @endphp
-            <div class="row main-container">
-                <div class="col-lg-3 col-sm-12">
+            <div class="row main-container ps-10">
+                <div class="col-lg-2 col-sm-12">
                     <div class="form-group">
                         <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
                 <div class="col-lg-9 col-sm-12 time-ranges">
         @endif
-        <div class="row time-range">
+        <div class="row time-range my-2">
             <div class="col-lg-4 col-sm-12">
                 <div class="form-group">
-                    <input class="form-control"
+                    <input class="input rounded"
                         name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
                         id="timePicker"
                         value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
@@ -56,7 +51,7 @@
             </div>
             <div class="col-lg-4 col-sm-12">
                 <div class="form-group">
-                    <input class="form-control" id="timePicker"
+                    <input class="input rounded" id="timePicker"
                         name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
                         value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
                         autocomplete="off">
@@ -127,15 +122,15 @@
             var timeIndex = timeRangeContainer.length;
             if (timeIndex <= 3) {
                 var timeRangeTemplate = `
-                    <div class="row time-range">
+                    <div class="row time-range my-2">
                         <div class="col-lg-4 col-sm-12">
                             <div class="form-group">
-                                <input class="form-control time-picker"  id="timePicker" name="days[${day}][${timeIndex}][from]" type="text" autocomplete="off">
+                                <input class="input rounded time-picker"  id="timePicker" name="days[${day}][${timeIndex}][from]" type="text" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12">
                             <div class="form-group">
-                                <input class="form-control time-picker"  id="timePicker" name="days[${day}][${timeIndex}][to]" type="text" autocomplete="off">
+                                <input class="input rounded time-picker"  id="timePicker" name="days[${day}][${timeIndex}][to]" type="text" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12">

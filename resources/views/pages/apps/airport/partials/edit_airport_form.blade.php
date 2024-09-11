@@ -6,7 +6,7 @@
             <input  type="text" name="name" id="name" autocomplete="off" class="input rounded" value="{{$airport?->name}}">
         </div>
     </div>
-    
+
     <div class="col-sm-12 d-flex mt-5">
         <label class="w-175px" for="iata_code">IATA</label>
         <div class="input-group">
@@ -41,7 +41,7 @@
             <select class="input rounded  h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Country" data-allow-clear="true" id="country_id" name="country_id">
                 <option value=""></option>
                 @foreach ($countries as $k => $country)
-                    @php 
+                    @php
                         $selected = "";
                         if($country->id == $airport->country_id){
                             $selected = "selected";
@@ -80,7 +80,7 @@
             <select class="input rounded  h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Time-zone" data-allow-clear="true" id="timezone_id" name="timezone_id">
                 <option value=""></option>
                 @foreach ($timezones as $k => $timezone)
-                    @php 
+                    @php
                         $selected = "";
                         if($timezone->id == $airport->timezone_id){
                             $selected = "selected";
@@ -104,7 +104,7 @@
         <div class="col-sm-12 d-flex mt-5">
             <label class="{{$w}} t-lable" for="old_terminals">Terminal</label>
             <div class="input-group">
-                
+
                 <input type="text" id="old_terminals" name="old_terminals[{{$airportTerminal->id}}]" autocomplete="off" class="input rounded terminals2" value="{{$terminal_name}}">
             </div>
 
@@ -129,7 +129,7 @@
     <div class="d-flex justify-content-end mt-2">
         <a href="javascript:void(0)" class="btn btn-primary rounded fs-7 py-1 px-2 addMoreTerminal2" style="width: 72px;">Add More</a>
     </div>
-    
+
     <div class="col-sm-12 d-flex mt-5">
         <label class="w-175px" for="handling_airport">Handling Airport</label>
         <div class="input-group">
@@ -164,12 +164,4 @@
             <input  type="checkbox" name="stop_emails" id="stop_emails" autocomplete="off" class="input rounded" value="1" {{ $airport->stop_emails ? 'checked' : '' }} style="width:24px;">
         </div>
     </div>
-    
-    {{-- <div class="col-sm-12 d-flex">
-        <label class="w-175px">Enter IATA Code</label>
-        <div class="input-group">
-            <input required="" type="text" name="text" autocomplete="off"
-                class="input rounded" value="">
-        </div>
-    </div> --}}
 </div>

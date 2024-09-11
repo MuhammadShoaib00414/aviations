@@ -52,42 +52,6 @@
                         </li>
                     @endforeach
                 </ul>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="true" href="#all" data-bs-toggle="tab">
-                        All
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#DUS" data-bs-toggle="tab" tabindex="-1">
-                        DUS
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        FRA
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HAM
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        MUC
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HDQ
-                    </a>
-                </li> --}}
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">

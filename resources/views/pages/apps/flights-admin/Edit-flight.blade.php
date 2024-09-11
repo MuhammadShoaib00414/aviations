@@ -27,7 +27,6 @@
                             <option value="3">A/C Type 3</option>
                             <option value="4">A/C Type 4</option>
                         </select>
-                        <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded h-25px w-200px" value=""> -->
                     </div>
                 </div>
                 <div class="d-flex col align-items-center">

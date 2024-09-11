@@ -243,7 +243,7 @@
         <div class="timeline-desc mt-1 w-370px {{($item->status == "Cancelled")?'cancelled':''}} {{$leftLine}}">
             <div class="m-0 d-flex" >
                 <div class="w-70px">
-                    <img src="{{ asset('storage/airline_img/' . $item->airline->picture) }}" class="w-65px mh-21px">
+                    <img src="{{ asset('storage/airline_img/' . $item->airline?->picture) }}" class="w-65px mh-21px">
                 </div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-60px inline-flex">{{ $item->flight_info }}</div>
                 <div class="two fs-7 text-dark fw-bold ps-1 w-80px inline-flex">| {{ $item->departureAirport->iata_code ?? '' }}-{{ $item->arrivalAirport->iata_code ?? '' }} </div>

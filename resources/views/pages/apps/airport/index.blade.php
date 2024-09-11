@@ -53,9 +53,6 @@
             <div id="editAHA" style="display: none;">
                 @include('pages.apps.airport.partials.edit_handling_airlines')
             </div>
-            {{--
-            @include('pages.apps.airport.partials.handling_airlines')
-            --}}
         </div>
 
         <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">

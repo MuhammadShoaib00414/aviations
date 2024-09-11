@@ -28,9 +28,9 @@
             <option value="airline3">EDDL | DUS</option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4  d-flex">
+    <div class="col-lg-3 col-sm-6 mt-4  d-flex">
         <label  class="w-100px">Datetime</label>
-        <input type="datetime" class="input rounded h-25px">
+        <input type="datetime" class="input rounded h-25px datetimepicker-input">
     </div>
     <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
         <button type="submit" class="submitButton">

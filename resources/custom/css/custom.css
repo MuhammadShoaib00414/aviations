@@ -848,10 +848,7 @@ input[type="file"]::file-selector-button {
     color: #d2d3d5 !important;
     font-size: 0.9rem;
 }
-    .app-sidebar
-    .menu
-    > .menu-item
-    .menu-heading {
+[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-heading {
     color: #ffff !important;
 }
 :root,
@@ -901,8 +898,7 @@ table.table-responsive {
 .w-115px{
     width: 115px !important;
 }
-.BlueBg
-{
+.BlueBg-{
     background-color: #2e4362 !important;
 }
 .w-1{

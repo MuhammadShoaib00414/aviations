@@ -8,22 +8,6 @@
         @csrf
 
         <div class="row">
-            {{--
-            <div class="col-sm-8 d-flex mt-4">
-                <label class="w-175px">Airline</label>
-                <div class="input-group">
-                    <select  required name="airline_id" class="input rounded w-200px">
-                        <option selected value="">Select</option>
-                        @if(isset($airlines) && count($airlines) > 0)
-                            @foreach($airlines AS $airline)
-                                <option value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>
-                            @endforeach
-                        @endif
-                    </select>
-                </div>
-            </div>
-            --}}
-
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Template Name</label>
                 <div class="input-group ">
@@ -40,23 +24,6 @@
                     </select>
                 </div>
             </div>
-
-            {{--
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">From Date</label>
-                <div class="input-group">
-                    <input type="date" class="input rounded w-200px" name="from_date">
-                </div>
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">To Date</label>
-                <div class="input-group">
-                    <input type="date" class="input rounded w-200px" name="to_date">
-                </div>
-            </div>
-            --}}
-
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Type</label>
                 <div class="input-group">

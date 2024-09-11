@@ -1,25 +1,4 @@
-
-
 <div class="card-body pt-2">
-    {{--    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">--}}
-    {{--        <li class="nav-item-inner" role="presentation">--}}
-    {{--            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"--}}
-    {{--               role="tab" aria-selected="true" href="javascript:void(0);"--}}
-    {{--               onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1"--}}
-    {{--               data-bs-toggle="tab">--}}
-    {{--                Entitlements--}}
-    {{--            </a>--}}
-    {{--        </li>--}}
-    {{--        <li class="nav-item-inner" role="presentation">--}}
-    {{--            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"--}}
-    {{--               role="tab" aria-selected="true" href="javascript:void(0);"--}}
-    {{--               onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab"--}}
-    {{--               tabindex="-1">--}}
-    {{--                Leave Requests--}}
-    {{--            </a>--}}
-    {{--        </li>--}}
-    {{--    </ul>--}}
-
     <div class="tab-content tableStandard">
         <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
@@ -48,52 +27,45 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                         Pending
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1">
                         Review Overriden
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1">
                         In-Line
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1">
                         Approved
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Declined
                     </a>
                 </li>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
-                        tabindex="-1">
-                        Cancelled
-                    </a>
-                </li> --}}
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Void
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
                     </a>
@@ -359,14 +331,6 @@
                                         </tr>
                                         <input type="hidden" id="leave-id" name="leave_id">
                                     </table>
-                                    {{-- <div id="change-reason-container" style="display: none;">
-                                        <label for="remark">{{ __('Remark') }}</label>
-                                        <input type="hidden" name="changeStatus" id="changeStatus"
-                                            value="changeStatus">
-                                        <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px"
-                                            id="save-change-btn">Save</button>
-                                    </div> --}}
                                     <div id="change-reason-container" style="display: none;">
                                         <label for="remark">{{ __('Remark') }}</label>
                                         <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
@@ -377,14 +341,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        {{-- <div class="modal-footer pt-2">
-                            <button type="button" class="submitButton submitButton-green"
-                                id="approve-btn">Approve</button>
-                            <button type="button" class="submitButton submitButton-red"
-                                id="reject-btn">Reject</button>
-                            <button type="button" class="submitButton" id="change-btn">Change</button>
-                        </div> --}}
                         <div class="modal-footer pt-2">
                             <button type="button" class="submitButton submitButton-green"
                                     id="approve-btn">Approve</button>
@@ -422,7 +378,6 @@
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
                                     <th class="align-middle px-5">Leave Type</th>
-                                    {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
                                     <th class="align-middle px-5">Status</th>
@@ -492,7 +447,6 @@
                         <th class="align-middle px-5">Station</th>
                         <th class="align-middle px-5">Document</th>
                         <th class="align-middle px-5">Reasons</th>
-                        {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                         <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                         <th class="align-middle px-5">Actions</th>
                     </tr>

@@ -366,14 +366,6 @@
                                         </tr>
                                         <input type="hidden" id="leave-id" name="leave_id">
                                     </table>
-                                    {{-- <div id="change-reason-container" style="display: none;">
-                                        <label for="remark">{{ __('Remark') }}</label>
-                                        <input type="hidden" name="changeStatus" id="changeStatus"
-                                            value="changeStatus">
-                                        <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px"
-                                            id="save-change-btn">Save</button>
-                                    </div> --}}
                                     <div id="change-reason-container" style="display: none;">
                                         <label for="remark">{{ __('Remark') }}</label>
                                         <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
@@ -384,14 +376,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        {{-- <div class="modal-footer pt-2">
-                            <button type="button" class="submitButton submitButton-green"
-                                id="approve-btn">Approve</button>
-                            <button type="button" class="submitButton submitButton-red"
-                                id="reject-btn">Reject</button>
-                            <button type="button" class="submitButton" id="change-btn">Change</button>
-                        </div> --}}
                         <div class="modal-footer pt-2">
                             <button type="button" class="submitButton submitButton-green"
                                     id="approve-btn">Approve</button>

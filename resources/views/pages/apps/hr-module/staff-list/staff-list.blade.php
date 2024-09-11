@@ -38,7 +38,6 @@ input.dataTable-input {
         </button>
         <a href="{{ url('/upload-staff') }}" class="text-dark">
             <button type="button" class="greenBtn rounded fs-6 py-1 ms-2">Upload Staff</button></a>
-        <!-- <button class="btn btn-success btn-sm rounded" type="button">Upload Staff</button> -->
     </div>
     <div class="modal fade" id="addStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
