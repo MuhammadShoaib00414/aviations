@@ -1,6 +1,6 @@
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
-        <div class="row width100">
+        <div class="row w-100">
             <div class="col-md-12">
                 <h5 class="align-items">Please select a flight</h5 >
             </div>
@@ -101,7 +101,7 @@
             <div class="card-footer pt-4c pb-0" id="kt_chat_messenger_footer" style="height:90px;">
                 <div class="d-flex justify-content-around align-items-center" >
 
-                   
+
                 </div>
             </div>
         </div>

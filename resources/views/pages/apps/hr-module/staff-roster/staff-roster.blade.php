@@ -3919,7 +3919,7 @@
                         aria-labelledby="flightsTab-tab">
 
                         <div class="data-table table-responsive align-middle mb-5">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
                                 <thead class="text-center">
                                     <tr>
                                         <th class="px-5">No</th>
@@ -4373,7 +4373,7 @@
                     <div class="tab-pane fade  " id="Create" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-middle">
-                            <table class="table align-middle width100 tableStandard" id="emailGroupsTable">
+                            <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
                                 <thead class="text-center">
                                     <tr>
                                         <th class="px-5">No</th>

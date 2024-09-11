@@ -32,7 +32,7 @@
     </button>
 </div>
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-    <div class="width100 d-flex ">
+    <div class="w-100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox" flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
             <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="aaSelectAllCheckbox">Select All</label>
@@ -177,8 +177,8 @@
                 searching: true,
                 enableExport: true,
                 paging: true,
-                fixedHeader: true,  
-                scrollX: true,  
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns:3,
                     rightColumns:1,

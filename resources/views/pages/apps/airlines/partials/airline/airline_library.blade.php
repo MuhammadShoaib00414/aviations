@@ -330,7 +330,7 @@
             <div class="tab-pane fade show active admin-depart-4" id="tabfra" role="tabpanel"
                 aria-labelledby="flightsTab-tab">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <!-- <div class="col-sm-7 d-flex ps-1">
                                 <input
                                     class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "

@@ -3539,7 +3539,7 @@
         </div>
         <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
             <div class="col d-flex justify-content-end align-items-end pe-0">
-                <button class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
+                <button class="w-150px mb-0 submitButton-green submitButton me-0" id="mergeFlightBtn" type="button">Merge Flights</button>
                 <button id="removeFlightBtn" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
                 <button id="cancelFlightBtn" class="submitButton-red w-150px mb-0 submitButton float-end me-0">Cancel Flight</button>
             </div>
@@ -4967,7 +4967,7 @@
 <!-- Add Aircraft Type Modal End -->
 
 <!--  Remove Flight Modal Begin -->
-<div class="modal fade" id="removeFlightModal" role="dialog" aria-labelledby="toddlersLabel"
+{{-- <div class="modal fade" id="removeFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
@@ -5029,11 +5029,11 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 <!--  Remove Flight Modal End -->
 
 <!-- Cancel Flight modal -->
-<div class="modal fade" id="cancelFlightModal" role="dialog" aria-labelledby="toddlersLabel"
+{{-- <div class="modal fade" id="cancelFlightModal" role="dialog" aria-labelledby="toddlersLabel"
     aria-modal="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
@@ -5094,7 +5094,10 @@
             </form>
         </div>
     </div>
-</div>
+</div> --}}
+<!-- Cancel Flight modal -->
+
+
 <script>
     $(function() {
         $('.dmyDatepicker').datetimepicker({
@@ -5429,7 +5432,7 @@
             $('#note_2').val('');
         });
 
-        $(document).on('click',"#cancelFlightBtn",function(){
+        /*$(document).on('click',"#cancelFlightBtn",function(){
             var flight_id = $('#flight_id').val() ?? '';
             $("#c_flight_id").val(flight_id)
             $("#cancelFlightModal").modal("show");
@@ -5473,9 +5476,9 @@
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
-        });
+        });*/
 
-        $(document).on('click',"#removeFlightBtn",function(){
+        /*$(document).on('click',"#removeFlightBtn",function(){
             $("#removeFlightModal").modal("show");
         })
 
@@ -5517,7 +5520,7 @@
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
-        });
+        });*/
 
         $('#addRowBtn').click(function() {
             var row = $('#loop_delay .row').last();

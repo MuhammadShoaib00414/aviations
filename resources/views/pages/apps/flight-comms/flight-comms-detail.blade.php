@@ -93,7 +93,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 @endphp
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
-        <div class="row width100 inline-flex">
+        <div class="row w-100 inline-flex">
             <div class="col-lg-9">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
@@ -130,7 +130,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             --}}
         </div>
 
-        <div class="row width100">
+        <div class="row w-100">
             <div class="col-lg-12">
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}" style="font-size:12px!important">{{$time_label}}</div>
@@ -478,17 +478,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
         <div class="upperTrc tab-pane" id="kt_tab_pane_1">
             <div class="d-flex flex-stack m-3">
-                <div class="width100 align-items-center ms-2">
+                <div class="w-100 align-items-center ms-2">
                     <div class="row">
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">Flight No</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['flight']['flight_info'] }}
                             </div>
                         </div>
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">Callsign</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px"></div>
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px"></div>
                         </div>
                         <div class="col-lg-2 col-sm-6 px-1">
                             <label class="control-label">Date</label>
@@ -497,13 +497,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">A/C Type</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['aircraft']['aircraftType']['icao'] }}
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 px-1">
                             <label class="control-label">A/C REGN</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['aircraft']['aircraftType']['iata'] }}
                             </div>
                         </div>
@@ -794,17 +794,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
         <div class="upperCkin tab-pane" id="kt_tab_pane_2">
             <div class="d-flex flex-stack m-3">
-                <div class="width100 align-items-center ms-2">
+                <div class="w-100 align-items-center ms-2">
                     <div class="row">
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">Flight No</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['flight']['flight_info'] }}
                             </div>
                         </div>
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">Callsign</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px"></div>
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px"></div>
                         </div>
                         <div class="col-lg-2 col-sm-6 px-1">
                             <label class="control-label">Date</label>
@@ -813,13 +813,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                         <div class="col-lg-1 col-sm-6 px-1">
                             <label class="control-label">A/C Type</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['aircraft']['aircraftType']['icao'] }}
                             </div>
                         </div>
                         <div class="col-lg-2 col-sm-6 px-1">
                             <label class="control-label">A/C REGN</label>
-                            <div class="greysmallFeild text-start border-0 ps-2 width100 h-20px">
+                            <div class="greysmallFeild text-start border-0 ps-2 w-100 h-20px">
                                 {{ $flight_details['aircraft']['aircraftType']['iata'] }}
                             </div>
                         </div>
@@ -1205,7 +1205,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <div class="fs-7 border-bottom fw-bold ps-2 border-2">
                                 FLIGHT BRIEFING
                             </div>
-                            <table class="width100 border-0">
+                            <table class="w-100 border-0">
                                 <tbody>
                                     <tr>
                                         <td class="p-2 border border-0">SPECIALS: &nbsp;&nbsp;&nbsp;

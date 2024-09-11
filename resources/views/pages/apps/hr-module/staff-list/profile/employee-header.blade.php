@@ -223,16 +223,15 @@
         {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
-                <div class="my-3">
-                    <div
-                        class="symbol symbol-100px symbol-lg-130px d-flex justify-content-center align-items-center flex-column">
-                        <img id="blah" width="100"
-                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'avatar.png' }}" />
+                <div class="my-3 d-flex justify-content-center align-items-center">
+                    <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                        <img id="blah" width="100" class="uploadBtn w-150px"
+                            onclick="document.getElementById('fileInput').click();"
+                            data-bs-toggle="tooltip" data-bs-placement="bottom"
+                            data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image"
+                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
                         <input type="file" name="profile" id="fileInput" style="display: none;" />
-                        <button type="button" class="submitButton uploadBtn w-125px"
-                            onclick="document.getElementById('fileInput').click();">
-                            Upload Picture
-                        </button>
                         <button type="button" id="delImage" class="deleteBtn rounded px-0 mt-2"
                             data-user-id="{{ $userDetail->user_id }}">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -509,13 +508,13 @@
                                 '/storage/uploads/avatar/avatar.png'); // Change to default image
                                 setTimeout(function () {
                             location.reload();  // Reloads the page
-                        }, 3000);  
-                               
+                        }, 3000);
+
                             } else {
                                 setTimeout(function () {
                             location.reload();  // Reloads the page
-                        }, 3000);  
-                               
+                        }, 3000);
+
                             }
                         },
                         error: function(xhr) {
