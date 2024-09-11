@@ -700,7 +700,7 @@
                                 COR </label>
                                 <label class="margin-right-25" id="mvt_type">MVT</label>
                             </div>
-                            <div class="form-group width100">
+                            <div class="form-group w-100">
                                 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                                     <li class="nav-item-inner" role="presentation">
                                         <label><input type="radio" role="tab" class="active" name="toogle_me"

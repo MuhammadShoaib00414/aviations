@@ -14,13 +14,6 @@
 </style>
 @endpush
 
-{{-- <div class="add-button  col-11  col-lg-2  text-md-start mt-2">
-    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 addAirport">
-        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-        Add Airport
-    </button>
-</div> --}}
-
 <div class="col ms-0 searchCol">
     <div class="d-flex align-items-center position-relative my-1">
         <div class="add-button px-1 col-11 col-lg-4 text-md-start">
@@ -112,7 +105,7 @@
 </div>
 
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-    <div class="width100 d-flex ">
+    <div class="w-100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
             <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectAllFNCheckbox">Select All</label>
@@ -167,44 +160,6 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
-                            <label style="width: 190px;" for="flight_type_id">Flight Type</label>
-                            <div class="input-group ">
-                                <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="flight_type_id" name="flight_type_id">
-                                    <option value="">Select</option>
-                                    @foreach($flighttypes ?? [] as $flighttype)
-                                        <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div class="d-flex align-items-center">
-                                <a class="button ms-1 addFlightType">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
-                        
-                        <div class="flight_type_fields" style="display: none;">
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px" for="flight_type_name">Flight Type Name</label>
-                                <div class="input-group">
-                                    <input type="text" name="flight_type_name" id="flight_type_name" class="input rounded" />
-                                </div>
-                            </div>
-
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px" for="flight_type_code">Flight Type Code</label>
-                                <div class="input-group">
-                                    <input type="text" name="flight_type_code" id="flight_type_code" class="input rounded" />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="airline_id">Airline</label>
                             <div class="input-group">
                                 <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id">
@@ -258,6 +213,44 @@
                             </div>
                         </div>
 
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px" for="flight_type_id">Flight Type</label>
+                            <div class="input-group ">
+                                <select class=" fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="flight_type_id" name="flight_type_id">
+                                    <option value="">Select</option>
+                                    @foreach($flighttypes ?? [] as $flighttype)
+                                        <option value="{{ $flighttype->id }}"> {{ $flighttype->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            {{-- <div class="d-flex align-items-center">
+                                <a class="button ms-1 addFlightType">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </a>
+                            </div> --}}
+                        </div>
+
+                        {{-- <div class="flight_type_fields" style="display: none;">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="flight_type_name">Flight Type Name</label>
+                                <div class="input-group">
+                                    <input type="text" name="flight_type_name" id="flight_type_name" class="input rounded" />
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="flight_type_code">Flight Type Code</label>
+                                <div class="input-group">
+                                    <input type="text" name="flight_type_code" id="flight_type_code" class="input rounded" />
+                                </div>
+                            </div>
+                        </div> --}}
+
                         <div class="col-sm-12">
                             <p class="text-danger fs-7 ms-5">*Note that the
                                 distance is calculated based on latitude and longitude points at
@@ -288,7 +281,7 @@
             </div>
             <form id="updateFlightNumberForm">
                 <div class="modal-body py-2" id="editFlightNumberForm">
-                    
+
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="submitButton">Update</button>
@@ -459,7 +452,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     }
                 });
             });
-            
+
             $(document).on('click', '.deleteFlightNumber', function() {
                 var Id = $(this).attr('data-id');
                 Swal.fire({
@@ -659,7 +652,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                     $.ajax({
                         url: editRoute,
                         type: "GET",
-                        
+
                         success: function(data) {
                             $("#editFlightNumberForm").html(data);
                             $('#updateFlightNumberForm [data-control="select2"]').select2({ dropdownParent: "#editFlightNumberModal" });
@@ -796,7 +789,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                                     toastr.error("", data.message, '');
                                 } else {
                                     $("#editFlightNumberModal").modal('hide');
-                                    $("#editFlightNumberForm")[0].reset();
+                                    $("#updateFlightNumberForm")[0].reset();
                                     toastr.success("", data.message, '');
                                     FlightNumberTable.ajax.reload();
                                 }

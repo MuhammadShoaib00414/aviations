@@ -54,6 +54,7 @@ use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 
+use App\Http\Controllers\Admin\AdminFlightNumberController;
 
 /*
 |--------------------------------------------------------------------------
@@ -303,6 +304,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete');
         Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected');
 
+
+        //Admin Flight Numbers Begin
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index');
+
+        //Admin Flight Numbers End
+
         //Service-Crud Operation
         // Route::get('/pages/apps/airlines/partials/addService', function () {
         //     return view('pages.apps.airlines.partials.addService');
@@ -410,11 +417,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}', [AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}', [AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
-
+        Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
         Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
+        Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');

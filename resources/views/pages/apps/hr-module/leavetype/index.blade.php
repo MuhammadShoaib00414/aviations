@@ -33,10 +33,10 @@
 
                         <div class="row">
                             <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div class="form-group">
+                                <div class="">
                                     {{ Form::label('title', __('Name'), ['class' => 'form-label']) }}
                                     <div class="form-icon-user">
-                                        {{ Form::text('title', null, ['class' => 'form-control', 'placeholder' => __('Enter Leave Type Name')]) }}
+                                        {{ Form::text('title', null, ['class' => 'input rounded', 'placeholder' => __('Enter Leave Type Name')]) }}
                                     </div>
                                     @error('title')
                                         <span class="invalid-name" role="alert">
@@ -48,10 +48,10 @@
 
 
                             <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div class="form-group">
+                                <div class="">
                                     {{ Form::label('days', __('Days Per Year'), ['class' => 'form-label']) }}
                                     <div class="form-icon-user">
-                                        {{ Form::number('days', null, ['class' => 'form-control', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
+                                        {{ Form::number('days', null, ['class' => 'input rounded', 'required' => 'required', 'placeholder' => __('Enter Days / Year'), 'min' => '0']) }}
                                     </div>
 
                                 </div>
@@ -59,7 +59,7 @@
 
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer pt-1">
                         <input type="button" value="Cancel" class="btn btn-light" data-bs-dismiss="modal">
                         <input type="submit" value="{{ __('Create') }}" class="btn btn-primary">
                     </div>
@@ -95,7 +95,7 @@
                                 <div class="form-group">
                                     {{ Form::label('title', __('Name'), ['class' => 'form-label']) }}
                                     <div class="form-icon-user">
-                                        {{ Form::text('title', null, ['class' => 'form-control', 'placeholder' => __('Enter Leave Type Name')]) }}
+                                        {{ Form::text('title', null, ['class' => 'input rounded', 'placeholder' => __('Enter Leave Type Name')]) }}
                                     </div>
                                     @error('title')
                                         <span class="invalid-name" role="alert">
@@ -110,7 +110,7 @@
                                 <div class="form-group">
                                     {{ Form::label('days', __('Days Per Year'), ['class' => 'form-label']) }}
                                     <div class="form-icon-user">
-                                        {{ Form::number('days', null, ['class' => 'form-control', 'placeholder' => __('Enter Days / Year')]) }}
+                                        {{ Form::number('days', null, ['class' => 'input rounded', 'placeholder' => __('Enter Days / Year')]) }}
                                     </div>
 
                                 </div>
@@ -118,7 +118,7 @@
 
                         </div>
                     </div>
-                    <div class="modal-footer">
+                    <div class="modal-footer pt-1">
                         <input type="button" value="Cancel" class="btn btn-light" data-bs-dismiss="modal">
                         <input type="submit" value="{{ __('Update') }}" class="btn btn-primary">
                     </div>

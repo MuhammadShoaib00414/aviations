@@ -131,7 +131,7 @@
                                             <h5 class="modal-title fs-6 text-white fw-light" id="editEmailGroupLabel">
                                                 <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
                                                     height="35px">
-                                                Apply for Leave
+                                                Edit Leave
                                             </h5>
                                             <button type="button" class=" w-30px rounded-circle  mt-1 deleteBtn"
                                                 data-bs-dismiss="modal" aria-label="Close">
@@ -145,9 +145,9 @@
                                                 <div class="col-lg-6 col-sm-6">
                                                     <input type="hidden" name="employee_id" value="">
                                                     <div class="form-group">
-                                                        {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
+                                                        {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
                                                         <select name="leave_type_id" id="leave_type_id"
-                                                            class="form-control select">
+                                                            class="input rounded h-25px select">
                                                             <option value="">
                                                                 {{ __('Select Leave Type') }}</option>
                                                             @foreach ($leavetypes as $data)
@@ -160,44 +160,41 @@
                                                 </div>
                                                 <div class=" col-lg-5 col-sm-5 pe-0">
                                                     <div class="form-group mb-0">
-                                                        {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
-                                                        <input type="file" class="form-control" id="profile"
+                                                        {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
+                                                        <input type="file" class="input rounded h-25px" id="profile"
                                                             name="profile">
                                                     </div>
 
-                                                </div>
-                                                <div class="col-lg-1 pt-5">
-                                                    <div id="attachment-section" class="form-group"></div>
                                                 </div>
                                             </div>
                                             <div class="row" id="modal-body-1">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
-                                                        {{ Form::text('start_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
+                                                        {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label pb-0']) }}
+                                                        {{ Form::text('start_date', null, ['class' => 'input rounded h-25px d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label']) }}
-                                                        {{ Form::text('end_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
+                                                        {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label pb-0']) }}
+                                                        {{ Form::text('end_date', null, ['class' => 'input rounded h-25px d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="row" id="modal-body-2">
                                                 <div class="col-md-12">
                                                     <div class="form-group">
-                                                        {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
+                                                        {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
                                                         <input type="text" id="total_days" name="total_days"
-                                                            class="form-control total_days" readonly>
+                                                            class="input rounded h-25px total_days" readonly>
                                                     </div>
                                                 </div>
 
 
                                                 <div class="col-md-12">
                                                     <div class="form-group">
-                                                        {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                                        <textarea name="leave_reason" class="form-control" id="leave_reason" cols="30" rows="3"></textarea>
+                                                        {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }}
+                                                        <textarea name="leave_reason" class="input rounded h-25px" id="leave_reason" cols="30" rows="3"></textarea>
                                                     </div>
                                                 </div>
                                             </div>

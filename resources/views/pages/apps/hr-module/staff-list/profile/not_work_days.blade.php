@@ -64,11 +64,27 @@
             </div>
             <div class="col-lg-4 col-sm-12">
                 @if ($availability->time_index == 0)
-                    <button type="button" class="btn btn-sm btn-primary add-time-range"><i
-                            class="fa fa-plus"></i></button>
+                    <div class="d-flex align-items-center">
+                        <button class="button bg-transparent border-0 ms-1 add-time-range" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
+                                viewBox="0 0 24 24" class="icon">
+                                <path
+                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                    </div>
                 @else
-                    <button type="button" class="btn btn-sm btn-danger remove-time-range"><i
-                            class="fa fa-trash"></i></button>
+                    <div class="d-flex align-items-center">
+                        <button class="button bg-transparent border-0 ms-1 remove-time-range" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
+                    </div>
                 @endif
             </div>
         </div>
@@ -123,8 +139,11 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12">
-                            <button type="button" class="btn btn-sm btn-danger remove-time-range"><i class="fa fa-trash text-white"></i></button>
-                        </div>
+   <button class="button bg-transparent border-0 ms-1 remove-time-range" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                        </svg>
+                    </button>                        </div>
                     </div>
                 `;
                 timeRangesContainer.last().append(timeRangeTemplate);

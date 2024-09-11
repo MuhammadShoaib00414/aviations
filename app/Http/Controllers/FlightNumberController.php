@@ -48,14 +48,14 @@ class FlightNumberController extends Controller
                     ->addColumn('departure_airport', function ($row) {
                         $departure_airport = "";
                         if (!empty($row->departureAirport)) {
-                            $departure_airport =  $row->departureAirport->name;
+                            $departure_airport =  $row->departureAirport->iata_code;
                         }
                         return  $departure_airport;
                     })
                     ->addColumn('arrival_airport', function ($row) {
                         $departure_airport = "";
                         if (!empty($row->arrivalAirport)) {
-                            $departure_airport =  $row->arrivalAirport->name;
+                            $departure_airport =  $row->arrivalAirport->iata_code;
                         }
                         return  $departure_airport;
                     })

@@ -1,4 +1,3 @@
-
 <style>
     label {
         display: inline-block;
@@ -30,25 +29,22 @@
     <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
         <label class="w-60px">Airline</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">Select Airline</option>
-            <option value="airline1">Airline 1</option>
-            <option value="airline2">Airline 2</option>
-            <option value="airline3">Airline 3</option>
+            <option value="airline1">AEE | A3</option>
+            <option value="airline2">EIN | EI</option>
+            <option value="airline3">BAW | BA</option>
         </select>
     </div>
     <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
         <label class="w-60px">Airport</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">Select Airport</option>
-            <option value="airline1">Airport 1</option>
-            <option value="airline2">Airport 2</option>
-            <option value="airline3">Airport 3</option>
+            <option value="airline1">EDDF | FRA</option>
+            <option value="airline2">EDDH | HAM</option>
+            <option value="airline3">EDDL | DUS</option>
         </select>
     </div>
     <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
         <label class="w-60px">Type</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">Select Type</option>
             <option value="airline1">Type 1</option>
             <option value="airline2">Type 2</option>
             <option value="airline3">Type 3</option>
@@ -69,17 +65,15 @@
         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
         <label class="w-45px mt-4 fs-5">Period</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">None</option>
-            <option value="flight1">1</option>
-            <option value="flight2">2</option>
-            <option value="flight3">3</option>
+            <option>Yearly</option>
+            <option>Monthly</option>
+            <option>Daily</option>
         </select>
     </div>
     <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
         <label class="w-60px">Month</label>
 
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">None</option>
             <option value="flight1">Jan</option>
             <option value="flight2">Feb</option>
             <option value="flight3">Mar</option>
@@ -89,7 +83,6 @@
         <label class="w-100px">Year</label>
 
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">None</option>
             <option value="flight1">2023</option>
             <option value="flight2">2022</option>
             <option value="flight3">2021</option>
@@ -101,84 +94,84 @@
         </button>
     </div>
 </div>
-    <div class="row">
-        <div class="col searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+<div class="row">
+    <div class="col searchCol">
+        <div class="d-flex align-items-center position-relative my-1">
+            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <span class="path1"></span>
+                <span class="path2"></span>
+            </i>
+            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+        </div>
+    </div>
+    <div class="col-sm-5 mt-1 ">
+        <div class="d-flex justify-content-end exportBtns">
+            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                data-kt-menu-placement="bottom-end">
+                <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                Export Report
+            </button>
+            <div id="kt_datatable_export_menu"
+                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                data-kt-menu="true">
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                </div>
+                <div class="menu-item px-3">
+                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                </div>
             </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <div id="kt_datatable_export_buttons" class="d-none"></div>
+            <div data-kt-docs-table-toolbar="base">
+                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-down fs-2">
+                    <i class="ki-duotone ki-filter fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Filters
                 </button>
-                <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                    id="kt-toolbar-filter">
+                    <div class="px-7 py-5">
+                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
                     </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
-                    </div>
-                    <div class="menu-item px-3">
-                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
-                    </div>
-                </div>
-                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-filter fs-2">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        Filters
-                    </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
-                        <div class="px-7 py-5">
-                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                        </div>
-                        <div class="separator border-gray-200"></div>
-                        <div class="px-7 py-5">
-                            <section class="mb-10">
-                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
+                    <div class="separator border-gray-200"></div>
+                    <div class="px-7 py-5">
+                        <section class="mb-10">
+                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                    id="filter_status">
 
-                                        <option selected="" value="Y">Online</option>
-                                        <option value="N">Offline</option>&gt;
-                                    </select>
-                                </div>
-                            </section>
-
-                            <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
+                                    <option selected="" value="Y">Online</option>
+                                    <option value="N">Offline</option>&gt;
+                                </select>
                             </div>
+                        </section>
+
+                        <div class="d-flex justify-content-end">
+                            <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                data-kt-docs-table-filter="filter">Apply</button>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
 <div class="data-table table-responsive  ">
     <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
@@ -207,9 +200,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -228,9 +221,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -249,9 +242,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -270,9 +263,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -291,9 +284,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -312,9 +305,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -333,9 +326,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -354,9 +347,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -375,9 +368,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -396,9 +389,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -417,9 +410,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -438,9 +431,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -459,9 +452,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -480,9 +473,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -501,9 +494,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -522,9 +515,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -543,9 +536,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -564,9 +557,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -585,9 +578,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -606,9 +599,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -627,9 +620,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -648,9 +641,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -669,9 +662,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -690,9 +683,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -711,9 +704,9 @@
             <tr>
                 <td>1</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/lot.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >LOT POLISH Airline</td>
+                <td class="text-nowrap text-start">LOT POLISH Airline</td>
                 <td>LO</td>
                 <td>LOT</td>
                 <td>885</td>
@@ -732,9 +725,9 @@
             <tr>
                 <td>2</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>X3</td>
                 <td>TUI</td>
                 <td>2054</td>
@@ -753,9 +746,9 @@
             <tr>
                 <td>3</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >TUI fly Deutschland</td>
+                <td class="text-nowrap text-start">TUI fly Deutschland</td>
                 <td>AY</td>
                 <td>FIN</td>
                 <td>591</td>
@@ -774,9 +767,9 @@
             <tr>
                 <td>4</td>
                 <td>
-                    <img  src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                    <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
                 </td>
-                <td class="text-nowrap text-start" >easyJet UK</td>
+                <td class="text-nowrap text-start">easyJet UK</td>
                 <td>U2</td>
                 <td>EZY</td>
                 <td>686</td>
@@ -796,7 +789,7 @@
                 <td></td>
                 <td>
                 </td>
-                <td  ></td>
+                <td></td>
                 <td></td>
                 <td class="fw-bolder">TOTAL</td>
                 <td>9189</td>

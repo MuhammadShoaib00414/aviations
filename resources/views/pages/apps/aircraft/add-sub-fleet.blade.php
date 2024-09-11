@@ -41,13 +41,13 @@
                     <div class="input-group w-150px">
                         <select required="" type="text" name="text" autocomplete="off"
                             class="input rounded h-25px w-150px" value="">
-                            <option>Airline 1 </option>
-                            <option>Airline 2</option>
+                            <option>AEE | A3 </option>
+                            <option>EIN | EI</option>
                         </select>
                     </div>
                     <div class="d-flex align-items-center ps-3">
                         <a class="button ms-1" data-bs-toggle="modal" data-bs-target="#addoperator">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon blueIcon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                                 <path
                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                     stroke-width="1.5"></path>

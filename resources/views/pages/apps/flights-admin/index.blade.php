@@ -22,9 +22,9 @@
                     <div class="input-group">
                         <select type="text" class="input rounded w-125px h-25px">
                             <option selected disabled>Select Airline</option>
-                            <option value="1">Airline 1</option>
-                            <option value="2">Airline 2</option>
-                            <option value="3">Airline 3</option>
+                            <option value="1">AEE | A3</option>
+                            <option value="2">EIN | EI</option>
+                            <option value="3">BAW | BA</option>
                             <option value="4">Airline 4</option>
                         </select>
                         <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
@@ -35,9 +35,9 @@
                     <div class="input-group">
                         <select type="text" class="input rounded w-125px h-25px">
                             <option selected disabled>Select Airport</option>
-                            <option value="1">Airport 1</option>
-                            <option value="2">Airport 2</option>
-                            <option value="3">Airport 3</option>
+                            <option value="1">EDDF | FRA</option>
+                            <option value="2">EDDH | HAM</option>
+                            <option value="3">EDDL | DUS</option>
                             <option value="4">Airport 4</option>
                         </select>
                     </div>
@@ -112,7 +112,7 @@
         <div class="tab-pane fade active show" id="LiveFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
@@ -823,7 +823,7 @@
         <div class="tab-pane fade " id="cancelFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
@@ -1331,7 +1331,7 @@
         <div class="tab-pane fade " id="removeFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-search row align-items-center mt-md-1">
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-                    <div class="width100">
+                    <div class="w-100">
                         <div class="col-sm-1 w-125px ps-1 d-flex">
                             <input
                                 class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
