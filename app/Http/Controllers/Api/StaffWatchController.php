@@ -179,7 +179,7 @@ class StaffWatchController extends Controller
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
                     "group"         => "<a data-id='{$employee_id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                    'className'     => "GATE",
+                    'className'     => $service->abbr,
                     'content'       => "<div class='row fw-flight-item' data-id='{$employee_id}' data-service_type='departure_service' data-airline_service_id='1110' data-sla='GATE' data-flight_id='817020'>
                                         <div class='col-12 flightStandard dep'>
                                             <span class='staff_watch_box_left'>{$service->abbr}</span>
