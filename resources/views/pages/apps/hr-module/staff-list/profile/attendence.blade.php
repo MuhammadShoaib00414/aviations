@@ -22,40 +22,43 @@
             @foreach($attendances as  $attendance)
                 @php
 
-                    $roster_service_employee =  \App\Models\HRM\RosterServiceClient::
-                    where('roster_id', $attendance->roster_id)->
-                    where('employee_id', $attendance->employee_id)->first();
 
-                      // Calculate PNL Duration including hours and minutes
-                     $plannedDuration = $roster_service_employee && $roster_service_employee->time_in && $roster_service_employee->time_out
-                         ? \Carbon\Carbon::parse($roster_service_employee->time_in)->diff(\Carbon\Carbon::parse($roster_service_employee->time_out))->format('%H hours %I minutes')
-                         : 'N/A';
+                    // Show Aiport Station
+                    $arlineSla = DB::table('airline_sla')->where('airline_id', $attendance->airline_id)->first();
+                    $airport= DB::table('airports')->where('id', $arlineSla->airport_id)->first();
 
-                      // Calculate ACT Duration including hours and minutes
-                     $actualDuration = $roster_service_employee && $roster_service_employee->actual_time_in && $roster_service_employee->actual_time_out
-                         ? \Carbon\Carbon::parse($roster_service_employee->actual_time_in)->diff(\Carbon\Carbon::parse($roster_service_employee->actual_time_out))->format('%H hours %I minutes')
-                         : 'N/A';
+                    // Show Service
+                    $service = DB::table('services')->where('id', $arlineSla->service_id)->first();
+
+                   // Show Roster Service Employee
+                    $roster_service_employee = DB::table('roster_service_employee')->where('employee_id', $attendance->employee->id)->first();
+
+
+                    // Calculate PNL Duration including hours and minutes
+//                     $plannedDuration = $roster_service_employee->time_in && $roster_service_employee->time_out
+//                         ? \Carbon\Carbon::parse($roster_service_employee->time_in)->diff(\Carbon\Carbon::parse($roster_service_employee    ->time_out))->format('%H hours %I minutes')
+//                         : 'N/A';
+
+                   // Calculate ACT Duration including hours and minutes--}}
+//                        $actualDuration = $roster_service_employee && $roster_service_employee->actual_time_in && $roster_service_employee->actual_time_out
+//                            ? \Carbon\Carbon::parse($roster_service_employee->actual_time_in)->diff(\Carbon\Carbon::parse($roster_service_employee->actual_time_out))->format('%H hours %I minutes')
+//                         : 'N/A';
                 @endphp
                 <tr>
                     <td rowspan="2">{{ $loop->iteration }}</td>
                     <td rowspan="2">{{ $attendance->date ?? 'N/A' }}</td>
-                    <td rowspan="2">{{ $attendance->airline->icao ?? 'N/A' }}</td>
-                    <td>CKIN</td>
-                    <td>{{ date('H:i', strtotime($roster_service_employee->time_in)) }}</td>
-                    <td>{{ date('H:i', strtotime($roster_service_employee->actual_time_in)) }}</td>
-                    <td>{{ date('H:i', strtotime($roster_service_employee->time_out)) }}</td>
-                    <td>{{ date('H:i', strtotime($roster_service_employee->actual_time_out)) }}</td>
-                    <td>{{ $plannedDuration }}</td>
-                    <td>{{ $actualDuration }}</td>
+                    <td rowspan="2">{{ $airport->iata_code ?? 'N/A' }}</td>
+                    <td rowspan="2">{{ $service->abbr ?? 'N/A' }}</td>
+
+                    <td>{{ $roster_service_employee->time_in ?? '-' }}</td>
+                    <td>{{ $roster_service_employee->actual_time_in ?? '-' }}</td>
+                    <td>{{ $roster_service_employee->time_out ?? '-' }}</td>
+                    <td>{{ $roster_service_employee->actual_time_out ?? '-' }}</td>
+                    <td>0.0</td>
+                    <td>0.0</td>
                     <td rowspan="2">{{ date('H:i', strtotime($attendance->time_in)) }}</td>
                     <td rowspan="2">{{ date('H:i', strtotime($attendance->time_out)) }}</td>
                 </tr>
-                {{--                <tr>--}}
-                {{--                    <td>GATE</td>--}}
-                {{--                    <td>{{ $attendance->roster->gate_start_time ?? 'N/A' }}</td>--}}
-                {{--                    <td>{{ $attendance->roster->gate_actual_time ?? 'N/A' }}</td>--}}
-                {{--                    <td>{{ $attendance->roster->gate_duration ?? 'N/A' }}</td>--}}
-                {{--                </tr>--}}
             @endforeach
 
 

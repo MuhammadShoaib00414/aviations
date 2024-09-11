@@ -434,7 +434,7 @@ class StaffController extends Controller
 
             // Show Attandanc
             $attendances = Attendance::where('employee_id', $id)
-                ->with(['employee', 'roster', 'airline']) // Load related data
+                ->with(['employee', 'airline']) // Load related data
                 ->get();
 
 
@@ -1574,7 +1574,7 @@ class StaffController extends Controller
         $attendance = Attendance::where('employee_id', $employee->id)
             ->whereDate('date', today())
             ->first();
-        dd($attendance);
+
         if ($attendance) {
             return redirect()->back()->with('error', 'You have already clocked in today.');
         }
@@ -1589,10 +1589,7 @@ class StaffController extends Controller
 
     public function timeOut(Request $request)
     {
-        // Get the current user
         $user = Auth::user();
-
-        // Find employee by user ID
         $employee = Employee::where('user_id', $user->id)->first();
 
         // Find today's attendance record
@@ -1601,12 +1598,9 @@ class StaffController extends Controller
             ->first();
 
         if (!$attendance) {
-            return redirect()->back()->with('error', 'You need to clock in first.');
+            return redirect()->back()->with('error', 'You need to Time in first.');
         }
-
-        // Update the time_out in the attendance record
         $attendance->time_out = now();
-        $attendance->updated_by = $user->id;
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
