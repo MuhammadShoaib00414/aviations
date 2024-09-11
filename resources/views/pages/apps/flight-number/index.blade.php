@@ -1,0 +1,305 @@
+<x-default-layout>
+    @section('title')
+        Flight Numbers
+    @endsection
+
+    @push('styles')
+        <style>
+        </style>
+    @endpush
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#" >Admin</a></li>
+                <li><a href="#" class="secondStep w-200px" >Flight Numbers</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightType" >
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add Flight Type
+        </button>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col ms-0 searchCol">
+            <div class="d-flex align-items-center position-relative my-1">
+                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
+                <input type="text" id="searchFlightType" name="searchFlightType" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+            </div>
+        </div>
+        <div class="col-sm-5 mt-1 m-t-1">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export Report
+                </button>
+                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                            clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                            Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                            CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                            PDF</a>
+                    </div>
+                </div>
+                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                <div data-kt-docs-table-toolbar="base">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-filter fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Filters
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                        <div class="px-7 py-5">
+                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                        </div>
+                        <div class="separator border-gray-200"></div>
+                        <div class="px-7 py-5">
+                            <section class="mb-10">
+                                <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
+                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                        <option selected="" value="Y">Online</option>
+                                        <option value="N">Offline</option>&gt;
+                                    </select>
+                                </div>
+                            </section>
+
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="data-table table-responsive  ">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightTypeTable">
+            <thead class="text-center">
+                <tr>
+                    <th  class="px-1 align-middle w-1">Id</th>
+                    <th  class="px-5 align-middle">Name</th>
+                    <th  class="px-5 align-middle">Code</th>
+                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    @push('scripts')
+    <script>
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            var flightTypeTable =   $('#flightTypeTable').DataTable({
+                processing: true,
+                serverSide: false,
+                searching: true,
+                // lengthChange: false,
+                ajax: "{{ route('admin.flight-type.allFlightType') }}",
+                enableExport: true,
+                fixedHeader: true,
+                scrollX: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                "columns": [
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold w-12'
+                    },
+                    {
+                        "data": "name",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "code",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "actions",
+                        "class": "text-nowrap",
+                        "orderable": false,
+                        "searchable": false,
+                        // "render": function(data, type, row) {
+                        //     var editBtnId = 'editBtn_' + row.id;
+                        //     var deleteBtnId = 'deleteBtn_' + row.id;
+                        //     return '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
+                        //         '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                        // }
+
+                    }
+                ]
+            });
+            $('#searchFlightType').on('keyup', function() {
+                var searchText = $(this).val();
+                flightTypeTable.search(searchText).draw();
+            });
+
+            $(document).on('click','#addFlightType', function () {
+                $("#addFlightTypeModal").modal('show');
+            });
+
+            $(document).on("submit",'#addFlightTypeForm',function(e){
+                e.preventDefault();
+                var flag = true;
+                var name = $("#name").val()??"";
+                if(name == ""){
+                    flag = false;
+                    toastr.error("", "Flight type is required.", '');
+                } 
+
+                if(flag == true){
+                    var form_fields = $(this).serializeArray();
+                    $.ajax({
+                        url: "{{route('admin.flight-type.save')}}",
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("", data.message, '');
+                            } else {
+                                $("#addFlightTypeModal").modal('hide');
+                                $("#addFlightTypeForm")[0].reset();
+                                toastr.success("", data.message, '');
+                                flightTypeTable.ajax.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("", errorMessage, '');
+                        }
+                    });
+                }
+            });
+
+            $(document).on('click','.editFlightType',function(){
+                var id = $(this).data('id'); 
+                $.ajax({
+                        url: "{{url('/flight-type/edit')}}",
+                        method: 'GET',
+                        data: {'id':id},
+                        success: function(response) {
+                            $("#updateFlightTypeBody").html(response);
+                            $("#editFlightTypeModal").modal("show");
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("", errorMessage, '');
+                        }
+                    });
+            });
+
+            $(document).on("submit",'#updateFlightTypeForm',function(e){
+                e.preventDefault();
+                var flag = true;
+                var name = $("#e_name").val()??"";
+                if(name == ""){
+                    flag = false;
+                    toastr.error("", "Flight type is required.", '');
+                } 
+
+                if(flag == true){
+                    var form_fields = $(this).serializeArray();
+                    $.ajax({
+                        url: "{{route('admin.flight-type.update')}}",
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            if (data.status == false) {
+                                toastr.error("", data.message, '');
+                            } else {
+                                $("#editFlightTypeModal").modal('hide');
+                                $("#updateFlightTypeForm")[0].reset();
+                                toastr.success("", data.message, '');
+                                flightTypeTable.ajax.reload();
+                            }
+                        },
+                        error: function(xhr, status, error) {
+                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                                .responseJSON.message : "Failed to remove flight";
+                            toastr.error("", errorMessage, '');
+                        }
+                    });
+                }
+            });
+
+            $(document).on('click', '.deleteFlightType', function() {
+                var id = $(this).data('id');
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'You are about to delete this record.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: "{{route('admin.flight-type.delete')}}",
+                            type: 'DELETE',
+                            data: {'id':id},
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Success',
+                                    text: 'Flight type deleted successfully.',
+                                    showConfirmButton: false,
+                                    timer: 1500
+                                });
+
+                                flightTypeTable.ajax.reload();
+                            },
+                            error: function(xhr, status, error) {
+
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: 'Failed to delete record: ' + error
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+
+            
+        });
+    </script>
+    @endpush
+</x-default-layout>
