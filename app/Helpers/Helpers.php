@@ -3981,7 +3981,7 @@ if (!function_exists('decimalToTime')) {
                                 }
                             }
 
-                            if(empty($flight_q->aircraft_type_id) && !empty($result['aircraft'])) {
+                            if(!empty($result['aircraft'])) {
                                 $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
                                                 ->where(function($q) use ($result){
                                                     $q->where('icao', $result['aircraft'])

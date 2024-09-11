@@ -565,6 +565,40 @@
             //Paired Flight End
 
             //Merge Flights Begin
+            $(document).on('click','#mergeFlightBtn',function(){
+                var flightid = $('#flight_id').val() ?? '';
+                $.ajax({
+                    url: "{{url('api/flight-watch/merge-flight-popup-form')}}",
+                    method: 'POST',
+                    data: {
+                        'flight_id': flightid
+                    },
+                    success: function(data) {
+                        if(data != 0){
+                            $("#mergeFlightPopupBody").html(data);
+                            $("#mergeFlightPopupModal").modal('show');
+
+                            $('#mergeFlightPopupForm [data-control="select2"]').select2({ dropdownParent: "#mergeFlightPopupModal" });
+
+                            $('.dmyDatepicker').datetimepicker({
+                                format:'d-M-Y',
+                                timepicker:false
+                            });
+                            initDateTimePicker();
+
+                            var merge_flight_id = $("#m_merge_flight_id_main").val()??'';
+                            mergeFlightMessages(merge_flight_id);
+                        } else {
+                            toastr.error("", "No flight found.", "");
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to load Merge flight form ";
+                        toastr.error("", errorMessage, "");
+                    }
+                });
+            });
+
             $(document).on('submit','#mergeFlightPopupForm',function(e){
                 e.preventDefault();
                 $(".mergeFlightSubmitBtn").attr('disabled', true);
@@ -1083,11 +1117,42 @@
                     "paired": {name: "Pair/Un-Pair Flights", icon: "copy"}
                 }
             });
+
             $('.context-menu-one').on('click', function(e){
                 console.log('clicked', this);
             })
 
+
             //Remove Flight Begin
+            $(document).on('click',"#removeFlightBtn",function(){
+                var flightid = $('#flight_id').val() ?? '';
+                $.ajax({
+                    url: "{{url('api/flight-watch/remove-flight-popup-form')}}",
+                    method: 'GET',
+                    data: {
+                        'user_id': "{{auth()->user()->id}}",
+                        'flight_id': flightid
+                    },
+                    success: function(data) {
+                        $("#removeFlightModalMainBody").html(data);
+
+                        $("#removeFlightModalMain").modal("show");
+
+                        $('#remove_flight_form_main [data-control="select2"]').select2({ dropdownParent: "#removeFlightModalMain" });
+
+                        $('.dmyDatepicker').datetimepicker({
+                            format:'d-M-Y',
+                            timepicker:false
+                        });
+
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            })
+
             $(document).on('change', '#remove_both, #r_ib_flight_checked_main, #r_ob_flight_checked_main', function() {
                 var remove_both = $('#remove_both').prop('checked');
                 var ib_flight_checked = $('#r_ib_flight_checked_main').prop('checked');
@@ -1143,6 +1208,10 @@
                         } else {
                             $("#removeFlightModalMain").modal("hide");
                             $("#remove_flight_form_main")[0].reset();
+
+                            jQuery('.flighInfoHtmlContent').empty();
+                            jQuery('.flighInfoHtmlContent2').show();
+
                             customMethod(date)
                             my_method(date)
                             toastr.success("Success", data.message, MESSAGE_SUCCESS);
@@ -1192,6 +1261,38 @@
             //Remove Flight End
 
             //Cancel Flight Begin
+            $(document).on("click","#cancelFlightBtn",function(){
+                var flightid = $('#flight_id').val() ?? '';
+                $.ajax({
+                    url: "{{url('api/flight-watch/cancel-flight-popup-form')}}",
+                    method: 'GET',
+                    data: {
+                        'user_id': "{{auth()->user()->id}}",
+                        'flight_id': flightid
+                    },
+                    success: function(data) {
+                        $("#cancelFlightModalMainBody").html(data);
+                        $("#cancelFlightModalMain").modal("show");
+
+                        $('#cancel_flight_form_main [data-control="select2"]').select2({ dropdownParent: "#cancelFlightModalMain" });
+                        $(".cancellation_received_at").datetimepicker({
+                            format:'Y-m-d H:i:s',
+                            step:5,
+                        });
+
+                        $('.dmyDatepicker').datetimepicker({
+                            format:'d-M-Y',
+                            timepicker:false
+                        });
+
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+
             $(document).on('change', '#cancel_both, #ib_flight_checked_main, #ob_flight_checked_main', function() {
                 var cancel_both = $('#cancel_both').prop('checked');
                 var ib_flight_checked = $('#ib_flight_checked_main').prop('checked');
@@ -1251,9 +1352,14 @@
                         } else {
                             $("#cancelFlightModalMain").modal("hide");
                             $("#cancel_flight_form_main")[0].reset();
+            
+                            jQuery('.flighInfoHtmlContent').empty();
+                            jQuery('.flighInfoHtmlContent2').show();
+                            $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+
                             customMethod(date)
                             my_method(date)
-                            toastr.success("Success", data.message, MESSAGE_SUCCESS);
+                            toastr.success("", data.message, MESSAGE_SUCCESS);
                         }
                     },
                     error: function(xhr, status, error) {

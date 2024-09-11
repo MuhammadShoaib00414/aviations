@@ -55,6 +55,7 @@ use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 
+use App\Http\Controllers\Admin\AdminFlightNumberController;
 
 /*
 |--------------------------------------------------------------------------
@@ -316,6 +317,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update');
         Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete');
         Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected');
+
+
+        //Admin Flight Numbers Begin
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index');
+
+        //Admin Flight Numbers End
 
         //Service-Crud Operation
         // Route::get('/pages/apps/airlines/partials/addService', function () {
