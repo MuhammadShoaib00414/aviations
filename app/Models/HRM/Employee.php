@@ -345,4 +345,9 @@ class Employee extends Model
     {
         return $this->belongsToMany(\App\Models\HRM\Airport::class, 'airport_employee');
     }
+
+    public function attachLicenses()
+    {
+        return $this->hasMany(AttachLicense::class, 'employee_id', 'id');
+    }
 }

@@ -285,12 +285,13 @@
                                             @endif
                                         </td>
                                         <td class="text-nowrap">{{ $slaService->name ?? 'N/A' }} </td>
-                                        <td class="text-nowrap">{{$rosEmployee->time_in ?? 'N/A' }} </td>
-                                        <td class="text-nowrap">{{ $rosterService->pln_release_datetime ?? '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosEmployee->time_out ?? 'N/A' }}</td>
+                                        <td class="text-nowrap"> {{ $rosterService->pln_time_in ? date('d-M-Y h:i', strtotime($rosterService->pln_time_in)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_out)) : '-' }}</td>
                                         <td class="text-nowrap">{{ $rosterService->pln_duration ?? '-' }}</td>
                                         <td class="text-nowrap">{{ $rosterService->act_duration ?? '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosEmployee->remarks ?? '' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->remark ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->signature ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->created_at ?? '' }}</td>
                                     </tr>

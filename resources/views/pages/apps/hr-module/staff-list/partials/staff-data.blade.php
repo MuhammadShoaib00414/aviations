@@ -3,148 +3,148 @@
            id="employeeTable">
         {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
         <thead class="text-center">
-            <tr>
-                <th class="text-dark px-5">No</th>
-                <th class="text-dark px-5">Picture</th>
-                <th class="text-dark px-5" nowrap="nowrap">First Name</th>
-                <th nowrap="nowrap" class="text-dark px-5">Last Name</th>
-                <th class="text-dark px-5">Location</th>
-                <th class="text-dark px-5">Station</th>
-                <th class="text-dark px-5">Company</th>
-                <th class="text-dark px-5">Department</th>
-                <th class="text-dark px-5">Position</th>
-                <th nowrap="nowrap" class="text-dark px-5">Staff No</th>
-                <th class="text-dark px-5">Email</th>
-                <th class="text-dark px-5">DOJ</th>
-                <th nowrap="nowrap" class="text-dark px-5">Min Hrs</th>
-                <th nowrap="nowrap" class="text-dark px-5">Max Hrs</th>
-                <th nowrap="nowrap" class="text-dark px-5">Annual Leave</th>
-                <th class="text-dark px-5">Actions</th>
-            </tr>
+        <tr>
+            <th class="text-dark px-5">No</th>
+            <th class="text-dark px-5">Picture</th>
+            <th class="text-dark px-5" nowrap="nowrap">First Name</th>
+            <th nowrap="nowrap" class="text-dark px-5">Last Name</th>
+            <th class="text-dark px-5">Location</th>
+            <th class="text-dark px-5">Station</th>
+            <th class="text-dark px-5">Company</th>
+            <th class="text-dark px-5">Department</th>
+            <th class="text-dark px-5">Position</th>
+            <th nowrap="nowrap" class="text-dark px-5">Staff No</th>
+            <th class="text-dark px-5">Email</th>
+            <th class="text-dark px-5">DOJ</th>
+            <th nowrap="nowrap" class="text-dark px-5">Min Hrs</th>
+            <th nowrap="nowrap" class="text-dark px-5">Max Hrs</th>
+            <th nowrap="nowrap" class="text-dark px-5">Annual Leave</th>
+            <th class="text-dark px-5">Actions</th>
+        </tr>
 
         </thead>
         <tbody>
-            @php
-                $no = 1;
-            @endphp
+        @php
+            $no = 1;
+        @endphp
 
-            @foreach ($employees as $employee)
-                <tr>
-                    <td>
-                        {{ $no++ }}
-                    </td>
+        @foreach ($employees as $employee)
+            <tr>
+                <td>
+                    {{ $no++ }}
+                </td>
 
-                    <td><span class="theme-avtar">
+                <td><span class="theme-avtar">
                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                                class="text-white rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
+                               class="text-white rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
                                 <img id="blah" width="35"
-                                    src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : $profile . 'avatar.png' }}" />
+                                     src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : $profile . 'avatar.png' }}" />
                         </span>
-                        </a>
-                    </td>
-                    <td class="text-start text-nowrap">
-                        <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                            class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
-                            {{ $employee->first_name }}
-                        </a>
-                    </td>
-                    <td class="text-start text-nowrap">
-                        <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                            class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
-                            {{ $employee->last_name }}
-                        </a>
-                    </td>
+                    </a>
+                </td>
+                <td class="text-start text-nowrap">
+                    <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
+                       class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
+                        {{ $employee->first_name }}
+                    </a>
+                </td>
+                <td class="text-start text-nowrap">
+                    <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
+                       class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
+                        {{ $employee->last_name }}
+                    </a>
+                </td>
 
-                    <td class="text-start text-nowrap">
+                <td class="text-start text-nowrap">
 
-                        {{ $employee ? $employee->branch_id : 'N/A' }}
-                    </td>
-                    <td class="text-start text-nowrap">
+                    {{ $employee ? $employee->branch_id : 'N/A' }}
+                </td>
+                <td class="text-start text-nowrap">
 
+                    @php
+                        $airport_name = DB::table('airports')
+                            ->where('id', $employee->user?->airport_id)
+                            ->first();
+
+                        if ($airport_name) {
+                            echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
+                        } else {
+                            echo 'N/A';
+                        }
+
+                    @endphp
+                </td>
+
+
+                <td class="text-start text-nowrap">
+                    @if ($employee->contractor && isset($employee->staffcompany))
                         @php
-                            $airport_name = DB::table('airports')
-                                ->where('id', $employee->user?->airport_id)
-                                ->first();
-
-                            if ($airport_name) {
-                                echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
-                            } else {
-                                echo 'N/A';
-                            }
-
-                        @endphp
-                    </td>
-
-
-                    <td class="text-start text-nowrap">
-                        @if ($employee->contractor && isset($employee->staffcompany))
-                            @php
-                                $company = DB::table('companies')
-                                    ->where('id', $employee->company_id)
-                                    ->first();
-                            @endphp
-
-                            {{ $company ? $company->name : 'N/A' }}
-                        @else
-                            {{ $employee ? $employee->company : 'N/A' }}
-                        @endif
-                    </td>
-
-                    <td class="text-start text-nowrap">
-                        @php
-                            $department = DB::table('departments')
-                                ->where('id', $employee->department_id)
+                            $company = DB::table('companies')
+                                ->where('id', $employee->company_id)
                                 ->first();
                         @endphp
-                        {{ $department ? $department->name : 'N/A' }}
-                    </td>
-                    <td class="text-start text-nowrap">
-                        @php
-                            $positions = DB::table('positions')
-                                ->where('id', $employee->designation_id)
-                                ->first();
-                        @endphp
-                        {{ $positions ? $positions->name : 'N/A' }}
-                    </td>
-                    <td class="text-start text-nowrap px-5">
-                        #EMP00{{ $employee->id }}
-                    </td>
-                    <td class="text-start text-nowrap">
-                        {{ $employee->user?->email }}
-                        <br>
-                        <div>
-                            <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
-                                class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end ">Login as
-                                user</a>
-                        </div>
-                    </td>
-                    <td class="text-start text-nowrap">
-                        {{ $employee->company_doj }}
-                    </td>
-                    <td>
-                        {{ $employee->min_hours ?? 0 }}
-                    </td>
-                    <td>
-                        {{ $employee->max_hours ?? 0 }}
 
-                    </td>
+                        {{ $company ? $company->name : 'N/A' }}
+                    @else
+                        {{ $employee ? $employee->company : 'N/A' }}
+                    @endif
+                </td>
 
-                    <td>
-                        {{ $employee->annual_leave ?? 0 }}
-                    </td>
-                    {{-- <td>
-                        {{$employee->unpaid_leave ?? 0}}
-                    </td> --}}
-                    @if (Gate::check('Edit Employee') || Gate::check('Delete Employee'))
-                        <td class="Action">
+                <td class="text-start text-nowrap">
+                    @php
+                        $department = DB::table('departments')
+                            ->where('id', $employee->department_id)
+                            ->first();
+                    @endphp
+                    {{ $department ? $department->name : 'N/A' }}
+                </td>
+                <td class="text-start text-nowrap">
+                    @php
+                        $positions = DB::table('positions')
+                            ->where('id', $employee->designation_id)
+                            ->first();
+                    @endphp
+                    {{ $positions ? $positions->name : 'N/A' }}
+                </td>
+                <td class="text-start text-nowrap px-5">
+                    #EMP00{{ $employee->id }}
+                </td>
+                <td class="text-start text-nowrap">
+                    {{ $employee->user?->email }}
+                    <br>
+                    <div>
+                        <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
+                           class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end ">Login as
+                            user</a>
+                    </div>
+                </td>
+                <td class="text-start text-nowrap">
+                    {{ $employee->company_doj }}
+                </td>
+                <td>
+                    {{ $employee->min_hours ?? 0 }}
+                </td>
+                <td>
+                    {{ $employee->max_hours ?? 0 }}
 
-                            @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
-                                <span>
+                </td>
+
+                <td>
+                    {{ $employee->annual_leave ?? 0 }}
+                </td>
+                {{-- <td>
+                    {{$employee->unpaid_leave ?? 0}}
+                </td> --}}
+                @if (Gate::check('Edit Employee') || Gate::check('Delete Employee'))
+                    <td class="Action">
+
+                        @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
+                            <span>
                                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                                         @can('Edit Employee')
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                                                class="editBtn text-white rounded-start ps-2 pe-1"
-                                                data-bs-original-title="{{ __('Edit') }}">Edit
+                                               class="editBtn text-white rounded-start ps-2 pe-1"
+                                               data-bs-original-title="{{ __('Edit') }}">Edit
                                             </a>
                                         @endcan
 
@@ -167,29 +167,29 @@
                                                     'id' => 'delete-form-' . $employee->id,
                                                 ]) !!}
                                                 <button type="button"
-                                                    class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
-                                                    data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                                    data-form-id="{{ $employee->id }}" data-bs-original-title="Delete"
-                                                    aria-label="Delete">Delete</button>
+                                                        class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
+                                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
+                                                        data-form-id="{{ $employee->id }}" data-bs-original-title="Delete"
+                                                        aria-label="Delete">Delete</button>
                                                 {!! Form::close() !!}
                                             </div>
                                         @endcan
                                     </div>
                                 </span>
-                            @else
-                                <i class="ti ti-lock"></i>
-                            @endif
+                        @else
+                            <i class="ti ti-lock"></i>
+                        @endif
 
-                        </td>
-                    @endif
-                </tr>
-            @endforeach
+                    </td>
+                @endif
+            </tr>
+        @endforeach
         </tbody>
     </table>
 </div>
 <!-- Confirmation Modal -->
 <div class="modal fade" id="confirmDeleteModal" tabindex="-1" role="dialog" aria-labelledby="confirmDeleteModalLabel"
-    aria-hidden="true">
+     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">

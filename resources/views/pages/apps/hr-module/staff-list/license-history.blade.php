@@ -2,6 +2,7 @@
     @section('title')
         License History
     @endsection
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -11,58 +12,52 @@
             </ul>
         </div>
     </div>
+    <br>
+    <br>
+
+    <div class="mb-3">
+        <button class="btn btn-primary" onclick="goBack()">
+            <i class="fas fa-arrow-left"></i> Back
+        </button>
+    </div>
+
+
     <div class="table-responsive mt-4">
         <table class="table tableStandard">
             <thead>
-                <th>
-                    Data Type
-                </th>
-                <th>
-                    Previous Values
-                </th>
-                <th>
-                    New Values
-                </th>
-                <th>
-                    Created / Updated By
-                </th>
-                <th>
-                    Date </th>
+            <th>
+                Data Type
+            </th>
+            <th>
+                Previous Values
+            </th>
+            <th>
+                New Values
+            </th>
+            <th>
+                Created / Updated By
+            </th>
+            <th>
+                Date </th>
             </thead>
             <tbody>
+            @foreach($attachLicenseHistory as $history)
                 <tr>
-                    <td>
-                        License
-                    </td>
-                    <td class="text-green">
-                        Added
-                    </td>
-                    <td>
-                        License All<br>
-                        Issue Date 17-May-2024<br>
-                        Expiry Date 16-May-2028
-                    </td>
-                    <td>Jane Morus
-                    </td>
-                    <td>2024-02-01 19:30
-                    </td>
+                    <td>License</td>
+                    <td>{{$history->previous}}
+                    <td>{{$history->new}}
+                    <td>{{$history->employee->name}}
+                    <td>{{date('d-M-Y', strtotime($history->date))}}
                 </tr>
-                <tr>
-                    <td>
-                        License
-                    </td>
-                    <td>
-                        Attachment File
-                    </td>
-                    <td>
-                        Attachment File 24.pdf
-                    </td>
-                    <td>Jane Morus
-                    </td>
-                    <td>2024-02-01 19:30
-                    </td>
-                </tr>
+            @endforeach
             </tbody>
         </table>
     </div>
 </x-default-layout>
+
+<script>
+    function goBack() {
+        window.history.back();
+    }
+</script>
+
