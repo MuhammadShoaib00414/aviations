@@ -148,13 +148,6 @@
                         "class": "text-nowrap",
                         "orderable": false,
                         "searchable": false,
-                        // "render": function(data, type, row) {
-                        //     var editBtnId = 'editBtn_' + row.id;
-                        //     var deleteBtnId = 'deleteBtn_' + row.id;
-                        //     return '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
-                        //         '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
-                        // }
-
                     }
                 ]
             });
@@ -174,7 +167,7 @@
                 if(name == ""){
                     flag = false;
                     toastr.error("", "Flight type is required.", '');
-                } 
+                }
 
                 if(flag == true){
                     var form_fields = $(this).serializeArray();
@@ -202,7 +195,7 @@
             });
 
             $(document).on('click','.editFlightType',function(){
-                var id = $(this).data('id'); 
+                var id = $(this).data('id');
                 $.ajax({
                         url: "{{url('/flight-type/edit')}}",
                         method: 'GET',
@@ -226,7 +219,7 @@
                 if(name == ""){
                     flag = false;
                     toastr.error("", "Flight type is required.", '');
-                } 
+                }
 
                 if(flag == true){
                     var form_fields = $(this).serializeArray();
@@ -298,7 +291,7 @@
                 });
             });
 
-            
+
         });
     </script>
     @endpush

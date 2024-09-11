@@ -117,18 +117,6 @@
                                         </select>
                                     </div>
                                 </div>
-{{--                                <div class="col-sm-10 d-flex mt-4">--}}
-{{--                                    <label class=" w-325px">Airline</label>--}}
-{{--                                    <div class="input-group">--}}
-{{--                                        <select type="text" class="input rounded w-200px" id="airline_id">--}}
-{{--                                            <option selected="" disabled="">Airline</option>--}}
-{{--                                            @foreach($airlines as $airline)--}}
-{{--                                                <option--}}
-{{--                                                    value="{{$airline->id}}">{{$airline->iata.' - '.$airline->icao.' - '.$airline->name}}</option>--}}
-{{--                                            @endforeach--}}
-{{--                                        </select>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
                                 <div class="col-sm-10 d-flex mt-4">
                                     <label class="w-325px">Type</label>
                                     <div class="input-group">
@@ -1127,8 +1115,8 @@
                     "serverSide": true,
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
                     "pageLength": 500,
-                    fixedHeader: true,  
-                    scrollX: true,  
+                    fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
                         leftColumns:3,
                     },

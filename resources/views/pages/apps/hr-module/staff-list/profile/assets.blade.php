@@ -1,10 +1,4 @@
-    {{-- <div class="card-header">
-        <h5 class="mb-0">{{ __('Leave Entitlement') }}</h5>
-
-    </div> --}}
-
-
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -26,7 +20,6 @@
                             <div class="form-group">
                                 {{ Form::label('employee', __('Employee Name'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{-- select2 --}}
                                     {{ Form::select('employee_id[]', $employeeassets, null, ['class' => 'input rounded h-25px selected', 'required' => 'required']) }}
                                 </div>
                             </div>
@@ -65,7 +58,6 @@
                             <div class="form-group">
                                 {{ Form::label('purchase_date', __('Assigned Date'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{-- {{ Form::text('purchase_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
                                     {{ Form::text('purchase_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                 </div>
 
@@ -76,7 +68,6 @@
                             <div class="form-group">
                                 {{ Form::label('supported_date', __('Support Until'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{-- {{ Form::text('supported_date', null, ['class' => 'form-control d_week current_date datepicker', 'required' => 'required', 'autocomplete' => 'off']) }} --}}
                                     {{ Form::text('supported_date', null, ['class' => 'input rounded h-25px d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                 </div>
 
@@ -227,7 +218,6 @@
                         <thead>
                             <tr>
                                 <th class="px-4 py-1"> {{ __('Name') }}</th>
-                                {{-- <th class="px-4 py-1">{{ __('Name') }}</th> --}}
                                 <th class="px-4 py-1"> {{ __('Assigned Date') }}</th>
                                 <th class="px-4 py-1"> {{ __('Support Until') }}</th>
                                 <th class="px-4 py-1"> {{ __('Asset ID') }}</th>
@@ -239,44 +229,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            {{-- @foreach ($leaves as $leave)
-                                    @if ($leave->status == 'Pending')
-                                        <tr>
-                                            <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                                            </td>
-
-
-                                            <td>0</td>
-                                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}</td>
-                                            <td>{{ $leave->total_leave_days }}</td>
-                                            <td>0</td>
-                                            <td>{{ $leave->leaveType->days }}</td>
-
-
-                                        </tr>
-                                    @endif
-                                @endforeach --}}
-
-
                             @foreach ($assets as $asset)
                                 <tr>
                                     <td>{{ $asset->name }}</td>
-                                    {{-- <td>
-                                        <div class="avatar-group">
-                                            @foreach ($asset->users($asset->employee_id) as $user)
-                                                <a href="#" class="avatar rounded-circle avatar-sm avatar-group">
-                                                    <img alt="" @if (!empty($user->avatar)) src="{{$profile.'/'.$user->avatar}}" @else src="{{asset('/storage/uploads/avatar/avatar.png')}}" @endif data-original-title="{{(!empty($user)?$user->name:'')}}" data-bs-toggle="tooltip" height="30px" width="30px" style="border-radius:50%                " data-original-title="{{(!empty($user)?$user->name:'')}}" class="">
-                                                </a>
-                                            @endforeach
-                                        </div>
-                                        <div class="avatar-group">
-                                                <a href="#" class="avatar rounded-circle avatar-sm avatar-group">
-                                                    <img alt="" src="{{!empty($asset->employee->user->avatar) ? $profile.'/'.$user->avatar : asset('/storage/uploads/avatar/avatar.png')}}" data-original-title="{{(!empty($user)?$user->name:'')}}" data-bs-toggle="tooltip" height="30px" width="30px" style="border-radius:50%">
-                                                </a>
-                                        </div>
-
-                                    </td> --}}
-                                    {{--  <td><img src="{{ $profile .'avatar.png' }}" alt="" height="30px" width="30px"></td>  --}}
                                     <td>{{ \Auth::user()->dateFormat($asset->purchase_date) }}
                                     </td>
                                     <td>

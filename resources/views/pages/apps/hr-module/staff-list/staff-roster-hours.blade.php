@@ -39,7 +39,7 @@
         <div class="col-xl-12">
 
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card">
+            <div class="card p-5">
 
                 <div class="row  align-items-center mt-4">
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">

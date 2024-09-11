@@ -54,42 +54,6 @@
                         </li>
                     @endforeach
                 </ul>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="active  nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="true" href="#all" data-bs-toggle="tab">
-                        All
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="false" href="#DUS" data-bs-toggle="tab" tabindex="-1">
-                        DUS
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        FRA
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HAM
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        MUC
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
-                        role="tab" aria-selected="false" href="#" data-bs-toggle="tab" tabindex="-1">
-                        HDQ
-                    </a>
-                </li> --}}
             </ul>
             <div class="tab-content">
                 <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -1450,38 +1414,9 @@
                                             <td nowrap="nowrap">
                                                 {{ \Carbon\Carbon::parse($leave->updated_at)->format('d-M-y') }}
                                             </td>
-
-                                            {{-- <td>
-                                                <div class="btn-group btn-group-sx p-0" role="group"
-                                                    aria-label="Basic example">
-                                                    <button type="button" class="editBtn rounded">Edit</button>
-                                                </div>
-                                            </td> --}}
-
                                         </tr>
                                     @endforeach
                                 @endif
-
-                                {{-- <tr>
-                                    <td>1</td>
-                                    <td></td>
-                                    <td>
-                                        <div class="label-warning-ActStaff text-light rounded w-75px">Pending</div>
-                                    </td>
-                                    <td nowrap="nowrap"> <a data-bs-toggle="modal"
-                                            data-bs-target="#pendingLeavesDetails">Annual Leave</a></td>
-                                    <td nowrap="nowrap">27-Mar-24 30-Mar-2024</td>
-                                    <td>3</td>
-                                    <td nowrap="nowrap">Marvin Kliendiem</td>
-                                    <td>HAM</td>
-                                    <td></td>
-                                    <td nowrap="nowrap"></td>
-                                    <td></td>
-                                    <td>06 Feb 24 07:32</td>
-                                    <td></td>
-
-                                </tr> --}}
-
                             </tbody>
                         </table>
                     </div>

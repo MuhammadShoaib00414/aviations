@@ -129,14 +129,14 @@
                                     <input type="text" class="rounded input" name="name" id="name">
                                 </div>
                             </div>
-                            
+
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="code">Code</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" id="code" name="code">
                                 </div>
                             </div>
-                           
+
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
@@ -165,7 +165,7 @@
                 </div>
                 <form id="updateFlightTypeForm">
                     <div class="modal-body" id="updateFlightTypeBody">
-                        
+
                     </div>
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
@@ -219,13 +219,6 @@
                         "class": "text-nowrap",
                         "orderable": false,
                         "searchable": false,
-                        // "render": function(data, type, row) {
-                        //     var editBtnId = 'editBtn_' + row.id;
-                        //     var deleteBtnId = 'deleteBtn_' + row.id;
-                        //     return '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
-                        //         '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
-                        // }
-
                     }
                 ]
             });
@@ -245,7 +238,7 @@
                 if(name == ""){
                     flag = false;
                     toastr.error("", "Flight type is required.", '');
-                } 
+                }
 
                 if(flag == true){
                     var form_fields = $(this).serializeArray();
@@ -273,7 +266,7 @@
             });
 
             $(document).on('click','.editFlightType',function(){
-                var id = $(this).data('id'); 
+                var id = $(this).data('id');
                 $.ajax({
                         url: "{{url('/flight-type/edit')}}",
                         method: 'GET',
@@ -297,7 +290,7 @@
                 if(name == ""){
                     flag = false;
                     toastr.error("", "Flight type is required.", '');
-                } 
+                }
 
                 if(flag == true){
                     var form_fields = $(this).serializeArray();
@@ -369,7 +362,7 @@
                 });
             });
 
-            
+
         });
     </script>
     @endpush

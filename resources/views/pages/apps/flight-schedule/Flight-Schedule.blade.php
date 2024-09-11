@@ -116,22 +116,6 @@ display: none;
                 </div>
             </div>
         </div>
-
-        <!-- <ul class="nav nav-tabs nav-line-tabs mb-4" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" href="#Active" data-bs-toggle="tab"
-                    class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0">
-                    Active
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0"
-                    role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1">
-                    Inactive
-                </a>
-            </li>
-        </ul> -->
-
         <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
@@ -182,7 +166,6 @@ display: none;
                                 <label class="w-175px" for="airline_id">Airline <span class="text-danger">*</span></label>
                                 <div class="input-group">
                                     <select name="airline_id" id="airline_id" class="input rounded required">
-                                        <option value="">Select Airline</option>
                                         @if(count(allAirlines()) > 0)
                                             @foreach(allAirlines() AS $airline)
                                             <option value="{{$airline->id}}">{{$airline->name}}</option>
@@ -196,7 +179,7 @@ display: none;
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="from_date">From</label>
                                 <div class="input-group">
-                                    <input type="date" name="from_date" id="from_date" autocomplete="off" class="input rounded required">
+                                    <input name="from_date" id="from_date" autocomplete="off" class="input rounded required datepicker">
 
                                     <div class="text-danger" id="error_from_date"></div>
                                 </div>
@@ -205,8 +188,8 @@ display: none;
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="to_date">To</label>
                                 <div class="input-group">
-                                    <input  type="date" id="to_date" name="to_date" autocomplete="off"
-                                        class="input rounded required">
+                                    <input  id="to_date" name="to_date" autocomplete="off"
+                                        class="input rounded required datepicker">
                                     <div class="text-danger" id="error_to_date"></div>
                                 </div>
 

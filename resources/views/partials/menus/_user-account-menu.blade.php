@@ -14,7 +14,16 @@
                 <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name}}</div>
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
                 <span class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
+                <div class="d-flex">
+                <button type ="button" class="submitButton submitButton-green" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    Time In
+                </button>
+                <button type ="button" class="submitButton submitButton-red" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    Time Out
+                </button>
+                </div>
             </div>
+
         </div>
     </div>
     <div class="separator my-2"></div>

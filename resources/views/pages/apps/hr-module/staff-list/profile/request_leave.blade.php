@@ -10,16 +10,7 @@
         </style>
     @endpush
     @php
-
-        // if (Auth::user()->type == 'employee') {
-        //     $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
-        // } else {
-        //     $employees = Employee::where('created_by', '=', \Auth::user()->id)
-        //         ->get()
-        //         ->pluck('name', 'id');
-        // }
         $leavetypes = \App\Models\HRM\LeaveType::get();
-        // $leavetypes_days = LeaveType::where('created_by', '=', \Auth::user()->creatorId())->get();
     @endphp
 
     <div class="card-body pt-2">
@@ -29,7 +20,6 @@
                 <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
                     data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
-                    {{-- <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span> --}}
                     Apply For Leave
                 </button>
             </div>
@@ -117,7 +107,6 @@
                         </thead>
                         <tbody>
                             @foreach ($leaves as $leave)
-                                {{-- @if ($leave->status == 'Pending') --}}
                                 <tr>
                                     <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
                                     </td>
@@ -144,12 +133,8 @@
                                             {{ $leave->leaveType->days }}
                                         @endif
                                     </td>
-
-
-
                                     <td>{{ $leave->leave_reason }}</td>
                                 </tr>
-                                {{-- @endif --}}
                             @endforeach
                         </tbody>
                     </table>

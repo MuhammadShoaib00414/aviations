@@ -1,4 +1,3 @@
-{{-- @dd($groupedFlightRosters->where('roster_id',$selectedRoster->id)->groupBy('flight_id')); --}}
 @php
     $i = 1;
     $airportid = \DB::table('rosters')
@@ -88,7 +87,7 @@
         <tbody>
             @foreach ($groupedFlightRosters->where('roster_id', $selectedRoster->id)->groupBy('flight_id') as $flightId => $employeeRosters)
                 @php
-               
+
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
 
                     $airportid = \DB::table('rosters')
@@ -110,7 +109,7 @@
 
                     // Get the required, minimum, and actual staff counts
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
-                    
+
 
                     $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
                     $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);

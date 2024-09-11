@@ -5,7 +5,6 @@
         }
     </style>
     @section('title', 'Read And Sign')
-    {{-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}"> --}}
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -283,8 +282,8 @@
                 processing: true,
                 serverSide: true,
                 searching: true,
-                fixedHeader: true,  
-                scrollX: true,  
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns:3,
                 },
@@ -343,8 +342,8 @@
                 processing: true,
                 serverSide: true,
                 searching: true,
-                fixedHeader: true,  
-                scrollX: true,  
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns:4,
                 },
