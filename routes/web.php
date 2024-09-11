@@ -188,6 +188,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
 
+        // Attendance TimeIn & TimeOut
+        Route::post('/time-in', [StaffController::class, 'timeIn'])->name('time.in');
+        Route::post('/time-out', [StaffController::class, 'timeOut'])->name('time.out');
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 

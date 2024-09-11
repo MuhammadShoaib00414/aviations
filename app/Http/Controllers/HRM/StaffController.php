@@ -1388,7 +1388,6 @@ class StaffController extends Controller
     {
 
         $employeeId = Auth::user()->id;
-
         $employee = Employee::where('user_id', $employeeId)->first();
 
         if ($employee == null) {
@@ -1561,33 +1560,57 @@ class StaffController extends Controller
         $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
         $rosterEmployee->save();
 
-
-        $roster_id= $rosterEmployee->roster_id;
-        $user = Auth::user();
-        $employee = Employee::where('user_id', $user->id)->first();
-
-        $date = date('Y-m-d', strtotime($rosterEmployee->time_in));
-
-        // Check if the attendance record already exists for the employee, roster, and date
-        $attendance = Attendance::where('employee_id', $employee->id)
-        ->where('roster_id', $roster_id)
-        ->where('date', $date)
-        ->first();
-
-        if ($attendance) {
-            $attendance->time_in = $request->actual_start ?? $attendance->time_in;
-            $attendance->time_out = $request->actual_end ?? $attendance->time_out;
-            $attendance->save();
-        } else {
-            $attendance = new Attendance();
-            $attendance->employee_id = $employee->id;
-            $attendance->roster_id = $roster_id;
-            $attendance->date = $date;
-            $attendance->time_in = $request->actual_start;
-            $attendance->time_out = $request->actual_end;
-            $attendance->save();
-        }
-
         return redirect()->back()->with('success', 'Duties updated successfully');
     }
+
+    // Attendance Time In
+    public function timeIn(Request $request)
+    {
+
+        $user = Auth::user();
+
+
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $attendance = Attendance::where('employee_id', $employee->id)
+            ->whereDate('date', today())
+            ->first();
+        dd($attendance);
+        if ($attendance) {
+            return redirect()->back()->with('error', 'You have already clocked in today.');
+        }
+
+        $attendance = new Attendance();
+        $attendance->employee_id = $employee->id;
+        $attendance->date = today();
+        $attendance->time_in = now();
+        $attendance->save();
+        return redirect()->back()->with('success', 'Time In recorded successfully.');
+    }
+
+    public function timeOut(Request $request)
+    {
+        // Get the current user
+        $user = Auth::user();
+
+        // Find employee by user ID
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        // Find today's attendance record
+        $attendance = Attendance::where('employee_id', $employee->id)
+            ->whereDate('date', today())
+            ->first();
+
+        if (!$attendance) {
+            return redirect()->back()->with('error', 'You need to clock in first.');
+        }
+
+        // Update the time_out in the attendance record
+        $attendance->time_out = now();
+        $attendance->updated_by = $user->id;
+        $attendance->save();
+
+        return redirect()->back()->with('success', 'Time Out recorded successfully.');
+    }
+
 }

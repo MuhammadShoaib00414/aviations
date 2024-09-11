@@ -17,7 +17,6 @@ return new class extends Migration
             $table->foreignId('airline_id')->nullable()->constrained('airline')->onDelete('cascade');
             $table->foreignId('position_id')->nullable()->constrained('positions')->onDelete('cascade');
             $table->foreignId('department_id')->nullable()->constrained('departments')->onDelete('cascade');
-            $table->foreignId('roster_id')->nullable()->constrained('rosters')->onDelete('cascade');
             $table->date('date')->nullable();
             $table->timestamp('time_in')->nullable();
             $table->timestamp('time_out')->nullable();
