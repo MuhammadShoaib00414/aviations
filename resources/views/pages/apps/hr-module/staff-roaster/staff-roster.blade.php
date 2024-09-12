@@ -33,13 +33,23 @@
         </div>
         <hr>
         <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab"
-                    href="#Roster"
-                    class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
-                    Roster
-                </a>
-            </li>
+            @if (request()->has('key'))
+                <li class="nav-item-inner" role="presentation">
+                    <a
+                        href="staff-roster"
+                        class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                        Roster
+                    </a>
+                </li>
+                @else
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}"
+                        data-bs-toggle="tab" href="#Roster"
+                        class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                        Roster
+                    </a>
+                </li>
+            @endif
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
@@ -267,212 +277,7 @@
                 <div id="reportResult">
                     @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                 </div>
-                {{-- <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                                role="tab" aria-selected="false" href="#Charts" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Charts
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a href="{{ url('staff-roster?staff-list=published') }}"
-                            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative active">
-                            Staff List
-                            <span class="underline"></span>
-                        </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="#StaffNotAvailable" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Staff Not Available
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="#Flights" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Flights
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="#Settings" data-bs-toggle="tab"
-                                tabindex="-1">
-                                Settings
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                    </ul>
-                    <div class="tab-content">
-                        <div class="tab-pane fade show active" id="CreateMultiple">
-                            <div class="row">
-                                <div class="col-11">
-                                    <div class="row px-3 mt-4">
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Staff</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Condition</label>
-                                            <div class="input-group d-flex">
-                                                <select autocomplete="off" class="input rounded h-25px w-200px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                                <div class="d-flex align-items-center ">
-                                                    <button class="button bg-transparent border-0 px-1" data-bs-toggle="modal"
-                                                        data-bs-target="#CreateCondition">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                            class="icon">
-                                                            <path
-                                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                                stroke-width="1.5"></path>
-                                                            <path d="M8 12H16" stroke-width="1.5"></path>
-                                                            <path d="M12 16V8" stroke-width="1.5"></path>
-                                                        </svg>
-                                                    </button>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">SLA</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Date</label>
-                                            <div class="input-group">
-                                                <input required="" type="text" name="text" autocomplete="off"
-                                                    class="input rounded h-25px" value="" id="name">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row px-3 mt-4">
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Airline</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Shift</label>
-                                            <div class="input-group">
-                                                <select autocomplete="off" class="input rounded h-25px">
-                                                    <option>SELECT</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">Start</label>
-                                            <div class="input-group">
-                                                <input required="" type="date" name="text" autocomplete="off"
-                                                    class="input rounded h-25px" value="" id="name">
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-3 col-sm-6 d-flex">
-                                            <label class="text-end pe-1 w-75px">End</label>
-                                            <div class="input-group">
-                                                <input required="" type="date" name="text" autocomplete="off"
-                                                    class="input rounded h-25px" value="" id="name">
-                                            </div>
-                                        </div>
 
-                                    </div>
-                                </div>
-                                <div class="col-1 d-flex align-items-center justify-content-betwee">
-                                        <div class="d-flex align-items-center mt-1 ">
-                                            <button class="button bg-transparent border-0">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-                                            <button class="button bg-transparent border-0 ps-2">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="iconMinus">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                            </div>
-                            <button type="button" class="submitButton mt-2">Submit</button>
-                        </div>
-                        <div class="tab-pane fade" id="Query">
-
-                        </div>
-                        <div class="tab-pane fade" id="Conditions">
-                            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal" data-bs-target="#CreateCondition">
-                                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                    Add New Condition
-                                </button>
-
-                            </div>
-                            <div class="data-table table-responsive  ">
-                                <table class="table  dataTable no-footer mt-4 tableStandard" id="example">
-                                    <thead>
-                                        <tr>
-                                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Name</th>
-                                            <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-
-                                            <td>1</td>
-                                            <td style="text-align: start">Condition Name</td>
-                                            <td>
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded-start" data-bs-toggle="modal"
-                                                        data-bs-target="#">Edit</button>
-                                                    <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                        data-bs-target="#">Delete</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        <tr>
-
-                                            <td>1</td>
-                                            <td style="text-align: start">Condition Name</td>
-                                            <td>
-                                                <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded-start" data-bs-toggle="modal"
-                                                        data-bs-target="#">Edit</button>
-                                                    <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                                        data-bs-target="#">Delete</button>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                    </tbody>
-
-                                </table>
-
-                            </div>
-                        </div>
-                        <div class="tab-pane fade  " id="Settings" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-                        </div>
-                    </div> --}}
             </div>
 
         </div>
@@ -1194,31 +999,31 @@
         aria-modal="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
-                    <div class="modal-header darkbluebg text-white px-2 py-0">
-                        <h5 class="modal-title fs-6 text-white fw-bold">
-                            <img class="py-2 px-1" src="http://ams.test/assets/media/modal-icon.png" height="35px">
-                            Add New Condition
-                        </h5>
-                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close" fdprocessedid="ffuepda">
-                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <div class="col-sm-12 d-flex my-5">
-                                <label class="w-175px">Name</label>
-                                <div class="input-group">
-                                    <input required="" type="text" name="icao" autocomplete="off"
-                                        class="input rounded" value="" fdprocessedid="r0dhhm">
-                                </div>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="http://ams.test/assets/media/modal-icon.png" height="35px">
+                        Add New Condition
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close" fdprocessedid="ffuepda">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body py-2">
+                    <div class="row">
+                        <div class="col-sm-12 d-flex my-5">
+                            <label class="w-175px">Name</label>
+                            <div class="input-group">
+                                <input required="" type="text" name="icao" autocomplete="off"
+                                    class="input rounded" value="" fdprocessedid="r0dhhm">
                             </div>
                         </div>
                     </div>
-                    <div class="modal-footer pt-0">
-                        <button type="submit" class="submitButton w-100px" fdprocessedid="a6vxlh">Save
-                            Changes</button>
-                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit" class="submitButton w-100px" fdprocessedid="a6vxlh">Save
+                        Changes</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1397,5 +1202,5 @@
                 });
             });
         </script>
-    @endpush
+        @endpush
 </x-fullscreen-layout>

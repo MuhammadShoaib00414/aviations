@@ -53,7 +53,7 @@
                         @php
                             $employee = \App\Models\HRM\Employee::where('user_id', $employeeId)->first();
                         @endphp
-                      
+
                         <tr>
                             <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
                             <td style="padding: 3px 8px!important;" class="w-100 ps-0">
@@ -120,7 +120,7 @@
                                                                 aria-valuemax="100"></div>
                                                         </div>
                                                     </div>
-        
+
                                                 </div>
                                             </div>
                                         </div>

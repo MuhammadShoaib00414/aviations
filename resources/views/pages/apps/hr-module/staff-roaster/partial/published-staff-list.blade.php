@@ -357,9 +357,9 @@
                                                 {{-- var_dump( $totalTimeSpent[0]); --}}
 
                                                 <tr data-bs-toggle="collapse"
-                                                    data-bs-target="#collapse_{{ $date }}_{{ $index }}"
-                                                    aria-expanded="false"
-                                                    aria-controls="collapse_{{ $date }}_{{ $index }}">
+                                                data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
+                                                aria-expanded="false"
+                                                aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
                                                     <td>{{ $index }}</td>
                                                     <td>
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
@@ -382,8 +382,9 @@
                                                     <td>{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
                                                 </tr>
 
+
                                                 <tr class="collapse"
-                                                    id="collapse_{{ $date }}_{{ $index }}">
+                                                    id="collapse_{{ $date }}_{{ $employeeId }}">
                                                     <td colspan="10">
                                                         <div class="p-3">
                                                             <table
@@ -509,6 +510,7 @@
                     @endforeach
                 </tbody>
             </table>
+
         </div>
     </div>
     <div class="tab-pane fade" id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -668,38 +670,6 @@
 </div>
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            $(".toggleTable").hide();
-            $(".toggleRow").click(function() {
-                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
-            });
-        });
-        document.addEventListener('DOMContentLoaded', function() {
-            // Use Bootstrap's collapse functionality and jQuery for managing the open state
-            const collapseElements = document.querySelectorAll('[data-bs-toggle="collapse"]');
-
-            collapseElements.forEach(element => {
-                element.addEventListener('click', function() {
-                    const targetId = this.getAttribute('data-bs-target');
-                    const targetElement = document.querySelector(targetId);
-
-                    // Collapse all other elements
-                    collapseElements.forEach(el => {
-                        const elTargetId = el.getAttribute('data-bs-target');
-                        if (elTargetId !== targetId) {
-                            const elTargetElement = document.querySelector(elTargetId);
-                            if (elTargetElement.classList.contains('show')) {
-                                elTargetElement.classList.remove('show');
-                            }
-                        }
-                    });
-
-                    // Toggle the current element
-                    targetElement.classList.toggle('show');
-                });
-            });
-        });
-
 
         document.getElementById('loadFlightsBtn').addEventListener('click', function() {
             // Get the selected value from the dropdown
