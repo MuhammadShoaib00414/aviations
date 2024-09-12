@@ -353,6 +353,7 @@
                         {
                             data: 'actions',
                             name: 'actions',
+                            class:'text-center',
                             orderable: false,
                             searchable: false,
                             render: function(data, type, row) {

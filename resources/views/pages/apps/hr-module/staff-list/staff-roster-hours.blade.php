@@ -39,7 +39,7 @@
         <div class="col-xl-12">
 
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card p-5">
+            <div class="card p-5 pt-0">
 
                 <div class="row  align-items-center mt-4">
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">
@@ -396,15 +396,20 @@
                                 class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
-                                    <th colspan="">No</th>
-                                    <th colspan="">Duty</th>
-                                    <th colspan="">Airline</th>
-                                    <th colspan="">From</th>
-                                    <th colspan="">To</th>
-                                    <th colspan="">Duration</th>
-                                    <th colspan="">RMKS</th>
-                                    <th colspan="">Signature</th>
-                                    <th colspan="">Date</th>
+                                    <th class="px-5">No</th>
+                                    <th class="px-5">Duty</th>
+                                    <th class="px-5">Airline</th>
+                                    <th class="px-5">Service</th>
+                                    <th class="px-5">Shift</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Duration</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Duration</th>
+                                    <th class="px-5">RMKS</th>
+                                    <th class="px-5">Signature</th>
+                                    <th class="px-5">Date</th>
 
 
                                 </tr>

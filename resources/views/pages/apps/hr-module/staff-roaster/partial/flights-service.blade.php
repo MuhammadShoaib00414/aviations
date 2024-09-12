@@ -1,5 +1,3 @@
-<div class="row">
-
     @push('styles')
         <style>
             .input:focus~label,
@@ -31,6 +29,8 @@
             cursor: pointer;
         }
     </style>
+<div class="row">
+
     @if (isset($departureCombinedData))
         <form id="saveReportForm" method="POST">
             @csrf <!-- Include CSRF token for security -->

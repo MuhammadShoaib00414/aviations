@@ -142,7 +142,7 @@
                                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
                                         @can('Edit Employee')
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                                               class="editBtn text-white rounded-start ps-2 pe-1"
+                                               class="editBtn text-white rounded px-2 py-0pu"
                                                data-bs-original-title="{{ __('Edit') }}">Edit
                                             </a>
                                         @endcan
