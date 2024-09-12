@@ -363,4 +363,8 @@ class Employee extends Model
         return $this->hasMany(RosterServiceClient::class, 'employee_id');
     }
 
+    public function attachLicenses()
+    {
+        return $this->hasMany(AttachLicense::class, 'employee_id', 'id');
+    }
 }

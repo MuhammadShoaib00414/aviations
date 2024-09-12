@@ -702,46 +702,6 @@
 
 <script>
         $(document).ready(function() {
-            // var AircraftTable = $('#kt_table_aircraft').DataTable({
-            //         processing: true,
-            //         serverSide: true,
-            //         searching: true,
-            //         ajax: {
-            //             url: "/aircraft",
-            //             type: "GET",
-            //         },
-            //         columns: [
-                    //     { data: 'crew', name: 'crew', className: 'text-center' },
-                    //     { data: 'passengers', name: 'passengers', className: 'text-center' },
-                    //     { data: 'propulsion', name: 'propulsion', className: 'text-center' },
-                    //     { data: 'mvt_name', name: 'mvt_name', className: 'text-center' },
-                    //     { data: 'engine_model', name: 'engine_model', className: 'text-center' },
-                    //     { data: 'engine_power', name: 'engine_power', className: 'text-center' },
-                    //     { data: 'alt_engine_model', name: 'alt_engine_model', className: 'text-center' },
-                    //     { data: 'alt_engine_power', name: 'alt_engine_power', className: 'text-center' }
-                    //     { data: 'speed', name: 'speed', className: 'text-center' },
-                    //     { data: 'mmo', name: 'mmo', className: 'text-center' },
-                    //     { data: 'service_ceiling', name: 'service_ceiling', className: 'text-center' },
-                    //     { data: 'range', name: 'range', className: 'text-center' },
-                    //     { data: 'empty_weight', name: 'empty_weight', className: 'text-center' },
-                    //     { data: 'max_takeoff_weight', name: 'max_takeoff_weight', className: 'text-center' },
-                    //     { data: 'max_landing_weight', name: 'max_landing_weight', className: 'text-center' },n
-                    //     { data: 'wing_span', name: 'wing_span', className: 'text-center' },
-                    //     { data: 'wing_area', name: 'wing_area', className: 'text-center' },
-                    //     { data: 'length', name: 'length', className: 'text-center' },
-                    //     { data: 'height', name: 'height', className: 'text-center' },
-                    //     { data: 'first_flight', name: 'first_flight', className: 'text-center' },
-                    //     { data: 'production_status', name: 'production_status', className: 'text-center' },
-                    //     { data: 'developed_from', name: 'developed_from', className: 'text-center' },
-                    //     { data: 'icao_code', name: 'icao_code', className: 'text-center' },
-                    //     { data: 'iata_code', name: 'iata_code', className: 'text-center' },
-                    //     { data: 'faa_tcds', name: 'faa_tcds', className: 'text-center' },
-                    //     { data: 'easa_tcds', name: 'easa_tcds', className: 'text-center' },
-                    //     { data: 'data_version', name: 'data_version', className: 'text-center' },
-                    //     { data: 'variants', name: 'variants', className: 'text-center' },
-                    // ],
-            //         order: [[1, 'asc']],
-            //     });
 
             var AircraftTable =   $('#kt_table_aircraft').DataTable({
         processing: true,

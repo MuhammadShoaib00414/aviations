@@ -1,25 +1,4 @@
-
-
 <div class="card-body pt-2">
-{{--    <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);"--}}
-{{--               onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1"--}}
-{{--               data-bs-toggle="tab">--}}
-{{--                Entitlements--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--        <li class="nav-item-inner" role="presentation">--}}
-{{--            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"--}}
-{{--               role="tab" aria-selected="true" href="javascript:void(0);"--}}
-{{--               onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab"--}}
-{{--               tabindex="-1">--}}
-{{--                Leave Requests--}}
-{{--            </a>--}}
-{{--        </li>--}}
-{{--    </ul>--}}
-
     <div class="tab-content tableStandard">
         <div class="tab-pane fade show active " id="all" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
@@ -48,52 +27,45 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab" tabindex="-1">
                         Pending
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab" tabindex="-1">
                         Review Overriden
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab" tabindex="-1">
                         In-Line
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab" tabindex="-1">
                         Approved
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Declined
                     </a>
                 </li>
-                {{-- <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-                        role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
-                        tabindex="-1">
-                        Cancelled
-                    </a>
-                </li> --}}
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Void
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                        role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
                     </a>
@@ -359,14 +331,6 @@
                                         </tr>
                                         <input type="hidden" id="leave-id" name="leave_id">
                                     </table>
-                                    {{-- <div id="change-reason-container" style="display: none;">
-                                        <label for="remark">{{ __('Remark') }}</label>
-                                        <input type="hidden" name="changeStatus" id="changeStatus"
-                                            value="changeStatus">
-                                        <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px"
-                                            id="save-change-btn">Save</button>
-                                    </div> --}}
                                     <div id="change-reason-container" style="display: none;">
                                         <label for="remark">{{ __('Remark') }}</label>
                                         <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
@@ -377,14 +341,6 @@
                                 </div>
                             </div>
                         </div>
-
-                        {{-- <div class="modal-footer pt-2">
-                            <button type="button" class="submitButton submitButton-green"
-                                id="approve-btn">Approve</button>
-                            <button type="button" class="submitButton submitButton-red"
-                                id="reject-btn">Reject</button>
-                            <button type="button" class="submitButton" id="change-btn">Change</button>
-                        </div> --}}
                         <div class="modal-footer pt-2">
                             <button type="button" class="submitButton submitButton-green"
                                     id="approve-btn">Approve</button>
@@ -422,7 +378,6 @@
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
                                     <th class="align-middle px-5">Leave Type</th>
-                                    {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
                                     <th class="align-middle px-5">Status</th>
@@ -492,7 +447,6 @@
                         <th class="align-middle px-5">Station</th>
                         <th class="align-middle px-5">Document</th>
                         <th class="align-middle px-5">Reasons</th>
-                        {{-- <th class="align-middle px-5" nowrap="nowrap">Status Notes</th> --}}
                         <th class="align-middle px-5" nowrap="nowrap">Last Updated </th>
                         <th class="align-middle px-5">Actions</th>
                     </tr>
@@ -825,85 +779,85 @@
                             @endforeach
                         @else
                             @foreach($approvedLeaves as $leaveApproval)
-                            @php
-                                $leave = $leaveApproval->leave;
-                                $employee = $leave->employee;
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="greenBtn text-light text-center rounded w-75px"
-                                         data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        {{ $leaveApproval->status }}
-                                    </div>
-                                </td>
-                                <td>{{ $leave->leaveType?->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                <td>{{ $leave->total_leave_days }}</td>
-                                <td>{{ $employee->name }}</td>
-                                <td>
-                                    @php
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $leave->employees->user->airport_id)
-                                            ->first();
-
-                                        echo $airport_name ? $airport_name->iata_code : 'N/A';
-                                    @endphp
-                                </td>
-                                <td>
-                                    @if ($leave->leave_attachment)
-                                        <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                           download="{{ $leave->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                     style="width:20%" alt="">
-                                            </i>
-                                        </a>
-                                    @else
-                                        <span>N/A</span>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leave_reason }}</td>
-
-
-                                <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-
-
-                                <td class="Action">
-                                    @php
-
-                                        $currentApproval = App\Models\LeaveApproval::where('leave_approved_by', \Auth::user()->id)->first();
-                                        $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
-                                        $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-
-                                    @endphp
-
-                                    @if($final_approver && $leaveApproval->level==1)
-                                        <div class="btn-group btn-group-sx" role="group">
-                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                    data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                    data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                @php
+                                    $leave = $leaveApproval->leave;
+                                    $employee = $leave->employee;
+                                @endphp
+                                <tr>
+                                    <td>{{ $i++ }}</td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-light rounded w-75px fs-8"
+                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
+                                             data-leave-id="{{ $leave->id }}">
+                                            See Approval
                                         </div>
-                                    @endif
-                                    @if($leave_override)
-                                        <div class="btn-group btn-group-sx" role="group">
-                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                    data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                    data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                    </td>
+                                    <td>
+                                        <div class="greenBtn text-light text-center rounded w-75px"
+                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
+                                             data-leave-id="{{ $leave->id }}">
+                                            {{ $leaveApproval->status }}
                                         </div>
-                                    @endif
+                                    </td>
+                                    <td>{{ $leave->leaveType?->title }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
+                                    <td>{{ $leave->total_leave_days }}</td>
+                                    <td>{{ $employee->name }}</td>
+                                    <td>
+                                        @php
+                                            $airport_name = DB::table('airports')
+                                                ->where('id', $leave->employees->user->airport_id)
+                                                ->first();
 
-                                </td>
-                            </tr>
-                        @endforeach
+                                            echo $airport_name ? $airport_name->iata_code : 'N/A';
+                                        @endphp
+                                    </td>
+                                    <td>
+                                        @if ($leave->leave_attachment)
+                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                               download="{{ $leave->leave_attachment }}">
+                                                <i class="fa fa-download">
+                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                                         style="width:20%" alt="">
+                                                </i>
+                                            </a>
+                                        @else
+                                            <span>N/A</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ $leave->leave_reason }}</td>
+
+
+                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
+
+
+                                    <td class="Action">
+                                        @php
+
+                                            $currentApproval = App\Models\LeaveApproval::where('leave_approved_by', \Auth::user()->id)->first();
+                                            $final_approver = App\Models\LeaveApproval::where('final_approver', \Auth::user()->id)->first();
+                                            $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
+
+                                        @endphp
+
+                                        @if($final_approver && $leaveApproval->level==1)
+                                            <div class="btn-group btn-group-sx" role="group">
+                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
+                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                            </div>
+                                        @endif
+                                        @if($leave_override)
+                                            <div class="btn-group btn-group-sx" role="group">
+                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
+                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                            </div>
+                                        @endif
+
+                                    </td>
+                                </tr>
+                            @endforeach
                         @endif
 
                     @endif
@@ -1058,69 +1012,69 @@
                                 </tr>
                             @endforeach
                         @else
-                              @foreach($declinedLeaves as $leaveApproval)
-                            @php
-                                $leave = $leaveApproval->leave;
-                                $employee = $leave->employee;
+                            @foreach($declinedLeaves as $leaveApproval)
+                                @php
+                                    $leave = $leaveApproval->leave;
+                                    $employee = $leave->employee;
 
-                            @endphp
-                            <tr>
-                                <td>{{ $i++ }}</td>
-                                <td>
-                                    <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
-                                         data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        See Approval
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="bg-danger  text-light text-center rounded w-75px"
-                                         data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
-                                         data-leave-id="{{ $leave->id }}">
-                                        {{ $leaveApproval->status }}
-                                    </div>
-                                </td>
-                                <td>{{ $leave->leaveType?->title }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
-                                <td>{{ $leave->total_leave_days }}</td>
-                                <td>{{ $employee->name }}</td>
-                                <td>
-                                    @php
-                                        $airport_name = DB::table('airports')
-                                            ->where('id', $leave->employees->user->airport_id)
-                                            ->first();
-                                    @endphp
-                                    {{ $airport_name ? $airport_name->iata_code : 'N/A' }}
-                                </td>
-                                <td>
-                                    @if ($leave->leave_attachment)
-                                        <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                           download="{{ $leave->leave_attachment }}">
-                                            <i class="fa fa-download">
-                                                <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
-                                                     style="width:20%" alt="">
-                                            </i>
-                                        </a>
-                                    @else
-                                        <span>N/A</span>
-                                    @endif
-                                </td>
-                                <td>{{ $leave->leave_reason }}</td>
-                                <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
-                                <td class="Action">
-                                    @php
-                                        $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
-                                    @endphp
-                                    @if($leave_override)
-                                        <div class="btn-group btn-group-sx" role="group">
-                                            <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
-                                                    data-bs-toggle="modal" data-bs-target="#manageaction"
-                                                    data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                @endphp
+                                <tr>
+                                    <td>{{ $i++ }}</td>
+                                    <td>
+                                        <div class="bg-dark bg-opacity-50 text-center text-light rounded w-75px fs-8"
+                                             data-bs-toggle="modal" data-bs-target="#UserApprovalDetails"
+                                             data-leave-id="{{ $leave->id }}">
+                                            See Approval
                                         </div>
-                                     @endif
-                                </td>
-                            </tr>
-                        @endforeach
+                                    </td>
+                                    <td>
+                                        <div class="bg-danger  text-light text-center rounded w-75px"
+                                             data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
+                                             data-leave-id="{{ $leave->id }}">
+                                            {{ $leaveApproval->status }}
+                                        </div>
+                                    </td>
+                                    <td>{{ $leave->leaveType?->title }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($leave->start_date)->format('d-M-y') }} - {{ \Carbon\Carbon::parse($leave->end_date)->format('d-M-y') }}</td>
+                                    <td>{{ $leave->total_leave_days }}</td>
+                                    <td>{{ $employee->name }}</td>
+                                    <td>
+                                        @php
+                                            $airport_name = DB::table('airports')
+                                                ->where('id', $leave->employees->user->airport_id)
+                                                ->first();
+                                        @endphp
+                                        {{ $airport_name ? $airport_name->iata_code : 'N/A' }}
+                                    </td>
+                                    <td>
+                                        @if ($leave->leave_attachment)
+                                            <a href="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                               download="{{ $leave->leave_attachment }}">
+                                                <i class="fa fa-download">
+                                                    <img src="/uploads/leave-attachment/{{ $leave->leave_attachment }}"
+                                                         style="width:20%" alt="">
+                                                </i>
+                                            </a>
+                                        @else
+                                            <span>N/A</span>
+                                        @endif
+                                    </td>
+                                    <td>{{ $leave->leave_reason }}</td>
+                                    <td>{{ \Carbon\Carbon::parse($leaveApproval->updated_at)->format('d-M-y') }}</td>
+                                    <td class="Action">
+                                        @php
+                                            $leave_override = App\Models\LeaveApproval::where('leave_override', \Auth::user()->id)->first();
+                                        @endphp
+                                        @if($leave_override)
+                                            <div class="btn-group btn-group-sx" role="group">
+                                                <button type="button" class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end"
+                                                        data-bs-toggle="modal" data-bs-target="#manageaction"
+                                                        data-id="{{ $leaveApproval->leave_id }}">Manage</button>
+                                            </div>
+                                        @endif
+                                    </td>
+                                </tr>
+                            @endforeach
                         @endif
                     @endif
                     </tbody>
@@ -1216,7 +1170,7 @@
                         <td>1</td>
                         <td></td>
                         <td class="d-flex justify-content-center">
-                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Unpaid Leave</a></td>
@@ -1235,7 +1189,7 @@
                         <td>2</td>
                         <td></td>
                         <td>
-                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">Cancelled</div>
+                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">Cancelled</div>
                         </td>
                         <td nowrap="nowrap"> <a data-bs-toggle="modal"
                                                 data-bs-target="#cancelledLeavesDetails">Annual Leave</a></td>
@@ -1292,7 +1246,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1356,7 +1310,7 @@
                                     </div>
                                 </td>
                                 <td class="text-center">
-                                    <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px" data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
+                                    <div class="bg-dark bg-opacity-50 text-light rounded w-75px" data-bs-toggle="modal" data-bs-target="#PendingLeavesDetails"
                                          data-leave-id="{{ $leaveApproval->leave_id }}">
                                         {{ $leaveApproval->status }}
 
@@ -1431,7 +1385,7 @@
                                         <td></td>
                                         <td>06 Feb 24 07:32</td>
                                         <td>
-                                            <div class="bg-dark bg-opacity-50 text-light text-center rounded w-75px">
+                                            <div class="bg-dark bg-opacity-50 text-light rounded w-75px">
                                                 Cancelled</div>
                                         </td>
                                     </tr>
@@ -1799,7 +1753,7 @@
                                     'label-warning-ActStaff text-center text-light rounded w-75px';
                             } else if (detail.status === 'Review Required') {
                                 statusClass =
-                                    'bg-info text-light text-center px-2 w-95px rounded text-nowrap';
+                                    'bg-info text-light text-center px-2 rounded text-nowrap';
                             } else if (detail.status === 'Declined') {
                                 statusClass =
                                     'action-btn bg-danger text-center text-light rounded w-75px fs-8';

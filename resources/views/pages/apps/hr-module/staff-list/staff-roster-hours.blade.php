@@ -39,7 +39,7 @@
         <div class="col-xl-12">
 
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card">
+            <div class="card p-5">
 
                 <div class="row  align-items-center mt-4">
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">
@@ -285,12 +285,13 @@
                                             @endif
                                         </td>
                                         <td class="text-nowrap">{{ $slaService->name ?? 'N/A' }} </td>
-                                        <td class="text-nowrap">{{$rosEmployee->time_in ?? 'N/A' }} </td>
-                                        <td class="text-nowrap">{{ $rosterService->pln_release_datetime ?? '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosEmployee->time_out ?? 'N/A' }}</td>
+                                        <td class="text-nowrap"> {{ $rosterService->pln_time_in ? date('d-M-Y h:i', strtotime($rosterService->pln_time_in)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_out)) : '-' }}</td>
                                         <td class="text-nowrap">{{ $rosterService->pln_duration ?? '-' }}</td>
                                         <td class="text-nowrap">{{ $rosterService->act_duration ?? '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosEmployee->remarks ?? '' }}</td>
+                                        <td class="text-nowrap">{{ $rosEmployee->remark ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->signature ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->created_at ?? '' }}</td>
                                     </tr>

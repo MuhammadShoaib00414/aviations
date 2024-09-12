@@ -121,8 +121,6 @@
                                         {{ $pos->id == $position->report_to ? 'selected' : '' }}>{{ $pos->name }}
                                     </option>
                                 @endforeach
-                                {{-- <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
-                                </option> --}}
                             </select>
                         </td>
 
@@ -141,8 +139,6 @@
                                         {{ $pos->name }}
                                     </option>
                                 @endforeach
-                                {{-- <option value="" {{ $position->report_to === null ? 'selected' : '' }}>N/A
-                                </option> --}}
                             </select>
                         </td>
                         <td class="text-start text-nowrap">{{ $position->department->name ?? 'N/A' }}</td>
@@ -238,7 +234,6 @@
                                 </div>
                             </div>
                             <div class="modal-footer pt-0 pe-0">
-                                {{-- <button type="button" class="submitButton" data-bs-dismiss="modal">Back</button> --}}
                                 <button type="submit" class="submitButton">Update</button>
                             </div>
                         </form>
@@ -396,8 +391,6 @@
         });
         $(document).on('change', '.alternate-report-to-dropdown', function() {
             var $dropdown = $(this);
-            // var $alternate_report = $('#alternate_report').val();
-
             var newReportToId = $dropdown.val();
             var positionId = $dropdown.closest('.alternate-report-to-cell').data('id');
             $.ajax({

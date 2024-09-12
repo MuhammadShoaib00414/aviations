@@ -1,4 +1,3 @@
-{{-- @dd($groupedFlightRosters->where('roster_id',$selectedRoster->id)->groupBy('flight_id')); --}}
 @php
     $i = 1;
     $airportid = \DB::table('rosters')
@@ -88,7 +87,7 @@
         <tbody>
             @foreach ($groupedFlightRosters->where('roster_id', $selectedRoster->id)->groupBy('flight_id') as $flightId => $employeeRosters)
                 @php
-               
+
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
 
                     $airportid = \DB::table('rosters')
@@ -110,31 +109,35 @@
 
                     // Get the required, minimum, and actual staff counts
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
-                    
+
 
                     $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
                     $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+
+
                 @endphp
+
                 <tr>
                     <td style="padding: 3px 8px!important;">
                         <div class="BlueBg text-light py-1 rounded me-2 w-55px">
                             {{ $i++ }}. Flight</div>
                     </td>
                     <td style="padding: 3px 8px!important;">
-                        {{ $i++ }}.
+
 
                         {{ $flight->flight_info ?? 'N/A' }} ( {{ $departure_airport->iata_code ?? 'N/A' }}
                         -
                         {{ $arrival_airport->iata_code ?? 'N/A' }}) PTD | {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
                     </td>
                 </tr>
+
                 <tr>
                     <td style="padding: 3px 8px!important;">Services Assigned</td>
                     <td style="padding: 3px 8px!important;">Staff Assigned</td>
                 </tr>
                 <tr>
-                    <td style="padding: 3px 8px!important;">1) TKGT</td>
-                    <td style="padding: 3px 8px!important;">1) FRA-Mahesh Gur</td>
+                    <td style="padding: 3px 8px!important;">1) {{ $service->abbr}}</td>
+                    <td style="padding: 3px 8px!important;">1) {{$airport_name->iata_code}}-Mahesh Gur</td>
                 </tr>
             @endforeach
         </tbody>
