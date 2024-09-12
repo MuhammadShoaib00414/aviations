@@ -65,21 +65,6 @@
 <div class="row ps-6 mb-2">
     <div class="col-lg-3 px-0">
         <div class="input-group">
-            {{-- <select class="input rounded aircraft_type_id" data-control="select2" data-close-on-select="false"
-                data-placeholder="Select" data-allow-clear="true" id="e_aircraft_type_id"
-                multiple="multiple" name="aircraft_type_id[0][]">
-                @if(isset($aircraft_types) && count($aircraft_types) > 0)
-                    @foreach($aircraft_types AS $aircraft_type)
-                        @php
-                            $selected = "";
-                            if(in_array($aircraft_type->id,$aircraft_type_ids)){
-                                $selected = "selected";
-                            }
-                        @endphp
-                        <option {{$selected}} value="{{$aircraft_type->id}}">{{$aircraft_type->name}}</option>
-                    @endforeach
-                @endif
-            </select> --}}
             <div class="input-group">
                 <select name="aircraft_type_id[0][]" multiple id="e_aircraft_type_id" class="multiselect">
                     @if(isset($aircraft_types) && count($aircraft_types) > 0)

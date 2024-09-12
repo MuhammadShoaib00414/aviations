@@ -11,7 +11,6 @@
             outline: none;
             border: 1.5px solid #032e66;
             width: 17%;
-            /* border: solid 1.5px #9e9e9e; */
             border-radius: 8px;
             background: none;
             padding-left: 5px;
@@ -148,10 +147,8 @@
             @include('pages.apps.hr-module.staff-list.partials.staff-data')
         </div>
         <div class="tab-pane fade" id="kt_tab_handling_airlines" role="tabpanel">
-            {{-- @include('pages.apps.hr-module.staff-list.partials.handling_airlines') --}}
         </div>
         <div class="tab-pane fade" id="kt_tab_staff_locations" role="tabpanel">
-            {{-- @include('pages.apps.hr-module.staff-list.partials.staff_locations') --}}
         </div>
     </div>
 </x-default-layout>

@@ -15,33 +15,12 @@
         </div>
     </ul>
 @endsection
-{{--
-@section('action-button')
-    <a href="{{ route('leave.export') }}" class="btn btn-sm btn-primary" data-bs-toggle="tooltip"
-        data-bs-original-title="{{ __('Export') }}">
-        <i class="ti ti-file-export"></i>
-    </a>
-
-    <a href="{{ route('leave.calender') }}" class="btn btn-sm btn-primary" data-bs-toggle="tooltip"
-        data-bs-original-title="{{ __('Calendar View') }}">
-        <i class="ti ti-calendar"></i>
-    </a>
-
-    @can('Create Leave')
-        <a href="#" data-url="{{ route('leave.create') }}" data-ajax-popup="true"
-            data-title="{{ __('Create New Leave') }}" data-size="lg" data-bs-toggle="tooltip" title=""
-            class="btn btn-sm btn-primary" data-bs-original-title="{{ __('Create') }}">
-            <i class="ti ti-plus"></i>
-        </a>
-    @endcan
-@endsection --}}
 @section('content')
     <div class="row">
 
         <div class="col-xl-12">
             <div class="card">
                 <div class="card-header card-body table-border-style">
-                    {{-- <h5> </h5> --}}
                     <div class="table-responsive ">
                         <table class="table tableStandard" id="pc-dt-simple">
                             <thead>
@@ -79,28 +58,6 @@
                                         <td>
                                             {{ $leave->employee ? $leave->employee->department?->name : 'empty' }}
                                         </td>
-                                        {{-- @if (!empty($leave->approvals))
-                                            @foreach ($leave->approvals as $approval)
-
-                                                @if ($approval->level === 'second')
-                                                    <td>
-                                                        {{ !empty($approval->approver) ? \App\Models\Designation::where('id', $approval->approver->designation_id)->value('name') : 'empty' }}
-                                                    </td>
-                                                @endif
-                                                @if ($approval->level === 'third')
-                                                    <td>
-                                                        {{ !empty($approval->approver) ? \App\Models\Designation::where('id', $approval->approver->designation_id)->value('name') : 'empty' }}
-
-                                                    </td>
-                                                @endif
-                                                @if ($approval->level === 'fourth')
-                                                    <td>
-                                                        {{ !empty($approval->approver) ? \App\Models\Designation::where('id', $approval->approver->designation_id)->value('name') : 'empty' }}
-                                                    </td>
-                                                @endif
-                                            @endforeach
-
-                                        @endif --}}
                                         @if (!empty($leave->approvals))
                                             @php
                                                 $levels = ['first', 'second', 'third', 'fourth'];
@@ -122,39 +79,11 @@
                                         @endif
 
 
-                                        {{-- <td>{{ \Auth::user()->dateFormat($leave->applied_on) }}</td> --}}
                                         <td>{{ \Auth::user()->dateFormat($leave->start_date) }}</td>
-                                        {{-- <td>{{ \Auth::user()->dateFormat($leave->end_date) }}</td> --}}
-
-                                        {{-- <td>{{ $leave->total_leave_days }}</td> --}}
-                                        {{-- <td>{{ $leave->leave_reason }}</td> --}}
-                                        {{-- <td>
-                                            @if ($leave->status == 'Pending')
-                                                <div class="badge bg-warning p-2 px-3 rounded status-badge5">
-                                                    {{ $leave->status }}</div>
-                                            @elseif($leave->status == 'Approved')
-                                                <div class="badge bg-success p-2 px-3 rounded status-badge5">
-                                                    {{ $leave->status }}</div>
-                                            @elseif($leave->status == 'Reject')
-                                                <div class="badge bg-danger p-2 px-3 rounded status-badge5">
-                                                    {{ $leave->status }}</div>
-                                            @endif
-                                        </td> --}}
-
                                         <td class="Action">
 
                                             <span>
                                                 @if (\Auth::user()->type != 'employee')
-                                                    {{-- <div class="action-btn bg-success ms-2">
-                                                        <a href="#" class="mx-3 btn btn-sm  align-items-center"
-                                                            data-size="lg"
-                                                            data-url="{{ URL::to('leave/' . $leave->id . '/action') }}"
-                                                            data-ajax-popup="true" data-size="md" data-bs-toggle="tooltip"
-                                                            title="" data-title="{{ __('Leave Action') }}"
-                                                            data-bs-original-title="{{ __('Manage Leave') }}">
-                                                            <i class="ti ti-caret-right text-white"></i>
-                                                        </a>
-                                                    </div> --}}
                                                     <div class="btn-group btn-group-sx p-0" role="group"
                                                     aria-label="Basic example">
                                                     @can('Edit Leave')

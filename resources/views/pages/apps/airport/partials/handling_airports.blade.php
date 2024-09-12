@@ -1,11 +1,5 @@
 @push('styles')
 <style>
-    /*.terminalsTable td {
-        border: 1px solid #000;
-        padding: 8px;
-        text-align: left;
-    }*/
-
     table.terminalsTable tr td {
         white-space: nowrap;
         border: 1px solid #ddd !important;
@@ -174,13 +168,6 @@
         $(window).on('load', function() {
 
            handlingAirportTable = $('#kt_table_handling_airports').DataTable({
-                // search: {
-                //     custom: true,
-                //     selector: $('[name="datatables-search"]')
-                // },
-                // data: {
-                //     filter_status: 'Active',
-                // },
                 processing: true,
                 serverSide: false,
                 searching: true,
@@ -188,17 +175,14 @@
                 paging: false,
                 reportName: "Export Handling Airports",
                 pageLength: 50,
-                fixedHeader: true,  
-                scrollX: true,  
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns:4,
                 },
                 ajax: {
                     type: "GET",
                     url: "{{ route('admin.airports.index') }}",
-                    // data: function (d) {
-                    //     d.filter_status = $('[name="filter_status"]').val();
-                    // }
                 },
                 columns: [
                     {
@@ -257,12 +241,6 @@
                         sortable: false
                     },
                 ],
-                // routes: {
-                //     index: "{{ route('admin.airports.index') }}",
-                // },
-                // order: [
-                //     [1, 'DESC']
-                // ]
             });
 
 
@@ -310,17 +288,6 @@
                         $('.newAirports input').val('');
                         $("#addTerminalTitle").text(airport_name+" Terminal");
                         $("#addTerminalModal").modal('show');
-                        // if (response.status == false) {
-                        //     toastr.error(response.message);
-                        // } else {
-                        //     toastr.success(response.message);
-                        //     handlingAirportTable.ajax.reload();
-                        //     // HideLoader();
-                        //     // $("#createModal").modal('hide');
-
-                        //     // table.draw();
-                        //     // ShowNotification(data.message,'success');
-                        // }
                     },
                     error: function(xhr, status, error) {
                         // Handle the error response
@@ -381,11 +348,6 @@
                             $("#addTerminalModal").modal('hide');
                             toastr.success(response.message);
                             handlingAirportTable.ajax.reload();
-                            // HideLoader();
-                            // $("#createModal").modal('hide');
-
-                            // table.draw();
-                            // ShowNotification(data.message,'success');
                         }
                     },
                     error: function(xhr, status, error) {
@@ -411,11 +373,6 @@
                                 $("#addTerminalModal").modal('hide');
                                 toastr.success(response.message);
                                 handlingAirportTable.ajax.reload();
-                                // HideLoader();
-                                // $("#createModal").modal('hide');
-
-                                // table.draw();
-                                // ShowNotification(data.message,'success');
                             }
                         },
                         error: function(xhr, status, error) {

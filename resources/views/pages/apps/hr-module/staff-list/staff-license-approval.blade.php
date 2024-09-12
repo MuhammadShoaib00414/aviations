@@ -5,6 +5,17 @@
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
+    @push('script-page')
+        <script>
+            var scrollSpy = new bootstrap.ScrollSpy(document.body, {
+                target: '#useradd-sidenav',
+                offset: 300
+            })
+        </script>
+    @endpush
+    <style>
+
+    </style>
     @section('title')
         Edit Staff
     @endsection
@@ -34,7 +45,7 @@
                     <div class="col-12">
                         <div class="card-header card-body table-border-style">
                             <div class="row">
-                                <div class="col-12">
+                                <div class="col">
                                     <button class="submitButton w-175px" id="attachLicenseBtn">Attach License Approval
                                     </button>
                                 </div>
@@ -151,7 +162,72 @@
                                 </table>
                             </div>
 
-                            
+                            <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog"
+                                 aria-labelledby="toddlersLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content bg-light">
+                                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                                            <h5 class="modal-title fs-6 text-white fw-ligh"
+                                                id="editEmailGroupLabel">
+                                                <img class="py-2 px-1"
+                                                     src="{{ asset('assets/media/modal-icon.png') }}"
+                                                     height="35px">
+                                                Attach License Approval
+                                            </h5>
+                                            <button type="button"
+                                                    class="close w-30px rounded-circle deleteBtn"
+                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                            </button>
+                                        </div>
+                                        <div class="modal-body py-2">
+                                            <form id="approvalLicenceForm">
+                                                <div class="row">
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class=" w-175px">Satff</label>
+                                                        <div class="input-group">
+                                                            {{$employee->name}}
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class=" w-150px">License</label>
+                                                        <div class="input-group ms-6">
+                                                            <select class="input rounded" data-control="select2"
+                                                                    id="license" name="license">
+                                                                <option value="" selected disabled>Select Type</option>
+                                                                @foreach($licenseApprovals as $licenseApproval)
+                                                                    <option
+                                                                        value="{{$licenseApproval->id}}">{{$licenseApproval->name}}</option>
+                                                                @endforeach
+
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">DOI</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="rounded input dmyDatepicker" id="doi"
+                                                                   value="{{ $from_date ?? '' }}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">DEX</label>
+                                                        <div class="input-group">
+                                                            <input type="text" class="rounded input dmyDatepicker" id="dex"
+                                                                   value="{{ $to_date ?? '' }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer pt-0">
+                                            <div class=" d-flex mt-4">
+                                                <button class="submitButton" id="attachBtn">Attach</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -160,81 +236,61 @@
         </div>
     </div>
 
-    <div class="modal fade" id="attachLicenseApproval" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-ligh"
-                        id="editEmailGroupLabel">
-                        <img class="py-2 px-1"
-                             src="{{ asset('assets/media/modal-icon.png') }}"
-                             height="35px">
-                        Attach License Approval
-                    </h5>
-                    <button type="button"
-                            class="close w-30px rounded-circle deleteBtn"
-                            data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <form id="approvalLicenceForm">
-                        <div class="row">
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-175px">Satff</label>
-                                <div class="input-group">
-                                    {{$employee->name}}
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-150px">License</label>
-                                <div class="input-group ms-6">
-                                    <select class="input rounded" data-control="select2"
-                                            id="license" name="license">
-                                        <option value="" selected disabled>Select Type</option>
-                                        @foreach($licenseApprovals as $licenseApproval)
-                                            <option
-                                                value="{{$licenseApproval->id}}">{{$licenseApproval->name}}</option>
-                                        @endforeach
-
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">DOI</label>
-                                <div class="input-group">
-                                    <input type="text" class="rounded input datepicker" id="doi"
-                                           value="{{ $from_date ?? '' }}">
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">DEX</label>
-                                <div class="input-group">
-                                    <input type="text" class="rounded input datepicker" id="dex"
-                                           value="{{ $to_date ?? '' }}">
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer pt-0">
-                    <div class=" d-flex mt-4">
-                        <button class="submitButton" id="attachBtn">Attach</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    @push('scripts')
-        <script>
-            var scrollSpy = new bootstrap.ScrollSpy(document.body, {
-                target: '#useradd-sidenav',
-                offset: 300
-            })
-        </script>
-
-        <script type="text/javascript">
+</x-default-layout>
+<script type="text/javascript">
     $(document).ready(function () {
+        $('.dmyDatepicker').datetimepicker({
+            format: 'd-M-Y',
+            timepicker: false
+        });
+        // Set today's date for DOI field
+        var now = new Date();
+        var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+        $('#doi').val(today);
+
+        // Date picker for DOI and DEX
+        $('.datepicker').datepicker({
+            changeYear: true,
+            yearRange: "1900:2030",
+            dateFormat: "yy-mm-dd",
+            onSelect: function (dateText, inst) {
+                if (inst.id === "doi") {
+                    var startDate = $(this).val();
+                    $("#dex").datepicker("option", "minDate", startDate); // Set min date for DEX
+                    calculateTotalDays();
+                } else if (inst.id === "dex") {
+                    calculateTotalDays();
+                }
+            }
+        });
+
+        // Function to calculate total days between DOI and DEX
+        function calculateTotalDays() {
+            var startDate = $('#doi').val();
+            var endDate = $('#dex').val();
+
+            if (startDate && endDate) {
+                var start = new Date(startDate);
+                var end = new Date(endDate);
+
+                if (!isNaN(start) && !isNaN(end) && end >= start) {
+                    var timeDiff = end - start;
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
+
+                    $('#total_days_show').val(daysDiff); // Display total days
+                } else {
+                    $('#total_days_show').val('');
+                }
+            } else {
+                $('#total_days_show').val('');
+            }
+        }
+
+        // Event listener to recalculate total days on DOI/DEX change
+        $('#doi, #dex').on('change', function () {
+            calculateTotalDays();
+        });
+
 
         $(document).on('click', '#attachLicenseBtn', function () {
             // Show the modal
@@ -418,8 +474,5 @@
 
 
 </script>
-    @endpush
-</x-default-layout>
-
 
 

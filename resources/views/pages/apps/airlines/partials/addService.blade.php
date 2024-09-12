@@ -5,7 +5,6 @@
     @endsection
 
     @section('breadcrumbs')
-    {{-- {{ Breadcrumbs::render('airlines') }} --}}
     @endsection
 
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
@@ -384,15 +383,6 @@
             if ($("input[name='arrival_service']:checked").val() === undefined && $("input[name='departure_service']:checked").val() === undefined && $("input[name='turnaround_service']:checked").val() === undefined) {
                 emptyFields.push('Arrival or Departure or Turnaround Service');
             }
-            /*if ($("input[name='arrival_service']:checked").val() === undefined) {
-                emptyFields.push('Arrival Service');
-            }
-            if ($("input[name='departure_service']:checked").val() === undefined) {
-                emptyFields.push('Departure Service');
-            }
-            if ($("input[name='turnaround_service']:checked").val() === undefined) {
-                emptyFields.push('Turnaround Service');
-            }*/
 
             if (emptyFields.length > 0) {
                 Swal.fire({

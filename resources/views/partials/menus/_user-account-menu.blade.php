@@ -14,7 +14,19 @@
                 <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name}}</div>
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
                 <span class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
+                <div class="d-flex">
+                    <!-- Time In Button -->
+                    <button type="button" class="submitButton submitButton-green" onclick="timeIn()">
+                        Time In
+                    </button>
+
+                    <!-- Time Out Button -->
+                    <button type="button" class="submitButton submitButton-red" onclick="timeOut()">
+                        Time Out
+                    </button>
+                </div>
             </div>
+
         </div>
     </div>
     <div class="separator my-2"></div>
@@ -44,3 +56,41 @@
         </a>
     </div>
 </div>
+
+<script>
+    function timeIn() {
+
+        $.ajax({
+            url: '/time-in',  // Define the route for time-in
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                alert(response.success);
+                // You can dynamically hide Time In and show Time Out button here
+            },
+            error: function(response) {
+                alert(response.error);
+            }
+        });
+    }
+
+    function timeOut() {
+
+        $.ajax({
+            url: '/time-out',  // Define the route for time-out
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}'
+            },
+            success: function(response) {
+                alert(response.success);
+                // You can hide the Time Out button here after success
+            },
+            error: function(response) {
+                alert(response.error);
+            }
+        });
+    }
+</script>

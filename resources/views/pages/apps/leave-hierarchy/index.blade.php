@@ -126,12 +126,6 @@
                                 <span class="leave-approved-by-text">{{ $leaveApprovedByName }}</span>
                                 <select class="form-control leave-approved-by-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    {{-- @foreach ($position->employees->where('designated_approver', 1) as $employee)
-                                        <option value="{{ $employee->id }}"
-                                            {{ $employee->id == ($leave->leave_approved_by ?? null) ? 'selected' : '' }}>
-                                            {{ $employee->name }}
-                                        </option>
-                                    @endforeach --}}
                                     <option value="">N/A
                                     </option>
                                     @foreach ($positions as $pos)
@@ -150,11 +144,6 @@
                                 <span class="final-approver-text">{{ $finalApproverName }}</span>
                                 <select class="form-control final-approver-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    {{-- @foreach ($position as $employee)
-                                        <option value="{{ $employee->id }}"
-                                            {{ $employee->id == ($leave->final_approver ?? null) ? 'selected' : '' }}>
-                                            {{ $employee->name }}</option>
-                                    @endforeach --}}
                                     <option value=""> N/A </option>
                                     @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
@@ -172,11 +161,6 @@
                                 <span class="leave-override-text">{{ $leaveOverrideName }}</span>
                                 <select class="form-control leave-override-dropdown d-none"
                                     data-position-id="{{ $position->id }}">
-                                    {{-- @foreach ($position->employees->where('designated_approver', 1) as $employee)
-                                        <option value="{{ $employee->id }}"
-                                            {{ $employee->id == ($leave->leave_override ?? null) ? 'selected' : '' }}>
-                                            {{ $employee->name }}</option>
-                                    @endforeach --}}
                                     <option value="">N/A</option>
                                     @foreach ($positions as $pos)
                                     <option value="{{ $pos->name }}"
@@ -196,8 +180,6 @@
                                     <button type="button" class="editBtn rounded" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal"
                                         data-id="{{ $position->id }}">Edit</button>
-                                    {{-- <button type="button" class="deleteBtn deleteBtns rounded-end"
-                                        data-id="{{ $position->id }}">Delete</button> --}}
                                 </div>
                             </td>
                         </tr>
@@ -261,11 +243,6 @@
         $('.current_dates').val(today);
     });
     $(document).ready(function() {
-        // $("#toggleInput").hide();
-
-        // $("#toggleInputButton").click(function() {
-        //     $("#toggleInput").slideToggle(500);
-        // });
         $('#search-input').on('keyup', function() {
             var value = $(this).val().toLowerCase();
             $('#example tbody tr').filter(function() {
@@ -374,16 +351,10 @@
         // Handle the edit button click event
         $(document).on('click', '.editBtn', function() {
             var positionId = $(this).data('id');
-            // $('#editPositionForm input[name="id"]').val(positionId);
-
             // Fetch the position details using AJAX or preload them in a data attribute
             $.get('/department-positions/' + positionId, function(data) {
                 console.log(data.name);
                 $('#positionName').val(data.name);
-                // $('#editPositionForm').attr('action', '/department-positions/' + positionId);
-                // // $('#editPositionForm input[name="id"]').val(positionId);
-                // $('#editPositionForm input[name="name"]').val(data.name);
-
                 $('#editPositionModal').modal('show');
             });
         });

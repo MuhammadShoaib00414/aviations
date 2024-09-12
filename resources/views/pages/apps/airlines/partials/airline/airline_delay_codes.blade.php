@@ -169,41 +169,6 @@
             </tr>
         </thead>
         <tbody>
-            {{-- <tr>
-                <td><input
-                        style="width:1rem !important;height:1rem !important;border: 4px solid red !important;"
-                        class="form-check-input border border-1 border-black" type="radio"
-                        name="radioNoLabel" id="radioNoLabel1" value="" aria-label="...">
-                </td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td style="width: 67%;"></td>
-
-                <td></td>
-                <td></td>
-
-
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-
-
-
-                <td>
-                    <div class="btn-group btn-group-sx" role="group"
-                    aria-label="Basic example" style="padding: 0px;">
-                    <button type="button" class="editBtn"
-                        style="width: 148%;">Edit</button>
-
-
-                    <button type="button" class="deleteBtn">Delete</button>
-                </div>
-                </td>
-
-            </tr> --}}
 
         </tbody>
     </table>
@@ -239,13 +204,6 @@
                     { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
                     { data: 'delay_id', class: 'w-100px'  },
                     { data: 'position' },
-                    // { data: 'icao_code' },
-                    // { data: 'city' },
-                    // { data: 'country' },
-                    // { data: 'timezone' },
-                    // { data: 'handling_airports', class: 'text-center' },
-                    // { data: 'email_fordwarding', class: 'text-center' },
-                    // { data: 'actions', class: 'text-center', searchable: false, sortable: false },
                 ],
                 routes: {
                     index: "{{route('admin.airport-deleycode.index')}}",

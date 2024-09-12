@@ -26,7 +26,7 @@
             <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                 <label class="w-60px me-1" for="airline_id">Airline</label>
                 <div class="input-group">
-                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline_id" name="airline_id">
+                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" id="airline_id" name="airline_id">
                         <option value=""></option>
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}">
@@ -41,7 +41,7 @@
             <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                 <label class="w-60px me-1" for="airport_id">Airport</label>
                 <div class="input-group">
-                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport_id" name="airport_id">
+                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" id="airport_id" name="airport_id">
                         <option value=""></option>
                         @foreach ($airports as $airport)
                             <option value="{{$airport->id}}">{{$airport->icao_code}} | {{$airport->iata_code}}</option>
@@ -65,15 +65,6 @@
                         class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
                 </div>
             </div>
-
-            <!-- <div class="col-lg-3 col-sm-6 d-flex align-items-center mt-4 pe-0">
-                <label class="w-100px me-1" for="flight">Flight ID</label>
-                <div class="input-group">
-                    <input type="text" name="flight" id="flight" autocomplete="off"
-                        class="input rounded w-125px h-25px">
-                </div>
-            </div> -->
-
             <div class="col ps-3">
                 <button type="submit" class="submitButton">Submit</button>
                 <button type="button" class="submitButton submitButton-red resetSearchForm">Reset</button>
@@ -480,11 +471,6 @@
 
             jQuery('#from_date, #to_date').datetimepicker({
                 format:'Y-m-d',
-                // onShow:function( ct ){
-                //  this.setOptions({
-                //   maxDate:jQuery('#date_timepicker_end').val()?jQuery('#date_timepicker_end').val():false
-                //  })
-                // },
                 timepicker:false
             });
 
@@ -498,15 +484,6 @@
                     format:'Y-m-d H:i',
                     step: 5,
                     closeOnDateSelect: true,
-                    // onChangeDateTime: function(ct, $i) {
-                    //     var formattedDate = moment(ct).format("DMMMYY H:mm").toUpperCase();
-                    //     if (formattedDate != "Invalid date") {
-                    //         $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
-                    //     }
-                    //     $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
-                    //     $(this).parent().find('.datetimepicker-view.active').removeClass('active');
-                    //     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
-                    // }
                 });
             }
 

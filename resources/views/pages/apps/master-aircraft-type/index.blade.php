@@ -1,8 +1,4 @@
 <x-default-layout>
-    <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script> -->
-
     @section('title')
         Master Aircraft Type
     @endsection
@@ -102,21 +98,8 @@
                     <th  class="px-5 align-middle">Name</th>
                     <th  class="px-5 align-middle" nowrap="nowrap">IATA</th>
                     <th  class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <!-- <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th> -->
                     <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
-                <!-- <tr>
-                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                </tr> -->
             </thead>
             <tbody>
             </tbody>
@@ -213,8 +196,8 @@
                 "serverSide": true,
                 "ajax": "{{ route('admin.master-aircraft-type.index') }}",
                 "pageLength": 500,
-                fixedHeader: true,  
-                scrollX: true,  
+                fixedHeader: true,
+                scrollX: true,
                 fixedColumns: {
                     leftColumns:2,
                 },
@@ -231,30 +214,6 @@
                     {
                         "data": "icao"
                     },
-                    // {
-                    //     "data": "config_a"
-                    // },
-                    // {
-                    //     "data": "config_c"
-                    // },
-                    // {
-                    //     "data": "config_w"
-                    // },
-                    // {
-                    //     "data": "config_y"
-                    // },
-                    // {
-                    //     "data": "min_ccm"
-                    // },
-                    // {
-                    //     "data": "policy_ccm"
-                    // },
-                    // {
-                    //     "data": "min_fcm"
-                    // },
-                    // {
-                    //     "data": "policy_fcm"
-                    // },
                     {
                         "data": null,
                         "class": "text-nowrap",

@@ -52,6 +52,7 @@ use App\Http\Controllers\HRM\WorkinghourConroller;
 use App\Http\Controllers\HRM\DesignationController;
 use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
+use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
@@ -81,6 +82,8 @@ Route::get('/clear-cache', function () {
                 <h4 style="text-align:center;"><a href="' . url("/") . '" style="text-align:center;">Go Back</a></h4>
             </div>';
 });
+
+// Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -173,6 +176,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
+        // My Duties
+        Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
+        Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
+
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 
         Route::resource('/hr/location', LocationController::class);
@@ -182,6 +189,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
 
+        // Attendance TimeIn & TimeOut
+        Route::post('/time-in', [StaffController::class, 'timeIn'])->name('time.in');
+        Route::post('/time-out', [StaffController::class, 'timeOut'])->name('time.out');
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
@@ -200,6 +210,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/leave-management', LeaveController::class);
 
         Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest']);
+
+        // Staff Report Module
+        Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
+        Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
 
 
         Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
@@ -419,9 +433,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
-        Route::view('/My-duties', 'pages.apps.hr-module.my-duties.index');
-        Route::view('/Staff-Reports', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
+
         Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
+
+
+
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');

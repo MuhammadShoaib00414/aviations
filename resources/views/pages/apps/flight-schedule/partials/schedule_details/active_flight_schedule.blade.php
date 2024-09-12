@@ -123,55 +123,6 @@
             </tr>
         </thead>
         <tbody>
-            {{--
-            @if(isset($import_flight_schedule_details) && count($import_flight_schedule_details) > 0)
-                @foreach($import_flight_schedule_details AS $import_flight_schedule_detail)
-
-                @php
-                    $schedule_days_arry  =   explode(',', $import_flight_schedule_detail->schedule_days);
-                @endphp
-                <tr>
-                    <td  nowrap="nowrap"><input type="checkbox" class="select-checkbox"></td>
-                    <td  nowrap="nowrap">{{$loop->iteration}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->Flight?$import_flight_schedule_detail->Flight->flight_info:'-'}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->from_date}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->to_date}}</td>
-
-
-                    @for($i = 1; $i <= 7; $i++)
-                        <td  nowrap="nowrap"><input type="checkbox" class="select-checkbox" name="{{$i}}" {{in_array($i, $schedule_days_arry)?'checked':''}}></td>
-                    @endfor
-
-
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->temp_flight_schedules_count}}</td>
-
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->Origin?$import_flight_schedule_detail->Origin->iata_code:'-'}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->departure_time}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->Destination?$import_flight_schedule_detail->Destination->iata_code:'-'}}</td>
-                    <td  nowrap="nowrap">{{$import_flight_schedule_detail->arrival_time}}</td>
-                    <td  nowrap="nowrap"></td>
-                    <td  nowrap="nowrap"></td>
-
-                    @if(!empty($import_flight_schedule_detail->UpdatedBy))
-                        <td  nowrap="nowrap">{{$import_flight_schedule_detail->UpdatedBy->name}}</td>
-                        <td  nowrap="nowrap">{{$import_flight_schedule_detail->updated_at}}</td>
-                    @else
-                        <td  nowrap="nowrap">{{$import_flight_schedule->CreatedBy?$import_flight_schedule->CreatedBy->name:'-'}}</td>
-                        <td  nowrap="nowrap">{{$import_flight_schedule_detail->created_at}}</td>
-                    @endif
-
-                    <td>
-                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="{{$import_flight_schedule_detail->id}}">Edit Schedule</button>
-
-                            <button class="deleteBtn w-125px">Delete Flight</button>
-                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
-                        </div>
-                    </td>
-                </tr>
-                @endforeach
-            @endif
-            --}}
 
         </tbody>
     </table>

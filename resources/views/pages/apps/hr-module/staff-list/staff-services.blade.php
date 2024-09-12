@@ -2,9 +2,6 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- Bootstrap CSS -->
-    {{-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"> --}}
-    <!-- intl-tel-input CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
     <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
 
@@ -13,7 +10,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
     @php
-        // $profile = asset(Storage::url('uploads/avatar/'));
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
     @endphp
@@ -50,20 +46,6 @@
         }
     </style>
     <?php
-
-    // use Illuminate\Support\Facades\DB;
-    // $profile = asset(Storage::url('uploads/avatar/'));
-    // $airport = \App\Models\Airport::where('id', $userDetail->user->airport_id)->first();
-    // if(!empty($userDetail->report_id))
-    // {
-    //     $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
-
-    //     $reported_to_airport = DB::table('airport_employee')
-    //         ->where('employee_id', $report_user->id)
-    //         ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-    //     $reported_airport = \Illuminate\Support\Facades\DB::table('airports')->whereIn('id', $reported_to_airport->pluck('airport_id'))->get();
-
-    // }
     ?>
     <div class="card row">
         <div class="col-xl-12">
@@ -169,9 +151,6 @@
             },
             success: function(data) {
                 $('.designation_id').empty();
-                // var emp_selct = ` <select class="form-control  designation_id" name="designation_id" id="choices-multiple"
-                //                         placeholder="Select Designation" >
-                //                         </select>`;
                 var emp_selct = `<select class="form-control designation_id" name="designation_id"
                                                  placeholder="Select Designation" required>
                                             </select>`;
@@ -204,9 +183,6 @@
             },
             success: function(data) {
                 $('#department_id').empty();
-                // var emp_selct = ` <select class="form-control department_id" name="department_id" id="choices-multiple"
-                //                         placeholder="Select Department" >
-                //                         </select>`;
                 var emp_selct = `<select class="form-control select department_id" name="department_id"
                                             id="department_id" placeholder="Select Department" required>
                                         </select>`;
