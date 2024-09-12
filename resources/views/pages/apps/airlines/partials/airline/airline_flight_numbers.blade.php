@@ -132,8 +132,6 @@
                 <th class="px-5" scope="col">Direction</th>
                 <th class="px-5" scope="col">Duration</th>
                 <th class="px-5" scope="col">Distance (km)</th>
-                {{--
-                --}}
                 <th class="px-5" scope="col">Actions</th>
             </tr>
         </thead>

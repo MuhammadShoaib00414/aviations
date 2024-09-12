@@ -17,8 +17,8 @@
     </div>
 
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightType" >
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add Flight Type
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightNumberButton" >
+            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add New Flight No
         </button>
     </div>
 
@@ -26,7 +26,7 @@
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
-                <input type="text" id="searchFlightType" name="searchFlightType" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                <input type="text" id="searchFlightNumber" name="searchFlightNumber" class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -93,13 +93,26 @@
     </div>
 
     <div class="data-table table-responsive  ">
-        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightTypeTable">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="flightNumberTable">
             <thead class="text-center">
                 <tr>
-                    <th  class="px-1 align-middle w-1">Id</th>
+                    {{-- <th  class="px-1 align-middle w-1">Id</th>
                     <th  class="px-5 align-middle">Name</th>
                     <th  class="px-5 align-middle">Code</th>
-                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
+                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th> --}}
+
+                    <th class="px-5" scope="col">Sel</th>
+                    <th class="px-5" class="align-middle text-center" scope="col">No.</th>
+                    <th class="px-5" scope="col">Airline</th>
+                    <th class="px-5" scope="col">Flight Number</th>
+                    <th class="px-5" scope="col">Flight Type</th>
+                    <th class="px-5" scope="col">ATC CIS</th>
+                    <th class="px-5" scope="col">Departure Airport</th>
+                    <th class="px-5" scope="col">Arrival Airport</th>
+                    <th class="px-5" scope="col">Direction</th>
+                    <th class="px-5" scope="col">Duration</th>
+                    <th class="px-5" scope="col">Distance (km)</th>
+                    <th class="px-5" scope="col">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -116,44 +129,77 @@
                 }
             });
 
-            var flightTypeTable =   $('#flightTypeTable').DataTable({
+            var flightNumberTable =   $('#flightNumberTable').DataTable({
                 processing: true,
                 serverSide: false,
                 searching: true,
                 // lengthChange: false,
-                ajax: "{{ route('admin.flight-type.allFlightType') }}",
+
                 enableExport: true,
                 fixedHeader: true,
                 scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3,
+                    rightColumns: 1
+                },
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                ajax: "{{ route('admin.admin-flight-number.index') }}",
                 "columns": [
+                    { data: 'sel',class:'w-12', searchable: false, sortable: false },
                     {
                         data: 'DT_RowIndex',
                         searchable: false,
-                        sortable: false,
+                        // sortable: false,
                         class: 'fw-bold w-12'
                     },
                     {
-                        "data": "name",
-                        "class": "text-nowrap text-start"
+                        data: 'airline_name',
+                        class: 'text-nowrap'
                     },
                     {
-                        "data": "code",
-                        "class": "text-nowrap text-start"
+                        data: 'flight_info',
+                        class: 'text-nowrap'
                     },
                     {
-                        "data": "actions",
-                        "class": "text-nowrap",
-                        "orderable": false,
-                        "searchable": false,
-                    }
+                        data: 'flight_type',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'cs',
+                        class: 'text-nowrap'
+                    },
+                    {
+
+                        data: 'departure_airport',
+                        class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'arrival_airport',
+                        class: 'text-nowrap text-start'
+                    },
+                    {
+                        data: 'bound',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'duration',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'distance',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'actions',
+                        class: 'text-nowrap'
+                    },
                 ]
             });
             $('#searchFlightType').on('keyup', function() {
                 var searchText = $(this).val();
-                flightTypeTable.search(searchText).draw();
+                flightNumberTable.search(searchText).draw();
             });
 
             $(document).on('click','#addFlightType', function () {
