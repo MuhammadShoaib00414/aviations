@@ -1525,7 +1525,7 @@ class StaffController extends Controller
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
                 ->first();
-            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->user_id)
                 ->with(['rosterService.flight', 'rosterService.slaService'])
                 ->get();
 
@@ -1543,10 +1543,9 @@ class StaffController extends Controller
     {
         $user_id= Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
-        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->user_id)
             ->with(['rosterService.flight', 'rosterService.slaService'])
             ->get();
-
 
         return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees'));
     }
