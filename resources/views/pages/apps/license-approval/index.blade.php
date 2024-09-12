@@ -483,7 +483,7 @@
 
                             {
                                 "data": null,
-                                "class": "text-nowrap",
+                                "class": "text-nowrap text-center",
                                 "orderable": false,
                                 "searchable": false,
 
@@ -556,7 +556,7 @@
 
                             {
                                 "data": null,
-                                "class": "text-nowrap",
+                                "class": "text-nowrap text-center",
                                 "orderable": false,
                                 "searchable": false,
 
@@ -625,7 +625,7 @@
 
                            {
                                 "data": null,
-                                "class": "text-nowrap",
+                                "class": "text-nowrap text-center",
                                 "orderable": false,
                                 "searchable": false,
 
@@ -1100,7 +1100,7 @@
 
 
 
-                  
+
                 });
             </script>
 

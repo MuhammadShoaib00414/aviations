@@ -141,7 +141,7 @@
                             <td>Aircraft</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create | Edit | Delete</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -164,7 +164,7 @@
                             <td>Aircrafttypes</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create | Edit | Delete</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -181,7 +181,7 @@
                             <td>Airline-library</td>
                             <td>Admin</td>
                             <td class="text-nowrap text-start">View | Create | Edit | Delete | Read and Sign</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -204,7 +204,7 @@
                             <td>Airline</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create | Edit | Delete</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -221,7 +221,7 @@
                             <td>library</td>
                             <td>Admin</td>
                             <td class="text-nowrap text-start">View | Create | Edit | Delete | Read and Sign</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -238,7 +238,7 @@
                             <td>module</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -255,7 +255,7 @@
                             <td>Aircraft</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create | Edit | Delete</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -272,7 +272,7 @@
                             <td>Aircraft</td>
                             <td>Admin</td>
                             <td class="text-start">View | Create | Edit | Delete</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewModule">Edit</button>
@@ -733,22 +733,22 @@
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Hiden</label>
                             <div class="input-group form-check">
-                                <input class=" border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class=" border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
-                                <input class=" border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class=" border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
-                                <input class=" border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class=" border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
@@ -830,22 +830,22 @@
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Hiden</label>
                             <div class="input-group form-check">
-                                <input class="border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">New Tab</label>
                             <div class="input-group form-check">
-                                <input class="border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Quick Links</label>
                             <div class="input-group form-check">
-                                <input class="border-dark border-opacity-50 h-15px w-15px"
-                                    type="checkbox" value="" id="defaultCheck1">
+                                <input class="border-dark border-opacity-50 h-15px w-15px" type="checkbox"
+                                    value="" id="defaultCheck1">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -1074,7 +1074,8 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton-red submitButton" data-bs-target="#editPermissions" data-bs-toggle="modal">Back</button>
+                    <button class="submitButton-red submitButton" data-bs-target="#editPermissions"
+                        data-bs-toggle="modal">Back</button>
                     <button class="submitButton ">Save</button>
                 </div>
             </div>

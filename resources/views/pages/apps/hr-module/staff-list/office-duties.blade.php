@@ -129,7 +129,7 @@
                                 </a>
                             </li>
                             <li class="nav-item-inner" role="presentation">
-                                <a href="{{url('/rostershours')}}"
+                                <a href="{{url('/ ')}}"
                                     class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                                     {{ __('Rosters / Hours') }}
                                 </a>

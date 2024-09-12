@@ -1,3 +1,6 @@
+    @push('styles')
+
+    @endpush
 <div class="row">
 
     @push('styles')
@@ -131,11 +134,7 @@
     @endif
 
 </div>
-<style>
-    hr {
-        margin-top: 18px !important;
-    }
-</style>
+
 @push('scripts')
     {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>

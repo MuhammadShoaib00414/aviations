@@ -56,7 +56,7 @@
                                             </path>
                                         </svg></td>
                                 @else
-                                    <td>
+                                    <td  class="text-center align-middle">
                                         <i style="color: #ff0000;">
                                             <span class="">x</span>
                                         </i>

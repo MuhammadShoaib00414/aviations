@@ -153,7 +153,7 @@
 <link rel="stylesheet" href="./style.css">
 
 <div class="card">
-    <div class="card-header pb-2 ps-5">
+    <div class="card-header pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
         <div class="row pt-4">
@@ -265,7 +265,7 @@
                     <div class="d-flex flex-column">
                         <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
 
-                        <h5 class="mb-0 text-muted p-1">
+                        <h5 class="mb-0 text-muted p-1 fs-6">
                             <i class="fa fa-user"></i>
                             @php
                                 $positions = null;
@@ -278,7 +278,7 @@
                             {{ $positions->name ?? 'N/A' }}
                         </h5>
 
-                        <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <h5 class="mb-0 text-muted p-1 fs-6"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $employeesReportingTo->email ?? 'N/A' }}</h5>
 
                         <h5 class="mb-0 text-muted p-1">
