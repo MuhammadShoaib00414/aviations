@@ -784,6 +784,9 @@
         .tab-content{
             overflow :unset;
         }
+        .w-72px{
+            width:72px !important;
+        }
     </style>
 
     @endpush
@@ -1225,7 +1228,7 @@
                 anyChange();
             });
 
-            $(".today_flights").off('click').on("click",function(){
+            $("#today_flights").off('click').on("click",function(){
                 $('#searchAllFlight').val("");
                 $('#searchArrivalsFlight').val("");
                 $('#searchDeparturesFlight').val("");
