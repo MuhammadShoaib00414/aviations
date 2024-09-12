@@ -216,7 +216,7 @@
                     },
                     {
                         "data": null,
-                        "class": "text-nowrap",
+                        "class": "text-nowrap text-center",
                         "orderable": false,
                         "searchable": false,
                         "render": function(data, type, row) {
