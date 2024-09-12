@@ -72,6 +72,7 @@ class RosterController extends Controller
         $decryptedId = null;
         if ($request->has('key')) {
             try {
+                // dd('sa');
                 // Decrypt the key to get the original ID
                 $decryptedId = decrypt($request->query('key'));
                 // Now you can use the decrypted ID, for example:
