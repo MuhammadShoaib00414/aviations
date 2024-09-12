@@ -55,7 +55,7 @@
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
-                                        <th class="align-middle px-5">License Approvals</th>
+                                        <th class="align-middle px-5 text-nowrap">License Approvals</th>
                                         <th class="align-middle px-5">Abbr</th>
                                         <th class="align-middle px-5">DOI</th>
                                         <th class="align-middle px-5">DEX</th>
@@ -148,7 +148,7 @@
                                             <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->created_at))}}</td>
                                             <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->updated_at))}}</td>
                                             <td>
-                                                <a class="text-danger text-nowrap"
+                                                <a class="text-danger text-nowrap" target="_blank"
                                                    href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
                                                     History</a>
                                             </td>
@@ -192,7 +192,7 @@
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class=" w-150px">License</label>
                                                         <div class="input-group ms-6">
-                                                            <select class="input rounded" data-control="select2"
+                                                            <select class="input rounded h-25px" data-control="select2"
                                                                     id="license" name="license">
                                                                 <option value="" selected disabled>Select Type</option>
                                                                 @foreach($licenseApprovals as $licenseApproval)
