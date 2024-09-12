@@ -306,9 +306,12 @@ class FlightWatchController extends Controller
                     $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['day_time'] . '</span></span>';
                 }elseif(isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
                     $tooltip_timings .= '| PTD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->ptd)['day_time'] . '</span>';
-                }elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
-                    $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                } elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 }
+                // elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                //     $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
@@ -390,9 +393,19 @@ class FlightWatchController extends Controller
                     $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['day_time'] . '</span></span>';
                 }elseif(isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
                     $tooltip_timings .= '| PTA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->pta)['day_time'] . '</span>';
-                }elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
-                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                } else {
+                    $tooltip_timings = "";
+                    if(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                        $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span> ';
+                    }
+
+                    if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                        $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                    }
                 }
+                // elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                //     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
