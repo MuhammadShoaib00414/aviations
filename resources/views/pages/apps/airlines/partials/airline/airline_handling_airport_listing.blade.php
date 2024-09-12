@@ -133,10 +133,6 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         DataTable = $('#kt_table_handling_airline_listing').DataTable({
             processing: true,
             serverSide: false,
-            // search: {
-            //     custom: true,
-            //     selector: $('[name="datatables-search"]')
-            // },
             enableExport: true,
             paging: false,
             reportName: "Export Airline Handling Airports",
@@ -149,9 +145,6 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                 },
             ajax: {
                 url: "{{ route('admin.airport.handling_airline') }}",
-                // data: {
-                //     filter_status: 'Y',
-                // },
                 type: "GET",
             },
             columns: [
@@ -193,39 +186,11 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                         @endif
                     @endforeach
                 ],
-            //     columnDefs: [
-            //     {
-            //         targets: [1,2],
-            //         render: function(data, type, row, meta) {
-            //             if (type === 'display') {
-            //                 return $('<div/>').html(data).text();
-            //             }
-            //             return data;
-            //         }
-            //     }
-            // ],
-            // order: [[0, 'ASC']]
         });
 
         $('#airlineHandlingAirportSearch').on('keyup', function() {
             DataTable.search($('#airlineHandlingAirportSearch').val()).draw();
         });
-
-        // $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
-        //     const btn = $(e.currentTarget);
-        //     const filter_status = $('[name="filter_status"]');
-
-        //     if (btn.is('.btn-filter-apply')) {
-        //         DataTable.settings()[0].ajax.data.filter_status = filter_status.val();
-        //     }
-
-        //     if (btn.is('.btn-filter-reset')) {
-        //         DataTable.settings()[0].ajax.data.filter_status = 'Y';
-        //         filter_status.eq(1).prop('selected', true);
-        //     }
-
-        //     DataTable.ajax.reload();
-        // });
 
     };
 

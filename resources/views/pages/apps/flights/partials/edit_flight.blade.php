@@ -4,12 +4,6 @@
         <div class="input-group">
         	<select class="input rounded h-25px w-150px" data-control="select2" data-close-on-select="false" data-placeholder="Select A/C Type" data-allow-clear="true" id="aircraft_type_id" name="aircraft_type_id" >
                 <option selected disabled>Select A/C Type</option>
-                {{--
-                @if (isset($flight->aircraftType) && !empty($flight->aircraftType))
-                    <option selected value="{{ $flight->aircraftType->id }}">
-                        {{ $flight->aircraftType->icao }}</option>
-                @endif
-                --}}
                 @foreach ($aircraft_types as $aircraft_type)
                     <option {{($flight->aircraft_type_id == $aircraft_type->id)?'selected':''}} value="{{ $aircraft_type->id }}">
                         {{ $aircraft_type->icao }}
@@ -18,7 +12,7 @@
             </select>
         </div>
     </div>
-    
+
     <div class="d-flex col align-items-center">
         <label class="w-lg-90px w-sm-150px me-3">A/C REG</label>
         <div class="input-group">
@@ -41,7 +35,7 @@
                     @php
                         $airport_detail 	= 	$flight_number->departureAirport?->iata_code ?? null;
                         $airport_detail 	.= 	' - '.$flight_number->arrivalAirport?->iata_code ?? null;
-                       
+
                     @endphp
                     <option {{($flight->master_id == $flight_number->id)?'selected':''}} value="{{$flight_number->id}}">{{$flight_number->flight_info.' '.$airport_detail}}</option>
                 @endforeach
@@ -59,14 +53,14 @@
 
 <div id="toggleInput" style="display:none;">
     <div class="row justify-content-end">
-        
+
         <div class="col-md-3 d-flex mt-4 ">
             <label class=" w-250px text-danger">New Flight Number</label>
             <div class="input-group">
                 <input  type="text" name="new_flight_number" id="new_flight_number" autocomplete="off" class="input rounded h-25px w-125px" value="">
             </div>
         </div>
-        
+
         <div class="d-flex col-lg-2 col-sm-6 align-items-center ms-4">
             <label class="w-lg-90px w-sm-150px me-4">From</label>
             <div class="input-group">
@@ -88,15 +82,12 @@
     <div class="d-flex col-lg-3 col-sm-6 align-items-center">
         <label class="w-lg-50px w-sm-150px" for="std">STD</label>
         <div class="input-group">
-            {{--
-            <div class="input rounded w-125px h-25px datetimepicker-view" style="display: flex;align-items: center;" contenteditable="true">{{$flight->std?formatTimestamps($flight->std)['date_time']:'YYYY-MM-DD'}}</div>
-            --}}          
             <input  type="text" name="std" id="std" placeholder="YYYY-MM-DD HH:MM"  autocomplete="off" class="input rounded w-150px h-25px datetimepicker-input" value="{{$flight->std?formatTimestamps($flight->std)['date_time']:''}}">
         </div>
     </div>
 
-   
-    
+
+
     <div class="d-flex col-lg-3 col-sm-6 align-items-center">
         <label class="w-lg-50px w-sm-150px" for="etd">ETD</label>
         <div class="input-group">
@@ -110,7 +101,7 @@
             <input  type="text" name="atd" id="atd" placeholder="YYYY-MM-DD HH:MM"  autocomplete="off" class="input rounded w-150px h-25px datetimepicker-input" value="{{$flight->atd?formatTimestamps($flight->atd)['date_time']:''}}">
         </div>
     </div>
-    
+
     <div class="d-flex col-lg-3 col-sm-6 align-items-center">
         <label class="w-lg-50px w-sm-150px" for="abn">ABN</label>
         <div class="input-group">

@@ -153,14 +153,6 @@
                                         <option value="{{ $airport->id }}"><span class="w-35px">{{ $airport->icao_code ?? '' }} </span> | <span class="w-30px">{{ $airport->iata_code ?? '' }}</span></option>
                                     @endforeach
                                 </select>
-                                {{-- <select class="form-select" data-control="select2" data-close-on-select="false"
-                                    data-placeholder="Select" data-allow-clear="true" id="airportIds"
-                                    multiple="multiple" name="airportIds">
-                                    @foreach ($airlineAirports as $airport)
-                                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} |
-                                            {{ $airport->iata_code ?? 'X' }}</option>
-                                    @endforeach
-                                </select> --}}
                             </div>
                         </div>
 
@@ -174,13 +166,6 @@
                                         <option value="{{ $service->id }}">{{ $service->abbr }}</option>
                                     @endforeach
                                 </select>
-                                {{-- <select class="form-select" data-control="select2" data-close-on-select="false"
-                                    data-placeholder="Select" data-allow-clear="true" id="service_id"
-                                    multiple="multiple" name="service_id">
-                                   @forelse($services as $service)
-                                        <option value="{{ $service->id }}">{{ $service->abbr }}</option>
-                                    @endforeach
-                                </select> --}}
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -1239,27 +1224,8 @@
                             Slatables.ajax.reload();
                             var $section = $('#airport-filter');
                             $section.load(window.location.href + ' #airport-filter > *');
-
-                            // $('#editservicesSla').removeClass('show');
-                            // $('body').removeClass('modal-open');
-                            // $('.modal-backdrop').remove();
-                            // Swal.fire({
-                            //     title: 'Edited!',
-                            //     text: 'Your record has been Edited.',
-                            //     icon: 'success',
-                            //     timer: 1500,
-                            //     showConfirmButton: false
-                            // });
-                            // Slatables.ajax.reload();
                         } else {
                             toastr.error("", 'Failed to edit record.', '');
-                            // Swal.fire({
-                            //     title: 'Error!',
-                            //     text: 'Failed to edit record.',
-                            //     icon: 'error',
-                            //     timer: 1500,
-                            //     showConfirmButton: false
-                            // });
                         }
                     },
                     error: function(xhr, status, error) {

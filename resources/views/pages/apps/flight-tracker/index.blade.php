@@ -100,11 +100,11 @@
         <div class="col-lg-2 col-sm-6 px-0 mt-4 d-flex">
             <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
             <label class="w-45px mt-4 fs-5">From</label>
-            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
+            <input class=" input w-115px rounded h-25px datepicker">
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 d-flex  ">
             <label class="w-30px">To </label>
-            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
+            <input class="input w-115px rounded h-25px datepicker" id="input4">
         </div>
         <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton">

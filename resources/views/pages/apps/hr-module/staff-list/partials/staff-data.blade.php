@@ -1,7 +1,6 @@
 <div class="data-table table-responsive  ">
     <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle staffListTable"
            id="employeeTable">
-        {{-- <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_handling_airports"> --}}
         <thead class="text-center">
         <tr>
             <th class="text-dark px-5">No</th>
@@ -149,17 +148,6 @@
                                         @endcan
 
                                         @can('Delete Employee')
-                                            {{-- {!! Form::open([
-                                                'method' => 'DELETE',
-                                                'route' => ['employee.destroy', $employee->id],
-                                                'id' => 'delete-form-' . $employee->id,
-                                            ]) !!}
-                                            <a href="#"
-                                                class="deleteBtn text-white rounded-end ps-1 pe-2 pb-1-1"
-                                                data-bs-toggle="tooltip" title=""
-                                                data-bs-original-title="Delete" aria-label="Delete">Delete</a>
-                                            </form> --}}
-
                                             <div>
                                                 {!! Form::open([
                                                     'method' => 'DELETE',

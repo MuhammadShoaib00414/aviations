@@ -103,24 +103,12 @@
                     success:function(data){
                         if (data.status == false) {
                             toastr.error(data.message);
-                            // HideLoader();
-                            // if (data.error_code == "error_exception") {
-                            //     ShowNotification(data.message,'failed');
-                            // } else {
-                            //     $("#error_"+data.error_code).html(data.message);
-                            // }
                         } else {
                             toastr.success(data.message);
                             Operatortables.ajax.reload();
-                            // HideLoader();
-                            // $("#createModal").modal('hide');
-
-                            // table.draw();
-                            // ShowNotification(data.message,'success');
                         }
                     }
                 });
-                // Operatortables.ajax.reload();
             }
         });
     });

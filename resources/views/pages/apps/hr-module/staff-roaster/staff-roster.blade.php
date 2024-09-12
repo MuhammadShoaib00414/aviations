@@ -279,8 +279,8 @@
                 </div>
 
             </div>
-
         </div>
+
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
@@ -1041,6 +1041,27 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+                function initDateTimePicker() {
+        $(".datetimepicker-input").datetimepicker({
+            format:'Y-m-d H:i',
+            step: 5,
+            closeOnDateSelect: true,
+            onChangeDateTime: function(ct, $i) {
+                var formattedDate = moment(ct).format("DD H:mm");
+                if (formattedDate !== "Invalid date") {
+                    $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                }
+                $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+            }
+        });
+    }
+    initDateTimePicker();
+    $('.dmyDatepicker').datetimepicker({
+                format:'d-M-Y',
+                timepicker:false
+            });
             $(document).ready(function() {
                 $('.multiselect').multiselect({
                     columns: 1,

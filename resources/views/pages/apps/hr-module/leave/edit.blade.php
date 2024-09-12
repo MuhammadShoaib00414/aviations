@@ -128,32 +128,6 @@
 <div class="row" id="modal-body">
 
 </div>
-{{-- <div class="row">
-        <div class="col-md-12 mt-4">
-            <div class="row">
-                {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'text-dark']) }}
-                {{ Form::textarea('leave_reason', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Leave Reason'), 'rows' => '3']) }}
-            </div>
-        </div>
-    </div> --}}
-{{-- <div class="row">
-        <div class="col-md-12 mt-4">
-            <div class="form-group">
-
-                {{ Form::label('remark', __('Remark'), ['class' => 'text-dark']) }}
-
-                @if ($plan->enable_chatgpt == 'on')
-                    <a href="#" data-size="md" class="btn btn-primary btn-icon btn-sm" data-ajax-popup-over="true"
-                        id="grammarCheck" data-url="{{ route('grammar', ['grammar']) }}" data-bs-placement="top"
-                        data-title="{{ __('Grammar check with AI') }}">
-                        <i class="ti ti-rotate"></i> <span>{{ __('Grammar check with AI') }}</span>
-                    </a>
-                @endif
-
-                {{ Form::textarea('remark', null, ['class' => 'input rounded h-25px grammer_textarea', 'placeholder' => __('Leave Remark'), 'rows' => '3']) }}
-            </div>
-        </div>
-    </div> --}}
 @role('Company')
     <div class="row">
         <div class="col-md-12 mt-4">

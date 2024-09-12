@@ -88,9 +88,9 @@
             <label class="w-70px text-nowrap">Uld Type</label>
             <input class="input w-115px rounded h-25px" />
         </div>
-        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+        <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-70px">Datetime</label>
-            <input class="input w-115px rounded h-25px" />
+            <input class="input rounded h-25px datetimepicker-input" />
         </div>
         <div class="col mt-1 d-flex justify-content-end">
             <button type="submit" class="submitButton">
@@ -765,7 +765,7 @@
                         <option value="airline3">Type 3</option>
                     </select>
                 </div>
-                <div class="col-lg-2 col-sm-6 mt-4  d-flex">
+                <div class="col-lg-2 col-sm-6 mt-4  d-flex pe-0">
                     <input class="form-check-input w-20px h-15px mt-1" type="radio"  >
                     <label  class="w-75px mt-4 fs-5">Uld Id</label>
                     <select class="input rounded h-25px" >

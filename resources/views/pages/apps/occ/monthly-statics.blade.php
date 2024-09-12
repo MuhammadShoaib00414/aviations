@@ -38,11 +38,11 @@
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 d-flex pe-2">
             <label class="w-75px">From</label>
-            <input type="input" class=" input rounded h-25px" placeholder="">
+            <input type="input" class=" input rounded h-25px datepicker" placeholder="">
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 d-flex  pe-0">
             <label class="w-75px">To</label>
-            <input type="input" placeholder="" class="input rounded h-25px" id="input4">
+            <input type="input" placeholder="" class="input rounded h-25px datepicker" id="input4">
         </div>
         <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
             <div class=" d-flex">

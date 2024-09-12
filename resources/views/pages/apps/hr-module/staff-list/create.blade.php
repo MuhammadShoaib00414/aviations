@@ -3,14 +3,8 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <!-- Bootstrap CSS -->
-    {{-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"> --}}
-    <!-- intl-tel-input CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
     <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
-
-
-    <!-- Include intl-tel-input JS and utils.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
 
@@ -103,14 +97,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    {{-- <div class="col-md-12 px-6 mt-4">
-                                        <div class="">
-                                            {!! Form::label('dob', __('Date of Birth'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
-                                            {{ Form::date('dob', null, ['class' => 'input h-25px rounded current_date', 'autocomplete' => 'off', 'placeholder' => 'Select Date of Birth']) }}
-                                        </div>
-                                    </div> --}}
-
                                     <div class="col-12 px-6 mt-4">
                                         <div class="row">
                                             <div class="col-3">
@@ -164,24 +150,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    {{-- <div class=" col-12 px-6 mt-4">
-                                             <div class="row">
-                                            <div class="col-5">
-
-                                            </div>
-                                            <div class="col-9 px-0">
-
-                                            </div>
-                                        </div>
-                                        {{ Form::label('unpaid_leave', __('Unpaid Leave'), ['class' => 'text-dark']) }}
-                                        <div class="form-icon-user">
-
-                                            {{ Form::number('unpaid_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __('Enter Unpaid Leave'), 'step' => '0.01']) }}
-
-                                        </div>
-                                    </div> --}}
-
                                     <div class=" col-md-12 px-6 mt-4">
                                         <div class="row">
                                             <div class="col-3">
@@ -355,36 +323,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-
-
-                                    {{-- <div class=" col-md-12 px-6 mt-4">
-                                        {!! Form::label('phone', __('Phone'), ['class' => 'text-dark']) !!}
-                                        {!! Form::text('phone', old('phone'), [
-                                            'class' => 'input h-25px rounded',
-                                            'id' => 'phonenumber',
-                                            'maxlength' => '12',
-                                            'pattern' => '\d{1,12}',
-                                            'inputmode' => 'numeric',
-                                            'title' => 'Please enter a valid phone number',
-                                            'oninput' => 'this.value = this.value.replace(/[^0-9]/g, "")',
-                                            'onkeypress' => 'if(event.key < "0" || event.key > "9") event.preventDefault();',
-                                        ]) !!}
-                                    </div>
-
-                                    <div class="col-12 px-6 mt-4 col-md-12 px-6 mt-4">
-                                        <div class="">
-                                            <label class="col-text-dark text-dark"
-                                                for="personal_mobile">{{ __('Mobile (Personal)') }}</label>
-                                            <input class="input h-25px rounded" name="personal_mobile" type="text"
-                                                id="personal_mobile" value="" autocomplete="off" maxlength="12"
-                                             inputmode="numeric"
-                                                title="Please enter a valid phone number"
-                                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"
-                                                onkeypress="">
-                                        </div>
-                                    </div> --}}
-
                                     <div class=" col-md-12 px-6 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -471,42 +409,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    {{-- <div class=" col-md-12 px-6 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
-                                            </div>
-                                            <div class="col-7 px-0">
-                                                <div class="form-icon-user designation_div">
-                                                    \ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class=" col-md-12 px-6 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('airports_id', __('Reports To'), ['class' => 'text-dark']) }}
-                                            </div>
-                                            <div class="col-7 px-0">
-                                                <div class="form-icon-user">
-                                                    <select name="report_id" id="report_id"
-                                                        class="input h-25px rounded ">
-                                                            @foreach ($users as $user)
-                                                            <option value="{{ $user->id }}">
-                                                                {{ $user->name ?? '' }} -
-                                                                {{ $user->designation->name ?? '' }} -
-                                                                {{ $user->branch->name }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> --}}
                                     <div class=" col-12 px-6 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -520,21 +422,6 @@
                                             </div>
                                         </div>
                                     </div>
-
-                                    {{-- <div class="col-md-12 px-6 mt-4">
-                                        <div class="row">
-                                            <div class="col-5">
-                                                {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
-                                                <span class="text-danger pl-1"> *</span>
-                                            </div>
-                                            <div class="col-7 px-0">
-                                                <div class="form-icon-user designation_div">
-                                                    {{ Form::select('designation_id', $designations, null, ['class' => 'input h-25px rounded designation_id', 'id' => 'designation_id', 'placeholder' => 'Select Position']) }}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div> --}}
-
                                     <div class="col-md-12 px-6 mt-4">
                                         <div class="row">
                                             <div class="col-5">
@@ -653,7 +540,6 @@
                                                         @endforeach
 
                                                     </select>
-                                                    {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input h-25px rounded airports_id', 'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
                                                 </div>
                                             </div>
                                         </div>
@@ -685,12 +571,6 @@
                                         </div>
                                     </div>
 
-
-
-                                    {{-- <div class="">
-                                        {!! Form::label('company_doj', __('Company Date Of Joining'), ['class' => '  text-dark']) !!}
-                                        {{ Form::date('company_doj', null, ['class' => 'input h-25px rounded current_date', 'autocomplete' => 'off', 'placeholder' => 'Select company date of joining']) }}
-                                    </div> --}}
                                 </div>
                             </div>
                         </div>
@@ -737,9 +617,6 @@
                                                             </label>
                                                             <img id="{{ 'blah' . $key }}" src=""
                                                                 width="50%" />
-                                                            {{-- <a><p class="{{ $document->id . '_filename' }} "></p></a> --}}
-                                                            {{-- <span style="color: black" id="fileName" class="{{ $document->id . '_filename' }} "></span> --}}
-
                                                         </div>
 
                                                     </div>
@@ -852,11 +729,6 @@
         </div>
     </div>
 </x-default-layout>
-
-<!-- jQuery -->
-{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script> --}}
-<!-- libphonenumber JS (for validation) -->
-{{-- <script src="https://cdnjs.cloudflare.com/ajax/libs/google-libphonenumber/8.12.25/libphonenumber.js"></script> --}}
 
 @push('scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
@@ -974,13 +846,6 @@
     });
 </script>
 <script>
-    // $(document).ready(function() {
-    //     var b_id = $('#city').val();
-    //     // getDepartment(b_id);
-    // });
-    // $(document).on('change', 'select[name=city]', function() {
-    //     var city = $(this).val();
-    // });
     function getpositions(did) {
         $.ajax({
             url: '{{ route('hr.getPositions') }}',
@@ -1043,7 +908,6 @@
                 }
             });
         } else {
-            // Clear "Reports To" and "Alternate Reports To" if no valid position is selected
             $('#report_id').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
             $('#alternate_report_to').empty().append('<option value="" selected>{{ __('N/A') }}</option>');
         }

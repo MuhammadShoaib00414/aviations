@@ -877,7 +877,7 @@
                         if (tooltipInstance) {
                             tooltipInstance.hide();
                         }
-                    }, 10000);
+                    }, 20000);
                 }
             });
 

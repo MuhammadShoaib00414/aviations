@@ -198,27 +198,6 @@
         </tbody>
     </table>
 </div>
-<style>
-    /* label {
-
-    }
-
-    .input:focus~label,
-    input:valid~label,
-    select:valid~label,
-    textarea:valid~label {
-        display: inline-block !important;
-        max-width: 100% !important;
-        text-align: end !important;
-        padding-right: 8px !important;
-        font-weight: 500 !important;
-        color: black
-    }
-
-    .mt-1-3 {
-
-    } */
-</style>
 @push('scripts')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>

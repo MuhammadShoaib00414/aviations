@@ -190,9 +190,6 @@
 
     @push('scripts')
         <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
-        {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" /> --}}
-
-        {{-- <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
 
         <script>
 
@@ -216,12 +213,7 @@
                 const assignedBy = $('#assigned_by').val();
 
                 var selectedLocations = $("#locations").val();
-                // $('input[type=checkbox].dropdown-item:checked').each(function () {
-                //     var value = $(this).val();
-                //     if (value !== 'on') {
-                //         selectedLocations.push(value);
-                //     }
-                // });
+    
 
                 var id = $('#library_id').val();
                 var name = $('#name').val();

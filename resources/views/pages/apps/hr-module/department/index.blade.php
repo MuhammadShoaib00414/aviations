@@ -29,14 +29,6 @@
                     <div class="modal-body">
 
                         <div class="row">
-                            {{-- <div class="col-lg-12 col-md-12 col-sm-12">
-                                <div class="form-group">
-                                    {{ Form::label('branch_id', __('Branch'), ['class' => 'form-label']) }}
-                            <div class="form-icon-user">
-                                {{ Form::select('branch_id', $branch, null, ['class' => 'form-control select2 ','placeholder' => __('Select Branch')]) }}
-                            </div>
-                        </div>
-                    </div> --}}
                             <input type="hidden" value="0" name="branch_id">
                             <div class="col-lg-12 col-md-12 col-sm-12">
                                 <div class="form-group">
@@ -82,13 +74,6 @@
 
                         <div class="row">
                             <div class="col-lg-12 col-md-12 col-sm-12">
-                                {{-- <div class="form-group">
-                                    {{ Form::label('branch_id', __('Branch'), ['class' => 'form-label']) }}
-                                    <div class="form-icon-user">
-                                        {{ Form::select('branch_id', $branch, null, ['class' => 'form-control select2 ', 'placeholder' => __('Select Branch')]) }}
-                                    </div>
-                                </div> --}}
-
                                 <div class="col-lg-12 col-md-12 col-sm-12">
                                     <div class="form-group">
                                         {{ Form::label('name', __('Name'), ['class' => 'form-label']) }}

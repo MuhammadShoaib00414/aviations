@@ -27,7 +27,6 @@
                             <option value="3">BAW | BA</option>
                             <option value="4">Airline 4</option>
                         </select>
-                        <!-- <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""> -->
                     </div>
                 </div>
                 <div class="col-lg-2 col-sm-6 d-flex align-items-center">

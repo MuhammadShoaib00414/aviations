@@ -1,4 +1,3 @@
-{{-- @dd($groupedFlightRosters->where('roster_id',$selectedRoster->id)->groupBy('flight_id')); --}}
 @php
     $i = 1;
     $airportid = \DB::table('rosters')
@@ -87,8 +86,7 @@
         </thead>
         <tbody>
             @foreach ($groupedFlightRosters->where('roster_id', $selectedRoster->id)->groupBy('flight_id') as $flightId => $employeeRosters)
-
-              @php
+                @php
 
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
 

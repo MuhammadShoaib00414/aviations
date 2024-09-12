@@ -21,28 +21,6 @@
 
         </div>
         <hr>
-        {{-- <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#Roster"
-                    class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0">
-                    Roster
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                    role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
-                    tabindex="-1">
-                    Trainings and Office Duties
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                    role="tab" aria-selected="false" href="#LoadAndPublish" data-bs-toggle="tab" tabindex="-1">
-                    Load And Publish
-                </a>
-            </li>
-        </ul> --}}
-
         <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab"
@@ -67,7 +45,6 @@
         </ul>
 
         <div class="tab-content">
-            {{-- tab-pane fade show active  --}}
             <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel"
                 aria-labelledby="flightsTab-tab">
                 <form id="generateReportForm">
@@ -103,17 +80,6 @@
                                     @endforeach
                                 </select>
                             </div>
-                            {{-- <div class="input-group">
-                                <select class="input rounded h-20px select2" name="airline_ids[]" multiple required>
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}">
-                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-
-
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div> --}}
                         </div>
                         <div class="col-lg-2 mt-2 col-sm-6 d-flex">
                             <div class="w-60px mt-0">
@@ -149,12 +115,6 @@
                                 <button type="button" class="submitButton submitButton-red">Reset</button>
                             </div>
                         </div>
-                        {{-- <div class="col-lg-3 col-sm-6">
-                            <div class="" role="group" aria-label="Basic example">
-                                <button type="button" id="generateReportButton" class="btn btn-primary">Generate</button>
-                                <button type="reset" class="btn btn-secondary">Reset</button>
-                            </div>
-                        </div> --}}
                     </div>
                 </form>
                 <div id="reportResults" class="mt-4"></div>
@@ -292,10 +252,6 @@
                     <div id="reportResult">
                         @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                     </div>
-
-
-
-
                 </div>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner ms-2" role="presentation">
@@ -1246,13 +1202,6 @@
     }
 </style>
 <script>
-    // $(document).ready(function() {
-    //     $('.select2').select2();
-    //     $('#designation_id').select2();
-    //     $('#report_id').select2();
-    //     $('#department_id').select2();
-    //     $('#branch_id').select2();
-    // });
     $(document).ready(function() {
         $('#generateReportButton').on('click', function() {
             // Show loader
