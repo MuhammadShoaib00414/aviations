@@ -52,6 +52,7 @@
                 $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
                 $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
                 $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+                $hasService = false; // Initialize flag
             @endphp
 
             @if ($currentDate !== $flightDate)
@@ -62,14 +63,35 @@
                 @php $currentDate = $flightDate; @endphp
             @endif
 
-            @if ($flight->departure_airport_id == $airportId || $flight->arrival_airport_id == $airportId)
+            {{-- Check for services in the flight --}}
+            @foreach ($flight->services as $service)
+                @php
+                    $rosterService = \DB::table('roster_services')
+                        ->where('flight_id', $flight->id)
+                        ->where('service_id', $service->id)
+                        ->first();
+                @endphp
+
+                @if (
+                    ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                )
+                    @php
+                        $hasService = true; // Service found, set flag to true
+                    @endphp
+                    @break {{-- Stop further checking if at least one service is found --}}
+                @endif
+            @endforeach
+
+            {{-- Show flight details only if a service exists --}}
+            @if ($hasService)
                 <div class="row flight-row">
                     <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
                     <!-- Flight Details -->
                     <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                        <div
-                            class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                        <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-x-lg" viewBox="0 0 16 16">
                                 <path
@@ -77,16 +99,14 @@
                             </svg>
                         </div>
 
-
                         {{ $loop->iteration }}.
-                        <!-- Show DEP if departure, ARR if arrival -->
                         /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                         ({{ $departure_airport->iata_code ?? 'N/A' }} - {{ $arrival_airport->iata_code ?? 'N/A' }})
                         {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
                     </div>
                     <br>
 
-                    <!-- Additional service handling code -->
+                    <!-- Display services -->
                     @foreach ($flight->services as $service)
                         @php
                             $rosterService = \DB::table('roster_services')
@@ -105,11 +125,12 @@
 
                         @if (
                             ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                            ($service->arrival_service == 0 && $flight->arrival_airport_id == $airportId) ||
-                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
+                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                        )
                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                 <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                {{ $service->service_abbr }}
+                                    {{ $service->service_abbr }}
                                 </div>
                                 <div class="input-group w-175px ms-3">
                                     <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px" required>
@@ -130,6 +151,7 @@
                 </div>
             @endif
         @endforeach
+
 
         </form>
     @endif
