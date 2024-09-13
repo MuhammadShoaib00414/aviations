@@ -177,11 +177,7 @@
 
 
                 $(document).ready(function() {
-                    // $("#toggleInput").hide();
 
-                    // $("#toggleInputButton").click(function() {
-                    //     $("#toggleInput").slideToggle(500);
-                    // });
                     $('#search-input').on('keyup', function() {
                         var value = $(this).val().toLowerCase();
                         $('#example tbody tr').filter(function() {

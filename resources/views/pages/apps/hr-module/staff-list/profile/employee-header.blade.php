@@ -2,12 +2,6 @@
     $allAirports = \App\Models\HRM\Airport::where('handling_airport', 1)->get();
 @endphp
 @php
-    // use Illuminate\Support\Facades\DB;
-    // $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
-    // $reported_to_airport = DB::table('airport_employee')
-    //     ->where('employee_id', $report_user->id)
-    //     ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-    // $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
     $reported_airport = [];
     if (!empty($userDetail->report_id)) {
         $report_user = \App\Models\HRM\Employee::where('id', $userDetail->report_id)->first();
@@ -23,61 +17,6 @@
 @endphp
 <link href="assets/plugins/custom/cropper/cropper.bundle.css" rel="stylesheet" type="text/css" />
 <script src="assets/plugins/custom/cropper/cropper.bundle.js"></script>
-{{-- <style> --}}
-{{--    .btn-group-sm>.btn, --}}
-{{--    .btn-sm { --}}
-{{--        padding: .25rem .5rem; --}}
-{{--        font-size: .875rem; --}}
-{{--        line-height: 1.5; --}}
-{{--        border-radius: 0.425rem; --}}
-{{--    } --}}
-
-{{--    .page { --}}
-{{--        margin: 1em auto; --}}
-{{--        max-width: 768px; --}}
-{{--        display: flex; --}}
-{{--        align-items: flex-start; --}}
-{{--        flex-wrap: wrap; --}}
-{{--        height: 100%; --}}
-{{--    } --}}
-
-{{--    .box { --}}
-{{--        padding: 0.5em; --}}
-{{--        width: 100%; --}}
-{{--        margin: 0.5em; --}}
-{{--    } --}}
-
-{{--    .box-2 { --}}
-{{--        padding: 0.5em; --}}
-{{--        width: calc(100%/2 - 1em); --}}
-{{--    } --}}
-
-{{--    .options label, --}}
-{{--    .options input { --}}
-{{--        width: 4em; --}}
-{{--        padding: 0.5em 1em; --}}
-{{--    } --}}
-
-{{--    .btn { --}}
-{{--        background: white; --}}
-{{--        color: black; --}}
-{{--        border: 1px solid black; --}}
-{{--        padding: 0.5em 1em; --}}
-{{--        text-decoration: none; --}}
-{{--        margin: 0.8em 0.3em; --}}
-{{--        display: inline-block; --}}
-{{--        cursor: pointer; --}}
-{{--    } --}}
-
-{{--    .hide { --}}
-{{--        display: none; --}}
-{{--    } --}}
-
-{{--    img { --}}
-{{--        max-width: 100%; --}}
-{{--    } --}}
-{{-- </style> --}}
-
 <style>
     #editor-preview-container {
         display: flex;
@@ -142,8 +81,6 @@
         min-width: 100px;
         margin: 5px;
     }
-</style>
-<style>
     #editor-preview-container {
         display: flex;
     }
@@ -216,11 +153,9 @@
 <link rel="stylesheet" href="./style.css">
 
 <div class="card">
-    <div class="card-header pb-2 ps-5">
+    <div class="card-header pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
         @csrf
-        {{-- <h5 class="mb-0">{{ __('General Information') }}</h5> --}}
-        {{-- <small> {{ __('Details about your personal information') }}</small> --}}
         <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
@@ -330,7 +265,7 @@
                     <div class="d-flex flex-column">
                         <h4 class="mb-0 p-2">Reports To {{ $employeesReportingTo->name ?? 'N/A' }}</h4>
 
-                        <h5 class="mb-0 text-muted p-1">
+                        <h5 class="mb-0 text-muted p-1 fs-6">
                             <i class="fa fa-user"></i>
                             @php
                                 $positions = null;
@@ -343,7 +278,7 @@
                             {{ $positions->name ?? 'N/A' }}
                         </h5>
 
-                        <h5 class="mb-0 text-muted p-1"> <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <h5 class="mb-0 text-muted p-1 fs-6"> <i class="fa fa-envelope" aria-hidden="true"></i>
                             {{ $employeesReportingTo->email ?? 'N/A' }}</h5>
 
                         <h5 class="mb-0 text-muted p-1">
@@ -675,19 +610,6 @@
                 cropper = null;
             }
         });
-
-
-        // $('#imageEditorModal').on('hidden.bs.modal', function() {
-        //     if (cropper) {
-        //         cropper.destroy();
-        //         cropper = null;
-        //     }
-        //
-        //     if (!imageSaved) {
-        //         fileInput.value = '';
-        //     }
-        // });
-
         $('.closeBtn').click(function() {
             $('#imageEditorModal').modal('hide');
         });

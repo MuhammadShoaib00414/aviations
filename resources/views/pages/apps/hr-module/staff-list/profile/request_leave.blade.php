@@ -1,24 +1,17 @@
 {{-- <div class="card-header">
     <h5 class="mb-0">{{ __('Leave Request') }}</h5>
 
-</div> --}}
-<style>
-    .p-20 {
-        padding: 8px 5px !important;
-    }
-</style>
-@php
-
-    // if (Auth::user()->type == 'employee') {
-    //     $employees = Employee::where('user_id', '=', \Auth::user()->id)->first();
-    // } else {
-    //     $employees = Employee::where('created_by', '=', \Auth::user()->id)
-    //         ->get()
-    //         ->pluck('name', 'id');
-    // }
-    $leavetypes = \App\Models\HRM\LeaveType::get();
-    // $leavetypes_days = LeaveType::where('created_by', '=', \Auth::user()->creatorId())->get();
-@endphp
+    </div> --}}
+    @push("styles")
+        <style>
+            .p-20 {
+                padding: 8px 5px !important;
+            }
+        </style>
+    @endpush
+    @php
+        $leavetypes = \App\Models\HRM\LeaveType::get();
+    @endphp
 
 <div class="card-body pt-2">
     <div class="row ">
@@ -27,13 +20,12 @@
             <button data-url="" data-title="{{ __('Apply for Leave') }}" data-size="lg" data-bs-toggle="modal"
                     data-bs-target="#applyLeave" class="submitButton" data-bs-toggle="tooltip"
                     data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
-                {{-- <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span> --}}
-                Apply For Leave
-            </button>
-        </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    Apply For Leave
+                </button>
+            </div>
+            <div class="col-sm-5 mt-1 ">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -97,31 +89,29 @@
                 </div>
             </div>
         </div>
-    </div>
-    <div class="row">
-        <div class="col-xl-12">
-            <div class="table-responsive">
-                <table class="table tableStandard" id="pc-dt-simple6">
-                    <thead>
-                    <tr>
-                        <th class="px-4 py-1">{{ __('Year') }}</th>
-                        <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Leave Type') }}</th>
-                        <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
-                        <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach ($leaves as $leave)
-                        {{-- @if ($leave->status == 'Pending') --}}
-                        <tr>
-                            <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
-                            </td>
-                            <td>{{ $leave->leaveType->days }}</td>
-                            <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
-                            </td>
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="table-responsive">
+                    <table class="table tableStandard" id="pc-dt-simple6">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-1">{{ __('Year') }}</th>
+                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($leaves as $leave)
+                                <tr>
+                                    <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
+                                    </td>
+                                    <td>{{ $leave->leaveType->days }}</td>
+                                    <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                    </td>
 
                             @if ($leave->status == 'Approved')
                                 <td>0</td>
@@ -135,22 +125,19 @@
                                 <td>0</td>
                             @endif
 
-                            <td>
-                                @if ($leave->status == 'Approved')
-                                    {{ $leave->leaveType->days - $leave->total_leave_days }}
-                                @else
-                                    {{ $leave->leaveType->days }}
-                                @endif
-                            </td>
-
-
-
-                            <td>{{ $leave->leave_reason }}</td>
-                        </tr>
-                        {{-- @endif --}}
-                    @endforeach
-                    </tbody>
-                </table>
+                                    <td>
+                                        @if ($leave->status == 'Approved')
+                                            {{ $leave->leaveType->days - $leave->total_leave_days }}
+                                        @else
+                                            {{ $leave->leaveType->days }}
+                                        @endif
+                                    </td>
+                                    <td>{{ $leave->leave_reason }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -235,7 +222,7 @@
         {{ Form::close() }}
     </div>
 </div>
-
+@push('script')
 <script>
     $(document).ready(function() {
         setTimeout(() => {
@@ -304,6 +291,5 @@
         $('#start_dates, #end_dates').on('change', function() {
             calculateTotalDays();
         });
-    });
-
-</script>
+    </script>
+@endpush

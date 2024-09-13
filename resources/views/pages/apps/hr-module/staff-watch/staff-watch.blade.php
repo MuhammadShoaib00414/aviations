@@ -39,11 +39,6 @@
                             <p class="m-0 p-0 fw-bold">DUS</p>
                         </a>
                     </div>
-                    <!-- <div class="p-2 text-center current-date" style="background-color: #C1DCFF;border-radius:5px; border:1px solid #ececec;">
-                        <a href="#" class="custom_date_selector">
-                            <p class="m-0 p-0 fw-bold"></p>
-                        </a>
-                    </div> -->
                     <div class="p-2 text-center " style="background-color: #C1DCFF;border-radius:5px; border:1px solid #ececec;">
                         <a href="#" class="custom_date_selector">
                             <p class="m-0 p-0 fw-bold">MUC</p>

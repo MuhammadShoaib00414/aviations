@@ -53,7 +53,7 @@
                         @php
                             $employee = \App\Models\HRM\Employee::where('user_id', $employeeId)->first();
                         @endphp
-                      
+
                         <tr>
                             <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
                             <td style="padding: 3px 8px!important;" class="w-100 ps-0">
@@ -120,7 +120,7 @@
                                                                 aria-valuemax="100"></div>
                                                         </div>
                                                     </div>
-        
+
                                                 </div>
                                             </div>
                                         </div>
@@ -314,41 +314,6 @@
                                                         $remainingHours,
                                                         $remainingMinutes,
                                                     );
-                                                    // $totalTimeSpent = calculateTotalTimeSpent($services);
-                                                    // usort($services, function ($a, $b) {
-                                                    //     return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
-                                                    // });
-
-                                                    // $totalTimeSpent = [];
-                                                    // $lastEndTime = \Carbon\Carbon::createFromTimestamp(0);
-
-                                                    // foreach ($services as $index => $service) {
-                                                    //     $start = $service['start_datetime'];
-                                                    //     $end = $service['end_datetime'];
-
-                                                    //     // Ensure no overlap by adjusting the start time
-                                                    //     if ($lastEndTime !== null && $start->lt($lastEndTime)) {
-                                                    //         $start = $lastEndTime;
-                                                    //     }
-
-                                                    //     // Calculate time spent only if the adjusted start time is before the end time
-                                                    //     if ($start->lt($end)) {
-                                                    //         $minutesSpent = $start->diffInMinutes($end);
-                                                    //     } else {
-                                                    //         $minutesSpent = 0;
-                                                    //     }
-
-                                                    //     $hours = floor($minutesSpent / 60);
-                                                    //     $minutes = $minutesSpent % 60;
-                                                    //     $totalTimeSpent[$index] = sprintf(
-                                                    //         '%02d:%02d',
-                                                    //         $hours,
-                                                    //         $minutes,
-                                                    //     );
-
-                                                    //     // Update the last end time for the next iteration
-                                                    //     $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
-                                                    // }
 
                                                     usort($services, function ($a, $b) {
                                                         return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
@@ -558,39 +523,6 @@
 </div>
 @push('scripts')
     <script>
-        // $(document).ready(function() {
-        //     $(".toggleTable").hide();
-        //     $(".toggleRow").click(function() {
-        //         $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
-        //     });
-        // });
-        // document.addEventListener('DOMContentLoaded', function() {
-        //     // Use Bootstrap's collapse functionality and jQuery for managing the open state
-        //     const collapseElements = document.querySelectorAll('[data-bs-toggle="collapse"]');
-
-        //     collapseElements.forEach(element => {
-        //         element.addEventListener('click', function() {
-        //             const targetId = this.getAttribute('data-bs-target');
-        //             const targetElement = document.querySelector(targetId);
-
-        //             // Collapse all other elements
-        //             collapseElements.forEach(el => {
-        //                 const elTargetId = el.getAttribute('data-bs-target');
-        //                 if (elTargetId !== targetId) {
-        //                     const elTargetElement = document.querySelector(elTargetId);
-        //                     if (elTargetElement.classList.contains('show')) {
-        //                         elTargetElement.classList.remove('show');
-        //                     }
-        //                 }
-        //             });
-
-        //             // Toggle the current element
-        //             targetElement.classList.toggle('show');
-        //         });
-        //     });
-        // });
-
-
         document.getElementById('loadFlightsBtn').addEventListener('click', function() {
             // Get the selected value from the dropdown
             var selectedValue = document.getElementById('flightSelect').value;

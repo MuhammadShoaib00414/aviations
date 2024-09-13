@@ -30,31 +30,10 @@
                     <select name="locations[]" multiple id="locations" class="multiselect w-100">
                         @foreach ($locations as $location)
                         <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
-                           
+
                         @endforeach
                     </select>
                 </div>
-                {{-- <div class="dropdown w-100">
-                    <input type="text" class="dropdown-toggle input rounded w-200px" id="location"
-                        data-bs-toggle="dropdown" aria-expanded="false" placeholder="Select Location"
-                        autocomplete="off">
-                    <ul class="dropdown-menu" aria-labelledby="location">
-                        <li class="d-flex ps-2">
-                            <input type="checkbox" id="selectAll" class="dropdown-item h-15px w-15px">
-                            <label for="selectAll">Select All</label>
-                        </li>
-                        @foreach ($locations as $location)
-                            <li class="d-flex ps-2">
-                                <input type="checkbox" id="location{{ $location->id }}"
-                                    class="dropdown-item h-15px w-15px" value="{{ $location->id }}">
-                                <label class="d-flex" for="location{{ $location->id }}">
-                                    <p class=" mb-0 w-35px">{{ $location->iata_code }} </p> | <p
-                                        class=" mb-0 w-30px ms-2"> {{ $location->icao_code }}</p>
-                                </label>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div> --}}
             </div>
             <br>
             <div class="col-sm-8 d-flex mt-4" id="nameDiv">
@@ -229,13 +208,10 @@
 
 
     @push('scripts')
-        <!-- Add these in your layout file if not already included -->
-        {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
         <script src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js"></script>
         <script>
             $(document).ready(function() {
-                
+
                 var selectAllCheckbox = document.getElementById('selectAll');
                 var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
                 var locationInput = document.getElementById('location');
@@ -313,13 +289,6 @@
                 const assignedBy = $('#assigned_by').val();
 
                 var selectedLocations = $("#locations").val();
-                // var selectedLocations = [];
-                // $('input[type=checkbox].dropdown-item:checked').each(function() {
-                //     var value = $(this).val();
-                //     if (value !== 'on') {
-                //         selectedLocations.push(value);
-                //     }
-                // });
 
                 // Outside modal fields
                 var id = "{{ $library->id }}";

@@ -19,9 +19,7 @@ class AdminFlightNumberController extends Controller
     {
         try {
             if ($request->ajax()) {
-                $airlineId = $request->input('airline_id');
                 $data = FlightNumber::with('airline','departureAirport','arrivalAirport','flightType')
-                    ->where('airline_id',$airlineId)
                     ->get();
                 return DataTables::of($data)
                     ->addColumn('sel', function ($row) {

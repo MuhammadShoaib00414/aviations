@@ -346,6 +346,23 @@ class Employee extends Model
         return $this->belongsToMany(\App\Models\HRM\Airport::class, 'airport_employee');
     }
 
+    public function leaves(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Leave::class, 'employee_id');
+    }
+    public function notAvailable(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(EmployeeNotAvailability::class, 'employee_id')
+            ->whereNotNull('employee_id')
+            ->whereNotNull('from')
+            ->whereNotNull('to');
+    }
+
+    public function rosterServices(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(RosterServiceClient::class, 'employee_id');
+    }
+
     public function attachLicenses()
     {
         return $this->hasMany(AttachLicense::class, 'employee_id', 'id');

@@ -8,18 +8,16 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">License</a></li>
-                <li><a href="#">Histoty</a></li>
+                <li><a href="#">History</a></li>
             </ul>
         </div>
     </div>
     <br>
-    <br>
-
-    <div class="mb-3">
+    {{-- <div class="mb-3">
         <button class="btn btn-primary" onclick="goBack()">
             <i class="fas fa-arrow-left"></i> Back
         </button>
-    </div>
+    </div> --}}
 
 
     <div class="table-responsive mt-4">

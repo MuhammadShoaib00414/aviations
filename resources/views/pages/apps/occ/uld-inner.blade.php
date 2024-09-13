@@ -91,11 +91,11 @@
         <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
             <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
             <label class="w-45px mt-4 fs-5">From</label>
-            <input type="date" class=" input w-115px rounded h-25px" placeholder="">
+            <input class="datepicker  input w-115px rounded h-25px">
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
             <label class="w-60px">To </label>
-            <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
+            <input  class="input w-115px rounded h-25px datepicker">
         </div>
         <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
             <label class="w-60px">Year</label>

@@ -151,28 +151,6 @@
                 </th>
                 <th nowrap="nowrap" class="px-13">ATA
                 </th>
-                <!--
-                <th nowrap="nowrap" class="px-13">F
-                </th>
-                <th nowrap="nowrap" class="px-13">C
-                </th>
-                <th nowrap="nowrap" class="px-13">W
-                </th>
-                <th nowrap="nowrap" class="px-13">Y
-                </th>
-                <th nowrap="nowrap" class="px-13">INF
-                </th>
-                <th nowrap="nowrap" class="px-13">F
-                </th>
-                <th nowrap="nowrap" class="px-13">C
-                </th>
-                <th nowrap="nowrap" class="px-13">W
-                </th>
-                <th nowrap="nowrap" class="px-13">Y
-                </th>
-                <th nowrap="nowrap" class="px-13">INF
-                </th>
-            -->
                 <th nowrap="nowrap" class="px-13">User
                 </th>
                 <th nowrap="nowrap" class="px-13">Date

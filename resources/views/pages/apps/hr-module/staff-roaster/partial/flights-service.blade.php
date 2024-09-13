@@ -1,3 +1,6 @@
+    @push('styles')
+
+    @endpush
 <div class="row">
 
     @push('styles')
@@ -26,195 +29,7 @@
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
-    {{-- @if (isset($departureCombinedData))
-        <form id="saveReportForm" method="POST">
-            @csrf <!-- Include CSRF token for security -->
-            <input type="hidden" name="airport_id" value="{{ $airportId }}">
-            <input type="hidden" name="airline_ids[]" id="airline_ids" value="{{ implode(',', $airline_ids) }}">
-            <input type="hidden" name="fromDate" value="{{ $fromDate }}">
-            <input type="hidden" name="toDate" value="{{ $toDate }}">
-            @php
-                $currentDate = null;
-            @endphp
-            @foreach ($departureCombinedData as $flight)
-                @if ($flight->services->where('arrival_service', 1)->count() > 0)
-                    @php
-                        $isDeparture = $flight->services->contains('departure_service', 1);
-                        $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
-                        $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                    @endphp
-                    @if ($currentDate !== $flightDate)
-                        @if ($currentDate !== null)
-                            <hr>
-                        @endif
-                        <h3>{{ $flightDate }}</h3>
-                        @php
-                            $currentDate = $flightDate;
-                        @endphp
-                    @endif
-                    @if ($flight->departure_airport_id == $airportName->id)
-                        <div class="row">
-                            <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
-                            <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                                <div
-                                    class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                        fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                        <path
-                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                                    </svg>
-                                </div>
-                                {{ $loop->iteration }}. /DEP/{{ $flight->flight_info }} ({{ $airportName->iata_code }})
-                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
-                            </div>
-                            <br>
 
-                            @if ($flight->services->isNotEmpty())
-                                @foreach ($flight->services as $service)
-                                    @if ($service->departure_service == 1)
-                                        <div class="col-lg-3 mt-2 col-sm-6 d-flex">
-                                            <div
-                                                class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                {{ $service->service_abbr }}
-                                            </div>
-                                            <div class="input-group w-175px ms-3">
-
-                                                <select name="service_{{ $service->id }}_users[]" autocomplete="off"
-                                                    class="input rounded h-25px select2" multiple>
-                                                    <option>SELECT</option>
-
-                                                    @foreach ($employees as $employee)
-                                                        @php
-                                                            $userDetails = $employeeDetails->get($employee->id);
-                                                        @endphp
-                                                        @if ($userDetails)
-                                                            <option value="{{ $employee->id }}">
-                                                                {{ $userDetails->first_name }} -
-                                                                {{ $userDetails->last_name }}
-                                                            </option>
-                                                        @endif
-                                                    @endforeach
-                                                </select>
-                                            </div>
-
-
-                                        </div>
-                                    @endif
-                                @endforeach
-                            @endif
-                    @endif
-                @endif
-                @if ($flight->services->where('arrival_service', 1)->count() > 0)
-                    @if ($flight->arrival_airport_id == $airportName->id)
-                        <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
-                        <div class="row">
-                            <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                                <div
-                                    class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                        fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                        <path
-                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                                    </svg>
-                                </div>
-                                {{ $loop->iteration }}. /ARR/{{ $flight->flight_info }}
-                                ({{ $airportName->iata_code }})
-                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
-                            </div>
-                            <br>
-                            @if ($flight->services->isNotEmpty())
-                                @foreach ($flight->services as $service)
-                                    @if ($service->arrival_service == 1)
-                                        <div class="col-lg-3 mt-2 col-sm-6 d-flex">
-                                            <div
-                                                class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                {{ $service->service_abbr }}
-                                            </div>
-                                            <div class="input-group w-175px ms-3">
-                                                <select name="service_{{ $service->id }}_users[]" autocomplete="off"
-                                                    class="input rounded h-25px select2" multiple>
-                                                    <option>SELECT</option>
-
-                                                    @foreach ($employees as $employee)
-                                                        @php
-                                                            $userDetails = $employeeDetails->get($employee->id);
-                                                        @endphp
-                                                        @if ($userDetails)
-                                                            <option value="{{ $employee->id }}">
-                                                                {{ $userDetails->first_name }} -
-                                                                {{ $userDetails->last_name }}
-                                                            </option>
-                                                        @endif
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            @endif
-                    @endif
-                @endif
-                @php
-                    $flights_number = \DB::table('flight_numbers')
-                        ->where('paired_id', $airportName->id)
-                        ->first();
-                @endphp
-                @if ($flight->services->where('turnaround_service', 1)->count() > 0)
-                    @if ($flight->arrival_airport_id == $flights_number?->paired_id)
-                        <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
-                        <div class="row">
-                            <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                                <div
-                                    class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                        fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
-                                        <path
-                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                                    </svg>
-                                </div>
-                                {{ $loop->iteration }}. /TA/{{ $flight->flight_info }}
-                                ({{ $airportName->iata_code }})
-                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
-                            </div>
-                            <br>
-                            @if ($flight->services->isNotEmpty())
-                                @foreach ($flight->services as $service)
-                                    @if ($service->turnaround_service == 1)
-                                        <div class="col-lg-3 mt-2 col-sm-6 d-flex">
-                                            <div
-                                                class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                {{ $service->service_abbr }}
-                                            </div>
-                                            <div class="input-group w-175px ms-3">
-                                                <selec name="service_{{ $service->id }}_users[]" autocomplete="off"
-                                                    class="input rounded h-25px select2" multiple>
-                                                    <option>SELECT</option>
-
-                                                    @foreach ($employees as $employee)
-                                                        @php
-                                                            $userDetails = $employeeDetails->get($employee->id);
-                                                        @endphp
-                                                        @if ($userDetails)
-                                                            <option value="{{ $employee->id }}">
-                                                                {{ $userDetails->first_name }} -
-                                                                {{ $userDetails->last_name }}
-                                                            </option>
-                                                        @endif
-                                                    @endforeach
-                                                    </select>
-                                            </div>
-                                        </div>
-                                    @endif
-                                @endforeach
-                            @endif
-
-                        </div>
-                    @endif
-                @endif
-            @endforeach
-
-        </form>
-    @endif --}}
     <style>
         .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
             cursor: pointer;
@@ -237,6 +52,7 @@
                 $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
                 $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
                 $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+                $hasService = false; // Initialize flag
             @endphp
 
             @if ($currentDate !== $flightDate)
@@ -247,35 +63,57 @@
                 @php $currentDate = $flightDate; @endphp
             @endif
 
-            @if ($flight->departure_airport_id == $airportId || $flight->arrival_airport_id == $airportId)
+            {{-- Check for services in the flight --}}
+            @foreach ($flight->services as $service)
+                @php
+                    $rosterService = \DB::table('roster_services')
+                        ->where('flight_id', $flight->id)
+                        ->where('service_id', $service->id)
+                        ->first();
+                @endphp
+
+                @if (
+                    ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                )
+                    @php
+                        $hasService = true; // Service found, set flag to true
+                    @endphp
+                    @break {{-- Stop further checking if at least one service is found --}}
+                @endif
+            @endforeach
+
+            {{-- Show flight details only if a service exists --}}
+            @if ($hasService)
                 <div class="row flight-row">
                     <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
                     <!-- Flight Details -->
                     <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                        <div
-                            class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                        <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                 class="bi bi-x-lg" viewBox="0 0 16 16">
                                 <path
                                     d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
                             </svg>
                         </div>
+
                         {{ $loop->iteration }}.
-                        <!-- Show DEP if departure, ARR if arrival -->
                         /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                         ({{ $departure_airport->iata_code ?? 'N/A' }} - {{ $arrival_airport->iata_code ?? 'N/A' }})
                         {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
                     </div>
                     <br>
 
-                    <!-- Additional service handling code -->
+                    <!-- Display services -->
                     @foreach ($flight->services as $service)
                         @php
                             $rosterService = \DB::table('roster_services')
                                 ->where('flight_id', $flight->id)
-                                ->where('service_id', $service->airline_sla_id)
+                                ->where('service_id', $service->id)
                                 ->first();
+
                             $selected_employee_ids = [];
                             if ($rosterService) {
                                 $selected_employee_ids = \DB::table('roster_service_employee')
@@ -287,8 +125,9 @@
 
                         @if (
                             ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                            ($service->arrival_service == 0 && $flight->arrival_airport_id == $airportId) ||
-                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
+                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                        )
                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                 <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
                                     {{ $service->service_abbr }}
@@ -313,15 +152,12 @@
             @endif
         @endforeach
 
+
         </form>
     @endif
 
 </div>
-<style>
-    hr {
-        margin-top: 18px !important;
-    }
-</style>
+
 @push('scripts')
     {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>

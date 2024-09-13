@@ -65,7 +65,23 @@
         format:'Y-m-d H:i',
         step:5,
     });
-
+    function initDateTimePicker() {
+        $(".datetimepicker-input").datetimepicker({
+            format:'Y-m-d H:i',
+            step: 5,
+            closeOnDateSelect: true,
+            onChangeDateTime: function(ct, $i) {
+                var formattedDate = moment(ct).format("DD H:mm");
+                if (formattedDate !== "Invalid date") {
+                    $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                }
+                $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+            }
+        });
+    }
+    initDateTimePicker();
     document.addEventListener('livewire:load', () => {
         Livewire.on('success', (message) => {
             toastr.success(message);

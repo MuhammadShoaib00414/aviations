@@ -72,6 +72,7 @@ class RosterController extends Controller
         $decryptedId = null;
         if ($request->has('key')) {
             try {
+                // dd('sa');
                 // Decrypt the key to get the original ID
                 $decryptedId = decrypt($request->query('key'));
                 // Now you can use the decrypted ID, for example:
@@ -208,6 +209,7 @@ class RosterController extends Controller
             })
             ->select('airline_sla.*', 'airline_sla_services.*', 'airline_sla_services.name as service_name', 'airline_sla_services.abbr as service_abbr')
             ->get();
+
         $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
             // dd( $flight->airline_id);
             $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);

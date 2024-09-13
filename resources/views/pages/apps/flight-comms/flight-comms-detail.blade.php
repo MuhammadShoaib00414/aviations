@@ -313,7 +313,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
                             data-bs-toggle="modal" data-bs-target="#attchmentModal">
                             <i
-                                class="ki-duotone ki-paper-clip fs-3 clip bg-dark text-light rounded-circle p-2 fs-6"></i>
+                                class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
                         </button>
                     </div>
                     <input type="hidden" id="c_flight_id" value="{{ $flight_details['flight']['id'] }}">

@@ -1,22 +1,5 @@
 <div class="row">
     <input type="hidden" name="id" id="e_id" value="{{$flight_number->id}}">
-    
-    {{-- <div class="flight_type_fields" style="display: none;">
-        <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_flight_type_name">Flight Type Name</label>
-            <div class="input-group">
-                <input type="text" name="flight_type_name" id="e_flight_type_name" class="input rounded" />
-            </div>
-        </div>
-
-        <div class="col-sm-12 d-flex mt-4">
-            <label class="w-175px" for="e_flight_type_code">Flight Type Code</label>
-            <div class="input-group">
-                <input type="text" name="flight_type_code" id="e_flight_type_code" class="input rounded" />
-            </div>
-        </div>
-    </div> --}}
-
     <div class="col-sm-12 d-flex mt-4">
         <label class="w-175px" for="e_airline_id">Airline</label>
         <div class="input-group">
@@ -127,18 +110,8 @@
                 @endforeach
             </select>
         </div>
-
-        {{-- <div class="d-flex align-items-center">
-            <a class="button ms-1 addFlightType">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                    <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                    <path d="M8 12H16" stroke-width="1.5"></path>
-                    <path d="M12 16V8" stroke-width="1.5"></path>
-                </svg>
-            </a>
-        </div> --}}
     </div>
-    
+
     <div class="col-sm-12">
         <p class="text-danger fs-7 ms-5">*Note that the
             distance is calculated based on latitude and longitude points at

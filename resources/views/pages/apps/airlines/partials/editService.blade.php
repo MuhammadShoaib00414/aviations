@@ -5,7 +5,6 @@
     @endsection
 
     @section('breadcrumbs')
-    {{-- {{ Breadcrumbs::render('airlines') }} --}}
     @endsection
 
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">

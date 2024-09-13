@@ -118,15 +118,6 @@
 
 <div class="view table-responsive">
     <table class="table tableStandard" id="kt_table_handling_airlines">
-        {{-- <thead>
-            <tr>
-                <th class="text-nowrap px-5">No.</th>
-                <th class="text-nowrap px-5">Name</th>
-                <th class="text-nowrap px-5">IATA Code</th>
-                <th class="text-nowrap px-5">Airlines</th>
-            </tr>
-        </thead>
-        <tbody></tbody> --}}
         <thead>
             <tr>
                 <th class="sticky-col first-col">No</th>

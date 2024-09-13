@@ -391,7 +391,6 @@
                 <div class="modal-footer pt-0">
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Add</button>
-                        <!-- <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button> -->
                     </div>
                 </div>
             </div>

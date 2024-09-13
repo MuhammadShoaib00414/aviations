@@ -41,25 +41,9 @@
 }
 </style>
 @php
-    // use Illuminate\Support\Facades\DB;
-    // $report_user = \App\Models\Employee::where('id', $userDetail->report_id)->first();
-    // $reported_to_airport = DB::table('airport_employee')
-    //     ->where('employee_id', $report_user->id)
-    //     ->get(); //\App\Models\Airport::where('id', $report_user->airport_id)->first();
-    // $reported_airport = DB::table('airports')->wherein('id', $reported_to_airport->pluck('airport_id'))->get();
 @endphp
-<!-- Bootstrap CSS -->
-{{-- <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet"> --}}
-
-<!-- intl-tel-input CSS -->
-{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css"> --}}
-
-<!-- Include intl-tel-input JS and utils.js -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
-
-<!-- Include flags sprites CSS -->
-{{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/img/flags.png"> --}}
 
 
 <div class="card-body">
@@ -346,23 +330,6 @@
                         </div>
                     </div>
                 </div>
-
-                {{-- <div class="form-group col-md-6">
-                    {{ Form::label('max_hours', __('Max Hours'), ['class' => 'text-dark']) }}
-                    <div class="form-icon-user">
-
-                        {{ Form::number('max_hours', $userDetail->max_hours, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
-                    </div>
-                </div>
-
-                <div class="form-group col-md-6">
-                    {{ Form::label('min_hours', __('Min Hours'), ['class' => 'text-dark']) }}
-                    <div class="form-icon-user">
-
-                        {{ Form::number('min_hours', $userDetail->min_hours, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Min Hours'), 'step' => '0.01']) }}
-
-                    </div>
-                </div> --}}
                 <div class="mt-4 col-lg-6 col-sm-6 {{ $userDetail->contractor == 1 ? 'hidden' : '' }}"
                     id="companyInput">
                     <div class="row w-100">
@@ -393,7 +360,6 @@
                                     @endforeach
 
                                 </select>
-                                {{-- {{ Form::select('company_id', $airports, null, ['class' => 'input rounded h-25px airports_id',  'placeholder' => 'Select Station/Airport', 'id' => 'airports_id']) }} --}}
                             </div>
                         </div>
                     </div>
@@ -511,15 +477,7 @@
             },
             success: function(data) {
                 $('#report_id').empty();
-                // $('#report_id').append(
-                //     '<option value="" disabled selected>{{ __('Select Report To') }}</option>'
-                // );
                 $('#alternate_report_to').empty();
-                // $('#alternate_report_to').append(
-                //     '<option value="" disabled selected>{{ __('Select Alternate Report To') }}</option>'
-                // );
-
-
 
                 if (data.name_position) {
                     $('#report_id').append('<option value="' + data.reportToPositionId + '" selected>' + data
@@ -668,21 +626,6 @@
             toggleFields();
         });
     });
-
-    // $(document).ready(function() {
-    //     var b_id = $('#branch_id').val();
-    //     // getDepartment(b_id);
-    // });
-    // $(document).on('change', 'select[name=branch_id]', function() {
-    //     var branch_id = $(this).val();
-
-    //     // getDepartment(branch_id);
-    // });
-
-    // $(document).ready(function() {
-    //     var b_id = $('#branch_id').val();
-    //     // getDepartment(b_id);
-    // });
 </script>
 <style scoped>
     .flatpickr-calendar.hasTime.noCalendar.animate.open.arrowTop.arrowLeft {

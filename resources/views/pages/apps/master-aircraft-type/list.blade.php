@@ -49,29 +49,6 @@
             <!--begin::Table-->
             <div class="table-responsive">
                                 {{ $dataTable->table() }}
-                {{--                <table class="table align-middle table-row-dashed fs-6 gy-5 dataTable no-footer text-gray-600 fw-semibold" id="aircraft-table">--}}
-
-{{--                <table class="table table-striped table-row-bordered gy-5 gs-7 border rounded" id="aircrafttype-table">--}}
-{{--                    <thead class="text-start text-muted fw-bold fs-7 text-uppercase gs-0">--}}
-{{--                    <tr class="fw-bold fs-6 text-gray-800 px-7">--}}
-{{--                        <td></td>--}}
-{{--                        <td></td>--}}
-{{--                        <td></td>--}}
-{{--                        <td style="text-align: center; border: 1px solid var(--bs-border-color);" colspan="2" >Type</td>--}}
-{{--                        <td style="text-align: center; border: 1px solid var(--bs-border-color);" colspan="3" >Airline</td>--}}
-{{--                        <td style="text-align: center; border: 1px solid var(--bs-border-color);" colspan="4" >Configuration</td>--}}
-{{--                        <td colspan="6"></td>--}}
-{{--                    </tr>--}}
-{{--                    <tr>--}}
-{{--                        <th></th>--}}
-{{--                        <th></th>--}}
-{{--                        <th></th>--}}
-{{--                        <th></th>--}}
-{{--                        <th></th>--}}
-{{--                        <th></th>--}}
-{{--                    </tr>--}}
-{{--                    </thead>--}}
-{{--                </table>--}}
             </div>
             <!--end::Table-->
         </div>
