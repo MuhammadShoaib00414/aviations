@@ -180,6 +180,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
         Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
 
+        // Upload Staff
+        Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
+        Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
+
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 
         Route::resource('/hr/location', LocationController::class);
@@ -434,7 +438,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
 
-        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
+//        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
 
 
 
