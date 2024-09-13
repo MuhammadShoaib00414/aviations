@@ -209,6 +209,7 @@ class RosterController extends Controller
             })
             ->select('airline_sla.*', 'airline_sla_services.*', 'airline_sla_services.name as service_name', 'airline_sla_services.abbr as service_abbr')
             ->get();
+
         $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
             // dd( $flight->airline_id);
             $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
@@ -499,6 +500,7 @@ class RosterController extends Controller
                                        : $baseTime;
 
                             // Format times
+                            $formattedDate = $timeIn->format('j-M-y');
                             $formattedTimeIn = $timeIn->format('j-M-y H:i');
                             $formattedTimeOut = $timeOut->format('j-M-y H:i');
 
@@ -511,8 +513,10 @@ class RosterController extends Controller
                                         'roster_service_id' => $rosterService->id,
                                         'employee_id' => $userId,
                                         'is_active' => 1,
+                                        'date' => $formattedDate,
                                         'time_in' => $formattedTimeIn,
                                         'time_out' => $formattedTimeOut,
+                                        'user_id' => \Auth::user()->id,
                                         'created_at' => now(),
                                         'updated_at' => now(),
                                     ]);

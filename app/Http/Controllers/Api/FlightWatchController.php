@@ -27,6 +27,11 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use DateTime;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
+
+use App\Models\User;
 
 class FlightWatchController extends Controller
 {
@@ -273,7 +278,7 @@ class FlightWatchController extends Controller
             }
 
             $sort_order             = $HAFirstLetter.$schedule->row;
-            
+
             $delayTime              =   "";
             $tooltip_timings_dep    =   '';
             $delay_color            =   "";
@@ -332,7 +337,7 @@ class FlightWatchController extends Controller
                         }
                         if (!empty($delayTime)) {
                             $delayTime = "<span> ".$delayTime."</span>";
-                        } 
+                        }
                         $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
@@ -356,7 +361,7 @@ class FlightWatchController extends Controller
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $ataC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->ata)['time']);
                         $delayTime = $staC->diff($ataC)->format('%H:%I');
-                      
+
                         if ($ataC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                             $text_clr_class =   'text-danger';
@@ -378,7 +383,7 @@ class FlightWatchController extends Controller
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $etaC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->eta)['time']);
                         $delayTime = $staC->diff($etaC)->format('%H:%I');
-                      
+
                         if ($etaC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                         } else {
@@ -426,7 +431,7 @@ class FlightWatchController extends Controller
                         }
                         if (!empty($delayTime)) {
                             $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
-                        } 
+                        }
                         $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
@@ -3239,6 +3244,7 @@ class FlightWatchController extends Controller
 
     public function getFlightInfo(Request $request)
     {
+        // dd($request->all());
         $id                 = $request->get('flightId');
         $flightSchedules    = Flight::with(
                             'catering', 'zone_seating', 'chat_ssr', 'sector_ldm',
@@ -3265,6 +3271,7 @@ class FlightWatchController extends Controller
                             ]);
 
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
                                 ->where('active', '=', 'Y')
                                 ->orderBy('name', 'asc')
@@ -3300,9 +3307,84 @@ class FlightWatchController extends Controller
             }
         }
         $airport = Airport::select('id','iata_code','icao_code')->get();
+
+        //-------------------Roster work---------------------------
+        $flight = Flight::where('id', $flightSchedules['arrival_airport_id'])
+        ->orWhere('id', $flightSchedules['departure_airport_id'])
+        ->first();
+
+    if ($flight) {
+        $airportId = $flight->id;
+        $rosterData = Roster::where('airport_id', $airportId)
+            ->where('status', 1)
+            ->first();
+
+        if ($rosterData) {
+            $airline_ids = json_decode($rosterData->airline_id, true);
+            $fromDate = $rosterData->from;
+            $toDate = $rosterData->to;
+
+            $departureFlights = DB::table('flights')
+                ->where(function ($query) use ($airportId) {
+                    $query->where('departure_airport_id', $airportId)
+                        ->orWhere('arrival_airport_id', $airportId);
+                })
+                ->whereIn('airline_id', $airline_ids)
+                // ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
+                ->where(DB::raw('DATE(flight_datetime)'), '=', $fromDate)
+                ->get();
+        } else {
+            // Handle case where rosterData is not found
+            // e.g., set $departureFlights to an empty array
+            $departureFlights = [];
+        }
+    } else {
+        // Handle case where flight is not found
+        // e.g., set $departureFlights to an empty array
+        $departureFlights = [];
+    }
+
+
+            $departureAirlineSlaData = DB::table('airline_sla')
+            ->leftJoin('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+            ->whereIn('airline_sla.airline_id', $airline_ids)
+            ->where('airline_sla.airport_id', $airportId)
+            ->where(function ($query) {
+                $query->where('airline_sla_services.departure_service', 1)
+                    ->orWhere('airline_sla_services.arrival_service', 1)
+                    ->orWhere('airline_sla_services.turnaround_service', 1);
+            })
+            ->select('airline_sla.*', 'airline_sla_services.*', 'airline_sla_services.name as service_name', 'airline_sla_services.abbr as service_abbr')
+            ->get();
+
+        $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData) {
+            // dd( $flight->airline_id);
+            $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
+            $flight->services = $services->values();
+            return $flight;
+        });
+
+        $employees = User::where('type', 'employee')->get();
+        $employeeDetails = \DB::table('hrm_employees')
+            ->whereIn('user_id', $employees->pluck('id'))
+            ->get()
+            ->keyBy('user_id');
+
+        if ($departureCombinedData->isEmpty()) {
+            return response()->json(['message' => 'No records found.'], 404);
+        }
+        $include_roster_staff = $request->include_roster_staff;
+        // dd($departureCombinedData);
+        $airportName = Airport::find($airportId);
+        // return response()->json([
+        //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
+        // ]);.;l
         return view('partials.widgets.custom.flight_information_data',
             compact(
-            'flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers', 'master_aircraftTypes','flight_delays','trc','airport'
+            'flight_details', 'airlines', 'aircraftTypes', 'aircrafts', 'flight_numbers', 'master_aircraftTypes','flight_delays','trc','airport',
+
+
+            'departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'
             ));
     }
 

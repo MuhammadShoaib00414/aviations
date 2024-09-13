@@ -82,7 +82,6 @@ class FlightWatchController extends Controller
 
         $table = $crawler->filter('#tbl-datatable');
         $data = [];
-        dd($table->count());
         if ($table->count() == 0) {
 
             $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
