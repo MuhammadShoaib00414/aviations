@@ -91,8 +91,9 @@
                         @php
                             $rosterService = \DB::table('roster_services')
                                 ->where('flight_id', $flight->id)
-                                ->where('service_id', $service->airline_sla_id)
+                                ->where('service_id', $service->id)
                                 ->first();
+
                             $selected_employee_ids = [];
                             if ($rosterService) {
                                 $selected_employee_ids = \DB::table('roster_service_employee')
@@ -108,7 +109,7 @@
                             ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                 <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                    {{ $service->service_abbr }}
+                                {{ $service->service_abbr }}
                                 </div>
                                 <div class="input-group w-175px ms-3">
                                     <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px" required>
