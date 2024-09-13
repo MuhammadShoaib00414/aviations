@@ -500,6 +500,7 @@ class RosterController extends Controller
                                        : $baseTime;
 
                             // Format times
+                            $formattedDate = $timeIn->format('j-M-y');
                             $formattedTimeIn = $timeIn->format('j-M-y H:i');
                             $formattedTimeOut = $timeOut->format('j-M-y H:i');
 
@@ -512,8 +513,10 @@ class RosterController extends Controller
                                         'roster_service_id' => $rosterService->id,
                                         'employee_id' => $userId,
                                         'is_active' => 1,
+                                        'date' => $formattedDate,
                                         'time_in' => $formattedTimeIn,
                                         'time_out' => $formattedTimeOut,
+                                        'user_id' => \Auth::user()->id,
                                         'created_at' => now(),
                                         'updated_at' => now(),
                                     ]);
