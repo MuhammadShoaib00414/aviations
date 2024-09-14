@@ -120,6 +120,13 @@
     #flightMessagesTab_1 tr{
         height: 30px !important;
     }
+
+    .row_fixed.fixed {
+  position: fixed !important;
+  top: 0 !important;
+  left: 160px !important;
+  z-index: 100 !important;
+}
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -394,6 +401,22 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
+        
+            setTimeout(() => {
+                var timelineContent = document.querySelector(".timeline-content");
+                var firstChild = timelineContent.firstElementChild;
+                if (firstChild) {
+                    firstChild.classList.add("row_fixed");
+                }
+                $(window).scroll(function(){
+                    var sticky = $('.row_fixed'),
+                    scroll = $(window).scrollTop();
+
+                    if (scroll >= 200) sticky.addClass('fixed');
+                    else sticky.removeClass('fixed');
+                });
+            }, 3000);
+
         $(".modal .modal-content").draggable({
             handle: ".modal-header"
         });
