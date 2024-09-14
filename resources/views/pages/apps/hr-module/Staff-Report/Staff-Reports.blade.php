@@ -612,93 +612,93 @@
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
-                                <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
-                                <th class="px-5" nowrap="nowrap">STD</th>
-                                <th nowrap="nowrap" class="px-5">STA</th>
-                                <th class="px-5">SLA</th>
+                                <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number (Sector)</th>
+                                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
+                                <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">STA</th>
+                                <th class="px-5" colspan="3">CKIN-4</th>
+                                <th class="px-5" colspan="3">LOFO-6</th>
+                                <th class="px-5" colspan="3">GATE-5</th>
+                                <th class="px-5" colspan="3">SPVR-2</th>
+                                <th class="px-5" colspan="3">SECS-3</th>
+                            </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5">Staff</th>
                                 <th nowrap="nowrap" class="px-5">Start - PLN</th>
                                 <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Staff</th>
                                 <th nowrap="nowrap" class="px-5">Start - PLN</th>
                                 <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Staff</th>
                                 <th nowrap="nowrap" class="px-5">Start - PLN</th>
                                 <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th class="px-5">SLA</th>
+                                <th nowrap="nowrap" class="px-5">Staff</th>
                                 <th nowrap="nowrap" class="px-5">Start - PLN</th>
                                 <th class="px-5" nowrap="nowrap">End - PLN</th>
-
-
-
+                                <th nowrap="nowrap" class="px-5">Staff</th>
+                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                <th class="px-5" nowrap="nowrap">End - PLN</th>
                             </tr>
                             </thead>
                             <tbody>
 
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">TKTG-T-0</td>
-                                <td class="text-nowrap">
-                                    02 Feb 24 10:20
-                                </td>
+                                <td rowspan="6">A3-831 (FRA-ATH)</td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">1.Ammar Ahmad</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">1.Jannat Khan</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td colspan="3" class="text-center text-danger">1. Un-Assigned</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
 
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td class="text-nowrap">2.Angelio Marni</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td colspan="3" class="text-center text-danger">2. Un-Assigned</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
 
                             </tr>
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">TKTG-T-0</td>
-                                <td class="text-nowrap">
-                                    02 Feb 24 10:20
-                                </td>
+                                <td class="text-nowrap">3. Julie Moringa</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Jannat</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
 
 
                             </tr>
                             <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
+                                <td class="text-nowrap">4. Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">4.Ammar Ahmad</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
                                 <td></td>
@@ -708,35 +708,227 @@
 
                             </tr>
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">TKTG-T-0</td>
-                                <td class="text-nowrap">
-                                    02 Feb 24 10:20
-                                </td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
+                                <td class="text-nowrap">5.Julie Moringa</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
                                 <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">TKTG-T-1</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
 
                             </tr>
                             <tr>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+
+                            </tr>
+                            <tr>
+                                <td rowspan="6">A3-831 (FRA-ATH)</td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">1.Ammar Ahmad</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
                                 <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">1.Jannat Khan</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td colspan="3" class="text-center text-danger">1. Un-Assigned</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">2.Angelio Marni</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td colspan="3" class="text-center text-danger">2. Un-Assigned</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">3. Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Jannat</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
+
+
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
+                                <td class="text-nowrap">4. Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">4.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
+                                <td class="text-nowrap">5.Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+
+                            </tr>
+                            <tr>
+                                <td rowspan="6">A3-831 (FRA-ATH)</td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">1.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">1.Jannat Khan</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td colspan="3" class="text-center text-danger">1. Un-Assigned</td>
+                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">2.Angelio Marni</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td colspan="3" class="text-center text-danger">2. Un-Assigned</td>
+                                <td class="text-nowrap">2.Angelio Marnia</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">3. Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">3.Jannat</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
+
+
+                            </tr>
+                            <tr>
+                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
+                                <td class="text-nowrap">4. Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">4.Ammar Ahmad</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td class="text-nowrap">02 Feb 24 10:20</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
+                                <td class="text-nowrap">5.Julie Moringa</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap">02 Feb 24 08:20</td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"> </td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
+
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap"></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -866,27 +1058,62 @@
                             <tbody>
 
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="3">A3-831 (FRA-ATH)</td>
+                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                <td class="text-nowrap">1. FRA Ander Cristian</td>
+                                <td class="text-nowrap">1. FRA Neo Morph</td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Jiya Riano</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
+                                <td class="text-nowrap">2. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
                                 <td></td>
                                 <td></td>
-
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Neo Morph</td>
+                                <td class="text-nowrap">3. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td>A3-831 (FRA-ATH)</td>
@@ -912,27 +1139,101 @@
 
                             </tr>
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="2">A3-831 (FRA-ATH)</td>
+                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">1. FRA Ander Cristian</td>
+                                <td class="text-nowrap">1. FRA Neo Morph</td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
                                 <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
                                 <td></td>
                                 <td></td>
 
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td class="text-nowrap">2. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
+                                <td></td>
+
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td rowspan="3">A3-831 (FRA-ATH)</td>
+                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Ander Cristian</td>
+                                <td class="text-nowrap">1. FRA Neo Morph</td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Neo Morph</td>
+                                <td class="text-nowrap">3. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">3. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
                             </tr>
                             <tr>
                                 <td>A3-831 (FRA-ATH)</td>
@@ -958,119 +1259,43 @@
 
                             </tr>
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="2">A3-831 (FRA-ATH)</td>
+                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">1. FRA Ander Cristian</td>
+                                <td class="text-nowrap">1. FRA Neo Morph</td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
                                 <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
                                 <td></td>
                                 <td></td>
 
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">1. FRA Jiya Riano</td>
+                                <td></td>
                             </tr>
                             <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td class="text-nowrap">2. FRA Jiya Riano</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                <td class="text-nowrap">2. FRA Neo Morph</td>
                                 <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
                                 <td></td>
 
-                            </tr>
-                            <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
+                                <td class="text-nowrap">2. FRA Ander Cristian</td>
                                 <td></td>
                                 <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
-                                <td></td>
-
                             </tr>
                             </tbody>
                         </table>
