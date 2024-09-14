@@ -53,6 +53,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\LicenseApproval;
 use App\Imports\StaffImport;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
+use Carbon\Carbon;
 
 
 class StaffController extends Controller
@@ -436,9 +437,9 @@ class StaffController extends Controller
             // End Employee Leave Request
 
             // Show Attandanc
-            $attendances = Attendance::where('employee_id', $id)
-                ->with(['employee']) // Load related data
-                ->get();
+//            $attendances = Attendance::where('employee_id', $id)
+//                ->with(['employee']) // Load related data
+//                ->get();
 
 
 
@@ -488,7 +489,7 @@ class StaffController extends Controller
                 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations',
                 'documents', 'leavetypes','pendingLeaves','pendingApprovalDeclineLeaves',
                 'reviewOverridenLeaves','inlineLeaves','approvedLeaves','declinedLeaves','voidLeaves',
-                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves','attendances'));
+                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1575,7 +1576,7 @@ class StaffController extends Controller
         $employee = Employee::where('user_id', $user->id)->first();
 
         $attendance = Attendance::where('employee_id', $employee->id)
-            ->whereDate('date', today())
+            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
             ->first();
 
         if ($attendance) {
@@ -1584,7 +1585,7 @@ class StaffController extends Controller
 
         $attendance = new Attendance();
         $attendance->employee_id = $employee->id;
-        $attendance->date = today();
+        $attendance->date =  now()->format('j-M-y');
         $attendance->time_in = now();
         $attendance->save();
         return redirect()->back()->with('success', 'Time In recorded successfully.');
@@ -1597,13 +1598,10 @@ class StaffController extends Controller
 
         // Find today's attendance record
         $attendance = Attendance::where('employee_id', $employee->id)
-            ->whereDate('date', today())
+            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
             ->first();
 
-        if (!$attendance) {
-            return redirect()->back()->with('error', 'You need to Time in first.');
-        }
-        $attendance->time_out = now();
+        $attendance->time_out =  now();
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
@@ -1623,18 +1621,20 @@ class StaffController extends Controller
 
         foreach ($staffData[0] as $key => $row) {
 
-            // Skip header row
             if ($key == 0) {
                 continue;
             }
 
-            // Convert DOB and DOJ if they are in Excel date format
-            if (is_numeric($row[3])) { // DOB
-                $row[3] = Date::excelToDateTimeObject($row[3])->format('Y-m-d');
+            if (is_numeric($row[3])) { // DOB - Date of Birth
+                $row[3] = Date::excelToDateTimeObject($row[3])->format('Y-m-d'); // Convert to 'Y-m-d' format
             }
-            if (is_numeric($row[4])) { // DOJ
-                $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d');
+
+            if (is_numeric($row[4])) { // DOJ - Date of Joining
+                $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d'); // Convert to 'Y-m-d' format
             }
+
+            $staffData[0][$key] = $row;
+
 
             // Save User data
             $user = User::create([
@@ -1644,8 +1644,9 @@ class StaffController extends Controller
                 'dob' => $row[3],                   // Date of Birth
                 'doj' => $row[4],                   // Date of Joining
                 'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
-                'position_id' => Position::where('name', $row[9])->first()->id ?? null,     // Position
-                'password' => Hash::make('123456'), // Default Password
+                'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
+                'password' => Hash::make('123456'), // Default Papssword
+                'type'=> 'employee',                // User Type
             ]);
 
             // Save Employee data

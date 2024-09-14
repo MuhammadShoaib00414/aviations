@@ -106,6 +106,7 @@
                             '</tr>'
                         );
                     });
+
                 },
                 error: function(err) {
                     alert('Error uploading file.');

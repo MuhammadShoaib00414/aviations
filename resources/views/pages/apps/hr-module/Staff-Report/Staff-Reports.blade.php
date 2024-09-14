@@ -68,29 +68,37 @@
     <div class="tab-content">
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
              aria-labelledby="flightsTab-tab">
-            <div class="row mt-4">
+            <form id="rosterHoursReport">
+                 <div class="row mt-4">
                 <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
                     <label class="w-60px">Airline</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">AEE | A3</option>
-                        <option value="airline2">EIN | EI</option>
-                        <option value="airline3">BAW | BA</option>
+                    <select class="input w-115px rounded h-25px" id="airline_id">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
+
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">Airport</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">EDDF | FRA</option>
-                        <option value="airline2">EDDH | HAM</option>
-                        <option value="airline3">EDDL | DUS</option>
+                    <select class="input w-115px rounded h-25px" id="airport_id">
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}">
+                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">SLA</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">Type 1</option>
-                        <option value="airline2">Type 2</option>
-                        <option value="airline3">Type 3</option>
+                    <select class="input w-115px rounded h-25px" id="sla_service_id">
+                        @foreach($sla_services as $service)
+                            <option value="{{ $service->id }}">
+                                {{ $service->abbr }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
@@ -160,6 +168,7 @@
                     </button>
                 </div>
             </div>
+            </form>
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
@@ -230,7 +239,7 @@
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -258,267 +267,10 @@
                                 <th>ACT</th>
                             </tr>
                             </thead>
-                            <tbody>
-
-                            <tr>
-                                <td>1</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                            <tbody id="hoursReportTable">
 
 
 
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -2626,3 +2378,92 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 </x-default-layout>
+<script>
+    $(document).ready(function () {
+        $('#rosterHoursReport').submit(function(event) {
+            event.preventDefault(); // Prevent the form from submitting the default way
+            $airline_id = $('#airline_id').val();
+            alert($airline_id);
+
+            $airport_id = $('#airport_id').val();
+            alert($airport_id);
+
+            $sla_service_id = $('#sla_service_id').val();
+            alert($sla_service_id);
+
+
+
+            // Collect form data
+            var formData = {
+                airline_id: $airline_id,
+                airport_id: $airport_id,
+                sla_service_id: $sla_service_id,
+
+            };
+
+            // Send an Ajax request
+            $.ajax({
+                url: '/get-roster-hours-report', // Backend URL
+                method: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // CSRF token for security
+                },
+                success: function(response) {
+                    // Parse the response
+                    var data = response.data;
+
+                    // Clear the existing table rows
+                    $('#hoursReportTable').empty();
+
+                    // Append rows to the table with the response data
+                    data.forEach(function(row, index) {
+                        $('#hoursReportTable').append(`
+                         <tr>
+                            <td>${index + 1}</td>
+                            <td><a href="#"><img src="${row.airline_logo}" class="w-80px"></a></td>
+                            <td>${row.flight_number}</td>
+                            <td>${row.sector}</td>
+                            <td>
+                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2">
+                                    ${row.service_type}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.std_type}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">${row.std_date_time}</td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.atd_type}
+                                </div>
+                            </td>
+                            <td>${row.atd_date_time}</td>
+                            <td>${row.staff_number}</td>
+                            <td class="text-nowrap">${row.first_name}</td>
+                            <td class="text-nowrap">${row.last_name}</td>
+                            <td class="text-nowrap">${row.position}</td>
+                            <td class="text-nowrap">${row.base}</td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.service}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">${row.start_date_time}</td>
+                            <td class="text-nowrap">${row.actual_start_date_time}</td>
+                            <td class="text-nowrap">${row.release_date_time}</td>
+                            <td class="text-nowrap">${row.actual_release_date_time}</td>
+                        </tr>
+                    `);
+                 });
+                },
+                error: function(xhr, status, error) {
+                    console.error("An error occurred: " + error);
+                }
+            });
+        });
+
+    });
+</script>

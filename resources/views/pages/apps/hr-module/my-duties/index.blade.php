@@ -526,7 +526,7 @@
             });
             $('#inputTime').modal('hide');
             $('#myDuty').trigger('reset');
-            // location.reload();
+            location.reload();
         });
     });
 </script>

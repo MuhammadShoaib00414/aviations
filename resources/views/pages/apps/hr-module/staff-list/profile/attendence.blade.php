@@ -3,73 +3,86 @@
         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
             <thead class="text-center">
             <tr>
-                <th class="text-nowrap ">No</th>
+                <th class="text-nowrap">No</th>
                 <th class="text-nowrap px-5">Date</th>
                 <th class="text-nowrap px-5">Station</th>
                 <th class="text-nowrap px-5">Service</th>
                 <th class="text-nowrap px-2">PLN Start Time</th>
                 <th class="text-nowrap px-2">ACT Start Time</th>
-                <th class="text-nowrap px-2">PLN End time</th>
-                <th class="text-nowrap px-2">ACT End time</th>
-                <th class="text-nowrap px-2">PNL Duration</th>
+                <th class="text-nowrap px-2">PLN End Time</th>
+                <th class="text-nowrap px-2">ACT End Time</th>
+                <th class="text-nowrap px-2">PLN Duration</th>
                 <th class="text-nowrap px-2">ACT Duration</th>
                 <th class="text-nowrap px-5">Time In</th>
                 <th class="text-nowrap px-5">Time Out</th>
             </tr>
             </thead>
             <tbody>
+            @php
 
-            @foreach($attendances as  $attendance)
-                @php
+                $emp = $employee;  // Employee variable comes from the controller
 
-                    $roster_service_employee =  \App\Models\HRM\RosterServiceClient::
-                    where('roster_id', $attendance->roster_id)->
-                    where('employee_id', $attendance->employee_id)->first();
-                     $plannedDuration = $roster_service_employee && $roster_service_employee->time_in && $roster_service_employee->time_out
-                         ? \Carbon\Carbon::parse($roster_service_employee->time_in)->diff(\Carbon\Carbon::parse($roster_service_employee->time_out))->format('%H hours %I minutes')
-                         : 'N/A';
-                     $actualDuration = $roster_service_employee && $roster_service_employee->actual_time_in && $roster_service_employee->actual_time_out
-                         ? \Carbon\Carbon::parse($roster_service_employee->actual_time_in)->diff(\Carbon\Carbon::parse($roster_service_employee->actual_time_out))->format('%H hours %I minutes')
-                         : 'N/A';
-                @endphp
-                <tr>
-                    <td rowspan="2">{{ $loop->iteration }}</td>
-                    <td rowspan="2">{{ $attendance->date ?? 'N/A' }}</td>
-                    <td rowspan="2">{{ $station }}</td>
-                    <td >
-                        @if($abbr)
-                            {{ $abbr }}
-                        @else
-                            N/A
+                // Fetching user and airport details
+                $user = \App\Models\User::where('id', $emp->user_id)->first();
+                $airport = \App\Models\HRM\Airport::where('id', $user->airport_id)->first();
+                $station = $airport ? $airport->iata_code : 'N/A';
+
+                // Fetching roster service details
+                $roster_service_employee = \App\Models\HRM\RosterServiceClient::where('employee_id', $user->id)
+                    ->orderBy('date', 'asc') // Order by date
+                    ->get();
+
+                // Grouping by date for row spanning
+                $groupedByDate = $roster_service_employee->groupBy('date');
+
+
+                // Fetching attendance details
+                $attendances = \App\Models\HRM\Attendance::where('employee_id', $emp->id)->get()->keyBy('date');
+
+            @endphp
+
+            @foreach($groupedByDate as $date => $services)
+                @foreach($services as $index => $roster)
+                    <tr>
+                        @if($loop->first)
+                            <td rowspan="{{ count($services) }}">{{ $loop->parent->iteration }}</td>
+                            <td rowspan="{{ count($services) }}">{{ $date ?? 'N/A' }}</td>
+                            <td rowspan="{{ count($services) }}">{{ $station }}</td>
                         @endif
+                        <td>
+                            @php
+                                $rosterService = $roster->rosterService;
+                                $slaService = $rosterService->slaService;
 
-                    </td>
+                                $plannedDuration = $roster && $roster->time_in && $roster->time_out
+                                 ? \Carbon\Carbon::parse($roster->time_in)->diff(\Carbon\Carbon::parse($roster->time_out))->format('%H hours %I minutes')
+                                 : '-';
+                                 $actualDuration = $roster && $roster->actual_time_in && $roster->actual_time_out
+                                     ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')
+                                     : '-';
+                            @endphp
+                            {{ $slaService->abbr }}
+                        </td>
+                        <td>{{ date('H:i', strtotime($roster->time_in)) }}</td>
+                        <td>{{ $roster->actual_time_in ? date('H:i', strtotime($roster->actual_time_in)) : '-' }}</td>
+                        <td>{{ date('H:i', strtotime($roster->time_out)) }}</td>
+                        <td>{{ $roster->actual_time_out ? date('H:i', strtotime($roster->actual_time_out)) : '-' }}</td>
+                        <td>{{$plannedDuration}}</td>
+                        <td>{{$actualDuration}}</td>
 
-                    <td>{{ $roster_service_employee->time_in ?? '-' }}</td>
-                    <td>{{ $roster_service_employee->actual_time_in ?? '-' }}</td>
-                    <td>{{ $roster_service_employee->time_out ?? '-' }}</td>
-                    <td>{{ $roster_service_employee->actual_time_out ?? '-' }}</td>
-                    <td>{{ $plannedDuration }}</td>
-                    <td>{{ $actualDuration }}</td>
-                    <td rowspan="2">{{ date('H:i', strtotime($attendance->time_in)) }}</td>
-                    <td rowspan="2">{{ date('H:i', strtotime($attendance->time_out)) }}</td>
-                </tr>
-                <tr>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-                    <td  class="text-center">Remarks</td>
-
-                </tr>
+                        @if($loop->first)
+                            @php
+                                $attendance = $attendances->get($date);
+                            @endphp
+                            <td rowspan="{{ count($services) }}">{{ $attendance ? date('H:i', strtotime($attendance->time_in)) : '-' }}</td>
+                            <td rowspan="{{ count($services) }}">
+                                {{ $attendance && $attendance->time_out ? date('H:i', strtotime($attendance->time_out)) : '-' }}
+                            </td>
+                        @endif
+                    </tr>
+                @endforeach
             @endforeach
-
-
-
             </tbody>
         </table>
-
     </div>
 </div>
