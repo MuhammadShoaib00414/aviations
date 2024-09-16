@@ -615,11 +615,11 @@
                                 <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number (Sector)</th>
                                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
                                 <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">STA</th>
-                                <th class="px-5" colspan="3">CKIN-4</th>
-                                <th class="px-5" colspan="3">LOFO-6</th>
-                                <th class="px-5" colspan="3">GATE-5</th>
-                                <th class="px-5" colspan="3">SPVR-2</th>
-                                <th class="px-5" colspan="3">SECS-3</th>
+                                <th class="px-5" colspan="3">CKIN</th>
+                                <th class="px-5" colspan="3">LOFO</th>
+                                <th class="px-5" colspan="3">GATE</th>
+                                <th class="px-5" colspan="3">SPVR</th>
+                                <th class="px-5" colspan="3">SECS</th>
                             </tr>
                             <tr>
                                 <th nowrap="nowrap" class="px-5">Staff</th>
@@ -1047,9 +1047,9 @@
                             <tbody>
 
                             <tr>
-                                <td rowspan="3">A3-831 (FRA-ATH)</td>
-                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="4">A3-831 (FRA-ATH)</td>
+                                <td rowspan="4" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
+                                <td rowspan="4" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -1059,7 +1059,7 @@
                                 <td class="text-nowrap">1. FRA Ander Cristian</td>
                                 <td class="text-nowrap">1. FRA Neo Morph</td>
                                 <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
+                                <td class="text-danger">1. Un-Assigned</td>
                                 <td></td>
                                 <td></td>
                                 <td></td>
@@ -1090,7 +1090,7 @@
                                 <td></td>
                                 <td class="text-nowrap">3. FRA Neo Morph</td>
                                 <td class="text-nowrap">3. FRA Jiya Riano</td>
-                                <td></td>
+                                <td class="text-danger">3.Un-Assigned</td>
                                 <td></td>
                                 <td class="text-nowrap">3. FRA Neo Morph</td>
                                 <td></td>
@@ -1101,6 +1101,24 @@
                                 <td></td>
                                 <td></td>
                                 <td class="text-nowrap">3. FRA Ander Cristian</td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td class="text-danger">4.Un-Assigned</td>
+                                <td class="text-nowrap">4. FRA Jiya Riano</td>
+                                <td class="text-danger">4.Un-Assigned</td>
+                                <td></td>
+                                <td class="text-nowrap">4. FRA Neo Morph</td>
+                                <td></td>
+                                <td class="text-nowrap">4. FRA Jiya Riano</td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td class="text-nowrap">4. FRA Ander Cristian</td>
                                 <td></td>
                                 <td></td>
                             </tr>
@@ -1379,20 +1397,34 @@
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
-                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Staff No</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
-                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Company</th>
-                                <th class="px-5 align-middle" rowspan="2">Base</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">P/F</th>
-                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Office Duties</th>
-                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Planned Hours</th>
-                                <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Actual Hours</th>
-                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Office Breaks</th>
-                                <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Total Hours</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
+                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Staff No</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">First Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Last Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Postion</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Cost Crnter</th>
+                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Company</th>
+                                <th class="px-5 align-middle" rowspan="3">Base</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">P/F</th>
+                                <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Office Duties</th>
+                                <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Roster Hours</th>
+                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Office Breaks</th>
+                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Total Hours</th>
+                            </tr>
+                            <tr>
+                                <th nowrap="nowrap" class="px-5" colspan="2">
+                                Planned Hours
+                                </th>
+                                <th nowrap="nowrap" class="px-5" colspan="2">
+                                    Actual Hours
+                                </th>
+                                <th nowrap="nowrap" class="px-5" colspan="2">
+                                Planned Hours
+                                </th>
+                                <th nowrap="nowrap" class="px-5" colspan="2">
+                                    Actual Hours
+                                </th>
+
                             </tr>
                             <tr>
                                 <th nowrap="nowrap" class="px-5">
@@ -1407,13 +1439,19 @@
                                 <th nowrap="nowrap" class="px-5">
                                     Without Overlap
                                 </th>
+                                
                                 <th nowrap="nowrap" class="px-5">
                                     With Overlap
                                 </th>
                                 <th nowrap="nowrap" class="px-5">
                                     Without Overlap
                                 </th>
-
+                                <th nowrap="nowrap" class="px-5">
+                                    With Overlap
+                                </th>
+                                <th nowrap="nowrap" class="px-5">
+                                    Without Overlap
+                                </th>
                             </tr>
                             </thead>
                             <tbody>
@@ -1699,25 +1737,27 @@
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
-                                <th nowrap="nowrap" class="px-5">No</th>
-                                <th class="px-5" nowrap="nowrap">Staff No</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">Postion</th>
-                                <th nowrap="nowrap" class="px-5">Cost Crnter</th>
-                                <th class="px-5" nowrap="nowrap">Company</th>
-                                <th class="px-5">Base</th>
-                                <th nowrap="nowrap" class="px-5">Duty</th>
-                                <th class="px-5" nowrap="nowrap">From</th>
-                                <th class="px-5" nowrap="nowrap">To</th>
-                                <th class="px-5" nowrap="nowrap">Duration</th>
-                                <th class="px-5" nowrap="nowrap">RMKS</th>
-                                <th class="px-5" nowrap="nowrap">Created At</th>
-
-
-
-
-
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff No</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Company</th>
+                                <th class="px-5 align-middle" rowspan="2">Base</th>
+                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Duty</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Planned</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN-Duration</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Actual</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT-Duration</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">RMKS</th>
+                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Created At</th>
+                            </tr>
+                            <tr>
+                                <th class="px-5 align-middle" nowrap="nowrap">From</th>
+                                <th class="px-5 align-middle" nowrap="nowrap">To</th>
+                                <th class="px-5 align-middle" nowrap="nowrap">From</th>
+                                <th class="px-5 align-middle" nowrap="nowrap">To</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -1739,7 +1779,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1761,7 +1802,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1784,7 +1826,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1807,7 +1850,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1829,7 +1873,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1852,7 +1897,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1875,7 +1921,8 @@
                                 <td class="text-nowrap">01 Feb 24 90:45
                                 </td>
                                 <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap"></td>
+                                <td class="text-nowrap">01 Feb 24 07:41
+                                </td>
                                 <td class="text-nowrap">01 Feb 24 07:41
                                 </td>
 
@@ -1986,7 +2033,7 @@
                                 <td>2</td>
                                 <td> <img class="ops-airline-logo w-70px"
                                           src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                <td>Air Baltic</td>
+                                <td>A</td>
                                 <td>744:44</td>
                                 <td class="text-nowrap">
                                     692:20
@@ -2012,7 +2059,7 @@
                                 <td>5</td>
                                 <td> <img class="ops-airline-logo w-70px"
                                           src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                <td>Air Baltic</td>
+                                <td>A</td>
                                 <td>61:48</td>
                                 <td class="text-nowrap">
                                     93:20
@@ -2128,21 +2175,14 @@
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
                                 <th class="px-5" nowrap="nowrap">Flight</th>
                                 <th nowrap="nowrap" class="px-5">Planned Hours</th>
-
                                 <th nowrap="nowrap" class="px-5">Actual Hours</th>
-
-
-
-
-
-
                             </tr>
                             </thead>
                             <tbody>
 
                             <tr>
                                 <td>1</td>
-                                <td>LOT Polish Airlines</td>
+                                <td>A3-831 (FRA-ATH)</td>
                                 <td>103:20</td>
                                 <td class="text-nowrap">
                                     88:55
@@ -2150,7 +2190,7 @@
                             </tr>
                             <tr>
                                 <td>2</td>
-                                <td>Air Baltic</td>
+                                <td>A3-831 (FRA-ATH)</td>
                                 <td>744:44</td>
                                 <td class="text-nowrap">
                                     692:20
@@ -2161,7 +2201,7 @@
                             </tr>
                             <tr>
                                 <td>3</td>
-                                <td>Corendon Airlines</td>
+                                <td>EC-831 (FRA-ATH)</td>
                                 <td>338:45</td>
                                 <td class="text-nowrap">
                                     313:30
@@ -2169,7 +2209,7 @@
                             </tr>
                             <tr>
                                 <td>4</td>
-                                <td>LOT Polish Airlines</td>
+                                <td>A3-831 (FRA-ATH)</td>
                                 <td>138:50</td>
                                 <td class="text-nowrap">
                                     87:30
@@ -2177,7 +2217,7 @@
                             </tr>
                             <tr>
                                 <td>5</td>
-                                <td>Air Baltic</td>
+                                <td>A3-831 (FRA-ATH)</td>
                                 <td>61:48</td>
                                 <td class="text-nowrap">
                                     93:20
@@ -2185,7 +2225,7 @@
                             </tr>
                             <tr>
                                 <td>6</td>
-                                <td>Corendon Airlines</td>
+                                <td>EC-831 (FRA-ATH)</td>
                                 <td>58:20</td>
                                 <td class="text-nowrap">
                                     100:30
@@ -2193,7 +2233,7 @@
                             </tr>
                             <tr>
                                 <td>7</td>
-                                <td>LOT Polish Airlines</td>
+                                <td>A3-831 (FRA-ATH)</td>
                                 <td>991:80</td>
                                 <td class="text-nowrap">
                                     62:39
@@ -2295,7 +2335,10 @@
                             <tr>
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
                                 <th class="px-5" nowrap="nowrap">Flight Number</th>
+                                <th class="px-5" nowrap="nowrap">SVC Type</th>
+                                <th nowrap="nowrap" class="px-5">STA</th>
                                 <th nowrap="nowrap" class="px-5">STD</th>
+                                <th class="px-5" nowrap="nowrap">ATA</th>
                                 <th class="px-5" nowrap="nowrap">ATD</th>
                                 <th nowrap="nowrap" class="px-5">Planned Hours</th>
                                 <th nowrap="nowrap" class="px-5">Actual Hours</th>
@@ -2306,7 +2349,10 @@
                             <tr>
                                 <td>1</td>
                                 <td>EI-651 (FRA-DUB)</td>
+                                <td>Departure</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td>103:20</td>
                                 <td class="text-nowrap">88:55</td>
@@ -2314,15 +2360,21 @@
                             <tr>
                                 <td>2</td>
                                 <td>EI-657 (FRA-DUB)</td>
+                                <td>Arrival</td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td>744:44</td>
                                 <td class="text-nowrap">692:20</td>
                             </tr>
                             <tr>
                                 <td>3</td>
                                 <td>EI-651 (FRA-DUB)</td>
+                                <td>Departure</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td>338:45</td>
                                 <td class="text-nowrap">
@@ -2332,6 +2384,9 @@
                             <tr>
                                 <td>4</td>
                                 <td>EI-651 (FRA-DUB)</td>
+                                <td>Turnaround</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td>138:50</td>
@@ -2342,8 +2397,11 @@
                             <tr>
                                 <td>5</td>
                                 <td>EI-657 (FRA-DUB)</td>
+                                <td>Arrival</td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td>61:48</td>
                                 <td class="text-nowrap">
                                     93:20
@@ -2352,7 +2410,10 @@
                             <tr>
                                 <td>6</td>
                                 <td>EI-651 (FRA-DUB)</td>
+                                <td>Departure</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
                                 <td>58:20</td>
                                 <td class="text-nowrap">
@@ -2362,8 +2423,11 @@
                             <tr>
                                 <td>7</td>
                                 <td>EI-657 (FRA-DUB)</td>
+                                <td>Arrival</td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td class="text-nowrap">01 Feb 24 90:45</td>
+                                <td class="text-nowrap"></td>
                                 <td>991:80</td>
                                 <td class="text-nowrap">
                                     62:39
