@@ -4096,7 +4096,8 @@
 
                                             @if ($selectedUserCount > 0)
                                                 @foreach ($selected_employee_ids as $index => $data)
-                                                    <div class="col-sm-12 no-padding sla-info">
+                                                <div id="sla-info-container">
+                                                    <div class="col-sm-12 no-padding sla-info sla-info-template">
                                                         <div class="row justify-content-evenly">
                                                             <div class="col-lg-3 col-sm-6 p-0">
                                                                 <div class="row">
@@ -4152,7 +4153,7 @@
                                                                                 class="button bg-transparent border-0 ms-1">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                                     viewBox="0 0 24 24"
-                                                                                    class="icon">
+                                                                                    class="icon clonestaff">
                                                                                     <path
                                                                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                                                         stroke-width="1.5"></path>
@@ -4218,8 +4219,8 @@
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
-                                                                        <a id="copy_sla_start_time"
-                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                        <a id=""
+                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                                                 fill="none"
                                                                                 viewBox="0 0 24 24"
@@ -4250,8 +4251,8 @@
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
-                                                                        <a id="copy_act_start_time"
-                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                        <a id=""
+                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
                                                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                                                 fill="none"
                                                                                 viewBox="0 0 24 24"
@@ -4355,10 +4356,11 @@
                                                             </div>
                                                         </div>
                                                     </div>
+                                                </div>
                                                 @endforeach
                                                 @else
                                                 <div id="sla-info-container">
-                                                <div class="col-sm-12 no-padding sla-info" id="sla-info-template">
+                                                <div class="col-sm-12 no-padding sla-info sla-info-template">
                                                     <div class="row justify-content-evenly">
                                                         <div class="col-lg-3 col-sm-6 p-0">
                                                             <div class="row">
@@ -4410,8 +4412,8 @@
                                                                 </div>
                                                                 <div class="col">
                                                                     <div class="staffBtns d-flex text-end">
-                                                                        <div id="clonestaff" class="button bg-transparent border-0 ms-1">
-                                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                                                        <div id="" class="button bg-transparent border-0 ms-1">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon clonestaff">
                                                                                 <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
                                                                                 <path d="M8 12H16" stroke-width="1.5"></path>
                                                                                 <path d="M12 16V8" stroke-width="1.5"></path>
@@ -4468,8 +4470,8 @@
                                                                             name="text" autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
-                                                                    <a id="copy_sla_start_time"
-                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                    <a id=""
+                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                                                         <svg xmlns="http://www.w3.org/2000/svg"
                                                                             fill="none" viewBox="0 0 24 24"
                                                                             stroke-width="1.5" stroke="currentColor"
@@ -4496,8 +4498,8 @@
                                                                             name="text" autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
-                                                                    <a id="copy_act_start_time"
-                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                    <a id=""
+                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
                                                                         <svg xmlns="http://www.w3.org/2000/svg"
                                                                             fill="none" viewBox="0 0 24 24"
                                                                             stroke-width="1.5" stroke="currentColor"
@@ -6190,23 +6192,41 @@ aria-modal="true">
 //     });
 // });
     $(function() {
+        
         // Function to log and copy values between fields
-        function copyTime(sourceId, targetId) {
-            var sourceValue = document.getElementById(sourceId).value;
-            console.log(`Copying from ${sourceId} (${sourceValue}) to ${targetId}`);
+        function copyTime(sourceClass, targetClass, _this) {
+            // Find the nearest input with the specified source class, relative to the clicked element
+            var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+            var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+            
+            if (sourceElement && targetElement) {
+                var sourceValue = sourceElement.value;
+                console.log(`Copying from ${sourceClass} (${sourceValue}) to ${targetClass}`);
 
-            if (sourceValue) {
-                document.getElementById(targetId).value = sourceValue;
-                console.log(`${targetId} value set to: ${sourceValue}`);
+                if (sourceValue) {
+                    targetElement.value = sourceValue;
+                    console.log(`${targetClass} value set to: ${sourceValue}`);
+                } else {
+                    console.log(`${sourceClass} is empty, nothing to copy`);
+                }
             } else {
-                console.log(`${sourceId} is empty, nothing to copy`);
+                console.log(`Source or target element not found`);
             }
         }
 
         // Copy SLA Start Time to PLN Start Time
-        document.getElementById('copy_sla_start_time').addEventListener('click', function() {
-            copyTime('start_time_sla', 'start_time_pln');
-        });
+        // document.getElementById('copy_sla_start_time').addEventListener('click', function() {
+        //     copyTime('start_time_sla', 'start_time_pln');
+        // });
+
+       // Attach event listeners to elements with the specified classes
+        // Copy SLA Start Time to PLN Start Time
+        var slaStartTimeElements = document.getElementsByClassName('copy_sla_start_time');
+        for (var i = 0; i < slaStartTimeElements.length; i++) {
+            slaStartTimeElements[i].addEventListener('click', function() {
+                copyTime('start_time_sla', 'start_time_pln', this);
+            });
+        }
 
         // Copy SLA Release Time to PLN Release Time
         document.getElementById('copy_sla_release_time').addEventListener('click', function() {
@@ -6214,9 +6234,17 @@ aria-modal="true">
         });
 
         // Copy PLN Start Time to ACT Start Time
-        document.getElementById('copy_act_start_time').addEventListener('click', function() {
-            copyTime('start_time_pln', 'start_time_act');
-        });
+        // document.getElementById('copy_act_start_time').addEventListener('click', function() {
+        //     copyTime('start_time_pln', 'start_time_act');
+        // });
+
+        // Copy PLN Start Time to ACT Start Time
+        var actStartTimeElements = document.getElementsByClassName('copy_act_start_time');
+        for (var i = 0; i < actStartTimeElements.length; i++) {
+            actStartTimeElements[i].addEventListener('click', function() {
+                copyTime('start_time_pln', 'start_time_act', this);
+            });
+        }
 
         // Copy PLN Release Time to ACT Release Time
         document.getElementById('copy_act_release_time').addEventListener('click', function() {
@@ -6648,34 +6676,103 @@ aria-modal="true">
             });
         });*/
 
+        // $(document).ready(function() {
+        //     $(document).on('click', '.clonestaff', function() {
+        //         console.log('Clone button clicked');
+
+        //         // Find the template row
+        //         var template = $(this).closest('.sla-info-template');
+        //         console.log('Template row found:', template);
+
+        //         if (template.length) {
+        //             // Clone the template row
+        //             var clonedRow = template.clone().removeAttr('id'); // Remove the id attribute to avoid duplicate IDs
+        //             console.log('Cloned row:', clonedRow);
+
+        //             // Optionally reset values in cloned elements if needed
+        //             clonedRow.find('input, select').each(function() {
+        //                 if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
+        //                     $(this).val(''); // Clear text and hidden inputs
+        //                     console.log('Reset value for input:', $(this));
+        //                 } else if ($(this).is('select')) {
+        //                     $(this).prop('selectedIndex', 0); // Reset select to first option
+        //                     console.log('Reset select for:', $(this));
+        //                 }
+        //             });
+
+        //             // Append the cloned row to the container
+        //            $(this).closest('#sla-info-container').append(clonedRow);
+        //             console.log('Appended cloned row to container');
+        //         } else {
+        //             console.log('Template row not found');
+        //         }
+        //     });
+
+        //     $(document).on('click', '.iconMinus', function() {
+        //         // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
+        //         var templateToRemove = $(this).closest('.sla-info-template');
+                
+        //         if (templateToRemove.length) {
+        //             templateToRemove.remove(); // Remove the element
+        //             console.log('Template removed:', templateToRemove);
+        //         } else {
+        //             console.log('Template not found.');
+        //         }
+        //     });
+        // });
+
         $(document).ready(function() {
-    $('#clonestaff').click(function() {
-        console.log('Clone button clicked');
+            // Initially hide the delete icon (for original template row)
+            $('.sla-info-template').find('.iconMinus').hide();
 
-        // Find the template row
-        var template = $('#sla-info-template');
-        console.log('Template row found:', template);
+            // Clone functionality
+            $(document).on('click', '.clonestaff', function() {
+                console.log('Clone button clicked');
 
-        // Clone the template row
-        var clonedRow = template.clone().removeAttr('id'); // Remove the id attribute to avoid duplicate IDs
-        console.log('Cloned row:', clonedRow);
+                // Find the template row
+                var template = $(this).closest('.sla-info-template');
+                console.log('Template row found:', template);
 
-        // Optionally reset values in cloned elements if needed
-        clonedRow.find('input, select').each(function() {
-            if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
-                $(this).val(''); // Clear text and hidden inputs
-                console.log('Reset value for input:', $(this));
-            } else if ($(this).is('select')) {
-                $(this).prop('selectedIndex', 0); // Reset select to first option
-                console.log('Reset select for:', $(this));
-            }
+                if (template.length) {
+                    // Clone the template row
+                    var clonedRow = template.clone().removeAttr('id'); // Remove the id attribute to avoid duplicate IDs
+                    console.log('Cloned row:', clonedRow);
+
+                    // Optionally reset values in cloned elements if needed
+                    clonedRow.find('input, select').each(function() {
+                        if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
+                            $(this).val(''); // Clear text and hidden inputs
+                            console.log('Reset value for input:', $(this));
+                        } else if ($(this).is('select')) {
+                            $(this).prop('selectedIndex', 0); // Reset select to first option
+                            console.log('Reset select for:', $(this));
+                        }
+                    });
+
+                    // Show the delete icon in the cloned row only
+                    clonedRow.find('.iconMinus').show();
+
+                    // Append the cloned row to the container
+                    $(this).closest('#sla-info-container').append(clonedRow);
+                    console.log('Appended cloned row to container');
+                } else {
+                    console.log('Template row not found');
+                }
+            });
+
+            // Remove cloned template row
+            $(document).on('click', '.iconMinus', function() {
+                // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
+                var templateToRemove = $(this).closest('.sla-info-template');
+                
+                if (templateToRemove.length) {
+                    templateToRemove.remove(); // Remove the element
+                    console.log('Template removed:', templateToRemove);
+                } else {
+                    console.log('Template not found.');
+                }
+            });
         });
-
-        // Append the cloned row to the container
-        $('#sla-info-container').append(clonedRow);
-        console.log('Appended cloned row to container');
-    });
-});
 
 
         $('#addRowBtn').click(function() {
