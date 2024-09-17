@@ -77,7 +77,7 @@ class RosterController extends Controller
                 $decryptedId = decrypt($request->query('key'));
                 // Now you can use the decrypted ID, for example:
                 $selectedRoster = Roster::find($decryptedId);
-// dd($selectedRoster);
+                // dd($selectedRoster);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 $airlines = DB::table('airline')->get();
                 $draftPublishedAirline = Roster::get();
@@ -516,6 +516,11 @@ class RosterController extends Controller
                                         'date' => $formattedDate,
                                         'time_in' => $formattedTimeIn,
                                         'time_out' => $formattedTimeOut,
+                                        'dep_service' => $service->departure_service,
+                                        'arr_service' => $service->arrival_service,
+                                        'sla_time_in' => $formattedTimeIn,
+                                        'sla_time_out' => $formattedTimeOut,
+
                                         'user_id' => \Auth::user()->id,
                                         'created_at' => now(),
                                         'updated_at' => now(),

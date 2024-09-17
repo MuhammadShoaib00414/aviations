@@ -19,6 +19,13 @@ class RosterServiceClient extends Model
         'user_ip',
         'time_in',
         'time_out',
+        'actual_time_in',
+        'actual_time_out',
+        'remark',
+        'sla_time_in',
+        'sla_time_out',
+        'dep_service',
+        'arr_service',
         'created_at',
         'updated_at'
     ];
