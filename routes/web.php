@@ -109,6 +109,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/list', [FlightController::class, 'index'])->name('flights.index');
         Route::get('/edit', [FlightController::class, 'editFlight'])->name('flights.editFlight');
         Route::post('/update', [FlightController::class, 'updateFlight'])->name('flights.updateFlight');
+
+
+        Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
+
+
     });
 
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
@@ -126,6 +131,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
+
+
 
     Route::name('user-management.')->group(function () {
         Route::resource('/user-management/users', UserManagementController::class);
@@ -179,6 +186,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // My Duties
         Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
         Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
+
+        // Upload Staff
+        Route::get('/hr/upload-staff', [StaffController::class, 'uploadStaff'])->name('upload-staff');
+        Route::post('hr/staff/upload', [StaffController::class, 'storeUploadStaff'])->name('staff.upload');
 
         Route::delete('/hr/lastlogin/{id}', [StaffController::class, 'logindestroy'])->name('employee.logindestroy');
 
@@ -434,7 +445,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
 
-        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
+//        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
 
 
 

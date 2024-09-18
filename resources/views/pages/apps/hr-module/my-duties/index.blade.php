@@ -432,7 +432,7 @@
         // Initialize DateTimePicker with date range
         function initDateTimePicker(plannedStart, plannedEnd) {
             $(".datetimepicker-input").datetimepicker({
-                format: 'Y-m-d H:i',
+                format: 'y-M-d H:i',
                 step: 5,
                 closeOnDateSelect: true,
                 minDate: plannedStart ? new Date(plannedStart) : false, // Set min date to planned start

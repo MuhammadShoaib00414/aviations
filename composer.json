@@ -15,7 +15,7 @@
         "laravel/tinker": "^2.7",
         "laravelcollective/html": "^6.4",
         "livewire/livewire": "^2.12",
-        "maatwebsite/excel": "^3.1",
+        "maatwebsite/excel": "*",
         "rappasoft/laravel-authentication-log": "^3.0",
         "spatie/laravel-activitylog": "^4.7",
         "spatie/laravel-permission": "^5.10",
