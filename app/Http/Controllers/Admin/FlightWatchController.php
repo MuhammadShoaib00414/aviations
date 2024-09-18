@@ -233,4 +233,36 @@ class FlightWatchController extends Controller
             'aircraftTypes','all_airport'
         ));
     }
+
+    public function saveFlightNotes(Request $request)
+    {
+
+        dd($request->all());
+        // Validate the incoming data
+        $validatedData = $request->validate([
+            'service_users' => 'required|array', // Assuming you're sending service user data as an array
+            'service_users.*' => 'exists:employees,id', // Ensure each user exists in the employees table
+            'departure_date' => 'required|date',
+            'start_time_sla' => 'nullable|date_format:H:i',
+            'start_time_pln' => 'nullable|date_format:H:i',
+            'start_time_act' => 'nullable|date_format:H:i',
+        ]);
+
+        // Here, you would process the validated data
+        // Save the data to the database, e.g., using a FlightNote or related model
+        // Assuming you have a model like FlightNote
+        foreach ($request->service_users as $serviceId => $userId) {
+            // Save or update data for each user
+            FlightNote::create([
+                'service_id' => $serviceId,
+                'user_id' => $userId,
+                'departure_date' => $request->departure_date,
+                'start_time_sla' => $request->start_time_sla,
+                'start_time_pln' => $request->start_time_pln,
+                'start_time_act' => $request->start_time_act,
+            ]);
+        }
+
+        return response()->json(['success' => 'Data saved successfully.']);
+    }
 }

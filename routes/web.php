@@ -127,6 +127,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
+    Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
+
+
+
     Route::name('user-management.')->group(function () {
         Route::resource('/user-management/users', UserManagementController::class);
         Route::resource('/user-management/roles', RoleManagementController::class);

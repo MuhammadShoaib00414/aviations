@@ -4104,7 +4104,7 @@
                                                                     <div class="col-3 px-0 py-2">
                                                                         <span
                                                                             class="label font-md assigned-service label-warning-ActStaff default-label-staff">
-                                                                            {{ $service->id }} -{{ $service->service_abbr }}</span>
+                                                                            {{ $service->service_abbr }}</span>
 
                                                                         <span class="assigned-service-num"></span>
                                                                     </div>
@@ -4137,7 +4137,7 @@
                                                                                         <option
                                                                                             value="{{ $employee->id }}"
                                                                                             {{ $employee->id == $data ? 'selected' : '' }}>
-                                                                                            {{ $employee->id }} -
+
                                                                                             {{ $userDetails->first_name }}
                                                                                             -
                                                                                             {{ $userDetails->last_name }}
@@ -4367,7 +4367,7 @@
                                                                 <div class="col-3 px-0 py-2">
                                                                     <span
                                                                         class="label font-md assigned-service label-warning-ActStaff default-label-staff">
-                                                                        {{ $service->id }}-{{ $service->service_abbr }}</span>
+                                                                         {{ $service->service_abbr }}</span>
 
                                                                     <span class="assigned-service-num"></span>
                                                                 </div>
@@ -6158,51 +6158,53 @@ aria-modal="true">
 </style>
 
 <script>
+   $(document).ready(function() {
+    $('#update_data').on('click', function(e) {
+        e.preventDefault();
 
-//     document.addEventListener('DOMContentLoaded', function() {
-//     // Get the button
-//     var cloneButton = document.getElementById('clone-button');
+        // Gather the necessary data
+        let selectedEmployeeData = [];
 
-//     // Get the container where new sections will be added
-//     var container = document.getElementById('sla-info-container');
+        // Loop through each select box to get selected employee IDs
+        $('select[name^="service_"]').each(function() {
+            selectedEmployeeData.push({
+                service_id: $(this).attr('name').match(/\d+/)[0], // Extract the service ID from the name attribute
+                employee_id: $(this).val() // Get the selected employee
+            });
+        });
 
-//     // Add an event listener to the button
-//     cloneButton.addEventListener('click', function() {
-//         // Get the section to clone
-//         var sectionToClone = document.getElementById('sla-info-template');
+        // Get other data such as start times, etc.
+        let startTimeSla = $('#start_time_sla').val();
+        let startTimePln = $('#start_time_pln').val();
+        let startTimeAct = $('#start_time_act').val();
 
-//         // Clone the section
-//         var newSection = sectionToClone.cloneNode(true);
+        // Make the AJAX call
+        $.ajax({
+            url: '/save-flight-staff-list',  // Your Laravel route URL
+            type: 'POST',
+            data: {
+                _token: $('meta[name="csrf-token"]').attr('content'),  // Add CSRF token
+                employee_data: selectedEmployeeData,
+                start_time_sla: startTimeSla,
+                start_time_pln: startTimePln,
+                start_time_act: startTimeAct
+            },
+            success: function(response) {
+                alert('Data saved successfully!');
+            },
+            error: function(response) {
+                alert('An error occurred while saving the data.');
+            }
+        });
+    });
+});
 
-//         // Clear or reset any unique values if necessary
-//         var inputs = newSection.querySelectorAll('input, select');
-//         inputs.forEach(function(input) {
-//             if (input.type === 'text' || input.type === 'hidden') {
-//                 input.value = ''; // Clear text and hidden inputs
-//             } else if (input.tagName === 'SELECT') {
-//                 input.selectedIndex = 0; // Reset select to first option
-//             }
-//         });
-
-//         // Optionally, give the new section a unique ID or class if needed
-//         newSection.id = ''; // Remove the ID to avoid duplicate IDs in the DOM
-
-//         // Append the cloned section to the container
-//         container.appendChild(newSection);
-//     });
-// });
     $(function() {
-        
-        // Function to log and copy values between fields
         function copyTime(sourceClass, targetClass, _this) {
-            // Find the nearest input with the specified source class, relative to the clicked element
             var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
             var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
-            
             if (sourceElement && targetElement) {
                 var sourceValue = sourceElement.value;
-                console.log(`Copying from ${sourceClass} (${sourceValue}) to ${targetClass}`);
-
                 if (sourceValue) {
                     targetElement.value = sourceValue;
                     console.log(`${targetClass} value set to: ${sourceValue}`);
@@ -6214,13 +6216,6 @@ aria-modal="true">
             }
         }
 
-        // Copy SLA Start Time to PLN Start Time
-        // document.getElementById('copy_sla_start_time').addEventListener('click', function() {
-        //     copyTime('start_time_sla', 'start_time_pln');
-        // });
-
-       // Attach event listeners to elements with the specified classes
-        // Copy SLA Start Time to PLN Start Time
         var slaStartTimeElements = document.getElementsByClassName('copy_sla_start_time');
         for (var i = 0; i < slaStartTimeElements.length; i++) {
             slaStartTimeElements[i].addEventListener('click', function() {
@@ -6711,7 +6706,7 @@ aria-modal="true">
         //     $(document).on('click', '.iconMinus', function() {
         //         // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
         //         var templateToRemove = $(this).closest('.sla-info-template');
-                
+
         //         if (templateToRemove.length) {
         //             templateToRemove.remove(); // Remove the element
         //             console.log('Template removed:', templateToRemove);
@@ -6764,7 +6759,7 @@ aria-modal="true">
             $(document).on('click', '.iconMinus', function() {
                 // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
                 var templateToRemove = $(this).closest('.sla-info-template');
-                
+
                 if (templateToRemove.length) {
                     templateToRemove.remove(); // Remove the element
                     console.log('Template removed:', templateToRemove);
