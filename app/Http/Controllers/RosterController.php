@@ -269,7 +269,7 @@ class RosterController extends Controller
             $fromDate = \Carbon\Carbon::parse($request->fromDate)->startOfDay();
             $toDate = \Carbon\Carbon::parse($request->toDate)->endOfDay();
             $existingRosters = Roster::where('from', '<=', $toDate)->where('to', '>=', $fromDate)->get();
-            dd( $existingRosters);
+
             if ($existingRosters->isNotEmpty()) {
                 foreach ($existingRosters as $roster) {
                     RosterServiceClient::where('roster_id', $roster->id)->update(['is_active' => 0]);
