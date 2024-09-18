@@ -268,7 +268,9 @@ class RosterController extends Controller
             // Check if a roster already exists in the date range and deactivate clients in existing rosters
             $fromDate = \Carbon\Carbon::parse($request->fromDate)->startOfDay();
             $toDate = \Carbon\Carbon::parse($request->toDate)->endOfDay();
-            $existingRosters = Roster::where('from', '<=', $toDate)->where('to', '>=', $fromDate)->get();
+            $existingRosters = Roster::where(DB::raw('DATE(`from`)'), '<=', $toDate)
+            ->where(DB::raw('DATE(`to`)'), '>=', $fromDate)
+            ->get();
 
             if ($existingRosters->isNotEmpty()) {
                 foreach ($existingRosters as $roster) {
