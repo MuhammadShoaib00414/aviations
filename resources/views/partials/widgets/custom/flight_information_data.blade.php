@@ -6180,7 +6180,7 @@ aria-modal="true">
 
         // Make the AJAX call
         $.ajax({
-            url: '/save-flight-staff-list',  // Your Laravel route URL
+            url: '/api/flight-watch/update_flight_staff_list',  // Your Laravel route URL
             type: 'POST',
             data: {
                 _token: $('meta[name="csrf-token"]').attr('content'),  // Add CSRF token

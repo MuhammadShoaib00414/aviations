@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('sla_time_out')->nullable()->after('sla_time_in');
             $table->string('dep_service')->nullable()->after('sla_time_out');
             $table->string('arr_service')->nullable()->after('dep_service');
+            $table->string('turn_around_service')->nullable()->after('arr_service');
         });
     }
 

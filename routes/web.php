@@ -109,6 +109,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/list', [FlightController::class, 'index'])->name('flights.index');
         Route::get('/edit', [FlightController::class, 'editFlight'])->name('flights.editFlight');
         Route::post('/update', [FlightController::class, 'updateFlight'])->name('flights.updateFlight');
+
+
+        Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
+
+
     });
 
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
@@ -126,8 +131,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
-
-    Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
 
 
 
