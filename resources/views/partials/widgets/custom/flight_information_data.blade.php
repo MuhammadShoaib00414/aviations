@@ -4149,7 +4149,7 @@
                                                                     </div>
                                                                     <div class="col">
                                                                         <div class="staffBtns d-flex text-end">
-                                                                            <button
+                                                                            <button type="button"
                                                                                 class="button bg-transparent border-0 ms-1">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                                     viewBox="0 0 24 24"
@@ -6721,7 +6721,8 @@ aria-modal="true">
             $('.sla-info-template').find('.iconMinus').hide();
 
             // Clone functionality
-            $(document).on('click', '.clonestaff', function() {
+            $(document).on('click', '.clonestaff', function(e) {
+                e.preventDefault();
                 console.log('Clone button clicked');
 
                 // Find the template row
@@ -6734,15 +6735,15 @@ aria-modal="true">
                     console.log('Cloned row:', clonedRow);
 
                     // Optionally reset values in cloned elements if needed
-                    clonedRow.find('input, select').each(function() {
-                        if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
-                            $(this).val(''); // Clear text and hidden inputs
-                            console.log('Reset value for input:', $(this));
-                        } else if ($(this).is('select')) {
-                            $(this).prop('selectedIndex', 0); // Reset select to first option
-                            console.log('Reset select for:', $(this));
-                        }
-                    });
+                    // clonedRow.find('input, select').each(function() {
+                    //     if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
+                    //         $(this).val(''); // Clear text and hidden inputs
+                    //         console.log('Reset value for input:', $(this));
+                    //     } else if ($(this).is('select')) {
+                    //         $(this).prop('selectedIndex', 0); // Reset select to first option
+                    //         console.log('Reset select for:', $(this));
+                    //     }
+                    // });
 
                     // Show the delete icon in the cloned row only
                     clonedRow.find('.iconMinus').show();
@@ -6753,6 +6754,7 @@ aria-modal="true">
                 } else {
                     console.log('Template row not found');
                 }
+                initDateTimePicker();
             });
 
             // Remove cloned template row
