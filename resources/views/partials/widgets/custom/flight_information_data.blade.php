@@ -6734,15 +6734,15 @@ aria-modal="true">
                     console.log('Cloned row:', clonedRow);
 
                     // Optionally reset values in cloned elements if needed
-                    clonedRow.find('input, select').each(function() {
-                        if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
-                            $(this).val(''); // Clear text and hidden inputs
-                            console.log('Reset value for input:', $(this));
-                        } else if ($(this).is('select')) {
-                            $(this).prop('selectedIndex', 0); // Reset select to first option
-                            console.log('Reset select for:', $(this));
-                        }
-                    });
+                    // clonedRow.find('input, select').each(function() {
+                    //     if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
+                    //         $(this).val(''); // Clear text and hidden inputs
+                    //         console.log('Reset value for input:', $(this));
+                    //     } else if ($(this).is('select')) {
+                    //         $(this).prop('selectedIndex', 0); // Reset select to first option
+                    //         console.log('Reset select for:', $(this));
+                    //     }
+                    // });
 
                     // Show the delete icon in the cloned row only
                     clonedRow.find('.iconMinus').show();
@@ -6753,6 +6753,7 @@ aria-modal="true">
                 } else {
                     console.log('Template row not found');
                 }
+                initDateTimePicker();
             });
 
             // Remove cloned template row
