@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
+use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
 use App\Models\HRM\RosterServiceClient;
@@ -86,7 +87,7 @@ class RosterController extends Controller
                 $decryptedId = decrypt($request->query('key'));
                 // Now you can use the decrypted ID, for example:
                 $selectedRoster = Roster::find($decryptedId);
-                // dd($selectedRoster);
+                // dd($decryptedId);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 $airlines = DB::table('airline')->get();
                 $draftPublishedAirline = Roster::get();
@@ -343,10 +344,11 @@ class RosterController extends Controller
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
                                 foreach ($uniqueUserIds as $userId) {
+                                    $emp_id  = Employee::where('user_id',$userId)->first();
                                     RosterServiceClient::create([
                                         'roster_id' => $roster->id,
                                         'roster_service_id' => $rosterService->id,
-                                        'employee_id' => $userId,
+                                        'employee_id' => $emp_id->id,//$userId,
                                         'is_active' => 0,
                                         'date' => $formattedDate,
                                         'time_in' => $formattedTimeIn,

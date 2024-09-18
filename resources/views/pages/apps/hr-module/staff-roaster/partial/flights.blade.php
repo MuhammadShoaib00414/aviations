@@ -212,7 +212,7 @@
                                                         @foreach ($employees as $index => $emp)
                                                             @php
                                                                 $employee = \DB::table('hrm_employees')
-                                                                    ->whereUserId($emp->employee_id)
+                                                                    ->where('id',$emp->employee_id)
                                                                     ->first();
                                                             @endphp
                                                             <tr>
