@@ -4149,7 +4149,7 @@
                                                                     </div>
                                                                     <div class="col">
                                                                         <div class="staffBtns d-flex text-end">
-                                                                            <button
+                                                                            <button type="button"
                                                                                 class="button bg-transparent border-0 ms-1">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                                     viewBox="0 0 24 24"
@@ -6721,7 +6721,8 @@ aria-modal="true">
             $('.sla-info-template').find('.iconMinus').hide();
 
             // Clone functionality
-            $(document).on('click', '.clonestaff', function() {
+            $(document).on('click', '.clonestaff', function(e) {
+                e.preventDefault();
                 console.log('Clone button clicked');
 
                 // Find the template row
