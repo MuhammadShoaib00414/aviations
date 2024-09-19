@@ -50,6 +50,9 @@ Route::post('/flight-watch/restore_multiple_flights', [FlightWatchController::cl
 Route::post('/flight-watch/get-mvt', [FlightWatchController::class, 'getMvt']);
 Route::post('/flight-watch/get-tab-msg', [FlightWatchController::class, 'getTabMessage']);
 
+Route::post('/flight-watch/update_flight_staff_list', [FlightWatchController::class, 'update_flight_staff_list'])->name('update_flight_staff_list');
+
+
 Route::get('/flight-watch/ajax-get-flight/{id}', function () {
    return  '';
 });
