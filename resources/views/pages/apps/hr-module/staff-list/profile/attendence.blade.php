@@ -28,7 +28,7 @@
                 $station = $airport ? $airport->iata_code : 'N/A';
 
                 // Fetching roster service details
-                $roster_service_employee = \App\Models\HRM\RosterServiceClient::where('employee_id', $user->id)
+                $roster_service_employee = \App\Models\HRM\RosterServiceClient::where('employee_id', $employee->id)
                     ->orderBy('date', 'asc') // Order by date
                     ->get();
 
