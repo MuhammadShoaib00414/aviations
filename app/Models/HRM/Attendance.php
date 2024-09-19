@@ -15,9 +15,9 @@ class Attendance extends Model
         return $this->belongsTo(Employee::class, 'employee_id');
     }
 
-    public function airline()
+    public function airport()
     {
-        return $this->belongsTo(Airline::class, 'airline_id');
+        return $this->belongsTo(Airport::class, 'airport_id');
     }
 
     public function roster()

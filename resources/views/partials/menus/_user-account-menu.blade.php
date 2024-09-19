@@ -1,3 +1,10 @@
+@php
+
+  $userId = Auth::user()->id;
+  $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
+  $attendance = \DB::table('attendances')->where('employee_id', $employee->id)->whereDate('date', \Carbon\Carbon::today())->first();
+
+@endphp
 <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
     <div class="menu-item px-3">
         <div class="menu-content d-flex align-items-center px-3">
@@ -14,16 +21,27 @@
                 <div class="fw-bold d-flex align-items-center fs-5">{{ Auth::user()->name}}</div>
                 <a href="#" class="fw-semibold text-muted text-hover-primary fs-7">{{ Auth::user()->email }}</a>
                 <span class="badge badge-light-success fw-bold fs-8 text-uppercase px-2 py-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
-                <div class="d-flex">
-                    <!-- Time In Button -->
-                    <button type="button" class="submitButton submitButton-green" onclick="timeIn()">
-                        Time In
-                    </button>
+                <div class="d-flex flex-column">
+                    @if($attendance)
+                        <p class="fw-bold">Time In: {{ \Carbon\Carbon::parse($attendance->time_in)->format('h:i A') ?? 'N/A' }}</p>
+                        @if($attendance->time_out)
+                            <p class="fw-bold">Time Out: {{ \Carbon\Carbon::parse($attendance->time_out)->format('h:i A') ?? 'N/A' }}</p>
+                        @endif
+                    @endif
 
-                    <!-- Time Out Button -->
-                    <button type="button" class="submitButton submitButton-red" onclick="timeOut()">
-                        Time Out
-                    </button>
+                    <div class="d-flex">
+                        @if(!$attendance || is_null($attendance->time_in))
+                            <!-- Time In Button (only show if time_in is not set) -->
+                            <button type="button" class="submitButton submitButton-green" onclick="timeIn()">
+                                Time In
+                            </button>
+                        @elseif(is_null($attendance->time_out))
+                            <!-- Time Out Button (only show if time_in is set but time_out is not set) -->
+                            <button type="button" class="submitButton submitButton-red" onclick="timeOut()">
+                                Time Out
+                            </button>
+                        @endif
+                    </div>
                 </div>
             </div>
 
@@ -66,14 +84,10 @@
             data: {
                 _token: '{{ csrf_token() }}'
             },
-            success: function(response) {
-                alert(response.success);
-                // You can dynamically hide Time In and show Time Out button here
-            },
-            error: function(response) {
-                alert(response.error);
-            }
+
         });
+
+        location.reload();
     }
 
     function timeOut() {
@@ -84,13 +98,7 @@
             data: {
                 _token: '{{ csrf_token() }}'
             },
-            success: function(response) {
-                alert(response.success);
-                // You can hide the Time Out button here after success
-            },
-            error: function(response) {
-                alert(response.error);
-            }
         });
+        location.reload();
     }
 </script>

@@ -51,6 +51,9 @@ use App\Models\HRM\AttachLicenseHistory;
 use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\LicenseApproval;
+use App\Imports\StaffImport;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
+
 
 class StaffController extends Controller
 {
@@ -434,7 +437,7 @@ class StaffController extends Controller
 
             // Show Attandanc
             $attendances = Attendance::where('employee_id', $id)
-                ->with(['employee', 'roster', 'airline']) // Load related data
+                ->with(['employee']) // Load related data
                 ->get();
 
 
@@ -1552,6 +1555,8 @@ class StaffController extends Controller
 
     public function storeMyDuties(Request $request)
     {
+
+
         $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
 
         $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
@@ -1567,14 +1572,12 @@ class StaffController extends Controller
     {
 
         $user = Auth::user();
-
-
         $employee = Employee::where('user_id', $user->id)->first();
 
         $attendance = Attendance::where('employee_id', $employee->id)
             ->whereDate('date', today())
             ->first();
-        dd($attendance);
+
         if ($attendance) {
             return redirect()->back()->with('error', 'You have already clocked in today.');
         }
@@ -1589,10 +1592,7 @@ class StaffController extends Controller
 
     public function timeOut(Request $request)
     {
-        // Get the current user
         $user = Auth::user();
-
-        // Find employee by user ID
         $employee = Employee::where('user_id', $user->id)->first();
 
         // Find today's attendance record
@@ -1601,15 +1601,71 @@ class StaffController extends Controller
             ->first();
 
         if (!$attendance) {
-            return redirect()->back()->with('error', 'You need to clock in first.');
+            return redirect()->back()->with('error', 'You need to Time in first.');
         }
-
-        // Update the time_out in the attendance record
         $attendance->time_out = now();
-        $attendance->updated_by = $user->id;
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
     }
+
+    // Upload Staff
+
+    public function uploadStaff()
+    {
+        return view('pages.apps.hr-module.staff-list.upload-staff');
+    }
+
+    public function storeUploadStaff(Request $request)
+    {
+
+        $staffData = Excel::toArray(new StaffImport, $request->file('file'));
+
+        foreach ($staffData[0] as $key => $row) {
+
+            // Skip header row
+            if ($key == 0) {
+                continue;
+            }
+
+            // Convert DOB and DOJ if they are in Excel date format
+            if (is_numeric($row[3])) { // DOB
+                $row[3] = Date::excelToDateTimeObject($row[3])->format('Y-m-d');
+            }
+            if (is_numeric($row[4])) { // DOJ
+                $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d');
+            }
+
+            // Save User data
+            $user = User::create([
+                'name' => $row[1] . ' ' . $row[2],  // Full Name
+                'email' => $row[7],                 // Email
+                'gender' => $row[10],               // Gender
+                'dob' => $row[3],                   // Date of Birth
+                'doj' => $row[4],                   // Date of Joining
+                'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
+                'position_id' => Position::where('name', $row[9])->first()->id ?? null,     // Position
+                'password' => Hash::make('123456'), // Default Password
+            ]);
+
+            // Save Employee data
+            Employee::create([
+                'user_id' => $user->id,
+                'first_name' => $row[1],            // First Name
+                'last_name' => $row[2],             // Last Name
+                'name' => $row[1] . ' ' . $row[2],  // Full Name
+                'dob' => $row[3],                   // Date of Birth
+                'gender' => $row[10],               // Gender
+                'email' => $row[7],                 // Email
+                'department_id' => Department::where('name', $row[8])->first()->id ?? null,  // Department
+                'password' => Hash::make('123456'), // Default Password for Employee
+                'created_by' => $user->id,          // Created by
+            ]);
+
+        }
+
+        return response()->json($staffData[0]);
+    }
+
 
 }
