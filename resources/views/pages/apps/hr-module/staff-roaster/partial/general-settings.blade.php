@@ -9,31 +9,31 @@
     <table class="table tableStandard my-2">
         <thead>
             <tr>
-                <td style="padding: 3px 8px!important;">
+                <td style="padding: 3px 8px!important;text-align:start !important">
                     <h3>General Settings</h3>
                 </td>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td style="padding: 3px 8px!important;">Staff Assignment</td>
-                <td style="padding: 3px 8px!important;"></td>
+                <td style="padding: 3px 8px!important;text-align:start !important">Staff Assignment</td>
+                <td style="padding: 3px 8px!important;text-align:start !important"></td>
             </tr>
             <tr>
-                <td style="padding: 3px 8px!important;">Max Hours</td>
-                <td style="padding: 3px 8px!important;">{{ $airportid->max_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">Max Hours</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->max_hours }}</td>
             </tr>
             <tr>
-                <td style="padding: 3px 8px!important;">Min Hours</td>
-                <td style="padding: 3px 8px!important;">{{ $airportid->min_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">Min Hours</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_hours }}</td>
             </tr>
             <tr>
-                <td style="padding: 3px 8px!important;">Min Rest Time</td>
-                <td style="padding: 3px 8px!important;">{{ $airportid->min_res_time }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">Min Rest Time</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_res_time }}</td>
             </tr>
             <tr>
-                <td style="padding: 3px 8px!important;">Airport License Check</td>
-                <td style="padding: 3px 8px!important;">
+                <td style="padding: 3px 8px!important;text-align:start !important">Airport License Check</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">
                     @if ($airportid->airport_license == 1)
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                             class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
@@ -54,8 +54,8 @@
             </tr>
             <tr>
 
-                <td style="padding: 3px 8px!important;">Airline License Check</td>
-                <td style="padding: 3px 8px!important;">
+                <td style="padding: 3px 8px!important;text-align:start !important">Airline License Check</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">
                     @if ($airportid->airport_license == 1)
                         <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
                             class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
@@ -80,7 +80,7 @@
     <table class="table tableStandard my-2">
         <thead>
             <tr>
-                <td style="padding: 3px 8px!important;">
+                <td style="padding: 3px 8px!important;text-align:start !important">
                     <h3>Manual Staff Assignment</h3>
                 </td>
             </tr>
@@ -119,11 +119,11 @@
                 @endphp
 
                 <tr>
-                    <td style="padding: 3px 8px!important;">
+                    <td style="padding: 3px 8px!important;width:25%">
                         <div class="BlueBg text-light py-1 rounded me-2 w-55px">
                             {{ $i++ }}. Flight</div>
                     </td>
-                    <td style="padding: 3px 8px!important;">
+                    <td style="padding: 3px 8px!important;text-align:start !important">
 
 
                         {{ $flight->flight_info ?? 'N/A' }} ( {{ $departure_airport->iata_code ?? 'N/A' }}
@@ -133,12 +133,12 @@
                 </tr>
 
                 <tr>
-                    <td style="padding: 3px 8px!important;">Services Assigned</td>
-                    <td style="padding: 3px 8px!important;">Staff Assigned</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">Services Assigned</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">Staff Assigned</td>
                 </tr>
                 <tr>
-                    <td style="padding: 3px 8px!important;">1) {{ $service->abbr}}</td>
-                    <td style="padding: 3px 8px!important;">1) {{$airport_name->iata_code}}-Mahesh Gur</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{ $service->abbr}}</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{$airport_name->iata_code}}-Mahesh Gur</td>
                 </tr>
             @endforeach
         </tbody>
