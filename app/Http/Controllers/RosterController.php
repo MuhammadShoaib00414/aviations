@@ -228,6 +228,7 @@ class RosterController extends Controller
         });
 
         $employees = User::where('type', 'employee')->get();
+// dd($employees);
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()

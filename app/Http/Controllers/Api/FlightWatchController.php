@@ -4031,7 +4031,7 @@ class FlightWatchController extends Controller
     public function update_flight_staff_list(Request $request)
     {
 
-        return $request->all();
+        dd($request->all());
         // Validate the incoming data
         $validatedData = $request->validate([
             'service_users' => 'required|array', // Assuming you're sending service user data as an array
