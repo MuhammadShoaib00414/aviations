@@ -33,13 +33,23 @@
         </div>
         <hr>
         <ul class="nav nav-tabs nav-line-tabs mt-4" role="tablist">
+            @if (request()->has('key'))
             <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}" data-bs-toggle="tab"
-                    href="#Roster"
+                <a
+                    href="staff-roster"
                     class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
                     Roster
                 </a>
             </li>
+            @else
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}"
+                    data-bs-toggle="tab" href="#Roster"
+                    class="{{ !request()->has('key') ? 'active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' : 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0' }}">
+                    Roster
+                </a>
+            </li>
+        @endif
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">

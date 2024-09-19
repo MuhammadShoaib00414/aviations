@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('employee_id')->constrained('hrm_employees')->onDelete('cascade');
-            $table->foreignId('airline_id')->nullable()->constrained('airline')->onDelete('cascade');
+            $table->foreignId('airport_id')->nullable()->constrained('airports')->onDelete('cascade');
             $table->foreignId('position_id')->nullable()->constrained('positions')->onDelete('cascade');
             $table->foreignId('department_id')->nullable()->constrained('departments')->onDelete('cascade');
             $table->date('date')->nullable();
