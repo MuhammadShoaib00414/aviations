@@ -1557,9 +1557,7 @@ class StaffController extends Controller
     public function storeMyDuties(Request $request)
     {
 
-
         $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
-
         $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
         $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
         $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;

@@ -222,6 +222,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Roster Hour Report
         Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
 
+        //Export Roster Report
+        Route::get('/export-roster-report', [StaffReportController::class, 'getExportRosterReport']);
+
+        // Staff Allocation Report
+        Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
+
 
 
         Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
