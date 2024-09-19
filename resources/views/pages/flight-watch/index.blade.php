@@ -15,7 +15,9 @@
 
     /*
     */
-
+    .flight_number_box_right,.flight_number_box_left{
+        width:25%!important;
+    }
     div#mergeFlightPopupModal .fade:not(.show) {
         display: none!important;
         opacity: 0;
