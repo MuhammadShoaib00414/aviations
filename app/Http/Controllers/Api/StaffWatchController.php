@@ -13,6 +13,9 @@ use App\Models\Admin\Messages;
 use App\Models\Catering;
 use App\Models\FlightSectorLdm;
 use App\Models\HRM\Employee;
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -205,86 +208,145 @@ class StaffWatchController extends Controller
         }*/
 
 
-        $airportId      = 343;
-        $airportId      = Airport::where('id', $airportId)->first();
-        $employees      = Employee::with(['leaves','notAvailable','rosterServices'])->where('is_active', 1)->get();
+        $airportId_id   = 343;
+        $airportId      = Airport::where('id', $airportId_id)->first();
+        $rosters        = Roster::select('id','airport_id','status')->where('airport_id', $airportId->id)
+                        ->where(function ($query) use ($startDate, $endDate) {
+                            $query->whereBetween(DB::raw('DATE(`from`)'), [$startDate, $endDate])
+                                ->orWhereBetween(DB::raw('DATE(`to`)'), [$startDate, $endDate]);
+                        })
+                        ->where('status', '1')
+                        ->get();
+
+        $employees      = Employee::with(['leaves','notAvailable'])
+                        ->wherehas('user', function($query) use ($airportId_id) {
+                            $query->where('airport_id', $airportId_id);
+                        })
+                        ->where('is_active', 1)
+                        ->get();
+
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
 
         foreach ($employees as $employee) {
-            $employee_name = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
+            $employee_name  = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
+            $is_unassigned  = true;
+            $roster_service = null;
 
             // Process leaves
-            foreach ($employee->leaves as $leave) {
-                $leaveStart     = Carbon::parse($leave->start_date);
-                $leaveEnd       = Carbon::parse($leave->end_date);
-                $jsonData[]     = [
-                    'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
-                    'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
-                    "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                    'className'     => "day_off",
-                    'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
+            if($employee->leaves->count() > 0) {
+                foreach ($employee->leaves as $leave) {
+                    $leaveStart     = Carbon::parse($leave->start_date);
+                    $leaveEnd       = Carbon::parse($leave->end_date);
+                    $jsonData[]     = [
+                        'start_date'    => [$leaveStart->year, $leaveStart->month - 1, $leaveStart->day, 0, 0, 0],
+                        'end_date'      => [$leaveEnd->year, $leaveEnd->month - 1, $leaveEnd->day, 23, 59, 0],
+                        "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                        'className'     => "day_off",
+                        'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='DAY OFF' data-from='{$leave->start_date} 00:00:00' data-to='{$leave->end_date} 23:59:00' data-rmks='{$leave->leave_reason}' data-airline=''>
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>DAY OFF</span>
                                         </div>
                                     </div>"
-                ];
+                    ];
+                }
+                $is_unassigned = false;
             }
 
             // Process Not Available
-            foreach ($employee->notAvailable as $not_avilable) {
-                $na_start_time  = Carbon::parse($not_avilable->from);
-                $na_end_time    = Carbon::parse($not_avilable->to);
-                $na_start       = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);
-                $na_end         = Carbon::parse($endDate)->setTime($na_end_time->hour, $na_end_time->minute, $na_end_time->second);
+            if($employee->notAvailable->count() > 0) {
+                foreach ($employee->notAvailable as $not_avilable) {
+                    $na_start_time = Carbon::parse($not_avilable->from);
+                    $na_end_time = Carbon::parse($not_avilable->to);
+                    $na_start = Carbon::parse($startDate)->setTime($na_start_time->hour, $na_start_time->minute, $na_start_time->second);
+                    $na_end = Carbon::parse($endDate)->setTime($na_end_time->hour, $na_end_time->minute, $na_end_time->second);
 
-                $jsonData[]     = [
-                    'start_date'    => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
-                    'end_date'      => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                    "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                    'className'     => "leave",
-                    'content'       => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline=''>
+                    $jsonData[] = [
+                        'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
+                        'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
+                        "group" => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                        'className' => "leave",
+                        'content' => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline=''>
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                                         </div>
                                     </div>"
-                ];
+                    ];
+                }
+                $is_unassigned = false;
             }
 
             // Roster Services
-            foreach ($employee->rosterServices as $service) {
-                $roster_service     = $service->service;
-                $service            = $roster_service->slaService;
-                $roster_flight      = $roster_service->flight;
-                $flight_start       = Carbon::parse($roster_flight->scheduled_departure_time);
-                $flight_end         = Carbon::parse($roster_flight->scheduled_arrival_time);
+            if($rosters->count() > 0) {
+                foreach ($rosters as $roster) {
+                    $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('roster_id', $roster->id)->get();
+                    if($roster_services) {
+                        foreach ($roster_services as $roster_service) {
 
-                $jsonData[] = [
-                    'start_date'    => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
-                    'end_date'      => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group"         => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                    'className'     => $service->abbr,
-                    'content'       => "<div class='row fw-flight-item' data-id='{$employee->id}' data-service_type='departure_service' data-airline_service_id='{$service->id}' data-sla='{$service->abbr}' data-flight_id='{$roster_flight->id}'>
+                            $roster_service = $roster_service->rosterService;
+                            $service        = $roster_service->slaService;
+                            $roster_flight  = $roster_service->flight;
+                            $flight_start   = Carbon::parse($roster_flight->scheduled_departure_time);
+                            $flight_end     = Carbon::parse($roster_flight->scheduled_arrival_time);
+
+                            $jsonData[] = [
+                                'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
+                                'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                                "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                                'className' => $service->abbr,
+                                'content' => "<div class='row fw-flight-item' data-id='{$employee->id}' data-service_type='departure_service' data-airline_service_id='{$service->id}' data-sla='{$service->abbr}' data-flight_id='{$roster_flight->id}'>
                                         <div class='col-12 flightStandard dep'>
                                             <span class='staff_watch_box_left'>{$service->abbr}</span>
                                             <span class='staff_watch_box_center_empty'></span>
                                             <span class='staff_watch_box_right'>{$roster_flight->flight_info}</span>
                                         </div>
                                     </div>"
-                ];
+                            ];
+                            $is_unassigned = false;
+                        }
+                    }
+                }
             }
 
+            // Roster Services
+            /*if($employee->rosterServices->count() > 0) {
+                foreach ($employee->rosterServices as $service) {
+                    $roster_service = $service->service;
+                    $service        = $roster_service->slaService;
+                    $roster_flight  = $roster_service->flight;
+                    $flight_start   = Carbon::parse($roster_flight->scheduled_departure_time);
+                    $flight_end     = Carbon::parse($roster_flight->scheduled_arrival_time);
+
+                    $jsonData[] = [
+                        'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
+                        'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                        "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                        'className' => $service->abbr,
+                        'content' => "<div class='row fw-flight-item' data-id='{$employee->id}' data-service_type='departure_service' data-airline_service_id='{$service->id}' data-sla='{$service->abbr}' data-flight_id='{$roster_flight->id}'>
+                                        <div class='col-12 flightStandard dep'>
+                                            <span class='staff_watch_box_left'>{$service->abbr}</span>
+                                            <span class='staff_watch_box_center_empty'></span>
+                                            <span class='staff_watch_box_right'>{$roster_flight->flight_info}</span>
+                                        </div>
+                                    </div>"
+                    ];
+                }
+                $is_unassigned = false;
+            }*/
+
             // Add employee to the timeline
-            $jsonData[] = [
-                'start_date'    => $start_datetime,
-                'end_date'      => $end_datetime,
-                "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                'className'     => "unassigned",
-                'content'       => "<div class='row fw-flight-item'>
+            if ($is_unassigned === true) {
+                $jsonData[] = [
+                    'start_date'    => $start_datetime,
+                    'end_date'      => $end_datetime,
+                    "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
+                    'className'     => "unassigned",
+                    'content'       => "<div class='row fw-flight-item'>
                                     <div class='col-12 flightStandard'>
                                         <span class='staff_watch_box_center_100'>Unassigned Staff</span>
                                     </div>
                                 </div>"
-            ];
+                ];
+            }
         }
 
         $response['start_visible_period']       = $startDate;
