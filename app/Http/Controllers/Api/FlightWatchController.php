@@ -4030,9 +4030,20 @@ class FlightWatchController extends Controller
 
     public function update_flight_staff_list(Request $request)
     {
-
         dd($request->all());
         // Validate the incoming data
+        
+        $employeeData = json_decode($request->input('employee_data'), true);
+         // Now you can also work with start and release times
+        $startDates = $request->input('start_date');
+        $startPlannedTimes = $request->input('start_planned_time');
+        $startActualTimes = $request->input('start_actual_time');
+
+        // Similarly, process release times
+        $releaseDates = $request->input('release_date');
+        $releasePlannedTimes = $request->input('release_planned_time');
+        $releaseActualTimes = $request->input('release_actual_time');
+        
         $validatedData = $request->validate([
             'service_users' => 'required|array', // Assuming you're sending service user data as an array
             'service_users.*' => 'exists:employees,id', // Ensure each user exists in the employees table
