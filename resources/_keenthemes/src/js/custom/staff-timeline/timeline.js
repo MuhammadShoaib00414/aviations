@@ -459,7 +459,7 @@ function drawVisualization() {
                 requestData = {
                     type: "GET",
                     dataType: "JSON",
-                    url: baseUrl + "/staff-watch/ajax-get-range",
+                    url: baseUrl + "/api/staff-watch/ajax-get-range",
                     data: {
                         airport_id: airportIDs,
                         airline_id: $("#airline").val(), //airlineIDs,
@@ -723,7 +723,7 @@ function updateTimeline () {
         requestData = {
             type: "GET",
             dataType: "JSON",
-            url: baseUrl + "/staff-watch/ajax-get-range",
+            url: baseUrl + "/api/staff-watch/ajax-get-range",
             data: {
                 airport_id: airportIDs,
                 airline_id: $("#airline").val(), //airlineIDs,
