@@ -51,9 +51,8 @@
                     @endphp
                     @foreach ($groupedRosters as $employeeId => $employeeRosters)
                         @php
-                            $employee = \App\Models\HRM\Employee::where('user_id', $employeeId)->first();
+                            $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
                         @endphp
-
                         <tr>
                             <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
                             <td style="padding: 3px 8px!important;" class="w-100 ps-0">
