@@ -3458,8 +3458,8 @@ class FlightWatchController extends Controller
             ->where('airline_id', $flight_details['airline_id'])
             ->get();
 
-        $trc                    = TRC::where('flight_id', $flight_details['id'])->first();
-        $flight_numbers         = FlightNumber::where('airline_id', $flight_details['airline_id'])->get();
+        $trc                    = TRC::where('flight_id',$flight_details['id'])->first();
+        $flight_numbers         = FlightNumber::with('departureAirport', 'arrivalAirport')->where('airline_id',$flight_details['airline_id'])->get();
         $flight_delays_master   = FlightDelays::where('flight_id', '=', $id)->get();
 
         $flight_delays = [];
