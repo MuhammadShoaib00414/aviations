@@ -226,6 +226,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
 
+        // Roster Hour Report
+        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
+
+        //Export Roster Report
+        Route::get('/export-roster-report', [StaffReportController::class, 'getExportRosterReport']);
+
+        // Staff Allocation Report
+        Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
+
+
 
         Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
         Route::post('/hr/leave-management/{id}', [LeaveController::class, 'update']);

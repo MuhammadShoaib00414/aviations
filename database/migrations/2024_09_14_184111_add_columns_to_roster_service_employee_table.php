@@ -13,9 +13,6 @@ return new class extends Migration
     {
         Schema::table('roster_service_employee', function (Blueprint $table) {
             // Adding new columns after 'date'
-            $table->string('actual_time_in')->nullable()->after('date');
-            $table->string('actual_time_out')->nullable()->after('actual_time_in');
-            $table->text('remark')->nullable()->after('actual_time_out');
             $table->string('sla_time_in')->nullable()->after('remark');
             $table->string('sla_time_out')->nullable()->after('sla_time_in');
             $table->string('dep_service')->nullable()->after('sla_time_out');

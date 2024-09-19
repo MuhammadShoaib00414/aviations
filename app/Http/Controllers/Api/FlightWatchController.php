@@ -4031,9 +4031,17 @@ class FlightWatchController extends Controller
     public function update_flight_staff_list(Request $request)
     {
         dd($request->all());
-        // Validate the incoming data
-        
-        $employeeData = json_decode($request->input('employee_data'), true);
+    
+       $flightSchedules = Flight::where('id',$request->flightId)->first();
+
+        $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
+        ->orWhere('arrival_airport_id', $flightSchedules->arrival_airport_id)
+        ->first();
+
+        $checkRoster = Roster::where('airport_id',$flight->arrival_airport_id)->orWhere('airport_id', $flightSchedules->arrival_airport_id)->exists();
+    
+
+       $employeeData = json_decode($request->input('employee_data'), true);
          // Now you can also work with start and release times
         $startDates = $request->input('start_date');
         $startPlannedTimes = $request->input('start_planned_time');
@@ -4043,21 +4051,23 @@ class FlightWatchController extends Controller
         $releaseDates = $request->input('release_date');
         $releasePlannedTimes = $request->input('release_planned_time');
         $releaseActualTimes = $request->input('release_actual_time');
-        
-        $validatedData = $request->validate([
-            'service_users' => 'required|array', // Assuming you're sending service user data as an array
-            'service_users.*' => 'exists:employees,id', // Ensure each user exists in the employees table
-            'departure_date' => 'required|date',
-            'start_time_sla' => 'nullable|date_format:H:i',
-            'start_time_pln' => 'nullable|date_format:H:i',
-            'start_time_act' => 'nullable|date_format:H:i',
-        ]);
 
-        // Here, you would process the validated data
-        // Save the data to the database, e.g., using a FlightNote or related model
-        // Assuming you have a model like FlightNote
-        foreach ($request->service_users as $serviceId => $userId) {
-            // Save or update data for each user
+        // $validatedData = $request->validate([
+        //     'service_users' => 'required|array', // Assuming you're sending service user data as an array
+        //     'service_users.*' => 'exists:employees,id', // Ensure each user exists in the employees table
+        //     'departure_date' => 'required|date',
+        //     'start_time_sla' => 'nullable|date_format:H:i',
+        //     'start_time_pln' => 'nullable|date_format:H:i',
+        //     'start_time_act' => 'nullable|date_format:H:i',
+        // ]);
+
+
+       if($checkRoster){
+        foreach ($employeeData as $key => $data) {
+            $serviceId = RosterService::where('service_id',$data['service_id'])->first();
+
+            $updateRoster = RosterServiceClient::where('roster_service_id',$serviceId->id)->where('employee_id',$data['employee_id'])->first();
+
             FlightNote::create([
                 'service_id' => $serviceId,
                 'user_id' => $userId,
@@ -4067,9 +4077,14 @@ class FlightWatchController extends Controller
                 'start_time_act' => $request->start_time_act,
             ]);
         }
+       }else{
+
+       }
+    
 
         return response()->json(['success' => 'Data saved successfully.']);
     }
+
 
 
     public function update_flight(Request $request)

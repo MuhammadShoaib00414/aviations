@@ -125,7 +125,7 @@
 
                                 </div>
                             </td>
-                            <td>{{ $slaService->name}}</td>
+                            <td>{{ $slaService->abbr}}</td>
                             <td>{{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}</td>
                             <td>{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}</td>
                             <td>{{ $rosEmployee->time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}</td>
@@ -138,7 +138,7 @@
                                         data-bs-toggle="modal"
                                         data-bs-target="#inputTime"
                                         data-roster-id="{{ $rosEmployee->id }}"
-                                        data-service-name="{{ $slaService->name }}"
+                                        data-service-name="{{ $slaService->abbr }}"
                                         data-flight-info="{{ $flight->flight_info }}"
                                         data-departure-airport="{{ $departureAirport->iata_code }}"
                                         data-arrival-airport="{{ $arrivalAirport->iata_code }}"
@@ -526,7 +526,7 @@
             });
             $('#inputTime').modal('hide');
             $('#myDuty').trigger('reset');
-            // location.reload();
+            location.reload();
         });
     });
 </script>

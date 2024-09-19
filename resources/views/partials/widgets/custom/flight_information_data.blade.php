@@ -6240,19 +6240,25 @@ aria-modal="true">
             return $(this).val();
         }).get();
 
+        var flightId = $('#flight_id').val() ?? '';
+        var airlineId = $('#airline_id').val() ?? '';
+
         // Perform the AJAX request
         $.ajax({
-            url: '/api/flight-watch/update_flight_staff_list',  // Laravel route for API call
+            url: '/api/flight-watch/update_flight_staff_list',  
             type: 'POST',
             data: {
-                _token: $('meta[name="csrf-token"]').attr('content'),  // CSRF token for security
-                employee_data: JSON.stringify(selectedEmployeeData),  // Pass employee data serialized as JSON
-                'start_date[]': startDates,  // Pass SLA start times as an array
-                'start_planned_time[]': startPlannedTimes,  // Pass planned times as an array
-                'start_actual_time[]': startActualTimes,  // Pass actual times as an array
-                'release_date[]': releaseDates,  // Pass SLA release times as an array
-                'release_planned_time[]': releasePlannedTimes,  // Pass planned release times as an array
-                'release_actual_time[]': releaseActualTimes  // Pass actual release times as an array
+                _token: $('meta[name="csrf-token"]').attr('content'),  
+                employee_data: JSON.stringify(selectedEmployeeData),  
+                'start_date[]': startDates,  
+                'start_planned_time[]': startPlannedTimes, 
+                'start_actual_time[]': startActualTimes,  
+                'release_date[]': releaseDates,  
+                'release_planned_time[]': releasePlannedTimes,  
+                'release_actual_time[]': releaseActualTimes,  
+                 flightId: flightId,
+                 airlineId: airlineId
+
             },
             traditional: true,  // Send arrays properly
             success: function(response) {

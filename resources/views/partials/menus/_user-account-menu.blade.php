@@ -2,7 +2,10 @@
 
   $userId = Auth::user()->id;
   $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
-  $attendance = \DB::table('attendances')->where('employee_id', $employee->id)->whereDate('date', \Carbon\Carbon::today())->first();
+  $attendance = \DB::table('attendances')
+    ->where('employee_id', $employee->id)
+    ->where('date', now()->format('j-M-y')) // Format today's date to match the stored format
+    ->first();
 
 @endphp
 <div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-800 menu-state-bg menu-state-color fw-semibold py-4 fs-6 w-275px" data-kt-menu="true">
