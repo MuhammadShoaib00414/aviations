@@ -4126,7 +4126,6 @@
                                                                     <div class="col-8 p-0">
                                                                         <div class="input-group">
                                                                             <select type="text"
-                                                                                name="text"
                                                                                 autocomplete="off"
                                                                                 class="h-25px assigned-staff input rounded"
                                                                                 name="service_{{ $service->id }}_users[]"
@@ -4198,7 +4197,7 @@
                                                                     <div class="col-6 d-flex mb-2">
                                                                         <input type="text"
                                                                             id="start_time_sla"
-                                                                            name="departure_date"
+                                                                            name="start_time_sla[]"
                                                                             value="{{ $timeIn }}"
                                                                             autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
@@ -4217,7 +4216,7 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="start_time_pln"
-                                                                                name="text"
+                                                                                name="start_time_pln[]"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4249,7 +4248,7 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="start_time_act"
-                                                                                name="text"
+                                                                                name="start_time_act[]"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4284,7 +4283,7 @@
                                                                     <div class="col-6 d-flex mb-2">
                                                                         <input type="text"
                                                                             id="release_time_sla"
-                                                                            name="arrival_date"
+                                                                            name="release_time_sla[]"
                                                                             value="{{ $timeOut }}"
                                                                             autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
@@ -4303,12 +4302,12 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="release_time_pln"
-                                                                                name="text" value=""
+                                                                                name="release_time_pln[]" value=""
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
-                                                                        <a id="copy_sla_release_time"
-                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                        <a id=""
+                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
                                                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                                                 fill="none"
                                                                                 viewBox="0 0 24 24"
@@ -4335,12 +4334,12 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="release_time_act"
-                                                                                name="text"
+                                                                                name="release_time_act[]"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
-                                                                        <a id="copy_act_release_time"
-                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                        <a id=""
+                                                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
                                                                             <svg xmlns="http://www.w3.org/2000/svg"
                                                                                 fill="none"
                                                                                 viewBox="0 0 24 24"
@@ -4388,7 +4387,7 @@
                                                             <div class="row">
                                                                 <div class="col-8 p-0">
                                                                     <div class="input-group">
-                                                                        <select type="text" name="text"
+                                                                        <select type="text"
                                                                             autocomplete="off"
                                                                             class="h-25px assigned-staff input rounded"
                                                                             name="service_{{ $service->id }}_users[]"
@@ -4396,7 +4395,7 @@
 
                                                                             @foreach ($employees as $employee)
                                                                                 @php $userDetails = $employeeDetails->get($employee->id);
-                                                                                   $emp_id  = Employee::where('user_id',$employee->id)->first();
+                                                                                   $emp_id  = \DB::table('hrm_employees')->where('user_id',$employee->id)->first();
                                                                                 @endphp
                                                                                 @if ($userDetails)
                                                                                     <option>Select Staff</option>
@@ -4454,7 +4453,7 @@
                                                                 </div>
                                                                 <div class="col-6 d-flex mb-2">
                                                                     <input type="text" id="start_time_sla"
-                                                                        name="departure_date"
+                                                                        name="start_time_sla[]"
                                                                         value="{{ $timeIn }}"
                                                                         autocomplete="off"
                                                                         class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
@@ -4471,7 +4470,7 @@
                                                                 <div class="col-6 d-flex">
                                                                     <div class="no-padding">
                                                                         <input type="text" id="start_time_pln"
-                                                                            name="text" autocomplete="off"
+                                                                            name="start_time_pln[]" autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
                                                                     <a id=""
@@ -4499,7 +4498,7 @@
                                                                 <div class="col-6 mt-2 d-flex">
                                                                     <div class="no-padding">
                                                                         <input type="text" id="start_time_act"
-                                                                            name="text" autocomplete="off"
+                                                                            name="start_time_act[]" autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
                                                                     <a id=""
@@ -4529,7 +4528,7 @@
                                                                 </div>
                                                                 <div class="col-6 d-flex mb-2">
                                                                     <input type="text" id="release_time_sla"
-                                                                        name="arrival_date"
+                                                                        name="release_time_sla[]"
                                                                         value="{{ $timeOut }}"
                                                                         autocomplete="off"
                                                                         class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
@@ -4546,12 +4545,12 @@
                                                                 <div class="col-6 d-flex">
                                                                     <div class="no-padding">
                                                                         <input type="text" id="release_time_pln"
-                                                                            name="text" value=""
+                                                                            name="release_time_pln[]" value=""
                                                                             autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
-                                                                    <a id="copy_sla_release_time"
-                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                    <a id=""
+                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
                                                                         <svg xmlns="http://www.w3.org/2000/svg"
                                                                             fill="none" viewBox="0 0 24 24"
                                                                             stroke-width="1.5" stroke="currentColor"
@@ -4575,11 +4574,11 @@
                                                                 <div class="col-6 d-flex mt-2">
                                                                     <div class="no-padding">
                                                                         <input type="text" id="release_time_act"
-                                                                            name="text" autocomplete="off"
+                                                                            name="release_time_act[]" autocomplete="off"
                                                                             class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                     </div>
-                                                                    <a id="copy_act_release_time"
-                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                                    <a id=""
+                                                                        class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
                                                                         <svg xmlns="http://www.w3.org/2000/svg"
                                                                             fill="none" viewBox="0 0 24 24"
                                                                             stroke-width="1.5" stroke="currentColor"
@@ -6163,10 +6162,48 @@ aria-modal="true">
 
 <script>
    $(document).ready(function() {
+    // $('#update_data').on('click', function(e) {
+    //     e.preventDefault();
+
+    //     // Gather the necessary data
+    //     let selectedEmployeeData = [];
+
+    //     // Loop through each select box to get selected employee IDs
+    //     $('select[name^="service_"]').each(function() {
+    //         selectedEmployeeData.push({
+    //             service_id: $(this).attr('name').match(/\d+/)[0], // Extract the service ID from the name attribute
+    //             employee_id: $(this).val() // Get the selected employee
+    //         });
+    //     });
+
+    //     // Get other data such as start times, etc.
+    //     let startTimeSla = $('#start_time_sla').val();
+    //     let startTimePln = $('#start_time_pln').val();
+    //     let startTimeAct = $('#start_time_act').val();
+
+    //     // Make the AJAX call
+    //     $.ajax({
+    //         url: '/api/flight-watch/update_flight_staff_list',  // Your Laravel route URL
+    //         type: 'POST',
+    //         data: {
+    //             _token: $('meta[name="csrf-token"]').attr('content'),  // Add CSRF token
+    //             employee_data: selectedEmployeeData,
+    //             start_time_sla: startTimeSla,
+    //             start_time_pln: startTimePln,
+    //             start_time_act: startTimeAct
+    //         },
+    //         success: function(response) {
+    //             alert('Data saved successfully!');
+    //         },
+    //         error: function(response) {
+    //             alert('An error occurred while saving the data.');
+    //         }
+    //     });
+    // });
     $('#update_data').on('click', function(e) {
         e.preventDefault();
 
-        // Gather the necessary data
+            // Gather the necessary data
         let selectedEmployeeData = [];
 
         // Loop through each select box to get selected employee IDs
@@ -6177,30 +6214,65 @@ aria-modal="true">
             });
         });
 
-        // Get other data such as start times, etc.
-        let startTimeSla = $('#start_time_sla').val();
-        let startTimePln = $('#start_time_pln').val();
-        let startTimeAct = $('#start_time_act').val();
+        // Get start times by looping through inputs with the same name (arrays)
+        let startDates = $('input[name="start_time_sla[]"]').map(function() {
+            return $(this).val();
+        }).get();
 
-        // Make the AJAX call
+        let startPlannedTimes = $('input[name="start_time_pln[]"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        let startActualTimes = $('input[name="start_time_act[]"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        // Get release times
+        let releaseDates = $('input[name="release_time_sla[]"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        let releasePlannedTimes = $('input[name="release_time_pln[]"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        let releaseActualTimes = $('input[name="release_time_act[]"]').map(function() {
+            return $(this).val();
+        }).get();
+
+        var flightId = $('#flight_id').val() ?? '';
+        var airlineId = $('#airline_id').val() ?? '';
+
+        // Perform the AJAX request
         $.ajax({
-            url: '/api/flight-watch/update_flight_staff_list',  // Your Laravel route URL
+            url: '/api/flight-watch/update_flight_staff_list',  
             type: 'POST',
             data: {
-                _token: $('meta[name="csrf-token"]').attr('content'),  // Add CSRF token
-                employee_data: selectedEmployeeData,
-                start_time_sla: startTimeSla,
-                start_time_pln: startTimePln,
-                start_time_act: startTimeAct
+                _token: $('meta[name="csrf-token"]').attr('content'),  
+                employee_data: JSON.stringify(selectedEmployeeData),  
+                'start_date[]': startDates,  
+                'start_planned_time[]': startPlannedTimes, 
+                'start_actual_time[]': startActualTimes,  
+                'release_date[]': releaseDates,  
+                'release_planned_time[]': releasePlannedTimes,  
+                'release_actual_time[]': releaseActualTimes,  
+                 flightId: flightId,
+                 airlineId: airlineId
+
             },
+            traditional: true,  // Send arrays properly
             success: function(response) {
                 alert('Data saved successfully!');
             },
             error: function(response) {
+                console.error('Error:', response);  // Log the error response
                 alert('An error occurred while saving the data.');
             }
         });
     });
+
+
+
 });
 
     $(function() {
@@ -6228,9 +6300,17 @@ aria-modal="true">
         }
 
         // Copy SLA Release Time to PLN Release Time
-        document.getElementById('copy_sla_release_time').addEventListener('click', function() {
-            copyTime('release_time_sla', 'release_time_pln');
-        });
+        //document.getElementById('copy_sla_release_time').addEventListener('click', function() {
+        //    copyTime('release_time_sla', 'release_time_pln');
+        // });
+
+        // Copy SLA Release Time to PLN Release Time
+        var actStartTimeElements = document.getElementsByClassName('copy_sla_release_time');
+        for (var i = 0; i < actStartTimeElements.length; i++) {
+            actStartTimeElements[i].addEventListener('click', function() {
+                copyTime('release_time_sla', 'release_time_pln', this);
+            });
+        }
 
         // Copy PLN Start Time to ACT Start Time
         // document.getElementById('copy_act_start_time').addEventListener('click', function() {
@@ -6246,9 +6326,17 @@ aria-modal="true">
         }
 
         // Copy PLN Release Time to ACT Release Time
-        document.getElementById('copy_act_release_time').addEventListener('click', function() {
-            copyTime('release_time_pln', 'release_time_act');
-        });
+        // document.getElementById('copy_act_release_time').addEventListener('click', function() {
+        //     copyTime('release_time_pln', 'release_time_act');
+        // });
+
+         // Copy PLN Release Time to ACT Release Time
+        var actStartTimeElements = document.getElementsByClassName('copy_act_release_time');
+        for (var i = 0; i < actStartTimeElements.length; i++) {
+            actStartTimeElements[i].addEventListener('click', function() {
+                copyTime('release_time_pln', 'release_time_act', this);
+            });
+        }
 
         $('.dmyDatepicker').datetimepicker({
             format: 'd-M-Y',
