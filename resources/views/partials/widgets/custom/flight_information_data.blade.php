@@ -4089,14 +4089,18 @@
                                                     array_filter($selected_employee_ids, function ($id) use (
                                                         $employeeDetails,
                                                     ) {
+
                                                         return $employeeDetails->has($id);
                                                     }),
                                                 );
+
                                             @endphp
 
+
                                             @if ($selectedUserCount > 0)
+                                            <div id="sla-info-container">
                                                 @foreach ($selected_employee_ids as $index => $data)
-                                                <div id="sla-info-container">
+
                                                     <div class="col-sm-12 no-padding sla-info sla-info-template">
                                                         <div class="row justify-content-evenly">
                                                             <div class="col-lg-3 col-sm-6 p-0">
@@ -4125,25 +4129,26 @@
                                                                 <div class="row">
                                                                     <div class="col-8 p-0">
                                                                         <div class="input-group">
+
                                                                             <select type="text"
                                                                                 autocomplete="off"
                                                                                 class="h-25px assigned-staff input rounded"
                                                                                 name="service_{{ $service->id }}_users[]"
                                                                                 required>
                                                                                 @foreach ($employees as $employee)
-                                                                                    @php $userDetails = $employeeDetails->get($employee->id);
+                                                                                    @php
+                                                                                    $userDetails = $employeeDetails->get($employee->id);
+
                                                                                     $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
                                                                                     @endphp
-                                                                                    @if ($userDetails)
+
                                                                                         <option
                                                                                             value="{{ $emp_id->id }}"
                                                                                             {{ $emp_id->id == $data ? 'selected' : '' }}>
 
-                                                                                            {{ $userDetails->first_name }}
-                                                                                            -
-                                                                                            {{ $userDetails->last_name }}
+                                                                                            {{ $employee->name }}
+
                                                                                         </option>
-                                                                                    @endif
                                                                                 @endforeach
                                                                             </select>
                                                                         </div>
@@ -4357,8 +4362,9 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
+
                                                 @endforeach
+                                            </div>
                                                 @else
                                                 <div id="sla-info-container">
                                                 <div class="col-sm-12 no-padding sla-info sla-info-template">
@@ -4400,8 +4406,7 @@
                                                                                 @if ($userDetails)
                                                                                     <option>Select Staff</option>
                                                                                     <option
-                                                                                        value="{{ $emp_id->id }}"
-                                                                                        {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
+                                                                                        value="{{ $emp_id->id }}">
                                                                                         {{ $userDetails->first_name }}
                                                                                         -
                                                                                         {{ $userDetails->last_name }}
@@ -6215,7 +6220,7 @@ aria-modal="true">
         });
 
         // Get start times by looping through inputs with the same name (arrays)
-        let startDates = $('input[name="start_time_sla[]"]').map(function() {
+        let startSlaTimes = $('input[name="start_time_sla[]"]').map(function() {
             return $(this).val();
         }).get();
 
@@ -6228,7 +6233,7 @@ aria-modal="true">
         }).get();
 
         // Get release times
-        let releaseDates = $('input[name="release_time_sla[]"]').map(function() {
+        let releaseSlaDates = $('input[name="release_time_sla[]"]').map(function() {
             return $(this).val();
         }).get();
 
@@ -6245,17 +6250,17 @@ aria-modal="true">
 
         // Perform the AJAX request
         $.ajax({
-            url: '/api/flight-watch/update_flight_staff_list',  
+            url: '/api/flight-watch/update_flight_staff_list',
             type: 'POST',
             data: {
-                _token: $('meta[name="csrf-token"]').attr('content'),  
-                employee_data: JSON.stringify(selectedEmployeeData),  
-                'start_date[]': startDates,  
-                'start_planned_time[]': startPlannedTimes, 
-                'start_actual_time[]': startActualTimes,  
-                'release_date[]': releaseDates,  
-                'release_planned_time[]': releasePlannedTimes,  
-                'release_actual_time[]': releaseActualTimes,  
+                _token: $('meta[name="csrf-token"]').attr('content'),
+                employee_data: JSON.stringify(selectedEmployeeData),
+                'start__sla_date[]': startSlaTimes,
+                'start_planned_time[]': startPlannedTimes,
+                'start_actual_time[]': startActualTimes,
+                'release_sla_date[]': releaseSlaDates,
+                'release_planned_time[]': releasePlannedTimes,
+                'release_actual_time[]': releaseActualTimes,
                  flightId: flightId,
                  airlineId: airlineId
 

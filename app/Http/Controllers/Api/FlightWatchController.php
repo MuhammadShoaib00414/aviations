@@ -3574,7 +3574,7 @@ class FlightWatchController extends Controller
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
-            ->keyBy('user_id');
+            ->keyBy('id');
 
         if ($departureCombinedData->isEmpty()) {
             return response()->json(['message' => 'No records found.'], 404);
@@ -4030,8 +4030,7 @@ class FlightWatchController extends Controller
 
     public function update_flight_staff_list(Request $request)
     {
-        dd($request->all());
-    
+       
        $flightSchedules = Flight::where('id',$request->flightId)->first();
 
         $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
@@ -4039,7 +4038,7 @@ class FlightWatchController extends Controller
         ->first();
 
         $checkRoster = Roster::where('airport_id',$flight->arrival_airport_id)->orWhere('airport_id', $flightSchedules->arrival_airport_id)->exists();
-    
+
 
        $employeeData = json_decode($request->input('employee_data'), true);
          // Now you can also work with start and release times
@@ -4080,7 +4079,7 @@ class FlightWatchController extends Controller
        }else{
 
        }
-    
+
 
         return response()->json(['success' => 'Data saved successfully.']);
     }
