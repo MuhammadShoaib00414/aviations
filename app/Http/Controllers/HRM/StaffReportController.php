@@ -92,17 +92,21 @@ class StaffReportController extends Controller
                     $query->where('airport_id', $request->airport_id);
                 }
             })
-            ->whereHas('rosterService', function ($query) use ($request) {
-                if ($request->sla_service_id) {
-                    $query->where('service_id', $request->sla_service_id);
-                }
-            })
+//            ->whereHas('rosterService', function ($query) use ($request) {
+//                if ($request->sla_service_id) {
+//                    $query->where('service_id', $request->sla_service_id);
+//                }
+//            })
             ->get();
+
+
+
 
         // Prepare the data to send as a response
         $data = $rosters->map(function ($roster) {
 
             $airline_id = json_decode($roster->roster->airline_id);
+
             // Airline Logo
             $airline = Airline::where('id', $airline_id)->first();
             $airline_logo_url = asset('storage/airline_img/' . $airline->picture);
@@ -135,7 +139,9 @@ class StaffReportController extends Controller
             $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
 
             // staff number
-            $staff_number = $roster->employee->employee_id;
+            $employee = Employee::where('id', $roster->employee_id)->first();
+            $staff_number = $employee->employee_id;
+
 
             return [
                 'airline_logo' => $airline_logo_url,
@@ -147,8 +153,8 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number ?? '-',
-                'first_name' => $roster->employee->first_name ?? '-',
-                'last_name' => $roster->employee->last_name ?? '-',
+                'first_name' => $employee->first_name ?? '-',
+                'last_name' => $employee->last_name ?? '-',
                 'position' => $roster->employee->position->name ?? '-',
                 'base' => $roster->roster->airport->iata_code ?? '-',
                 'service' => $slaService->abbr ?? '-',
@@ -208,7 +214,9 @@ class StaffReportController extends Controller
 
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
-                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                        $emp = Employee::where('id', $employee->employee_id)->first();
+
+                        return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
                     // Fill in "Unassigned" for the remaining slots if necessary
@@ -252,13 +260,6 @@ class StaffReportController extends Controller
     }
 
 
-
-
-
-
-
-
-
     // Staff Allocation Report
     public function getStaffAllocationReport()
     {
@@ -266,6 +267,7 @@ class StaffReportController extends Controller
         $allServices = Service::all();
 
         $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
+//        dd($rosterServices);
 
         $data = $rosterServices->map(function ($rosterService) use ($allServices) {
             // Get Flight Details
@@ -300,9 +302,13 @@ class StaffReportController extends Controller
                         $requiredStaff = $slaService->arr_staff_req;
                     }
 
+
+
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
-                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                         $emp = Employee::where('id', $employee->employee_id)->first();
+
+                        return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
                     // Fill in "Unassigned" for the remaining slots if necessary
@@ -330,9 +336,6 @@ class StaffReportController extends Controller
 
         return response()->json($data);
     }
-
-
-
 
 
 }
