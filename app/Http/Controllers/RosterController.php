@@ -13,6 +13,10 @@ use App\Models\User;
 use Illuminate\Support\Facades\Crypt;
 use Carbon\CarbonInterval;
 
+use App\Models\HRM\Shift;
+use App\Models\HRM\Condition;
+use App\Models\HRM\Airline;
+
 class RosterController extends Controller
 {
     /**
@@ -78,9 +82,58 @@ class RosterController extends Controller
 
     public function index(Request $request)
     {
+        $conditions = Condition::all();
+        $employees = Employee::with(['user.airport'])->get();
+        $shifts = Shift::all();
+        $airlines = Airline::all();
+        $sla = DB::table('services')->select('abbr', 'id')->get();
+
+        $QueryTabData = RosterServiceClient::join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->join('airline', 'roster_service_employee.airline_id', '=', 'airline.id')
+            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->select(
+                'hrm_employees.first_name',
+                'hrm_employees.last_name',
+                'airline.iata as airline_iata_code',
+                'airline.icao as airline_icao_code',
+                'conditions.name as condition_name',
+                'roster_service_employee.time_in as time_in',
+                'roster_service_employee.time_out as time_out',
+                'roster_service_employee.actual_time_in as actual_time_in',
+                'roster_service_employee.actual_time_out as actual_time_out',
+                'roster_service_employee.remark as remark',
+            )
+            ->get();
+
+            $listData = RosterServiceClient::join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->join('airline', 'roster_service_employee.airline_id', '=', 'airline.id')
+            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
+            ->join('shifts', 'roster_service_employee.shift_id', '=', 'shifts.id')
+            ->select(
+                'hrm_employees.first_name',
+                'hrm_employees.last_name',
+                'hrm_employees.company as company',
+                'hrm_employees.staff_no as staff_no',
+                'airline.iata as airline_iata_code',
+                'airline.icao as airline_icao_code',
+                'conditions.name as condition_name',
+                'roster_service_employee.time_in as time_in',
+                'roster_service_employee.time_out as time_out',
+                'roster_service_employee.actual_time_in as actual_time_in',
+                'roster_service_employee.actual_time_out as actual_time_out',
+                'roster_service_employee.remark as remark',
+                'roster_service_employee.created_at as created_at',
+                'roster_service_employee.updated_at as updated_at',
+                'positions.name as position_name',
+                'shifts.shift_name as shift_name'
+                
+            )->get();
+
         // Check if the encrypted key is present in the request
         $decryptedId = null;
         if ($request->has('key')) {
+
             try {
                 // dd('sa');
                 // Decrypt the key to get the original ID
@@ -89,7 +142,7 @@ class RosterController extends Controller
                 $selectedRoster = Roster::find($decryptedId);
                 // dd($decryptedId);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
-                $airlines = DB::table('airline')->get();
+                // $airlines = DB::table('airline')->get();
                 $draftPublishedAirline = Roster::get();
                 // Staff roster
                 $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
@@ -105,7 +158,13 @@ class RosterController extends Controller
                     'groupedRosters',
                     'groupedFlightRosters',
                     'draftPublishedAirline',
-                    'selectedRoster' // This is the roster fetched using the decrypted ID
+                    'employees',
+                    'conditions',
+                    'shifts',
+                    'selectedRoster',
+                    'listData',
+                    'sla',
+                    'QueryTabData' // This is the roster fetched using the decrypted ID
                 ));
 
                 // If needed, pass the selected roster or other details to the view
@@ -131,7 +190,6 @@ class RosterController extends Controller
                 // dd($rosterID);
                 $groupedRosters = $rosters->whereIn('roster_id', $selectedRoster)->groupBy('employee_id');
                 // dd($groupedRosters);
-
                 // Flight roster
                 $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
                 // Pass all necessary data to the view, including the decrypted ID if available
@@ -142,7 +200,10 @@ class RosterController extends Controller
                     'groupedRosters',
                     'groupedFlightRosters',
                     'draftPublishedAirline',
-                    'selectedRoster' // This is the roster fetched using the decrypted ID
+                    'selectedRoster',
+                    'listData',
+                    'sla',
+                    'QueryTabData' // This is the roster fetched using the decrypted ID
                 ));
 
                 // If needed, pass the selected roster or other details to the view
@@ -158,7 +219,7 @@ class RosterController extends Controller
 
         // Existing code to fetch data
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
-        $airlines = DB::table('airline')->get();
+        // $airlines = DB::table('airline')->get();
         $draftPublishedAirline = Roster::get();
         // Staff roster
         $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
@@ -167,15 +228,25 @@ class RosterController extends Controller
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
         $groupedRosters = $rosters->whereIn('roster_id', $selectedRosters)->groupBy('employee_id');
+
+        
+        
+        
+            // dd($listData);
         // Pass all necessary data to the view, including the decrypted ID if available
         return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
             'airports',
-            'airlines',
             'rosters',
             'groupedRosters',
             'groupedFlightRosters',
             'draftPublishedAirline',
-            'selectedRoster' // This is the roster fetched using the decrypted ID
+            'selectedRoster', // This is the roster fetched using the decrypted ID
+            'employees',
+            'shifts',
+            'conditions',
+            'airlines',
+            'sla',
+            'QueryTabData','listData'
         ));
     }
 
@@ -228,6 +299,7 @@ class RosterController extends Controller
         });
 
         $employees = User::where('type', 'employee')->get();
+// dd($employees);
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
@@ -399,7 +471,52 @@ class RosterController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request->all());
+        $validatedData = $request->validate([
+            'employee_id.*' => 'required', 
+            'condition_id.*' => 'required',
+            'airline_id.*' => 'required',
+            'shift_id.*' => 'required',
+            'time_in.*' => 'required|date_format:H:i',
+            'time_out.*' => 'required|date_format:H:i',
+            'date.*' => 'required|date',
+            'remarks.*' => 'nullable',
+            'sla_id.*' => 'nullable|string',
+        ]);
+
+
+        foreach ($request->employee_id as $index => $employeeId) {
+            $date = $request->date[$index];
+            $timeIn = \Carbon\Carbon::parse($date . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
+            $timeOut = \Carbon\Carbon::parse($date . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+            $sla = $request->has('sla_id') && isset($request->sla_id[$index]) ? $request->sla_id[$index] : null;
+
+            $employee = \App\Models\Employee::find($employeeId);
+            $userId = $employee->user_id;
+
+            RosterServiceClient::create([
+                'employee_id' => $employeeId,
+                'condition_id' => $request->condition_id[$index],
+                'airline_id' => $request->airline_id[$index],
+                'shift_id' => $request->shift_id[$index],
+                'time_in' => $timeIn,
+                'time_out' => $timeOut,
+                // 'date' => \Carbon\Carbon::parse($request->date[$index])->format('Y-m-d'),
+                'date' => !empty($request->date[$index]) ? \Carbon\Carbon::parse($request->date[$index])->format('Y-m-d') : null,
+                'remark' => $request->remarks[$index] ?? null,
+                'sla_id' => $sla,
+                'entry_time' => now(),
+                // 'user_id' => Auth::user()->id,
+                'user_id' => $userId,
+                'roster_type_id' => 2,
+                'is_active' => 1,
+                'updated_at' => null,
+
+            ]);
+        }
+
+
+        return redirect()->back()->with('success', 'Records saved successfully!');
     }
 
     /**

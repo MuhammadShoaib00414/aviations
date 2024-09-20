@@ -145,6 +145,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
+        
+        Route::post('/update-actual-times', [StaffController::class, 'updateActualTimes'])->name('update.actual.times');
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
         Route::get('/hr/selecedPositions', [StaffController::class, 'selecedPositions'])->name('selecedPositions');
@@ -183,6 +185,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
+        //Conditions
+        Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
+        Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
+
         // My Duties
         Route::get('/hr/my-duties', [StaffController::class, 'myDuties'])->name('my-duties');
         Route::post('/hr/store-my-duties', [StaffController::class, 'storeMyDuties'])->name('store-my-duties');
@@ -199,6 +205,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/department', MainDepartmentController::class);
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
+
+        Route::get('/Shifts', [MainDepartmentController::class, 'shift_index'])->name('shift.index');
+        Route::post('/Shifts/store', [MainDepartmentController::class, 'shift_store'])->name('shift.store');
+        Route::put('/Shifts/{id}/update', [MainDepartmentController::class, 'shift_update'])->name('shift.update');
 
         // Attendance TimeIn & TimeOut
         Route::post('/time-in', [StaffController::class, 'timeIn'])->name('time.in');
@@ -225,6 +235,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff Report Module
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
+
+        // Roster Hour Report
+        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
+
+        //Export Roster Report
+        Route::get('/export-roster-report', [StaffReportController::class, 'getExportRosterReport']);
+
+        // Staff Allocation Report
+        Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
+
 
 
         Route::get('/hr/leave-management/{id}', [LeaveController::class, 'show']);
@@ -442,7 +462,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('admin/airline/library/edit-library/{id}', [AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');
         Route::delete('/delete-library/{id}', [AirlineLibraryController::class, 'delete_library'])->name('delete_library');
 
-        Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
+        // Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
 
 //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');

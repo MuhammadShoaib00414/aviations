@@ -125,7 +125,7 @@
 
                                 </div>
                             </td>
-                            <td>{{ $slaService->name}}</td>
+                            <td>{{ $slaService->abbr}}</td>
                             <td>{{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}</td>
                             <td>{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}</td>
                             <td>{{ $rosEmployee->time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}</td>
@@ -138,7 +138,7 @@
                                         data-bs-toggle="modal"
                                         data-bs-target="#inputTime"
                                         data-roster-id="{{ $rosEmployee->id }}"
-                                        data-service-name="{{ $slaService->name }}"
+                                        data-service-name="{{ $slaService->abbr }}"
                                         data-flight-info="{{ $flight->flight_info }}"
                                         data-departure-airport="{{ $departureAirport->iata_code }}"
                                         data-arrival-airport="{{ $arrivalAirport->iata_code }}"
@@ -154,6 +154,7 @@
                 </table>
             </div>
         </div>
+
         <div class="tab-pane fade" id="OfficeDuties">
             <div class="row mt-2">
                 <div class="col searchCol">
@@ -163,13 +164,13 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" id="services-search-input" class="input rounded py-2 w-250px ps-15"
-                               placeholder="Search">
+                            placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
+                            data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -177,8 +178,8 @@
                             Export Report
                         </button>
                         <div id="kt_datatable_export_menu"
-                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                             data-kt-menu="true">
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                     clipboard</a>
@@ -203,41 +204,169 @@
             <div class="table-responsive">
                 <table class="table mt-1 tableStandard" id="">
                     <thead class="text-center">
-                    <tr>
-                        <th class="px-5 align-middle text-center w-1">No.</th>
-                        <th class="px-5" scope="col">Staff</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">Station</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">Condition</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">Airline</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">Note</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">PLN-Start Date Time</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">ACT-Start Date Time</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">PLN-Release Date Time</th>
-                        <th class="px-5" scope="col" nowrap="nowrap">ACT-Release Date Time</th>
-                        <th class="px-5" scope="col">RMKS</th>
-                        <th class="px-5" scope="col">Actions</th>
-                    </tr>
+                        <tr>
+                            <th class="px-5 align-middle text-center w-1">No.</th>
+                            <th class="px-5" scope="col">Staff</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">Station</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">Condition</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">Airline</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">RMKS</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">PLN-Start Date Time</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">ACT-Start Date Time</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">PLN-Release Date Time</th>
+                            <th class="px-5" scope="col" nowrap="nowrap">ACT-Release Date Time</th>
+                            <th class="px-5" scope="col">Actions</th>
+                        </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Jane Moris
-                        </td>
-                        <td>FRA</td>
-                        <td> </td>
-                        <td>Aer Lingus</td>
-                        <td> </td>
-                        <td>2024-09-06 08:15</td>
-                        <td>2024-09-06 08:15</td>
-                        <td>2024-09-06 10:45</td>
-                        <td>2024-09-06 10:45</td>
-                        <td></td>
-                        <td>
-                            <div class="btn-group btn-group-sm" role="group">
-                                <button class="editBtn rounded" data-bs-toggle="modal" data-bs-target="#OfficeInputTime">Input Actuals</button>
+                        @foreach ($QueryTabData as $index => $employee)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>{{ $employee->first_name }} {{ $employee->last_name }}</td>
+                                <td>{{ $employee->airline_icao_code ?? 'N/A' }}</td>
+                                <td>{{ $employee->condition_name ?? 'N/A' }}</td>
+                                <td>{{ $employee->airline_iata_code . ' | ' . $employee->airline_iata_code }}</td>
+                                <td>{{ $employee->remark ?? 'N/A' }}</td>
+                                <td>{{ $employee->time_in }}</td>
+                                <td>{{ $employee->actual_time_in }} </td>
+                                <td>{{ $employee->time_out }}</td>
+                                <td>{{ $employee->actual_time_out }} </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <button type="button" class="editBtn rounded" data-bs-toggle="modal"
+                                            data-bs-target="#OfficeInputTime-{{ $index }}"
+                                            data-time_in="{{ $employee->time_in }}"
+                                            data-time_out="{{ $employee->time_out }}"
+                                            data-remark="{{ $employee->remark }}">
+                                            Input Actuals
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Modal for each record with unique ID -->
+                            <div class="modal fade" id="OfficeInputTime-{{ $index }}" tabindex="-1"
+                                role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content bg-light">
+                                        <form method="POST" action="{{ route('hr.update.actual.times') }}">
+                                            @csrf
+                                            <div class="modal-header darkbluebg text-white px-2 py-1">
+                                                <h5 class="modal-title fs-6 text-white fw-bold">Condition Name</h5>
+                                                <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                    data-bs-dismiss="modal" aria-label="Close">
+                                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                </button>
+                                            </div>
+                                            <div class="modal-body py-2">
+                                                <!-- Form fields for planned and actual time -->
+                                                <div class="row mt-3">
+                                                    <div class="w-150px">
+                                                        <label class="serviceHeading">Start Time</label>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="row w-100 mt-2">
+                                                            <div class="col d-flex pe-0">
+                                                                <label class="w-65px">Planned</label>
+                                                                <div class="input-group w-125px">
+                                                                    <input type="text" name="time_in"
+                                                                        autocomplete="off"
+                                                                        class="input rounded w-125px"
+                                                                        value="{{ $employee->time_in }}">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-1">
+                                                                <button class="border-0 bg-transparent px-0 copyTime"
+                                                                    data-time_in="{{ $employee->time_in }}">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        fill="none" viewBox="0 0 24 24"
+                                                                        stroke-width="1.5" stroke="currentColor"
+                                                                        class="size-6 h-25px">
+                                                                        <path stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col d-flex pe-0">
+                                                                <label class="w-65px">Actual</label>
+                                                                <div class="input-group w-125px">
+                                                                    <input type="text" name="actual_time_in"
+                                                                        id="actual_time_in" autocomplete="off"
+                                                                        class="input rounded w-125px" value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Similar row for time_out -->
+                                                <div class="row mt-3">
+                                                    <div class="w-150px">
+                                                        <label class="serviceHeading">Release Time</label>
+                                                    </div>
+                                                    <div class="col-sm-12">
+                                                        <div class="row w-100 mt-2">
+                                                            <div class="col d-flex pe-0">
+                                                                <label class="w-65px">Planned</label>
+                                                                <div class="input-group w-125px">
+                                                                    <input type="text" name="time_out"
+                                                                        id="time_out" autocomplete="off"
+                                                                        class="input rounded w-125px"
+                                                                        value="{{ $employee->time_out }}">
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-1">
+                                                                <button class="border-0 bg-transparent px-0 copyTime"
+                                                                    data-time_out="{{ $employee->time_out }}">
+                                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                                        fill="none" viewBox="0 0 24 24"
+                                                                        stroke-width="1.5" stroke="currentColor"
+                                                                        class="size-6 h-25px">
+                                                                        <path stroke-linecap="round"
+                                                                            stroke-linejoin="round"
+                                                                            d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+                                                                    </svg>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col d-flex pe-0">
+                                                                <label class="w-65px">Actual</label>
+                                                                <div class="input-group w-125px">
+                                                                    <input type="text" name="actual_time_out"
+                                                                        id="actual_time_out" autocomplete="off"
+                                                                        class="input rounded w-125px" value="">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- RMKS field -->
+                                                <div class="row mt-3">
+                                                    <div class="col-sm-12 d-flex">
+                                                        <label class="w-65px">RMKS</label>
+                                                        <div class="input-group">
+                                                            <input type="text" name="remark" id="remark"
+                                                                autocomplete="off" class="input rounded w-375px ms-3"
+                                                                value="{{ $employee->remark }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!-- Save button -->
+                                            <input type="hidden" name="user_id" value="{{ $employee->user_id }}">
+                                            <input type="hidden" name="roster_service_id"
+                                                value="{{ $employee->roster_service_id }}">
+
+                                            <div class="modal-footer pt-0">
+                                                <button type="submit" class="submitButton w-100px">Save
+                                                    Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
                             </div>
-                        </td>
-                    </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>
@@ -526,7 +655,7 @@
             });
             $('#inputTime').modal('hide');
             $('#myDuty').trigger('reset');
-            // location.reload();
+            location.reload();
         });
     });
 </script>

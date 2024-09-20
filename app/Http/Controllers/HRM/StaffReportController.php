@@ -3,10 +3,22 @@
 namespace App\Http\Controllers\HRM;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin\AirlineSlaService;
+use App\Models\Admin\Flight;
 use App\Models\Admin\LicenseApproval;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Employee;
+use App\Models\HRM\License;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+
+use App\Models\HRM\Roster;
+use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
+use App\Models\HRM\Service;
+use App\Models\Admin\Sla;
 use Illuminate\Http\Request;
+
 
 class StaffReportController extends Controller
 {
@@ -15,8 +27,25 @@ class StaffReportController extends Controller
         $hrm_employees = Employee::with(['position', 'department', 'user.airport'])->get();
 
         $license_approvals = LicenseApproval::all();
-        return view('pages.apps.hr-module.Staff-Report.Staff-Reports', compact('hrm_employees', 'license_approvals'));
+
+        // Show Airports
+        $airports = Airport::where('handling_airport', 1)->get();
+
+        // Show Airlines
+        $airlines = Airline::all();
+
+        // Show Sla Service
+        $sla_services = AirlineSlaService::all();
+
+        // Show All Services
+        $services = Service::all();
+
+
+        return view('pages.apps.hr-module.Staff-Report.Staff-Reports',
+            compact('hrm_employees', 'license_approvals', 'airports',
+                'airlines', 'sla_services', 'services'));
     }
+
     public function updateLicenseDate(Request $request)
     {
 
@@ -26,7 +55,7 @@ class StaffReportController extends Controller
             'license_id' => 'required|integer',
             'employee_id' => 'required|integer',
             'field' => 'required|string|in:doi,dex',
-             'date' => 'required|date_format:Y-m-d'
+            'date' => 'required|date_format:Y-m-d'
         ]);
 
         $license = AttachLicense::where('license_id', $request->license_id)
@@ -42,10 +71,268 @@ class StaffReportController extends Controller
 
         $license->{$request->field} = $formattedDate;
         if (is_null($license->status)) {
-            $license->status = 'Pending'; 
+            $license->status = 'Pending';
         }
         $license->save();
 
         return response()->json(['success' => true]);
     }
+
+    // Roster Hours Report
+    public function getRosterHoursReport(Request $request)
+    {
+        // Fetch data from RosterServiceClient, Roster, and related tables
+        $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
+            ->whereHas('roster', function ($query) use ($request) {
+                if ($request->airline_id) {
+                    // Check if the airline_id JSON field contains the requested airline_id
+                    $query->whereJsonContains('airline_id', $request->airline_id);
+                }
+                if ($request->airport_id) {
+                    $query->where('airport_id', $request->airport_id);
+                }
+            })
+            ->whereHas('rosterService', function ($query) use ($request) {
+                if ($request->sla_service_id) {
+                    $query->where('service_id', $request->sla_service_id);
+                }
+            })
+            ->get();
+
+        // Prepare the data to send as a response
+        $data = $rosters->map(function ($roster) {
+
+            $airline_id = json_decode($roster->roster->airline_id);
+            // Airline Logo
+            $airline = Airline::where('id', $airline_id)->first();
+            $airline_logo_url = asset('storage/airline_img/' . $airline->picture);
+
+            // Flight Number
+            $flight = Flight::where('id', $roster->rosterService->flight_id)->first();
+            $flight_number = $flight->flight_info;
+
+            // Show Sector
+            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
+            $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
+
+            // Sector
+            $sector = $departure_airport->iata_code . ' - ' . $arrival_airport->iata_code;
+
+
+            // Service Type
+            $service_id = $roster->rosterService->service_id;
+            $slaService = AirlineSlaService::where('id', $service_id)->first();
+            if ($slaService->turnaround_service == 1) {
+                $service_type = 'Turnaround';
+            } elseif ($slaService->departure_service == 1) {
+                $service_type = 'Departure';
+            } elseif ($slaService->arrival_service == 1) {
+                $service_type = 'Arrival';
+            }
+
+            // std or atd show
+            $std = $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
+            $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+
+            // staff number
+            $staff_number = $roster->employee->employee_id;
+
+            return [
+                'airline_logo' => $airline_logo_url,
+                'flight_number' => $flight_number ?? '-',
+                'sector' => $sector ?? '-',
+                'service_type' => $service_type ?? '-',
+                'std_type' => 'STD',
+                'std_date_time' => $std,
+                'atd_type' => 'ATD',
+                'atd_date_time' => $atd,
+                'staff_number' => $staff_number ?? '-',
+                'first_name' => $roster->employee->first_name ?? '-',
+                'last_name' => $roster->employee->last_name ?? '-',
+                'position' => $roster->employee->position->name ?? '-',
+                'base' => $roster->roster->airport->iata_code ?? '-',
+                'service' => $slaService->abbr ?? '-',
+                'start_date_time' => $roster->time_in ?? '-',
+                'actual_start_date_time' => $roster->actual_time_in ?? '-',
+                'release_date_time' => $roster->time_out ?? '-',
+                'actual_release_date_time' => $roster->actual_time_out ?? '-',
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
+    // Export Roster Report
+    public function getExportRosterReport()
+    {
+        $allServices = Service::all();
+
+        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
+
+        $data = $rosterServices->map(function ($rosterService) use ($allServices) {
+            // Get Flight Details
+            $flight = $rosterService->flight;
+            $arrivalAirport = Airport::find($flight->arrival_airport_id);
+            $departureAirport = Airport::find($flight->departure_airport_id);
+
+            $sector = $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code;
+            $std = date('d M y H:i', strtotime($flight->std));
+            $sta = date('d M y H:i', strtotime($flight->sta));
+
+            // Get services and attached employees
+            $services = $allServices->map(function ($service) use ($rosterService) {
+                $roster = Roster::where('id', $rosterService->roster_id)->first();
+                $airlineId = json_decode($roster->airline_id);
+                $airportId = $roster->airport_id;
+
+                // Fetch SLA records that match the airline and airport
+                $slaRecords = Sla::where('airline_id', $airlineId)
+                    ->where('airport_id', $airportId)
+                    ->where('service_id', $service->id)
+                    ->get();
+
+                if ($slaRecords->isNotEmpty()) {
+                    $slaService = $rosterService->slaService;
+                    $requiredStaff = 0;
+
+                    if ($slaService->departure_service == 1) {
+                        $requiredStaff = $slaService->dep_staff_req;
+                    } elseif ($slaService->arrival_service == 1) {
+                        $requiredStaff = $slaService->arr_staff_req;
+                    }
+
+                    // Get Time In and Time Out
+                    $rosterserclient = RosterServiceClient::where('roster_id', $rosterService->roster_id)->first();
+                    $time_in = date('H:i', strtotime($rosterserclient->time_in));
+                    $time_out = date('H:i', strtotime($rosterserclient->time_out));
+
+                    // Collect the assigned employees
+                    $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
+                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                    })->toArray();
+
+                    // Fill in "Unassigned" for the remaining slots if necessary
+                    $assignedCount = count($employeeList);
+
+                    if ($assignedCount < $requiredStaff) {
+                        for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
+                            $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
+                        }
+                    } elseif ($assignedCount > $requiredStaff) {
+                        // If assigned count is more than required staff, mark the extra employees
+                        for ($i = $requiredStaff; $i < $assignedCount; $i++) {
+                            $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+                        }
+                    }
+
+                    return [
+                        'staff' => implode('<br>', $employeeList),
+                        'time_in' => $time_in,
+                        'time_out' => $time_out
+                    ];
+                }
+
+                return [
+                    'staff' => '',
+                    'time_in' => '',
+                    'time_out' => ''
+                ]; // Return empty values if no matching SLA found
+            });
+
+            return [
+                'flight_number' => $flight->flight_info,
+                'sector' => $sector,
+                'std' => $std,
+                'sta' => $sta,
+                'services' => $services,
+            ];
+        });
+
+        return response()->json($data);
+    }
+
+
+
+
+
+
+
+
+
+    // Staff Allocation Report
+    public function getStaffAllocationReport()
+    {
+        // Fetch all services to use for headers
+        $allServices = Service::all();
+
+        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
+
+        $data = $rosterServices->map(function ($rosterService) use ($allServices) {
+            // Get Flight Details
+            $flight = $rosterService->flight;
+            $arrivalAirport = Airport::find($flight->arrival_airport_id);
+            $departureAirport = Airport::find($flight->departure_airport_id);
+
+            $sector = $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code;
+            $std = date('d M y H:i', strtotime($flight->std));
+            $sta = date('d M y H:i', strtotime($flight->sta));
+
+            // Get services and attached employees
+            $services = $allServices->map(function ($service) use ($rosterService) {
+                $roster = Roster::where('id', $rosterService->roster_id)->first();
+                $airlineId = json_decode($roster->airline_id);
+                $airportId = $roster->airport_id;
+
+                // Fetch SLA records that match the airline and airport
+                $slaRecords = Sla::where('airline_id', $airlineId)
+                    ->where('airport_id', $airportId)
+                    ->where('service_id', $service->id)
+                    ->get();
+
+                if ($slaRecords->isNotEmpty()) {
+                    $slaService = $rosterService->slaService;
+                    $requiredStaff = 0;
+
+                    // Determine the required staff count based on departure or arrival
+                    if ($slaService->departure_service == 1) {
+                        $requiredStaff = $slaService->dep_staff_req;
+                    } elseif ($slaService->arrival_service == 1) {
+                        $requiredStaff = $slaService->arr_staff_req;
+                    }
+
+                    // Collect the assigned employees
+                    $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
+                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                    })->toArray();
+
+                    // Fill in "Unassigned" for the remaining slots if necessary
+                    $assignedCount = count($employeeList);
+                    if ($assignedCount < $requiredStaff) {
+                        for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
+                            $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
+                        }
+                    }
+
+                    return implode('<br>', $employeeList) ?: '';
+                }
+
+                return ''; // Return empty if no matching SLA found
+            });
+
+            return [
+                'flight_number' => $flight->flight_info,
+                'sector' => $sector,
+                'std' => $std,
+                'sta' => $sta,
+                'services' => $services,
+            ];
+        });
+
+        return response()->json($data);
+    }
+
+
+
+
+
 }

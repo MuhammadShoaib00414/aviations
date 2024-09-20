@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('attach_license_id')->constrained('hrm_attach_license')->onDelete('cascade');
             $table->string('previous');
             $table->string('new');
-            $table->foreignId('created_by')->constrained('users')->onDelete('cascade');
-            $table->foreignId('deleted_by')->nullable()->constrained('users')->onDelete('set null');
+            $table->integer('created_by')->nullable();
+            $table->integer('deleted_by')->nullable();
             $table->date('date')->nullable();
             $table->timestamps();
         });

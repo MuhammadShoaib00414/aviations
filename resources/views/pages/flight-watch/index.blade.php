@@ -15,9 +15,7 @@
 
     /*
     */
-    .flight_number_box_right,.flight_number_box_left{
-        width:25%!important;
-    }
+
     div#mergeFlightPopupModal .fade:not(.show) {
         display: none!important;
         opacity: 0;
@@ -403,21 +401,7 @@
             return match ? match[1] : null;
         }
         $(document).ready(function(){
-        
-            setTimeout(() => {
-                var timelineContent = document.querySelector(".timeline-content");
-                var firstChild = timelineContent.firstElementChild;
-                if (firstChild) {
-                    firstChild.classList.add("row_fixed");
-                }
-                $(window).scroll(function(){
-                    var sticky = $('.row_fixed'),
-                    scroll = $(window).scrollTop();
 
-                    if (scroll >= 200) sticky.addClass('fixed');
-                    else sticky.removeClass('fixed');
-                });
-            }, 3000);
 
         $(".modal .modal-content").draggable({
             handle: ".modal-header"

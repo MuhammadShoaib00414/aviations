@@ -58,7 +58,7 @@
                             <td style="padding: 3px 8px!important;" class="w-100 ps-0">
                                 <div class="row">
                                     <div class="col-2">
-                                        <div class="BlueBg text-light mb-1 rounded w-75px">
+                                        <div class="BlueBg text-light mb-1 rounded w-55px">
                                             @php
                                                 $roster = $employeeRosters->first()->roster;
                                                 $airport_name = \App\Models\Admin\Airport::find($roster->airport_id);
@@ -68,12 +68,12 @@
                                         </div>
                                         @if ($employee->user && $employee->user->avatar)
                                             <div class="staff-img d-flex align-items-start">
-                                                <img src="{{ $employee->user->avatar }}" height="75px"
+                                                <img src="{{ $employee->user->avatar }}" height="55px"
                                                     class="align-self-start rounded">
                                             </div>
                                         @else
                                             <div class="staff-img d-flex align-items-start">
-                                                <img src="/storage/uploads/avatar/avatar.png" height="75px"
+                                                <img src="/storage/uploads/avatar/avatar.png" height="55px"
                                                     class="align-self-start rounded">
                                             </div>
                                         @endif
@@ -81,24 +81,24 @@
 
                                     <div class="col-10">
                                         <div class="row">
-                                            <div class="col-5 ps-6">
-                                                <div class="w-175px fs-5 text-start">
-                                                    <p>{{ $employee->first_name }} - {{ $employee->last_name }}</p>
+                                            <div class="col-5 ps-2">
+                                                <div class="w-150px fs-5 text-start">
+                                                    <p class="mb-0">{{ $employee->first_name }} - {{ $employee->last_name }}</p>
                                                     Max Weekly:
                                                     <div class="text-warning fw-bold">{{ $employee->max_hours / 4 }}:00</div>
                                                     Shifts:
-                                                    <div class="text-warning fw-bold">3</div>
+                                                    <span class="text-warning fw-bold">3</span>
                                                 </div>
                                             </div>
                                             <div class="col-7">
                                                 <div class="d-flex flex-column align-items-center w-100">
                                                     <div class="d-flex">
-                                                        <div class="w-175px h-50px fs-5">
+                                                        <div class="w-125px h-40px fs-5">
                                                             Max Monthly:
                                                             <div class="text-warning fw-bold">{{ $employee->max_hours }}:00
                                                             </div>
                                                         </div>
-                                                        <div class="w-125px h-50px fs-5">
+                                                        <div class="w-75px h-40px fs-5">
                                                             Actual:
                                                             <div class="text-warning fw-bold">00:00</div>
                                                         </div>

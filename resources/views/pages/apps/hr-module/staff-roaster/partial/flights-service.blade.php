@@ -139,10 +139,12 @@
                                         <select name="service_{{ $service->id }}_users[]" multiple
                                             class="input rounded multiselect h-20px" required>
                                             @foreach ($employees as $employee)
-                                                @php $userDetails = $employeeDetails->get($employee->id); @endphp
+                                                @php $userDetails = $employeeDetails->get($employee->id);
+                                                   $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                @endphp
                                                 @if ($userDetails)
                                                     <option value="{{ $employee->id }}"
-                                                        {{ $include_roster_staff == 1 && in_array($employee->id, $selected_employee_ids) ? 'selected' : '' }}>
+                                                     {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
                                                         {{ $userDetails->first_name }} -
                                                         {{ $userDetails->last_name }}
                                                     </option>
