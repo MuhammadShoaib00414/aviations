@@ -21,7 +21,8 @@
                     @endphp
                     @foreach ($groupedRosters as $employeeId => $employeeRosters)
                         @php
-                            $employee = \App\Models\HRM\Employee::where('user_id', $employeeId)->first();
+                            $employee = \App\Models\HRM\Employee::with('user')->where('id', $employeeId)->first();
+                            
                         @endphp
                         <tr>
                             <td>{{ $loop->iteration }}</td>
@@ -36,7 +37,7 @@
 
                                             {{ $airport_name->iata_code ?? 'N/A' }}
                                         </div>
-                                        @if ($employee->user && $employee->user->avatar)
+                                        @if (!empty($employee->user) && $employee->user->avatar)
                                             <div class="staff-img d-flex align-items-start">
                                                 <img src="{{ $employee->user->avatar }}" height="75px"
                                                     class="align-self-start rounded">

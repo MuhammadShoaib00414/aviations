@@ -430,8 +430,8 @@
                 method: 'POST',
                 body: formData
             })
-            location.reload();
         }
+            // location.reload();
     });
 
     //Remove attach license Document
