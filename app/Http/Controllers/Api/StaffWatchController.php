@@ -72,7 +72,7 @@ class StaffWatchController extends Controller
             $flights[] = $schedule->flight->toArray();
         }
 
-        $airportId_id   = 343;
+        $airportId_id   = 337;
         $airportId      = Airport::where('id', $airportId_id)->first();
         $rosters        = Roster::select('id','airport_id','status')->where('airport_id', $airportId->id)
                         ->where(function ($query) use ($startDate, $endDate) {
