@@ -164,7 +164,7 @@ function drawVisualization() {
         animate: true,
         eventMargin: 1,
         eventMarginAxis: 2,
-        cluster: true,
+        cluster: false,
         axisOnTop: true,
         snapEvents: false,
         dragAreaWidth: 10,
