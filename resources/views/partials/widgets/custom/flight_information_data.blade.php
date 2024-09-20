@@ -4032,13 +4032,13 @@
                                                     // E
                                                     $timeIn = $timeIntimeOut->time_in
                                                         ? Carbon\Carbon::parse($timeIntimeOut->time_in)->format(
-                                                            'Y-m-d:H.i',
+                                                            'Y-m-d H:i',
                                                         )
                                                         : null;
 
                                                     $timeOut = $timeIntimeOut->time_out
                                                         ? Carbon\Carbon::parse($timeIntimeOut->time_out)->format(
-                                                            'Y-m-d:H.i',
+                                                            'Y-m-d H:i',
                                                         )
                                                         : null;
                                                 } else {
@@ -6165,44 +6165,7 @@ aria-modal="true">
 
 <script>
    $(document).ready(function() {
-    // $('#update_data').on('click', function(e) {
-    //     e.preventDefault();
-
-    //     // Gather the necessary data
-    //     let selectedEmployeeData = [];
-
-    //     // Loop through each select box to get selected employee IDs
-    //     $('select[name^="service_"]').each(function() {
-    //         selectedEmployeeData.push({
-    //             service_id: $(this).attr('name').match(/\d+/)[0], // Extract the service ID from the name attribute
-    //             employee_id: $(this).val() // Get the selected employee
-    //         });
-    //     });
-
-    //     // Get other data such as start times, etc.
-    //     let startTimeSla = $('#start_time_sla').val();
-    //     let startTimePln = $('#start_time_pln').val();
-    //     let startTimeAct = $('#start_time_act').val();
-
-    //     // Make the AJAX call
-    //     $.ajax({
-    //         url: '/api/flight-watch/update_flight_staff_list',  // Your Laravel route URL
-    //         type: 'POST',
-    //         data: {
-    //             _token: $('meta[name="csrf-token"]').attr('content'),  // Add CSRF token
-    //             employee_data: selectedEmployeeData,
-    //             start_time_sla: startTimeSla,
-    //             start_time_pln: startTimePln,
-    //             start_time_act: startTimeAct
-    //         },
-    //         success: function(response) {
-    //             alert('Data saved successfully!');
-    //         },
-    //         error: function(response) {
-    //             alert('An error occurred while saving the data.');
-    //         }
-    //     });
-    // });
+   
     $('#update_data').on('click', function(e) {
         e.preventDefault();
 

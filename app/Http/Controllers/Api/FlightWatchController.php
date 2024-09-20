@@ -4091,6 +4091,7 @@ class FlightWatchController extends Controller
             foreach ($employeeData as $key => $data) {
                 // Format start SLA date
                 $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
+                
                 // Format planned and actual times
                 $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
                 $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
@@ -4101,7 +4102,8 @@ class FlightWatchController extends Controller
                 $date = Carbon::parse(Carbon::now())->format('j-M-y');
                 $service = RosterService::where('service_id', $data['service_id'])->first();
                 $updateRoster = RosterServiceClient::where('roster_service_id', $service->id)->where('employee_id', $data['employee_id'])->first();
-               RosterServiceClient::updateOrCreate(
+              
+                RosterServiceClient::updateOrCreate(
                     [
                         'roster_service_id' => $service->id,  
                         'employee_id' => $data['employee_id'] 
@@ -4133,7 +4135,7 @@ class FlightWatchController extends Controller
                 
             }
         } else {
-            
+
         }
 
 
