@@ -164,7 +164,7 @@ function drawVisualization() {
         animate: true,
         eventMargin: 1,
         eventMarginAxis: 2,
-        cluster: true,
+        cluster: false,
         axisOnTop: true,
         snapEvents: false,
         dragAreaWidth: 10,
@@ -3101,3 +3101,43 @@ $(function () {
         //return false
     });
 });
+
+
+/**
+ * Show message
+ * @param message
+ * @param title
+ * @param type
+ * @param container
+ */
+function showMessage(message, title, type, container, auto_close, containerPrepend) {
+    var guid = guidGenerator();
+
+
+    if (typeof containerPrepend !== 'undefined'){
+        containerPrepend.find('.alert').remove();
+        containerPrepend.prepend('<div class="alert alert-message alert-' + type + '" id="alert-' + guid + '">' +
+            '<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>' +
+            (title ? '<h4>' + title + '</h4>' : '') +
+            '<p>' + message + '</p>' +
+            '</div>');
+    }
+    else {
+        container.empty()
+            .append('<div class="alert alert-message alert-' + type + '" id="alert-' + guid + '">' +
+                '<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>' +
+                (title ? '<h4>' + title + '</h4>' : '') +
+                '<p>' + message + '</p>' +
+                '</div>');
+        container.fadeIn(500);
+    }
+    // auto closing
+    if (AUTO_CLOSING_SUCCESS_ALERTS || typeof auto_close !== 'undefined') {
+        window.setTimeout(function () {
+            var alert = $("#alert-" + guid);
+            alert.fadeOut(500, function () {
+                alert.remove();
+            });
+        }, ALERT_CLOSE_DELAY);
+    }
+}
