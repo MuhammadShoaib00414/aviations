@@ -4400,19 +4400,17 @@
                                                                             required>
 
                                                                             @foreach ($employees as $employee)
-                                                                                @php $userDetails = $employeeDetails->get($employee->id);
-                                                                                   $emp_id  = \DB::table('hrm_employees')->where('user_id',$employee->id)->first();
-                                                                                @endphp
-                                                                                @if ($userDetails)
-                                                                                    <option>Select Staff</option>
-                                                                                    <option
-                                                                                        value="{{ $emp_id->id }}">
-                                                                                        {{ $userDetails->first_name }}
-                                                                                        -
-                                                                                        {{ $userDetails->last_name }}
-                                                                                    </option>
-                                                                                @endif
-                                                                            @endforeach
+                                                                            @php
+                                                                            $userDetails = $employeeDetails->get($employee->id);
+
+                                                                            $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                                            @endphp
+
+                                                                                <option
+                                                                                    value="{{ $emp_id->id }}">
+                                                                                    {{ $employee->name }}
+                                                                                </option>
+                                                                        @endforeach
 
                                                                         </select>
 

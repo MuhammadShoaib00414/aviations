@@ -4030,7 +4030,8 @@ class FlightWatchController extends Controller
 
     public function update_flight_staff_list(Request $request)
     {
-       
+        dd($request->all());
+
        $flightSchedules = Flight::where('id',$request->flightId)->first();
 
         $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
