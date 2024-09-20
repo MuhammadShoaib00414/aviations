@@ -13,11 +13,11 @@
         </div>
     </div>
     <br>
-    {{-- <div class="mb-3">
+    <div class="mb-3">
         <button class="btn btn-primary" onclick="goBack()">
             <i class="fas fa-arrow-left"></i> Back
         </button>
-    </div> --}}
+    </div>
 
 
     <div class="table-responsive mt-4">

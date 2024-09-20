@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Shifts
+    Shifts
     @endsection
     @include('pages.apps.inner-navbar')
     <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
@@ -87,65 +87,57 @@
             </div>
         </div>
     </div>
-    <div class="data-table table-responsive  ">
-        <table class="table  dataTable no-footer mt-4 tableStandard" id="example">
+    <!-- Shift Data Table -->
+    <div class="data-table table-responsive">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="shiftTable">
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Name</th>
                     <th class="text-center align-middle text-nowrap px-5">Shift Type</th>
                     <th class="text-center align-middle text-nowrap px-5">From</th>
-                    <th class="text-center align-middle text-nowrap px-5">To </th>
+                    <th class="text-center align-middle text-nowrap px-5">To</th>
                     <th class="text-center align-middle text-nowrap px-5">Status</th>
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
             </thead>
             <tbody>
+                <!-- Loop through each shift and display its details -->
+                @foreach ($shifts as $key => $shift)
                 <tr>
+                    <td class="text-center">{{ $key + 1 }}</td> <!-- Serial number -->
+                    <td class="text-center">{{ $shift->shift_name }}</td>
+                    <td class="text-center">{{ $shift->shift_type }}</td>
+                    <td class="text-center">{{ \Carbon\Carbon::parse($shift->start_time)->format('h:i A') }}</td>
+                    <td class="text-center">{{ \Carbon\Carbon::parse($shift->end_time)->format('h:i A') }}</td>
 
-                    <td>1</td>
-                    <td>Shift 1</td>
-                    <td>Flight Roster</td>
-                    <td>06:15</td>
-                    <td>09:00</td>
-                    <td>Enabled</td>
-                    <td>
+                    <td class="text-center">{{ $shift->status }}</td>
+                    <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
                             <button class="editBtn rounded-start" data-bs-toggle="modal"
-                                data-bs-target="#">Edit</button>
+                                data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
+                                data-type="{{ $shift->shift_type }}"
+                                data-start="{{ \Carbon\Carbon::parse($shift->start_time)->format('Y-m-d H:i') }}"
+                                data-end="{{ \Carbon\Carbon::parse($shift->end_time)->format('Y-m-d H:i') }}">
+                                Edit
+                            </button>
+
                             <button class="deleteBtn rounded-end" data-bs-toggle="modal"
                                 data-bs-target="#">Delete</button>
                         </div>
                     </td>
                 </tr>
-                <tr>
-
-                    <td>1</td>
-                    <td>Shift 1</td>
-                    <td>Flight Roster</td>
-                    <td>06:15</td>
-                    <td>09:00</td>
-                    <td>Disabled</td>
-                    <td>
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start" data-bs-toggle="modal"
-                                data-bs-target="#">Edit</button>
-                            <button class="deleteBtn rounded-end" data-bs-toggle="modal"
-                                data-bs-target="#">Delete</button>
-                        </div>
-                    </td>
-                </tr>
+                @endforeach
             </tbody>
-
         </table>
-
     </div>
     <div class="modal fade" id="addNewShift" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
-                <form method="POST" action="{{ route('admin.airlines.store') }}">
+                <form method="POST" id="shiftForm">
                     @csrf
+                    <input type="hidden" name="shift_id" id="shift_id">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-bold">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
@@ -161,14 +153,15 @@
                             <div class="col-sm-12 d-flex my-5">
                                 <label class="w-175px">Name</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="">
+                                    <input required="" name="shift_name" id="shift_name" type="text"
+                                        autocomplete="off" class="input rounded" value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex">
                                 <label class="w-175px">Shift Type</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px">
+                                    <select autocomplete="off" name="shift_type" id="shift_type"
+                                        class="input rounded h-25px">
                                         <option>Operation Roster</option>
                                         <option>Flight Roster</option>
                                     </select>
@@ -177,7 +170,8 @@
                             <div class="col-sm-12 d-flex my-5">
                                 <label class="w-175px">From</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
+                                    <input required="" name="start_time" id="start_time" type="text"
+                                        autocomplete="off"
                                         class="input rounded utcTimeInput flatpickr-input input kt_datepicker_8"
                                         value="">
                                 </div>
@@ -185,7 +179,8 @@
                             <div class="col-sm-12 d-flex">
                                 <label class="w-175px">To</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
+                                    <input required="" name="end_time" id="end_time" type="text"
+                                        autocomplete="off"
                                         class="input rounded utcTimeInput flatpickr-input input kt_datepicker_8"
                                         value="">
                                 </div>
@@ -193,23 +188,115 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="submit" class="submitButton ">Save</button>
+                        <button type="button" class="submitButton" id="submitShift">Save</button>
                     </div>
                 </form>
+                <div id="response-message" class="alert d-none"></div>
             </div>
         </div>
     </div>
     @push('scripts')
-        <script type="text/javascript">
-            $(function() {
-                $(".kt_datepicker_8").flatpickr({
-                    enableTime: true,
-                    noCalendar: true,
-                    dateFormat: "H:i",
-                    time_24hr: true,
-                });
-
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("#start_time").flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true
             });
-        </script>
+            $("#end_time").flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i", 
+                time_24hr: true
+            });
+        });
+
+
+        $(document).ready(function() {
+            $('#shiftTable').DataTable({
+                "pageLength": 500, // Display 500 records per page
+                "ordering": true,
+                "searching": true,
+                "paging": true,
+                "info": true
+            });
+        });
+        $(document).ready(function() {
+            // Reset the form when clicking "Add New Shift"
+            $('#addNewShiftBtn').on('click', function() {
+                $('#shiftModalLabel').text('Add New Shift'); // Set modal title
+                $('#shiftForm')[0].reset(); // Clear the form
+                $('#shift_id').val(''); // Clear hidden shift ID input
+                $('#submitShift').text('Save'); // Set button text
+            });
+
+            // When clicking the "Edit" button
+            $('.editBtn').on('click', function() {
+                let id = $(this).data('id');
+                let name = $(this).data('name');
+                let type = $(this).data('type');
+                let start = $(this).data('start');
+                let end = $(this).data('end');
+
+                // Populate the modal with shift data
+                $('#shift_id').val(id);
+                $('#shift_name').val(name);
+                $('#shift_type').val(type);
+                $('#start_time').val(start); // Ensure full date-time is set
+                $('#end_time').val(end); // Ensure full date-time is set
+
+                $('#addNewShift').modal('show');
+            });
+
+
+            // Submit the form (create or update)
+            $('#submitShift').on('click', function(e) {
+                e.preventDefault();
+
+                let formData = {
+                    shift_id: $('#shift_id').val(), // Shift ID for updating
+                    shift_name: $('#shift_name').val(),
+                    shift_type: $('#shift_type').val(),
+                    start_time: $('#start_time').val(),
+                    end_time: $('#end_time').val(),
+                    _token: $('input[name="_token"]').val(),
+                };
+
+                // Determine if we are updating or creating a new shift
+                let url = formData.shift_id ? `/Shifts/${formData.shift_id}/update` :
+                    "{{ route('hr.shift.store') }}";
+                let method = formData.shift_id ? 'PUT' : 'POST'; // Use PUT for updates
+
+                $.ajax({
+                    url: url,
+                    type: method,
+                    data: formData,
+                    success: function(response) {
+                        // Clear the form and hide the modal
+                        $('#shiftForm')[0].reset();
+                        $('#addNewShift').modal('hide');
+
+                        // Show success message
+                        toastr.success(formData.shift_id ? 'Shift updated successfully!' :
+                            'Shift added successfully!');
+                        // shiftTable.ajax.reload(); 
+                        location.reload();
+
+                    },
+                    error: function(xhr) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorMessage = '';
+
+                        $.each(errors, function(key, value) {
+                            errorMessage += value[0] + '<br>';
+                        });
+
+                        toastr.error(errorMessage); // Show validation errors
+                    }
+                });
+            });
+        });
+    </script>
     @endpush
 </x-default-layout>

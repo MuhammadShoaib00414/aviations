@@ -8,6 +8,10 @@ use App\Models\Designation;
 use App\Models\Employee;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\HRM\Shift;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Validator;
+use App\Models\HRM\Condition;
 
 class DepartmentController extends Controller
 {
@@ -144,4 +148,97 @@ class DepartmentController extends Controller
 
     }
 
+    public function shift_index()
+    {
+        // Fetch all the shift records from the database
+        $shifts = Shift::all();
+        return view('pages.apps.hr-module.shifts.index', compact('shifts'));
+    }
+
+    public function shift_store(Request $request)
+    {
+        // Use the validator to handle validation for AJAX requests
+        $validator = Validator::make($request->all(), [
+            'shift_name' => 'required|string|max:255',
+            'shift_type' => 'required|string|max:255',
+            'start_time' => 'required|date_format:H:i',
+            'end_time' =>  'required|date_format:H:i',
+
+        ]);
+
+        // Return validation errors if validation fails
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+        $start_time = Carbon::createFromFormat('H:i', $request->start_time)->format('H:i');
+        $end_time = Carbon::createFromFormat('H:i', $request->end_time)->format('H:i');
+        // Store the shift in the database
+        $shift = Shift::create([
+            'shift_name' => $request->shift_name,
+            'shift_type' => $request->shift_type,
+            'start_time' => $start_time,
+            'end_time' => $end_time,
+            'status' => 'active',
+            'user_name' => auth()->user()->name,
+        ]);
+
+        // Return success response
+        return redirect()->route('hr.shift.index')->with('success', 'Shift created successfully!');
+    }
+
+    public function shift_update(Request $request, $id)
+    {
+        $validator = Validator::make($request->all(), [
+            'shift_name' => 'required|string|max:255',
+            'shift_type' => 'required|string|max:255',
+            'start_time' => 'required|date_format:Y-m-d H:i',
+            'end_time' => 'required|date_format:Y-m-d H:i|after:start_time',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $shift = Shift::findOrFail($id);
+        $shift->update([
+            'shift_name' => $request->shift_name,
+            'shift_type' => $request->shift_type,
+            'start_time' => $request->start_time,
+            'end_time' => $request->end_time,
+        ]);
+
+        return response()->json(['success' => 'Shift updated successfully!']);
+    }
+
+    public function condition_store(Request $request)
+    {
+        $request->validate([
+            'condition_name' => 'required|string|max:255',
+        ]);
+        $condition = Condition::create([
+            'name' => $request->input('condition_name'),
+            'user_name' => auth()->user()->name,
+        ]);
+
+
+        return response()->json([
+            'id' => $condition->id,
+            'name' => $condition->name,
+            'message' => 'Condition added successfully!'
+        ]);
+    }
+
+    public function condition_update(Request $request, $id)
+    {
+        $request->validate([
+            'condition_name' => 'required|string|max:255',
+        ]);
+
+        $condition = Condition::findOrFail($id);
+        $condition->update([
+            'name' => $request->input('condition_name'),
+        ]);
+
+        return response()->json(['message' => 'Condition updated successfully!']);
+    }
 }

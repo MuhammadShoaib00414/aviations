@@ -1529,7 +1529,7 @@ class StaffController extends Controller
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
                 ->first();
-            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->user_id)
+            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
                 ->with(['rosterService.flight', 'rosterService.slaService'])
                 ->get();
 
@@ -1547,11 +1547,30 @@ class StaffController extends Controller
     {
         $user_id= Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
-        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->user_id)
+        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
             ->with(['rosterService.flight', 'rosterService.slaService'])
             ->get();
 
-        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees'));
+        $QueryTabData = RosterServiceClient::join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
+            ->join('airline', 'roster_service_employee.airline_id', '=', 'airline.id')
+            ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
+            ->where('hrm_employees.user_id', $user_id)
+            ->select(
+                'hrm_employees.first_name',
+                'hrm_employees.last_name',
+                'airline.iata as airline_iata_code',
+                'airline.icao as airline_icao_code',
+                'conditions.name as condition_name',
+                'roster_service_employee.time_in as time_in',
+                'roster_service_employee.time_out as time_out',
+                'roster_service_employee.actual_time_in as actual_time_in',
+                'roster_service_employee.actual_time_out as actual_time_out',
+                'roster_service_employee.remark as remark',
+                'roster_service_employee.user_id as user_id',
+                'roster_service_employee.id as roster_service_id'
+            )->get();
+
+        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees','QueryTabData'));
     }
 
     public function storeMyDuties(Request $request)
@@ -1564,6 +1583,32 @@ class StaffController extends Controller
         $rosterEmployee->save();
 
         return redirect()->back()->with('success', 'Duties updated successfully');
+    }
+
+    public function updateActualTimes(Request $request)
+    {
+        $employee = RosterServiceClient::where('user_id', $request->user_id)
+            ->where('id', $request->roster_service_id) 
+            ->first();
+
+        if (!$employee) {
+            return redirect()->back()->with('error', 'Record not found.');
+        }
+
+        if ($request->filled('actual_time_in')) {
+            $employee->actual_time_in = $request->actual_time_in;
+        }
+        if ($request->filled('actual_time_out')) {
+            $employee->actual_time_out = $request->actual_time_out;
+        }
+        if ($request->filled('remark')) {
+            $employee->remark = $request->remark;
+        }
+
+        // Save the changes to the database
+        $employee->save();
+
+        return redirect()->back()->with('success', 'Record updated successfully');
     }
 
     // Attendance Time In
