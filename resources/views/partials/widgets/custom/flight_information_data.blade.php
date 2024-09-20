@@ -4132,11 +4132,13 @@
                                                                                 name="service_{{ $service->id }}_users[]"
                                                                                 required>
                                                                                 @foreach ($employees as $employee)
-                                                                                    @php $userDetails = $employeeDetails->get($employee->id); @endphp
+                                                                                    @php $userDetails = $employeeDetails->get($employee->id);
+                                                                                    $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                                                    @endphp
                                                                                     @if ($userDetails)
                                                                                         <option
-                                                                                            value="{{ $employee->id }}"
-                                                                                            {{ $employee->id == $data ? 'selected' : '' }}>
+                                                                                            value="{{ $emp_id->id }}"
+                                                                                            {{ $emp_id->id == $data ? 'selected' : '' }}>
 
                                                                                             {{ $userDetails->first_name }}
                                                                                             -
@@ -4393,12 +4395,14 @@
                                                                             required>
 
                                                                             @foreach ($employees as $employee)
-                                                                                @php $userDetails = $employeeDetails->get($employee->id); @endphp
+                                                                                @php $userDetails = $employeeDetails->get($employee->id);
+                                                                                   $emp_id  = Employee::where('user_id',$employee->id)->first();
+                                                                                @endphp
                                                                                 @if ($userDetails)
                                                                                     <option>Select Staff</option>
                                                                                     <option
-                                                                                        value="{{ $employee->id }}"
-                                                                                        {{ $include_roster_staff == 1 && in_array($employee->id, $selected_employee_ids) ? 'selected' : '' }}>
+                                                                                        value="{{ $emp_id->id }}"
+                                                                                        {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
                                                                                         {{ $userDetails->first_name }}
                                                                                         -
                                                                                         {{ $userDetails->last_name }}

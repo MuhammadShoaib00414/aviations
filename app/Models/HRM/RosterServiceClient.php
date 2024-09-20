@@ -29,7 +29,12 @@ class RosterServiceClient extends Model
         'arr_service',
         'turn_around_service',
         'last_modified_by_id',
+        'condition_id',
+        'sla_id',
+        'airline_id',
+        'roster_type_id',
         'created_at',
+        'shift_id',
         'updated_at'
     ];
 

@@ -68,29 +68,37 @@
     <div class="tab-content">
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
              aria-labelledby="flightsTab-tab">
-            <div class="row mt-4">
+            <form id="rosterHoursReport">
+                 <div class="row mt-4">
                 <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
                     <label class="w-60px">Airline</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">AEE | A3</option>
-                        <option value="airline2">EIN | EI</option>
-                        <option value="airline3">BAW | BA</option>
+                    <select class="input w-115px rounded h-25px" id="airline_id">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
+
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">Airport</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">EDDF | FRA</option>
-                        <option value="airline2">EDDH | HAM</option>
-                        <option value="airline3">EDDL | DUS</option>
+                    <select class="input w-115px rounded h-25px" id="airport_id">
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}">
+                                 {{ $airport->iata_code }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
                     <label class="w-60px">SLA</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">Type 1</option>
-                        <option value="airline2">Type 2</option>
-                        <option value="airline3">Type 3</option>
+                    <select class="input w-115px rounded h-25px" id="sla_service_id">
+                        @foreach($sla_services as $service)
+                            <option value="{{ $service->id }}">
+                                {{ $service->abbr }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
@@ -160,6 +168,7 @@
                     </button>
                 </div>
             </div>
+            </form>
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
@@ -230,7 +239,7 @@
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -258,267 +267,10 @@
                                 <th>ACT</th>
                             </tr>
                             </thead>
-                            <tbody>
-
-                            <tr>
-                                <td>1</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
+                            <tbody id="hoursReportTable">
 
 
 
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td><a href="#"><img src="{{asset('storage/airline_img/EI.png')}}" class="w-80px"></a></td>
-                                <td>EI-651</td>
-                                <td>FRA-DUB</td>
-                                <td>
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">
-                                        DEPARTURE</div>
-                                </td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        STD</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        ATD</div>
-                                </td>
-                                <td>9-Sep-24 09:55</td>
-                                <td>880
-                                </td>
-
-                                <td class="text-nowrap">Jane</td>
-                                <td class="text-nowrap">Moris</td>
-                                <td class="text-nowrap">Passenger-Handling Duty Officer</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">
-                                    <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2 ">
-                                        GATE</div>
-                                </td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-                                <td class="text-nowrap">9-Sep-24 09:50</td>
-
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -609,321 +361,27 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
+                        <table id="staffExportRosterTable" class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number (Sector)</th>
                                 <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
                                 <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">STA</th>
-                                <th class="px-5" colspan="3">CKIN</th>
-                                <th class="px-5" colspan="3">LOFO</th>
-                                <th class="px-5" colspan="3">GATE</th>
-                                <th class="px-5" colspan="3">SPVR</th>
-                                <th class="px-5" colspan="3">SECS</th>
+                                @foreach($services as $service)
+                                    <th class="px-5" colspan="3">{{ $service->abbr }}</th>
+                                @endforeach
+
                             </tr>
                             <tr>
-                                <th nowrap="nowrap" class="px-5">Staff</th>
-                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th nowrap="nowrap" class="px-5">Staff</th>
-                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th nowrap="nowrap" class="px-5">Staff</th>
-                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th nowrap="nowrap" class="px-5">Staff</th>
-                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                <th nowrap="nowrap" class="px-5">Staff</th>
-                                <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                @foreach($services as $service)
+                                    <th nowrap="nowrap" class="px-5">Staff</th>
+                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                @endforeach
                             </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="exportRostter">
 
-                            <tr>
-                                <td rowspan="6">A3-831 (FRA-ATH)</td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">1.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">1.Jannat Khan</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td colspan="3" rowspan="6" class="text-center text-danger fw-bold">Not Applicable</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">2.Angelio Marni</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">3. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Jannat</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
-
-
-                            </tr>
-                            <tr>
-                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
-                                <td class="text-nowrap">4. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">4.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
-                                <td class="text-nowrap">5.Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td rowspan="6">A3-831 (FRA-ATH)</td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">1.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">1.Jannat Khan</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td colspan="3" class="text-center text-danger">1. Un-Assigned</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">2.Angelio Marni</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td colspan="3" class="text-center text-danger">2. Un-Assigned</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">3. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Jannat</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
-
-
-                            </tr>
-                            <tr>
-                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
-                                <td class="text-nowrap">4. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">4.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
-                                <td class="text-nowrap">5.Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td rowspan="6">A3-831 (FRA-ATH)</td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="6" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">1.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">1.Jannat Khan</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td colspan="3" class="text-center text-danger">1. Un-Assigned</td>
-                                <td class="text-nowrap">1.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">2.Mahnoor Shoaib</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">2.Angelio Marni</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td colspan="3" class="text-center text-danger">2. Un-Assigned</td>
-                                <td class="text-nowrap">2.Angelio Marnia</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">3. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">3.Jannat</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td colspan="3" class="text-center text-danger">3. Un-Assigned</td>
-
-
-                            </tr>
-                            <tr>
-                                <td colspan="3" class="text-center text-danger">4. Un-Assigned</td>
-                                <td class="text-nowrap">4. Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">4.Ammar Ahmad</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td class="text-nowrap">02 Feb 24 10:20</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td colspan="3" class="text-center text-danger">5. Un-Assigned</td>
-                                <td class="text-nowrap">5.Julie Moringa</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"> </td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td colspan="3" class="text-center text-danger">6. Un-Assigned</td>
-                                <td class="text-nowrap bg-danger bg-opacity-75">6.Eleena Furi</td>
-                                <td class="text-nowrap bg-danger bg-opacity-75">02 Feb 24 08:20</td>
-                                <td class="text-nowrap bg-danger bg-opacity-75">02 Feb 24 08:20</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap"></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1015,295 +473,21 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                               id="staffAllocationTable">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
                                 <th class="px-5" nowrap="nowrap">STD</th>
                                 <th nowrap="nowrap" class="px-5">STA</th>
-                                <th nowrap="nowrap" class="px-5">ADMN-T</th>
-                                <th nowrap="nowrap" class="px-5">CKIN</th>
-                                <th class="px-5" nowrap="nowrap">CKIN-T</th>
-                                <th class="px-5">GATE</th>
-                                <th nowrap="nowrap" class="px-5">GATE-T</th>
-                                <th class="px-5" nowrap="nowrap">ADMN</th>
-                                <th class="px-5">SPVR</th>
-                                <th nowrap="nowrap" class="px-5">SPVR-T</th>
-                                <th class="px-5" nowrap="nowrap">TRC-T</th>
-                                <th class="px-5" nowrap="nowrap">TRC2</th>
-                                <th class="px-5" nowrap="nowrap">TRC</th>
-                                <th class="px-5" nowrap="nowrap">LOFO-T</th>
-                                <th class="px-5" nowrap="nowrap">LOFO</th>
-                                <th class="px-5" nowrap="nowrap">TKTG</th>
-                                <th class="px-5" nowrap="nowrap">TKTG-T</th>
-                                <th class="px-5" nowrap="nowrap">ASVC</th>
-                                <th class="px-5" nowrap="nowrap">SECG</th>
 
-
-
-
+                                 @foreach($services as $service)
+                                    <th class="px-5" nowrap="nowrap">{{$service->abbr}}</th>
+                                 @endforeach
                             </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="allocation_report" >
 
-                            <tr>
-                                <td rowspan="4">A3-831 (FRA-ATH)</td>
-                                <td rowspan="4" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="4" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Ander Cristian</td>
-                                <td class="text-nowrap">1. FRA Neo Morph</td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td class="text-danger">1. Un-Assigned</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Neo Morph</td>
-                                <td class="text-nowrap">3. FRA Jiya Riano</td>
-                                <td class="text-danger">3.Un-Assigned</td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-danger">4.Un-Assigned</td>
-                                <td class="text-nowrap">4. FRA Jiya Riano</td>
-                                <td class="text-danger">4.Un-Assigned</td>
-                                <td></td>
-                                <td class="text-nowrap">4. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">4. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">4. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td rowspan="2">A3-831 (FRA-ATH)</td>
-                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">1. FRA Ander Cristian</td>
-                                <td class="text-nowrap">1. FRA Neo Morph</td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">2. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td rowspan="3">A3-831 (FRA-ATH)</td>
-                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="3" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Ander Cristian</td>
-                                <td class="text-nowrap">1. FRA Neo Morph</td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Neo Morph</td>
-                                <td class="text-nowrap">3. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">3. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Raymond O Donohue</td>
-                                <td></td>
-                                <td></td>
-
-                            </tr>
-                            <tr>
-                                <td rowspan="2">A3-831 (FRA-ATH)</td>
-                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td rowspan="2" class="text-nowrap"><a href="#">02 Feb 24 13:10</a></td>
-                                <td class="text-nowrap">1. FRA Ander Cristian</td>
-                                <td class="text-nowrap">1. FRA Neo Morph</td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">1. FRA Jiya Riano</td>
-                                <td></td>
-                            </tr>
-                            <tr>
-                                <td class="text-nowrap">2. FRA Jiya Riano</td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Neo Morph</td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td class="text-nowrap">2. FRA Ander Cristian</td>
-                                <td></td>
-                                <td></td>
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1439,7 +623,7 @@
                                 <th nowrap="nowrap" class="px-5">
                                     Without Overlap
                                 </th>
-                                
+
                                 <th nowrap="nowrap" class="px-5">
                                     With Overlap
                                 </th>
@@ -2904,3 +2088,212 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 </x-default-layout>
+<script>
+    $(document).ready(function () {
+        // Roster Hours Report
+        $('#rosterHoursReport').submit(function(event) {
+            event.preventDefault(); // Prevent the form from submitting the default way
+            $airline_id = $('#airline_id').val();
+            $airport_id = $('#airport_id').val();
+            $sla_service_id = $('#sla_service_id').val();
+
+            // Collect form data
+            var formData = {
+                airline_id: $airline_id,
+                airport_id: $airport_id,
+                sla_service_id: $sla_service_id,
+
+            };
+
+            // Send an Ajax request
+            $.ajax({
+                url: '/get-roster-hours-report', // Backend URL
+                method: 'POST',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // CSRF token for security
+                },
+                success: function(response) {
+                    // Parse the response
+                    var data = response.data;
+
+                    // Clear the existing table rows
+                    $('#hoursReportTable').empty();
+
+                    // Append rows to the table with the response data
+                    data.forEach(function(row, index) {
+                        $('#hoursReportTable').append(`
+                         <tr>
+                            <td>${index + 1}</td>
+                            <td><a href="#"><img src="${row.airline_logo}" class="w-80px"></a></td>
+                            <td>${row.flight_number}</td>
+                            <td>${row.sector}</td>
+                            <td>
+                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2">
+                                    ${row.service_type}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.std_type}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">${row.std_date_time}</td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.atd_type}
+                                </div>
+                            </td>
+                            <td>${row.atd_date_time}</td>
+                            <td>${row.staff_number}</td>
+                            <td class="text-nowrap">${row.first_name}</td>
+                            <td class="text-nowrap">${row.last_name}</td>
+                            <td class="text-nowrap">${row.position}</td>
+                            <td class="text-nowrap">${row.base}</td>
+                            <td class="text-nowrap">
+                                <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2">
+                                    ${row.service}
+                                </div>
+                            </td>
+                            <td class="text-nowrap">${row.start_date_time}</td>
+                            <td class="text-nowrap">${row.actual_start_date_time}</td>
+                            <td class="text-nowrap">${row.release_date_time}</td>
+                            <td class="text-nowrap">${row.actual_release_date_time}</td>
+                        </tr>
+                    `);
+                 });
+                },
+                error: function(xhr, status, error) {
+                    console.error("An error occurred: " + error);
+                }
+            });
+        });
+
+        // Export Roster Report
+        $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
+                // Initialize DataTable if it hasn't been initialized already
+                $('#staffExportRosterTable').DataTable({
+                    serverSide: true,
+                    pageLength: 500,
+                    searching: true,
+                    ordering: true,
+                    ajax: {
+                        url: '/export-roster-report',
+                        type: 'GET',
+                        dataType: 'json',
+                        dataSrc: '', // Assuming the response is an array
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'flight_number', defaultContent: '' },
+                        { data: 'sector', defaultContent: '' },
+                        { data: 'std', defaultContent: '' },
+                        { data: 'sta', defaultContent: '' },
+                            @foreach($services as $service)
+                        { data: 'services[{{ $loop->index }}].staff', orderable: false, defaultContent: '' },
+                        { data: 'services[{{ $loop->index }}].time_in', orderable: false, defaultContent: '' },
+                        { data: 'services[{{ $loop->index }}].time_out', orderable: false, defaultContent: '' },
+                        @endforeach
+                    ],
+                    drawCallback: function(settings) {
+                        renderExportTable(settings.json); // Use DataTable's JSON data
+                    }
+                });
+            } else {
+                // If already initialized, just reload the data
+                $('#staffExportRosterTable').DataTable().ajax.reload();
+            }
+        });
+
+        function renderExportTable(data) {
+            const tbody = $('#staffExportRosterTable tbody');
+            tbody.empty(); // Clear any existing rows
+
+            data.forEach(function (row) {
+                // Generate service columns
+                const servicesColumns = row.services.map(service => `
+            <td class="text-nowrap">${service.staff}</td>
+            <td class="text-nowrap">${service.time_in}</td>
+            <td class="text-nowrap">${service.time_out}</td>
+        `).join('');
+
+                // Create table row
+                let tableRow = `
+            <tr>
+                <td rowspan="2">${row.flight_number} (${row.sector})</td>
+                <td rowspan="2" class="text-nowrap"><a href="#">${row.std}</a></td>
+                <td rowspan="2" class="text-nowrap"><a href="#">${row.sta}</a></td>
+                ${servicesColumns}
+            </tr>
+            <tr></tr>
+        `;
+
+                // Append row to the table body
+                tbody.append(tableRow);
+            });
+        }
+
+
+
+
+        // Staff Allocation Report
+        $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
+
+                $('#staffAllocationTable').DataTable({
+                    serverSide: true,
+                    pageLength: 500,
+                    searching: true,
+                    ordering: true,
+
+                    "ajax": {
+                        url: '/staff-allocation-report',
+                        type: 'GET',
+                        dataType: 'json',
+                        success: function (data) {
+                            renderTable(data);
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching data:', error);
+                        }
+                    }
+                });
+            } else {
+                // If already initialized, just reload the data
+                $('#staffAllocationTable').DataTable().ajax.reload();
+            }
+        });
+
+        function renderTable(data) {
+            const tbody = $('#staffAllocationTable tbody');
+            tbody.empty(); // Clear any existing rows
+
+            data.forEach(function (row) {
+                const servicesColumns = row.services.map(service => `<td class="text-nowrap">${service}</td>`).join('');
+
+                let tableRow = `
+                <tr>
+                    <td rowspan="3">${row.flight_number} (${row.sector})</td>
+                    <td rowspan="3" class="text-nowrap"><a href="#">${row.std}</a></td>
+                    <td rowspan="3" class="text-nowrap"><a href="#">${row.sta}</a></td>
+                    ${servicesColumns}
+                </tr>
+                <tr>
+
+                </tr>
+
+                <tr>
+
+                </tr>`;
+
+                tbody.append(tableRow);
+            });
+        }
+
+    });
+</script>
