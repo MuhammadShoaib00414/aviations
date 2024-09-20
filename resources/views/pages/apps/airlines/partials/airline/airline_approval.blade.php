@@ -80,11 +80,10 @@
             </div>
         </div>
     </div>
-    <div class="data-table table-responsive align-middle">
-        <table class="table mt-4 align-middle" id="licenseApprovalTable">
-            <thead class="text-center">
-            <tr class="align-middle">
-
+    <div class="data-table table-responsive align-middle w-100">
+        <table class="table mt-4 align-middle tableStandard w-100" id="licenseApprovalTable">
+            <thead class="text-center w-100">
+            <tr class="align-middle w-100">
                 <th class="align-middle text-center" scope="col">No.</th>
                 <th scope="col" class="w-10">Decode</th>
                 <th scope="col" class="w-10">Name</th>
@@ -152,7 +151,7 @@
 
 @push('scripts')
     <script>
-        
+
         $(document).ready(function () {
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
             $('#editlicensemodal').on('hide.bs.modal', function () {
