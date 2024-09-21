@@ -4041,6 +4041,29 @@
                                                             'Y-m-d H:i',
                                                         )
                                                         : null;
+
+                                                        $timePlnIn = $timeIntimeOut->sla_time_in
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_in)->format(
+                                                            'Y-m-d H:i',
+                                                        )
+                                                        : null;
+
+                                                        $timePlnOut = $timeIntimeOut->sla_time_out
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_out)->format(
+                                                            'Y-m-d H:i',
+                                                        )
+                                                        : null;
+                                                        $timeActIn = $timeIntimeOut->actual_time_in
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_in)->format(
+                                                            'Y-m-d H:i',
+                                                        )
+                                                        : null;
+                                                        $timeActOut = $timeIntimeOut->actual_time_out
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_out)->format(
+                                                            'Y-m-d H:i',
+                                                        )
+                                                        : null;
+
                                                 } else {
                                                     $timeIn = null;
                                                     $timeOut = null;
@@ -4095,8 +4118,6 @@
                                                 );
 
                                             @endphp
-                                                
-
                                             @if ($selectedUserCount > 0)
                                             <div id="sla-info-container">
                                                 @foreach ($selected_employee_ids as $index => $data)
@@ -4125,11 +4146,9 @@
                                                                             value="a" />
                                                                     </p>
                                                                 </div>
-
                                                                 <div class="row">
                                                                     <div class="col-8 p-0">
                                                                         <div class="input-group">
-
                                                                             <select type="text"
                                                                                 autocomplete="off"
                                                                                 class="h-25px assigned-staff input rounded"
@@ -4138,14 +4157,11 @@
                                                                                 @foreach ($employees as $employee)
                                                                                     @php
                                                                                     $userDetails = $employeeDetails->get($employee->id);
-
                                                                                     $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
                                                                                     @endphp
-
                                                                                         <option
                                                                                             value="{{ $emp_id->id }}"
                                                                                             {{ $emp_id->id == $data ? 'selected' : '' }}>
-
                                                                                             {{ $employee->name }}
 
                                                                                         </option>
@@ -4222,6 +4238,7 @@
                                                                             <input type="text"
                                                                                 id="start_time_pln"
                                                                                 name="start_time_pln[]"
+                                                                                value="{{ $timePlnIn}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4254,6 +4271,7 @@
                                                                             <input type="text"
                                                                                 id="start_time_act"
                                                                                 name="start_time_act[]"
+                                                                                value="{{$timeActIn}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4307,7 +4325,8 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="release_time_pln"
-                                                                                name="release_time_pln[]" value=""
+                                                                                name="release_time_pln[]"
+                                                                                value="{{$timePlnOut}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4340,6 +4359,7 @@
                                                                             <input type="text"
                                                                                 id="release_time_act"
                                                                                 name="release_time_act[]"
+                                                                                value="{{$timeActOut}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -6165,7 +6185,7 @@ aria-modal="true">
 
 <script>
    $(document).ready(function() {
-   
+
     $('#update_data').on('click', function(e) {
         e.preventDefault();
 
@@ -6228,11 +6248,11 @@ aria-modal="true">
             },
             traditional: true,  // Send arrays properly
             success: function(response) {
-                alert('Data saved successfully!');
+                //alert('Data saved successfully!');
             },
             error: function(response) {
                 console.error('Error:', response);  // Log the error response
-                alert('An error occurred while saving the data.');
+               // alert('An error occurred while saving the data.');
             }
         });
     });
