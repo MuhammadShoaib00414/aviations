@@ -122,11 +122,14 @@
     }
 
     .row_fixed.fixed {
-  position: fixed !important;
-  top: 0 !important;
-  left: 160px !important;
-  z-index: 100 !important;
-}
+      position: fixed !important;
+      top: 0 !important;
+      left: 160px !important;
+      z-index: 100 !important;
+    }
+    .flight_number_box_right,.flight_number_box_left{
+                width:25%!important;
+            }
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -886,7 +889,7 @@
                         if (tooltipInstance) {
                             tooltipInstance.hide();
                         }
-                    }, 20000);
+                    }, 15000);
                 }
             });
 
@@ -1384,9 +1387,9 @@
                 $(this).attr('disabled', true);
                 $(this).html('Adding...');
                 let message = $("#message_main").val();
-
+                
                 if (message) {
-                    message = "CRF\n"+message;
+                    // message = "CRF\n"+message;
                     $.ajax({
                         type: 'POST',
                         url: "{{ route('manual_entry') }}",
@@ -1396,13 +1399,14 @@
                         },
                         success: function(data) {
                             toastr.success("", "Manual  Entry Added !", "");
-                            var startDate = timeline.start;
-                            var day = startDate.getDate();
-                            var month = startDate.toLocaleString('default', {
-                                month: 'short'
-                            });
-                            var year = startDate.getFullYear().toString().substr(-2);
-                            var selected_date = day + ' ' + month + ' ' + year;
+                            var selected_date = $(".dateFilter").val();
+                            // var startDate = timeline.start;
+                            // var day = startDate.getDate();
+                            // var month = startDate.toLocaleString('default', {
+                            //     month: 'short'
+                            // });
+                            // var year = startDate.getFullYear().toString().substr(-2);
+                            // var selected_date = day + ' ' + month + ' ' + year;
                             customMethod(selected_date)
                             my_method(selected_date);
                             $("#addNewFlightModalMain").modal('hide');

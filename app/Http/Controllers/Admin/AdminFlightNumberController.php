@@ -73,7 +73,18 @@ class AdminFlightNumberController extends Controller
             return response()->json(['error' => $e->getMessage()], 500);
         }
 
-        return view('pages.apps.flight-number.index');
+        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
+        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code','icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        $flighttypes = Flighttype::all();
+
+        $data   =   [
+            'airlines'          =>  $airlines,
+            'airports'          =>  $airports,
+            'handling_airports' =>  $handling_airports,
+            'flighttypes'       =>  $flighttypes,
+        ];
+        return view('pages.apps.flight-number.index',$data);
     }
 
     public function add(Request $request)

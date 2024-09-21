@@ -3813,38 +3813,48 @@ class FlightWatchController extends Controller
 
     public function manual_entry(Request $request)
     {
+        $message        = trim($request->get('message'));
+        $array_messages = explode("\n", $message);
+
+        $array_messages = array_filter($array_messages);
+
         $my_time            = Carbon::now('UTC');
         $time               = $my_time->toDateTimeString();
-        $message_body       = trim($request->get('message'));
         $message_datetime   = $time;
         $message_id         = '000';
         $message_subject    = 'manual entry';
         $message_source     = trim($request->get('user_email'));
         $message_received   = $time;
-        if ($message_body) {
-            $message_type = IMAPMsgs::getMsgType($message_body);
-            if (empty($message_type)) {
-                $message_type = Str::before($message_body, "\n");
+        if (isset($array_messages) && count($array_messages) > 0) {
+            foreach ($array_messages as $key => $message_body) {
+                if (!empty($message_body)) {
+                    $message_body   =   "CRF\n".$message_body;
+
+                    $message_type = IMAPMsgs::getMsgType($message_body);
+                    if (empty($message_type)) {
+                        $message_type = Str::before($message_body, "\n");
+                    }
+                    if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
+                        $new_message    = IMAPMsgs::create([
+                            'message_type'      => trim($message_type),
+                            'message_no'        => $message_id,
+                            'message'           => $message_body,
+                            'source'            => $message_source,
+                            'subject'           => $message_subject,
+                            'attachment'        => "",
+                            'received_datetime' => $message_received,
+                            'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                        ]);
+                        /*
+                         * ==========================================
+                         * Creating Flight Schedule for new Message
+                         * ==========================================
+                         * */
+                        createFlightSchedule($new_message);
+                    }
+                }
             }
-            if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                $new_message    = IMAPMsgs::create([
-                    'message_type'      => trim($message_type),
-                    'message_no'        => $message_id,
-                    'message'           => $message_body,
-                    'source'            => $message_source,
-                    'subject'           => $message_subject,
-                    'attachment'        => "",
-                    'received_datetime' => $message_received,
-                    'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                ]);
-                /*
-                 * ==========================================
-                 * Creating Flight Schedule for new Message
-                 * ==========================================
-                 * */
-                createFlightSchedule($new_message);
-                return response()->json('success');
-            }
+                        return response()->json('success');
         }
     }
 
