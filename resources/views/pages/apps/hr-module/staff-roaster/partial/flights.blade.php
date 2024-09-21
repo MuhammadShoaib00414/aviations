@@ -5,9 +5,9 @@
 <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
     <thead class="">
         <tr>
-            <th class="px-5">No</th>
+            <th class="px-5 w-40px">No</th>
             <th nowrap="nowrap" class="px-5">Details</th>
-            <th class="w-50">Services</th>
+            <th class="" style="width: 60% !important;">Services</th>
         </tr>
     </thead>
     <tbody>
@@ -94,20 +94,20 @@
                         <div class="col-8">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
-                                <div class="w-125px fs-5 text-start">Station:</div>
+                                <div class="w-125px fs-6 text-start">Station:</div>
                                 <div class="bg-warning text-light py-1 rounded me-2 w-75">
                                     {{ $airport_name->iata_code ?? 'N/A' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-125px fs-5 text-start">Service Type:</div>
+                                <div class="w-125px fs-6 text-start">Service Type:</div>
                                 <div class="darkbluebg text-light py-1 rounded me-2 w-75">
                                     {{ $service->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-100px fs-5 text-start">STA/PTA:</div>
-                                <div class="darkbluebg text-light py-1 rounded me-2 ms-3 w-55px">
+                                <div class="w-100px fs-6 text-start">STA/PTA:</div>
+                                <div class="darkbluebg text-light py-1 rounded me-2 ms-1 w-55px">
                                     {{ $service->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
                                 <div class="text-warning fs-5">
@@ -115,23 +115,23 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-80px fs-5 text-start">Staff Req:</div>
-                                <div class="w-30px text-warning fs-5 text-start">{{ $totalStaffReq }}</div>
-                                <div class="w-40px fs-5 text-start">Min:</div>
-                                <div class="w-50px text-warning fs-5 text-start">{{ $totalStaffMin }}</div>
-                                <div class="w-40px fs-5 text-start">Act:</div>
-                                <div class="w-50px text-warning fs-5 text-start">{{ $totalStaffAct }}</div>
+                                <div class="w-80px fs-6 text-start">Staff Req:</div>
+                                <div class="w-30px text-warning fs-6 text-start">{{ $totalStaffReq }}</div>
+                                <div class="w-40px fs-6 text-start">Min:</div>
+                                <div class="w-50px text-warning fs-6 text-start">{{ $totalStaffMin }}</div>
+                                <div class="w-40px fs-6 text-start">Act:</div>
+                                <div class="w-50px text-warning fs-6 text-start">{{ $totalStaffAct }}</div>
                             </div>
 
                         </div>
                     </div>
                 </td>
-                <td class="p-0">
+                <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
                         <table class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
                             <thead>
                                 <tr>
-                                    <th rowspan="2" class="align-middle text-nowrap px-5">No</th>
+                                    <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>
                                     <th rowspan="2" class="align-middle text-nowrap px-5">Service</th>
                                     <th rowspan="2" class="align-middle text-nowrap px-5">Report Time</th>
                                     <th rowspan="2" class="align-middle text-nowrap px-5">Release Time</th>
