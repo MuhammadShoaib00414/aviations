@@ -236,6 +236,7 @@
 
             </ul>
             <div class="tab-content">
+                {{--Hours Report Tab--}}
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
@@ -275,6 +276,9 @@
                         </table>
                     </div>
                 </div>
+                {{--End Hours Report Tab--}}
+
+                {{--Export Roster Tab--}}
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
@@ -386,6 +390,9 @@
                         </table>
                     </div>
                 </div>
+                {{--End Export Roster Tab--}}
+
+                {{-- Staff Allocation Tab --}}
                 <div class="tab-pane fade" id="Staff-Allocation-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
@@ -492,6 +499,9 @@
                         </table>
                     </div>
                 </div>
+                {{--End Staff Allocation Tab --}}
+
+                {{--By Staff Tab--}}
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
@@ -832,6 +842,9 @@
                         </table>
                     </div>
                 </div>
+                {{--End By Staff Tab--}}
+
+                {{--Office Duties Tab--}}
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
@@ -1116,6 +1129,10 @@
                         </table>
                     </div>
                 </div>
+                {{--End Office Duties Tab--}}
+
+
+                {{--By Airline Tab--}}
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
@@ -1202,7 +1219,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="airlineDataTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1213,60 +1230,23 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-70px"
-                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                <td>A</td>
-                                <td>744:44</td>
-                                <td class="text-nowrap">
-                                    692:20
-                                </td>
-
-
-
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-70px"
-                                          src="{{ asset('storage/airline_img/xc.png') }}"></td>
-                                <td>Corendon Airlines</td>
-                                <td>338:45</td>
-                                <td class="text-nowrap">
-                                    313:30
-                                </td>
-
-
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-70px"
-                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>
-                                <td>A</td>
-                                <td>61:48</td>
-                                <td class="text-nowrap">
-                                    93:20
-                                </td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-70px"
-                                          src="{{ asset('storage/airline_img/xc.png') }}"></td>
-                                <td>Corendon Airlines</td>
-                                <td>58:20</td>
-                                <td class="text-nowrap">
-                                    100:30
-                                </td>
-
-
-                            </tr>
+{{--                            <tr>--}}
+{{--                                <td>2</td>--}}
+{{--                                <td> <img class="ops-airline-logo w-70px"--}}
+{{--                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>--}}
+{{--                                <td>A</td>--}}
+{{--                                <td>744:44</td>--}}
+{{--                                <td class="text-nowrap">--}}
+{{--                                    692:20--}}
+{{--                                </td>--}}
+{{--                            </tr>--}}
                             </tbody>
                         </table>
                     </div>
                 </div>
+                {{--End By Airline Tab--}}
+
+                {{--By Flight Tab--}}
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol">
@@ -1353,7 +1333,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table  id="flightDataTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1364,69 +1344,26 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td>103:20</td>
-                                <td class="text-nowrap">
-                                    88:55
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td>744:44</td>
-                                <td class="text-nowrap">
-                                    692:20
-                                </td>
+{{--                            <tr>--}}
+{{--                                <td>1</td>--}}
+{{--                                <td>A3-831 (FRA-ATH)</td>--}}
+{{--                                <td>103:20</td>--}}
+{{--                                <td class="text-nowrap">--}}
+{{--                                    88:55--}}
+{{--                                </td>--}}
+{{--                            </tr>--}}
 
 
 
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>EC-831 (FRA-ATH)</td>
-                                <td>338:45</td>
-                                <td class="text-nowrap">
-                                    313:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td>138:50</td>
-                                <td class="text-nowrap">
-                                    87:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td>61:48</td>
-                                <td class="text-nowrap">
-                                    93:20
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>EC-831 (FRA-ATH)</td>
-                                <td>58:20</td>
-                                <td class="text-nowrap">
-                                    100:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>A3-831 (FRA-ATH)</td>
-                                <td>991:80</td>
-                                <td class="text-nowrap">
-                                    62:39
-                                </td>
-                            </tr>
+
+
                             </tbody>
                         </table>
                     </div>
                 </div>
+                {{--End By Flight Tab--}}
+
+                {{--By Flight Date Tab--}}
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
@@ -1621,465 +1558,13 @@
                         </table>
                     </div>
                 </div>
+                {{--End By Flight Date Tab--}}
+
+
             </div>
         </div>
         <div class="tab-pane fade" id="Expiry-Reports" role="tabpanel" aria-labelledby="flightsTab-tab">
-            <div class="row mt-4">
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">Airport</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="airline1">EDDF | FRA</option>
-                        <option value="airline2">EDDH | HAM</option>
-                        <option value="airline3">EDDL | DUS</option>
-                    </select>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
-                    <button type="submit" class="submitButton">
-                        Submit
-                    </button>
-                </div>
-            </div>
-
-            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#dailyReminder" data-bs-toggle="tab"
-                       class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
-                        Daily Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
-                       tabindex="-1">
-                        7 Days Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
-                       tabindex="-1">
-                        14 Days Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
-                        30 Days Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
-                       tabindex="-1">
-                        60 Days Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
-                       tabindex="-1">
-                        90 Days Reminder
-                        <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-            <div class="tab-content">
-                <div class="tab-pane fade show active" id="dailyReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 7Hrs</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 1Hr</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 18Hrs</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 20Hrs</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="tab-pane fade" id="7daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 1 Days</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 3 Days</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 5 Days</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 7 Days</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="tab-pane fade" id="14daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 10 Days</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 13 Days</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="tab-pane fade " id="30daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 14 Days</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 23 Days</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 25 Days</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 27 Days</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="tab-pane fade " id="60daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 34 Days</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 43 Days</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 55 Days</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 57 Days</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="tab-pane fade " id="90daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
-                            <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5 w-50px" nowrap="nowrap">Picture</th>
-                                <th nowrap="nowrap" class="px-5">First Name</th>
-                                <th nowrap="nowrap" class="px-5">Last Name</th>
-                                <th nowrap="nowrap" class="px-5">User Status</th>
-                                <th nowrap="nowrap" class="px-5">Station</th>
-                                <th nowrap="nowrap" class="px-5">License</th>
-                                <th nowrap="nowrap" class="px-5">Expiry Date</th>
-                                <th nowrap="nowrap" class="px-5">Status</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 77 Days</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 68 Days</td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 81 Days</td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td> <img class="ops-airline-logo w-35px"
-                                          src="{{ asset('storage/uploads/avatar/avatar.png') }}"></td>
-                                <td>Janglio Jane Yiu</td>
-                                <td>Morito Despa Leo</td>
-                                <td></td>
-                                <td>FRA</td>
-                                <td>AIRCRAFT TURNAROUND COORDINATOR</td>
-                                <td>21 Nov 24</td>
-                                <td>Expires in 89 Days</td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
+            @include('pages.apps.hr-module.Staff-Report.expiry-reports')
         </div>
         <div class="tab-pane fade" id="Expiry-Summary-Report" role="tabpanel" aria-labelledby="flightsTab-tab">
             @include('pages.apps.hr-module.Staff-Report.expiry_summary_reports')
@@ -2171,40 +1656,30 @@
 
         // Export Roster Report
         $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
-            // Check if DataTable is already initialized
+
             if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
+
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
                     serverSide: true,
                     pageLength: 500,
                     searching: true,
                     ordering: true,
+
                     ajax: {
-                        url: '/export-roster-report',
+                        url: '/export-report',
                         type: 'GET',
-                        dataType: 'json',
-                        dataSrc: '', // Assuming the response is an array
+
                         error: function (xhr, status, error) {
                             console.error('Error fetching data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'flight_number', defaultContent: '' },
-                        { data: 'sector', defaultContent: '' },
-                        { data: 'std', defaultContent: '' },
-                        { data: 'sta', defaultContent: '' },
-                            @foreach($services as $service)
-                        { data: 'services[{{ $loop->index }}].staff', orderable: false, defaultContent: '' },
-                        { data: 'services[{{ $loop->index }}].time_in', orderable: false, defaultContent: '' },
-                        { data: 'services[{{ $loop->index }}].time_out', orderable: false, defaultContent: '' },
-                        @endforeach
-                    ],
+
                     drawCallback: function(settings) {
                         renderExportTable(settings.json); // Use DataTable's JSON data
                     }
                 });
             } else {
-                // If already initialized, just reload the data
                 $('#staffExportRosterTable').DataTable().ajax.reload();
             }
         });
@@ -2238,8 +1713,6 @@
         }
 
 
-
-
         // Staff Allocation Report
         $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
@@ -2251,10 +1724,11 @@
                     searching: true,
                     ordering: true,
 
+
                     "ajax": {
                         url: '/staff-allocation-report',
                         type: 'GET',
-                        dataType: 'json',
+                        // dataType: 'json',
                         success: function (data) {
                             renderTable(data);
                         },
@@ -2294,6 +1768,62 @@
                 tbody.append(tableRow);
             });
         }
+
+        // By Airline Report
+        $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#airlineDataTable')) {
+                $('#airlineDataTable').DataTable({
+                    serverSide: true,
+                    ajax: {
+                        url: '/get-airline-data',
+                        type: 'GET',
+                        dataType: 'json',
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching airline data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'no', title: 'No' },
+                        { data: 'logo', title: 'Logo', render: function(data, type, row) {
+                                return `<img class="ops-airline-logo w-70px" src="${data}" />`;
+                            }},
+                        { data: 'airline', title: 'Airline' },
+                        { data: 'planned_hours', title: 'Planned Hours' },
+                        { data: 'actual_hours', title: 'Actual Hours' }
+                    ]
+                });
+            } else {
+                $('#airlineDataTable').DataTable().ajax.reload();
+            }
+        });
+
+        // By Flight
+        $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#flightDataTable')) {
+                $('#flightDataTable').DataTable({
+                    serverSide: true,
+                    ajax: {
+                        url: '/get-flight-data',  // AJAX route for fetching flight data
+                        type: 'GET',
+                        dataType: 'json',
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching flight data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'no', title: 'No' },
+                        { data: 'flight', title: 'Flight' },
+                        { data: 'planned_hours', title: 'Planned Hours' },
+                        { data: 'actual_hours', title: 'Actual Hours' }
+                    ]
+                });
+            } else {
+                $('#flightDataTable').DataTable().ajax.reload();
+            }
+        });
+
 
     });
 </script>

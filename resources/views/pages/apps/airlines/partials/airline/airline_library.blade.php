@@ -1,19 +1,19 @@
 <ul class="nav nav-tabs nav-line-tabs " role="tablist">
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabLibrary"
-            class="active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
+           class="active nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0">
             Library
         </a>
     </li>
     <li class="nav-item-inner" role="presentation">
         <a class=" nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-            role="tab" aria-selected="false" href="#tabFolderStructure" data-bs-toggle="tab" tabindex="-1">
+           role="tab" aria-selected="false" href="#tabFolderStructure" data-bs-toggle="tab" tabindex="-1">
             Folder Structure
         </a>
     </li>
     <li class="nav-item-inner" role="presentation">
         <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
-            role="tab" aria-selected="false" href="#tabReadAndSign" data-bs-toggle="tab" tabindex="-1">
+           role="tab" aria-selected="false" href="#tabReadAndSign" data-bs-toggle="tab" tabindex="-1">
             Read & Sign
         </a>
     </li>
@@ -28,7 +28,7 @@
                 <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
                     <li class="nav-item" role="presentation">
                         <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab"
-                            tabindex="-1">WING 04_2024 views</a>
+                           tabindex="-1">WING 04_2024 views</a>
                     </li>
                 </ul>
                 <h5>
@@ -41,22 +41,22 @@
                 <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="true" href="#filter" data-bs-toggle="tab"
-                            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active">
+                           class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0 active">
                             Filters
                         </a>
                     </li>
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
-                            class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
-                            id="airline_info" role="tab" aria-selected="false" href="#tabsubfleet"
-                            data-bs-toggle="tab" tabindex="-1">
+                           class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded border-0"
+                           id="airline_info" role="tab" aria-selected="false" href="#tabsubfleet"
+                           data-bs-toggle="tab" tabindex="-1">
                             Staff
                         </a>
                     </li>
                 </ul>
                 <div class="tab-content">
                     <div class="tab-pane fade active show" id="filter" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
+                         aria-labelledby="flightsTab-tab">
                         <div class="add-search row align-items-center mt-md-1">
                             <div class="row mb-2 mt-4">
                                 <div class="col ms-0 searchCol">
@@ -66,14 +66,14 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                            placeholder="Search">
+                                               name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                               placeholder="Search">
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
                                     <div class="d-flex justify-content-end exportBtns">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
@@ -81,15 +81,15 @@
                                             Export Report
                                         </button>
                                         <div id="kt_datatable_export_menu"
-                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                            data-kt-menu="true">
+                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                             data-kt-menu="true">
                                             <div class="menu-item px-3">
                                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                                     clipboard</a>
                                             </div>
                                             <div class="menu-item px-3">
                                                 <a href="#" class="menu-link px-3"
-                                                    data-kt-export="excel">Export
+                                                   data-kt-export="excel">Export
                                                     as
                                                     Excel</a>
                                             </div>
@@ -107,7 +107,7 @@
                                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                                         <div data-kt-docs-table-toolbar="base">
                                             <button type="button" class="btn btn-primary btn-sm"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                                 <i class="ki-duotone ki-filter fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -115,7 +115,7 @@
                                                 Filters
                                             </button>
                                             <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                data-kt-menu="true" id="kt-toolbar-filter">
+                                                 data-kt-menu="true" id="kt-toolbar-filter">
                                                 <div class="px-7 py-5">
                                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                                 </div>
@@ -139,8 +139,8 @@
                                                             data-kt-menu-dismiss="true"
                                                             data-kt-docs-table-filter="reset">Reset</button>
                                                         <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="filter">Apply</button>
+                                                                data-kt-menu-dismiss="true"
+                                                                data-kt-docs-table-filter="filter">Apply</button>
                                                     </div>
                                                 </div>
                                             </div>
@@ -150,20 +150,20 @@
                             </div>
                             <div class="data-table table-responsive align-middle mt-3">
                                 <table class="table align-middle tableStandard"
-                                    id="kt_table_read_and_sign_library_filter">
+                                       id="kt_table_read_and_sign_library_filter">
                                     <thead class="text-center">
-                                        <tr class="align-middle">
-                                            <th rowspan="2">No</th>
-                                            <th rowspan="2">Station</th>
-                                            <th rowspan="2">Departments</th>
-                                            <th rowspan="2">Positions</th>
-                                            <th rowspan="2">Staff</th>
-                                            <th colspan="2">Created</th>
-                                        </tr>
-                                        <tr class="align-middle">
-                                            <th>User</th>
-                                            <th>Datetime</th>
-                                        </tr>
+                                    <tr class="align-middle">
+                                        <th rowspan="2">No</th>
+                                        <th rowspan="2">Station</th>
+                                        <th rowspan="2">Departments</th>
+                                        <th rowspan="2">Positions</th>
+                                        <th rowspan="2">Staff</th>
+                                        <th colspan="2">Created</th>
+                                    </tr>
+                                    <tr class="align-middle">
+                                        <th>User</th>
+                                        <th>Datetime</th>
+                                    </tr>
                                     </thead>
                                 </table>
                             </div>
@@ -178,14 +178,14 @@
                                                 <span class="path2"></span>
                                             </i>
                                             <input type="text" data-kt-docs-table-filter="search"
-                                                name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                                placeholder="Search">
+                                                   name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                                   placeholder="Search">
                                         </div>
                                     </div>
                                     <div class="col-sm-5 mt-1 m-t-1">
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                                 <i class="ki-duotone ki-exit-down fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
@@ -193,34 +193,34 @@
                                                 Export Report
                                             </button>
                                             <div id="kt_datatable_export_menu"
-                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                data-kt-menu="true">
+                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                 data-kt-menu="true">
                                                 <div class="menu-item px-3">
                                                     <a href="#" class="menu-link px-3"
-                                                        data-kt-export="copy">Copy to
+                                                       data-kt-export="copy">Copy to
                                                         clipboard</a>
                                                 </div>
                                                 <div class="menu-item px-3">
                                                     <a href="#" class="menu-link px-3"
-                                                        data-kt-export="excel">Export
+                                                       data-kt-export="excel">Export
                                                         as
                                                         Excel</a>
                                                 </div>
                                                 <div class="menu-item px-3">
                                                     <a href="#" class="menu-link px-3"
-                                                        data-kt-export="csv">Export as
+                                                       data-kt-export="csv">Export as
                                                         CSV</a>
                                                 </div>
                                                 <div class="menu-item px-3">
                                                     <a href="#" class="menu-link px-3"
-                                                        data-kt-export="pdf">Export as
+                                                       data-kt-export="pdf">Export as
                                                         PDF</a>
                                                 </div>
                                             </div>
                                             <div id="kt_datatable_export_buttons" class="d-none"></div>
                                             <div data-kt-docs-table-toolbar="base">
                                                 <button type="button" class="btn btn-primary btn-sm"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                                     <i class="ki-duotone ki-filter fs-2">
                                                         <span class="path1"></span>
                                                         <span class="path2"></span>
@@ -228,7 +228,7 @@
                                                     Filters
                                                 </button>
                                                 <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                    data-kt-menu="true" id="kt-toolbar-filter">
+                                                     data-kt-menu="true" id="kt-toolbar-filter">
                                                     <div class="px-7 py-5">
                                                         <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                                     </div>
@@ -254,8 +254,8 @@
                                                                 data-kt-menu-dismiss="true"
                                                                 data-kt-docs-table-filter="reset">Reset</button>
                                                             <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="filter">Apply</button>
+                                                                    data-kt-menu-dismiss="true"
+                                                                    data-kt-docs-table-filter="filter">Apply</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -266,15 +266,15 @@
                             </div>
                             <div class="data-table table-responsive align-middle mt-3">
                                 <table class="table align-middle tableStandard"
-                                    id="kt_table_read_and_sign_library_staff">
+                                       id="kt_table_read_and_sign_library_staff">
                                     <thead class="text-center">
-                                        <tr class="align-middle">
-                                            <th rowspan="1">No</th>
-                                            <th rowspan="1">Staff</th>
-                                            <th rowspan="1">Station</th>
-                                            <th rowspan="1">Last Viewed</th>
-                                            <th rowspan="1">Viewed & Signed</th>
-                                        </tr>
+                                    <tr class="align-middle">
+                                        <th rowspan="1">No</th>
+                                        <th rowspan="1">Staff</th>
+                                        <th rowspan="1">Station</th>
+                                        <th rowspan="1">Last Viewed</th>
+                                        <th rowspan="1">Viewed & Signed</th>
+                                    </tr>
                                     </thead>
                                 </table>
                             </div>
@@ -292,13 +292,13 @@
         <div class="add-search row align-items-center mt-md-1">
             <div class="add-button px-1 col-11 ms-2 col-lg-4 text-md-start">
                 <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
-                    data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
+                        data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Library
                 </button>
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#Create-Folder2">
+                        data-bs-target="#Create-Folder2">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                     Create Folder
                 </button>
@@ -307,7 +307,7 @@
         <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0 mb-4" role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" id="all-folder" data-bs-toggle="tab"
-                    class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                   class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
                     All
                     <span class="underline"></span>
                 </a>
@@ -316,7 +316,7 @@
                 @if ($folder->parent_id === null)
                     <li class="nav-item-inner" role="presentation">
                         <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
+                           role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                             <span class="underline"></span>
                         </a>
@@ -335,13 +335,13 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search"
-                            class="input rounded py-2 w-250px ps-15" id="searchlibrary" placeholder="Search Library">
+                               class="input rounded py-2 w-250px ps-15" id="searchlibrary" placeholder="Search Library">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
+                                data-kt-menu-placement="bottom-end">
                             <i class="ki-solid ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -349,8 +349,8 @@
                             Export Report
                         </button>
                         <div id="kt_datatable_export_menu"
-                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                            data-kt-menu="true">
+                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                             </div>
@@ -367,7 +367,7 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-placement="bottom-end">
                                 <i class="ki-solid ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -375,7 +375,7 @@
                                 Filters
                             </button>
                             <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                id="kt-toolbar-filter">
+                                 id="kt-toolbar-filter">
                                 <div class="px-7 py-5">
                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
@@ -385,7 +385,7 @@
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid"
-                                                name="filter_status" id="filter_status">
+                                                    name="filter_status" id="filter_status">
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
@@ -398,8 +398,8 @@
                                             data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="reset">Reset</button>
                                         <button class="btn-filter-apply btn btn-sm btn-primary"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="filter">Apply</button>
+                                                data-kt-menu-dismiss="true"
+                                                data-kt-docs-table-filter="filter">Apply</button>
                                     </div>
                                 </div>
                             </div>
@@ -416,44 +416,44 @@
             <div class="data-table table-responsive align-middle">
                 <table class="table align-middle" id="kt_table_airline_library2">
                     <thead class="text-center">
-                        <tr class="align-middle">
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Sel</th>
-                            <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                            <th class="px-5 text-success" nowrap="nowrap" rowspan="2">Read & Sign</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Created
-                            </th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Uploaded
-                            </th>
-                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                Updated
-                            </th>
+                    <tr class="align-middle">
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Sel</th>
+                        <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
+                        <th class="px-5 text-success" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Created
+                        </th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Uploaded
+                        </th>
+                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                            Updated
+                        </th>
 
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
-                        </tr>
-                        <tr>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                        </tr>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
+                        <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
+                    </tr>
+                    <tr>
+                        <td class="px-5">Datetime
+                        </td>
+                        <td class="px-5">User
+                        </td>
+                        <td class="px-5">Datetime
+                        </td>
+                        <td class="px-5">User
+                        </td>
+                        <td class="px-5">Datetime
+                        </td>
+                        <td class="px-5">User
+                        </td>
+                    </tr>
                     </thead>
                 </table>
             </div>
@@ -467,8 +467,8 @@
                     <div class="card mt-6">
                         <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">
                             <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                                data-target="#collapse{{ $folder->id }}" aria-expanded="false"
-                                aria-controls="collapse{{ $folder->id }}">
+                                    data-target="#collapse{{ $folder->id }}" aria-expanded="false"
+                                    aria-controls="collapse{{ $folder->id }}">
                                 <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
                             </button>
                             <div class="quickAction mt-4 float-end">
@@ -478,7 +478,7 @@
                         </div>
 
                         <div id="collapse{{ $folder->id }}" class="collapse"
-                            aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
+                             aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
                             <div class="card-body p-3">
                                 @foreach ($folder->children as $subfolder)
                                     <div class=" row">
@@ -488,9 +488,9 @@
                                         <div class="col pe-0">
                                             <div class="float-end">
                                                 <i class="fas fa-edit icon mx-2"
-                                                    onclick="editFolder({{ $subfolder->id }})"></i>
+                                                   onclick="editFolder({{ $subfolder->id }})"></i>
                                                 <i class="fas fa-trash icon"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                   onclick="deleteFolder({{ $subfolder->id }})"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -504,7 +504,7 @@
     </div>
 </div>
 <div class="modal fade" id="addnewlibrarymodal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -513,36 +513,14 @@
                     Add New Item in Library
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                        aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
 
                 <div class="row">
-                    <!-- <div class="col-sm-12 d-flex mt-4">
-                        <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
-                        <label class="w-175px ">Location</label>
-                        <div class="dropdown w-100">
-                            <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px"
-                                id="selectedLocations" data-bs-toggle="dropdown" aria-expanded="false"
-                                placeholder="Select Location" readonly>
-                            <ul class="dropdown-menu" aria-labelledby="selectedLocations">
-                                <li>
-                                    <input type="checkbox" id="selectAll" class="dropdown-item">
-                                    <label for="selectAll">Select All</label>
-                                </li>
-                                @foreach ($locations as $location)
-<li>
-                                        <input type="checkbox" id="location{{ $location->id }}"
-                                            class="dropdown-item location-checkbox" value="{{ $location->id }}">
-                                        <label
-                                            for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
-                                    </li>
-@endforeach
-                            </ul>
-                        </div>
-                    </div> -->
+
                     <div class="col-sm-12 d-flex mt-4">
                         <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
                         <label class="w-175px">Location</label>
@@ -562,7 +540,7 @@
                         <label class="w-175px">Name</label>
                         <div class="input-group">
                             <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="library_name">
+                                   class="input rounded " value="" id="library_name">
                         </div>
                     </div>
 
@@ -570,47 +548,54 @@
                         <label class=" w-175px">Abbr</label>
                         <div class="input-group">
                             <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="library_abbr">
+                                   class="input rounded " value="" id="library_abbr">
                         </div>
 
                     </div>
-                    <div class="col-sm-12 d-flex mt-4">
+                    <!-- <div class="col-sm-12 d-flex mt-4">
                         <label class="w-175px">Folder</label>
                         <div class="input-group">
-                            <!-- <select class="form-select input rounded" id="folder_id">
-                                <option value="">Select a folder</option>
-                                @foreach ($folders ?? [] as $folder)
-<option value="{{ $folder->id }}">{{ $folder->name }}</option>
-@endforeach
-                            </select> -->
                             <select class="form-select input rounded" id="folder_id"
                                 style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
                                 <option value="">Select a folder</option>
-                                <!-- Dynamic options will be populated here -->
                                 @foreach ($folders ?? [] as $folder)
-                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                        <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @endforeach
+                    </select>
+
+                </div>
+            </div> -->
+                    <div class="col-sm-12 d-flex mt-4">
+                        <label class="w-175px">Folder</label>
+                        <div class="input-group">
+                            <select class="form-select input rounded" id="folder_id"
+                                    style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
+                                <option value="">Select a folder</option>
+                                @foreach ($folders ?? [] as $folder)
+                                    @if ($folder->parent_id === null)
+                                        <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                        @foreach ($folders as $child)
+                                            @if ($child->parent_id == $folder->id)
+                                                <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                                            @endif
+                                        @endforeach
+                                    @endif
                                 @endforeach
                             </select>
 
+                            <button type="button" class="btn btn-outline-primary ms-2" style=" color: black; background-color: #4e54c8;" id="openCreateFolderModal">+</button>
                         </div>
+
                     </div>
                     <div class="col-sm-12 d-flex">
                         <!-- <input type="hidden" id="airline_id" name="airline_id" value=""> -->
                         <input type="hidden" id="library_id" name="library_id" value="">
                     </div>
-
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class=" w-175px">New Folder</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="new_folder">
-                        </div>
-                    </div>
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Type</label>
                         <div class="input-group">
                             <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="type">
+                                   class="input rounded " value="" id="type">
                         </div>
 
                     </div>
@@ -619,7 +604,7 @@
                         <label class=" w-175px">Issue Date</label>
                         <div class="input-group">
                             <input required="" name="text" autocomplete="off" class="input rounded "
-                                value="" id="issue_date">
+                                   value="" id="issue_date">
                         </div>
 
                     </div>
@@ -628,7 +613,7 @@
                         <label class=" w-175px">Effective Date</label>
                         <div class="input-group">
                             <input required="" name="text" autocomplete="off" class="input rounded "
-                                value="" id="effective_date">
+                                   value="" id="effective_date">
                         </div>
 
                     </div>
@@ -636,7 +621,7 @@
                         <label class=" w-125px">Read & Sign</label>
                         <div class="input-group ms-6 w-25px">
                             <input required="" type="checkbox" id="toggleInputButton" name="text"
-                                autocomplete="off" class="input rounded w-20px h-20px" value="">
+                                   autocomplete="off" class="input rounded w-20px h-20px" value="">
                         </div>
 
                     </div>
@@ -645,7 +630,7 @@
                         <label class=" w-175px">Edition No</label>
                         <div class="input-group ">
                             <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="edition">
+                                   class="input rounded " value="" id="edition">
                         </div>
 
                     </div>
@@ -667,13 +652,13 @@
     </div>
 </div>
 <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                        aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -716,7 +701,7 @@
 </div>
 
 <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-    aria-hidden="true">
+     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content bg-light">
             <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -725,7 +710,7 @@
                     Create Folder
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
+                        aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -739,25 +724,34 @@
                                 <option value="">Select a parent directory</option>
                                 @foreach ($folders ?? [] as $folder)
                                     @if ($folder->parent_id === null)
+                                        <!-- Display parent folder -->
                                         <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                        @foreach ($folders as $child)
+                                            @if ($child->parent_id == $folder->id)
+                                                <!-- Indented child folder -->
+                                                <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                                            @endif
+                                        @endforeach
                                     @endif
                                 @endforeach
                             </select>
                         </div>
                     </div>
 
+
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Folder</label>
                         <div class="input-group">
                             <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value="" id="folder_name">
+                                   class="input rounded" value="" id="folder_name">
                         </div>
                     </div>
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Description</label>
                         <div class="input-group">
-                            <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
-                                id="description"></textarea>
+                            <!-- <textarea required="" name="description" autocomplete="off" class="input rounded" id="description"></textarea> -->
+                            <input type="text" id="description" name="description" class="form-control">
+
                         </div>
                     </div>
                 </div>
@@ -774,7 +768,7 @@
             <div class="modal-header">
                 <h5 class="modal-title" id="uploadModalLabel">Upload Document</h5>
                 <button type="button" class="btn-close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close"></button>
+                        aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <form id="uploadForm">
@@ -788,7 +782,7 @@
             <div class="modal-footer pt-0">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-primary" id="uploadSubmit"
-                    onclick="upload_document()">Upload</button>
+                        onclick="upload_document()">Upload</button>
             </div>
         </div>
     </div>
@@ -797,7 +791,7 @@
 
 @push('scripts')
     <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/jquery-datetimepicker@2.5.20/build/jquery.datetimepicker.min.css">
+          href="https://cdn.jsdelivr.net/npm/jquery-datetimepicker@2.5.20/build/jquery.datetimepicker.min.css">
     <link
         href="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.css"
         rel="stylesheet" />
@@ -889,11 +883,11 @@
                 }
             },
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                orderable: false,
+                searchable: false
+            },
                 {
                     data: 'station',
                     name: 'station',
@@ -950,11 +944,11 @@
                 type: "GET",
             },
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                orderable: false,
+                searchable: false
+            },
                 {
                     data: 'staff',
                     name: 'staff',
@@ -977,9 +971,9 @@
                 },
             ],
             columnDefs: [{
-                    targets: [0],
-                    width: "5%"
-                },
+                targets: [0],
+                width: "5%"
+            },
                 {
                     targets: [1],
                     width: "5%"
@@ -1127,7 +1121,7 @@
             $('#library_name').val('');
             $('#library_abbr').val('');
             $('#folder_id').val('');
-            $('#new_folder').val('');
+            // $('#new_folder').val('');
             $('#type').val('');
             $('#issue_date').val('');
             $('#effective_date').val('');
@@ -1166,7 +1160,7 @@
             var name = $('#library_name').val();
             var abb = $('#library_abbr').val();
             var folder_id = $('#folder_id').val();
-            var new_folder = $('#new_folder').val();
+            // var new_folder = $('#new_folder').val();
             var type = $('#type').val();
             var issue_date = $('#issue_date').val();
             var effective_date = $('#effective_date').val();
@@ -1185,7 +1179,8 @@
                 name: name,
                 abbr: abb,
                 folder_id: folder_id,
-                new_folder: new_folder,
+                // new_folder: new_folder,
+
                 type: type,
                 issue_date: issue_date,
                 effective_date: effective_date,
@@ -1324,7 +1319,7 @@
 
                         // Handle selected locations
                         if (response.library.selected_locations && Array.isArray(response.library
-                                .selected_locations)) {
+                            .selected_locations)) {
                             response.library.selected_locations.forEach(function(locationId) {
                                 console.log('Setting selected for:', locationId);
                                 $('#locationMultiselect option[value="' + locationId + '"]')
@@ -1371,7 +1366,7 @@
                                                 '<option value="">Select Position</option>'
                                             );
                                             $.each(positions, function(key,
-                                                position) {
+                                                                       position) {
                                                 positionDropdown.append(
                                                     '<option value="' +
                                                     position.id + '">' +
@@ -1409,7 +1404,7 @@
                                                 '<option value="">Select Employee</option>'
                                             );
                                             $.each(employees, function(key,
-                                                employee) {
+                                                                       employee) {
                                                 employeeDropdown.append(
                                                     '<option value="' +
                                                     employee.id + '">' +
@@ -1588,15 +1583,15 @@
                     },
                     pageLength: 500,
                     columns: [{
-                            data: 'select',
-                            name: 'select',
-                            orderable: false,
-                            searchable: false,
-                            render: function(data, type, row, meta) {
-                                return '<input type="checkbox" class="select-row" data-id="' + row
-                                    .id + '">';
-                            }
-                        },
+                        data: 'select',
+                        name: 'select',
+                        orderable: false,
+                        searchable: false,
+                        render: function(data, type, row, meta) {
+                            return '<input type="checkbox" class="select-row" data-id="' + row
+                                .id + '">';
+                        }
+                    },
                         {
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
@@ -1884,14 +1879,14 @@
             var name = document.getElementById('folder_name').value;
             var parent_id = document.getElementById('parent_id').value;
             var description = document.getElementById('description').value;
-            var folderId = document.getElementById('folder_id').value;
+            console.log('Description:', description);
+            var airlineId = document.getElementById('airline_id').value; // Assuming you have airline_id in your form
 
             $.ajax({
                 type: 'POST',
                 url: "{{ route('admin.airline.airline_folder_save') }}",
                 data: {
                     airline_id: airlineId,
-                    id: folderId,
                     name: name,
                     parent_id: parent_id,
                     description: description,
@@ -1901,15 +1896,39 @@
                 },
                 success: function(response) {
                     console.log(response);
+
+                    if (response && response.folder) {
+                        // Get the select element where the folder should be added
+                        var folderSelect = document.getElementById('folder_id');
+
+                        // Create a new option element for the newly created folder
+                        var newOption = document.createElement('option');
+                        newOption.value = response.folder.id; // The ID of the newly created folder
+                        newOption.text = response.folder.name; // The name of the newly created folder
+
+                        // Append the new folder to the select dropdown
+                        folderSelect.appendChild(newOption);
+
+                        // Optionally, you can select the newly added option
+                        folderSelect.value = response.folder.id;
+                    }
+
+                    // Show success message using Swal
                     Swal.fire({
                         icon: 'success',
                         title: response.message,
                         showConfirmButton: false,
                         timer: 1500
                     });
-                    window.location.reload();
-                    $('#folder-tabs').load(location.href + ' #folder-tabs');
+
+                    // Close the "Create Folder" modal only
                     $('#Create-Folder2').modal('hide');
+
+                    // Clear input fields in the Create Folder modal
+                    document.getElementById('folder_name').value = '';
+                    document.getElementById('parent_id').value = '';
+                    document.getElementById('description').value = '';
+                    console.log(description);
                 },
                 error: function() {
                     Swal.fire({
@@ -1920,5 +1939,15 @@
                 },
             });
         }
+
+    </script>
+    <script>
+        document.getElementById('openCreateFolderModal').addEventListener('click', function() {
+            // Keep the 'Add New Item in Library' modal open
+            $('#addnewlibrarymodal').modal('show');
+
+            // Open the 'Create Folder' modal
+            $('#Create-Folder2').modal('show');
+        });
     </script>
 @endpush

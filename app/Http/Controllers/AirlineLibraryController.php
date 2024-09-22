@@ -379,16 +379,8 @@ class AirlineLibraryController extends Controller
     }
 
 
-
-
-
-
-
-
     public function library_save(Request $request)
     {
-        // Validate and debug the incoming request data
-        // dd($request->all()); 
 
         $name = Auth::user()->name;
 
@@ -401,26 +393,20 @@ class AirlineLibraryController extends Controller
                 'location' => 'required|array',
                 'name' => 'required|string|max:255',
                 'abbr' => 'nullable|string|max:10',
-                'folder_id' => 'required_without:new_folder|integer',
-                // 'new_folder' => 'required_without:folder_id|string|max:255',
-                'new_folder' => 'nullable|string|max:255',
+                'folder_id' => 'required',
                 'type' => 'nullable|string|max:50',
                 'issue_date' => 'required|date',
                 'effective_date' => 'nullable|date',
                 'edition' => 'nullable|string|max:20',
                 'details' => 'nullable|string',
-                // 'selectedUser' => 'nullable|integer',
                 'timeLimit' => 'nullable|date',
                 'department_id' => 'nullable|integer',
                 'position_id' => 'nullable|array',
                 'employee_id' => 'nullable|array',
                 'id' => 'nullable|integer',
             ]);
-            // dd($validatedData); 
-
-            // Prepare the data for the library record
             $libraryData = [
-                'airline_id' => $validatedData['airline_id'], // Ensure airline_id is saved
+                'airline_id' => $validatedData['airline_id'],
                 'name' => $validatedData['name'],
                 'abbr' => $validatedData['abbr'] ?? null,
                 'type' => $validatedData['type'] ?? null,
@@ -430,19 +416,9 @@ class AirlineLibraryController extends Controller
                 'details' => $validatedData['details'] ?? null,
             ];
 
-            // Handle folder creation or assignment
-            if (!is_null($validatedData['new_folder'])) {
-                $folder = LibraryClosure::create([
-                    'airline_id' => $validatedData['airline_id'], // Assign airline_id to the new folder
-                    'name' => $validatedData['new_folder'],
-                    'parent_id' => $validatedData['folder_id'],
-                ]);
-                $folderId = $folder->id;
-                $libraryData['folder_id'] = $folderId;
-            } else {
-                $folderId = $validatedData['folder_id'];
-                $libraryData['folder_id'] = $folderId; // Assign the existing folder ID
-            }
+
+            $folderId = $validatedData['folder_id'];
+            $libraryData['folder_id'] = $folderId;
 
             // Create or update the library record
             if ($request->filled('id')) {
@@ -491,15 +467,6 @@ class AirlineLibraryController extends Controller
                 }
             }
 
-
-            // Handle ReadAndSign assignment if provided
-            // if (!is_null($validatedData['selectedUser'])) {
-            //     ReadAndSign::create([
-            //         'library_id' => $library->id,
-            //         'user_id' => $validatedData['selectedUser'],
-            //         'time_limit' => $validatedData['timeLimit'],
-            //     ]);
-            // }
             // Scenario 1: Only Department Selected
             if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
                 $library->readAndSign()->delete();
@@ -555,7 +522,7 @@ class AirlineLibraryController extends Controller
                     }
                 }
             } else {
-                // dd('Conditions not met for ReadAndSign creation', $validatedData);
+
                 $library->readAndSign()->delete(); // Delete existing records if any
             }
 

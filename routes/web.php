@@ -145,7 +145,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/staff', StaffController::class);
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
-        
+
         Route::post('/update-actual-times', [StaffController::class, 'updateActualTimes'])->name('update.actual.times');
 
         Route::get('/hr/getPositions', [StaffController::class, 'getPositions'])->name('getPositions');
@@ -240,10 +240,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
 
         //Export Roster Report
-        Route::get('/export-roster-report', [StaffReportController::class, 'getExportRosterReport']);
+        Route::get('/export-report', [StaffReportController::class, 'getExportRosterReport']);
 
         // Staff Allocation Report
         Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
+
+        // By Airline Report
+        Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
+
+        // By Flight Report
+        Route::get('/get-flight-data', [StaffReportController::class, 'getFlightReport']);
+
 
 
 

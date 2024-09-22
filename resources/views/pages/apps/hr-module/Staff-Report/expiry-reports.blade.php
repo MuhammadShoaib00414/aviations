@@ -1,0 +1,313 @@
+<div class="row mt-4">
+    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+        <label class="w-60px">Airport</label>
+        <select class="input w-115px rounded h-25px">
+            <option value="airline1">EDDF | FRA</option>
+            <option value="airline2">EDDH | HAM</option>
+            <option value="airline3">EDDL | DUS</option>
+        </select>
+    </div>
+    <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+        <button type="submit" class="submitButton">
+            Submit
+        </button>
+    </div>
+</div>
+
+<ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+    <li class="nav-item-inner" role="presentation">
+        <a role="tab" aria-selected="true" href="#dailyReminder" data-bs-toggle="tab"
+            class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
+            Daily Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+            role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
+            tabindex="-1">
+            7 Days Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+            role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
+            tabindex="-1">
+            14 Days Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+            role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
+            30 Days Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+            role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
+            tabindex="-1">
+            60 Days Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+            role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
+            tabindex="-1">
+            90 Days Reminder
+            <span class="underline"></span>
+        </a>
+    </li>
+</ul>
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="dailyReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicensesToday as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <!-- Loop through all licenses for each employee -->
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="7daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicenses7Days as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="14daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicenses14Days as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="30daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicenses30Days as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="60daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicenses60Days as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <div class="tab-pane fade" id="90daysReminder" role="tabpanel" aria-labelledby="flightsTab-tab">
+        <div class="data-table table-responsive">
+            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <thead class="text-center">
+                    <tr>
+                        <th>No</th>
+                        <th>Picture</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>User Status</th>
+                        <th>Station</th>
+                        <th>License</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($employeesWithLicenses90Days as $index => $employee)
+                    @foreach ($employee->attachLicenses as $license)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>
+                            <img class="ops-airline-logo w-35px"
+                                src="{{ asset($employee->user->avatar ?? 'storage/uploads/avatar/avatar.png') }}">
+                        </td>
+                        <td>{{ $employee->first_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->last_name ?? 'N/A' }}</td>
+                        <td>{{ $employee->is_active == 1 ? 'Active' : 'Inactive' }}</td>
+                        <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                        <td>{{ $license->license->name ?? 'N/A' }}</td>
+                        <td>{{ $license->dex ?? 'N/A' }}</td>
+                        <td>{{ \Carbon\Carbon::parse($license->dex)->diffForHumans() ?? 'N/A' }}</td>
+                    </tr>
+                    @endforeach
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+</div>
