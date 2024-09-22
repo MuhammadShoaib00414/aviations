@@ -379,12 +379,6 @@ class AirlineLibraryController extends Controller
     }
 
 
-
-
-
-
-
-
     public function library_save(Request $request)
     {
 
@@ -483,15 +477,6 @@ class AirlineLibraryController extends Controller
                 }
             }
 
-
-            // Handle ReadAndSign assignment if provided
-            // if (!is_null($validatedData['selectedUser'])) {
-            //     ReadAndSign::create([
-            //         'library_id' => $library->id,
-            //         'user_id' => $validatedData['selectedUser'],
-            //         'time_limit' => $validatedData['timeLimit'],
-            //     ]);
-            // }
             // Scenario 1: Only Department Selected
             if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
                 $library->readAndSign()->delete();
@@ -547,7 +532,7 @@ class AirlineLibraryController extends Controller
                     }
                 }
             } else {
-                // dd('Conditions not met for ReadAndSign creation', $validatedData);
+
                 $library->readAndSign()->delete(); // Delete existing records if any
             }
 
