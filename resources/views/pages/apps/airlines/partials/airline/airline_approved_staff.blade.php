@@ -1,9 +1,9 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-        <select type="text" class="border-0 w-100 h-35px bg-opacity-10 bg-primary" >
+        <select type="text" class="border-0 w-100 h-35px bg-opacity-10 bg-primary">
             <option>None Selected</option>
         </select>
-        <button type="button" class="btn btn-primary btn-sm text-nowrap" >Authorize
+        <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
             Access</button>
     </div>
     <div class="tab-content">
@@ -83,47 +83,69 @@
     </div>
 </div>
 <div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle">
+    <table class="table  mt-4 align-middle" id="approvedstaff">
         <thead class="text-center">
             <tr class="align-middle">
                 <th class="align-middle text-center" scope="col">No.</th>
                 <th scope="col">Profile</th>
                 <th scope="col">First Name</th>
                 <th scope="col">Last Name</th>
-
-
                 <th scope="col">Station</th>
-                <th scope="col">CKIN</th>
-                <th scope="col">TRC</th>
-                <th scope="col">GATE</th>
-                <th scope="col">OCC</th>
-                <th scope="col">ADMIN</th>
-                <th scope="col">CKIN-T</th>
-                <th scope="col">LOFO</th>
-                <th scope="col">SECS</th>
+                @foreach($staffapproservices as $k => $staffapproservice)
+                <th scope="col">{{ $staffapproservice->abbr }}</th>
+                @endforeach
             </tr>
         </thead>
         <tbody>
+            @foreach($employees as $employee)
             <tr>
-                <td>1</td>
+                <td>{{ $loop->iteration }}</td>
                 <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td>{{ $employee->first_name }}</td>
+                <td>{{ $employee->last_name }}</td>
+                @php
+                    if(!empty($employee->user)){
+                        if(!empty($employee->user->airport)){
+                            $iataCode = $employee->user->airport->iata_code;
+                        } else {
+                            $iataCode = 'N/A';
+                        }
+                    } else {
+                        $iataCode = 'N/A';
+                    }
+                    // $staffSla = DB::table('staff_airline_slas AS sas')
+                    //     ->join('airports AS a','sas.airport_id','=','a.id')
+                    //     ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
+                    //     ->where('sas.staff_id', $employee->user->id)
+                    //     ->first();
 
-
-
+                    // if (!empty($staffSla)) {
+                    //     // $airportId = $staffSla->airport_id ?? null;
+                    //     // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
+                    //     $iataCode = $staffSla->iata_code;
+                        
+                    // } else {
+                        // $iataCode = 'N/A';
+                    // }
+                @endphp
+                <td>{{ $iataCode }}</td>
+                    @php
+                        $staffSlas = DB::table('staff_airline_slas')
+                            ->where('staff_id', $employee->user->id)
+                            ->pluck('service_id')->toArray();
+                    @endphp
+                    @foreach($staffapproservices AS $staffapproservice)
+                        <td class="text-center">
+                            @if(in_array($staffapproservice->id,$staffSlas))
+                                ✔
+                            @else
+                                ✖
+                            @endif
+                        </td>
+                    @endforeach
 
             </tr>
-
+            @endforeach
         </tbody>
     </table>
 </div>

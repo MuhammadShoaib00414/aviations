@@ -98,21 +98,26 @@ class SlaController extends Controller
                     }
                 })
                 ->addColumn('dep_report_time', function ($row) {
-                    return $row->dep_report_time?formatMinutes($row->dep_report_time):null;
+                    return $row->dep_report_time?formatMinutes($row->dep_report_time):$row->dep_report_time;
                 })
                 ->addColumn('dep_release_time', function ($row) {
-                    return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
+                    return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
+                    // $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    // $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
 
-                    if ($dep_report_time && $dep_release_time) {
-                        $dep_duration =  ($dep_report_time - $dep_release_time);
-                        return formatMinutes($dep_duration);
-                    } else {
-                        return "  ";
-                    }
+                    // if ($dep_report_time && $dep_release_time) {
+                    //     $dep_duration =  ($dep_report_time - $dep_release_time);
+                    //     return formatMinutes($dep_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
+                    
+                    $dep_report_time = $row->dep_report_time;
+                    $dep_release_time = $row->dep_release_time;
+                    $dep_duration =  ($dep_report_time - $dep_release_time);
+                    return formatMinutes($dep_duration);
                 })
                 ->addColumn('actions', function ($row) {
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .

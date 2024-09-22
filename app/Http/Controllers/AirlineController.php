@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
-
+use App\Models\Employee;
 use DB,Auth;
 
 class AirlineController extends Controller
@@ -289,9 +289,6 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
-
-        // addJavascriptFile('assets/js/custom/lodash.min.js');
-        // addJavascriptFile('assets/js/custom/crud.js');
         $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
         $airlineId = Airline::where('id', $id)->first(['id', 'name']);
@@ -301,15 +298,15 @@ class AirlineController extends Controller
         $airline_name = Airline::select('name')->where('id', $airline->id)->first();
         $countries = Country::select('id', 'name')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code','icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-        $airport1 = Airport::select('id', 'name', 'iata_code','icao_code')
+        $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
 
-        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id',$id)->pluck('airport_id')->toArray();
+        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
 
-        $airlineAirports = Airport::select('id', 'name', 'iata_code','icao_code')->whereIn('id',$airlineAirportMappingIds)->get();
+        $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
 
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
@@ -331,6 +328,19 @@ class AirlineController extends Controller
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
+        
+        $staffAirlineSlaIds = DB::table('staff_airline_slas')
+            ->groupBy('staff_id')
+            ->pluck('staff_id')
+            ->toArray();
+
+        $employees = Employee::with('user')->whereIn('id',$staffAirlineSlaIds)->get();
+        
+        $staffapproservices = Service::select('name', 'id','abbr')->get();
+        // $airportData = DB::table('airports')->pluck('icao_code', 'id');
+        $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
+
+
         return view(
             'pages.apps.airlines.partials.list',
             [
@@ -359,6 +369,10 @@ class AirlineController extends Controller
                 'contact_airline' => $contact_airline,
                 'airlineAirports'   =>  $airlineAirports,
                 'aircraft_types'    =>  $aircraft_types,
+                'employees' => $employees,
+                'staffapproservices' => $staffapproservices,
+                // 'staffAirlineSlas' => $staffAirlineSlas,
+                'airportData' => $airportData
             ]
         );
     }

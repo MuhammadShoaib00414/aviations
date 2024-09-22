@@ -520,29 +520,7 @@
             <div class="modal-body">
 
                 <div class="row">
-                    <!-- <div class="col-sm-12 d-flex mt-4">
-                        <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
-                        <label class="w-175px ">Location</label>
-                        <div class="dropdown w-100">
-                            <input type="text" class="form-control dropdown-toggle input rounded h-25px w-200px"
-                                id="selectedLocations" data-bs-toggle="dropdown" aria-expanded="false"
-                                placeholder="Select Location" readonly>
-                            <ul class="dropdown-menu" aria-labelledby="selectedLocations">
-                                <li>
-                                    <input type="checkbox" id="selectAll" class="dropdown-item">
-                                    <label for="selectAll">Select All</label>
-                                </li>
-                                @foreach ($locations as $location)
-<li>
-                                        <input type="checkbox" id="location{{ $location->id }}"
-                                            class="dropdown-item location-checkbox" value="{{ $location->id }}">
-                                        <label
-                                            for="location{{ $location->id }}">{{ $location->iata_code . '-' . $location->icao_code }}</label>
-                                    </li>
-@endforeach
-                            </ul>
-                        </div>
-                    </div> -->
+            
                     <div class="col-sm-12 d-flex mt-4">
                         <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
                         <label class="w-175px">Location</label>
@@ -574,37 +552,44 @@
                         </div>
 
                     </div>
-                    <div class="col-sm-12 d-flex mt-4">
+                    <!-- <div class="col-sm-12 d-flex mt-4">
                         <label class="w-175px">Folder</label>
                         <div class="input-group">
-                            <!-- <select class="form-select input rounded" id="folder_id">
-                                <option value="">Select a folder</option>
-                                @foreach ($folders ?? [] as $folder)
-<option value="{{ $folder->id }}">{{ $folder->name }}</option>
-@endforeach
-                            </select> -->
                             <select class="form-select input rounded" id="folder_id"
                                 style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
                                 <option value="">Select a folder</option>
-                                <!-- Dynamic options will be populated here -->
                                 @foreach ($folders ?? [] as $folder)
                                     <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                 @endforeach
                             </select>
 
                         </div>
-                    </div>
+                    </div> -->
+                            <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Folder</label>
+                            <div class="input-group">
+            <select class="form-select input rounded" id="folder_id"
+                style="padding: 0.075rem 1.5rem 0.375rem 0.75rem;">
+                <option value="">Select a folder</option>
+                @foreach ($folders ?? [] as $folder)
+                    @if ($folder->parent_id === null)
+                        <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                        @foreach ($folders as $child)
+                            @if ($child->parent_id == $folder->id)
+                                <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                            @endif
+                        @endforeach
+                    @endif
+                @endforeach
+            </select>
+
+            <button type="button" class="btn btn-outline-primary ms-2" style=" color: black; background-color: #4e54c8;" id="openCreateFolderModal">+</button>
+        </div>
+
+                </div>
                     <div class="col-sm-12 d-flex">
                         <!-- <input type="hidden" id="airline_id" name="airline_id" value=""> -->
                         <input type="hidden" id="library_id" name="library_id" value="">
-                    </div>
-
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class=" w-175px">New Folder</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="new_folder">
-                        </div>
                     </div>
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Type</label>
@@ -732,19 +717,27 @@
             <div class="modal-body">
 
                 <div class="row">
-                    <div class="col-sm-12 d-flex mt-4">
-                        <label class="w-175px">Parent directory</label>
-                        <div class="input-group">
-                            <select required name="parent_id" id="parent_id" class="form-select rounded">
-                                <option value="">Select a parent directory</option>
-                                @foreach ($folders ?? [] as $folder)
-                                    @if ($folder->parent_id === null)
-                                        <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                    @endif
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
+                <div class="col-sm-12 d-flex mt-4">
+    <label class="w-175px">Parent directory</label>
+    <div class="input-group">
+        <select required name="parent_id" id="parent_id" class="form-select rounded">
+            <option value="">Select a parent directory</option>
+            @foreach ($folders ?? [] as $folder)
+                @if ($folder->parent_id === null)
+                    <!-- Display parent folder -->
+                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                    @foreach ($folders as $child)
+                        @if ($child->parent_id == $folder->id)
+                            <!-- Indented child folder -->
+                            <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                        @endif
+                    @endforeach
+                @endif
+            @endforeach
+        </select>
+    </div>
+</div>
+
 
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Folder</label>
@@ -756,8 +749,9 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Description</label>
                         <div class="input-group">
-                            <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
-                                id="description"></textarea>
+                        <!-- <textarea required="" name="description" autocomplete="off" class="input rounded" id="description"></textarea> -->
+                        <input type="text" id="description" name="description" class="form-control">
+
                         </div>
                     </div>
                 </div>
@@ -1127,7 +1121,7 @@
             $('#library_name').val('');
             $('#library_abbr').val('');
             $('#folder_id').val('');
-            $('#new_folder').val('');
+            // $('#new_folder').val('');
             $('#type').val('');
             $('#issue_date').val('');
             $('#effective_date').val('');
@@ -1166,7 +1160,7 @@
             var name = $('#library_name').val();
             var abb = $('#library_abbr').val();
             var folder_id = $('#folder_id').val();
-            var new_folder = $('#new_folder').val();
+            // var new_folder = $('#new_folder').val();
             var type = $('#type').val();
             var issue_date = $('#issue_date').val();
             var effective_date = $('#effective_date').val();
@@ -1185,7 +1179,8 @@
                 name: name,
                 abbr: abb,
                 folder_id: folder_id,
-                new_folder: new_folder,
+                // new_folder: new_folder,
+
                 type: type,
                 issue_date: issue_date,
                 effective_date: effective_date,
@@ -1665,7 +1660,8 @@
                             name: 'uploaded_at',
                             class: 'text-nowrap',
                             render: function(data, type, row, meta) {
-                                return row.uploaded_by_user !== null ? data : '';
+                                // return row.uploaded_by_user !== null ? data : '';
+                                return data ? data : ''; 
                             }
                         },
                         {
@@ -1708,7 +1704,7 @@
                                         '<a href="' + viewUrl +
                                         '" target="_blank" class="btn btn-sm btn-outline-primary editBtn">View</a>' +
                                         '<a href="' + downloadUrl +
-                                        '" class="btn btn-sm btn-outline-secondary blueBtn">Download</a>' +
+                                        '" class="btn btn-sm btn-outline-secondary blueBtn" download>Download</a>' +
                                         '<button type="button" class="btn btn-sm btn-outline-danger deleteBtn" data-id="' +
                                         row.id + '" onclick="destroy_document(' + row.id +
                                         ')">Delete</button>' +
@@ -1748,43 +1744,65 @@
 
 
         function upload_document() {
-            var library_id = $('#library_id').val();
-            var documentFile = $('#document')[0].files[0];
-            var airline_id = window.location.pathname.split('/').pop();
-            var formData = new FormData();
-            formData.append('document', documentFile);
-            formData.append('library_id', library_id);
-            formData.append('airline_id', airline_id);
-            $.ajax({
-                type: 'POST',
-                url: "{{ route('admin.airline.upload_library_document') }}",
-                data: formData,
-                contentType: false,
-                processData: false,
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    $('#uploadModal').modal('hide');
-                    Airlinelibrarytable.ajax.reload();
+    var library_id = $('#library_id').val();
+    var documentFile = $('#document')[0].files[0];
+    var airline_id = window.location.pathname.split('/').pop();
+    var formData = new FormData();
+    formData.append('document', documentFile);
+    formData.append('library_id', library_id);
+    formData.append('airline_id', airline_id);
 
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'File uploaded successfully!',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                },
-                error: function(error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error uploading document',
-                        text: 'An error occurred while uploading the file.',
-                    });
-                    console.error('Error uploading document:', error);
-                }
+    // Select the button using a class or other unique attribute if it doesn't have an ID
+    var $uploadButton = $('#uploadModal').find('.btn-upload'); // Adjust based on the actual button class or ID
+
+    // Disable the Upload button and change the text
+    $uploadButton.prop('disabled', true).text('Uploading...');
+
+    $.ajax({
+        type: 'POST',
+        url: "{{ route('admin.airline.upload_library_document') }}",
+        data: formData,
+        contentType: false,
+        processData: false,
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function(response) {
+            $('#uploadModal').modal('hide');
+
+            // Show success message
+            Swal.fire({
+                icon: 'success',
+                title: 'File uploaded successfully!',
+                showConfirmButton: false,
+                timer: 1500
             });
+
+            // Reload the DataTable
+            if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+            } else {
+                console.error('DataTable not initialized');
+            }
+
+            // Re-enable the button and reset the text
+            $uploadButton.prop('disabled', false).text('Upload');
+        },
+        error: function(error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error uploading document',
+                text: 'An error occurred while uploading the file.',
+            });
+            console.error('Error uploading document:', error);
+
+            // Re-enable the button even if there is an error
+            $uploadButton.prop('disabled', false).text('Upload');
         }
+    });
+}
+
+
 
         function deleteLibrary(libraryId) {
             if (confirm("Are you sure you want to delete this library?")) {
@@ -1806,27 +1824,46 @@
         }
 
         function destroy_document(libraryId) {
-            if (confirm('Are you sure you want to delete this document?')) {
-                var url = '{{ route('admin.documents.destroy', ':libraryId') }}'.replace(':libraryId', libraryId);
-                console.log('Request URL:', url);
+    if (confirm('Are you sure you want to delete this document?')) {
+        var url = '{{ route('admin.documents.destroy', ':libraryId') }}'.replace(':libraryId', libraryId);
+        console.log('Request URL:', url);
 
-                $.ajax({
-                    type: 'DELETE',
-                    url: url,
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    success: function(response) {
-                        console.log('Success:', response);
-                        Airlinelibrarytable.ajax.reload();
-                        window.location.reload();
-                    },
-                    error: function(error) {
-                        console.error('Error deleting document:', error);
-                    }
+        $.ajax({
+            type: 'DELETE',
+            url: url,
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                console.log('Success:', response);
+
+                // Show success message
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Document deleted successfully!',
+                    showConfirmButton: false,
+                    timer: 1500
                 });
+
+                // **This is the key part - reload the DataTable without page reload**
+                if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    $('#kt_table_airline_library2').DataTable().ajax.reload(null, false); // Reload the table and keep the current page
+                } else {
+                    console.error('DataTable not initialized');
+                }
+            },
+            error: function(error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error deleting document',
+                    text: 'An error occurred while deleting the document.',
+                });
+                console.error('Error deleting document:', error);
             }
-        }
+        });
+    }
+}
+
 
         function deleteFolder(id) {
             Swal.fire({
@@ -1881,44 +1918,78 @@
         }
 
         function folder_save() {
-            var name = document.getElementById('folder_name').value;
-            var parent_id = document.getElementById('parent_id').value;
-            var description = document.getElementById('description').value;
-            var folderId = document.getElementById('folder_id').value;
+    var name = document.getElementById('folder_name').value;
+    var parent_id = document.getElementById('parent_id').value;
+    var description = document.getElementById('description').value;
+    console.log('Description:', description);
+    var airlineId = document.getElementById('airline_id').value; // Assuming you have airline_id in your form
 
-            $.ajax({
-                type: 'POST',
-                url: "{{ route('admin.airline.airline_folder_save') }}",
-                data: {
-                    airline_id: airlineId,
-                    id: folderId,
-                    name: name,
-                    parent_id: parent_id,
-                    description: description,
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    console.log(response);
-                    Swal.fire({
-                        icon: 'success',
-                        title: response.message,
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                    window.location.reload();
-                    $('#folder-tabs').load(location.href + ' #folder-tabs');
-                    $('#Create-Folder2').modal('hide');
-                },
-                error: function() {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error occurred.',
-                        text: 'Failed to add folder.',
-                    });
-                },
+    $.ajax({
+        type: 'POST',
+        url: "{{ route('admin.airline.airline_folder_save') }}",
+        data: {
+            airline_id: airlineId,
+            name: name,
+            parent_id: parent_id,
+            description: description,
+        },
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        },
+        success: function(response) {
+            console.log(response);
+
+            if (response && response.folder) {
+                // Get the select element where the folder should be added
+                var folderSelect = document.getElementById('folder_id');
+
+                // Create a new option element for the newly created folder
+                var newOption = document.createElement('option');
+                newOption.value = response.folder.id; // The ID of the newly created folder
+                newOption.text = response.folder.name; // The name of the newly created folder
+
+                // Append the new folder to the select dropdown
+                folderSelect.appendChild(newOption);
+
+                // Optionally, you can select the newly added option
+                folderSelect.value = response.folder.id;
+            }
+
+            // Show success message using Swal
+            Swal.fire({
+                icon: 'success',
+                title: response.message,
+                showConfirmButton: false,
+                timer: 1500
             });
-        }
+
+            // Close the "Create Folder" modal only
+            $('#Create-Folder2').modal('hide');
+
+            // Clear input fields in the Create Folder modal
+            document.getElementById('folder_name').value = '';
+            document.getElementById('parent_id').value = '';
+            document.getElementById('description').value = '';
+            console.log(description);
+        },
+        error: function() {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error occurred.',
+                text: 'Failed to add folder.',
+            });
+        },
+    });
+}
+
     </script>
+    <script>
+    document.getElementById('openCreateFolderModal').addEventListener('click', function() {
+        // Keep the 'Add New Item in Library' modal open
+        $('#addnewlibrarymodal').modal('show');
+        
+        // Open the 'Create Folder' modal
+        $('#Create-Folder2').modal('show');
+    });
+</script>
 @endpush
