@@ -60,6 +60,7 @@
         $std = (isset($item->std) and !empty($item->std) and $item->std != '--') ? formatTimestamps($item->std) : '';
         $atd = (isset($item->atd) and !empty($item->atd) and $item->atd != '--') ? formatTimestamps($item->atd) : '';
         $etd = (isset($item->etd) and !empty($item->etd) and $item->etd != '--') ? formatTimestamps($item->etd) : '';
+        $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--') ? formatTimestamps($item->sta) : '';
         if (isset($std) and !empty($std)) {
             $outbound_html .=
                 '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
@@ -99,10 +100,14 @@
             $obo_title = 'ETD';
             $obo_time = $etd['day_time'];
             $obo_color = 'yellowBtn';
-        } elseif ((isset($std) and !empty($std))) {
-            $obo_title = 'STD';
-            $obo_time = $std['day_time'];
+        } elseif ((isset($sta) and !empty($sta))) {
+            $obo_title = 'STA';
+            $obo_time = $sta['day_time'];
         }
+        // elseif ((isset($std) and !empty($std))) {
+        //     $obo_title = 'STD';
+        //     $obo_time = $std['day_time'];
+        // }
 
         $outbound_html .=
             '<div class="text-dark w-28px align-items"><div class="badge ' .
@@ -127,14 +132,15 @@
         $sta = (isset($item->sta) and !empty($item->sta) and $item->sta != '--') ? formatTimestamps($item->sta) : '';
         $ata = (isset($item->ata) and !empty($item->ata) and $item->ata != '--') ? formatTimestamps($item->ata) : '';
         $eta = (isset($item->eta) and !empty($item->eta) and $item->eta != '--') ? formatTimestamps($item->eta) : '';
+        $std = (isset($item->std) and !empty($item->std) and $item->std != '--') ? formatTimestamps($item->std) : '';
         if(isset($sta) && !empty($sta)){
-            $outbound_html .=
+            $inbound_html .=
                 '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STA</div></div>
                     <div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
                 $sta['day_time'] .
                 '</span></div>';
         } else {
-            $outbound_html .='<div class="text-dark align-items" style="width:104px!important">&nbsp;</div>';
+            $inbound_html .='<div class="text-dark align-items" style="width:104px!important">&nbsp;</div>';
         }
 
         $ibo_title = '';
@@ -189,10 +195,26 @@
                 }
             }
             $ibo_color = 'yellowBtn';
-        } elseif(isset($sta) && !empty($sta)) {
-            $ibo_title = 'STA';
-            $ibo_time = $sta['day_time'];
+        } else {
+            if(isset($std) && !empty($std)){
+                $inbound_html =
+                    '<div class="text-dark w-28px align-items"><div class="badge lightBlueBtn">STD</div></div>
+                        <div class="ps-2 text-dark fs-7 w-75px fw-semibold time-position"><span class="time-span-position">' .
+                    $std['day_time'] .
+                    '</span></div>';
+            } else {
+                $inbound_html ='<div class="text-dark align-items" style="width:104px!important">&nbsp;</div>';
+            }
+
+            if(isset($sta) && !empty($sta)) {
+                $ibo_title = 'STA';
+                $ibo_time = $sta['day_time'];
+            }
         }
+        // elseif(isset($sta) && !empty($sta)) {
+        //     $ibo_title = 'STA';
+        //     $ibo_time = $sta['day_time'];
+        // }
 
         $inbound_html .=
             '<div class="text-dark w-28px align-items"><div class="badge ' .
