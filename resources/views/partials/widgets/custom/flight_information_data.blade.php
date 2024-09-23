@@ -18,6 +18,10 @@
     </div>
 </ul>
 <input type="hidden" value="{{ $flight_details['flight']['id'] }}" id="flight_id">
+<div id="loader" style="display:none;text-align: center;">
+    <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
+        alt="">
+</div>
 <div class="tab-content">
     <div class="tab-pane active" id="flightDetailsTab">
         <div class="row px-1">
@@ -4032,7 +4036,7 @@
                                                     // E
                                                     $timeIn = $timeIntimeOut->time_in
                                                         ? Carbon\Carbon::parse($timeIntimeOut->time_in)->format(
-                                                            'Y-m-d H:i',
+                                                            'Y-m-d H:i'
                                                         )
                                                         : null;
 
@@ -4041,13 +4045,38 @@
                                                             'Y-m-d H:i',
                                                         )
                                                         : null;
+
+                                                        $timePlnIn = $timeIntimeOut->sla_time_in
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_in)->format(
+                                                            'Y-m-d H:i'
+                                                        )
+                                                        : null;
+
+                                                        $timePlnOut = $timeIntimeOut->sla_time_out
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_out)->format(
+                                                            'Y-m-d H:i'
+                                                        )
+                                                        : null;
+                                                        $timeActIn = $timeIntimeOut->actual_time_in
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_in)->format(
+                                                            'Y-m-d H:i'
+                                                        )
+                                                        : null;
+                                                        $timeActOut = $timeIntimeOut->actual_time_out
+                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_out)->format(
+                                                            'Y-m-d H:i'
+                                                        )
+                                                        : null;
+
                                                 } else {
                                                     $timeIn = null;
                                                     $timeOut = null;
                                                 }
                                             } else {
-                                                $timeIn = null;
-                                                $timeOut = null;
+                                                $timeIn = Carbon\Carbon::parse(Carbon\Carbon::now())->format(
+                                                    'Y-m-d H:i');
+                                                $timeOut = Carbon\Carbon::parse(Carbon\Carbon::now())->format(
+                                                    'Y-m-d H:i');
                                             }
 
                                             $selected_employee_ids = [];
@@ -4075,7 +4104,6 @@
                                                     ->count();
                                                 $totalStaffAct += $staffAct;
                                             }
-
                                         @endphp
 
 
@@ -4095,8 +4123,6 @@
                                                 );
 
                                             @endphp
-                                                
-
                                             @if ($selectedUserCount > 0)
                                             <div id="sla-info-container">
                                                 @foreach ($selected_employee_ids as $index => $data)
@@ -4125,27 +4151,23 @@
                                                                             value="a" />
                                                                     </p>
                                                                 </div>
-
                                                                 <div class="row">
                                                                     <div class="col-8 p-0">
                                                                         <div class="input-group">
-
                                                                             <select type="text"
                                                                                 autocomplete="off"
                                                                                 class="h-25px assigned-staff input rounded"
                                                                                 name="service_{{ $service->id }}_users[]"
                                                                                 required>
+                                                                                <option value="">Select Staff</option>
                                                                                 @foreach ($employees as $employee)
                                                                                     @php
                                                                                     $userDetails = $employeeDetails->get($employee->id);
-
                                                                                     $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
                                                                                     @endphp
-
                                                                                         <option
                                                                                             value="{{ $emp_id->id }}"
                                                                                             {{ $emp_id->id == $data ? 'selected' : '' }}>
-
                                                                                             {{ $employee->name }}
 
                                                                                         </option>
@@ -4222,6 +4244,7 @@
                                                                             <input type="text"
                                                                                 id="start_time_pln"
                                                                                 name="start_time_pln[]"
+                                                                                value="{{ $timePlnIn}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4254,6 +4277,7 @@
                                                                             <input type="text"
                                                                                 id="start_time_act"
                                                                                 name="start_time_act[]"
+                                                                                value="{{$timeActIn}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4307,7 +4331,8 @@
                                                                         <div class="no-padding">
                                                                             <input type="text"
                                                                                 id="release_time_pln"
-                                                                                name="release_time_pln[]" value=""
+                                                                                name="release_time_pln[]"
+                                                                                value="{{$timePlnOut}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4340,6 +4365,7 @@
                                                                             <input type="text"
                                                                                 id="release_time_act"
                                                                                 name="release_time_act[]"
+                                                                                value="{{$timeActOut}}"
                                                                                 autocomplete="off"
                                                                                 class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                                                         </div>
@@ -4398,7 +4424,7 @@
                                                                             class="h-25px assigned-staff input rounded"
                                                                             name="service_{{ $service->id }}_users[]"
                                                                             required>
-
+                                                                            <option value="">Select Staff</option>
                                                                             @foreach ($employees as $employee)
                                                                             @php
                                                                             $userDetails = $employeeDetails->get($employee->id);
@@ -6165,10 +6191,10 @@ aria-modal="true">
 
 <script>
    $(document).ready(function() {
-   
+
     $('#update_data').on('click', function(e) {
         e.preventDefault();
-
+        $('#loader').show();
             // Gather the necessary data
         let selectedEmployeeData = [];
 
@@ -6228,11 +6254,13 @@ aria-modal="true">
             },
             traditional: true,  // Send arrays properly
             success: function(response) {
-                alert('Data saved successfully!');
+                $('#loader').hide();
+                //alert('Data saved successfully!');
             },
             error: function(response) {
                 console.error('Error:', response);  // Log the error response
-                alert('An error occurred while saving the data.');
+                $('#loader').hide();
+               // alert('An error occurred while saving the data.');
             }
         });
     });
@@ -6785,23 +6813,36 @@ aria-modal="true">
 
                 // Find the template row
                 var template = $(this).closest('.sla-info-template');
-                console.log('Template row found:', template);
-
                 if (template.length) {
                     // Clone the template row
                     var clonedRow = template.clone().removeAttr('id'); // Remove the id attribute to avoid duplicate IDs
-                    console.log('Cloned row:', clonedRow);
 
                     // Optionally reset values in cloned elements if needed
-                    // clonedRow.find('input, select').each(function() {
-                    //     if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
-                    //         $(this).val(''); // Clear text and hidden inputs
-                    //         console.log('Reset value for input:', $(this));
-                    //     } else if ($(this).is('select')) {
-                    //         $(this).prop('selectedIndex', 0); // Reset select to first option
-                    //         console.log('Reset select for:', $(this));
-                    //     }
-                    // });
+                    clonedRow.find('input, select').each(function() {
+                        if ($(this).attr('id') === 'release_time_act') {
+                            $(this).val('');
+                            console.log('Reset value for element with id release_time_act:', $(this));
+                        }
+
+                        if ($(this).attr('id') === 'release_time_pln') {
+                            $(this).val('');
+                        }
+
+                        if ($(this).attr('id') === 'start_time_act') {
+                            $(this).val('');
+                        }
+
+                        if ($(this).attr('id') === 'start_time_pln') {
+                            $(this).val('');
+                        }
+                        // if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
+                        //     $(this).val(''); // Clear text and hidden inputs
+                        //     console.log('Reset value for input:', $(this));
+                        // } else if ($(this).is('select')) {
+                        //     $(this).prop('selectedIndex', 0); // Reset select to first option
+                        //     console.log('Reset select for:', $(this));
+                        // }
+                    });
 
                     // Show the delete icon in the cloned row only
                     clonedRow.find('.iconMinus').show();

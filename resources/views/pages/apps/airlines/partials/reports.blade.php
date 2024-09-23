@@ -66,7 +66,10 @@
         <label class="w-45px mt-4 fs-5">Period</label>
         <select class="input w-115px rounded h-25px">
             <option>Yearly</option>
+            <option>Quarterly</option>
             <option>Monthly</option>
+            <option>Weekly</option>
+            <option>Weekdays</option>
             <option>Daily</option>
         </select>
     </div>

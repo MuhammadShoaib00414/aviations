@@ -33,6 +33,7 @@ use App\Models\HRM\RosterServiceClient;
 
 use App\Models\User;
 
+use Illuminate\Support\Facades\Log;
 class FlightWatchController extends Controller
 {
     public function getFlightMessagesByDate(Request $request)
@@ -3372,6 +3373,7 @@ class FlightWatchController extends Controller
 
     public function getFlightInfo(Request $request)
     {
+        // dd($request->all());
 
         $id                 = $request->get('flightId');
 
@@ -3529,10 +3531,6 @@ class FlightWatchController extends Controller
                 ->where('status', 1)
                 ->first();
 
-            $rosterData = Roster::where('airport_id', $airportId)
-                ->where('status', 1)
-                ->first();
-
             $arrival_airport = 0;
             $departure_airport = 0;
             if ($rosterData) {
@@ -3545,9 +3543,10 @@ class FlightWatchController extends Controller
 
             if ($rosterData) {
                 $airline_ids = json_decode($rosterData->airline_id, true);
-                $fromDate = $rosterData->from;
-                $toDate = $rosterData->to;
-
+                $fromDate = \Carbon\Carbon::parse($rosterData->from)->format('Y-m-d');
+                // $toDate = $fromDate;
+                // $fromDate = $rosterData->from;
+                // $toDate = $rosterData->to;
                 $departureFlights = DB::table('flights')
                     ->where(function ($query) use ($airportId) {
                         $query->where('departure_airport_id', $airportId)
@@ -3619,16 +3618,18 @@ class FlightWatchController extends Controller
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
             ->keyBy('id');
-
-        if ($departureCombinedData->isEmpty()) {
-            return response()->json(['message' => 'No records found.'], 404);
-        }
+        // if ($departureCombinedData->isEmpty()) {
+        //     return response()->json(['message' => 'No records found.'], 404);
+        // }
         $include_roster_staff = $request->include_roster_staff;
         // dd($departureCombinedData);
         $airportName = Airport::find($airportId);
         // return response()->json([
         //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
         // ]);.;l
+
+        $fromDate = $rosterData->from??"";
+        $toDate = $rosterData->to??"";
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
@@ -4085,13 +4086,15 @@ class FlightWatchController extends Controller
     public function update_flight_staff_list(Request $request)
     {
 
+
         $flightSchedules = Flight::where('id', $request->flightId)->first();
 
         $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
             ->orWhere('arrival_airport_id', $flightSchedules->arrival_airport_id)
             ->first();
 
-        $checkRoster = Roster::where('airport_id', $flight->arrival_airport_id)->orWhere('airport_id', $flightSchedules->arrival_airport_id)->first();
+
+        $checkRoster = Roster::where('airport_id', $flight->departure_airport_id)->orWhere('airport_id', $flight->arrival_airport_id)->first();
 
 
         $employeeData = json_decode($request->input('employee_data'), true);
@@ -4114,12 +4117,11 @@ class FlightWatchController extends Controller
         //     'start_time_act' => 'nullable|date_format:H:i',
         // ]);
 
-
         if ($checkRoster) {
             foreach ($employeeData as $key => $data) {
                 // Format start SLA date
                 $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
-                
+
                 // Format planned and actual times
                 $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
                 $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
@@ -4129,27 +4131,34 @@ class FlightWatchController extends Controller
                 $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
                 $date = Carbon::parse(Carbon::now())->format('j-M-y');
                 $service = RosterService::where('service_id', $data['service_id'])->first();
+
+                if (!$service) {
+                    // Log if service_id not found
+                    Log::info('Service not found for service_id: ' . $data['service_id']);
+                    continue; // Skip to the next iteration if service not found
+                }
+
                 $updateRoster = RosterServiceClient::where('roster_service_id', $service->id)->where('employee_id', $data['employee_id'])->first();
-              
+
                 RosterServiceClient::updateOrCreate(
                     [
-                        'roster_service_id' => $service->id,  
-                        'employee_id' => $data['employee_id'] 
+                        'roster_service_id' => $service->id,
+                        'employee_id' => $data['employee_id']
                     ],
                     [
                         'roster_id' => $checkRoster->id,
-                        'roster_service_id' => $service->id, 
+                        'roster_service_id' => $service->id,
                         'employee_id' => $data['employee_id'],
                         'date' => $date,
                         'actual_time_in' => $startActualTime,
                         'actual_time_out' => $releaseActualTime,
-                
+
                         'sla_time_in' => $startSlaDate,
                         'sla_time_out' => $releaseSlaDate,
-                
+
                         'time_in' => $startPlannedTime,
                         'time_out' => $releasePlannedTime,
-                
+
                         'dep_service' => $service->dep_service,
                         'arr_service' => $service->arr_service,
                         'turn_around_service' => 0,
@@ -4160,10 +4169,135 @@ class FlightWatchController extends Controller
                         'updated_at' => now(),
                     ]
                 );
-                
+
             }
         } else {
+            // \DB::beginTransaction();
+            // try {
 
+
+
+                // Create the roster
+                $airlineIdsArray =explode(",", $request->airlineId);
+                $flightSchedules = Flight::where('id', $request->flightId)->first();
+
+                $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
+                    ->orWhere('arrival_airport_id', $flightSchedules->arrival_airport_id)
+                    ->first();
+
+
+                    $currentDate =  Carbon::parse($flightSchedules->flight_datetime)->format('j-M-y');
+
+                    // Check if a roster already exists in the date range and deactivate clients in existing rosters
+                    $fromDate =  $currentDate ;
+                    $toDate =  $currentDate ;
+
+                    $existingRosters = Roster::where(DB::raw('DATE(`from`)'), '<=', $toDate)
+                    ->where(DB::raw('DATE(`to`)'), '>=', $fromDate)
+                    ->get();
+
+                    if ($existingRosters->isNotEmpty()) {
+                        foreach ($existingRosters as $roster) {
+                            RosterServiceClient::where('roster_id', $roster->id)->update(['is_active' => 0]);
+                        }
+                    }
+
+                  $airports = DB::table('airports')->where('handling_airport',1)->where('id', $flightSchedules->departure_airport_id)
+                  ->orWhere('id', $flightSchedules->arrival_airport_id)
+                  ->first();
+
+                $roster = Roster::create([
+                    'airport_id' => $airports->id,
+                    'airline_id' => json_encode($airlineIdsArray),
+                    'from' => $fromDate,
+                    'to' => $toDate,
+                    'max_hours' => $request->max_hours ?? 0,
+                    'min_hours' => $request->min_hours ?? 0,
+                    'min_res_time' => $request->min_res_time ?? 0,
+                    'airport_license' => $request->airport_license ?? 0,
+                    'airline_license' => $request->airline_license ?? 0,
+                    'type' => 'Manual Roster',
+                    'status' => 1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                $employeeData = json_decode($request->input('employee_data'), true);
+                $serviceIds = array_column($employeeData, 'service_id');
+
+                $rosterService = RosterService::create([
+                    'roster_id' => $roster->id,
+                    'flight_id' => $request->flightId,
+                    'service_id' => $serviceIds[0],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                foreach ($employeeData as $key => $data) {
+                    // Format start SLA date
+                    $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
+
+                    // Format planned and actual times
+                    $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
+                    $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
+                    // Format release dates and times if necessary
+                    $releaseSlaDate = Carbon::parse($release_sla_date[$key])->format('j-M-y H:i');
+                    $releasePlannedTime = Carbon::parse($release_planned_time[$key])->format('j-M-y H:i');
+                    $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
+                    $date = Carbon::parse(Carbon::now())->format('j-M-y');
+                    $service = \DB::table('airline_sla_services')->where('id', $serviceIds[0])->first();
+// dd($serviceIds[0]);
+                    if (!$service) {
+                        // Log if service_id not found
+                        Log::info('Service not found for service_id: ' . $serviceIds[0]);
+                        continue; // Skip to the next iteration if service not found
+                    }
+
+                    $updateRoster = RosterServiceClient::where('roster_service_id', $rosterService->id)->where('employee_id', $data['employee_id'])->first();
+
+                    try {
+                        RosterServiceClient::create([
+                            'roster_id' => $roster->id,
+                            'roster_service_id' => $rosterService->id,
+                            'employee_id' => $data['employee_id'],
+                            'date' => $date,
+                            'actual_time_in' => $startActualTime,
+                            'actual_time_out' => $releaseActualTime,
+
+                            'sla_time_in' => $startSlaDate,
+                            'sla_time_out' => $releaseSlaDate,
+
+                            'time_in' => $startPlannedTime,
+                            'time_out' => $releasePlannedTime,
+
+                            'dep_service' => $service->departure_service,
+                            'arr_service' => $service->arrival_service,
+                            'turn_around_service' => 0,
+                            'last_modified_by_id' => $updateRoster?->last_modified_by_id ?? 0,
+                            'user_ip' => request()->ip(),
+                            'user_id' => $updateRoster?->user_id ?? 0,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    } catch (\Exception $e) {
+                        dd("Error inserting data: " . $e->getMessage());
+                    }
+
+
+                }
+                // Track processed combinations of flight_id and service_id
+
+                // \DB::commit();
+                return response()->json(['message' => 'Flight Info Updated'], 200);
+                // session()->flash('success', 'Roster created successfully.');
+                // return response()->json(['success' => true]);
+            // } catch (\Exception $e) {
+            //     \DB::rollBack();
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+            //     ], 500);
+            // }
         }
 
 
@@ -4174,7 +4308,7 @@ class FlightWatchController extends Controller
 
     public function update_flight(Request $request)
     {
-        return $request->all();
+        // return $request->all();
         $flight_date_time = Carbon::parse($request->flight_datetime)->endOfDay();
         $flight_date_time->addDays(1);
 

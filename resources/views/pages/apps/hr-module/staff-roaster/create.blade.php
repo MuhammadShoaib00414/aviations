@@ -80,14 +80,14 @@
 
                     <td>
                         <div class="input-group">
-                            <input required="" type="text" id="time_in" class="fromField" name="time_in[]" autocomplete="off"
-                                class="input rounded w-200px h-25px datetimepicker-input" value="">
+                            <input required="" type="text" id="time_in" class="fromField input rounded w-200px h-25px" name="time_in[]" autocomplete="off"
+                                class="" value="">
                         </div>
                     </td>
                     <td>
                         <div class="input-group">
-                            <input required="" type="text" id="time_out" class="toField" name="time_out[]" autocomplete="off"
-                                class="input rounded w-200px h-25px datetimepicker-input" value="">
+                            <input required="" type="text" id="time_out" class="toField input rounded w-200px h-25px" name="time_out[]" autocomplete="off"
+                                class="" value="">
                         </div>
                     </td>
 
@@ -98,14 +98,24 @@
                         </div>
                     </td>
                     <td>
-                        <button type="button" class="btn btn-success addRow">+</button>
-                        <button type="button" class="btn btn-danger removeRow">-</button>
+                        <button class="button bg-transparent border-0 ms-1 addRow" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;" viewBox="0 0 24 24" class="icon">
+                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                        <button class="button bg-transparent border-0 removeRow" type="submit">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
                     </td>
                 </tr>
             </tbody>
         </table>
     </div>
-    <button type="submit" class="btn btn-primary">Save</button>
+    <button type="submit" class="submitButton">Save</button>
 </form>
 
 @push('scripts')
@@ -113,13 +123,13 @@
     $(document).ready(function() {
         function initializePickers(row) {
             row.find('.calenderdate').datetimepicker({
-                format: 'Y-m-d', 
+                format: 'Y-m-d',
                 timepicker: false,
                 datepicker: true,
                 todayButton: true
             });
 
- 
+
             row.find(".fromField").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -137,17 +147,17 @@
 
         initializePickers($('.dynamicRow:first'));
 
- 
+
         $(document).on('click', '#dynamicRows .addRow', function() {
             // alert('aaa');
             var clonedRow = $('.dynamicRow:first').clone();
             clonedRow.find('input').val('');
             $('#dynamicRows').append(clonedRow);
-  
+
             initializePickers(clonedRow);
         });
 
-  
+
         $(document).on('click', '#dynamicRows .removeRow', function() {
             alert('sd');
             if ($('#dynamicRows .dynamicRow').length > 1) {
