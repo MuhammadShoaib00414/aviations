@@ -127,7 +127,7 @@ class RosterController extends Controller
                 'roster_service_employee.updated_at as updated_at',
                 'positions.name as position_name',
                 'shifts.shift_name as shift_name'
-                
+
             )->get();
 
         // Check if the encrypted key is present in the request
@@ -229,9 +229,9 @@ class RosterController extends Controller
 
         $groupedRosters = $rosters->whereIn('roster_id', $selectedRosters)->groupBy('employee_id');
 
-        
-        
-        
+
+
+
             // dd($listData);
         // Pass all necessary data to the view, including the decrypted ID if available
         return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
@@ -473,7 +473,7 @@ class RosterController extends Controller
     {
         // dd($request->all());
         $validatedData = $request->validate([
-            'employee_id.*' => 'required', 
+            'employee_id.*' => 'required',
             'condition_id.*' => 'required',
             'airline_id.*' => 'required',
             'shift_id.*' => 'required',
