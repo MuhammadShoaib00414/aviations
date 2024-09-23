@@ -3628,12 +3628,14 @@ class FlightWatchController extends Controller
         // return response()->json([
         //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
         // ]);.;l
+        $flightID = $request->FlightID;
 
         $fromDate = $rosterData?->from;
         $toDate = $rosterData?->to;
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
+                'flightID',
                 'flight_details',
                 'airlines',
                 'aircraftTypes',
@@ -4144,6 +4146,18 @@ class FlightWatchController extends Controller
 
                 $updateRoster = RosterServiceClient::where('roster_service_id', $service->id)->where('employee_id', $data['employee_id'])->first();
 
+                $existingRosters = RosterServiceClient::where('employee_id', $data['employee_id'])
+                ->where('roster_service_id', $service->id)
+                ->get(); // Use get() to retrieve all matching records
+            
+            if ($existingRosters->isNotEmpty()) {
+                foreach ($existingRosters as $roster) {
+                    // Update is_active to 0 for each matching roster
+                    RosterServiceClient::where('roster_id', $roster->roster_id)->update(['is_active' => 0]);
+                }
+            }
+            
+                
                 RosterServiceClient::updateOrCreate(
                     [
                         'roster_service_id' => $service->id,
@@ -4169,6 +4183,7 @@ class FlightWatchController extends Controller
                         'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0, //\Auth::user()->id,
                         'user_ip' => request()->ip(),
                         'user_id' => $updateRoster->user_id ?? 0, //\Auth::user()->id,
+                        'is_active' => 1, //\Auth::user()->id,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]
@@ -4282,6 +4297,7 @@ class FlightWatchController extends Controller
                         'last_modified_by_id' => $updateRoster?->last_modified_by_id ?? 0,
                         'user_ip' => request()->ip(),
                         'user_id' => $updateRoster?->user_id ?? 0,
+                        'is_active' => 1,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);

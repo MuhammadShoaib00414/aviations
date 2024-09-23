@@ -4022,6 +4022,30 @@
                                     <!-- Display services -->
                                     @foreach ($flight->services as $index => $service)
                                         @php
+
+                                 $flights = \App\Models\Admin\Flight::find($flightID);
+                                   $services = \DB::table('airline_sla_services')->find($service->id);
+
+                                    // Determine the base time (arrival or departure time)
+                                   $baseTime = $services && $services->arrival_service == 1
+                                            ? \Carbon\Carbon::parse($flights?->scheduled_arrival_time)
+                                            : \Carbon\Carbon::parse($flights?->scheduled_departure_time);
+
+                                    // Calculate time_in (start time)
+                                    $reportTime = intval($services->dep_report_time);
+                                    $timeIn = $baseTime->copy()->subMinutes($reportTime);
+
+                                    // Calculate time_out (end time)
+                                    $releaseTime = intval($services->dep_release_time);
+                                    $timeOut = $releaseTime > 0
+                                            ? $baseTime->copy()->addMinutes($releaseTime)
+                                            : $baseTime;
+
+                                    // Format times
+
+                                    $formattedTimeIndata = $timeIn->format('j-M-y H:i');
+                                    $formattedTimeOutdata = $timeOut->format('j-M-y H:i');
+
                                             $rosterService = \DB::table('roster_services')
                                                 ->where('flight_id', $flight->id)
                                                 ->where('service_id', $service->id)
@@ -4072,12 +4096,8 @@
                                                     $timeOut = null;
                                                 }
                                             } else {
-                                                $timeIn = Carbon\Carbon::parse(Carbon\Carbon::now())->format(
-                                                    'Y-m-d H:i',
-                                                );
-                                                $timeOut = Carbon\Carbon::parse(Carbon\Carbon::now())->format(
-                                                    'Y-m-d H:i',
-                                                );
+                                                $timeIn = $formattedTimeIndata ?? '';
+                                                $timeOut = $formattedTimeOutdata ?? '';
                                             }
 
                                             $selected_employee_ids = [];
@@ -4145,10 +4165,19 @@
                                                                                 class="label font-sm assigned-service-type margin-right-5 label-warning-ActStaff default-label-staff">
                                                                                 {{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}
                                                                             </span>
+                                                                            
+
+                                                                            
                                                                             <span
                                                                                 class="sla-staff-required">Required:
-                                                                                {{ $totalStaffReq }}</span>
-                                                                            <input class="assigned-sla-type"
+                                                                                {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req : '') }} --}}
+                                                                                @if($isArrival)
+                                                                                {{$services->dep_staff_req }}
+                                                                            @else
+                                                                                {{$services->arr_staff_req}}
+                                                                            @endif
+                                                                            </span>
+                                                                                <input class="assigned-sla-type"
                                                                                 name="t_8" type="hidden"
                                                                                 value="a" />
                                                                         </p>
@@ -4425,7 +4454,13 @@
                                                                             {{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}
                                                                         </span>
                                                                         <span class="sla-staff-required">Required:
-                                                                            {{ $totalStaffReq }}</span>
+                                                                        @if($isArrival)
+                                                                            {{$services->dep_staff_req }}
+                                                                        @else
+                                                                            {{$services->arr_staff_req}}
+                                                                        @endif
+                                                                            {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req : '') }} --}}
+                                                                        </span>
                                                                         <input class="assigned-sla-type"
                                                                             name="t_8" type="hidden"
                                                                             value="a" />
@@ -6309,9 +6344,9 @@ aria-modal="true">
                 success: function(response) {
                     $('#loader').hide();
                     //alert('Data saved successfully!');
-                    setTimeout(function() {
-                        location.reload(); // Refresh the page
-                    }, 3000);
+                    // setTimeout(function() {
+                    //     location.reload(); // Refresh the page
+                    // }, 3000);
                 },
                 error: function(response) {
                     console.error('Error:', response); // Log the error response
