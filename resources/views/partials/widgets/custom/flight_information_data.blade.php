@@ -4223,7 +4223,7 @@
                                                                                     class="button bg-transparent border-0 ms-1">
                                                                                     <svg xmlns="http://www.w3.org/2000/svg"
                                                                                         viewBox="0 0 24 24"
-                                                                                        class="icon clonestaff">
+                                                                                        class="icon clonestaff" style="cursor:pointer;">
                                                                                         <path
                                                                                             d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                                                             stroke-width="1.5">
@@ -4236,17 +4236,16 @@
                                                                                         </path>
                                                                                     </svg>
                                                                                 </button>
-                                                                                <button
-                                                                                    class="button bg-transparent border-0">
+                                                                                <div
+                                                                                    class="button bg-transparent border-0 removeButtonstaff">
                                                                                     <svg xmlns="http://www.w3.org/2000/svg"
                                                                                         viewBox="0 0 24 24"
-                                                                                        class="iconMinus">
-                                                                                        <path
-                                                                                            stroke-linecap="round"
+                                                                                        class="iconMinus" style="display: none; cursor:pointer;"">
+                                                                                        <path stroke-linecap="round"
                                                                                             stroke-linejoin="round"
                                                                                             d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                                                                     </svg>
-                                                                                </button>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -4508,7 +4507,7 @@
                                                                                 class="button bg-transparent border-0 ms-1">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                                     viewBox="0 0 24 24"
-                                                                                    class="icon clonestaff">
+                                                                                    class="icon clonestaff" style="cursor:pointer;">
                                                                                     <path
                                                                                         d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                                                         stroke-width="1.5"></path>
@@ -4523,7 +4522,7 @@
                                                                                 class="button bg-transparent border-0 removeButtonstaff">
                                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                                     viewBox="0 0 24 24"
-                                                                                    class="iconMinus">
+                                                                                    class="iconMinus" style="display: none; cursor:pointer;">
                                                                                     <path stroke-linecap="round"
                                                                                         stroke-linejoin="round"
                                                                                         d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -6361,67 +6360,6 @@ aria-modal="true">
     });
 
     $(function() {
-        function copyTime(sourceClass, targetClass, _this) {
-            var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
-            var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
-            if (sourceElement && targetElement) {
-                var sourceValue = sourceElement.value;
-                if (sourceValue) {
-                    targetElement.value = sourceValue;
-                    console.log(`${targetClass} value set to: ${sourceValue}`);
-                } else {
-                    console.log(`${sourceClass} is empty, nothing to copy`);
-                }
-            } else {
-                console.log(`Source or target element not found`);
-            }
-        }
-
-        var slaStartTimeElements = document.getElementsByClassName('copy_sla_start_time');
-        for (var i = 0; i < slaStartTimeElements.length; i++) {
-            slaStartTimeElements[i].addEventListener('click', function() {
-                copyTime('start_time_sla', 'start_time_pln', this);
-            });
-        }
-
-        // Copy SLA Release Time to PLN Release Time
-        //document.getElementById('copy_sla_release_time').addEventListener('click', function() {
-        //    copyTime('release_time_sla', 'release_time_pln');
-        // });
-
-        // Copy SLA Release Time to PLN Release Time
-        var actStartTimeElements = document.getElementsByClassName('copy_sla_release_time');
-        for (var i = 0; i < actStartTimeElements.length; i++) {
-            actStartTimeElements[i].addEventListener('click', function() {
-                copyTime('release_time_sla', 'release_time_pln', this);
-            });
-        }
-
-        // Copy PLN Start Time to ACT Start Time
-        // document.getElementById('copy_act_start_time').addEventListener('click', function() {
-        //     copyTime('start_time_pln', 'start_time_act');
-        // });
-
-        // Copy PLN Start Time to ACT Start Time
-        var actStartTimeElements = document.getElementsByClassName('copy_act_start_time');
-        for (var i = 0; i < actStartTimeElements.length; i++) {
-            actStartTimeElements[i].addEventListener('click', function() {
-                copyTime('start_time_pln', 'start_time_act', this);
-            });
-        }
-
-        // Copy PLN Release Time to ACT Release Time
-        // document.getElementById('copy_act_release_time').addEventListener('click', function() {
-        //     copyTime('release_time_pln', 'release_time_act');
-        // });
-
-        // Copy PLN Release Time to ACT Release Time
-        var actStartTimeElements = document.getElementsByClassName('copy_act_release_time');
-        for (var i = 0; i < actStartTimeElements.length; i++) {
-            actStartTimeElements[i].addEventListener('click', function() {
-                copyTime('release_time_pln', 'release_time_act', this);
-            });
-        }
 
         $('.dmyDatepicker').datetimepicker({
             format: 'd-M-Y',
@@ -6892,77 +6830,6 @@ aria-modal="true">
         //         }
         //     });
         // });
-
-        $(document).ready(function() {
-            // Initially hide the delete icon (for original template row)
-            $('.sla-info-template').find('.iconMinus').hide();
-
-            // Clone functionality
-            $(document).on('click', '.clonestaff', function(e) {
-                e.preventDefault();
-                console.log('Clone button clicked');
-
-                // Find the template row
-                var template = $(this).closest('.sla-info-template');
-                if (template.length) {
-                    // Clone the template row
-                    var clonedRow = template.clone().removeAttr(
-                    'id'); // Remove the id attribute to avoid duplicate IDs
-
-                    // Optionally reset values in cloned elements if needed
-                    clonedRow.find('input, select').each(function() {
-                        if ($(this).attr('id') === 'release_time_act') {
-                            $(this).val('');
-                            console.log(
-                                'Reset value for element with id release_time_act:',
-                                $(this));
-                        }
-
-                        if ($(this).attr('id') === 'release_time_pln') {
-                            $(this).val('');
-                        }
-
-                        if ($(this).attr('id') === 'start_time_act') {
-                            $(this).val('');
-                        }
-
-                        if ($(this).attr('id') === 'start_time_pln') {
-                            $(this).val('');
-                        }
-                        // if ($(this).attr('type') === 'text' || $(this).attr('type') === 'hidden') {
-                        //     $(this).val(''); // Clear text and hidden inputs
-                        //     console.log('Reset value for input:', $(this));
-                        // } else if ($(this).is('select')) {
-                        //     $(this).prop('selectedIndex', 0); // Reset select to first option
-                        //     console.log('Reset select for:', $(this));
-                        // }
-                    });
-
-                    // Show the delete icon in the cloned row only
-                    clonedRow.find('.iconMinus').show();
-
-                    // Append the cloned row to the container
-                    $(this).closest('#sla-info-container').append(clonedRow);
-                    console.log('Appended cloned row to container');
-                } else {
-                    console.log('Template row not found');
-                }
-                initDateTimePicker();
-            });
-
-            // Remove cloned template row
-            $(document).on('click', '.iconMinus', function() {
-                // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
-                var templateToRemove = $(this).closest('.sla-info-template');
-
-                if (templateToRemove.length) {
-                    templateToRemove.remove(); // Remove the element
-                    console.log('Template removed:', templateToRemove);
-                } else {
-                    console.log('Template not found.');
-                }
-            });
-        });
 
 
         $('#addRowBtn').click(function() {
