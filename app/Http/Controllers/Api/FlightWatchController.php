@@ -3628,8 +3628,8 @@ class FlightWatchController extends Controller
         //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
         // ]);.;l
 
-        $fromDate = $rosterData->from;
-        $toDate = $rosterData->to;
+        $fromDate = $rosterData->from??"";
+        $toDate = $rosterData->to??"";
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
