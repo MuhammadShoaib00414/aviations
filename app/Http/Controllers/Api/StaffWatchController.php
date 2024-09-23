@@ -51,14 +51,17 @@ class StaffWatchController extends Controller
         $end_datetime           = [(string)$endDate->year, $endDate->month - 1, (string)$endDate->day, (string)$endDate->hour, $endDate->minute, 0];
 
         $flightSchedules        = FlightSequences::with(
-                                    'departureAirport', 'arrivalAirport','airline', 'aircraft', 'aircraft.aircraftType:id,icao'
+                                    'departureAirport', 'arrivalAirport','airline', 'aircraft',
+                                    'aircraft.aircraftType:id,icao'
                                 )
                                 ->where(function ($query) use ($startDate, $endDate) {
-                                    $query->where('scheduled_arrival_time', '>=', $startDate)->where('scheduled_departure_time', '<=', $endDate);
+                                    $query->where('scheduled_arrival_time', '>=', $startDate)
+                                        ->where('scheduled_departure_time', '<=', $endDate);
                                 });
         if ($airport_id) {
             $flightSchedules    = $flightSchedules->where(function ($query) use ($airport_id) {
-                                    $query->whereIn('departure_airport_id', $airport_id)->orWhereIn('arrival_airport_id', $airport_id);
+                                    $query->where('departure_airport_id', $airport_id)
+                                        ->orWhere('arrival_airport_id', $airport_id);
                                 });
         }
 
@@ -72,7 +75,7 @@ class StaffWatchController extends Controller
             $flights[] = $schedule->flight->toArray();
         }
 
-        $airportId_id   = 337;
+        $airportId_id   = $airport_id;
         $airportId      = Airport::where('id', $airportId_id)->first();
         $rosters        = Roster::select('id','airport_id','status')->where('airport_id', $airportId->id)
                         ->where(function ($query) use ($startDate, $endDate) {

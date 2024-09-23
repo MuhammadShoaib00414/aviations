@@ -211,6 +211,7 @@
 
     @push('scripts')
         <script>
+            $formSubmitted = false;
             $(function() {
 
                 $('.dmyDatepicker').datetimepicker({
