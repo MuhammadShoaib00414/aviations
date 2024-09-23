@@ -11,6 +11,10 @@
     <script>
         var timeline_range = 24;
         var $timelinePeriod = 24;
+
+        var staff_timeline_range = 12;
+        var $staff_timelinePeriod = 12;
+
         function getCookie(name) {
             var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
             if (match) { return match[2]; }
@@ -21,12 +25,25 @@
             timeline_range = parseInt(timelineRangeCookie);
         }
 
+        var staff_timelineRangeCookie = getCookie('staff_timelineRange');
+        if (staff_timelineRangeCookie !== null && staff_timelineRangeCookie !== '') {
+            staff_timeline_range = parseInt(staff_timelineRangeCookie);
+        }
+
         if(timeline_range === 12) {
             $timelinePeriod = 12;
         }else if(timeline_range === 16){
             $timelinePeriod = 16;
         }else if(timeline_range === 24){
             $timelinePeriod = 24;
+        }
+
+        if(staff_timeline_range === 12) {
+            $staff_timelinePeriod = 12;
+        }else if(staff_timeline_range === 16){
+            $staff_timelinePeriod = 16;
+        }else if(staff_timeline_range === 24){
+            $staff_timelinePeriod = 24;
         }
 
         var baseUrl = "{{url('/')}}";

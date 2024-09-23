@@ -78,7 +78,7 @@
                             </a>
                         </div>
                         <div class="">
-                            <a href="{{ route('dashboard') }}">
+                            <a href="{{ url('/staff-watch') }}">
                                 <h3>Staff Watch</h3>
                             </a>
                         </div>

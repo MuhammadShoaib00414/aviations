@@ -1,6 +1,6 @@
 "use strict";
 
-var _MS_PER_DAY = 1000 * 60 * 60 * $timelinePeriod,
+var _MS_PER_DAY = 1000 * 60 * 60 * $staff_timelinePeriod,
     FLIGHT_CREW_CAPTAINS = "captains",
     FLIGHT_CREW_FIRST_OFFICERS = "first_officers",
     FLIGHT_CREW_FLIGHT_ATTENDANTS = "flight_attendants",
@@ -11,7 +11,7 @@ var _MS_PER_DAY = 1000 * 60 * 60 * $timelinePeriod,
     FLIGHT_CANCELLED = "cancelled",
     FLIGHT_DIVERTED = "diversion",
     FLIGHT_MAINTENANCE = "maintenance",
-    MAX_HOURS_FOR_MOVE = $timelinePeriod,
+    MAX_HOURS_FOR_MOVE = $staff_timelinePeriod,
 
     CREW_TYPE_SUP = "SUP",
     CREW_TYPE_STANDBY = "STANDBY",
@@ -83,13 +83,13 @@ function drawVisualization() {
     var start_time = '';
     var end_time = '';
 
-    if(timeline_range === 12) {
+    if(staff_timeline_range === 12) {
         start_time = date.setHours(date.getHours() - 6);
         end_time = date2.setHours(date2.getHours() + 6);
-    }else if(timeline_range === 16){
+    }else if(staff_timeline_range === 16){
         start_time = date.setHours(date.getHours() - 8);
         end_time = date2.setHours(date2.getHours() + 8);
-    }else if(timeline_range === 24){
+    }else if(staff_timeline_range === 24){
         start_time = date.setHours(date.getHours() - 12);
         end_time = date2.setHours(date2.getHours() + 12);
     }
@@ -111,13 +111,13 @@ function drawVisualization() {
             start_visible_time = '',
             end_visible_time = '';
 
-        if(timeline_range === 12) {
+        if(staff_timeline_range === 12) {
             start_visible_time = moment(d.setHours(today.getHours() - 6)).format("YYYY-MM-DD HH:mm:ss");
             end_visible_time = moment(d2.setHours(today.getHours() + 6)).format("YYYY-MM-DD HH:mm:ss");
-        }else if(timeline_range === 16){
+        }else if(staff_timeline_range === 16){
             start_visible_time = moment(d.setHours(today.getHours() - 8)).format("YYYY-MM-DD HH:mm:ss");
             end_visible_time = moment(d2.setHours(today.getHours() + 8)).format("YYYY-MM-DD HH:mm:ss");
-        }else if(timeline_range === 24){
+        }else if(staff_timeline_range === 24){
             start_visible_time = moment(d.setHours(today.getHours() - 12)).format("YYYY-MM-DD HH:mm:ss");
             end_visible_time = moment(d2.setHours(today.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
         }
@@ -150,7 +150,7 @@ function drawVisualization() {
     var dynamicScale = 4;
     var dynamicStep = 1;
 
-    if(timeline_range === 12 || timeline_range === 16){
+    if(staff_timeline_range === 12 || staff_timeline_range === 16){
         dynamicScale = 3;
         dynamicStep = 30;
     }
@@ -175,8 +175,8 @@ function drawVisualization() {
         scale: dynamicScale,
         step: dynamicStep,
         zoomable: false,
-        zoomMin: 1000 * 60 * 60 * $timelinePeriod,     // 4 hours in milliseconds
-        zoomMax: 1000 * 60 * 60 * $timelinePeriod,     // 7 days in milliseconds
+        zoomMin: 1000 * 60 * 60 * $staff_timelinePeriod,     // 4 hours in milliseconds
+        zoomMax: 1000 * 60 * 60 * $staff_timelinePeriod,     // 7 days in milliseconds
         showButtonNew: false,
         showNavigation: false,
         showMajorLabels: true,
