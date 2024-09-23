@@ -23,9 +23,9 @@
     <div class="col-lg-2 col-sm-6 mt-4  d-flex">
         <label class="w-75px">Airport</label>
         <select class="input rounded h-25px" >
-             <option value="airline1">EDDF | FRA</option>
-            <option value="airline2">EDDH | HAM</option>
-            <option value="airline3">EDDL | DUS</option>
+             <option value="airline1">FRA</option>
+            <option value="airline2">HAM</option>
+            <option value="airline3">DUS</option>
         </select>
     </div>
     <div class="col-lg-3 col-sm-6 mt-4  d-flex">
