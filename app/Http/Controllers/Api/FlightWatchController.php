@@ -303,11 +303,11 @@ class FlightWatchController extends Controller
 
             $tooltip_timings        =   "";
             if (in_array($schedule->flight?->departure_airport_id, $h_airports)) {
-                if (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                if(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
                     $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span> ';
                 }
 
-                if (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
+                if(isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
                     $text_clr_class = "";
                     if (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
                         $stdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->std)['time']);
@@ -316,26 +316,29 @@ class FlightWatchController extends Controller
                             $delayTime = $stdC->diff($atdC)->format('%H:%I');
                             $delay_color = "text-danger";
                             $text_clr_class = "text-danger";
-                        } elseif ($atdC->lessThan($stdC)) {
+                        } elseif($atdC->lessThan($stdC)){
                             $delay_color = "text-success";
                             $text_clr_class = "text-success";
                             $delayTime = $stdC->diff($atdC)->format('%H:%I');
                         }
                     }
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
                     $text_clr_class = "text-warning";
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
                     $tooltip_timings .= '| PTD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->ptd)['day_time'] . '</span>';
-                } elseif (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
-                    $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                } elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 }
+                // elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                //     $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
                 $delays_html            = "";
-                if ($flight_delays_master->isNotEmpty()) {
+                if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
                     if (count($flight_delays_master) > 1) {
                         $flight_delays  =   "";
@@ -345,35 +348,37 @@ class FlightWatchController extends Controller
                             }
                             if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                                 $delay_code_array[] = $flight_delay->delay_code;
-                                $flight_delays .= '/' . $flight_delay->delay_code;
+                                $flight_delays .= '/'.$flight_delay->delay_code;
                             }
+
                         }
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
-                        }
-                        $delays_html    .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                            $delayTime = "<span> ".$delayTime."</span>";
+                        } 
+                        $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
+                            $delayTime = "<span> ".$delayTime."</span>";
                         }
                         foreach ($flight_delays_master as $flight_delay) {
-                            $delays_html    .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . '/' . $flight_delay->delay_date . $delayTime . '</div>';
+                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
                         }
                     }
+
                 }
                 //Delay Code End
             } elseif (in_array($schedule->flight?->arrival_airport_id, $h_airports)) {
-                if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                     $tooltip_timings .= 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span> ';
                 }
 
-                if (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != "--") {
+                if(isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != "--") {
                     $text_clr_class = "";
                     if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $ataC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->ata)['time']);
                         $delayTime = $staC->diff($ataC)->format('%H:%I');
-
+                      
                         if ($ataC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                             $text_clr_class =   'text-danger';
@@ -387,14 +392,15 @@ class FlightWatchController extends Controller
                         }
                     }
 
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATA <span style="font-size: 10px">' . formatTimestamps($schedule->flight?->ata)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ATA <span style="font-size: 10px">' . formatTimestamps($schedule->flight?->ata)['day_time'] . '</span></span>';
+
+                }elseif(isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != "--") {
                     $text_clr_class = "text-warning";
                     if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $etaC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->eta)['time']);
                         $delayTime = $staC->diff($etaC)->format('%H:%I');
-
+                      
                         if ($etaC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                         } else {
@@ -406,17 +412,27 @@ class FlightWatchController extends Controller
                         }
                     }
 
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
                     $tooltip_timings .= '| PTA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->pta)['day_time'] . '</span>';
-                } elseif (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
-                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                } else {
+                    $tooltip_timings = "";
+                    if(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                        $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span> ';
+                    }
+
+                    if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                        $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                    }
                 }
+                // elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                //     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
                 $delays_html            = "";
-                if ($flight_delays_master->isNotEmpty()) {
+                if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
                     if (count($flight_delays_master) > 1) {
                         $flight_delays  =   "";
@@ -426,21 +442,23 @@ class FlightWatchController extends Controller
                             }
                             if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                                 $delay_code_array[] = $flight_delay->delay_code;
-                                $flight_delays .= '/' . $flight_delay->delay_code;
+                                $flight_delays .= '/'.$flight_delay->delay_code;
                             }
+
                         }
                         if (!empty($delayTime)) {
-                            $delayTime = '<span class="' . $delay_color . '"> ' . $delayTime . "</span>";
-                        }
-                        $delays_html    .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                            $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
+                        } 
+                        $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
+                            $delayTime = "<span> ".$delayTime."</span>";
                         }
                         foreach ($flight_delays_master as $flight_delay) {
-                            $delays_html    .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . $delayTime . '</div>';
+                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.$delayTime.'</div>';
                         }
                     }
+
                 }
                 //Delay Code End
             }
@@ -3815,38 +3833,48 @@ class FlightWatchController extends Controller
 
     public function manual_entry(Request $request)
     {
+        $message        = trim($request->get('message'));
+        $array_messages = explode("\n", $message);
+
+        $array_messages = array_filter($array_messages);
+
         $my_time            = Carbon::now('UTC');
         $time               = $my_time->toDateTimeString();
-        $message_body       = trim($request->get('message'));
         $message_datetime   = $time;
         $message_id         = '000';
         $message_subject    = 'manual entry';
         $message_source     = trim($request->get('user_email'));
         $message_received   = $time;
-        if ($message_body) {
-            $message_type = IMAPMsgs::getMsgType($message_body);
-            if (empty($message_type)) {
-                $message_type = Str::before($message_body, "\n");
+        if (isset($array_messages) && count($array_messages) > 0) {
+            foreach ($array_messages as $key => $message_body) {
+                if (!empty($message_body)) {
+                    $message_body   =   "CRF\n".$message_body;
+
+                    $message_type = IMAPMsgs::getMsgType($message_body);
+                    if (empty($message_type)) {
+                        $message_type = Str::before($message_body, "\n");
+                    }
+                    if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
+                        $new_message    = IMAPMsgs::create([
+                            'message_type'      => trim($message_type),
+                            'message_no'        => $message_id,
+                            'message'           => $message_body,
+                            'source'            => $message_source,
+                            'subject'           => $message_subject,
+                            'attachment'        => "",
+                            'received_datetime' => $message_received,
+                            'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                        ]);
+                        /*
+                         * ==========================================
+                         * Creating Flight Schedule for new Message
+                         * ==========================================
+                         * */
+                        createFlightSchedule($new_message);
+                    }
+                }
             }
-            if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                $new_message    = IMAPMsgs::create([
-                    'message_type'      => trim($message_type),
-                    'message_no'        => $message_id,
-                    'message'           => $message_body,
-                    'source'            => $message_source,
-                    'subject'           => $message_subject,
-                    'attachment'        => "",
-                    'received_datetime' => $message_received,
-                    'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                ]);
-                /*
-                 * ==========================================
-                 * Creating Flight Schedule for new Message
-                 * ==========================================
-                 * */
-                createFlightSchedule($new_message);
-                return response()->json('success');
-            }
+                        return response()->json('success');
         }
     }
 
