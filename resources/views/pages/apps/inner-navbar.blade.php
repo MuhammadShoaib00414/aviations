@@ -18,11 +18,15 @@
                 <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
             @endif
             @if (Request::is('public-holiday*'))
-            <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
-        @endif
-        @if (Request::is('Shifts*'))
-        <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
-    @endif
+                <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
+            @endif
+            @if (Request::is('Shifts*'))
+                <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
+            @endif
+            @if (Request::is('Device-registration*'))
+                <li><a href="{{ url('Device-registration') }}" class="w-175px"> Device Registration</a></li>
+            @endif
+
         </ul>
     </div>
 </div>
@@ -68,6 +72,12 @@
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 href="{{ url('Shifts') }}">
                 Shifts
+            </a>
+        </li>
+        <li class="nav-item-inner px-0" role="presentation">
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                href="{{ url('Device-registration') }}">
+                Device Registration
             </a>
         </li>
     </ul>

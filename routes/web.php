@@ -124,6 +124,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
     Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index');
     Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);

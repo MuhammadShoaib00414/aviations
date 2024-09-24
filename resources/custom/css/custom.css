@@ -945,3 +945,10 @@ table.dataTable thead > tr > th.sorting {
     background-color: transparent !important;
     padding: 1px 20px 0px 5px !important;
 }
+.lightBlueBtn {
+    background: #075aaa !important;
+    color: var(--bs-primary-inverse) !important;
+    padding: 2px 4px 2px 4px !important;
+    border-radius: 0.2rem;
+    font-size: 0.65rem !important;
+}

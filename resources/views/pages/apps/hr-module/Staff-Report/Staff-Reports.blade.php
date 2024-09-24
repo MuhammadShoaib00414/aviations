@@ -70,9 +70,9 @@
              aria-labelledby="flightsTab-tab">
             <form id="rosterHoursReport">
                  <div class="row mt-4">
-                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+                <div class="col-lg-3 col-sm-6 mt-4 px-2 d-flex" style="width: 260px">
                     <label class="w-60px">Airline</label>
-                    <select class="input w-115px rounded h-25px" id="airline_id">
+                    <select class="input w-200px rounded h-25px" id="airline_id">
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}">
                                 {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
@@ -101,7 +101,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+                <div class="col mt-4 px-2  d-flex">
                     <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
                     <label class="w-100px mt-4 fs-5">Report Type</label>
                     <select class="input w-115px rounded h-25px">
@@ -111,7 +111,7 @@
                         <option value="airline3">Sector 3</option>
                     </select>
                 </div>
-                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
+                <div class="col mt-4 px-2  d-flex">
                     <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
                     <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
                     <select class="input w-115px rounded h-25px ms-n3">

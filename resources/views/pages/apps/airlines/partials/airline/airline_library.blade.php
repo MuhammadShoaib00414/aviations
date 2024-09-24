@@ -520,7 +520,7 @@
             <div class="modal-body">
 
                 <div class="row">
-            
+
                     <div class="col-sm-12 d-flex mt-4">
                         <input type="hidden" id="airline_id" name="airline_id" value="{{ $airlineId }}">
                         <label class="w-175px">Location</label>
@@ -1560,7 +1560,7 @@
                     });
 
                     var link = $('<a>', {
-                        class: 'nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0',
+                        class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0',
                         role: 'tab',
                         'data-bs-toggle': 'tab',
                         href: '#subfolder-' + subfolder.id,
@@ -1683,7 +1683,7 @@
                             class: 'text-nowrap',
                             render: function(data, type, row, meta) {
                                 // return row.uploaded_by_user !== null ? data : '';
-                                return data ? data : ''; 
+                                return data ? data : '';
                             }
                         },
                         {
@@ -2009,7 +2009,7 @@
     document.getElementById('openCreateFolderModal').addEventListener('click', function() {
         // Keep the 'Add New Item in Library' modal open
         $('#addnewlibrarymodal').modal('show');
-        
+
         // Open the 'Create Folder' modal
         $('#Create-Folder2').modal('show');
     });
