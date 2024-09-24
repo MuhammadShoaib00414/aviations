@@ -4089,7 +4089,6 @@ class FlightWatchController extends Controller
     public function update_flight_staff_list(Request $request)
     {
 
-
         $flightSchedules = Flight::where('id', $request->flightId)->first();
 
         $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
@@ -4104,7 +4103,7 @@ class FlightWatchController extends Controller
 
         $employeeData = json_decode($request->input('employee_data'), true);
         // Now you can also work with start and release times
-        $start__sla_date = $request->input('start__sla_date');
+        $start_sla_date = $request->input('start_sla_date');
         $start_planned_time = $request->input('start_planned_time');
         $start_actual_time = $request->input('start_actual_time');
 
@@ -4125,16 +4124,18 @@ class FlightWatchController extends Controller
 
         if ($checkRoster && $checkRosterdata) {
             foreach ($employeeData as $key => $data) {
+                // dd($start_actual_time[1]);
+                // $start_actual_time[$key] = $start_actual_time[1];
                 // Format start SLA date
-                $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
+                $startSlaDate = $start_sla_date[$key] ? Carbon::parse($start_sla_date[$key])->format('j-M-y H:i') : null;
 
                 // Format planned and actual times
-                $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
-                $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
+                $startPlannedTime = $start_planned_time[$key] ? Carbon::parse($start_planned_time[$key])->format('j-M-y H:i') : null;
+                $startActualTime = $start_actual_time[$key] ? Carbon::parse($start_actual_time[$key])->format('j-M-y H:i') : null;
                 // Format release dates and times if necessary
-                $releaseSlaDate = Carbon::parse($release_sla_date[$key])->format('j-M-y H:i');
-                $releasePlannedTime = Carbon::parse($release_planned_time[$key])->format('j-M-y H:i');
-                $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
+                $releaseSlaDate = $release_sla_date[$key] ? Carbon::parse($release_sla_date[$key])->format('j-M-y H:i') : null;
+                $releasePlannedTime = $release_planned_time[$key] ? Carbon::parse($release_planned_time[$key])->format('j-M-y H:i') : null;
+                $releaseActualTime = $release_actual_time[$key] ? Carbon::parse($release_actual_time[$key])->format('j-M-y H:i') : null;
                 $date = Carbon::parse(Carbon::now())->format('j-M-y');
                 $service = RosterService::where('service_id', $data['service_id'])->first();
 
@@ -4146,36 +4147,36 @@ class FlightWatchController extends Controller
 
                 $updateRoster = RosterServiceClient::where('roster_service_id', $service->id)->where('employee_id', $data['employee_id'])->first();
 
-                $existingRosters = RosterServiceClient::where('employee_id', $data['employee_id'])
-                ->where('roster_service_id', $service->id)
-                ->get(); // Use get() to retrieve all matching records
+            //     $existingRosters = RosterServiceClient::where('employee_id', $data['employee_id'])
+            //     ->where('roster_service_id', $service->id)
+            //     ->get(); // Use get() to retrieve all matching records
             
-            if ($existingRosters->isNotEmpty()) {
-                foreach ($existingRosters as $roster) {
-                    // Update is_active to 0 for each matching roster
-                    RosterServiceClient::where('roster_id', $roster->roster_id)->update(['is_active' => 0]);
-                }
-            }
+            // if ($existingRosters->isNotEmpty()) {
+            //     foreach ($existingRosters as $roster) {
+            //         // Update is_active to 0 for each matching roster
+            //         RosterServiceClient::where('roster_id', $roster->roster_id)->update(['is_active' => 0]);
+            //     }
+            // }
             
                 
                 RosterServiceClient::updateOrCreate(
                     [
                         'roster_service_id' => $service->id,
-                        'employee_id' => $data['employee_id']
+                        'employee_id' => $data['employee_id'],
+                        'roster_id' => $checkRoster->id,
                     ],
                     [
                         'roster_id' => $checkRoster->id,
                         'roster_service_id' => $service->id,
                         'employee_id' => $data['employee_id'],
                         'date' => $date,
+                        
+                        'time_in' => $startSlaDate,
+                        'time_out' => $releaseSlaDate,
+                        'sla_time_in' => $startPlannedTime,
+                        'sla_time_out' => $releasePlannedTime,
                         'actual_time_in' => $startActualTime,
                         'actual_time_out' => $releaseActualTime,
-
-                        'sla_time_in' => $startSlaDate,
-                        'sla_time_out' => $releaseSlaDate,
-
-                        'time_in' => $startPlannedTime,
-                        'time_out' => $releasePlannedTime,
 
                         'dep_service' => $service->dep_service,
                         'arr_service' => $service->arr_service,
@@ -4184,7 +4185,7 @@ class FlightWatchController extends Controller
                         'user_ip' => request()->ip(),
                         'user_id' => $updateRoster->user_id ?? 0, //\Auth::user()->id,
                         'is_active' => 1, //\Auth::user()->id,
-                        'created_at' => now(),
+                        // 'created_at' => now(),
                         'updated_at' => now(),
                     ]
                 );
@@ -4255,15 +4256,17 @@ class FlightWatchController extends Controller
                     continue; // Skip to the next iteration
                 }
                 // Format start SLA date
-                $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
+                
+                $startSlaDate = $start_sla_date[$key] ? Carbon::parse($start_sla_date[$key])->format('j-M-y H:i') : null;
 
                 // Format planned and actual times
-                $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
-                $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
+                $startPlannedTime = $start_planned_time[$key] ? Carbon::parse($start_planned_time[$key])->format('j-M-y H:i') : null;
+                $startActualTime = $start_actual_time[$key] ? Carbon::parse($start_actual_time[$key])->format('j-M-y H:i') : null;
                 // Format release dates and times if necessary
-                $releaseSlaDate = Carbon::parse($release_sla_date[$key])->format('j-M-y H:i');
-                $releasePlannedTime = Carbon::parse($release_planned_time[$key])->format('j-M-y H:i');
-                $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
+                $releaseSlaDate = $release_sla_date[$key] ? Carbon::parse($release_sla_date[$key])->format('j-M-y H:i') : null;
+                $releasePlannedTime = $release_planned_time[$key] ? Carbon::parse($release_planned_time[$key])->format('j-M-y H:i') : null;
+                $releaseActualTime = $release_actual_time[$key] ? Carbon::parse($release_actual_time[$key])->format('j-M-y H:i') : null;
+
                 $date = Carbon::parse(Carbon::now())->format('j-M-y');
 
                 $service = \DB::table('airline_sla_services')->where('id', (int) $serviceIds[0])->first();
@@ -4282,14 +4285,13 @@ class FlightWatchController extends Controller
                         'roster_service_id' => $rosterService->id,
                         'employee_id' => (int) $data['employee_id'],
                         'date' => $date,
+                        
+                        'time_in' => $startSlaDate,
+                        'time_out' => $releaseSlaDate,
+                        'sla_time_in' => $startPlannedTime,
+                        'sla_time_out' => $releasePlannedTime,
                         'actual_time_in' => $startActualTime,
                         'actual_time_out' => $releaseActualTime,
-
-                        'sla_time_in' => $startSlaDate,
-                        'sla_time_out' => $releaseSlaDate,
-
-                        'time_in' => $startPlannedTime,
-                        'time_out' => $releasePlannedTime,
 
                         'dep_service' => $service->departure_service,
                         'arr_service' => $service->arrival_service,

@@ -4043,62 +4043,62 @@
 
                                     // Format times
 
-                                    $formattedTimeIndata = $timeIn->format('j-M-y H:i');
-                                    $formattedTimeOutdata = $timeOut->format('j-M-y H:i');
+                                    $formattedTimeIndata = $timeIn->format('Y-m-d H:i');
+                                    $formattedTimeOutdata = $timeOut->format('Y-m-d H:i');
 
                                             $rosterService = \DB::table('roster_services')
                                                 ->where('flight_id', $flight->id)
                                                 ->where('service_id', $service->id)
                                                 ->first();
 
-                                            if ($rosterService) {
-                                                $timeIntimeOut = \DB::table('roster_service_employee')
-                                                    ->where('roster_service_id', $rosterService->id)
-                                                    ->first();
+                                            // if ($rosterService) {
+                                            //     $timeIntimeOut = \DB::table('roster_service_employee')
+                                            //         ->where('roster_service_id', $rosterService->id)->where('employee_id', 55)
+                                            //         ->first();
 
-                                                if ($timeIntimeOut) {
-                                                    // E
-                                                    $timeIn = $timeIntimeOut->time_in
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->time_in)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
+                                            //     if ($timeIntimeOut) {
+                                            //         // E
+                                            //         $timeIn = $timeIntimeOut->time_in
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->time_in)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
 
-                                                    $timeOut = $timeIntimeOut->time_out
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->time_out)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
+                                            //         $timeOut = $timeIntimeOut->time_out
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->time_out)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
 
-                                                    $timePlnIn = $timeIntimeOut->sla_time_in
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_in)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
+                                            //         $timePlnIn = $timeIntimeOut->sla_time_in
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->sla_time_in)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
 
-                                                    $timePlnOut = $timeIntimeOut->sla_time_out
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->sla_time_out)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
-                                                    $timeActIn = $timeIntimeOut->actual_time_in
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_in)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
-                                                    $timeActOut = $timeIntimeOut->actual_time_out
-                                                        ? Carbon\Carbon::parse($timeIntimeOut->actual_time_out)->format(
-                                                            'Y-m-d H:i',
-                                                        )
-                                                        : null;
-                                                } else {
-                                                    $timeIn = null;
-                                                    $timeOut = null;
-                                                }
-                                            } else {
-                                                $timeIn = $formattedTimeIndata ?? '';
-                                                $timeOut = $formattedTimeOutdata ?? '';
-                                            }
+                                            //         $timePlnOut = $timeIntimeOut->sla_time_out
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->sla_time_out)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
+                                            //         $timeActIn = $timeIntimeOut->actual_time_in
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->actual_time_in)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
+                                            //         $timeActOut = $timeIntimeOut->actual_time_out
+                                            //             ? Carbon\Carbon::parse($timeIntimeOut->actual_time_out)->format(
+                                            //                 'Y-m-d H:i',
+                                            //             )
+                                            //             : null;
+                                            //     } else {
+                                            //         $timeIn = null;
+                                            //         $timeOut = null;
+                                            //     }
+                                            // } else {
+                                            //     $timeIn = $formattedTimeIndata ?? '';
+                                            //     $timeOut = $formattedTimeOutdata ?? '';
+                                            // }
 
                                             $selected_employee_ids = [];
                                             if ($rosterService) {
@@ -4146,6 +4146,56 @@
                                             @if ($selectedUserCount > 0)
                                                 <div id="sla-info-container">
                                                     @foreach ($selected_employee_ids as $index => $data)
+                                                        @php
+                                                         if ($rosterService) {
+                                                            $timeIntimeOut = \DB::table('roster_service_employee')
+                                                                ->where('roster_service_id', $rosterService->id)->where('employee_id', $data)
+                                                                ->first();
+
+                                                            if ($timeIntimeOut) {
+                                                                // E
+                                                                $timeIn = $timeIntimeOut->time_in
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->time_in)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+
+                                                                $timeOut = $timeIntimeOut->time_out
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->time_out)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+
+                                                                $timePlnIn = $timeIntimeOut->sla_time_in
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->sla_time_in)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+
+                                                                $timePlnOut = $timeIntimeOut->sla_time_out
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->sla_time_out)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+                                                                $timeActIn = $timeIntimeOut->actual_time_in
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->actual_time_in)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+                                                                $timeActOut = $timeIntimeOut->actual_time_out
+                                                                    ? Carbon\Carbon::parse($timeIntimeOut->actual_time_out)->format(
+                                                                        'Y-m-d H:i',
+                                                                    )
+                                                                    : null;
+                                                            } else {
+                                                                $timeIn = null;
+                                                                $timeOut = null;
+                                                            }
+                                                        } else {
+                                                            $timeIn = $formattedTimeIndata ?? '';
+                                                            $timeOut = $formattedTimeOutdata ?? '';
+                                                        }   
+                                                        @endphp
                                                         <div
                                                             class="col-sm-12 no-padding sla-info sla-info-template">
                                                             <div class="row justify-content-evenly">
@@ -4298,7 +4348,7 @@
                                                                                     viewBox="0 0 24 24"
                                                                                     stroke-width="1.5"
                                                                                     stroke="currentColor"
-                                                                                    class="w-6 h-6 h-20px">
+                                                                                    class="w-6 h-6 h-20px copy_sla_start_time">
                                                                                     <path stroke-linecap="round"
                                                                                         stroke-linejoin="round"
                                                                                         d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4331,7 +4381,7 @@
                                                                                     viewBox="0 0 24 24"
                                                                                     stroke-width="1.5"
                                                                                     stroke="currentColor"
-                                                                                    class="w-6 h-6 h-20px">
+                                                                                    class="w-6 h-6 h-20px copy_act_start_time">
                                                                                     <path stroke-linecap="round"
                                                                                         stroke-linejoin="round"
                                                                                         d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4386,7 +4436,7 @@
                                                                                     viewBox="0 0 24 24"
                                                                                     stroke-width="1.5"
                                                                                     stroke="currentColor"
-                                                                                    class="w-6 h-6 h-20px">
+                                                                                    class="w-6 h-6 h-20px copy_sla_release_time">
                                                                                     <path stroke-linecap="round"
                                                                                         stroke-linejoin="round"
                                                                                         d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4419,7 +4469,7 @@
                                                                                     viewBox="0 0 24 24"
                                                                                     stroke-width="1.5"
                                                                                     stroke="currentColor"
-                                                                                    class="w-6 h-6 h-20px">
+                                                                                    class="w-6 h-6 h-20px copy_act_release_time">
                                                                                     <path stroke-linecap="round"
                                                                                         stroke-linejoin="round"
                                                                                         d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4580,7 +4630,7 @@
                                                                                 viewBox="0 0 24 24"
                                                                                 stroke-width="1.5"
                                                                                 stroke="currentColor"
-                                                                                class="w-6 h-6 h-20px">
+                                                                                class="w-6 h-6 h-20px copy_sla_start_time">
                                                                                 <path stroke-linecap="round"
                                                                                     stroke-linejoin="round"
                                                                                     d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4612,7 +4662,7 @@
                                                                                 viewBox="0 0 24 24"
                                                                                 stroke-width="1.5"
                                                                                 stroke="currentColor"
-                                                                                class="w-6 h-6 h-20px">
+                                                                                class="w-6 h-6 h-20px copy_act_start_time">
                                                                                 <path stroke-linecap="round"
                                                                                     stroke-linejoin="round"
                                                                                     d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4667,7 +4717,7 @@
                                                                                 viewBox="0 0 24 24"
                                                                                 stroke-width="1.5"
                                                                                 stroke="currentColor"
-                                                                                class="w-6 h-6 h-20px">
+                                                                                class="w-6 h-6 h-20px copy_sla_release_time">
                                                                                 <path stroke-linecap="round"
                                                                                     stroke-linejoin="round"
                                                                                     d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -4699,7 +4749,7 @@
                                                                                 viewBox="0 0 24 24"
                                                                                 stroke-width="1.5"
                                                                                 stroke="currentColor"
-                                                                                class="w-6 h-6 h-20px">
+                                                                                class="w-6 h-6 h-20px copy_act_release_time">
                                                                                 <path stroke-linecap="round"
                                                                                     stroke-linejoin="round"
                                                                                     d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
@@ -6329,7 +6379,7 @@ aria-modal="true">
                 data: {
                     _token: $('meta[name="csrf-token"]').attr('content'),
                     employee_data: JSON.stringify(selectedEmployeeData),
-                    'start__sla_date[]': startSlaTimes,
+                    'start_sla_date[]': startSlaTimes,
                     'start_planned_time[]': startPlannedTimes,
                     'start_actual_time[]': startActualTimes,
                     'release_sla_date[]': releaseSlaDates,
