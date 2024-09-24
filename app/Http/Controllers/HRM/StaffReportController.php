@@ -40,10 +40,65 @@ class StaffReportController extends Controller
         // Show All Services
         $services = Service::all();
 
+        $employeesWithLicensesToday = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereDate('dex', '=', now('Asia/Karachi')->toDateString());
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereDate('dex', '=', now('Asia/Karachi')->toDateString());
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
+
+
+        $employeesWithLicenses7Days = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
+
+
+        $employeesWithLicenses14Days = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
+        $employeesWithLicenses30Days = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(30)->toDateString()]);
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
+        $employeesWithLicenses60Days = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(60)->toDateString()]);
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
+        $employeesWithLicenses90Days = Employee::whereHas('attachLicenses', function ($query) {
+            $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
+        })
+            ->with(['attachLicenses' => function ($query) {
+                $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(90)->toDateString()]);
+            }, 'position', 'department', 'user.airport'])
+            ->get();
+
 
         return view('pages.apps.hr-module.Staff-Report.Staff-Reports',
             compact('hrm_employees', 'license_approvals', 'airports',
-                'airlines', 'sla_services', 'services'));
+                'airlines', 'sla_services', 'services','employeesWithLicensesToday',
+                'employeesWithLicenses7Days', 'employeesWithLicenses14Days',
+                'employeesWithLicenses30Days',
+                'employeesWithLicenses60Days', 'employeesWithLicenses90Days'));
     }
 
     public function updateLicenseDate(Request $request)
@@ -92,17 +147,21 @@ class StaffReportController extends Controller
                     $query->where('airport_id', $request->airport_id);
                 }
             })
-            ->whereHas('rosterService', function ($query) use ($request) {
-                if ($request->sla_service_id) {
-                    $query->where('service_id', $request->sla_service_id);
-                }
-            })
+//            ->whereHas('rosterService', function ($query) use ($request) {
+//                if ($request->sla_service_id) {
+//                    $query->where('service_id', $request->sla_service_id);
+//                }
+//            })
             ->get();
+
+
+
 
         // Prepare the data to send as a response
         $data = $rosters->map(function ($roster) {
 
             $airline_id = json_decode($roster->roster->airline_id);
+
             // Airline Logo
             $airline = Airline::where('id', $airline_id)->first();
             $airline_logo_url = asset('storage/airline_img/' . $airline->picture);
@@ -135,7 +194,9 @@ class StaffReportController extends Controller
             $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
 
             // staff number
-            $staff_number = $roster->employee->employee_id;
+            $employee = Employee::where('id', $roster->employee_id)->first();
+            $staff_number = $employee->employee_id;
+
 
             return [
                 'airline_logo' => $airline_logo_url,
@@ -147,8 +208,8 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number ?? '-',
-                'first_name' => $roster->employee->first_name ?? '-',
-                'last_name' => $roster->employee->last_name ?? '-',
+                'first_name' => $employee->first_name ?? '-',
+                'last_name' => $employee->last_name ?? '-',
                 'position' => $roster->employee->position->name ?? '-',
                 'base' => $roster->roster->airport->iata_code ?? '-',
                 'service' => $slaService->abbr ?? '-',
@@ -203,12 +264,18 @@ class StaffReportController extends Controller
 
                     // Get Time In and Time Out
                     $rosterserclient = RosterServiceClient::where('roster_id', $rosterService->roster_id)->first();
-                    $time_in = date('H:i', strtotime($rosterserclient->time_in));
-                    $time_out = date('H:i', strtotime($rosterserclient->time_out));
+                    $time_in    =   "";
+                    $time_out    =   "";
+                    if (!empty($rosterserclient)) {
+                        $time_in = date('H:i', strtotime($rosterserclient->time_in));
+                        $time_out = date('H:i', strtotime($rosterserclient->time_out));
+                    }
 
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
-                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                        $emp = Employee::where('id', $employee->employee_id)->first();
+
+                        return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
                     // Fill in "Unassigned" for the remaining slots if necessary
@@ -252,13 +319,6 @@ class StaffReportController extends Controller
     }
 
 
-
-
-
-
-
-
-
     // Staff Allocation Report
     public function getStaffAllocationReport()
     {
@@ -266,6 +326,7 @@ class StaffReportController extends Controller
         $allServices = Service::all();
 
         $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
+//        dd($rosterServices);
 
         $data = $rosterServices->map(function ($rosterService) use ($allServices) {
             // Get Flight Details
@@ -300,9 +361,13 @@ class StaffReportController extends Controller
                         $requiredStaff = $slaService->arr_staff_req;
                     }
 
+
+
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
-                        return ($index + 1) . '. ' . $employee->employee->base . ' ' . $employee->employee->first_name . ' ' . $employee->employee->last_name;
+                         $emp = Employee::where('id', $employee->employee_id)->first();
+
+                        return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
                     // Fill in "Unassigned" for the remaining slots if necessary
@@ -331,8 +396,122 @@ class StaffReportController extends Controller
         return response()->json($data);
     }
 
+    // Airline Report
+    public function getAirlineReport(Request $request)
+    {
+        $rosters = Roster::select('id', 'airline_id')->get();
+
+        $airlineIDs = [];
+        $planned_hours = 0;
+        $actual_hours = 0;
+
+        foreach ($rosters as $roster) {
+            $decodedIDs = json_decode($roster->airline_id, true);
+
+            if (is_array($decodedIDs)) {
+                // Merge decoded IDs into the $airlineIDs array
+                $airlineIDs = array_merge($airlineIDs, $decodedIDs);
+            }
+
+            $rosterServiceEmployees = RosterServiceClient::where('roster_id', $roster->id)->get();
+
+            foreach ($rosterServiceEmployees as $employee) {
+                // Ensure time_in and time_out are not null before processing
+                if (!empty($employee->time_in) && !empty($employee->time_out)) {
+                    $time_in = strtotime($employee->time_in);
+                    $time_out = strtotime($employee->time_out);
+
+                    // Calculate planned duration
+                    $planned_duration = ($time_out - $time_in) / 3600; // Convert seconds to hours
+                    $planned_hours += $planned_duration;
+                }
+
+                // Ensure actual_time_in and actual_time_out are not null before processing
+                if (!empty($employee->actual_time_in) && !empty($employee->actual_time_out)) {
+                    $actual_time_in = strtotime($employee->actual_time_in);
+                    $actual_time_out = strtotime($employee->actual_time_out);
+
+                    // Calculate actual duration
+                    $actual_duration = ($actual_time_out - $actual_time_in) / 3600; // Convert seconds to hours
+                    $actual_hours += $actual_duration;
+                }
+            }
+        }
+
+        // Get unique airline IDs
+        $uniqueAirlineIDs = array_unique($airlineIDs);
+
+        // Fetch airlines based on the unique airline IDs
+        $airlines = Airline::whereIn('id', $uniqueAirlineIDs)->get();
+
+        // Prepare data for DataTables
+        $data = $airlines->map(function ($airline, $index) use ($planned_hours, $actual_hours) {
+            return [
+                'no' => $index + 1,
+                'logo' => asset('storage/airline_img/' . $airline->picture),
+                'airline' => $airline->name,
+                'planned_hours' => $planned_hours,
+                'actual_hours' =>  $actual_hours,
+            ];
+        });
+
+        return response()->json([
+            'data' => $data
+        ]);
+    }
+
+    // Get Flight Report
+    public function getFlightReport(Request $request)
+    {
+        $rosters = Roster::with('rosterServices')->get();
 
 
+
+        $data = [];
+        $index = 1;
+
+        foreach ($rosters as $roster) {
+            foreach ($roster->rosterServices as $service) {
+                $planned_hours = 0;
+                $actual_hours = 0;
+
+                $flight = Flight::where('id', $service->flight_id)->first();
+                $arrivalAirport = Airport::find($flight->arrival_airport_id);
+                $departureAirport = Airport::find($flight->departure_airport_id);
+
+                $sector = $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code;
+
+
+
+                   $employees = RosterServiceClient::where('roster_id', $service->roster_id)->get();
+
+                    foreach ($employees as $employee) {
+                        if (!empty($employee->time_in) && !empty($employee->time_out)) {
+                            $time_in = strtotime($employee->time_in);
+                            $time_out = strtotime($employee->time_out);
+                            $planned_duration = ($time_out - $time_in) / 3600; // Convert to hours
+                            $planned_hours += $planned_duration;
+                        }
+
+                        if (!empty($employee->actual_time_in) && !empty($employee->actual_time_out)) {
+                            $actual_time_in = strtotime($employee->actual_time_in);
+                            $actual_time_out = strtotime($employee->actual_time_out);
+                            $actual_duration = ($actual_time_out - $actual_time_in) / 3600; // Convert to hours
+                            $actual_hours += $actual_duration;
+                        }
+                    }
+
+                $data[] = [
+                    'no' => $index++,
+                    'flight' => $flight->flight_info.  ' (' . $sector . ')',
+                    'planned_hours' => $planned_hours, // Format to HH:MM
+                    'actual_hours' => $actual_hours,  // Format to HH:MM
+                ];
+            }
+        }
+
+        return response()->json(['data' => $data]);
+    }
 
 
 }

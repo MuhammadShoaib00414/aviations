@@ -255,6 +255,7 @@
                     timeline.setData(flights);
                     timeline.redraw();
                     updateFlightTracker(data);
+
                 }
             });
             request.fail(function(jqXHR, textStatus) {
@@ -271,6 +272,29 @@
             const month = String(date.getMonth() + 1).padStart(2, '0');
             const day   = String(date.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
+        }
+
+        function openModal() {
+            // var flightId = 1;
+            // jQuery(".popupHtmlContent").empty();
+            // fetch("api/flight-watch/ajax-get-popup", {
+            //     headers: {
+            //         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            //         "Content-Type": "application/json"
+            //     },
+            //     method: "POST",
+            //     body: JSON.stringify({ flightId })
+            // }).then(response => {
+            //     if (!response.ok) {
+            //         throw new Error("Network response was not ok " + response.statusText);
+            //     }
+            //     return response.text();
+            // }).then(htmlContent => {
+            //     jQuery(".popupHtmlContent").html(htmlContent);
+            //     flightInfo(flightId);
+            // }).catch(error => {
+            //     console.error("There has been a problem with your fetch operation:", error);
+            // });
         }
 
         $(function() {

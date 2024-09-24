@@ -21,8 +21,10 @@ class Roster extends Model
         'airport_license',
         'airline_license',
         'type',
+        'status',
         'created_at',
-        'updated_at'
+        'updated_at',
+        'flight_type'
     ];
 
 

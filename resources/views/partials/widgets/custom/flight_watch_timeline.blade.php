@@ -251,7 +251,7 @@
                 headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 success: function(response) {
                     jQuery('#flightInformationTab-tab').trigger('click');
-                    jQuery('.flighInfoHtmlContent').html(""); //update
+                    jQuery('.flighInfoHtmlContent').empty(); //update
                     jQuery('.flighInfoHtmlContent').html(response);
                     jQuery('.flighInfoHtmlContent').show();
                     jQuery('.flighInfoHtmlContent2').hide(); //create
@@ -574,6 +574,102 @@
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');
             });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to copy time
+            function copyTime(sourceClass, targetClass, _this) {
+                var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+                var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+                if (sourceElement && targetElement) {
+                    var sourceValue = sourceElement.value;
+                    if (sourceValue) {
+                        targetElement.value = sourceValue;
+                        console.log(`${targetClass} value set to: ${sourceValue}`);
+                    } else {
+                        console.log(`${sourceClass} is empty, nothing to copy`);
+                    }
+                } else {
+                    console.log(`Source or target element not found`);
+                }
+            }
+
+            // Event delegation for cloning and newly added elements
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy_sla_start_time')) {
+                    // Copy SLA Start Time to PLN Start Time
+                    copyTime('start_time_sla', 'start_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_sla_release_time')) {
+                    // Copy SLA Release Time to PLN Release Time
+                    copyTime('release_time_sla', 'release_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_start_time')) {
+                    // Copy PLN Start Time to ACT Start Time
+                    copyTime('start_time_pln', 'start_time_act', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_release_time')) {
+                    // Copy PLN Release Time to ACT Release Time
+                    copyTime('release_time_pln', 'release_time_act', e.target);
+                }
+            });
+        });
+        $(document).ready(function() {
+            // Initially hide the delete icon (for the original template row)
+            $('.sla-info-template').find('.iconMinus').hide();
+
+            // Clone functionality
+            $(document).on('click', '.clonestaff', function(e) {
+                e.preventDefault(); // Prevent default action of the button
+                console.log('Clone button clicked');
+
+                // Find the closest sla-info-template (the template to clone)
+                var template = $(this).closest('.sla-info-template');
+                
+                if (template.length) {
+                    // Clone the template row
+                    var clonedRow = template.clone().removeAttr('id'); // Remove ID to avoid duplication
+                    
+                    // Reset values in cloned inputs if needed
+                    clonedRow.find('input, select').each(function() {
+                        var inputId = $(this).attr('id');
+                        
+                        // Reset the values for specific input fields
+                        if (inputId === 'release_time_act' || inputId === 'release_time_pln' || 
+                            inputId === 'start_time_act' || inputId === 'start_time_pln') {
+                            $(this).val(''); // Clear the value of these specific inputs
+                        }
+                    });
+
+                    // Show the delete icon in the cloned row only
+                    clonedRow.find('.iconMinus').show();
+
+                    // Append the cloned row to the main container (outside the original template)
+                    $(this).closest('.sla-info-template').append(clonedRow);
+                    console.log('Appended cloned row to container');
+
+                    // Re-initialize any date/time picker or other dynamic UI components
+                    initDateTimePicker(); // Make sure this function is properly defined elsewhere
+                } else {
+                    console.log('Template row not found');
+                }
+            });
+        });
+
+            // Remove cloned template row
+        $(document).on('click', '.iconMinus', function() {
+            // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
+            var templateToRemove = $(this).closest('.sla-info-template');
+
+            if (templateToRemove.length) {
+                templateToRemove.remove(); // Remove the element
+                console.log('Template removed:', templateToRemove);
+            } else {
+                console.log('Template not found.');
+            }
         });
     </script>
 @endpush

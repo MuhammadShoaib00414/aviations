@@ -43,7 +43,7 @@
 
                 <div class="row  align-items-center mt-4">
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                        <label class="w-50px me-3">Period</label>
+                        <label class="w-50px text-end pe-1">Period</label>
                         <div class="input-group">
                             <select type="text" class="input rounded w-125px h-25px">
                                 <option selected="" disabled="">Select Period</option>
@@ -55,14 +55,14 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                        <label class="w-50px me-3">From</label>
+                        <label class="w-50px text-end pe-1">From</label>
                         <div class="input-group">
                             <input required="" type="date" name="text" autocomplete="off"
                                    class="input rounded w-125px h-25px" value="">
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                        <label class="w-50px me-3">To</label>
+                        <label class="w-50px text-end pe-1">To</label>
                         <div class="input-group">
                             <input required="" type="date" name="text" autocomplete="off"
                                    class="input rounded w-125px h-25px" value="">

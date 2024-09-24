@@ -318,16 +318,16 @@
                                     <th class="px-5" nowrap="nowrap">Last Name</th>
                                     <th class="px-5" nowrap="nowrap">Position</th>
                                     <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                    <th class="px-5">Company</th>
-                                    <th class="px-5">Base</th>
-                                    <th class="px-5">Condition</th>
-                                    <th class="px-5">Airline</th>
-                                    <th class="px-5">Shift</th>
-                                    <th class="px-5">From</th>
-                                    <th class="px-5">To</th>
-                                    <th class="px-5">Actual Time In</th>
-                                    <th class="px-5">Acutal Time Out</th>
-                                    <th class="px-5">RMKS</th>
+                                    <th class="px-5 text-nowrap">Company</th>
+                                    <th class="px-5 text-nowrap">Base</th>
+                                    <th class="px-5 text-nowrap">Condition</th>
+                                    <th class="px-5 text-nowrap">Airline</th>
+                                    <th class="px-5 text-nowrap">Shift</th>
+                                    <th class="px-5 text-nowrap">From</th>
+                                    <th class="px-5 text-nowrap">To</th>
+                                    <th class="px-5 text-nowrap">Actual Time In</th>
+                                    <th class="px-5 text-nowrap">Acutal Time Out</th>
+                                    <th class="px-5 text-nowrap">RMKS</th>
                                     <th class="px-5 text-nowrap">Created at</th>
                                     <th class="px-5 text-nowrap">Updated by</th>
                                 </tr>
@@ -978,7 +978,7 @@
                 var conditionsTable = $('#conditionsTable').DataTable();
 
                 $('#submitCondition').on('click', function(e) {
-                    e.preventDefault(); 
+                    e.preventDefault();
 
                     var conditionId = $('#condition_id').val();
                     var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId :

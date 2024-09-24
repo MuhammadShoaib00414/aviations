@@ -22,7 +22,7 @@
                             <label class="text-end pe-1 w-75px">Condition</label>
                             <div class="input-group d-flex">
 
-                                <select name="condition_id[]" autocomplete="off" class="input rounded h-25px w-200px">
+                                <select name="condition_id[]" autocomplete="off" class="input rounded h-25px" style="width: 190px">
                                     <option>SELECT</option>
                                     @foreach ($conditions as $condition)
                                     <option value="{{ $condition->id }}">
@@ -84,7 +84,7 @@
                             <div class="input-group">
 
                                 <input required="" type="text" name="date[]" autocomplete="off"
-                                    class="input rounded w-200px h-25px mutilinputdate" value="">
+                                    class="input rounded h-25px mutilinputdate" value="">
                             </div>
                         </div>
 
@@ -106,16 +106,16 @@
                         <div class="col-lg-3 col-sm-6 d-flex">
                             <label class="text-end pe-1 w-75px">Start</label>
                             <div class="input-group">
-                                <input required="" type="text" class="fromField" name="time_in[]"
-                                    autocomplete="off" class="input rounded w-200px h-25px datetimepicker-input"
+                                <input required="" type="text" class="fromField input rounded h-25px" name="time_in[]"
+                                    autocomplete="off"
                                     value="">
                             </div>
                         </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
+                        <div class="col-lg-3 col-sm-6 d-flex mt-4">
                             <label class="text-end pe-1 w-75px">End</label>
                             <div class="input-group">
-                                <input required="" type="text" class="toField" name="time_out[]"
-                                    autocomplete="off" class="input rounded w-200px h-25px datetimepicker-input"
+                                <input required="" type="text" class="toField input rounded h-25px" name="time_out[]"
+                                    autocomplete="off"
                                     value="">
                             </div>
                         </div>
@@ -156,14 +156,14 @@
                 <!-- Modal content for Multiple Condition -->
                 <input type="hidden" id="condition_id_multiple"
                     name="condition_id_multiple">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTitleMultiple">Add New
-                        Condition (Multiple)</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal"
-                        aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
+                    <div class="modal-header darkbluebg text-white px-2 py-0 ui-draggable-handle">
+                        <h5 class="modal-title fs-6 text-white fw-ligh">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Add New Condition (Multiple)
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn" data-bs-dismiss="modal"> <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
                 <div class="modal-body">
                     <label>Condition Name</label>
                     <input required="" name="condition_name_multiple"
