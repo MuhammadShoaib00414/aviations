@@ -439,21 +439,8 @@ function drawVisualization() {
              }
              */
 
-            var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
-                airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
-
-            var item;
-            $.each(airportSelected, function(i, item){
-                if (item = $(item).attr("data-id")){
-                    airportIDs.push(item);
-                }
-            });
-
-            $.each(airlineSelected, function(i, item){
-                if (item = $(item).attr("data-id")){
-                    airlineIDs.push(item);
-                }
-            });
+            var airportIDs      = $(document).find("#airport").val(),
+                airlineIDs      = $(document).find("#airline").val();
 
             var request, loading = $("#loading-fleetwatch-data"),
                 requestData = {
@@ -708,16 +695,8 @@ function updateTimeline () {
     }
     //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
 
-    var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
-        airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
-
-    $.each(airportSelected, function(i, item){
-        airportIDs.push($(item).attr("data-id"));
-    });
-
-    $.each(airlineSelected, function(i, item){
-        airlineIDs.push($(item).attr("data-id"));
-    });
+    var airportIDs      = $(document).find("#airport").val(),
+        airlineIDs      = $(document).find("#airline").val();
 
     var request, loading = $("#loading-fleetwatch-data"),
         requestData = {
@@ -2904,7 +2883,7 @@ $(document).on("click touchstart", ".timeline-event", function () {
 function selectFunction(flightData){
     var requestData, loading = $("#loading-fleetwatch-form");
 
-    airportId = $(".quick-airports.btn-warning").first().attr("data-id");
+    airportId = $("#airport").first().attr("data-id");
     console.log("AP ID: " + airportId)
     flightData.airport_id = airportId;
 
@@ -3112,7 +3091,6 @@ $(function () {
  */
 function showMessage(message, title, type, container, auto_close, containerPrepend) {
     var guid = guidGenerator();
-
 
     if (typeof containerPrepend !== 'undefined'){
         containerPrepend.find('.alert').remove();
