@@ -91,6 +91,11 @@
 @include('partials.modals.flight_details_popup')
 @push('scripts')
     <script type="text/javascript">
+        function guidGenerator() {
+            var randLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+            return randLetter + Date.now();
+        }
+
         $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
         var flight_with_icao = null;
 
