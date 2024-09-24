@@ -70,6 +70,20 @@
              aria-labelledby="flightsTab-tab">
             <form id="rosterHoursReport">
                  <div class="row mt-4">
+{{--                     <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">--}}
+{{--                         <div class="w-60px mt-0">--}}
+{{--                             Airline--}}
+{{--                         </div>--}}
+{{--                         <div class="input-group">--}}
+{{--                             <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>--}}
+{{--                                 @foreach ($airlines as $airline)--}}
+{{--                                     <option value="{{ $airline->id }}">--}}
+{{--                                         {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}--}}
+{{--                                     </option>--}}
+{{--                                 @endforeach--}}
+{{--                             </select>--}}
+{{--                         </div>--}}
+{{--                     </div>--}}
                 <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
                     <label class="w-60px">Airline</label>
                     <select class="input w-115px rounded h-25px" id="airline_id">
@@ -240,7 +254,7 @@
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="rosterHoursReportTable"  class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -1230,16 +1244,7 @@
                             </tr>
                             </thead>
                             <tbody>
-{{--                            <tr>--}}
-{{--                                <td>2</td>--}}
-{{--                                <td> <img class="ops-airline-logo w-70px"--}}
-{{--                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>--}}
-{{--                                <td>A</td>--}}
-{{--                                <td>744:44</td>--}}
-{{--                                <td class="text-nowrap">--}}
-{{--                                    692:20--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
+
                             </tbody>
                         </table>
                     </div>
@@ -1255,7 +1260,7 @@
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                <input type="text" id="flightSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
@@ -1344,19 +1349,6 @@
                             </thead>
                             <tbody>
 
-{{--                            <tr>--}}
-{{--                                <td>1</td>--}}
-{{--                                <td>A3-831 (FRA-ATH)</td>--}}
-{{--                                <td>103:20</td>--}}
-{{--                                <td class="text-nowrap">--}}
-{{--                                    88:55--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
-
-
-
-
-
                             </tbody>
                         </table>
                     </div>
@@ -1373,7 +1365,7 @@
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                <input type="text" id="byFlightDateSearchField"  name="byFlightDateSearchField"
                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
@@ -1451,7 +1443,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="byFlightDateTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1467,93 +1459,6 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>103:20</td>
-                                <td class="text-nowrap">88:55</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>744:44</td>
-                                <td class="text-nowrap">692:20</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>338:45</td>
-                                <td class="text-nowrap">
-                                    313:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Turnaround</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>138:50</td>
-                                <td class="text-nowrap">
-                                    87:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>61:48</td>
-                                <td class="text-nowrap">
-                                    93:20
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>58:20</td>
-                                <td class="text-nowrap">
-                                    100:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>991:80</td>
-                                <td class="text-nowrap">
-                                    62:39
-                                </td>
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1572,7 +1477,26 @@
     </div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    @push('scripts')
+        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+        <script>
+            $(document).ready(function() {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select Airlines', // Custom placeholder
+                        search: 'Search for airlines...'
+                    },
+                    search: true, // Enable search
+                    selectAll: true // Enable "Select All" option
+                });
+            });
+        </script>
+    @endpush
+
 </x-default-layout>
+
 <script>
     $(document).ready(function () {
         // Roster Hours Report
@@ -1647,6 +1571,33 @@
                         </tr>
                     `);
                  });
+
+                    // Destroy any existing DataTable instance before reinitializing
+                    if (!$.fn.DataTable.isDataTable('#rosterHoursReportTable')) {
+                        // Re-initialize DataTable after appending rows
+                        $('#rosterHoursReportTable').DataTable({
+                            // Allow reinitialization
+                            processing: true,
+                            paging: true,
+                            searching: true,
+                            pageLength: 500,
+                            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                            fixedHeader: true,
+                            scrollX: true,   // Enable horizontal scrolling
+                            fixedColumns: {
+                                leftColumns: 4,
+
+                            },
+
+                        });
+
+                    }else{
+                        $('#rosterHoursReportTable').DataTable().clear().destroy();
+
+                    }
+
+
+
                 },
                 error: function(xhr, status, error) {
                     console.error("An error occurred: " + error);
@@ -1661,10 +1612,18 @@
 
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
-                    serverSide: true,
-                    pageLength: 500,
+                    processing: true,
+                    serverSide: true,  // Enable server-side processing for large datasets
                     searching: true,
-                    ordering: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,   // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 1,
+
+                    },
 
                     ajax: {
                         url: '/export-report',
@@ -1720,9 +1679,12 @@
 
                 $('#staffAllocationTable').DataTable({
                     serverSide: true,
-                    pageLength: 500,
                     searching: true,
-                    ordering: true,
+                    paging: true,
+                    pageLength: 500,
+
+
+
 
 
                     "ajax": {
@@ -1774,7 +1736,12 @@
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#airlineDataTable')) {
                 $('#airlineDataTable').DataTable({
-                    serverSide: true,
+                    processing: true,
+                    serverSide: true,  // Enable server-side processing for large datasets
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: '/get-airline-data',
                         type: 'GET',
@@ -1802,8 +1769,13 @@
         $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#flightDataTable')) {
-                $('#flightDataTable').DataTable({
-                    serverSide: true,
+              var flighttable= $('#flightDataTable').DataTable({
+                    processing: true,
+                    serverSide: true,  // Enable server-side processing for large datasets
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: '/get-flight-data',  // AJAX route for fetching flight data
                         type: 'GET',
@@ -1819,9 +1791,64 @@
                         { data: 'actual_hours', title: 'Actual Hours' }
                     ]
                 });
+
+                $('#flightSearch').on('keyup', function () {
+
+                    flighttable.search(this.value).draw();  // Trigger the search
+                });
             } else {
                 $('#flightDataTable').DataTable().ajax.reload();
             }
+        });
+
+        // By Flight Date
+        $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function () {
+           var byFlightDate;
+
+            if ($.fn.DataTable.isDataTable('#byFlightDateTable')) {
+                $('#byFlightDateTable').DataTable().destroy(); // Destroy previous instance if it exists
+            }
+
+            byFlightDate= $('#byFlightDateTable').DataTable({
+                processing: true,
+                serverSide: true,  // Enable server-side processing for large datasets
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                fixedHeader: true,
+                scrollX: true,   // Enable horizontal scrolling
+                fixedColumns: {
+                    leftColumns: 3,
+
+                },
+                ajax: {
+                    url: '/get-flight-by-date',  // URL to fetch flight data by date
+                    type: 'GET',
+
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching flight data:', error);
+                    }
+                },
+                columns: [
+                    { data: 'no', class: 'w-1 text-center' },
+                    { data: 'flight_number', class: 'text-nowrap' },
+                    { data: 'svc_type', class: 'text-nowrap' },
+                    { data: 'sta', class: 'text-nowrap' },
+                    { data: 'std', class: 'text-nowrap' },
+                    { data: 'ata', class: 'text-nowrap' },
+                    { data: 'atd', class: 'text-nowrap' },
+                    { data: 'planned_hours', class: 'text-nowrap' },
+                    { data: 'actual_hours', class: 'text-nowrap' }
+                ]
+            });
+
+            $('#byFlightDateSearchField').on('keyup', function() {
+                byFlightDate.search($('#byFlightDateSearchField').val()).draw();
+            });
+
+
+
         });
 
 

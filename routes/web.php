@@ -251,6 +251,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // By Flight Report
         Route::get('/get-flight-data', [StaffReportController::class, 'getFlightReport']);
 
+        // By Flight Date Report
+        Route::get('/get-flight-by-date', [StaffReportController::class, 'getFlightByDate']);
+
 
 
 

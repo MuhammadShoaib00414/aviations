@@ -48,8 +48,6 @@ class StaffReportController extends Controller
             }, 'position', 'department', 'user.airport'])
             ->get();
 
-
-
         $employeesWithLicenses7Days = Employee::whereHas('attachLicenses', function ($query) {
             $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
         })
@@ -57,8 +55,6 @@ class StaffReportController extends Controller
                 $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(7)->toDateString()]);
             }, 'position', 'department', 'user.airport'])
             ->get();
-
-
 
         $employeesWithLicenses14Days = Employee::whereHas('attachLicenses', function ($query) {
             $query->whereBetween('dex', [now()->addDay()->toDateString(), now()->addDays(14)->toDateString()]);
@@ -136,6 +132,7 @@ class StaffReportController extends Controller
     // Roster Hours Report
     public function getRosterHoursReport(Request $request)
     {
+
         // Fetch data from RosterServiceClient, Roster, and related tables
         $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
             ->whereHas('roster', function ($query) use ($request) {
@@ -153,8 +150,6 @@ class StaffReportController extends Controller
 //                }
 //            })
             ->get();
-
-
 
 
         // Prepare the data to send as a response
@@ -452,7 +447,10 @@ class StaffReportController extends Controller
         });
 
         return response()->json([
-            'data' => $data
+            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
+            'recordsTotal' => $rosters->count(),  // Total records count
+            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
+            'data' => $data  // Your processed data array
         ]);
     }
 
@@ -460,8 +458,6 @@ class StaffReportController extends Controller
     public function getFlightReport(Request $request)
     {
         $rosters = Roster::with('rosterServices')->get();
-
-
 
         $data = [];
         $index = 1;
@@ -506,8 +502,95 @@ class StaffReportController extends Controller
             }
         }
 
-        return response()->json(['data' => $data]);
+        return response()->json([
+            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
+            'recordsTotal' => $rosters->count(),  // Total records count
+            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
+            'data' => $data  // Your processed data array
+        ]);
     }
+
+    // Get Flight Report by Date
+    public function getFlightByDate(Request $request)
+    {
+        $rosters = Roster::with('rosterServices')->get();
+
+
+        $data = [];
+        $index = 1;
+        foreach ($rosters as $roster) {
+            foreach ($roster->rosterServices as $service) {
+                $planned_hours = 0;
+                $actual_hours = 0;
+
+                // Flight Info
+                $flight = Flight::where('id', $service->flight_id)->first();
+                $arrivalAirport = Airport::find($flight->arrival_airport_id);
+                $departureAirport = Airport::find($flight->departure_airport_id);
+
+                $sector = $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code;
+
+
+                // Service Type
+                $service_id = $service->service_id;
+
+                $slaService = AirlineSlaService::where('id', $service_id)->first();
+                if ($slaService->turnaround_service == 1) {
+                    $service_type = 'Turnaround';
+                } elseif ($slaService->departure_service == 1) {
+                    $service_type = 'Departure';
+                } elseif ($slaService->arrival_service == 1) {
+                    $service_type = 'Arrival';
+                }
+
+                // Flight Date
+                $sta = $flight->sta ? date('d-m-y H:i', strtotime($flight->sta)) : '-';
+                $std = $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
+                $ata = $flight->ata ? date('d-m-y H:i', strtotime($flight->ata)) : '-';
+                $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+
+
+
+                $employees = RosterServiceClient::where('roster_id', $service->roster_id)->get();
+
+                foreach ($employees as $employee) {
+                    if (!empty($employee->time_in) && !empty($employee->time_out)) {
+                        $time_in = strtotime($employee->time_in);
+                        $time_out = strtotime($employee->time_out);
+                        $planned_duration = ($time_out - $time_in) / 3600; // Convert to hours
+                        $planned_hours += $planned_duration;
+                    }
+
+                    if (!empty($employee->actual_time_in) && !empty($employee->actual_time_out)) {
+                        $actual_time_in = strtotime($employee->actual_time_in);
+                        $actual_time_out = strtotime($employee->actual_time_out);
+                        $actual_duration = ($actual_time_out - $actual_time_in) / 3600; // Convert to hours
+                        $actual_hours += $actual_duration;
+                    }
+                }
+
+                $data[] = [
+                    'no' => $index++,
+                    'flight_number' => $flight->flight_info.  ' (' . $sector . ')',
+                    'svc_type' => $service_type,
+                    'sta' => $sta,
+                    'std' => $std,
+                    'ata' => $ata,
+                    'atd' => $atd,
+                    'planned_hours' =>$planned_hours,
+                    'actual_hours' => $actual_hours,
+                ];
+            }
+        }
+
+        return response()->json([
+            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
+            'recordsTotal' => $rosters->count(),  // Total records count
+            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
+            'data' => $data  // Your processed data array
+        ]);
+    }
+
 
 
 }
