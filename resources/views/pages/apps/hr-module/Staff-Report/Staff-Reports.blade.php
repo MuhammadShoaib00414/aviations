@@ -1560,7 +1560,7 @@
                             <td class="text-nowrap">${row.position}</td>
                             <td class="text-nowrap">${row.base}</td>
                             <td class="text-nowrap">
-                                <div class="label-warning-slaStaff text-light text-center rounded w-30px fs-8 me-2">
+                                <div class="label-warning-slaStaff text-light text-center rounded w-50px fs-8 me-2">
                                     ${row.service}
                                 </div>
                             </td>

@@ -34,6 +34,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\User;
 
 use Illuminate\Support\Facades\Log;
+
 class FlightWatchController extends Controller
 {
     public function getFlightMessagesByDate(Request $request)
@@ -302,11 +303,11 @@ class FlightWatchController extends Controller
 
             $tooltip_timings        =   "";
             if (in_array($schedule->flight?->departure_airport_id, $h_airports)) {
-                if (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                if(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
                     $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span> ';
                 }
 
-                if (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
+                if(isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != "--") {
                     $text_clr_class = "";
                     if (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
                         $stdC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->std)['time']);
@@ -315,26 +316,29 @@ class FlightWatchController extends Controller
                             $delayTime = $stdC->diff($atdC)->format('%H:%I');
                             $delay_color = "text-danger";
                             $text_clr_class = "text-danger";
-                        } elseif ($atdC->lessThan($stdC)) {
+                        } elseif($atdC->lessThan($stdC)){
                             $delay_color = "text-success";
                             $text_clr_class = "text-success";
                             $delayTime = $stdC->diff($atdC)->format('%H:%I');
                         }
                     }
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ATD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->atd)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != "--") {
                     $text_clr_class = "text-warning";
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->etd)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->ptd) and !empty($schedule->flight?->ptd) and $schedule->flight?->ptd != "--") {
                     $tooltip_timings .= '| PTD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->ptd)['day_time'] . '</span>';
-                } elseif (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
-                    $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                } elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 }
+                // elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                //     $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
                 $delays_html            = "";
-                if ($flight_delays_master->isNotEmpty()) {
+                if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
                     if (count($flight_delays_master) > 1) {
                         $flight_delays  =   "";
@@ -344,35 +348,37 @@ class FlightWatchController extends Controller
                             }
                             if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                                 $delay_code_array[] = $flight_delay->delay_code;
-                                $flight_delays .= '/' . $flight_delay->delay_code;
+                                $flight_delays .= '/'.$flight_delay->delay_code;
                             }
+
                         }
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
-                        }
-                        $delays_html    .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                            $delayTime = "<span> ".$delayTime."</span>";
+                        } 
+                        $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
+                            $delayTime = "<span> ".$delayTime."</span>";
                         }
                         foreach ($flight_delays_master as $flight_delay) {
-                            $delays_html    .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . '/' . $flight_delay->delay_date . $delayTime . '</div>';
+                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.'/'.$flight_delay->delay_date.$delayTime.'</div>';
                         }
                     }
+
                 }
                 //Delay Code End
             } elseif (in_array($schedule->flight?->arrival_airport_id, $h_airports)) {
-                if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                     $tooltip_timings .= 'STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span> ';
                 }
 
-                if (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != "--") {
+                if(isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != "--") {
                     $text_clr_class = "";
                     if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $ataC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->ata)['time']);
                         $delayTime = $staC->diff($ataC)->format('%H:%I');
-
+                      
                         if ($ataC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                             $text_clr_class =   'text-danger';
@@ -386,14 +392,15 @@ class FlightWatchController extends Controller
                         }
                     }
 
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ATA <span style="font-size: 10px">' . formatTimestamps($schedule->flight?->ata)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ATA <span style="font-size: 10px">' . formatTimestamps($schedule->flight?->ata)['day_time'] . '</span></span>';
+
+                }elseif(isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != "--") {
                     $text_clr_class = "text-warning";
                     if (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $etaC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->eta)['time']);
                         $delayTime = $staC->diff($etaC)->format('%H:%I');
-
+                      
                         if ($etaC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                         } else {
@@ -405,17 +412,27 @@ class FlightWatchController extends Controller
                         }
                     }
 
-                    $tooltip_timings .= '| <span class="' . $text_clr_class . '">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['day_time'] . '</span></span>';
-                } elseif (isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
+                    $tooltip_timings .= '| <span class="'.$text_clr_class.'">ETA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->eta)['day_time'] . '</span></span>';
+                }elseif(isset($schedule->flight?->pta) and !empty($schedule->flight?->pta) and $schedule->flight?->pta != "--") {
                     $tooltip_timings .= '| PTA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->pta)['day_time'] . '</span>';
-                } elseif (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
-                    $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                } else {
+                    $tooltip_timings = "";
+                    if(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
+                        $tooltip_timings .= 'STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span> ';
+                    }
+
+                    if(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                        $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                    }
                 }
+                // elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
+                //     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
+                // }
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
                 $delays_html            = "";
-                if ($flight_delays_master->isNotEmpty()) {
+                if($flight_delays_master->isNotEmpty()) {
                     $delay_code_array = [];
                     if (count($flight_delays_master) > 1) {
                         $flight_delays  =   "";
@@ -425,21 +442,23 @@ class FlightWatchController extends Controller
                             }
                             if (!in_array($flight_delay->delay_code, $delay_code_array) && count($delay_code_array) < 3) {
                                 $delay_code_array[] = $flight_delay->delay_code;
-                                $flight_delays .= '/' . $flight_delay->delay_code;
+                                $flight_delays .= '/'.$flight_delay->delay_code;
                             }
+
                         }
                         if (!empty($delayTime)) {
-                            $delayTime = '<span class="' . $delay_color . '"> ' . $delayTime . "</span>";
-                        }
-                        $delays_html    .= '<div class="text-danger">' . $flight_delays . $delayTime . '</div>';
+                            $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
+                        } 
+                        $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
-                            $delayTime = "<span> " . $delayTime . "</span>";
+                            $delayTime = "<span> ".$delayTime."</span>";
                         }
                         foreach ($flight_delays_master as $flight_delay) {
-                            $delays_html    .= '<div class="text-danger">' . $flight_delay->delay_type . $flight_delay->delay_code . $delayTime . '</div>';
+                            $delays_html    .= '<div class="text-danger">'.$flight_delay->delay_type.$flight_delay->delay_code.$delayTime.'</div>';
                         }
                     }
+
                 }
                 //Delay Code End
             }
@@ -3609,12 +3628,14 @@ class FlightWatchController extends Controller
         // return response()->json([
         //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
         // ]);.;l
+        $flightID = $request->FlightID;
 
-        $fromDate = $rosterData->from;
-        $toDate = $rosterData->to;
+        $fromDate = $rosterData->from??"";
+        $toDate = $rosterData->to??"";
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
+                'flightID',
                 'flight_details',
                 'airlines',
                 'aircraftTypes',
@@ -3814,38 +3835,48 @@ class FlightWatchController extends Controller
 
     public function manual_entry(Request $request)
     {
+        $message        = trim($request->get('message'));
+        $array_messages = explode("\n", $message);
+
+        $array_messages = array_filter($array_messages);
+
         $my_time            = Carbon::now('UTC');
         $time               = $my_time->toDateTimeString();
-        $message_body       = trim($request->get('message'));
         $message_datetime   = $time;
         $message_id         = '000';
         $message_subject    = 'manual entry';
         $message_source     = trim($request->get('user_email'));
         $message_received   = $time;
-        if ($message_body) {
-            $message_type = IMAPMsgs::getMsgType($message_body);
-            if (empty($message_type)) {
-                $message_type = Str::before($message_body, "\n");
+        if (isset($array_messages) && count($array_messages) > 0) {
+            foreach ($array_messages as $key => $message_body) {
+                if (!empty($message_body)) {
+                    $message_body   =   "CRF\n".$message_body;
+
+                    $message_type = IMAPMsgs::getMsgType($message_body);
+                    if (empty($message_type)) {
+                        $message_type = Str::before($message_body, "\n");
+                    }
+                    if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
+                        $new_message    = IMAPMsgs::create([
+                            'message_type'      => trim($message_type),
+                            'message_no'        => $message_id,
+                            'message'           => $message_body,
+                            'source'            => $message_source,
+                            'subject'           => $message_subject,
+                            'attachment'        => "",
+                            'received_datetime' => $message_received,
+                            'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                        ]);
+                        /*
+                         * ==========================================
+                         * Creating Flight Schedule for new Message
+                         * ==========================================
+                         * */
+                        createFlightSchedule($new_message);
+                    }
+                }
             }
-            if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
-                $new_message    = IMAPMsgs::create([
-                    'message_type'      => trim($message_type),
-                    'message_no'        => $message_id,
-                    'message'           => $message_body,
-                    'source'            => $message_source,
-                    'subject'           => $message_subject,
-                    'attachment'        => "",
-                    'received_datetime' => $message_received,
-                    'created_at'        => Carbon::now('UTC')->toDateTimeString(),
-                ]);
-                /*
-                 * ==========================================
-                 * Creating Flight Schedule for new Message
-                 * ==========================================
-                 * */
-                createFlightSchedule($new_message);
-                return response()->json('success');
-            }
+                        return response()->json('success');
         }
     }
 
@@ -4068,6 +4099,8 @@ class FlightWatchController extends Controller
 
         $checkRoster = Roster::where('airport_id', $flight->departure_airport_id)->orWhere('airport_id', $flight->arrival_airport_id)->first();
 
+        $checkRosterdata = RosterService::where('flight_id', $flightSchedules->id)->first();
+
 
         $employeeData = json_decode($request->input('employee_data'), true);
         // Now you can also work with start and release times
@@ -4088,8 +4121,9 @@ class FlightWatchController extends Controller
         //     'start_time_pln' => 'nullable|date_format:H:i',
         //     'start_time_act' => 'nullable|date_format:H:i',
         // ]);
+        // dd($checkRoster && $checkRosterdata);
 
-        if ($checkRoster) {
+        if ($checkRoster && $checkRosterdata) {
             foreach ($employeeData as $key => $data) {
                 // Format start SLA date
                 $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
@@ -4112,6 +4146,18 @@ class FlightWatchController extends Controller
 
                 $updateRoster = RosterServiceClient::where('roster_service_id', $service->id)->where('employee_id', $data['employee_id'])->first();
 
+                $existingRosters = RosterServiceClient::where('employee_id', $data['employee_id'])
+                ->where('roster_service_id', $service->id)
+                ->get(); // Use get() to retrieve all matching records
+            
+            if ($existingRosters->isNotEmpty()) {
+                foreach ($existingRosters as $roster) {
+                    // Update is_active to 0 for each matching roster
+                    RosterServiceClient::where('roster_id', $roster->roster_id)->update(['is_active' => 0]);
+                }
+            }
+            
+                
                 RosterServiceClient::updateOrCreate(
                     [
                         'roster_service_id' => $service->id,
@@ -4134,135 +4180,137 @@ class FlightWatchController extends Controller
                         'dep_service' => $service->dep_service,
                         'arr_service' => $service->arr_service,
                         'turn_around_service' => 0,
-                        'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0,//\Auth::user()->id,
+                        'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0, //\Auth::user()->id,
                         'user_ip' => request()->ip(),
-                        'user_id' => $updateRoster->user_id ?? 0,//\Auth::user()->id,
+                        'user_id' => $updateRoster->user_id ?? 0, //\Auth::user()->id,
+                        'is_active' => 1, //\Auth::user()->id,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]
                 );
-
             }
         } else {
             // \DB::beginTransaction();
             // try {
 
+            // Create the roster
+            $airlineIdsArray = explode(",", $request->airlineId);
+            $flightSchedules = Flight::where('id', $request->flightId)->first();
+
+            $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
+                ->orWhere('arrival_airport_id', $flightSchedules->arrival_airport_id)
+                ->first();
 
 
-                // Create the roster
-                $airlineIdsArray =explode(",", $request->airlineId);
-                $flightSchedules = Flight::where('id', $request->flightId)->first();
+            $currentDate = $flightSchedules->flight_datetime; //Carbon::parse($flightSchedules->flight_datetime)->format('j-M-y');
 
-                $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
-                    ->orWhere('arrival_airport_id', $flightSchedules->arrival_airport_id)
-                    ->first();
+            // Check if a roster already exists in the date range and deactivate clients in existing rosters
+            $fromDate =  Carbon::parse($currentDate)->format('Y-m-d');//$currentDate;
+            $toDate =  Carbon::parse($currentDate)->format('Y-m-d');//$currentDate;
 
+            $existingRosters = Roster::where(DB::raw('DATE(`from`)'), '<=', $toDate)
+                ->where(DB::raw('DATE(`to`)'), '>=', $fromDate)
+                ->get();
 
-                    $currentDate =  Carbon::parse($flightSchedules->flight_datetime)->format('j-M-y');
-
-                    // Check if a roster already exists in the date range and deactivate clients in existing rosters
-                    $fromDate =  $currentDate ;
-                    $toDate =  $currentDate ;
-
-                    $existingRosters = Roster::where(DB::raw('DATE(`from`)'), '<=', $toDate)
-                    ->where(DB::raw('DATE(`to`)'), '>=', $fromDate)
-                    ->get();
-
-                    if ($existingRosters->isNotEmpty()) {
-                        foreach ($existingRosters as $roster) {
-                            RosterServiceClient::where('roster_id', $roster->id)->update(['is_active' => 0]);
-                        }
-                    }
-
-                  $airports = DB::table('airports')->where('handling_airport',1)->where('id', $flightSchedules->departure_airport_id)
-                  ->orWhere('id', $flightSchedules->arrival_airport_id)
-                  ->first();
-
-                $roster = Roster::create([
-                    'airport_id' => $airports->id,
-                    'airline_id' => json_encode($airlineIdsArray),
-                    'from' => $fromDate,
-                    'to' => $toDate,
-                    'max_hours' => $request->max_hours ?? 0,
-                    'min_hours' => $request->min_hours ?? 0,
-                    'min_res_time' => $request->min_res_time ?? 0,
-                    'airport_license' => $request->airport_license ?? 0,
-                    'airline_license' => $request->airline_license ?? 0,
-                    'type' => 'Manual Roster',
-                    'status' => 1,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-
-                $employeeData = json_decode($request->input('employee_data'), true);
-                $serviceIds = array_column($employeeData, 'service_id');
-
-                $rosterService = RosterService::create([
-                    'roster_id' => $roster->id,
-                    'flight_id' => $request->flightId,
-                    'service_id' => $serviceIds[0],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-
-                foreach ($employeeData as $key => $data) {
-                    // Format start SLA date
-                    $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
-
-                    // Format planned and actual times
-                    $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
-                    $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
-                    // Format release dates and times if necessary
-                    $releaseSlaDate = Carbon::parse($release_sla_date[$key])->format('j-M-y H:i');
-                    $releasePlannedTime = Carbon::parse($release_planned_time[$key])->format('j-M-y H:i');
-                    $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
-                    $date = Carbon::parse(Carbon::now())->format('j-M-y');
-                    $service = \DB::table('airline_sla_services')->where('id', $serviceIds[0])->first();
-// dd($serviceIds[0]);
-                    if (!$service) {
-                        // Log if service_id not found
-                        Log::info('Service not found for service_id: ' . $serviceIds[0]);
-                        continue; // Skip to the next iteration if service not found
-                    }
-
-                    $updateRoster = RosterServiceClient::where('roster_service_id', $rosterService->id)->where('employee_id', $data['employee_id'])->first();
-
-                    try {
-                        RosterServiceClient::create([
-                            'roster_id' => $roster->id,
-                            'roster_service_id' => $rosterService->id,
-                            'employee_id' => $data['employee_id'],
-                            'date' => $date,
-                            'actual_time_in' => $startActualTime,
-                            'actual_time_out' => $releaseActualTime,
-
-                            'sla_time_in' => $startSlaDate,
-                            'sla_time_out' => $releaseSlaDate,
-
-                            'time_in' => $startPlannedTime,
-                            'time_out' => $releasePlannedTime,
-
-                            'dep_service' => $service->departure_service,
-                            'arr_service' => $service->arrival_service,
-                            'turn_around_service' => 0,
-                            'last_modified_by_id' => $updateRoster?->last_modified_by_id ?? 0,
-                            'user_ip' => request()->ip(),
-                            'user_id' => $updateRoster?->user_id ?? 0,
-                            'created_at' => now(),
-                            'updated_at' => now(),
-                        ]);
-                    } catch (\Exception $e) {
-                        dd("Error inserting data: " . $e->getMessage());
-                    }
-
-
+            if ($existingRosters->isNotEmpty()) {
+                foreach ($existingRosters as $roster) {
+                    RosterServiceClient::where('roster_id', $roster->id)->update(['is_active' => 0]);
                 }
-                // Track processed combinations of flight_id and service_id
+            }
 
-                // \DB::commit();
-                return response()->json(['message' => 'Flight Info Updated'], 200);
-                // session()->flash('success', 'Roster created successfully.');
-                // return response()->json(['success' => true]);
+            $airports = DB::table('airports')->where('handling_airport', 1)->where('id', $flightSchedules->departure_airport_id)
+                ->orWhere('id', $flightSchedules->arrival_airport_id)
+                ->first();
+
+            $roster = Roster::create([
+                'airport_id' => $airports->id,
+                'airline_id' => json_encode($airlineIdsArray),
+                'from' => $fromDate,
+                'to' => $toDate,
+                'max_hours' => $request->max_hours ?? 0,
+                'min_hours' => $request->min_hours ?? 0,
+                'min_res_time' => $request->min_res_time ?? 0,
+                'airport_license' => $request->airport_license ?? 0,
+                'airline_license' => $request->airline_license ?? 0,
+                'type' => 'Manual Roster',
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $employeeData = json_decode($request->input('employee_data'), true);
+            $serviceIds = array_column($employeeData, 'service_id');
+
+            $rosterService = RosterService::create([
+                'roster_id' => $roster->id,
+                'flight_id' => $request->flightId,
+                'service_id' => $serviceIds[0],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            foreach ($employeeData as $key => $data) {
+                if (empty($data['employee_id'])) {
+                    unset($employeeData[$key]);
+                    continue; // Skip to the next iteration
+                }
+                // Format start SLA date
+                $startSlaDate = Carbon::parse($start__sla_date[$key])->format('j-M-y H:i');
+
+                // Format planned and actual times
+                $startPlannedTime = Carbon::parse($start_planned_time[$key])->format('j-M-y H:i');
+                $startActualTime = Carbon::parse($start_actual_time[$key])->format('j-M-y H:i');
+                // Format release dates and times if necessary
+                $releaseSlaDate = Carbon::parse($release_sla_date[$key])->format('j-M-y H:i');
+                $releasePlannedTime = Carbon::parse($release_planned_time[$key])->format('j-M-y H:i');
+                $releaseActualTime = Carbon::parse($release_actual_time[$key])->format('j-M-y H:i');
+                $date = Carbon::parse(Carbon::now())->format('j-M-y');
+
+                $service = \DB::table('airline_sla_services')->where('id', (int) $serviceIds[0])->first();
+                // dd($serviceIds[0]);
+                if (!$service) {
+                    // Log if service_id not found
+                    Log::info('Service not found for service_id: ' . $serviceIds[0]);
+                    continue; // Skip to the next iteration if service not found
+                }
+
+                $updateRoster = RosterServiceClient::where('roster_service_id', $rosterService->id)->where('employee_id', $data['employee_id'])->first();
+
+                try {
+                    RosterServiceClient::create([
+                        'roster_id' => $roster->id,
+                        'roster_service_id' => $rosterService->id,
+                        'employee_id' => (int) $data['employee_id'],
+                        'date' => $date,
+                        'actual_time_in' => $startActualTime,
+                        'actual_time_out' => $releaseActualTime,
+
+                        'sla_time_in' => $startSlaDate,
+                        'sla_time_out' => $releaseSlaDate,
+
+                        'time_in' => $startPlannedTime,
+                        'time_out' => $releasePlannedTime,
+
+                        'dep_service' => $service->departure_service,
+                        'arr_service' => $service->arrival_service,
+                        'turn_around_service' => 0,
+                        'last_modified_by_id' => $updateRoster?->last_modified_by_id ?? 0,
+                        'user_ip' => request()->ip(),
+                        'user_id' => $updateRoster?->user_id ?? 0,
+                        'is_active' => 1,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                } catch (\Exception $e) {
+                    dd("Error inserting data: " . $e->getMessage());
+                }
+            }
+            // Track processed combinations of flight_id and service_id
+
+            // \DB::commit();
+            return response()->json(['message' => 'Flight Info Updated'], 200);
+            // session()->flash('success', 'Roster created successfully.');
+            // return response()->json(['success' => true]);
             // } catch (\Exception $e) {
             //     \DB::rollBack();
             //     return response()->json([

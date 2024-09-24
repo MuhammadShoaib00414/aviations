@@ -9,9 +9,9 @@
         <div class="row align-items-center align-self-center">
             <div class="col">
                 <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
-                    <option value="12">12 Hours</option>
+                    <option value="12" selected>12 Hours</option>
                     <option value="16">16 Hours</option>
-                    <option value="24" selected>24 Hours</option>
+                    <option value="24">24 Hours</option>
                 </select>
             </div>
         </div>
@@ -54,18 +54,9 @@
                     </div>
                 </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6 ">
-                <label for="airport" class="form-label d-none">Airports</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport" multiple="multiple">
-                    @foreach ($airports as $airport)
-                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
+            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <label for="airline" class="form-label d-none">Airlines</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false"
-                        data-placeholder="Select Airline" data-allow-clear="true" id="airline" multiple="multiple">
+                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline" multiple="multiple">
                     @foreach ($airlines as $airline)
                         @php
                             $name = $airline->name;
@@ -76,6 +67,14 @@
                         <option value="{{ $airline->id }}">{{ $airline->icao }} |
                             {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span class="airline-name">{{ $name }}</span>
                         </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
+                <label for="airport" class="form-label d-none">Airports</label>
+                <select class="form-select form-select-sm" id="airport" style="padding: 2px 10px;border-color: #d7d7d7;">
+                    @foreach ($airports as $airport)
+                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
                     @endforeach
                 </select>
             </div>
@@ -96,7 +95,7 @@
         var flight_with_icao = null;
 
         $(function() {
-            document.getElementById('timeline_range').value = timeline_range;
+            document.getElementById('timeline_range').value = staff_timeline_range;
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
                 noCalendar: true,
@@ -128,32 +127,26 @@
                 }
             });
 
-            jQuery('#airport').on('change', function() {
-                const $select = $(this);
-                const numSelected = $select.select2('data').length;
-                if (numSelected > 0) {
-                    $select.next('span.select2').find('ul').html(function() {
-                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
-                    });
-                }
-            });
-
             jQuery('#airline').on('change', function() {
-                var inputDate = $(".dateFilter").val();
-                var airlines = jQuery(this).val();
-                customMethod(inputDate, airlines)
+                var inputDate   = $(".dateFilter").val();
+                var airlines    = jQuery(this).val();
+                var airport     = jQuery('#airport').val();
+                customMethod(inputDate, airlines, airport)
             });
 
             jQuery('#airport').on('change', function() {
-                var inputDate = $(".dateFilter").val();
-                var airports = jQuery(this).val();
-                customMethod(inputDate, [], airports)
+                var inputDate   = $(".dateFilter").val();
+                var airport     = jQuery(this).val();
+                var airlines    = jQuery('#airline').val();
+                customMethod(inputDate, airlines, airport);
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
-                customMethod(inputDate)
+                var airlines    = jQuery('#airline').val();
+                var airport     = jQuery('#airport').val();
+                customMethod(inputDate, airlines, airport);
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
@@ -162,7 +155,9 @@
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                customMethod(selected_date)
+                var airlines    = jQuery('#airline').val();
+                var airport     = jQuery('#airport').val();
+                customMethod(formatedDate, airlines, airport);
             })
 
             $('#btn_next_date').on('click', function() {
@@ -171,7 +166,9 @@
                 formatedDate = formatDate(currentDate)
 
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                customMethod(formatedDate)
+                var airlines    = jQuery('#airline').val();
+                var airport     = jQuery('#airport').val();
+                customMethod(formatedDate, airlines, airport);
             })
 
             $('#btn_prev_date').on('click', function() {
@@ -179,7 +176,9 @@
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                customMethod(formatedDate)
+                var airlines    = jQuery('#airline').val();
+                var airport     = jQuery('#airport').val();
+                customMethod(formatedDate, airlines, airport);
             });
         });
 
@@ -206,16 +205,16 @@
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
 
-        function customMethod(date, airline = [], airport = []) {
+        function customMethod(date, airline = [], airport = 0) {
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
             let end_date = date + " 23:59:59";
 
-            if(timeline_range === 12) {
+            if(staff_timeline_range === 12) {
                 start_date = date + " 00:00:00";
                 end_date = date + " 11:59:59";
-            }else if(timeline_range === 16){
+            }else if(staff_timeline_range === 16){
                 start_date = date + " 00:00:00";
                 end_date = date + " 15:59:59";
             }
@@ -251,6 +250,7 @@
                     timeline.setData(flights);
                     timeline.redraw();
                     updateFlightTracker(data);
+
                 }
             });
             request.fail(function(jqXHR, textStatus) {
@@ -269,11 +269,34 @@
             return `${year}-${month}-${day}`;
         }
 
+        function openModal() {
+            // var flightId = 1;
+            // jQuery(".popupHtmlContent").empty();
+            // fetch("api/flight-watch/ajax-get-popup", {
+            //     headers: {
+            //         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            //         "Content-Type": "application/json"
+            //     },
+            //     method: "POST",
+            //     body: JSON.stringify({ flightId })
+            // }).then(response => {
+            //     if (!response.ok) {
+            //         throw new Error("Network response was not ok " + response.statusText);
+            //     }
+            //     return response.text();
+            // }).then(htmlContent => {
+            //     jQuery(".popupHtmlContent").html(htmlContent);
+            //     flightInfo(flightId);
+            // }).catch(error => {
+            //     console.error("There has been a problem with your fetch operation:", error);
+            // });
+        }
+
         $(function() {
             $('#timeline_range').on('change', function () {
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
-                document.cookie = "timelineRange=" + timelineRangeValueNew + ";path=/";
+                document.cookie = "staff_timelineRange=" + timelineRangeValueNew + ";path=/";
 
                 let start_date  = _date_format(timeline.start);
                 let end_date    = _date_format(timeline.end);

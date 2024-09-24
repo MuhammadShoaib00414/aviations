@@ -406,7 +406,7 @@ class AirlineLibraryController extends Controller
                 'id' => 'nullable|integer',
             ]);
             $libraryData = [
-                'airline_id' => $validatedData['airline_id'],
+                'airline_id' => $validatedData['airline_id'], 
                 'name' => $validatedData['name'],
                 'abbr' => $validatedData['abbr'] ?? null,
                 'type' => $validatedData['type'] ?? null,
@@ -416,9 +416,19 @@ class AirlineLibraryController extends Controller
                 'details' => $validatedData['details'] ?? null,
             ];
 
-
-            $folderId = $validatedData['folder_id'];
-            $libraryData['folder_id'] = $folderId;
+            // Handle folder creation or assignment
+            // if (!is_null($validatedData['new_folder'])) {
+            //     $folder = LibraryClosure::create([
+            //         'airline_id' => $validatedData['airline_id'], // Assign airline_id to the new folder
+            //         'name' => $validatedData['new_folder'],
+            //         'parent_id' => $validatedData['folder_id'],
+            //     ]);
+            //     $folderId = $folder->id;
+            //     $libraryData['folder_id'] = $folderId;
+            // } else {
+                $folderId = $validatedData['folder_id'];
+                $libraryData['folder_id'] = $folderId; 
+            // }
 
             // Create or update the library record
             if ($request->filled('id')) {

@@ -259,8 +259,12 @@ class StaffReportController extends Controller
 
                     // Get Time In and Time Out
                     $rosterserclient = RosterServiceClient::where('roster_id', $rosterService->roster_id)->first();
-                    $time_in = date('H:i', strtotime($rosterserclient->time_in));
-                    $time_out = date('H:i', strtotime($rosterserclient->time_out));
+                    $time_in    =   "";
+                    $time_out    =   "";
+                    if (!empty($rosterserclient)) {
+                        $time_in = date('H:i', strtotime($rosterserclient->time_in));
+                        $time_out = date('H:i', strtotime($rosterserclient->time_out));
+                    }
 
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {

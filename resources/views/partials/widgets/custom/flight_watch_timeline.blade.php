@@ -251,7 +251,7 @@
                 headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
                 success: function(response) {
                     jQuery('#flightInformationTab-tab').trigger('click');
-                    jQuery('.flighInfoHtmlContent').html(""); //update
+                    jQuery('.flighInfoHtmlContent').empty(); //update
                     jQuery('.flighInfoHtmlContent').html(response);
                     jQuery('.flighInfoHtmlContent').show();
                     jQuery('.flighInfoHtmlContent2').hide(); //create
@@ -326,7 +326,6 @@
                     var flights = [],
                         flightItem, maintenanceItem, flt, jsonData = data.jsonData,
                         flight_message = data.flight_messages,
-                        flight_message = data.flight_messages,
                         departure = data.flightTables.DEPARTURE,
                         arrival = data.flightTables.ARRIVAL,
                         all_flight = data.flightTables.ALL;
@@ -335,567 +334,9 @@
                     timeline.setData(flights);
                     timeline.redraw();
                     updateFlightTracker(data);
-
-                    // var table_1 = $('#departure_all').DataTable();
-                    // table_1.destroy();
-                    // var baseUrl = "{{ asset('') }}";
-                    // var table_1 = $('#departure_all').DataTable({
-                    //     "data": departure,
-                    //     "bPaginate": false,
-                    //     dom: 'Bfrtip',
-                    //     buttons: [
-                    //         'copy', 'csv', 'excel', 'pdf', 'print'
-                    //     ],
-                    //     columns: [{
-                    //             "data": null,
-                    //             "title": "Airline",
-                    //             className: "p-2 text-center",
-                    //             "render": function(data) {
-                    //                 var url = baseUrl + "storage/airline_img/" + data.logo;
-                    //                 return "<img class='ops-airline-logo w-60px mt-n1' src='" +
-                    //                     url +
-                    //                     "' alt='Airline Logo'/>";
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "fltflt_no",
-                    //             "title": "Flt No",
-                    //             className: "text-nowrap p-2 text-start"
-                    //         },
-                    //         {
-                    //             "data": "notes",
-                    //             "title": "Notes",
-                    //             className: "p-2"
-                    //         },
-                    //         {
-                    //             "data": "ac_registration",
-                    //             "title": "A/C REG (TYPE)",
-                    //             className: "text-nowrap p-2 text-start"
-                    //         },
-                    //         {
-                    //             "data": "adep",
-                    //             "title": "ADEP",
-                    //             className: "p-2"
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STD",
-                    //             className: "p-2",
-                    //             "render": function(data) {
-                    //                 if (data.std.time != '--') {
-                    //                     return ' <span class="py-1 label bg-color-green">STD</span>' +
-                    //                         data.std.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "DEP",
-                    //             className: "p-2",
-                    //             "render": function(data) {
-                    //                 if (data.atd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATD</span>' +
-                    //                         data.atd.time;
-                    //                 } else if (data.etd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETD</span>' +
-                    //                         data.etd.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "abn.time",
-                    //             "title": "ABN",
-                    //             className: "p-2"
-                    //         },
-                    //         {
-                    //             "data": "pos",
-                    //             "title": "POS",
-                    //             className: "p-2"
-                    //         },
-                    //         {
-                    //             "data": "null",
-                    //             "title": "GATE",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ckin",
-                    //             "title": "CKIN",
-                    //             className: "p-2"
-                    //         },
-                    //         {
-                    //             "data": "pax_f",
-                    //             "title": "F",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_c",
-                    //             "title": "C",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_w",
-                    //             "title": "W",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_y",
-                    //             "title": "Y",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_inf",
-                    //             "title": "INF",
-                    //             className: "p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ades",
-                    //             "title": "ADES",
-                    //             className: "p-2",
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STA",
-                    //             className: "p-2",
-                    //             "render": function(data) {
-                    //                 if (data.sta.time != '--') {
-                    //                     return ' <span class="py-1 label bg-color-green">STA</span>' +
-                    //                         data.sta.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "ARR",
-                    //             className: "p-2",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATA</span>' +
-                    //                         data.ata.time;
-                    //                     // return data.ata.time;
-                    //                 } else if (data.eta.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETA</span>' +
-                    //                         data.eta.time;
-                    //                     // return data.eta.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "FLT INFO",
-                    //             className: "text-nowrap p-2 text-start",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return 'Landed ' + data.ata.time;
-                    //                 } else {
-                    //                     return 'Not Landed ';
-                    //                 }
-                    //             }
-                    //         },
-                    //     ]
-                    // });
-
-                    // $('#mySearchButtonDeparture').on('keyup', function() {
-                    //     table_1.search($('#mySearchButtonDeparture').val()).draw();
-                    // });
-
-                    // var table_2 = $('#arrival_all').DataTable();
-                    // table_2.destroy();
-                    // var table_2 = $('#arrival_all').DataTable({
-                    //     "data": arrival,
-                    //     "bPaginate": false,
-                    //     dom: 'Bfrtip',
-                    //     buttons: [
-                    //         'copy', 'csv', 'excel', 'pdf', 'print'
-                    //     ],
-                    //     columns: [{
-                    //             "data": null,
-                    //             "title": "Airline",
-                    //             className: " p-2 text-center",
-                    //             "render": function(data) {
-                    //                 var url = baseUrl + "storage/airline_img/" + data.logo;
-                    //                 return "<img class='ops-airline-logo w-60px mt-n1' src='" +
-                    //                     url +
-                    //                     "' alt='Airline Logo'/>";
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "fltflt_no",
-                    //             "title": "Flt No",
-                    //             className: " text-nowrap p-2 text-start"
-                    //         },
-                    //         {
-                    //             "data": "notes",
-                    //             "title": "Notes",
-                    //             className: " p-2"
-                    //         },
-                    //         {
-                    //             "data": "ac_registration",
-                    //             "title": "A/C REG (TYPE)",
-                    //             className: " text-nowrap p-2 text-start"
-                    //         },
-                    //         {
-                    //             "data": "adep",
-                    //             "title": "ADEP",
-                    //             className: " p-2"
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STD",
-                    //             className: " p-2",
-                    //             "render": function(data) {
-                    //                 if (data.std.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-green">STD</span>' +
-                    //                         data.std.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "DEP",
-                    //             className: " p-2",
-                    //             "render": function(data) {
-                    //                 if (data.atd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATD</span>' +
-                    //                         data.atd.time;
-                    //                 } else if (data.etd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETD</span>' +
-                    //                         data.etd.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "abn.time",
-                    //             "title": "ABN",
-                    //             className: " p-2"
-                    //         },
-                    //         {
-                    //             "data": "pos",
-                    //             "title": "POS",
-                    //             className: " p-2"
-                    //         },
-                    //         {
-                    //             "data": "null",
-                    //             "title": "GATE",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ckin",
-                    //             "title": "CKIN",
-                    //             className: " p-2"
-                    //         },
-                    //         {
-                    //             "data": "pax_f",
-                    //             "title": "F",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_c",
-                    //             "title": "C",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_w",
-                    //             "title": "W",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_y",
-                    //             "title": "Y",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_inf",
-                    //             "title": "INF",
-                    //             className: " p-2",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ades",
-                    //             "title": "ADES",
-                    //             className: " p-2",
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STA",
-                    //             className: " p-2",
-                    //             "render": function(data) {
-                    //                 if (data.sta.time != '--') {
-                    //                     return ' <span class="py-1 label bg-color-green">STA</span>' +
-                    //                         data.sta.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "ARR",
-                    //             className: " p-2",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATA</span>' +
-                    //                         data.ata.time;
-                    //                     // return data.ata.time;
-                    //                 } else if (data.eta.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETA</span>' +
-                    //                         data.eta.time;
-                    //                     // return data.eta.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "FLT INFO",
-                    //             className: " p-2 text-nowrap ",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return 'Landed ' + data.ata.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //     ]
-                    // });
-                    // $('#mySearchButtonArrival').on('keyup', function() {
-                    //     table_2.search($('#mySearchButtonArrival').val()).draw();
-                    // });
-
-
-                    // var table_3 = $('#all_flights').DataTable();
-                    // table_3.destroy();
-                    // var table_3 = $('#all_flights').DataTable({
-                    //     "data": all_flight,
-                    //     "bPaginate": false,
-                    //     dom: 'Bfrtip',
-                    //     buttons: [
-                    //         'copy', 'csv', 'excel', 'pdf', 'print'
-                    //     ],
-                    //     columns: [{
-                    //             "data": null,
-                    //             "title": "Airline",
-                    //             className: " p-3 text-center",
-                    //             "render": function(data) {
-                    //                 var url = baseUrl + "storage/airline_img/" + data.logo;
-                    //                 return "<img class='ops-airline-logo w-60px' src='" + url +
-                    //                     "' alt='Airline Logo'/>";
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "fltflt_no",
-                    //             "title": "Flt No",
-                    //             className: " w-80px p-3"
-                    //         },
-                    //         {
-                    //             "data": "notes",
-                    //             "title": "Notes",
-                    //             className: " p-3"
-                    //         },
-                    //         {
-                    //             "data": "ac_registration",
-                    //             "title": "A/C REG (TYPE)",
-                    //             className: " w-100px p-3"
-                    //         },
-                    //         {
-                    //             "data": "adep",
-                    //             "title": "ADEP",
-                    //             className: " p-3"
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STD",
-                    //             className: " p-3",
-                    //             "render": function(data) {
-                    //                 if (data.std.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-green">STD</span>' +
-                    //                         data.std.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "DEP",
-                    //             className: " p-3",
-                    //             "render": function(data) {
-                    //                 if (data.atd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATD</span>' +
-                    //                         data.atd.time;
-                    //                 } else if (data.etd.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETD</span>' +
-                    //                         data.etd.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "abn.time",
-                    //             "title": "ABN",
-                    //             className: " p-3"
-                    //         },
-                    //         {
-                    //             "data": "pos",
-                    //             "title": "POS",
-                    //             className: " p-3"
-                    //         },
-                    //         {
-                    //             "data": "null",
-                    //             "title": "GATE",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ckin",
-                    //             "title": "CKIN",
-                    //             className: " p-3"
-                    //         },
-                    //         {
-                    //             "data": "pax_f",
-                    //             "title": "F",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_c",
-                    //             "title": "C",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_w",
-                    //             "title": "W",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_y",
-                    //             "title": "Y",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "pax_inf",
-                    //             "title": "INF",
-                    //             className: " p-3",
-                    //             "render": function(data, type, row) {
-                    //                 return data ? data : ' ';
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": "ades",
-                    //             "title": "ADES",
-                    //             className: " p-3",
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "STA",
-                    //             className: " p-3",
-                    //             "render": function(data) {
-                    //                 if (data.sta.time != '--') {
-                    //                     return ' <span class="py-1 label bg-color-green">STA</span>' +
-                    //                         data.sta.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "ARR",
-                    //             className: " p-3",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-yellow">ATA</span>' +
-                    //                         data.ata.time;
-                    //                     // return data.ata.time;
-                    //                 } else if (data.eta.time != '--') {
-                    //                     return '<span class="py-1 label bg-color-red">ETA</span>' +
-                    //                         data.eta.time;
-                    //                     // return data.eta.time;
-                    //                 } else {
-                    //                     return '';
-                    //                 }
-                    //             }
-                    //         },
-                    //         {
-                    //             "data": null,
-                    //             "title": "FLT INFO",
-                    //             className: " p-3 w-100px",
-                    //             "render": function(data) {
-                    //                 if (data.ata.time != '--') {
-                    //                     return 'Landed ' + data.ata.time;
-                    //                 } else {
-                    //                     return ' ';
-                    //                 }
-                    //             }
-                    //         },
-                    //     ]
-                    // });
-                    // $('#mySearchButtonArrival').on('keyup', function() {
-                    //     table_3.search($('#mySearchButtonArrival').val()).draw();
-                    // });
-
+                    jQuery('.flighInfoHtmlContent').empty();
+                    jQuery('.flighInfoHtmlContent2').show();
+                    $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
                 }
             });
             request.fail(function(jqXHR, textStatus) {
@@ -1133,6 +574,102 @@
                 $(this).removeAttr('disabled');
                 $(this).html('Submit');
             });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to copy time
+            function copyTime(sourceClass, targetClass, _this) {
+                var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+                var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+                if (sourceElement && targetElement) {
+                    var sourceValue = sourceElement.value;
+                    if (sourceValue) {
+                        targetElement.value = sourceValue;
+                        console.log(`${targetClass} value set to: ${sourceValue}`);
+                    } else {
+                        console.log(`${sourceClass} is empty, nothing to copy`);
+                    }
+                } else {
+                    console.log(`Source or target element not found`);
+                }
+            }
+
+            // Event delegation for cloning and newly added elements
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy_sla_start_time')) {
+                    // Copy SLA Start Time to PLN Start Time
+                    copyTime('start_time_sla', 'start_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_sla_release_time')) {
+                    // Copy SLA Release Time to PLN Release Time
+                    copyTime('release_time_sla', 'release_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_start_time')) {
+                    // Copy PLN Start Time to ACT Start Time
+                    copyTime('start_time_pln', 'start_time_act', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_release_time')) {
+                    // Copy PLN Release Time to ACT Release Time
+                    copyTime('release_time_pln', 'release_time_act', e.target);
+                }
+            });
+        });
+        $(document).ready(function() {
+            // Initially hide the delete icon (for the original template row)
+            $('.sla-info-template').find('.iconMinus').hide();
+
+            // Clone functionality
+            $(document).on('click', '.clonestaff', function(e) {
+                e.preventDefault(); // Prevent default action of the button
+                console.log('Clone button clicked');
+
+                // Find the closest sla-info-template (the template to clone)
+                var template = $(this).closest('.sla-info-template');
+                
+                if (template.length) {
+                    // Clone the template row
+                    var clonedRow = template.clone().removeAttr('id'); // Remove ID to avoid duplication
+                    
+                    // Reset values in cloned inputs if needed
+                    clonedRow.find('input, select').each(function() {
+                        var inputId = $(this).attr('id');
+                        
+                        // Reset the values for specific input fields
+                        if (inputId === 'release_time_act' || inputId === 'release_time_pln' || 
+                            inputId === 'start_time_act' || inputId === 'start_time_pln') {
+                            $(this).val(''); // Clear the value of these specific inputs
+                        }
+                    });
+
+                    // Show the delete icon in the cloned row only
+                    clonedRow.find('.iconMinus').show();
+
+                    // Append the cloned row to the main container (outside the original template)
+                    $(this).closest('.sla-info-template').append(clonedRow);
+                    console.log('Appended cloned row to container');
+
+                    // Re-initialize any date/time picker or other dynamic UI components
+                    initDateTimePicker(); // Make sure this function is properly defined elsewhere
+                } else {
+                    console.log('Template row not found');
+                }
+            });
+        });
+
+            // Remove cloned template row
+        $(document).on('click', '.iconMinus', function() {
+            // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
+            var templateToRemove = $(this).closest('.sla-info-template');
+
+            if (templateToRemove.length) {
+                templateToRemove.remove(); // Remove the element
+                console.log('Template removed:', templateToRemove);
+            } else {
+                console.log('Template not found.');
+            }
         });
     </script>
 @endpush

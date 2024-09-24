@@ -189,47 +189,59 @@
 
 
             $('#saveDate').on('click', function() {
-                var selectedDate = $('#selectedDate').val();
-                var licenseId = $('#licenseId').val();
-                var employeeId = $('#employeeId').val();
-                var fieldType = $('#fieldType').val();
-                var status = $('#statusField').val();
+            var selectedDate = $('#selectedDate').val();
+            var licenseId = $('#licenseId').val();
+            var employeeId = $('#employeeId').val();
+            var fieldType = $('#fieldType').val(); 
+            var status = $('#statusField').val();
 
-                if (selectedDate) {
-                    $.ajax({
-                        url: '{{ url("/hr/update-license-date") }}',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            license_id: licenseId,
-                            employee_id: employeeId,
-                            field: fieldType,
-                            date: selectedDate,
-                            status: status
-                        },
+            if (selectedDate) {
+                $.ajax({
+                    url: '{{ url("/hr/update-license-date") }}',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        license_id: licenseId,
+                        employee_id: employeeId,
+                        field: fieldType,
+                        date: selectedDate,
+                        status: status
+                    },
+                    success: function(response) {
+                        console.log('Success:', response);
 
+                       
+                        $('#datePickerModal').modal('hide');
 
-                        success: function(response) {
-                            console.log('Success:', response); // Log success response
-                            // Close the modal
-                            $('#datePickerModal').modal('hide');
+                        
+                        toastr.success('Record updated successfully!');
 
-                            // location.reload();
-                            // Show a success message (Toastr)
-                            toastr.success('Record updated successfully!');
+                        
+                        var targetSpan = $('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="' + fieldType + '"]');
+                        targetSpan.text(selectedDate); 
 
-                            // Optionally, update the table cell content without reloading the page
-                            var targetSpan = $('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="' + fieldType + '"]');
-                            targetSpan.text(selectedDate); // Update the cell content dynamically
-                        },
-                        error: function(xhr, status, error) {
-                            console.error('Error:', error); // Log error message
-                            console.log(xhr.responseText); // Log full error response for debugging
+                       
+                        if (fieldType === 'dex') {
+                            var dexDate = new Date(selectedDate); 
+                            var currentDate = new Date(); 
+
+                            var statusDiv = $('td').find('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="dex"]').closest('td').next('td'); // Get the status cell
+
+                         
+                            if (dexDate < currentDate) {
+                                statusDiv.html('<div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>');
+                            } else {
+                                statusDiv.html('<div class="greenBtn text-light text-center rounded w-75px fs-8 me-2">Valid</div>');
+                            }
                         }
-                    });
-                }
-            });
-
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error:', error); 
+                        console.log(xhr.responseText); 
+                    }
+                });
+            }
+        });
         });
     </script>
 @endpush
