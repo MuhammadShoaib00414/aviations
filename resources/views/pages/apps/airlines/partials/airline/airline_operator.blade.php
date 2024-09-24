@@ -187,23 +187,23 @@
             $(document).on('click', '.deleteBtn', function() {
                 if (confirm('Are you sure you want to delete this item?')) {
                     var id = $(this).attr('data-id');
-                    fetch('/admin/airlines/' + id, {
-                        method: 'DELETE',
+                    $.ajax({
+                        url: '/admin/airlines/' + id,
+                        type: 'POST',
+                        data: { '_method': 'DELETE' },
                         headers: {
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Content-Type': 'application/json'
-                        }
-                    }).then(response => {
-                        if (response.ok) {
-                            toastr.success("", "Airline deleted successfully.", '');
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
                             Operatortables.ajax.reload();
-                            // Optionally, remove the item from the DOM or refresh the page
-                        } else {
-                            toastr.error("", "Failed to delete airline.", '');
+                            setTimeout(function() {
+                                location.reload();
+                            }, 3000);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error deleting airline:', error);
+                            toastr.error("Failed to delete airline.");
                         }
-                    }).catch(error => {
-                        console.error('Error:', error);
-                        toastr.error("", "Failed to delete airline.", '');
                     });
                 }
             });

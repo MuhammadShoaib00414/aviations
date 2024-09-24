@@ -930,6 +930,11 @@ table.table-responsive {
     color: white !important;
     border-top: 3px solid #00abf1 !important;
 }
+.subTabb{
+    background: #d8f4ff !important;
+    color: white !important;
+    border-top: 3px solid #d8f4ff !important;
+}
 .dtfh-floatingparenthead{
     top: 72px !important;
 }

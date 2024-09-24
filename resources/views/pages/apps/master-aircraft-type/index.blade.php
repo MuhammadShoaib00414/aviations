@@ -255,14 +255,7 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'Master aircraft type deleted successfully.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-
+                                toastr.success('Have fun storming the castle!', 'Miracle Max Says')
                                 $('#masterAircraftTypeTable').DataTable().ajax.reload();
                             },
                             error: function(xhr, status, error) {

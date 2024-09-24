@@ -120,6 +120,7 @@ class AirlineController extends Controller
         } else {
             return 0;
         }
+        
     }
 
     public function airline_handling_airports(Request $request)
@@ -328,14 +329,14 @@ class AirlineController extends Controller
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
-        
+
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
             ->groupBy('staff_id')
             ->pluck('staff_id')
             ->toArray();
 
         $employees = Employee::with('user')->whereIn('id',$staffAirlineSlaIds)->get();
-        
+
         $staffapproservices = Service::select('name', 'id','abbr')->get();
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
         $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();

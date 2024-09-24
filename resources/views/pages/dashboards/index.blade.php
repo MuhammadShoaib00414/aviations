@@ -292,7 +292,7 @@
                 <div class="card-header pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Punctuality By Station</span>
+                        <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
                         <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
                     </h3>
                     <!--end::Title-->
@@ -489,7 +489,7 @@
                 <div class="card-header pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Punctuality By Airline</span>
+                        <span class="card-label fw-bold text-dark me-0">OTP By Airline</span>
                         <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
                     </h3>
                     <!--end::Title-->

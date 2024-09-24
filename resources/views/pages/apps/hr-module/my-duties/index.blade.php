@@ -82,7 +82,7 @@
                             <th class="px-5 align-middle align-middle text-center w-1" rowspan="2">No.</th>
                             <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
                             <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
-                            <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>
+                            <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">SLA</th>
                             <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Condition</th>
                             <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
                             <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>

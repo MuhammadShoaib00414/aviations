@@ -19,7 +19,7 @@ class MasterAircraftTypeController extends Controller
         if ($request->ajax()) {
             $data = MasterAircraftType::orderBy('id')->get();
             return DataTables::of($data)
-                
+
                 ->make(true);
         }
 
@@ -119,7 +119,9 @@ class MasterAircraftTypeController extends Controller
         try {
             $aircraftType = MasterAircraftType::findOrFail($id);
             $aircraftType->delete();
-            return response()->json(['message' => 'Master Aircraft type deleted successfully'], 200);
+            // return response()->json(['message' => 'Master Aircraft type deleted successfully'], 200);
+            return redirect()->back()->with('success', 'Position deleted successfully');
+
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to delete aircraft type'], 500);
         }
