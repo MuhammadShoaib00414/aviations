@@ -4218,15 +4218,11 @@
                                                                             
 
                                                                             
-                                                                            <span
-                                                                                class="sla-staff-required">Required:
-                                                                                {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req : '') }} --}}
-                                                                                @if($isArrival)
-                                                                                {{$services->dep_staff_req }}
-                                                                            @else
-                                                                                {{$services->arr_staff_req}}
-                                                                            @endif
-                                                                            </span>
+                                                                            @if($isArrival)
+                                                                                {{$service->id}}  {{$service->arr_staff_req  ?? 0 }}
+                                                                                @else
+                                                                                {{$service->id}}  {{$service->dep_staff_req ?? 0}}
+                                                                                @endif
                                                                                 <input class="assigned-sla-type"
                                                                                 name="t_8" type="hidden"
                                                                                 value="a" />
