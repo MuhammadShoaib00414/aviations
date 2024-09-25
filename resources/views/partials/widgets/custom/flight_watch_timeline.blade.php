@@ -54,30 +54,29 @@
                     </div>
                 </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6 ">
-                <label for="airport" class="form-label d-none">Airports</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airport" data-allow-clear="true" id="airport" multiple="multiple">
-                    @foreach ($airports as $airport)
-                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
-                    @endforeach
-                </select>
+            <div class="col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airline/Operator</label>
+                </div>
             </div>
-            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6">
-                <label for="airline" class="form-label d-none">Airlines</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false"
-                    data-placeholder="Select Airline" data-allow-clear="true" id="airline" multiple="multiple">
-                    @foreach ($airlines as $airline)
-                        @php
-                            $name = $airline->name;
-                            if (strlen($name) > 2) {
-                                $name = substr($name, 0, 3) . '...';
-                            }
-                        @endphp
-                        <option value="{{ $airline->id }}">{{ $airline->icao }} |
-                            {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span class="airline-name">{{ $name }}</span>
-                        </option>
-                    @endforeach
-                </select>
+            <div class="col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airport" multiple="multiple">
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}" class="airport-option" data-icao="{{ $airport->icao_code ?? 'X' }}" data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                <span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airport</label>
+                </div>
             </div>
         </div>
 
@@ -151,6 +150,45 @@
             $("#flight_arrival_excel").on("click", function() {$(".buttons-excel").trigger("click");});
             $("#flight_arrival_pdf").on("click", function() {$(".buttons-pdf").trigger("click");});
 
+            $('#airline').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+
+            $('#airport').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportOption
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
+            }
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                    '</div>'
+                );
+                return $option;
+            }
+
             jQuery('#airline').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
@@ -174,13 +212,15 @@
             jQuery('#airline').on('change', function() {
                 var inputDate = $(".dateFilter").val();
                 var airlines = jQuery(this).val();
-                customMethod(inputDate, airlines)
+                var airports = jQuery(this).val();
+                customMethod(inputDate, airlines, airports)
             });
 
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
+                var airlines = jQuery(this).val();
                 var airports = jQuery(this).val();
-                customMethod(inputDate, [], airports)
+                customMethod(inputDate, airlines, airports)
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -628,17 +668,17 @@
 
                 // Find the closest sla-info-template (the template to clone)
                 var template = $(this).closest('.sla-info-template');
-                
+
                 if (template.length) {
                     // Clone the template row
                     var clonedRow = template.clone().removeAttr('id'); // Remove ID to avoid duplication
-                    
+
                     // Reset values in cloned inputs if needed
                     clonedRow.find('input, select').each(function() {
                         var inputId = $(this).attr('id');
-                        
+
                         // Reset the values for specific input fields
-                        if (inputId === 'release_time_act' || inputId === 'release_time_pln' || 
+                        if (inputId === 'release_time_act' || inputId === 'release_time_pln' ||
                             inputId === 'start_time_act' || inputId === 'start_time_pln') {
                             $(this).val(''); // Clear the value of these specific inputs
                         }

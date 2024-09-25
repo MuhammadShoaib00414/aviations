@@ -5,131 +5,42 @@
     @section('breadcrumbs')
         {{ Breadcrumbs::render('flight-watch') }}
     @endsection
-
     @push('styles')
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/fixedheader/3.3.2/css/fixedHeader.dataTables.min.css">
-
     <style>
     .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
     .showAddFlightFields{display:flex !important;}
-
-    /*
-    */
-
-    div#mergeFlightPopupModal .fade:not(.show) {
-        display: none!important;
-        opacity: 0;
-    }
-
-    ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after {
-        display:none;
-    }
-    ul#select2-p_outbound_flight_id-results .select2-results__option--selected {
-        background: lightgreen;
-    }
-
-    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after {
-        display:none;
-    }
-    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected {
-        background: lightgreen;
-    }
-
-    ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after {
-        display:none;
-    }
-    ul#select2-up_outbound_flight_id-results .select2-results__option--selected {
-        background: lightgreen;
-    }
-
-    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after {
-        display:none;
-    }
-    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {
-        background: lightgreen;
-    }
-    .cross-background::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');
-        pointer-events: none;
-    }
-    .mh-21px {
-        max-height:21px!important;
-    }
-    .lightBlueBtn {
-            background:#075aaa!important;
-            color: var(--bs-primary-inverse) !important;
-            padding: 2px 4px 2px 4px !important;
-            border-radius: 0.2rem;
-            font-size:0.65rem!important;
-        }
-    .redBtn {
-        background:#eb2226!important;
-        color: var(--bs-primary-inverse) !important;
-        padding: 2px 4px 2px 4px !important;
-        border-radius: 0.2rem;
-        font-size:0.65rem!important;
-    }
-    .greenBtn {
-        background:rgb(12, 175, 85)!important;
-        color: var(--bs-primary-inverse) !important;
-        padding: 2px 4px 2px 4px !important;
-        border-radius: 0.2rem;
-        font-size:0.65rem!important;
-    }
-    .yellowBtn {
-        background:rgb(240, 160, 11)!important;
-        color: var(--bs-primary-inverse) !important;
-        padding: 2px 4px 2px 4px !important;
-        border-radius: 0.2rem;
-        font-size:0.65rem!important;
-    }
-
-    .dataTables_wrapper .dataTables_scrollHeadInner {
-        width: 100% !important; /* Ensures the header width matches the table */
-    }
-
-    .dataTables_wrapper .dataTables_scrollHead {
-        background-color: #fff; /* Ensure the header has a background color */
-    }
-
-    .dataTables_scrollBody thead {
-        visibility: collapse;
-    }
-    .tab-pane {
-        transition: none !important;
-    }
-    .fade {
-        transition: none !important;
-    }
-    .text-white{
-        color: #ffff !important
-    }
-    .dtfh-floatingparenthead
-    {
-        top: 0px !important;
-    }
-    .tableStandard td, #tabgeneral td, .airlineDetailsTable td{
-        padding: 3px 11px !important;
-    }
-    #flightMessagesTab_1 tr{
-        height: 30px !important;
-    }
-
-    .row_fixed.fixed {
-      position: fixed !important;
-      top: 0 !important;
-      left: 160px !important;
-      z-index: 100 !important;
-    }
-    .flight_number_box_right,.flight_number_box_left{
-                width:25%!important;
-            }
+    div#mergeFlightPopupModal .fade:not(.show) {display: none!important;opacity: 0;}
+    ul#select2-p_outbound_flight_id-results .select2-results__option--selected:after {display:none;}
+    ul#select2-p_outbound_flight_id-results .select2-results__option--selected {background: lightgreen;}
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected:after {display:none;}
+    ul#select2-p_inbound_flight_id_main-results .select2-results__option--selected {background: lightgreen;}
+    ul#select2-up_outbound_flight_id-results .select2-results__option--selected:after {display:none;}
+    ul#select2-up_outbound_flight_id-results .select2-results__option--selected {background: lightgreen;}
+    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected:after {display:none;}
+    ul#select2-up_inbound_flight_id_main-results .select2-results__option--selected {background: lightgreen;}
+    .cross-background::before {content: '';position: absolute;top: 0;left: 0;width: 100%;height: 100%;background-image: url('data:image/svg+xml,%3Csvg width="100%25" height="100%25" xmlns="http://www.w3.org/2000/svg"%3E%3Cline x1="0" y1="0" x2="100%25" y2="100%25" stroke="red" stroke-width="2" /%3E%3Cline x1="0" y1="100%25" x2="100%25" y2="0" stroke="red" stroke-width="2" /%3E%3C/svg%3E');pointer-events: none;}
+    .mh-21px {max-height:21px!important;}
+    .lightBlueBtn {background:#075aaa!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+    .redBtn {background:#eb2226!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+    .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+    .yellowBtn {background:rgb(240, 160, 11)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+    .dataTables_wrapper .dataTables_scrollHeadInner {width: 100% !important;}
+    .dataTables_wrapper .dataTables_scrollHead {background-color: #fff;}
+    .dataTables_scrollBody thead {visibility: collapse;}
+    .tab-pane {transition: none !important;}
+    .fade {transition: none !important;}
+    .text-white{color: #ffff !important}
+    .dtfh-floatingparenthead {top: 0px !important;}
+    .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
+    #flightMessagesTab_1 tr{height: 30px !important;}
+    .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
+    .flight_number_box_right,.flight_number_box_left{width:25%!important;}
+    .airline-option, .airport-option {font-size: 11px;}
+    .airline-option span, .airport-option span {display: inline-block;}
+    .airline-option span.airline-option-iata {width: 20px;}
+    .airline-option span.airline-option-icao {width: 27px;}
+    span.airport-option-icao {width: 35px;}
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -1364,7 +1275,7 @@
                         } else {
                             $("#cancelFlightModalMain").modal("hide");
                             $("#cancel_flight_form_main")[0].reset();
-            
+
                             jQuery('.flighInfoHtmlContent').empty();
                             jQuery('.flighInfoHtmlContent2').show();
                             $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
@@ -1387,7 +1298,7 @@
                 $(this).attr('disabled', true);
                 $(this).html('Adding...');
                 let message = $("#message_main").val();
-                
+
                 if (message) {
                     // message = "CRF\n"+message;
                     $.ajax({
