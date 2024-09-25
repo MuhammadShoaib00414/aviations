@@ -7165,6 +7165,10 @@ if (!function_exists('decimalToTime')) {
                                     'arrival_airport_id'    => $arrival_airport_id ?? 0
                                 ];
 
+                                if($message->source == "scrapper"){
+                                    $update_data['is_processed']    =   1;
+                                }
+
                                 if(!empty($datum['aircraft_reg'])) {
                                     $aircraft = registerAircraft(str_replace('-','',$datum['aircraft_reg']), $airline_id);
                                     if($aircraft && !empty($aircraft->id) ) {
