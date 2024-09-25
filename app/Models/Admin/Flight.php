@@ -155,7 +155,8 @@ class Flight extends Model
         'terminal_origin',
         'terminal_destination',
         'codeshares',
-        'codeshares_iata'
+        'codeshares_iata',
+        'is_processed',
     ];
 
 
