@@ -55,28 +55,28 @@
                 </div>
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
-                <label for="airline" class="form-label d-none">Airlines</label>
-                <select class="form-select" data-control="select2" data-close-on-select="false" data-placeholder="Select Airline" data-allow-clear="true" id="airline" multiple="multiple">
-                    @foreach ($airlines as $airline)
-                        @php
-                            $name = $airline->name;
-                            if (strlen($name) > 2) {
-                                $name = substr($name, 0, 3) . '...';
-                            }
-                        @endphp
-                        <option value="{{ $airline->id }}">{{ $airline->icao }} |
-                            {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> <span class="airline-name">{{ $name }}</span>
-                        </option>
-                    @endforeach
-                </select>
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airline/Operator</label>
+                </div>
             </div>
             <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
-                <label for="airport" class="form-label d-none">Airports</label>
-                <select class="form-select form-select-sm" id="airport" style="padding: 2px 10px;border-color: #d7d7d7;">
-                    @foreach ($airports as $airport)
-                        <option value="{{ $airport->id }}"> {{ $airport->icao_code ?? 'X' }} | {{ $airport->iata_code ?? 'X' }}</option>
-                    @endforeach
-                </select>
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" id="airport">
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}" class="airport-option" data-icao="{{ $airport->icao_code ?? 'X' }}" data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                <span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airport</label>
+                </div>
             </div>
         </div>
 
@@ -121,6 +121,46 @@
             });
 
             var inputDate = $(".dateFilter").val();
+
+            $('#airline').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+
+            $('#airport').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportOption,
+                minimumResultsForSearch: -1
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
+            }
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                    '</div>'
+                );
+                return $option;
+            }
 
             jQuery('#airline').on('change', function() {
                 const $select = $(this);

@@ -40,7 +40,12 @@
             .tab-pane {transition: none !important;}
             .fade {transition: none !important;}
             .text-white{color: #ffff !important}
-            span.select2-dropdown.select2-dropdown--below {width: 160px !important;}
+            /*span.select2-dropdown.select2-dropdown--below {width: 160px !important;}*/
+            .airline-option, .airport-option {font-size: 11px;}
+            .airline-option span, .airport-option span {display: inline-block;}
+            .airline-option span.airline-option-iata {width: 20px;}
+            .airline-option span.airline-option-icao {width: 27px;}
+            span.airport-option-icao {width: 35px;}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
