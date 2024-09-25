@@ -195,10 +195,10 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function(response) {
-                            Operatortables.ajax.reload();
+                            // Operatortables.ajax.reload();
                             setTimeout(function() {
                                 location.reload();
-                            }, 3000);
+                            }, 1000);
                         },
                         error: function(xhr, status, error) {
                             console.error('Error deleting airline:', error);
@@ -207,6 +207,7 @@
                     });
                 }
             });
+
         });
     </script>
 @endpush

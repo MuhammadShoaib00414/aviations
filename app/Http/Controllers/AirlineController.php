@@ -108,19 +108,18 @@ class AirlineController extends Controller
             'iata' => $request->iata,
         ]);
 
-        return redirect()->route('admin.airlines.index')->with('success', 'Airline created successfully.');
+        return redirect()->route('admin.airlines.index')->with('success', 'Airline successfully created.');
     }
 
 
     public function destroy($id)
     {
-        $result = Airline::where('id', $id)->delete();
-        if ($result) {
-            return 1;
-        } else {
-            return 0;
+        $airline = Airline::where('id', $id)->first();
+        if (!$airline) {
+            return redirect()->back()->with('error', 'Airline not found!');
         }
-        
+        $airline->delete();
+        return redirect()->back()->with('success', 'Airline successfully deleted.');
     }
 
     public function airline_handling_airports(Request $request)
