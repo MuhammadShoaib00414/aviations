@@ -683,6 +683,7 @@ Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
     $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flight = App\Models\Admin\Flight::select('id')->where('is_processed', 0)
                 ->whereNotNull('airline_id')
+                ->whereNotNull('aircraft_id')
                 ->whereNotNull('arrival_airport_id')
                 ->whereIn('arrival_airport_id',$h_airports)
                 ->whereDate('scheduled_arrival_time', '>=', Carbon::now()->format('Y-m-d'))
