@@ -704,7 +704,7 @@ function updateTimeline () {
             dataType: "JSON",
             url: baseUrl + "/api/staff-watch/ajax-get-range",
             data: {
-                airport_id: airportIDs,
+                airport: airportIDs,
                 airline_id: $("#airline").val(), //airlineIDs,
                 start_date: start_visible_time,
                 end_date:   end_visible_time,
