@@ -658,8 +658,14 @@ if (!function_exists('decimalToTime')) {
                 $flight->pax_w_actual       = $pax_w;
                 $flight->pax_a_actual       = $pax_f;
 
-                if($flight->created_by_email == 0) {
+                /*if($flight->created_by_email == 0) {
                     $flight->edited_by_email = 1;
+                }*/
+
+                if($flight->created_by_email == 0) {
+                    $flight->created_by_email = 13;
+                }else if($flight->created_by_email == 1) {
+                    $flight->created_by_email = 13;
                 }
 
                 foreach ($classInfo as $class) {
@@ -1209,6 +1215,8 @@ if (!function_exists('decimalToTime')) {
 
                     if($flight_exist->created_by_email == 0) {
                         $flight_exist->created_by_email = 13;
+                    }elseif($flight_exist->created_by_email == 1) {
+                        $flight_exist->created_by_email = 13;
                     }
 
                     $flight_exist->save();
@@ -1573,6 +1581,8 @@ if (!function_exists('decimalToTime')) {
                 }
                 if($flight_exist->created_by_email == 0) {
                     $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -1793,6 +1803,8 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
+                    $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
                     $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
@@ -2015,6 +2027,8 @@ if (!function_exists('decimalToTime')) {
                 }
                 if($flight_exist->created_by_email == 0) {
                     $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -2235,6 +2249,8 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
+                    $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
                     $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
@@ -2458,6 +2474,8 @@ if (!function_exists('decimalToTime')) {
                 }
                 if($flight_exist->created_by_email == 0) {
                     $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -2678,6 +2696,8 @@ if (!function_exists('decimalToTime')) {
                 }
                 if($flight_exist->created_by_email == 0) {
                     $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -2897,6 +2917,8 @@ if (!function_exists('decimalToTime')) {
                 }
                 if($flight_exist->created_by_email == 0) {
                     $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
+                    $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
                 $flight = $flight_exist;
@@ -3041,6 +3063,8 @@ if (!function_exists('decimalToTime')) {
                     $flight_exist->departure_airport_id   = $destination_airport_id;
                 }
                 if($flight_exist->created_by_email == 0) {
+                    $flight_exist->created_by_email = 13;
+                }elseif($flight_exist->created_by_email == 1) {
                     $flight_exist->created_by_email = 13;
                 }
                 $flight_exist->save();
@@ -3938,6 +3962,12 @@ if (!function_exists('decimalToTime')) {
                             if (!empty($std) && ($flight_q->std === "" || $flight_q->std === null)) {
                                 $update_data['std'] = $result['date']." ".$std;
 
+                                if($flight_q->created_by_email === 0){
+                                    $update_data['created_by_email'] = 13;
+                                }else if($flight_q->created_by_email === 1){
+                                    $update_data['created_by_email'] = 13;
+                                }
+
                                 $history_data['std'] = $result['date']." ".$std;
                                 $history_data['old_std'] = $flight_q->std;
                             }
@@ -4111,7 +4141,7 @@ if (!function_exists('decimalToTime')) {
                                         'from' => $rowData[3] ?? '-',
                                         'to' => $rowData[4] ?? '-',
                                         'flight_info' => $rowData[5] ?? '',
-                                        
+
                                     ];
                                 }
                             }
@@ -4125,13 +4155,13 @@ if (!function_exists('decimalToTime')) {
                             preg_match($pattern, $item['from'], $matches) ? $item['from'] = $matches[1] : $item['from'] = $item['from'];
                             preg_match($pattern, $item['to'], $matches) ? $item['to'] = $matches[1] : $item['to'] = $item['to'];
                             $item['flight_info'] = trim(preg_replace('/\((.*?)\)/', '', $item['flight_info']));
-                            
+
                             return $item;
                         });
                         $arr_iata_code  =   $flight->arrivalAirport?->iata_code;
                         $result     = $data->where('date','>=', $date)->where('from',$arr_iata_code)->first();
                         if (isset($result) && count($result) > 0) {
-                           
+
                             $my_time            = Carbon::now('UTC');
                             $time               = $my_time->toDateTimeString();
                             $message_datetime   = $time;
