@@ -3484,7 +3484,7 @@ class FlightWatchController extends Controller
 
 
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-
+        
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
             ->where('active', '=', 'Y')
             ->orderBy('name', 'asc')
@@ -3614,7 +3614,7 @@ class FlightWatchController extends Controller
             return $flight;
         });
 
-        $employees = User::where('type', 'employee')->get();
+        $employees = User::get();
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()

@@ -53,7 +53,7 @@ class RosterController extends Controller
     public function updateStatus(Request $request)
     {
         // dd($request->input('key'));
-        try {
+        // try {
             // Decrypt the roster ID
             $rosterId = decrypt($request->input('key'));
 
@@ -71,13 +71,15 @@ class RosterController extends Controller
                       ->where('roster_id', $rosterId);
             })->update(['updated_at' => now(), 'is_active' => 1]);
 
-            return response()->json(['message' => 'The airline has been published successfully.'], 200);
-        } catch (\Exception $e) {
-            // Log error for debugging
-            \Log::error('Error updating status: ' . $e->getMessage());
+            return redirect()->back()->with('success', 'The Roster has been published successfully');
+            // return response()->json(['message' => 'The airline has been published successfully.'], 200);
+        // } catch (\Exception $e) {
+        //     // Log error for debugging
+        //     \Log::error('Error updating status: ' . $e->getMessage());
+        //     return redirect()->back()->with('error', 'Failed to update status.');
 
-            return response()->json(['message' => 'Failed to update status.'], 500);
-        }
+        //     // return response()->json(['message' => 'Failed to update status.'], 500);
+        // }
     }
 
     public function index(Request $request)
@@ -252,7 +254,7 @@ class RosterController extends Controller
 
     public function generateReport(Request $request)
     {
-        // dd($request->all())
+        // dd($request->all());
         $validated = $request->validate([
             'airport_id' => 'required|exists:airports,id',
             'airline_ids' => 'required|array',
@@ -298,7 +300,7 @@ class RosterController extends Controller
             return $flight;
         });
 
-        $employees = User::where('type', 'employee')->get();
+        $employees = User::where('airport_id',$request->airport_id)->get();
 // dd($employees);
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))

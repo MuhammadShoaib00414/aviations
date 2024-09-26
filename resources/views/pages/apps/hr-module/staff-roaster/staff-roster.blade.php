@@ -277,6 +277,8 @@
                 <div id="reportResult">
                     @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                 </div>
+                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+
             </div>
         </div>
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
@@ -916,13 +918,10 @@
                                 key: selectedOption // The encrypted ID from the selected option
                             },
                             success: function(response) {
-                                // Show a success message
-                                alert(response.message);
-
-                                // Redirect to the new URL after 3 seconds
+                            
                                 setTimeout(function() {
                                     window.location.href =
-                                        '{{ url('staff-roster?staff-list=published') }}';
+                                        '{{ url('staff-roster') }}';
                                 }, 3000);
                             },
                             error: function(xhr) {

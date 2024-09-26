@@ -1,5 +1,3 @@
-@push('styles')
-@endpush
 <div class="row">
 
     @push('styles')
@@ -36,7 +34,7 @@
     </style>
     @if (isset($departureCombinedData))
         <form id="saveReportForm" method="POST">
-            @csrf <!-- Include CSRF token for security -->
+            @csrf
             <input type="hidden" name="airport_id" value="{{ $airportId }}">
             <input type="hidden" name="airline_ids[]" id="airline_ids" value="{{ implode(',', $airline_ids) }}">
             <input type="hidden" name="fromDate" value="{{ $fromDate }}">
@@ -81,7 +79,7 @@
                         @endphp
                         @break
 
-                        {{-- Stop further checking if at least one service is found --}}
+                      
                     @endif
                 @endforeach
 
@@ -181,6 +179,40 @@
     {{--
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Get all select elements with the class 'service-employee-select'
+        const serviceSelectElements = document.querySelectorAll('.service-employee-select');
+
+        // Iterate over each select element and populate the employee options
+        serviceSelectElements.forEach(function(selectElement) {
+            const serviceId = selectElement.getAttribute('data-service-id'); // Get the service ID
+            populateEmployeeOptions(selectElement, serviceId); // Call the function to append options
+        });
+    });
+
+    // Function to append employee options to the select element
+    function populateEmployeeOptions(selectElement, serviceId) {
+        // Iterate over the employees data
+        employeesData.forEach(function(employee) {
+            // Create an option element
+            const option = document.createElement('option');
+            option.value = employee.id; // Set employee ID as value
+            option.textContent = `${employee.first_name} - ${employee.last_name}`; // Set employee name as text
+
+            // Optionally check if the employee is already selected for the service
+            const isSelected = /* Logic to check if the employee is already selected for this service */
+                false; // Replace this with actual logic
+            if (isSelected) {
+                option.selected = true;
+            }
+
+            // Append the option to the select element
+            selectElement.appendChild(option);
+        });
+    }
+</script>
+
     <script>
         $(document).ready(function () {
             $(".toggleTable").hide();

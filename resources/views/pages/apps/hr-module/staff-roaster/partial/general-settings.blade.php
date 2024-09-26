@@ -2,9 +2,13 @@
 @php
     $i = 1;
     $airportid = \DB::table('rosters')
-        ->where('id', $selectedRoster->id)
+        ->where('id', $selectedRoster?->id)
         ->first();
 @endphp
+
+ @if (isset($airportid))
+ 
+
 <div class="table-responsive">
     <table class="table tableStandard my-2">
         <thead>
@@ -21,15 +25,15 @@
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Max Hours</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->max_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->max_hours ?? 0 }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Min Hours</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_hours ?? 0 }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Min Rest Time</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_res_time }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_res_time ?? 0  }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Airport License Check</td>
@@ -144,3 +148,4 @@
         </tbody>
     </table>
 </div>
+@endif
