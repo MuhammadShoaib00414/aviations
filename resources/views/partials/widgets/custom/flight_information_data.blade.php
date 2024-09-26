@@ -39,7 +39,7 @@
         </a>
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-        <button class="submitButton-green submitButton w-100px" id="update_data">Save Changes</button>
+        <button type="button" class="submitButton-green submitButton w-100px" id="update_data_save">Save Changes</button>
         <button class="submitButton-yellow submitButton mt-5 me-2 float-end" id="reset">Reset</button>
     </div>
 </ul>
@@ -6365,100 +6365,6 @@ aria-modal="true">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
-     $(document).ready(function() {
-                $('.multiselect').multiselect({
-                    columns: 1,
-                    texts: {
-                        placeholder: 'Select',
-                        search: 'Search'
-                    },
-                    search: true,
-                    selectAll: true
-                });
-
-            });
-    $(document).ready(function() {
-
-        $('#update_data').on('click', function(e) {
-            e.preventDefault();
-            $('#loader').show();
-            // Gather the necessary data
-            let selectedEmployeeData = [];
-
-            // Loop through each select box to get selected employee IDs
-            $('select[name^="service_"]').each(function() {
-                selectedEmployeeData.push({
-                    service_id: $(this).attr('name').match(/\d+/)[
-                    0], // Extract the service ID from the name attribute
-                    employee_id: $(this).val() // Get the selected employee
-                });
-            });
-
-            // Get start times by looping through inputs with the same name (arrays)
-            let startSlaTimes = $('input[name="start_time_sla[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let startPlannedTimes = $('input[name="start_time_pln[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let startActualTimes = $('input[name="start_time_act[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            // Get release times
-            let releaseSlaDates = $('input[name="release_time_sla[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let releasePlannedTimes = $('input[name="release_time_pln[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let releaseActualTimes = $('input[name="release_time_act[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            var flightId = $('#flight_id').val() ?? '';
-            var airlineId = $('#airline_id').val() ?? '';
-
-            // Perform the AJAX request
-            $.ajax({
-                url: '/api/flight-watch/update_flight_staff_list',
-                type: 'POST',
-                data: {
-                    _token: $('meta[name="csrf-token"]').attr('content'),
-                    employee_data: JSON.stringify(selectedEmployeeData),
-                    'start_sla_date[]': startSlaTimes,
-                    'start_planned_time[]': startPlannedTimes,
-                    'start_actual_time[]': startActualTimes,
-                    'release_sla_date[]': releaseSlaDates,
-                    'release_planned_time[]': releasePlannedTimes,
-                    'release_actual_time[]': releaseActualTimes,
-                    flightId: flightId,
-                    airlineId: airlineId
-
-                },
-                traditional: true, // Send arrays properly
-                success: function(response) {
-                    $('#loader').hide();
-                    //alert('Data saved successfully!');
-                    // setTimeout(function() {
-                    //     location.reload(); // Refresh the page
-                    // }, 3000);
-                },
-                error: function(response) {
-                    console.error('Error:', response); // Log the error response
-                    $('#loader').hide();
-                    // alert('An error occurred while saving the data.');
-                }
-            });
-        });
-
-
-
-    });
 
     $(function() {
 
