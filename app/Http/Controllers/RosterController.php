@@ -88,6 +88,8 @@ class RosterController extends Controller
         $airlines = Airline::all();
         $sla = DB::table('services')->select('abbr', 'id')->get();
 
+        $handling_airlines = Airport::where('handling_airport', 1)->get();
+
         $QueryTabData = RosterServiceClient::join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->join('airline', 'roster_service_employee.airline_id', '=', 'airline.id')
             ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
@@ -164,7 +166,9 @@ class RosterController extends Controller
                     'selectedRoster',
                     'listData',
                     'sla',
-                    'QueryTabData' // This is the roster fetched using the decrypted ID
+                    'QueryTabData',
+                     'handling_airlines',
+
                 ));
 
                 // If needed, pass the selected roster or other details to the view
@@ -203,7 +207,8 @@ class RosterController extends Controller
                     'selectedRoster',
                     'listData',
                     'sla',
-                    'QueryTabData' // This is the roster fetched using the decrypted ID
+                    'QueryTabData',
+                      'handling_airlines'// This is the roster fetched using the decrypted ID
                 ));
 
                 // If needed, pass the selected roster or other details to the view
@@ -231,7 +236,6 @@ class RosterController extends Controller
 
 
 
-
             // dd($listData);
         // Pass all necessary data to the view, including the decrypted ID if available
         return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
@@ -246,7 +250,7 @@ class RosterController extends Controller
             'conditions',
             'airlines',
             'sla',
-            'QueryTabData','listData'
+            'QueryTabData','listData','handling_airlines'
         ));
     }
 
@@ -469,12 +473,23 @@ class RosterController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+
+    public function getEmployeesByAirport(Request $request)
+    {
+        // Fetch employees where the airport_id matches the selected airport
+        $employees = Employee::with(['user.airport'])
+            ->whereHas('user', function ($query) use ($request) {
+                $query->where('airport_id', $request->airport_id);
+            })->get();
+
+        return response()->json(['employees' => $employees]);
+    }
+
     public function store(Request $request)
     {
-        // dd($request->all());
         $validatedData = $request->validate([
             'employee_id.*' => 'required',
-            'condition_id.*' => 'required',
+            'condition_id.*' => 'required|integer',
             'airline_id.*' => 'required',
             'shift_id.*' => 'required',
             'time_in.*' => 'required|date_format:H:i',
@@ -482,9 +497,46 @@ class RosterController extends Controller
             'date.*' => 'required|date',
             'remarks.*' => 'nullable',
             'sla_id.*' => 'nullable|string',
+            'airport_id' => 'required|integer', // Validate the selected airport ID
         ]);
 
+        $timeIns = [];
+        $timeOuts = [];
 
+        // Populate timeIns and timeOuts for min and max calculation
+        foreach ($request->employee_id as $index => $employeeId) {
+            $date = $request->date[$index];
+            $timeIn = \Carbon\Carbon::parse($date . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
+            $timeOut = \Carbon\Carbon::parse($date . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+
+            $timeIns[] = $timeIn;
+            $timeOuts[] = $timeOut;
+        }
+
+        // Now that arrays are populated, find the minimum and maximum times
+        $minTimeIn = min($timeIns);
+        $maxTimeOut = max($timeOuts);
+
+        // Create the roster entry
+        $roster = Roster::create([
+            'from' => $minTimeIn,
+            'to' => $maxTimeOut,
+            'airline_id' => '-1', // Adjust this if needed
+            'created_at' => now(),
+            'updated_at' => now(),
+            'airport_id' => $request->airport_id, // Save the selected airport ID
+        ]);
+
+        // Create the roster service entry
+        $rosterService = RosterService::create([
+            'roster_id' => $roster->id,
+            'flight_id' => '-1', // Adjust this if needed
+            'service_id' => '-1', // Adjust this if needed
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        // Now create the RosterServiceClient entries
         foreach ($request->employee_id as $index => $employeeId) {
             $date = $request->date[$index];
             $timeIn = \Carbon\Carbon::parse($date . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
@@ -501,20 +553,18 @@ class RosterController extends Controller
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
-                // 'date' => \Carbon\Carbon::parse($request->date[$index])->format('Y-m-d'),
                 'date' => !empty($request->date[$index]) ? \Carbon\Carbon::parse($request->date[$index])->format('Y-m-d') : null,
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
                 'entry_time' => now(),
-                // 'user_id' => Auth::user()->id,
                 'user_id' => $userId,
                 'roster_type_id' => 2,
                 'is_active' => 1,
                 'updated_at' => null,
-
+                'roster_id' => $roster->id, // Use the created roster's ID
+                'roster_service_id' => $rosterService->id, // Use the created roster service's ID
             ]);
         }
-
 
         return redirect()->back()->with('success', 'Records saved successfully!');
     }
