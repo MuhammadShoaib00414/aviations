@@ -643,13 +643,13 @@ textarea:valid ~ label {
     border: 1px solid #00abf1 !important;
 }
 .checkbox-container:has(> input:disabled:checked)::after {
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
     background: green;
     display: inline-block;
     border-radius: 3px;
     color: white;
-    line-height: 18px;
+    line-height: 15px;
     position: relative;
     content: "✔";
     text-align: center;
@@ -956,4 +956,10 @@ table.dataTable thead > tr > th.sorting {
     padding: 2px 4px 2px 4px !important;
     border-radius: 0.2rem;
     font-size: 0.65rem !important;
+}
+.bgLightYellow{
+    background: #fff9cf !important;
+}
+.bgLightBlue{
+    background: #90cdff59 !important;
 }

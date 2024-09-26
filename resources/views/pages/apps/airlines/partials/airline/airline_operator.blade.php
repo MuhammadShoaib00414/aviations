@@ -184,7 +184,7 @@
                 Operatortables.ajax.reload();
             });
 
-            $(document).on('click', '.deleteBtn', function() {
+            $(document).on('click', '[id^="AirlineDelete"]', function() {
                 if (confirm('Are you sure you want to delete this item?')) {
                     var id = $(this).attr('data-id');
                     $.ajax({

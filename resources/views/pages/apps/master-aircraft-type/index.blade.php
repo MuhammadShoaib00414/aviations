@@ -5,13 +5,13 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" >Admin</a></li>
-                <li><a href="#" class="secondStep w-200px" >Master Aircraft Type</a></li>
+                <li><a href="#">Admin</a></li>
+                <li><a href="#" class="secondStep w-200px">Master Aircraft Type</a></li>
             </ul>
         </div>
     </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType" >
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add Master Aircraft Type
         </button>
@@ -24,19 +24,23 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search Master Aircraft Type">
+                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                    class="input rounded py-2 w-250px ps-15" placeholder="Search Master Aircraft Type">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export Report
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                             clipboard</a>
@@ -56,14 +60,16 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         Filters
                     </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                        id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -72,7 +78,8 @@
                             <section class="mb-10">
                                 <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -80,8 +87,10 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                    data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
                     </div>
@@ -94,11 +103,11 @@
         <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="masterAircraftTypeTable">
             <thead class="text-center">
                 <tr>
-                    <th  class="px-1 align-middle w-1">Id</th>
-                    <th  class="px-5 align-middle">Name</th>
-                    <th  class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th  class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
+                    <th class="px-1 align-middle w-1">Id</th>
+                    <th class="px-5 align-middle">Name</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                    <th class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -107,15 +116,17 @@
     </div>
 
     <!-- Add Modal Begin-->
-    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold" >
+                    <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         <span id="modalLable">Master Aircraft Type</span>
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -130,13 +141,15 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="iataInput">IATA</label>
                             <div class="input-group">
-                                <input type="text" class="rounded input" id="iataInput" maxlength="3" pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
+                                <input type="text" class="rounded input" id="iataInput" maxlength="3"
+                                    pattern="[A-Za-z0-9]{3}" title="IATA code must be 3 alphanumeric characters">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px" for="icaoInput">ICAO</label>
                             <div class="input-group">
-                                <input type="text" class="rounded input" id="icaoInput" maxlength="4" pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
+                                <input type="text" class="rounded input" id="icaoInput" maxlength="4"
+                                    pattern="[A-Za-z0-9]{4}" title="ICAO code must be 4 alphanumeric characters">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -163,16 +176,20 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">FCM Requirements</label>
                             <div class="input-group d-flex">
-                                <input type="number" class="rounded w-150px input" id="fcmMinInput" placeholder="minimum">
-                                <input type="number" class="rounded w-150px ms-4 input" id="fcmPolicyInput" placeholder="policy">
+                                <input type="number" class="rounded w-150px input" id="fcmMinInput"
+                                    placeholder="minimum">
+                                <input type="number" class="rounded w-150px ms-4 input" id="fcmPolicyInput"
+                                    placeholder="policy">
                             </div>
                         </div>
                         <input type="hidden" id="editAircraftTypeId">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-200px">CCM Requirements</label>
                             <div class="input-group d-flex">
-                                <input type="number" class="rounded w-150px input" id="ccmMinInput" placeholder="minimum">
-                                <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput" placeholder="policy">
+                                <input type="number" class="rounded w-150px input" id="ccmMinInput"
+                                    placeholder="minimum">
+                                <input type="number" class="rounded w-150px ms-4 input" id="ccmPolicyInput"
+                                    placeholder="policy">
                             </div>
                         </div>
                     </div>
@@ -189,187 +206,167 @@
     <!-- Add Modal End-->
 
     @push('scripts')
-    <script>
-        $(document).ready(function() {
-            var ATtable =   $('#masterAircraftTypeTable').DataTable({
-                "processing": true,
-                "serverSide": true,
-                "ajax": "{{ route('admin.master-aircraft-type.index') }}",
-                "pageLength": 500,
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns:2,
-                },
-                "columns": [{
-                        "data": "id"
+        <script>
+            $(document).ready(function() {
+                var ATtable = $('#masterAircraftTypeTable').DataTable({
+                    "processing": true,
+                    "serverSide": true,
+                    "ajax": "{{ route('admin.master-aircraft-type.index') }}",
+                    "pageLength": 500,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2,
                     },
-                    {
-                        "data": "name",
-                        "class": "text-nowrap text-start"
-                    },
-                    {
-                        "data": "iata"
-                    },
-                    {
-                        "data": "icao"
-                    },
-                    {
-                        "data": null,
-                        "class": "text-nowrap text-center",
-                        "orderable": false,
-                        "searchable": false,
-                        "render": function(data, type, row) {
-                            var editBtnId = 'editBtn_' + row.id;
-                            var deleteBtnId = 'deleteBtn_' + row.id;
-                            return '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>' +
-                                '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                    "columns": [{
+                            "data": "id"
+                        },
+                        {
+                            "data": "name",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "iata"
+                        },
+                        {
+                            "data": "icao"
+                        },
+                        {
+                            "data": null,
+                            "class": "text-nowrap text-center",
+                            "orderable": false,
+                            "searchable": false,
+                            "render": function(data, type, row) {
+                                var editBtnId = 'editBtn_' + row.id;
+                                var deleteBtnId = 'deleteBtn_' + row.id;
+                                return '<button id="' + editBtnId +
+                                    '" class="editBtn rounded-start" onclick="editMasterAircraftType(' +
+                                    row.id + ')">Edit</button>' +
+                                    '<button id="' + deleteBtnId +
+                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                    '">Delete</button>';
+                            }
+
                         }
-
-                    }
-                ]
-            });
-            $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
-                var searchText = $(this).val();
-                ATtable.search(searchText).draw();
-            });
-
-            $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
-                var id = $(this).data('id');
-
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You are about to delete this record.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                    ]
+                });
+                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+                    var searchText = $(this).val();
+                    ATtable.search(searchText).draw();
+                });
+                $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
+                    if (confirm('Are you sure you want to delete this Aircraft Type?')) {
+                        var id = $(this).data('id');
                         $.ajax({
                             url: '/master-aircraft-type/delete/' + id,
-                            type: 'DELETE',
+                            type: 'POST',
+                            data: {
+                                '_method': 'DELETE'
+                            },
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                toastr.success('Have fun storming the castle!', 'Miracle Max Says')
-                                $('#masterAircraftTypeTable').DataTable().ajax.reload();
+                                // Operatortables.ajax.reload();
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 1000);
                             },
                             error: function(xhr, status, error) {
-
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to delete record: ' + error
-                                });
+                                console.error('Error deleting aircraft Type:', error);
+                                toastr.error("Failed to delete aircraft Type.");
                             }
                         });
                     }
                 });
+                $(document).on('click', '#addMasterAircraftType', function(e) {
+                    $(this).find('input').val('');
+                    $('#editAircraftTypeId').val('');
+                    $("#modalLable").text("Add Master Aircraft Type");
+                    $("#actionBtn").text("Add");
+                    $("#addMasterAircraftTypeModal").modal('show');
+                });
             });
 
-            $(document).on('click','#addMasterAircraftType', function (e) {
-                $(this).find('input').val('');
-                $('#editAircraftTypeId').val('');
-                $("#modalLable").text("Add Master Aircraft Type");
-                $("#actionBtn").text("Add");
-                $("#addMasterAircraftTypeModal").modal('show');
-            });
-        });
+            function editMasterAircraftType(id) {
+                $.ajax({
+                    url: '/master-aircraft-type/edit/' + id,
+                    type: 'GET',
+                    success: function(response) {
+                        $('#editAircraftTypeId').val(response.id);
+                        $('#nameInput').val(response.name);
+                        $('#iataInput').val(response.iata);
+                        $('#icaoInput').val(response.icao);
+                        $('#fInput').val(response.config_a);
+                        $('#cInput').val(response.config_c);
+                        $('#wInput').val(response.config_w);
+                        $('#yInput').val(response.config_y);
+                        $('#fcmMinInput').val(response.min_fcm);
+                        $('#fcmPolicyInput').val(response.policy_fcm);
+                        $('#ccmMinInput').val(response.min_ccm);
+                        $('#ccmPolicyInput').val(response.policy_ccm);
+                        $("#modalLable").text("Edit Master Aircraft Type")
+                        $("#actionBtn").text("Update");
 
-        function editMasterAircraftType(id) {
-            $.ajax({
-                url: '/master-aircraft-type/edit/' + id,
-                type: 'GET',
-                success: function(response) {
-                    $('#editAircraftTypeId').val(response.id);
-                    $('#nameInput').val(response.name);
-                    $('#iataInput').val(response.iata);
-                    $('#icaoInput').val(response.icao);
-                    $('#fInput').val(response.config_a);
-                    $('#cInput').val(response.config_c);
-                    $('#wInput').val(response.config_w);
-                    $('#yInput').val(response.config_y);
-                    $('#fcmMinInput').val(response.min_fcm);
-                    $('#fcmPolicyInput').val(response.policy_fcm);
-                    $('#ccmMinInput').val(response.min_ccm);
-                    $('#ccmPolicyInput').val(response.policy_ccm);
-                    $("#modalLable").text("Edit Master Aircraft Type")
-                    $("#actionBtn").text("Update");
+                        $('#addMasterAircraftTypeModal').modal('show');
+                        
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching aircraft type:', error);
+                    }
+                });
+            }
 
-                    $('#addMasterAircraftTypeModal').modal('show');
-                },
-                error: function(xhr, status, error) {
-                    console.error('Error fetching aircraft type:', error);
-                }
-            });
-        }
+            function Aircrafttype_save() {
+                const id = document.getElementById('editAircraftTypeId').value;
+                const name = document.getElementById('nameInput').value;
+                const iata = document.getElementById('iataInput').value;
+                const icao = document.getElementById('icaoInput').value;
+                const f = document.getElementById('fInput').value;
+                const c = document.getElementById('cInput').value;
+                const w = document.getElementById('wInput').value;
+                const y = document.getElementById('yInput').value;
+                const fcmMin = document.getElementById('fcmMinInput').value;
+                const fcmPolicy = document.getElementById('fcmPolicyInput').value;
+                const ccmMin = document.getElementById('ccmMinInput').value;
+                const ccmPolicy = document.getElementById('ccmPolicyInput').value;
 
-        function Aircrafttype_save() {
-            const id = document.getElementById('editAircraftTypeId').value;
-            const name = document.getElementById('nameInput').value;
-            const iata = document.getElementById('iataInput').value;
-            const icao = document.getElementById('icaoInput').value;
-            const f = document.getElementById('fInput').value;
-            const c = document.getElementById('cInput').value;
-            const w = document.getElementById('wInput').value;
-            const y = document.getElementById('yInput').value;
-            const fcmMin = document.getElementById('fcmMinInput').value;
-            const fcmPolicy = document.getElementById('fcmPolicyInput').value;
-            const ccmMin = document.getElementById('ccmMinInput').value;
-            const ccmPolicy = document.getElementById('ccmPolicyInput').value;
+                const payload = {
+                    id: id,
+                    name: name,
+                    iata: iata,
+                    icao: icao,
+                    f: f,
+                    c: c,
+                    w: w,
+                    y: y,
+                    fcmMin: fcmMin,
+                    fcmPolicy: fcmPolicy,
+                    ccmMin: ccmMin,
+                    ccmPolicy: ccmPolicy
+                };
 
-            const payload = {
-                id: id,
-                name: name,
-                iata: iata,
-                icao: icao,
-                f: f,
-                c: c,
-                w: w,
-                y: y,
-                fcmMin: fcmMin,
-                fcmPolicy: fcmPolicy,
-                ccmMin: ccmMin,
-                ccmPolicy: ccmPolicy
-            };
+                const method = id ? 'PUT' : 'POST';
 
-            const method = id ? 'PUT' : 'POST';
-
-            $.ajax({
-                type: method,
-                url: '/master-aircraft-type/' + (id ? 'update/' + id : 'add'),
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                data: JSON.stringify(payload),
-                contentType: 'application/json',
-                success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: 'Master Aircraft type ' + (id ? 'updated' : 'saved') + ' successfully',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    $('#masterAircraftTypeTable').DataTable().ajax.reload();
-                    $('#addMasterAircraftTypeModal').modal('hide');
-                },
-                error: function(xhr, status, error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'Failed to ' + (id ? 'update' : 'save') + ' aircraft type'
-                    });
-                }
-            });
-        }
-
-
-    </script>
+                $.ajax({
+                    type: method,
+                    url: '/master-aircraft-type/' + (id ? 'update/' + id : 'add'),
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: JSON.stringify(payload),
+                    contentType: 'application/json',
+                    success: function(response) {
+                        setTimeout(function() {
+                            location.reload();
+                        }, 1000);
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
+                        toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                    }
+                });
+            }
+        </script>
     @endpush
 </x-default-layout>

@@ -28,7 +28,7 @@ class MasterAircraftTypeController extends Controller
 
     public function save(Request $request)
     {
-        try {
+        // try {
             $validatedData = $request->validate([
                 'name' => 'required|string',
                 'iata' => 'required|string',
@@ -58,10 +58,11 @@ class MasterAircraftTypeController extends Controller
 
             $masterAircraftType->save();
 
-            return response()->json(['message' => 'Master aircraft type saved successfully'], 201);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+            return redirect()->back()->with('success', 'Master aircraft type ' . ($request ? 'created' : 'updated') . ' successfully');
+        // }
+        // catch (\Exception $e) {
+        //     return response()->json(['error' => 'Internal server error'], 500);
+        // }
     }
 
     public function edit($id)
@@ -107,7 +108,7 @@ class MasterAircraftTypeController extends Controller
 
             $masterAircraftType->save();
 
-            return response()->json(['message' => 'Master Aircraft type updated successfully'], 200);
+            // return redirect()->route('master-aircraft-type.index')->with('success', 'Aircraft type successfully updated');
         } catch (\Exception $e) {
             return response()->json(['error' => 'Internal server error'], 500);
         }
@@ -120,10 +121,10 @@ class MasterAircraftTypeController extends Controller
             $aircraftType = MasterAircraftType::findOrFail($id);
             $aircraftType->delete();
             // return response()->json(['message' => 'Master Aircraft type deleted successfully'], 200);
-            return redirect()->back()->with('success', 'Position deleted successfully');
+            return redirect()->back()->with('success', 'Aircraft Type successfully deleted.');
 
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to delete aircraft type'], 500);
+            return redirect()->back()->with('error', 'Aircraft Type not found!');
         }
     }
 }

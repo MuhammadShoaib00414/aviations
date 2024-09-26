@@ -432,10 +432,9 @@ class AircraftController extends Controller
             }
 
             $aircraft->delete();
-
-            return response()->json(['message' => 'Aircraft type deleted successfully'], 200);
+            return redirect()->back()->with('success', 'Aircraft Regstration successfully deleted.');
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to delete aircraft'], 500);
+            return redirect()->back()->with('error', 'Aircraft Regstration not found!');
         }
     }
 
