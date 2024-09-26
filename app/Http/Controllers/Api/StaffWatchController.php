@@ -3,46 +3,23 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Resources\FlightWatchModalResource;
-use App\Models\Admin\Aircraft;
-use App\Models\Admin\AircraftType;
-use App\Models\Admin\Airline;
-use App\Models\Admin\AirlineSlaService;
-use App\Models\Admin\Flight;
-use App\Models\Admin\IMAPMsgs;
-use App\Models\Admin\Messages;
-use App\Models\Catering;
-use App\Models\FlightSectorLdm;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
-use App\Models\HRM\RosterService;
 use App\Models\HRM\RosterServiceClient;
-use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
-use App\Models\Admin\FlightDelays;
-use App\Models\TRC;
 use App\Models\Admin\Airport;
 use App\Models\Admin\FlightSequences;
-use App\Models\Admin\FlightDayPairing;
-use App\Models\Admin\FlightNumber;
-use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\Auth;
-use DateTime;
 
 class StaffWatchController extends Controller
 {
     public function getTimelineData(Request $request) {
 
-        $h_airports             = Airport::where('handling_airport',1)->pluck('id')->toArray();
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $airline_id             = $request->get('airline');
         $airport_id             = $request->get('airport');
-        $currentDate            = Carbon::now();
         $jsonData               = [];
         $flights                = [];
         $response               = [];
@@ -191,7 +168,7 @@ class StaffWatchController extends Controller
         }
 
         $roster_service_employee_date = $startDate->format('d-M-y');
-        $departureFlightsQuery = DB::table('airline_sla_services')
+        $departure_flights = DB::table('airline_sla_services')
                 ->select(
                     'airline_sla_services.id as service_id',
                     'airline_sla_services.name',
@@ -234,7 +211,7 @@ class StaffWatchController extends Controller
                 ->groupBy('roster_services.flight_id', 'roster_services.service_id');
             });
 
-        $arrivalFlightsQuery = DB::table('airline_sla_services')
+        $arrival_flights = DB::table('airline_sla_services')
             ->select(
                 'airline_sla_services.id as service_id',
                 'airline_sla_services.name',
@@ -277,7 +254,7 @@ class StaffWatchController extends Controller
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
                 
                 });
-        $sla_flights = $departureFlightsQuery->unionAll($arrivalFlightsQuery)->get();
+        $sla_flights = $departure_flights->unionAll($arrival_flights)->get();
 
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
