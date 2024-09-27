@@ -36,10 +36,11 @@
     @if (isset($departureCombinedData))
         <form id="saveReportForm" method="POST">
             @csrf
-            <input type="hidden" name="airport_id" value="{{ $airportId }}">
+            <input type="hidden" name="airport_id" id="airport_id" value="{{ $airportId }}">
             <input type="hidden" name="airline_ids[]" id="airline_ids" value="{{ implode(',', $airline_ids) }}">
-            <input type="hidden" name="fromDate" value="{{ $fromDate }}">
-            <input type="hidden" name="toDate" value="{{ $toDate }}">
+            <input type="hidden" name="fromDate" id="from_date" value="{{ $fromDate }}">
+            <input type="hidden" name="toDate" id="to_date" value="{{ $toDate }}">
+            <input type="hidden" name="time_zone" id="time_zone" value="{{ $time_zone }}">
 
             @php    $currentDate = null; @endphp
             <div id="flight-container">
@@ -175,12 +176,10 @@
 
                         <!-- @endif -->
                 @endforeach
-                {{ $departureFlights->nextPageUrl()}}
-                <!-- <a href="{{ $departureFlights->nextPageUrl() }}" class="btn btn-primary">Next</a> -->
-                <input type="text" value="{{ $departureFlights->nextPageUrl() }}" id="paginateData">
+                <!-- <a href="" class="btn btn-primary">Next</a> -->
+                {{-- <input type="text" value="" id="paginateData"> --}}
 
             </div>
-
 
         </form>
     @endif
@@ -192,24 +191,25 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        @if(isset($departureCombinedData) && !$departureCombinedData->isEmpty())
-            let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
-        @else
-            let nextPageUrl = $('#paginateData').val();
-        @endif
+        
+        // @if(isset($departureCombinedData) && !$departureCombinedData->isEmpty())
+        //     let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
+        // @else
+        //     let nextPageUrl = $('#paginateData').val();
+        // @endif
 
         // Infinite Scroll Handler
-        window.onscroll = function () {
-            console.log('a', window.innerHeight + window.scrollY);
-            console.log('b', document.body.offsetHeight);
-            console.log('c', $('#paginateData').val());
-            var nextPageUrl = $('#paginateData').val();
-            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
-                if (nextPageUrl) {
-                    loadMoreFlights(nextPageUrl);
-                }
-            }
-        };
+        // window.onscroll = function () {
+        //     console.log('a', window.innerHeight + window.scrollY);
+        //     console.log('b', document.body.offsetHeight);
+        //     console.log('c', $('#paginateData').val());
+        //     var nextPageUrl = $('#paginateData').val();
+        //     if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+        //         if (nextPageUrl) {
+        //             loadMoreFlights(nextPageUrl);
+        //         }
+        //     }
+        // };
 
         function loadMoreFlights(url) {
             console.log("Loading next flights from URL: ", url); // Check URL before the request is made

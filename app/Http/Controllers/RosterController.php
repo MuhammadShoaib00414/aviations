@@ -265,7 +265,7 @@ class RosterController extends Controller
         // $fromDate = '2024-08-01'; // From date
         // $toDate = '2024-09-27'; // To date
         // $airline_ids = json_decode($airline_ids, true);
-
+        // dd($request->all());
         $validated = $request->validate([
             'airport_id' => 'required|exists:airports,id',
             'airline_ids' => 'required|array',
@@ -290,7 +290,8 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(15); // Pagination
+                ->paginate(20); // Pagination
+                // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
                 ->leftJoin('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
@@ -325,22 +326,34 @@ class RosterController extends Controller
             }
         
         $include_roster_staff = $request->include_roster_staff;
-        // dd($departureCombinedData);P
+        // dd($departureFlights);
         $airportName = Airport::find($airportId);
+        $nextPageUrl = $departureFlights->nextPageUrl();
+        $lastPage = $departureFlights->lastPage();
+        $time_zone = $request->time_zone;
+        $html = view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact(
+            'departureFlights',
+            'departureCombinedData',
+            'employees',
+            'airportName',
+            'airportId',
+            'airline_ids',
+            'fromDate',
+            'toDate',
+            'employeeDetails',
+            'include_roster_staff',
+            'time_zone',
+            'nextPageUrl'  
+        ))->render();
         return response()->json([
-            'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact(
-                'departureFlights',
-                'departureCombinedData',
-                'employees',
-                'airportName',
-                'airportId',
-                'airline_ids',
-                'fromDate',
-                'toDate',
-                'employeeDetails',
-                'include_roster_staff'
-            ))->render(),
-            'nextPage' => $departureFlights->nextPageUrl() // Updated to use the paginated data's nextPageUrl
+            'html' => $html,
+            'nextPageUrl' => $nextPageUrl, 
+            'lastPage' => $lastPage,
+            'airportId' => $airportId,
+            'airline_ids' => $airline_ids,
+            'fromDate' => $fromDate,
+            'toDate' => $toDate,
+            'time_zone' => $time_zone
         ]);
     }
 

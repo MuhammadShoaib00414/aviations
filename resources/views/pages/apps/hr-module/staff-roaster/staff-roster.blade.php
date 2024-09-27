@@ -277,6 +277,17 @@
                 <div id="reportResult">
                     @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                 </div>
+                
+                <input type="hidden" name="airport_id" id="airport_id" value="">
+                <input type="hidden" name="airline_ids[]" id="airline_ids" value="">
+                <input type="hidden" name="fromDate" id="from_date" value="">
+                <input type="hidden" name="toDate" id="to_date" value="">
+                <input type="hidden" name="time_zone" id="time_zone" value="">
+
+                <button id="loadMoreBtn" class="btn btn-primary" data-next-page="">
+                    Load More
+                </button>
+
                 @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
 
             </div>
@@ -792,6 +803,20 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            
+
+        function initializeMultiSelect()
+        {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+        }
                 function initDateTimePicker() {
         $(".datetimepicker-input").datetimepicker({
             format:'Y-m-d H:i',
@@ -852,10 +877,21 @@
                         data: $('#generateReportForm').serialize(),
                         success: function(response) {
                             // Hide loader
+                            if(response.nextPageUrl){
+                            $('#loadMoreBtn').show();
+                            } else {
+                                $('#loadMoreBtn').hide();
+                            }
                             $('#loader').hide();
-
+                            $('#airport_id').val(response.airportId);
+                            $('#airline_ids').val(response.airline_ids);
+                            $('#from_date').val(response.fromDate);
+                            $('#to_date').val(response.toDate);
+                            $('#time_zone').val(response.time_zone);
+                            $('#loadMoreBtn').data('next-page', response.nextPageUrl);
                             if (response.html) {
                                 $('#reportResult').html(response.html);
+
                                 $('.multiselect').multiselect({
                                     columns: 1,
                                     texts: {
@@ -891,6 +927,59 @@
                         }
 
                     });
+                });
+            });
+
+            
+            $(document).ready(function() {
+                // Initially hide the button if no next page is provided
+                let nextPageUrl = $('#loadMoreBtn').data('next-page');
+                if (!nextPageUrl) {
+                    $('#loadMoreBtn').hide(); // Hide the button if no next page is available
+                } else {
+                    $('#loadMoreBtn').show();
+                }
+                let currentPage = 1;
+                // Handle the Load More button click
+                $(document).on('click', '#loadMoreBtn', function() {
+                    currentPage++;
+                    let nextPageUrl = $(this).data('next-page');
+
+                    if (nextPageUrl) {
+                        $.ajax({
+                            url: nextPageUrl,
+                            method: 'POST',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                airport_id: $('#airport_id').val(), // Preserving validated airport_id
+                                airline_ids: $('#airline_ids').val().split(','), // Preserving validated airline_ids
+                                from_date: $('#from_date').val(), // Can be omitted on page > 1
+                                to_date: $('#to_date').val(), // Can be omitted on page > 1
+                                time_zone: $('#time_zone').val(),
+                                page: currentPage // Sending page for pagination
+                            },
+                            beforeSend: function() {
+                                $('#loadMoreBtn').text('Loading...').attr('disabled', true); // Disable button during loading
+                            },
+                            success: function(response) {
+                                // Append the new flights data to the existing flight container
+                                $('#flight-container').append(response.html);
+                                initializeMultiSelect();
+                                // Update the next page URL or hide the button if no more data
+                                if (response.nextPageUrl) {
+                                    $('#loadMoreBtn').data('next-page', response.nextPageUrl);
+                                    $('#loadMoreBtn').text('Load More').attr('disabled', false); // Re-enable the button
+                                } else {
+                                    $('#loadMoreBtn').hide(); // No more data, hide the button
+                                }
+
+                            },
+                            error: function() {
+                                alert('Something went wrong! Please try again.');
+                                $('#loadMoreBtn').text('Load More').attr('disabled', false); // Re-enable the button on error
+                            }
+                        });
+                    }
                 });
             });
             document.getElementById('loadFlightsBtn').addEventListener('click', function() {
