@@ -32,6 +32,7 @@
             cursor: pointer;
         }
     </style>
+
     @if (isset($departureCombinedData))
         <form id="saveReportForm" method="POST">
             @csrf
@@ -41,133 +42,144 @@
             <input type="hidden" name="toDate" value="{{ $toDate }}">
 
             @php    $currentDate = null; @endphp
-            @foreach ($departureCombinedData as $flight)
-                @php
-                    $isDeparture = $flight->departure_airport_id == $airportId;
-                    $isArrival = $flight->arrival_airport_id == $airportId;
-                    $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
-                    $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                    $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
-                    $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
-                    $hasService = false; // Initialize flag
-                @endphp
+            <div id="flight-container">
+                @foreach ($departureCombinedData as $flight)
 
-                @if ($currentDate !== $flightDate)
-                    @if ($currentDate !== null)
-                        <hr>
-                    @endif
-                    <h3>{{ $flightDate }}</h3>
-                    @php            $currentDate = $flightDate; @endphp
-                @endif
-
-                {{-- Check for services in the flight --}}
-                @foreach ($flight->services as $service)
-                    @php
-                        $rosterService = \DB::table('roster_services')
-                            ->where('flight_id', $flight->id)
-                            ->where('service_id', $service->id)
-                            ->first();
-                    @endphp
-
-                    @if (
-                                ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
-                            )
                         @php
-                            $hasService = true; // Service found, set flag to true
+                            $isDeparture = $flight->departure_airport_id == $airportId;
+                            $isArrival = $flight->arrival_airport_id == $airportId;
+                            $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
+                            $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                            $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
+                            $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+                            $hasService = false; // Initialize flag
                         @endphp
-                        @break
 
-                      
-                    @endif
-                @endforeach
+                        @if ($currentDate !== $flightDate)
+                            @if ($currentDate !== null)
+                                <hr>
+                            @endif
+                            <h3>{{ $flightDate }}</h3>
+                            @php           
+                                 $currentDate = $flightDate; 
+                             @endphp
+                        @endif
 
-                {{-- Show flight details only if a service exists --}}
-                <!-- @if ($hasService) -->
-                    <div class="row flight-row">
-                        <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
-
-                        <!-- Flight Details -->
-                        <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                            <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-x-lg" viewBox="0 0 16 16">
-                                    <path
-                                        d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
-                                </svg>
-                            </div>
-
-                            {{ $loop->iteration }}.
-                            /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
-                            ({{ $departure_airport->iata_code ?? 'N/A' }} -
-                            {{ $arrival_airport->iata_code ?? 'N/A' }})
-                            {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
-
-
-                        </div>
-                        <br>
-
-                        <!-- Display services -->
+                        {{-- Check for services in the flight --}}
                         @foreach ($flight->services as $service)
                             @php
                                 $rosterService = \DB::table('roster_services')
                                     ->where('flight_id', $flight->id)
                                     ->where('service_id', $service->id)
                                     ->first();
-
-                                $selected_employee_ids = [];
-                                if ($rosterService) {
-                                    $selected_employee_ids = \DB::table('roster_service_employee')
-                                        ->where('roster_service_id', $rosterService->id)
-                                        ->pluck('employee_id')
-                                        ->toArray();
-                                }
-
                             @endphp
 
                             @if (
-                                        ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                        ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                        ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
-                                    )
-                                <div class="col-lg-3 mt-2 col-sm-6 d-flex">
-                                    <div
-                                        class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                        {{ $service->service_abbr }}
-                                    </div>
-                                    
-                                    <div class="input-group w-175px ms-3 align-items-style">
-                                    <span class="sla-staff-required">Required:
-                                        {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req : '') }}
-                                        --}}
-                                        @if($isArrival)
-                                           {{$service->arr_staff_req  ?? 0 }}
-                                        @else
-                                         {{$service->dep_staff_req ?? 0}}
-                                        @endif
-                                    </span>
-                                        <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
-                                            required>
-                                            @foreach ($employees as $employee)
-                                                @php                        $userDetails = $employeeDetails->get($employee->id);
-                                                    $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
-                                                @endphp
-                                                @if ($userDetails)
-                                                    <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
-                                                        {{ $userDetails->first_name }} -
-                                                        {{ $userDetails->last_name }}
-                                                    </option>
-                                                @endif
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
+                                    ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
+                                )
+                                @php
+                                    $hasService = true; // Service found, set flag to true
+                                @endphp
+                                @break
+
+
                             @endif
                         @endforeach
-                    </div>
-                <!-- @endif -->
-            @endforeach
+
+                        {{-- Show flight details only if a service exists --}}
+                        <!-- @if ($hasService) -->
+                        <div class="row flight-row">
+                            <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
+
+                            <!-- Flight Details -->
+                            <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
+                                <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-x-lg" viewBox="0 0 16 16">
+                                        <path
+                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+                                    </svg>
+                                </div>
+
+                                {{ $loop->iteration }}.
+                                /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
+                                ({{ $departure_airport->iata_code ?? 'N/A' }} -
+                                {{ $arrival_airport->iata_code ?? 'N/A' }})
+                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
+
+
+                            </div>
+                            <br>
+
+                            <!-- Display services -->
+                            @foreach ($flight->services as $service)
+                                    @php
+                                        $rosterService = \DB::table('roster_services')
+                                            ->where('flight_id', $flight->id)
+                                            ->where('service_id', $service->id)
+                                            ->first();
+
+                                        $selected_employee_ids = [];
+                                        if ($rosterService) {
+                                            $selected_employee_ids = \DB::table('roster_service_employee')
+                                                ->where('roster_service_id', $rosterService->id)
+                                                ->pluck('employee_id')
+                                                ->toArray();
+                                        }
+
+                                    @endphp
+
+                                    @if (
+                                            ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
+                                        )
+                                            <div class="col-lg-3 mt-2 col-sm-6 d-flex">
+                                                <div
+                                                    class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
+                                                    {{ $service->service_abbr }}
+                                                </div>
+
+                                                <div class="input-group w-175px ms-3 align-items-style">
+                                                    <span class="sla-staff-required">Required:
+                                                        {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req :
+                                                        '') }}
+                                                        --}}
+                                                        @if($isArrival)
+                                                            {{$service->arr_staff_req ?? 0 }}
+                                                        @else
+                                                            {{$service->dep_staff_req ?? 0}}
+                                                        @endif
+                                                    </span>
+                                                    <select name="service_{{ $service->id }}_users[]" multiple
+                                                        class="input rounded multiselect h-20px" required>
+                                                        @foreach ($employees as $employee)
+                                                                    @php                    $userDetails = $employeeDetails->get($employee->id);
+                                                                        $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                                    @endphp
+                                                                    @if ($userDetails)
+                                                                        <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
+                                                                            {{ $userDetails->first_name }} -
+                                                                            {{ $userDetails->last_name }}
+                                                                        </option>
+                                                                    @endif
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                    @endif
+                            @endforeach
+                        </div>
+
+                        <!-- @endif -->
+                @endforeach
+                {{ $departureFlights->nextPageUrl()}}
+                <!-- <a href="{{ $departureFlights->nextPageUrl() }}" class="btn btn-primary">Next</a> -->
+                <input type="text" value="{{ $departureFlights->nextPageUrl() }}" id="paginateData">
+
+            </div>
 
 
         </form>
@@ -180,38 +192,87 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        // Get all select elements with the class 'service-employee-select'
-        const serviceSelectElements = document.querySelectorAll('.service-employee-select');
+        @if(isset($departureCombinedData) && !$departureCombinedData->isEmpty())
+            let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
+        @else
+            let nextPageUrl = $('#paginateData').val();
+        @endif
 
-        // Iterate over each select element and populate the employee options
-        serviceSelectElements.forEach(function(selectElement) {
-            const serviceId = selectElement.getAttribute('data-service-id'); // Get the service ID
-            populateEmployeeOptions(selectElement, serviceId); // Call the function to append options
-        });
-    });
-
-    // Function to append employee options to the select element
-    function populateEmployeeOptions(selectElement, serviceId) {
-        // Iterate over the employees data
-        employeesData.forEach(function(employee) {
-            // Create an option element
-            const option = document.createElement('option');
-            option.value = employee.id; // Set employee ID as value
-            option.textContent = `${employee.first_name} - ${employee.last_name}`; // Set employee name as text
-
-            // Optionally check if the employee is already selected for the service
-            const isSelected = /* Logic to check if the employee is already selected for this service */
-                false; // Replace this with actual logic
-            if (isSelected) {
-                option.selected = true;
+        // Infinite Scroll Handler
+        window.onscroll = function () {
+            console.log('a', window.innerHeight + window.scrollY);
+            console.log('b', document.body.offsetHeight);
+            console.log('c', $('#paginateData').val());
+            var nextPageUrl = $('#paginateData').val();
+            if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+                if (nextPageUrl) {
+                    loadMoreFlights(nextPageUrl);
+                }
             }
+        };
 
-            // Append the option to the select element
-            selectElement.appendChild(option);
+        function loadMoreFlights(url) {
+            console.log("Loading next flights from URL: ", url); // Check URL before the request is made
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}' // Pass CSRF token as part of the data payload
+                },
+                success: function (response) {
+                    // Check if the response contains HTML to append and a nextPage URL
+                    if (response.html) {
+                        $('#flight-container').append(response.html); // Append new data
+                        nextPageUrl = response.nextPage; // Update the next page URL
+                        console.log("Next page URL updated to: ", nextPageUrl); // Log next page URL for debugging
+                    } else {
+                        nextPageUrl = null; // Stop loading if no more data
+                        console.log("No more data. Stopping scroll.");
+                    }
+                },
+                error: function () {
+                    console.log('Failed to load more flights.');
+                }
+            });
+        }
+
+
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Get all select elements with the class 'service-employee-select'
+            const serviceSelectElements = document.querySelectorAll('.service-employee-select');
+
+            // Iterate over each select element and populate the employee options
+            serviceSelectElements.forEach(function (selectElement) {
+                const serviceId = selectElement.getAttribute('data-service-id'); // Get the service ID
+                populateEmployeeOptions(selectElement, serviceId); // Call the function to append options
+            });
         });
-    }
-</script>
+
+        // Function to append employee options to the select element
+        function populateEmployeeOptions(selectElement, serviceId) {
+            // Iterate over the employees data
+            employeesData.forEach(function (employee) {
+                // Create an option element
+                const option = document.createElement('option');
+                option.value = employee.id; // Set employee ID as value
+                option.textContent = `${employee.first_name} - ${employee.last_name}`; // Set employee name as text
+
+                // Optionally check if the employee is already selected for the service
+                const isSelected = /* Logic to check if the employee is already selected for this service */
+                    false; // Replace this with actual logic
+                if (isSelected) {
+                    option.selected = true;
+                }
+
+                // Append the option to the select element
+                selectElement.appendChild(option);
+            });
+        }
+    </script>
 
     <script>
         $(document).ready(function () {
@@ -322,7 +383,7 @@
     </script>
 @endpush
 <style>
-    .align-items-style{
+    .align-items-style {
         position: relative;
         top: -21px;
     }

@@ -513,6 +513,7 @@
     </div>
     <div class="tab-pane fade  " id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
+            @include('pages.apps.hr-module.staff-roaster.partial.flights')
         </div>
     </div>
     <div class="tab-pane fade  " id="SettingsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">

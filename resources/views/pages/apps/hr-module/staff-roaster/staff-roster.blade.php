@@ -180,7 +180,7 @@
                     <div class="row mt-4">
                         <div class="col-lg-2 col-sm-6">
                             <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Staff Setting
+                                Staff Settings
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 d-flex">
