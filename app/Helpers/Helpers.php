@@ -4275,6 +4275,13 @@ if (!function_exists('decimalToTime')) {
 
                             if (!empty($flight_data) && !empty($flight_data['scheduled_out']) and ($flight_q->std === "" || $flight_q->std === null)) {
                                 $update_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
+
+                                if($flight_q->created_by_email === 0){
+                                    $update_data['created_by_email'] = 13;
+                                }else if($flight_q->created_by_email === 1){
+                                    $update_data['created_by_email'] = 13;
+                                }
+
                                 $history_data['std'] = Carbon::parse($flight_data['scheduled_out'])->toDateTimeString();
                                 $history_data['old_std'] = $flight_q->std;
                             }
