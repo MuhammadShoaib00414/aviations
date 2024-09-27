@@ -248,6 +248,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // By Staff
         Route::get('/get-staff-data', [StaffReportController::class, 'getbyStaffReport']);
 
+        // Office Duty Report
+        Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
         // By Airline Report
         Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
 
@@ -683,6 +686,22 @@ Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('fli
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();
     flightSequenceStoreNew($date);
+    return "Done";
+});
+
+Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
+    $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flight = App\Models\Admin\Flight::select('id')->where('is_processed', 0)
+                ->whereNotNull('airline_id')
+                ->whereNotNull('aircraft_id')
+                ->whereNotNull('arrival_airport_id')
+                ->whereIn('arrival_airport_id',$h_airports)
+                ->whereDate('scheduled_arrival_time', '>=', Carbon::now()->format('Y-m-d'))
+                ->orderBy('scheduled_arrival_time','ASC')
+                ->first();
+    if($flight && function_exists('getFlightDataByAircraftReg')) {
+        getFlightDataByAircraftReg($flight->id);
+    }
     return "Done";
 });
 

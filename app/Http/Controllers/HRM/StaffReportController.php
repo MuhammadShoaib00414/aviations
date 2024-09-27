@@ -8,6 +8,7 @@ use App\Models\Admin\Flight;
 use App\Models\Admin\LicenseApproval;
 use App\Models\HRM\AttachLicense;
 use App\Models\HRM\Company;
+use App\Models\HRM\Condition;
 use App\Models\HRM\Employee;
 use App\Models\HRM\License;
 use App\Models\Admin\Airline;
@@ -18,6 +19,7 @@ use App\Models\HRM\RosterService;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\Service;
 use App\Models\Admin\Sla;
+use App\Models\HRM\StaffBreak;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 
@@ -409,119 +411,7 @@ class StaffReportController extends Controller
     }
 
     // by Staff Report
-//    public function getbyStaffReport(Request $request)
-//    {
-//        $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])->get();
-//
-//        // Get unique employee IDs from the roster service clients
-//        $uniqueEmployeeIds = $rosterServiceClients->pluck('employee_id')->unique();
-//
-//        // Fetch employee details for the unique IDs
-//        $uniqueEmployees = Employee::whereIn('id', $uniqueEmployeeIds)->get();
-//
-//        $data = $uniqueEmployees->map(function ($employee, $index) use ($rosterServiceClients) {
-//
-//
-//            $rosterServiceClient = $rosterServiceClients->firstWhere('employee_id', $employee->id);
-//
-//            // Roster
-//            $roster = Roster::where('id', $rosterServiceClient->roster_id)->first();
-//
-//            //Get Designation
-//             $designation = $employee->position->name ?? '-';
-//
-//            //Get Company
-//            $company = Company::where('id', $employee->company_id)->first();
-//            $companyName = $company->name ?? '-';
-//
-//            //Get Airport Base
-//
-//            $airport = Airport::where('id', $roster->airport_id)->first();
-//            $base = $airport->iata_code ?? '-';
-//
-//            $employeeRosters = $rosterServiceClients->where('employee_id', $employee->id);
-////            dd($employeeRosters);
-//
-//            // Initialize total planned hours and overlapping hours
-//            $totalPlannedHours = 0;
-//            $overlappingHours = 0;
-//
-//            // Store time periods to check overlaps
-//            $timePeriods = [];
-//
-//            foreach ($employeeRosters as $rosterClient) {
-//                // Parse start and end times
-//                $startTime = Carbon::parse($rosterClient->start_time);
-//                $endTime = Carbon::parse($rosterClient->end_time);
-//
-//                // Calculate hours for this service and add to total planned hours
-//                $serviceHours = $endTime->diffInHours($startTime);
-//                $totalPlannedHours += $serviceHours;
-//
-//
-//                // Store this service period in time periods for overlap checking
-//                $timePeriods[] = ['start' => $startTime, 'end' => $endTime];
-//            }
-//
-//
-//            // Check for overlapping hours between all time periods
-//            foreach ($timePeriods as $i => $period1) {
-//                for ($j = $i + 1; $j < count($timePeriods); $j++) {
-//                    $period2 = $timePeriods[$j];
-//
-//                    // Check if the periods overlap
-//                    if ($period1['end']->gt($period2['start']) && $period1['start']->lt($period2['end'])) {
-//                        // Calculate overlap duration
-//                        $overlapStart = $period1['start']->max($period2['start']);
-//                        $overlapEnd = $period1['end']->min($period2['end']);
-//                        $overlapDuration = $overlapEnd->diffInHours($overlapStart);
-//
-//                        // Add the overlapping hours
-//                        $overlappingHours += $overlapDuration;
-//                    }
-//                }
-//            }
-//
-//            // Calculate planned hours with and without overlap
-//            $plannedHoursWithOverlap = $totalPlannedHours;
-//            $plannedHoursWithoutOverlap = $totalPlannedHours - $overlappingHours;
-//
-//
-////            dd($plannedHoursWithOverlap);
-//            dd($plannedHoursWithoutOverlap);
-//
-//
-//
-//
-//            // Calculate hours and other required fields as needed
-//            return [
-//                'no' => $index + 1,
-//                'staff_no' => $employee->employee_id ?? '-',
-//                'first_name' => $employee->first_name ?? '-',
-//                'last_name' => $employee->last_name ?? '-',
-//                'position' => $designation,
-//                'cost_center' => $employee->cost_center ?? '-',
-//                'company' => $companyName,
-//                'base' =>$base,
-//                'pf' => $rosterServiceClient->pf ?? '-',
-//                'planned_hours_with_overlap' => 'calculate planned hours here', // Add your logic here
-//                'planned_hours_without_overlap' => 'calculate planned hours here',
-//                'actual_hours_with_overlap' => 'calculate actual hours here',
-//                'actual_hours_without_overlap' => 'calculate actual hours here',
-//                'roster_hours_planned_with_overlap' => 'calculate planned hours here',
-//                'roster_hours_planned_without_overlap' => 'calculate planned hours here',
-//                'roster_hours_actual_with_overlap' => 'calculate roster actual hours here',
-//                'roster_hours_actual_without_overlap' => 'calculate roster actual hours here',
-//                'office_breaks' => 'calculate office breaks here',
-//                'total_hours' => 'calculate total hours here'
-//            ];
-//        });
-//
-//        // Return the data as a JSON response
-//        return response()->json([
-//            'data' => $data
-//        ]);
-//    }
+
 
     public function getbyStaffReport(Request $request)
     {
@@ -534,7 +424,6 @@ class StaffReportController extends Controller
         $uniqueEmployees = Employee::whereIn('id', $uniqueEmployeeIds)->get();
 
         $data = $uniqueEmployees->map(function ($employee, $index) use ($rosterServiceClients) {
-
 
             $rosterServiceClient = $rosterServiceClients->firstWhere('employee_id', $employee->id);
 
@@ -553,55 +442,235 @@ class StaffReportController extends Controller
             $airport = Airport::where('id', $roster->airport_id)->first();
             $base = $airport->iata_code ?? '-';
 
-            $totalPlannedHours = 0;
-            $overlappingHours = 0;
+            // Calculate hours and other required fields as needed
 
-            if ($roster->type == "Manual Roster") {
-                $rosterEmployee = RosterServiceClient::where('roster_id', $roster->id)->get();
+            // Calculate without overlap time
+            // Initialize variables for calculating without overlap and with overlap times
+            $withoutOverlap = 0;
+            $withoutActualOverlap = 0;
+            $services = [];
+            $actualServices = [];
 
-                // Map roster services into start and end times
-                $services = $rosterEmployee->map(function ($client) {
-                    return [
-                        'start_time' => Carbon::parse($client->time_in),
-                        'end_time' => Carbon::parse($client->time_out)
-                    ];
-                });
+//            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)->get();
 
-//                dd($services);
+            $manualRosterType = 'Manual Roster'; // Assuming 'Manual Roster' is the type name
 
-                // Calculate total planned hours and detect overlaps
-                foreach ($services as $i => $service1) {
-
-
-                    $totalPlannedHours += $service1['end_time']->diffInHours($service1['start_time']);
-                    for ($j = $i + 1; $j < count($services); $j++) {
-                        $service2 = $services[$j];
-//                        dd($service2);
-
-                        // Check if services overlap
-                        if ($service1['end_time'] > $service2['start_time'] && $service1['start_time'] < $service2['end_time']) {
-                            $overlapStart = max($service1['start_time'], $service2['start_time']);
-                            $overlapEnd = min($service1['end_time'], $service2['end_time']);
-                            $overlappingHours += $overlapEnd->diffInHours($overlapStart);
-                        }
-                    }
+            // Get all employees who belong to a roster with type 'Manual Roster'
+            $manualRosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+                ->whereHas('roster', function ($query) use ($manualRosterType) {
+                    $query->where('type', '=', $manualRosterType);
+                })->get();
 
 
-                }
-//                dd($totalPlannedHours);
-//                dd($overlappingHours);
+            foreach ($manualRosterEmployees as $rosterEmployee) {
+                $startTime = Carbon::parse($rosterEmployee->time_in);
+                $endTime = Carbon::parse($rosterEmployee->time_out);
+                $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+                $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
+
+                // Calculate time without overlap for planned hours
+                $withoutOverlap += $endTime->diffInMinutes($startTime);
+
+                // Calculate time without overlap for actual hours
+                $withoutActualOverlap += $actualEndTime->diffInMinutes($actualTime);
+
+                // Collect start and end times for planned hours
+                $services[] = [
+                    'start_datetime' => $startTime,
+                    'end_datetime' => $endTime,
+                ];
+
+                // Collect start and end times for actual hours
+                $actualServices[] = [
+                    'start_datetime' => $actualTime,
+                    'end_datetime' => $actualEndTime,
+                ];
             }
 
-            // Calculate planned hours with and without overlap
-            $rosterHoursPlannedWithOverlap = $totalPlannedHours - $overlappingHours;
-            $rosterHoursPlannedWithoutOverlap = $totalPlannedHours;
+            // Sort services by start time for planned hours
+            usort($services, function ($a, $b) {
+                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+            });
+
+            // Sort services by start time for actual hours
+            usort($actualServices, function ($a, $b) {
+                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+            });
+
+            // Calculate planned hours with overlap
+            $totalTimeSpentMinutes = 0;
+            $lastEndTime = Carbon::createFromTimestamp(0);
+
+            foreach ($services as $service) {
+                $start = $service['start_datetime'];
+                $end = $service['end_datetime'];
+
+                if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                    $start = $lastEndTime;
+                }
+
+                if ($start->lt($end)) {
+                    $totalTimeSpentMinutes += $start->diffInMinutes($end);
+                }
+
+                $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+            }
+
+            // Calculate actual hours with overlap
+            $totalActualTimeSpentMinutes = 0;
+            $lastActualEndTime = Carbon::createFromTimestamp(0);
+
+            foreach ($actualServices as $actualService) {
+                $actualStart = $actualService['start_datetime'];
+                $actualEnd = $actualService['end_datetime'];
+
+                if ($lastActualEndTime !== null && $actualStart->lt($lastActualEndTime)) {
+                    $actualStart = $lastActualEndTime;
+                }
+
+                if ($actualStart->lt($actualEnd)) {
+                    $totalActualTimeSpentMinutes += $actualStart->diffInMinutes($actualEnd);
+                }
+
+                $lastActualEndTime = $actualEnd->gt($lastActualEndTime) ? $actualEnd : $lastActualEndTime;
+            }
+
+            // Format times into hours and minutes
+            $plannedWithoutOverlap = sprintf('%02d:%02d', floor($withoutOverlap / 60), $withoutOverlap % 60);
+            $plannedWithOverlap = sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60);
+
+            $actualWithoutOverlap = sprintf('%02d:%02d', floor($withoutActualOverlap / 60), $withoutActualOverlap % 60);
+            $actualWithOverlap = sprintf('%02d:%02d', floor($totalActualTimeSpentMinutes / 60), $totalActualTimeSpentMinutes % 60);
+
+            // Calculate office Planned Hours and Actual Hours
+
+            $withoutOfficeOverlap = 0;
+            $withoutOfficeActualOverlap = 0;
+            $officeservices = [];
+            $officeactualServices = [];
+
+            $officeRosterType = '2'; // Assuming '1' represents the office roster type
+            $officeRosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+                ->whereHas('roster', function ($query) use ($officeRosterType) {
+                    $query->where('type', '=', $officeRosterType);
+                    $query->where('status', '=', '1');
+                })->get();
+
+            foreach ($officeRosterEmployees as $rosterEmployee) {
+                $startTime = Carbon::parse($rosterEmployee->time_in);
+                $endTime = Carbon::parse($rosterEmployee->time_out);
+                $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+                $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
+
+                // Calculate time without overlap for planned hours
+                $withoutOfficeOverlap += $endTime->diffInMinutes($startTime);
+
+                // Calculate time without overlap for actual hours
+                $withoutOfficeActualOverlap += $actualEndTime->diffInMinutes($actualTime);
+
+                // Collect start and end times for planned hours
+                $officeservices[] = [
+                    'start_datetime' => $startTime,
+                    'end_datetime' => $endTime,
+                ];
+
+                // Collect start and end times for actual hours
+                $officeactualServices[] = [
+                    'start_datetime' => $actualTime,
+                    'end_datetime' => $actualEndTime,
+                ];
+            }
+
+            // Sort services by start time for planned hours
+            usort($officeservices, function ($a, $b) {
+                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+            });
+
+            // Sort services by start time for actual hours
+            usort($officeactualServices, function ($a, $b) {
+                return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+            });
+
+            // Calculate planned hours with overlap
+            $totalTimeSpentMinutes = 0;
+            $lastEndTime = Carbon::createFromTimestamp(0);
+
+            foreach ($officeservices as $service) {
+                $start = $service['start_datetime'];
+                $end = $service['end_datetime'];
+
+                if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                    $start = $lastEndTime;
+                }
+
+                if ($start->lt($end)) {
+                    $totalTimeSpentMinutes += $start->diffInMinutes($end);
+                }
+
+                $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+            }
+
+            // Calculate actual hours with overlap
+            $totalActualTimeSpentMinutes = 0;
+            $lastActualEndTime = Carbon::createFromTimestamp(0);
+
+            foreach ($officeactualServices as $actualService) {
+                $actualStart = $actualService['start_datetime'];
+                $actualEnd = $actualService['end_datetime'];
+
+                if ($lastActualEndTime !== null && $actualStart->lt($lastActualEndTime)) {
+                    $actualStart = $lastActualEndTime;
+                }
+
+                if ($actualStart->lt($actualEnd)) {
+                    $totalActualTimeSpentMinutes += $actualStart->diffInMinutes($actualEnd);
+                }
+
+                $lastActualEndTime = $actualEnd->gt($lastActualEndTime) ? $actualEnd : $lastActualEndTime;
+            }
+
+            // Format times into hours and minutes
+            $plannedOfficeWithoutOverlap = sprintf('%02d:%02d', floor($withoutOfficeOverlap / 60), $withoutOfficeOverlap % 60);
+            $plannedOfficeWithOverlap = sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60);
+
+            $actualOfficeWithoutOverlap = sprintf('%02d:%02d', floor($withoutOfficeActualOverlap / 60), $withoutOfficeActualOverlap % 60);
+            $actualOfficeWithOverlap = sprintf('%02d:%02d', floor($totalActualTimeSpentMinutes / 60), $totalActualTimeSpentMinutes % 60);
+
+            // Calculate Break Time
+            $rosterEmp= RosterServiceClient::where('employee_id', $employee->id)->get();
+            $totalBreakHours = 0;
+            $totalBreakMinutes = 0;
+            foreach ($rosterEmp as $rosterEmployee) {
+                $breaks = StaffBreak::where('roster_service_employee_id', $rosterEmployee->id)->get();
+                foreach ($breaks as $break) {
+                    $breakStart = Carbon::parse($break->from);
+                    $breakEnd = Carbon::parse($break->to);
+                    $totalBreakHours += $breakEnd->diffInHours($breakStart);
+                    $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+                }
+            }
+
+            $totalBreakHours = floor($totalBreakMinutes / 60);
+            $totalBreakMinutes = $totalBreakMinutes % 60;
+            $totalBreakTime = sprintf('%02d:%02d', $totalBreakHours, $totalBreakMinutes);
 
 
 
+            // Total hours calculation
+            $totalHours = $this->calculateTotalHours([
+                $plannedWithOverlap,
+                $plannedWithoutOverlap,
+                $actualWithOverlap,
+                $actualWithoutOverlap,
 
-//            dd($totalPlannedHours);
+                $plannedOfficeWithOverlap,
+                $plannedOfficeWithoutOverlap,
+                $actualOfficeWithOverlap,
+                $actualOfficeWithoutOverlap,
 
-//            dd($rosterHoursPlannedWithOverlap);
+                $totalBreakTime,
+            ]);
+
 
 
             // Calculate hours and other required fields as needed
@@ -615,16 +684,116 @@ class StaffReportController extends Controller
                 'company' => $companyName,
                 'base' =>$base,
                 'pf' => $rosterServiceClient->pf ?? '-',
-                'planned_hours_with_overlap' => 'calculate planned hours here', // Add your logic here
-                'planned_hours_without_overlap' => 'calculate planned hours here',
-                'actual_hours_with_overlap' => 'calculate actual hours here',
-                'actual_hours_without_overlap' => 'calculate actual hours here',
-                'roster_hours_planned_with_overlap' => $rosterHoursPlannedWithOverlap,
-                'roster_hours_planned_without_overlap' => $rosterHoursPlannedWithoutOverlap,
-                'roster_hours_actual_with_overlap' => 'calculate roster actual hours here',
-                'roster_hours_actual_without_overlap' => 'calculate roster actual hours here',
-                'office_breaks' => 'calculate office breaks here',
-                'total_hours' => 'calculate total hours here'
+                'planned_hours_with_overlap' =>$plannedOfficeWithOverlap,
+                'planned_hours_without_overlap' =>$plannedOfficeWithoutOverlap,
+                'actual_hours_with_overlap' => $actualOfficeWithOverlap,
+                'actual_hours_without_overlap' =>   $actualOfficeWithOverlap,
+                'roster_hours_planned_with_overlap' => $plannedWithOverlap,
+                'roster_hours_planned_without_overlap' => $plannedWithoutOverlap,
+                'roster_hours_actual_with_overlap' => $actualWithOverlap,
+                'roster_hours_actual_without_overlap' => $actualWithoutOverlap,
+                'office_breaks' =>$totalBreakTime,
+                'total_hours' => $totalHours,
+            ];
+        });
+
+        // Return the data as a JSON response
+        return response()->json([
+            'data' => $data
+        ]);
+    }
+
+
+
+    // Calculate total hours
+    private function calculateTotalHours($times)
+    {
+        // Convert each time to minutes and sum them
+        $totalMinutes = array_reduce($times, function ($carry, $time) {
+            list($hours, $minutes) = explode(':', $time);
+            return $carry + ($hours * 60) + $minutes;
+        }, 0);
+
+        // Convert total minutes back to HH:MM format
+        return sprintf('%02d:%02d', floor($totalMinutes / 60), $totalMinutes % 60);
+    }
+
+
+    // Office Duty Report
+    public function getOfficeDutyReport()
+    {
+        $officeRosterType = '2';
+        $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])
+            ->whereHas('roster', function ($query) use ($officeRosterType) {
+                $query->where('type', '=', $officeRosterType);
+                $query->where('status', '=', '1');
+            })->get();
+
+
+        // Get unique employee IDs from the roster service clients
+        $uniqueEmployeeIds = $rosterServiceClients->pluck('employee_id')->unique();
+
+
+        // Fetch employee details for the unique IDs
+        $uniqueEmployees = Employee::whereIn('id', $uniqueEmployeeIds)->get();
+
+        $data = $uniqueEmployees->map(function ($employee, $index) use ($rosterServiceClients) {
+
+            $rosterServiceClient = $rosterServiceClients->firstWhere('employee_id', $employee->id);
+
+            // Roster
+            $roster = Roster::where('id', $rosterServiceClient->roster_id)->first();
+
+            //Get Designation
+            $designation = $employee->position->name ?? '-';
+
+            //Get Company
+            $company = Company::where('id', $employee->company_id)->first();
+            $companyName = $company->name ?? '-';
+
+            //Get Airport Base
+
+            $airport = Airport::where('id', $roster->airport_id)->first();
+            $base = $airport->iata_code ?? '-';
+
+            // Show Duty
+            $condition = Condition::where('id', $rosterServiceClient->condition_id)->first();
+            $conditionName = $condition->name ?? '-';
+
+            // Show Planned From & To
+            $plannedFrom = Carbon::parse($rosterServiceClient->time_in)->format('d-m-y H:i');
+            $plannedTo = Carbon::parse($rosterServiceClient->time_out)->format('d-m-y H:i');
+
+            // Calculate Planned Duration
+            $plannedDuration = Carbon::parse($rosterServiceClient->time_in)->diffInHours(Carbon::parse($rosterServiceClient->time_out));
+
+            // Actual From & To
+            $actualFrom =  $rosterServiceClient->actual_time_in ? Carbon::parse($rosterServiceClient->actual_time_in)->format('d-m-y H:i') : '-';
+            $actualTo = $rosterServiceClient->actual_time_out ? Carbon::parse($rosterServiceClient->actual_time_out)->format('d-m-y H:i') : '-';
+
+            // Calculate Actual Duration
+            $actualDuration = $rosterServiceClient->actual_time_in ? Carbon::parse($rosterServiceClient->actual_time_in)->diffInHours(Carbon::parse($rosterServiceClient->actual_time_out)) : '-';
+
+
+
+            return [
+                'no' => $index + 1,
+                'staff_no' => $employee->employee_id ?? '-',
+                'first_name' => $employee->first_name ?? '-',
+                'last_name' => $employee->last_name ?? '-',
+                'position' => $designation,
+                'cost_center' => $employee->cost_center ?? '-',
+                'company' => $companyName,
+                'base' =>$base,
+                 'duty'=>$conditionName,
+                'planned_from' =>$plannedFrom,
+                'planned_to' =>$plannedTo,
+                'planned_duration' => $plannedDuration,
+                'actual_from' =>   $actualFrom,
+                'actual_to' => $actualTo,
+                'actual_duration' => $actualDuration,
+                'remarks' => $rosterServiceClient->remark ?? '-',
+                'created_at' => $rosterServiceClient->created_at->format('d-m-y H:i'),
             ];
         });
 
@@ -696,9 +865,6 @@ class StaffReportController extends Controller
         });
 
         return response()->json([
-            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
-            'recordsTotal' => $rosters->count(),  // Total records count
-            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
             'data' => $data  // Your processed data array
         ]);
     }
@@ -761,10 +927,7 @@ class StaffReportController extends Controller
         }
 
         return response()->json([
-            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
-            'recordsTotal' => $rosters->count(),  // Total records count
-            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
-            'data' => $data  // Your processed data array
+              'data' => $data  // Your processed data array
         ]);
     }
 
@@ -848,9 +1011,6 @@ class StaffReportController extends Controller
         }
 
         return response()->json([
-            'draw' => $request->input('draw'),  // Include the draw count from the DataTables request
-            'recordsTotal' => $rosters->count(),  // Total records count
-            'recordsFiltered' => $rosters->count(),  // Total filtered count (can be the same as total in this case)
             'data' => $data  // Your processed data array
         ]);
     }

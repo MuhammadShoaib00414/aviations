@@ -759,7 +759,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="officeDutyTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -787,172 +787,9 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>1010</td>
-                                <td>Donald</td>
-                                <td>Liam</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Adaora</td>
-                                <td>Lens</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
 
 
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Ali</td>
-                                <td>Khan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
 
-
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Linda</td>
-                                <td>John</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jackie</td>
-                                <td>Chan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jennifer</td>
-                                <td>Jack</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Peter</td>
-                                <td>Krause</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1555,6 +1392,11 @@
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
                     ajax: {
                         url: '/get-staff-data',
                         type: 'GET',
@@ -1590,13 +1432,58 @@
             }
         });
 
+        // By Office Duty Report
+        $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#officeDutyTable')) {
+                $('#officeDutyTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
+                    ajax: {
+                        url: '/get-office-duty-data',
+                        type: 'GET',
+                        dataType: 'json',
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching office duty data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'no', title: 'No' },
+                        { data: 'staff_no', title: 'Staff No' },
+                        { data: 'first_name', title: 'First Name' },
+                        { data: 'last_name', title: 'Last Name' },
+                        { data: 'position', title: 'Position' },
+                        { data: 'cost_center', title: 'Cost Center' },
+                        { data: 'company', title: 'Company' },
+                        { data: 'base', title: 'Base' },
+                        { data: 'duty', title: 'Duty' },
+                        { data: 'planned_from', title: 'Planned From' },
+                        { data: 'planned_to', title: 'Planned To' },
+                        { data: 'planned_duration', title: 'PLN-Duration' },
+                        { data: 'actual_from', title: 'Actual From' },
+                        { data: 'actual_to', title: 'Actual To' },
+                        { data: 'actual_duration', title: 'ACT-Duration' },
+                        { data: 'remarks', title: 'Remarks' },
+                        { data: 'created_at', title: 'Created At' }
+                    ]
+                });
+            } else {
+                $('#officeDutyTable').DataTable().ajax.reload();
+            }
+        });
+
         // By Airline Report
         $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#airlineDataTable')) {
                 $('#airlineDataTable').DataTable({
                     processing: true,
-                    serverSide: true,  // Enable server-side processing for large datasets
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -1629,12 +1516,11 @@
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#flightDataTable')) {
               var flighttable= $('#flightDataTable').DataTable({
-                    processing: true,
-                    serverSide: true,  // Enable server-side processing for large datasets
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                  processing: true,
+                  searching: true,
+                  paging: true,
+                  pageLength: 500,
+                  lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: '/get-flight-data',  // AJAX route for fetching flight data
                         type: 'GET',
@@ -1670,7 +1556,6 @@
 
             byFlightDate= $('#byFlightDateTable').DataTable({
                 processing: true,
-                serverSide: true,  // Enable server-side processing for large datasets
                 searching: true,
                 paging: true,
                 pageLength: 500,

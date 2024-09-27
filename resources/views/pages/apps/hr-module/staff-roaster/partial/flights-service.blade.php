@@ -1,83 +1,84 @@
+@push('styles')
+@endpush
+<div class="row">
+
     @push('styles')
-    @endpush
-    <div class="row">
-
-        @push('styles')
-            <style>
-                .input:focus~label,
-                input:valid~label,
-                select:valid~label,
-                textarea:valid~label {
-                    transform: translateY(0%) scale(0.8);
-                }
-
-                div.ms-options-wrap {
-                    width: 155px !important;
-                }
-
-                .input:focus~label,
-                input:valid~label,
-                select:valid~label,
-                textarea:valid~label {
-                    transform: translateY(0%) scale(0.8);
-                }
-
-                div.ms-options-wrap {
-                    width: 155px !important;
-                }
-            </style>
-            <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
-        @endpush
-
         <style>
-            .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
-                cursor: pointer;
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
             }
         </style>
-        @if (isset($departureCombinedData))
-            <form id="saveReportForm" method="POST">
-                @csrf <!-- Include CSRF token for security -->
-                <input type="hidden" name="airport_id" value="{{ $airportId }}">
-                <input type="hidden" name="airline_ids[]" id="airline_ids" value="{{ implode(',', $airline_ids) }}">
-                <input type="hidden" name="fromDate" value="{{ $fromDate }}">
-                <input type="hidden" name="toDate" value="{{ $toDate }}">
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+    @endpush
 
-                @php $currentDate = null; @endphp
-                @foreach ($departureCombinedData as $flight)
+    <style>
+        .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
+            cursor: pointer;
+        }
+    </style>
+    @if (isset($departureCombinedData))
+        <form id="saveReportForm" method="POST">
+            @csrf <!-- Include CSRF token for security -->
+            <input type="hidden" name="airport_id" value="{{ $airportId }}">
+            <input type="hidden" name="airline_ids[]" id="airline_ids" value="{{ implode(',', $airline_ids) }}">
+            <input type="hidden" name="fromDate" value="{{ $fromDate }}">
+            <input type="hidden" name="toDate" value="{{ $toDate }}">
+
+            @php    $currentDate = null; @endphp
+            @foreach ($departureCombinedData as $flight)
+                @php
+                    $isDeparture = $flight->departure_airport_id == $airportId;
+                    $isArrival = $flight->arrival_airport_id == $airportId;
+                    $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
+                    $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                    $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
+                    $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+                    $hasService = false; // Initialize flag
+                @endphp
+
+                @if ($currentDate !== $flightDate)
+                    @if ($currentDate !== null)
+                        <hr>
+                    @endif
+                    <h3>{{ $flightDate }}</h3>
+                    @php            $currentDate = $flightDate; @endphp
+                @endif
+
+                {{-- Check for services in the flight --}}
+                @foreach ($flight->services as $service)
                     @php
-                        $isDeparture = $flight->departure_airport_id == $airportId;
-                        $isArrival = $flight->arrival_airport_id == $airportId;
-                        $flightDate = \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y');
-                        $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                        $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
-                        $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
-                        $hasService = false; // Initialize flag
+                        $rosterService = \DB::table('roster_services')
+                            ->where('flight_id', $flight->id)
+                            ->where('service_id', $service->id)
+                            ->first();
                     @endphp
 
-                    @if ($currentDate !== $flightDate)
-                        @if ($currentDate !== null)
-                            <hr>
-                        @endif
-                        <h3>{{ $flightDate }}</h3>
-                        @php $currentDate = $flightDate; @endphp
-                    @endif
-
-                    {{-- Check for services in the flight --}}
-                    @foreach ($flight->services as $service)
-                        @php
-                            $rosterService = \DB::table('roster_services')
-                                ->where('flight_id', $flight->id)
-                                ->where('service_id', $service->id)
-                                ->first();
-                        @endphp
-
-                        @if (
-                            ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                    @if (
+                                ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
                                 ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
-                            @php
-                                $hasService = true; // Service found, set flag to true
-                            @endphp
+                                ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                            )
+                        @php
+                            $hasService = true; // Service found, set flag to true
+                        @endphp
                         @break
 
                         {{-- Stop further checking if at least one service is found --}}
@@ -85,16 +86,15 @@
                 @endforeach
 
                 {{-- Show flight details only if a service exists --}}
-                @if ($hasService)
+                <!-- @if ($hasService) -->
                     <div class="row flight-row">
                         <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
                         <!-- Flight Details -->
                         <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                            <div
-                                class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                    fill="currentColor" class="bi bi-x-lg" viewBox="0 0 16 16">
+                            <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-x-lg" viewBox="0 0 16 16">
                                     <path
                                         d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
                                 </svg>
@@ -105,6 +105,8 @@
                             ({{ $departure_airport->iata_code ?? 'N/A' }} -
                             {{ $arrival_airport->iata_code ?? 'N/A' }})
                             {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
+
+
                         </div>
                         <br>
 
@@ -127,24 +129,34 @@
                             @endphp
 
                             @if (
-                                ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
+                                        ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                        ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                        ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id)
+                                    )
                                 <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                     <div
                                         class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
                                         {{ $service->service_abbr }}
                                     </div>
-                                    <div class="input-group w-175px ms-3">
-                                        <select name="service_{{ $service->id }}_users[]" multiple
-                                            class="input rounded multiselect h-20px" required>
+                                    
+                                    <div class="input-group w-175px ms-3 align-items-style">
+                                    <span class="sla-staff-required">Required:
+                                        {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req : '') }}
+                                        --}}
+                                        @if($isArrival)
+                                           {{$service->arr_staff_req  ?? 0 }}
+                                        @else
+                                         {{$service->dep_staff_req ?? 0}}
+                                        @endif
+                                    </span>
+                                        <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
+                                            required>
                                             @foreach ($employees as $employee)
-                                                @php $userDetails = $employeeDetails->get($employee->id);
-                                                   $emp_id  = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                @php                        $userDetails = $employeeDetails->get($employee->id);
+                                                    $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
                                                 @endphp
                                                 @if ($userDetails)
-                                                    <option value="{{ $employee->id }}"
-                                                     {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
+                                                    <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
                                                         {{ $userDetails->first_name }} -
                                                         {{ $userDetails->last_name }}
                                                     </option>
@@ -156,7 +168,7 @@
                             @endif
                         @endforeach
                     </div>
-                @endif
+                <!-- @endif -->
             @endforeach
 
 
@@ -166,28 +178,29 @@
 </div>
 
 @push('scripts')
-    {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
+    {{--
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $(".toggleTable").hide();
-            $(".toggleRow").click(function() {
+            $(".toggleRow").click(function () {
                 $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
             });
         });
     </script>
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Handle delete button click
-            $('.deleteBtn').on('click', function() {
+            $('.deleteBtn').on('click', function () {
                 // Find the parent row and remove it
                 $(this).closest('.flight-row').remove();
             });
         });
 
-        $(document).ready(function() {
-            $('#saveReportButton').on('click', function(event) {
+        $(document).ready(function () {
+            $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
                 var formData = new FormData();
                 var hasValidFlight = false;
@@ -207,14 +220,14 @@
                 formData.append('airline_license', $('input[name="airline_license"]').val());
 
                 // Loop through each flight row
-                $('#saveReportForm .row').each(function() {
+                $('#saveReportForm .row').each(function () {
                     var row = $(this);
                     var flightId = row.find('input[name="flight_ids[]"]').val();
 
                     var hasSelectedUsers = false;
 
                     // Loop through each service for the flight
-                    row.find('select[name^="service_"]').each(function() {
+                    row.find('select[name^="service_"]').each(function () {
                         var serviceSelect = $(this);
                         var selectedUsers = serviceSelect.val(); // Get selected user IDs
                         var serviceId = serviceSelect.attr('name').split('_')[
@@ -226,7 +239,7 @@
                             // Append flight_id, service_id, and users_id[] to FormData
                             formData.append('flight_ids[]', flightId);
                             formData.append(`service_ids[${flightId}][]`, serviceId);
-                            selectedUsers.forEach(function(userId) {
+                            selectedUsers.forEach(function (userId) {
                                 formData.append(
                                     `users_ids[${flightId}][${serviceId}][]`,
                                     userId);
@@ -247,13 +260,13 @@
                         data: formData,
                         processData: false,
                         contentType: false,
-                        success: function(response) {
+                        success: function (response) {
                             // Handle success
                             $('#loader').hide();
                             location
                                 .reload(); // Optionally reload the page or handle success response
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             // Handle error
                             if (xhr.status === 422) {
                                 let errors = JSON.parse(xhr.responseText).errors;
@@ -276,3 +289,9 @@
         });
     </script>
 @endpush
+<style>
+    .align-items-style{
+        position: relative;
+        top: -21px;
+    }
+</style>
