@@ -224,7 +224,6 @@ class Flight extends Model
         return $this->belongsTo(Airline::class, 'airline_id');
     }
 
-
     public function sector_ldm()
     {
         return $this->hasMany(FlightSectorLdm::class, 'flight_id');
