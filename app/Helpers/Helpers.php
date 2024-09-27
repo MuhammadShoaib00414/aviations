@@ -4118,7 +4118,7 @@ if (!function_exists('decimalToTime')) {
 
             $departure_airport_id   =   $flight->departure_airport_id;
             $arrival_airport_id     =   $flight->arrival_airport_id;
-            
+
             $pairing_flight  =   "";
             if (in_array($departure_airport_id, $h_airports)) {
                 if (!empty($flight->flightNumber)) {
@@ -4451,7 +4451,7 @@ if (!function_exists('decimalToTime')) {
                             }
 
                             if (!empty($flight_data) && !empty($flight_data['actual_on']) and ($flight_q->tdn === "" || $flight_q->tdn === null)) {
-                                $tdn = $flight_data['actual_on'];
+                                $tdn = Carbon::parse($flight_data['actual_on'])->toDateTimeString();
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;
 
