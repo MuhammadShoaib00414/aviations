@@ -85,10 +85,10 @@
             <thead class="text-center w-100">
             <tr class="align-middle w-100">
                 <th class="align-middle text-center" scope="col">No.</th>
-                <th scope="col" class="w-10">Decode</th>
-                <th scope="col" class="w-10">Name</th>
-                <th scope="col" class="w-10">Attached Licenses/Approvals</th>
-                <th scope="col" class="w-10">Actions</th>
+                <th scope="col" class="px-5">Decode</th>
+                <th scope="col" class="px-5">Name</th>
+                <th scope="col" class="px-5">Attached Licenses/Approvals</th>
+                <th scope="col" class="px-5">Actions</th>
             </tr>
             </thead>
             <tbody>
@@ -166,11 +166,6 @@
                 "processing": true,
                 "serverSide": true,
                 fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
                 "pageLength": 500,
                 "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
                 "columns": [
@@ -178,7 +173,7 @@
                     { "data": "name", "class": "text-nowrap" },
                     { "data": "abbr", "class": "text-nowrap" },
                     { "data": "licence_name", "class": "text-nowrap" },
-                    { "data": "action", "class": "text-nowrap", "orderable": false, "searchable": false }
+                    { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
                 ],
                 order: [[1, 'ASC']]
             });

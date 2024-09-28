@@ -3,79 +3,88 @@
         Department
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-<div class="d-flex align-items-start">
-    <div aria-label="Breadcrumb" class="steps rounded">
-        <ul class="d-flex mb-0 list-style-none ps-0">
-            <li><a href="#">Admin</a></li>
-            <li><a href="/departments" class="secondStep">Department</a></li>
+    <div class="d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="/departments" class="secondStep">Department</a></li>
 
-            @if (Request::is('leave-hierarchy*'))
-                <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
-            @endif
-            @if (Request::is('department-organisation*'))
-                <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
-            @endif
-            @if (Request::is('department-positions*'))
-                <li><a href="{{ url('department-positions') }}"> Positions</a></li>
-            @endif
-            @if (Request::is('leave-type*'))
-                <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
-            @endif
-            @if (Request::is('public-holiday*'))
-            <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
-        @endif
-            @if (Request::is('Shifts*'))
-            <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
-        @endif
+                @if (Request::is('leave-hierarchy*'))
+                    <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
+                @endif
+                @if (Request::is('department-organisation*'))
+                    <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
+                @endif
+                @if (Request::is('department-positions*'))
+                    <li><a href="{{ url('department-positions') }}"> Positions</a></li>
+                @endif
+                @if (Request::is('leave-type*'))
+                    <li><a href="{{ url('leave-type') }}"> Leave Type</a></li>
+                @endif
+                @if (Request::is('public-holiday*'))
+                    <li><a href="{{ url('public-holiday') }}"> Public holiday</a></li>
+                @endif
+                @if (Request::is('Shifts*'))
+                    <li><a href="{{ url('Shifts') }}"> Shifts</a></li>
+                @endif
+                @if (Request::is('Device-registration*'))
+                    <li><a href="{{ url('Device-registration') }}"> Device Registration</a></li>
+                @endif
+            </ul>
+        </div>
+    </div>
+    <div class="navigation mt-1">
+        <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('departments') }}">
+                    Department
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('department-organisation') }}">
+                    Organization
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('department-positions') }}">
+                    Positions
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('leave-hierarchy') }}">
+                    Leave Hierarchy
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('leave-type') }}">
+                    Leave Type
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('public-holiday') }}">
+                    Public Holiday
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('Shifts') }}">
+                    Shifts
+                </a>
+            </li>
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    href="{{ url('Device-registration') }}">
+                    Device Registration
+                </a>
+            </li>
         </ul>
     </div>
-</div>
-<div class="navigation mt-1">
-    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('departments') }}">
-                Department
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('department-organisation') }}">
-                Organization
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('department-positions') }}">
-                Positions
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('leave-hierarchy') }}">
-                Leave Hierarchy
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('leave-type') }}">
-                Leave Type
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('public-holiday') }}">
-                Public Holiday
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('Shifts') }}">
-                Shifts
-            </a>
-        </li>
-    </ul>
-</div>
 
     <div class="tab-content">
         <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"
@@ -184,7 +193,7 @@
                     </thead>
 
                     <tbody>
-                        @if(isset($departments) && count($departments) > 0)
+                        @if (isset($departments) && count($departments) > 0)
                             @foreach ($departments as $department)
                                 <tr>
                                     <td>{{ $loop->iteration }}</td>
@@ -193,38 +202,40 @@
                                     <td>
 
                                         @if ($department->sub_department)
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                            class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                            <path
-                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                            </path>
-                                        </svg>
-                                    @else
-                                        <i  style="color: #ff0000;">
-                                            <span class="">x</span>
-                                        </i>
-                                    @endif
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                                </path>
+                                            </svg>
+                                        @else
+                                            <i style="color: #ff0000;">
+                                                <span class="">x</span>
+                                            </i>
+                                        @endif
                                     </td>
                                     <td>
                                         @if ($department->library)
-                                        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                            class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                            <path
-                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                            </path>
-                                        </svg>
-                                    @else
-                                        <i  style="color: #ff0000;">
-                                            <span class="">x</span>
-                                        </i>
-                                    @endif
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+                                                class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
+                                                </path>
+                                            </svg>
+                                        @else
+                                            <i style="color: #ff0000;">
+                                                <span class="">x</span>
+                                            </i>
+                                        @endif
 
                                     </td>
                                     <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
                                     <td class="text-start">
-                                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                        <div class="btn-group btn-group-sx" role="group"
+                                            aria-label="Basic example">
                                             <a href="{{ url('organisation-department/' . $department->id) }}">
-                                                <button type="button" class="blueBtn rounded-start">Organisation</button>
+                                                <button type="button"
+                                                    class="blueBtn rounded-start">Organisation</button>
                                             </a>
                                             <button type="button" class="editBtn" data-bs-toggle="modal"
                                                 data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
@@ -239,7 +250,8 @@
                                             </a>
 
 
-                                            <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
+                                            <button type="button" class="deleteBtn rounded-end"
+                                                data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
 
                                         </div>
@@ -248,8 +260,9 @@
                                         method="POST">
                                         @csrf
                                         @method('PUT')
-                                        <div class="modal fade" id="editDepartment{{ $department->id }}" tabindex="-1"
-                                            role="dialog" aria-labelledby="editDepartmentLabel{{ $department->id }}"
+                                        <div class="modal fade" id="editDepartment{{ $department->id }}"
+                                            tabindex="-1" role="dialog"
+                                            aria-labelledby="editDepartmentLabel{{ $department->id }}"
                                             aria-hidden="true">
                                             <div class="modal-dialog" role="document">
                                                 <div class="modal-content bg-light">
@@ -306,7 +319,8 @@
                                                                             for="sub_department_name">Sub Department
                                                                             Name</label>
                                                                         <div class="input-group w-75">
-                                                                            <input type="text" class="input rounded"
+                                                                            <input type="text"
+                                                                                class="input rounded"
                                                                                 id="sub_department_name"
                                                                                 name="sub_department_name"
                                                                                 value="{{ $department->subDepartments->first()->name ?? '' }}">
@@ -338,7 +352,8 @@
                                                             height="35px">
                                                         Confirm Delete
                                                     </h5>
-                                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                    <button type="button"
+                                                        class="close w-30px rounded-circle deleteBtn"
                                                         data-bs-dismiss="modal" aria-label="Close">
                                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                     </button>
@@ -346,7 +361,8 @@
                                                 <div class="modal-body py-2 p-10"
                                                     style="font-size: 18px;font-weight: 500;margin-bottom: 40px;margin-top: 16px;">
 
-                                                    Are you sure you want to delete department "{{ $department->name }}"?
+                                                    Are you sure you want to delete department
+                                                    "{{ $department->name }}"?
 
                                                 </div>
 
@@ -396,17 +412,18 @@
                                                             <div class="col-sm-12 d-flex mt-4">
                                                                 <label class="w-175px">Name</label>
                                                                 <div class="input-group w-75">
-                                                                    <input required="" type="text" name="name"
-                                                                        autocomplete="off" class="input rounded "
-                                                                        value="" required>
+                                                                    <input required="" type="text"
+                                                                        name="name" autocomplete="off"
+                                                                        class="input rounded " value=""
+                                                                        required>
                                                                 </div>
                                                             </div>
                                                             <div class="col-sm-12 d-flex mt-4">
                                                                 <label class="w-175px">Position</label>
                                                                 <div class="input-group w-75">
-                                                                    <input required="" type="text" name="position"
-                                                                        autocomplete="off" class="input rounded "
-                                                                        value="">
+                                                                    <input required="" type="text"
+                                                                        name="position" autocomplete="off"
+                                                                        class="input rounded " value="">
                                                                 </div>
                                                             </div>
 
@@ -434,7 +451,8 @@
                                                             height="35px">
                                                         Edit Sub Department
                                                     </h5>
-                                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                                    <button type="button"
+                                                        class="close w-30px rounded-circle deleteBtn"
                                                         data-bs-dismiss="modal" aria-label="Close">
                                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                                     </button>
@@ -448,20 +466,23 @@
                                                             <div class="col-sm-12 d-flex mt-4">
                                                                 <label class="w-175px">Name</label>
                                                                 <div class="input-group w-75">
-                                                                    <input required="" type="text" name="name"
-                                                                        autocomplete="off" class="input rounded "
-                                                                        value="">
+                                                                    <input required="" type="text"
+                                                                        name="name" autocomplete="off"
+                                                                        class="input rounded " value="">
                                                                 </div>
                                                             </div>
                                                             <div class="col-sm-12 d-flex mt-4">
                                                                 <label class="w-175px">Position</label>
                                                                 <div class="input-group w-75">
-                                                                    <input required="" type="text" name="position" autocomplete="off" class="input rounded" value="">
+                                                                    <input required="" type="text"
+                                                                        name="position" autocomplete="off"
+                                                                        class="input rounded" value="">
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class="modal-footer pt-0">
-                                                            <button type="button" class="submitButton submitButton-red"
+                                                            <button type="button"
+                                                                class="submitButton submitButton-red"
                                                                 data-bs-dismiss="modal">Back</button>
                                                             <button type="submit" class="submitButton">Save</button>
                                                         </div>

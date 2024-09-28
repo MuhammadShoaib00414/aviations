@@ -1,3 +1,29 @@
+@push('styles')
+        <style>
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 155px !important;
+            }
+        </style>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+    @endpush
 <ul class="nav nav-tabs nav-line-tabs" role="tablist">
     <li class="nav-item-inner col" role="presentation">
         <a role="tab" aria-selected="true" href="#flightDetailsTab" data-bs-toggle="tab"
@@ -13,7 +39,7 @@
         </a>
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-        <button class="submitButton-green submitButton w-100px" id="update_data">Save Changes</button>
+        <button type="button" class="submitButton-green submitButton w-100px" id="update_data_save">Save Changes</button>
         <button class="submitButton-yellow submitButton mt-5 me-2 float-end" id="reset">Reset</button>
     </div>
 </ul>
@@ -4100,12 +4126,16 @@
                                             //     $timeOut = $formattedTimeOutdata ?? '';
                                             // }
 
-                                            $selected_employee_ids = [];
+                                            $employee_services = [];
                                             if ($rosterService) {
-                                                $selected_employee_ids = \DB::table('roster_service_employee')
-                                                    ->where('roster_service_id', $rosterService->id)
-                                                    ->pluck('employee_id')
-                                                    ->toArray();
+                                                $employee_services = \DB::table('roster_service_employee')
+                                                ->select('roster_service_id', \DB::raw('GROUP_CONCAT(employee_id) as employee_ids'))
+                                                ->where('roster_service_id', $rosterService->id)
+                                                ->groupBy('roster_service_id') // Group by roster_service_id for GROUP_CONCAT
+                                                ->pluck('employee_ids', 'roster_service_id') // Pluck employee_ids as the value and roster_service_id as the key
+                                                ->toArray();
+
+
                                             }
 
                                             $totalStaffReq = 0;
@@ -4133,19 +4163,26 @@
                                                 ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
                                                 ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
                                             @php
+                                            
                                                 // Count selected user IDs
                                                 $selectedUserCount = count(
-                                                    array_filter($selected_employee_ids, function ($id) use (
-                                                        $employeeDetails,
-                                                    ) {
-                                                        return $employeeDetails->has($id);
-                                                    }),
+                                                    array_filter($employee_services, function ($employee_ids) use ($employeeDetails) {
+                                                        // Convert the comma-separated employee_ids into an array
+                                                        $ids = explode(',', $employee_ids);
+                                                        
+                                                        // Return true if any of the employee IDs are present in $employeeDetails
+                                                        return !empty(array_filter($ids, function($id) use ($employeeDetails) {
+                                                            return $employeeDetails->has($id);  // Assuming $employeeDetails->has() is checking for the presence of the ID
+                                                        }));
+                                                    })
                                                 );
 
                                             @endphp
+                                         
                                             @if ($selectedUserCount > 0)
                                                 <div id="sla-info-container">
-                                                    @foreach ($selected_employee_ids as $index => $data)
+                                                    @foreach ($employee_services as $index => $data)
+                                                   
                                                         @php
                                                          if ($rosterService) {
                                                             $timeIntimeOut = \DB::table('roster_service_employee')
@@ -4219,9 +4256,9 @@
 
                                                                             
                                                                             @if($isArrival)
-                                                                                {{$service->id}}  {{$service->arr_staff_req  ?? 0 }}
+                                                                                 {{$service->arr_staff_req  ?? 0 }}
                                                                                 @else
-                                                                                {{$service->id}}  {{$service->dep_staff_req ?? 0}}
+                                                                                 {{$service->dep_staff_req ?? 0}}
                                                                                 @endif
                                                                                 <input class="assigned-sla-type"
                                                                                 name="t_8" type="hidden"
@@ -4231,15 +4268,17 @@
                                                                     <div class="row">
                                                                         <div class="col-8 p-0">
                                                                             <div class="input-group">
-                                                                                <select type="text"
-                                                                                    autocomplete="off"
-                                                                                    class="h-25px assigned-staff input rounded"
-                                                                                    name="service_{{ $service->id }}_users[]"
-                                                                                    required>
-                                                                                    <option value="">Select
+                                                                            <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
+                                                                            required>
+                                                                                    <option value="" disabled>Select
                                                                                         Staff</option>
+                                                                                        @php
+                                                                                        
+                                                                                        @endphp
                                                                                     @foreach ($employees as $employee)
                                                                                         @php
+                                                                                        $user = \DB::table('users')->where('id',$employee->id)->first();
+                                                                                       
                                                                                             $userDetails = $employeeDetails->get(
                                                                                                 $employee->id,
                                                                                             );
@@ -4251,18 +4290,27 @@
                                                                                                     $employee->id,
                                                                                                 )
                                                                                                 ->first();
+                                                                                                $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
+                                                                                                $flight_details['arrival_airport_id'] == $user->airport_id;
+                                                                                                $selectedIds = explode(',', $data);
                                                                                         @endphp
-                                                                                        <option
-                                                                                            value="{{ $emp_id->id }}"
-                                                                                            {{ $emp_id->id == $data ? 'selected' : '' }}>
-                                                                                            {{ $employee->name }}
-
-                                                                                        </option>
+                                                                                        
+                                                                                           
+                                                                                         @if($isEligible)
+                                                                                        
+                                                                                        <option value="{{ $emp_id->id }}" 
+            {{ in_array($emp_id->id, $selectedIds) ? 'selected' : '' }} 
+        >
+            {{ $employee->name }}
+        </option>
+                                                                                        @endif
                                                                                     @endforeach
-                                                                                </select>
+                                                                                </select> 
+                                                                              
+                                                                            </select>
                                                                             </div>
                                                                         </div>
-                                                                        <div class="col">
+                                                                        <div class="col d-none">
                                                                             <div
                                                                                 class="staffBtns d-flex text-end">
                                                                                 <button type="button"
@@ -4514,40 +4562,44 @@
                                                                 <div class="row">
                                                                     <div class="col-8 p-0">
                                                                         <div class="input-group">
-                                                                            <select type="text"
-                                                                                autocomplete="off"
-                                                                                class="h-25px assigned-staff input rounded"
-                                                                                name="service_{{ $service->id }}_users[]"
-                                                                                required>
-                                                                                <option value="">Select
+                                                                        <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
+                                                                        required>
+                                                                                <option value="" disabled>Select
                                                                                     Staff</option>
-                                                                                @foreach ($employees as $employee)
-                                                                                    @php
-                                                                                        $userDetails = $employeeDetails->get(
-                                                                                            $employee->id,
-                                                                                        );
-
-                                                                                        $emp_id = \DB::table(
-                                                                                            'hrm_employees',
-                                                                                        )
-                                                                                            ->where(
-                                                                                                'user_id',
+                                                                                    @foreach ($employees as $employee)
+                                                                                        @php
+                                                                                        $user = \DB::table('users')->where('id',$employee->id)->first();
+                                                                                       
+                                                                                            $userDetails = $employeeDetails->get(
                                                                                                 $employee->id,
+                                                                                            );
+                                                                                            $emp_id = \DB::table(
+                                                                                                'hrm_employees',
                                                                                             )
-                                                                                            ->first();
-                                                                                    @endphp
+                                                                                                ->where(
+                                                                                                    'user_id',
+                                                                                                    $employee->id,
+                                                                                                )
+                                                                                                ->first();
+                                                                                                $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
+                                                                                                $flight_details['arrival_airport_id'] == $user->airport_id;
+                                                                                        @endphp
+                                                                                       
+                                                                                         @if($isEligible)
+                                                                                        <option
+                                                                                            value="{{ $emp_id->id }}"
+                                                                                           >
+                                                                                            {{ $employee->name }}
 
-                                                                                    <option
-                                                                                        value="{{ $emp_id->id }}">
-                                                                                        {{ $employee->name }}
-                                                                                    </option>
-                                                                                @endforeach
+                                                                                        </option>
+                                                                                        @endif
+                                                                                    @endforeach
 
                                                                             </select>
-
+                                                                           
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col">
+                                                                    <div class="col d-none">
                                                                         <div class="staffBtns d-flex text-end">
                                                                             <div id=""
                                                                                 class="button bg-transparent border-0 ms-1">
@@ -6321,89 +6373,11 @@ aria-modal="true">
 }
 </style>
 
+@push('scripts')
+    {{--
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
-    $(document).ready(function() {
-
-        $('#update_data').on('click', function(e) {
-            e.preventDefault();
-            $('#loader').show();
-            // Gather the necessary data
-            let selectedEmployeeData = [];
-
-            // Loop through each select box to get selected employee IDs
-            $('select[name^="service_"]').each(function() {
-                selectedEmployeeData.push({
-                    service_id: $(this).attr('name').match(/\d+/)[
-                    0], // Extract the service ID from the name attribute
-                    employee_id: $(this).val() // Get the selected employee
-                });
-            });
-
-            // Get start times by looping through inputs with the same name (arrays)
-            let startSlaTimes = $('input[name="start_time_sla[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let startPlannedTimes = $('input[name="start_time_pln[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let startActualTimes = $('input[name="start_time_act[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            // Get release times
-            let releaseSlaDates = $('input[name="release_time_sla[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let releasePlannedTimes = $('input[name="release_time_pln[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            let releaseActualTimes = $('input[name="release_time_act[]"]').map(function() {
-                return $(this).val();
-            }).get();
-
-            var flightId = $('#flight_id').val() ?? '';
-            var airlineId = $('#airline_id').val() ?? '';
-
-            // Perform the AJAX request
-            $.ajax({
-                url: '/api/flight-watch/update_flight_staff_list',
-                type: 'POST',
-                data: {
-                    _token: $('meta[name="csrf-token"]').attr('content'),
-                    employee_data: JSON.stringify(selectedEmployeeData),
-                    'start_sla_date[]': startSlaTimes,
-                    'start_planned_time[]': startPlannedTimes,
-                    'start_actual_time[]': startActualTimes,
-                    'release_sla_date[]': releaseSlaDates,
-                    'release_planned_time[]': releasePlannedTimes,
-                    'release_actual_time[]': releaseActualTimes,
-                    flightId: flightId,
-                    airlineId: airlineId
-
-                },
-                traditional: true, // Send arrays properly
-                success: function(response) {
-                    $('#loader').hide();
-                    //alert('Data saved successfully!');
-                    // setTimeout(function() {
-                    //     location.reload(); // Refresh the page
-                    // }, 3000);
-                },
-                error: function(response) {
-                    console.error('Error:', response); // Log the error response
-                    $('#loader').hide();
-                    // alert('An error occurred while saving the data.');
-                }
-            });
-        });
-
-
-
-    });
 
     $(function() {
 
@@ -7113,3 +7087,4 @@ aria-modal="true">
     }
     initDateTimePicker();
 </script>
+@endpush

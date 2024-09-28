@@ -7,8 +7,30 @@
 
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <style>
-            .w-100 {
-                display: flex;
+            label {
+                display: inline-block;
+                max-width: 100%;
+                margin-bottom: 5px;
+                text-align: end;
+                margin-top: 0.15rem;
+                padding-right: 8px;
+                font-weight: 500;
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                display: inline-block !important;
+                max-width: 100% !important;
+                text-align: end !important;
+                padding-right: 8px !important;
+                font-weight: 500 !important;
+                color: black
+            }
+
+            .mt-1-3 {
+                margin-top: 0.35rem
             }
         </style>
     @endpush
@@ -23,10 +45,10 @@
 
     <div class="row  align-items-center">
         <form action="javascript:void(0)" id="searchForm" class="d-flex">
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+            <div class="col-lg-3 col-sm-6 d-flex align-items-center mx-3 pe-2">
                 <label class="w-60px me-1" for="airline_id">Airline</label>
                 <div class="input-group">
-                    <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" id="airline_id" name="airline_id">
+                    <select class="input rounded w-225px h-25px" data-control="select2" data-close-on-select="false" id="airline_id" name="airline_id">
                         <option value=""></option>
                         @foreach ($airlines as $airline)
                             <option value="{{ $airline->id }}">
@@ -38,7 +60,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center mx-3 px-2">
                 <label class="w-60px me-1" for="airport_id">Airport</label>
                 <div class="input-group">
                     <select class="input rounded w-125px h-25px" data-control="select2" data-close-on-select="false" id="airport_id" name="airport_id">
@@ -50,7 +72,7 @@
                 </div>
             </div>
 
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center mx-3 px-2">
                 <label class="w-50px me-1" for="from_date">From</label>
                 <div class="input-group">
                     <input  type="text" name="from_date" placeholder="YYYY-MM-DD" id="from_date" autocomplete="off"
@@ -58,8 +80,8 @@
                 </div>
             </div>
 
-            <div class="col-lg-2 col-sm-6 d-flex align-items-center ">
-                <label class="w-50px me-1" id="to_date">To</label>
+            <div class="col-lg-2 col-sm-6 d-flex align-items-center mx-3 px-2 ">
+                <label class="w-35px me-1" id="to_date">To</label>
                 <div class="input-group">
                     <input type="text" name="to_date" id="to_date" placeholder="YYYY-MM-DD" autocomplete="off"
                         class="input rounded w-125px h-25px" value="{{date('Y-m-d')}}">
@@ -150,7 +172,7 @@
 
                 <form action="javascript:void(0)" id="cancel_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                        <div class="row w-100 d-flex m-0 pt-0" id="cancel_flight_div">
                             <input type="hidden" name="flight_id" id="c_flight_id">
                             <input type="hidden" name="flight_datetime" id="c_flight_datetime">
                             <input type="hidden" name="cancel_from" id="cancel_from">
@@ -208,7 +230,7 @@
 
                 <form action="javascript:void(0)" id="cancel_multiple_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0">
+                        <div class="row w-100 d-flex m-0 pt-0">
                             <input type="hidden" name="flight_ids" id="cm_flight_ids">
                             <input type="hidden" name="action_from" id="cm_action_from">
                             <div class="col-md-12 mb-2">
@@ -265,7 +287,7 @@
 
                 <form action="javascript:void(0)" id="remove_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                        <div class="row w-100 d-flex m-0 pt-0" id="cancel_flight_div">
                             <input type="hidden" name="flight_id" id="r_flight_id">
                             <input type="hidden" name="flight_datetime" id="r_flight_datetime">
                             <input type="hidden" name="remove_from" id="remove_from">
@@ -309,7 +331,7 @@
 
                 <form action="javascript:void(0)" id="remove_multiple_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0">
+                        <div class="row w-100 d-flex m-0 pt-0">
                             <input type="hidden" name="flight_ids" id="rm_flight_ids">
                             <input type="hidden" name="action_from" id="rm_action_from">
 
@@ -354,7 +376,7 @@
 
                 <form action="javascript:void(0)" id="restore_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                        <div class="row w-100 d-flex m-0 pt-0" id="cancel_flight_div">
                             <input type="hidden" name="flight_id" id="r_flight_id">
                             <input type="hidden" name="flight_datetime" id="r_flight_datetime">
                             <input type="hidden" name="restore_from" id="restore_from">
@@ -397,7 +419,7 @@
 
                 <form action="javascript:void(0)" id="restore_multiple_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
+                        <div class="row w-100 d-flex m-0 pt-0" id="cancel_flight_div">
                             <input type="hidden" name="flight_ids" id="restore_m_flight_ids">
                             <input type="hidden" name="restore_from" id="restore_m_action_from">
                             <div class="col-md-12">
@@ -439,7 +461,7 @@
 
                 <form action="javascript:void(0)" id="edit_flight_form" method="POST">
                     <div class="modal-body py-4">
-                        <div class="row w-100 m-0 pt-0">
+                        <div class="row w-100 d-flex m-0 pt-0">
                             <input type="hidden" name="flight_id" id="edit_flight_id">
                             <input type="hidden" name="action_from" id="eidt_action_from">
                             @csrf

@@ -334,7 +334,7 @@
                 </div>
             </form>
 
-            <button class="submitButton" type="button" id="btnsla">Save Changes</button>
+            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
 
         </div>
     </div>

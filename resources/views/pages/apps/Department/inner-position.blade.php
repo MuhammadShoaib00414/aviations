@@ -327,7 +327,7 @@
                             @csrf
                             @method('DELETE')
                             <div class="modal-footer pt-0">
-                                <button type="button" class="submitButton" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Cancel</button>
                                 <button type="submit" class="submitButton">Delete</button>
                             </div>
                         </form>
