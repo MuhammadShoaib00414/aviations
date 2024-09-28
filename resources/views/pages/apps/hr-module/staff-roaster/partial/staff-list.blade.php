@@ -83,7 +83,7 @@
                                         <div class="row">
                                             <div class="col-5 ps-2">
                                                 <div class="w-150px fs-5 text-start">
-                                                    <p class="mb-0">{{ $employee->first_name }} - {{ $employee->last_name }}</p>
+                                                    <p class="mb-0 text-wrap">{{ $employee->first_name }} - {{ $employee->last_name }}</p>
                                                     Max Weekly:
                                                     <div class="text-warning fw-bold">{{ $employee->max_hours / 4 }}:00</div>
                                                     Shifts:
@@ -474,15 +474,17 @@
                                                                                 -
                                                                                 {{ $arrival_airport->iata_code ?? 'N/A' }}
                                                                             </td>
-                                                                            <td style="padding: 3px 8px!important;" style="display: ruby-text;">
-                                                                                {{ $flightsArrivalTime->format('d M y H:i') }}
-                                                                                @if ($service->arrival_service == 1)
+                                                                            <td style="padding: 3px 8px!important;" class="d-flex" >
+                                                                                <p class="mb-0 w-100px">
+                                                                                    {{ $flightsArrivalTime->format('d M y H:i') }}
+                                                                                    @if ($service->arrival_service == 1)
+                                                                                </p>
                                                                                     <div
-                                                                                        class="BlueBg text-light py-1 rounded me-2 w-55px">
+                                                                                        class="lightBlueBtn w-30px h-15px">
                                                                                         STA</div>
                                                                                 @else
                                                                                     <div
-                                                                                        class="BlueBg text-light py-1 rounded me-2 w-55px">
+                                                                                        class="lightBlueBtn w-30px h-15px">
                                                                                         STD </div>
                                                                                 @endif
 

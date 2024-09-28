@@ -86,7 +86,7 @@ class AirlineController extends Controller
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
                     <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
-                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" style=" padding:1px 4px;color:white;">Delete</a>
+                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
                 })
@@ -108,18 +108,18 @@ class AirlineController extends Controller
             'iata' => $request->iata,
         ]);
 
-        return redirect()->route('admin.airlines.index')->with('success', 'Airline created successfully.');
+        return redirect()->route('admin.airlines.index')->with('success', 'Airline successfully created.');
     }
 
 
     public function destroy($id)
     {
-        $result = Airline::where('id', $id)->delete();
-        if ($result) {
-            return 1;
-        } else {
-            return 0;
+        $airline = Airline::where('id', $id)->first();
+        if (!$airline) {
+            return redirect()->back()->with('error', 'Airline not found!');
         }
+        $airline->delete();
+        return redirect()->back()->with('success', 'Airline successfully deleted.');
     }
 
     public function airline_handling_airports(Request $request)
@@ -328,14 +328,14 @@ class AirlineController extends Controller
         $emailNotificationGroups = EmailNotificationGroup::all();
         $contact_airline = ContactGeneral::where('airline_id', $id)->get();
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
-        
+
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
             ->groupBy('staff_id')
             ->pluck('staff_id')
             ->toArray();
 
         $employees = Employee::with('user')->whereIn('id',$staffAirlineSlaIds)->get();
-        
+
         $staffapproservices = Service::select('name', 'id','abbr')->get();
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
         $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
@@ -375,6 +375,7 @@ class AirlineController extends Controller
                 'airportData' => $airportData
             ]
         );
+        
     }
 
     public function disable_airline(Airline $airline)

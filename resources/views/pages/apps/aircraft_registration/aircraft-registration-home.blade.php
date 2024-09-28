@@ -1831,53 +1831,75 @@
                     }
                 });
             });
-
-            // Delete Aircraft
             $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
-                var id = $(this).data('id');
-
-                // Show a confirmation dialog
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You are about to delete this record.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: '/aircraft/delete/' + id,
-                            type: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function(response) {
-                                // Show a success message
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'Aircraft deleted successfully.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-
-                                $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-                            },
-                            error: function(xhr, status, error) {
-
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to delete record: ' + xhr.responseText
-                                });
-                            }
-                        });
-                    }
-                });
+                if (confirm('Are you sure you want to delete aircraft registration?')) {
+                    var id = $(this).data('id');
+                    $.ajax({
+                        url: '/aircraft/delete/' + id,
+                        type: 'POST',
+                        data: { '_method': 'DELETE' },
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            // Operatortables.ajax.reload();
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1000);
+                        },
+                        error: function(xhr, status, error) {
+                            console.error('Error deleting aircraft registration:', error);
+                            toastr.error("Failed to delete aircraft registration.");
+                        }
+                    });
+                }
             });
+            // Delete Aircraft
+            // $('#kt_table_aircraft_registration').on('click', '.deleteBtn', function() {
+            //     var id = $(this).data('id');
+
+            //     // Show a confirmation dialog
+            //     Swal.fire({
+            //         title: 'Are you sure?',
+            //         text: 'You are about to delete this record.',
+            //         icon: 'warning',
+            //         showCancelButton: true,
+            //         confirmButtonColor: '#3085d6',
+            //         cancelButtonColor: '#d33',
+            //         confirmButtonText: 'Yes, delete it!',
+            //         cancelButtonText: 'Cancel'
+            //     }).then((result) => {
+            //         if (result.isConfirmed) {
+            //             $.ajax({
+            //                 url: '/aircraft/delete/' + id,
+            //                 type: 'DELETE',
+            //                 headers: {
+            //                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            //                 },
+            //                 success: function(response) {
+            //                     // Show a success message
+            //                     Swal.fire({
+            //                         icon: 'success',
+            //                         title: 'Success',
+            //                         text: 'Aircraft deleted successfully.',
+            //                         showConfirmButton: false,
+            //                         timer: 1500
+            //                     });
+
+            //                     $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+            //                 },
+            //                 error: function(xhr, status, error) {
+
+            //                     Swal.fire({
+            //                         icon: 'error',
+            //                         title: 'Error',
+            //                         text: 'Failed to delete record: ' + xhr.responseText
+            //                     });
+            //                 }
+            //             });
+            //         }
+            //     });
+            // });
 
             // Store Engine
             $('.addEngine').on('click', function(event) {

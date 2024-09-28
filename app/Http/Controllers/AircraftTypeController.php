@@ -172,7 +172,8 @@ class AircraftTypeController extends Controller
 
             AircraftType::where('id',$aircraft_type->id)->update(['sub_fleet_id' => $sub_fleet->id]);
 
-            return response()->json(['message' => 'Aircraft type saved successfully'], 201);
+            return redirect()->back()->with('success', 'Aircraft type successfully created');
+
         } catch (\Exception $e) {
             return response()->json(['error' => 'Internal server error'], 500);
         }
@@ -244,7 +245,7 @@ class AircraftTypeController extends Controller
                 $subfleet->save();
             }
 
-            return response()->json(['message' => 'Aircraft type update successfully'], 201);
+            return redirect()->back()->with('success', 'Aircraft type successfully updated');
         } catch (\Exception $e) {
             return response()->json(['error' => 'Internal server error'], 500);
         }
@@ -255,9 +256,9 @@ class AircraftTypeController extends Controller
         try {
             $aircraftType = AircraftType::findOrFail($id);
             $aircraftType->delete();
-            return response()->json(['message' => 'Aircraft type deleted successfully'], 200);
+            return redirect()->back()->with('success', 'Aircraft Type successfully deleted.');
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to delete aircraft type'], 500);
+            return redirect()->back()->with('error', 'Aircraft Type not found!');
         }
     }
 }
