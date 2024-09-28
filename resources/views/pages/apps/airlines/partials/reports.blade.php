@@ -26,9 +26,9 @@
     }
 </style>
 <div class="row mt-4">
-    <div class="col-lg-4 col-sm-6 mt-4 px-2 d-flex">
-        <label class="w-60px">Airline</label>
-        <select class="input w-250px rounded h-25px">
+    <div class="col-lg-4 col-sm-6 mt-4 px-2 mx-3 d-flex">
+        <label class="w-75px" style="padding-right: 11px">Airline</label>
+        <select class="input w-275px rounded h-25px">
             <option value="2">
                 4R | SEK | Star East Airlines
             </option>
@@ -119,8 +119,8 @@
             <option value="67">
                 UK | VTI | Vistara
             </option>
-            <option value="68">
-                VY | VLG | Vueling Airlines
+            <option vaLGue="68">
+                VY | VY | Vueling Airlines
             </option>
             <option value="72">
                 UX | AEA | Air Europa
@@ -133,15 +133,15 @@
             </option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-        <label class="w-60px">Airport</label>
+    <div class="col-lg-2 col-sm-6 mt-4 px-2 mx-3  d-flex">
+        <label class="w-65px">Airport</label>
         <select class="input w-115px rounded h-25px">
             <option>FRA</option>
             <option>HAM</option>
             <option>DUS</option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+    <div class="col-lg-2 col-sm-6 mt-4 px-2 mx-3  d-flex">
         <label class="w-60px">Type</label>
         <select class="input w-115px rounded h-25px">
             <option>Departure</option>
@@ -151,35 +151,33 @@
     </div>
 </div>
 <div class="row">
-    <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
+    <div class="col-lg-4 col-sm-6 mt-4 px-2 mx-3 d-flex ">
         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-        <label class="w-45px mt-4 fs-5">From</label>
-        <input type="date" class=" input w-115px rounded h-25px" placeholder="">
-    </div>
-    <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
-        <label class="w-60px">To </label>
-        <input type="date" placeholder="" class="input w-115px rounded h-25px" id="input4">
+        <label class="w-60px mt-4 fs-5">From</label>
+        <input class=" input w-115px rounded h-25px datepicker" placeholder="">
+        <label class="w-45px  mt-4 fs-5">To </label>
+        <input placeholder="" class="input w-115px rounded h-25px datepicker" id="input4">
     </div>
 
-    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-        <label class="w-60px">Month</label>
-
+    <div class="col-lg-2 col-sm-6 mt-4 px-2 mx-3  d-flex">
+        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+        <label class="w-50px mt-4 fs-5">Month</label>
         <select class="input w-115px rounded h-25px">
             <option value="flight1">Jan</option>
             <option value="flight2">Feb</option>
             <option value="flight3">Mar</option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-        <label class="w-60px">Year</label>
-
+    <div class="col-lg-2 col-sm-6 mt-4 px-2 mx-3  d-flex">
+        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
+        <label class="w-45px mt-4 fs-5">Year</label>
         <select class="input w-115px rounded h-25px">
             <option value="flight1">2023</option>
             <option value="flight2">2022</option>
             <option value="flight3">2021</option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
+    <div class="col-lg-2 col-sm-6 mt-4 px-2 mx-3 d-flex">
         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
         <label class="w-45px mt-4 fs-5">Period</label>
         <select class="input w-115px rounded h-25px" id="tabSelector">
@@ -191,9 +189,9 @@
             <option value="daily">Daily</option>
         </select>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
+    <div class="col mt-1 d-flex justify-content-end">
         <button type="submit" class="submitButton">
-            Submit
+            Generate
         </button>
     </div>
 </div>
@@ -288,7 +286,156 @@
 
 <div id="content-sections">
     <div class="content-section" id="yearly">
-        Content for Yearly
+        <div class="table-responsive">
+            <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Airline</th>
+                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
+                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
+                        <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
+                        <th class="text-center align-middle text-nowrap px-5">2024</th>
+                        <th class="text-center align-middle text-nowrap px-5">2023</th>
+                        <th class="text-center align-middle text-nowrap px-5">2022</th>
+                        <th class="text-center align-middle text-nowrap px-5">2021</th>
+                        <th class="text-center align-middle text-nowrap px-5">2020</th>
+                        <th class="text-center align-middle text-nowrap px-5">2019</th>
+                        <th class="text-center align-middle text-nowrap px-5">2018</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="bgLightBlue text-end pe-3">885</td>
+                        <td class="bgLightYellow text-end pe-3">88</td>
+                        <td class="bgLightYellow text-end pe-3">84</td>
+                        <td class="bgLightYellow text-end pe-3">86</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightYellow text-end pe-3">93</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="bgLightBlue text-end pe-3">2,054</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
+                        <td class="bgLightYellow text-end pe-3">200</td>
+                        <td class="bgLightYellow text-end pe-3">241</td>
+                        <td class="bgLightYellow text-end pe-3">241</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="bgLightBlue text-end pe-3">591</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">52</td>
+                        <td class="bgLightYellow text-end pe-3">61</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">62</td>
+                        <td class="bgLightYellow text-end pe-3">77</td>
+                        <td class="bgLightYellow text-end pe-3">77</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="bgLightBlue text-end pe-3">686</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
+                        <td class="bgLightYellow text-end pe-3">83</td>
+                        <td class="bgLightYellow text-end pe-3">74</td>
+                        <td class="bgLightYellow text-end pe-3">74</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="bgLightBlue text-end pe-3">885</td>
+                        <td class="bgLightYellow text-end pe-3">88</td>
+                        <td class="bgLightYellow text-end pe-3">84</td>
+                        <td class="bgLightYellow text-end pe-3">86</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightYellow text-end pe-3">93</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="bgLightBlue text-end pe-3">2,054</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
+                        <td class="bgLightYellow text-end pe-3">200</td>
+                        <td class="bgLightYellow text-end pe-3">241</td>
+                        <td class="bgLightYellow text-end pe-3">241</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="bgLightBlue text-end pe-3">591</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">52</td>
+                        <td class="bgLightYellow text-end pe-3">61</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">62</td>
+                        <td class="bgLightYellow text-end pe-3">77</td>
+                        <td class="bgLightYellow text-end pe-3">77</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
+                        </td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="bgLightBlue text-end pe-3">686</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
+                        <td class="bgLightYellow text-end pe-3">83</td>
+                        <td class="bgLightYellow text-end pe-3">74</td>
+                        <td class="bgLightYellow text-end pe-3">74</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
     <div class="content-section" id="quarterly" style="display: none;">
         <div class="table-responsive">
@@ -312,104 +459,104 @@
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
                     </tr>
                 </tbody>
             </table>
@@ -444,160 +591,160 @@
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>78</td>
-                        <td></td>
-                        <td></td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">78</td>
+                        <td class="text-end pe-3"></td>
+                        <td class="text-end pe-3"></td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>248</td>
-                        <td>248</td>
-                        <td>200</td>
-                        <td>209</td>
-                        <td>4</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">248</td>
+                        <td class="text-end pe-3">248</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">209</td>
+                        <td class="text-end pe-3">4</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>72</td>
-                        <td>75</td>
-                        <td>75</td>
-                        <td>63</td>
-                        <td>79</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">72</td>
+                        <td class="text-end pe-3">75</td>
+                        <td class="text-end pe-3">75</td>
+                        <td class="text-end pe-3">63</td>
+                        <td class="text-end pe-3">79</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>55</td>
-                        <td>51</td>
-                        <td>80</td>
-                        <td>61</td>
-                        <td></td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">55</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">80</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3"></td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>78</td>
-                        <td></td>
-                        <td></td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">78</td>
+                        <td class="text-end pe-3"></td>
+                        <td class="text-end pe-3"></td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>248</td>
-                        <td>248</td>
-                        <td>200</td>
-                        <td>209</td>
-                        <td>4</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">248</td>
+                        <td class="text-end pe-3">248</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">209</td>
+                        <td class="text-end pe-3">4</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>72</td>
-                        <td>75</td>
-                        <td>75</td>
-                        <td>63</td>
-                        <td>79</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">72</td>
+                        <td class="text-end pe-3">75</td>
+                        <td class="text-end pe-3">75</td>
+                        <td class="text-end pe-3">63</td>
+                        <td class="text-end pe-3">79</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>55</td>
-                        <td>51</td>
-                        <td>80</td>
-                        <td>61</td>
-                        <td></td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">55</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">80</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3"></td>
                     </tr>
                 </tbody>
             </table>
@@ -613,12 +760,12 @@
                         <th class="text-center align-middle text-nowrap px-5">ICAO</th>
                         <th class="text-center align-middle text-nowrap px-5">IATA</th>
                         <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 35/26 AUG - 01 SEP 24</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 36/02 SEP - 08 SEP 24</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 37/09 SEP - 15 SEP 24</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 38/16 SEP - 22 SEP 24</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 39/23 SEP - 29 SEP 24</th>
-                        <th class="text-center align-middle text-nowrap px-5">WK 40/30 SEP - 06 OCT 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 35<br>26 AUG - 01 SEP 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 36<br>02 SEP - 08 SEP 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 37<br>09 SEP - 15 SEP 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 38<br>16 SEP - 22 SEP 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 39<br>23 SEP - 29 SEP 24</th>
+                        <th class="text-center align-middle text-nowrap px-5">WEEK 40<br>30 SEP - 06 OCT 24</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -627,120 +774,120 @@
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                 </tbody>
             </table>
@@ -771,128 +918,128 @@
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                 </tbody>
             </table>
@@ -923,128 +1070,128 @@
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                     <tr>
                         <td>1</td>
                         <td>
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AEE</td>
-                        <td>A3</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
-                        <td>93</td>
-                        <td>90</td>
-                        <td>90</td>
+                        <td class="text-center">AEE</td>
+                        <td class="text-center">A3</td>
+                        <td class="text-end pe-3">885</td>
+                        <td class="text-end pe-3">88</td>
+                        <td class="text-end pe-3">84</td>
+                        <td class="text-end pe-3">86</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">93</td>
+                        <td class="text-end pe-3">90</td>
+                        <td class="text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>X3</td>
-                        <td>TUI</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
-                        <td>200</td>
-                        <td>241</td>
-                        <td>241</td>
+                        <td class="text-center">BAW</td>
+                        <td class="text-center">BA</td>
+                        <td class="text-end pe-3">2,054</td>
+                        <td class="text-end pe-3">116</td>
+                        <td class="text-end pe-3">131</td>
+                        <td class="text-end pe-3">175</td>
+                        <td class="text-end pe-3">283</td>
+                        <td class="text-end pe-3">200</td>
+                        <td class="text-end pe-3">241</td>
+                        <td class="text-end pe-3">241</td>
                     </tr>
                     <tr>
                         <td>3</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/fn.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/Vy.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>AY</td>
-                        <td>FIN</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
-                        <td>62</td>
-                        <td>77</td>
-                        <td>77</td>
+                        <td class="text-center">VLG</td>
+                        <td class="text-center">VY</td>
+                        <td class="text-end pe-3">591</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">52</td>
+                        <td class="text-end pe-3">61</td>
+                        <td class="text-end pe-3">60</td>
+                        <td class="text-end pe-3">62</td>
+                        <td class="text-end pe-3">77</td>
+                        <td class="text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
                         <td>
-                            <img src="{{ asset('storage/airline_img/AJU.png') }}" class="mh-35px mw-80px">
+                            <img src="{{ asset('storage/airline_img/IB.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>U2</td>
-                        <td>EZY</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
-                        <td>83</td>
-                        <td>74</td>
-                        <td>74</td>
+                        <td class="text-center">IBE</td>
+                        <td class="text-center">IB</td>
+                        <td class="text-end pe-3">686</td>
+                        <td class="text-end pe-3">51</td>
+                        <td class="text-end pe-3">67</td>
+                        <td class="text-end pe-3">71</td>
+                        <td class="text-end pe-3">57</td>
+                        <td class="text-end pe-3">83</td>
+                        <td class="text-end pe-3">74</td>
+                        <td class="text-end pe-3">74</td>
                     </tr>
                 </tbody>
             </table>
@@ -1055,8 +1202,10 @@
             <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                 <thead>
                     <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-2 w-30px">No</th>
                         <th class="text-center align-middle text-nowrap px-5">Airline</th>
+                        <th class="text-center align-middle text-nowrap px-5">ICAO</th>
+                        <th class="text-center align-middle text-nowrap px-5">IATA</th>
                         <th class="text-center align-middle text-nowrap px-5">Airport</th>
                         <th class="text-center align-middle text-nowrap px-5">Total Flights</th>
                         <th class="text-center align-middle text-nowrap px-5">Q1, 2024</th>
@@ -1068,76 +1217,101 @@
                 <tbody>
                     <tr>
                         <td rowspan="5">1</td>
-                        <td rowspan="4">
+                        <td rowspan="4" class=" text-center">
                             <img src="{{ asset('storage/airline_img/A3.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>FRA</td>
-                        <td>885</td>
-                        <td>88</td>
-                        <td>84</td>
-                        <td>86</td>
-                        <td>90</td>
+                        <td rowspan="4" class=" text-center">
+                            AEE
+                        </td>
+                        <td rowspan="4" class=" text-center">
+                            A3
+                        </td>
+                        <td class="bgLightYellow text-center">FRA</td>
+                        <td class="bgLightYellow text-end pe-3">885</td>
+                        <td class="bgLightYellow text-end pe-3">88</td>
+                        <td class="bgLightYellow text-end pe-3">84</td>
+                        <td class="bgLightYellow text-end pe-3">86</td>
+                        <td class="bgLightYellow text-end pe-3">90</td>
                     </tr>
                     <tr>
-                        <td>MUC</td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
+                        <td class="bgLightYellow text-center">MUC</td>
+                        <td class="bgLightYellow text-end pe-3">2,054</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
                     </tr>
                     <tr>
-                        <td>HAM</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
+                        <td class="bgLightYellow text-center">HAM</td>
+                        <td class="bgLightYellow text-end pe-3">591</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">52</td>
+                        <td class="bgLightYellow text-end pe-3">61</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
                     </tr>
                     <tr>
-                        <td>DUS</td>
-                        <td>686</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
+                        <td class="bgLightYellow text-center">DUS</td>
+                        <td class="bgLightYellow text-end pe-3">686</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
                     </tr>
                     <tr>
                         <td>Total</td>
                         <td></td>
-                        <td>2568</td>
+                        <td></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue  text-end pe-3">5,568</td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
                     </tr>
                     <tr>
                         <td rowspan="4">2</td>
-                        <td rowspan="3">
-                            <img src="{{ asset('storage/airline_img/TUI.png') }}" class="mh-35px mw-80px">
+                        <td rowspan="3" class=" text-center">
+                            <img src="{{ asset('storage/airline_img/BA.png') }}" class="mh-35px mw-80px">
                         </td>
-                        <td>2054</td>
-                        <td>116</td>
-                        <td>131</td>
-                        <td>175</td>
-                        <td>283</td>
+                        <td rowspan="3" class=" text-center">
+
+                            BAW </td>
+                        <td rowspan="3" class=" text-center">
+
+                            BA </td>
+                        <td class="bgLightYellow text-center">FRA</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
+                        <td class="bgLightYellow text-end pe-3">45</td>
                     </tr>
                     <tr>
-                        <td>STR</td>
-                        <td>591</td>
-                        <td>60</td>
-                        <td>52</td>
-                        <td>61</td>
-                        <td>60</td>
+                        <td class="bgLightYellow text-center">STR</td>
+                        <td class="bgLightYellow text-end pe-3">591</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
+                        <td class="bgLightYellow text-end pe-3">52</td>
+                        <td class="bgLightYellow text-end pe-3">61</td>
+                        <td class="bgLightYellow text-end pe-3">60</td>
                     </tr>
                     <tr>
-                        <td>DUS</td>
-                        <td>456</td>
-                        <td>51</td>
-                        <td>67</td>
-                        <td>71</td>
-                        <td>57</td>
+                        <td class="bgLightYellow text-center">DUS</td>
+                        <td class="bgLightYellow text-end pe-3">456</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
                     </tr>
                     <tr>
                         <td>Total</td>
                         <td></td>
-                        <td>1150</td>
+                        <td></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue  text-end pe-3">1,150</td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
+                        <td class="bgLightBlue text-end pe-3"></td>
                     </tr>
                 </tbody>
             </table>

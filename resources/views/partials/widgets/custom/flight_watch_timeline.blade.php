@@ -1,3 +1,7 @@
+@push('styles')
+<link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+{{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
+@endpush
 <div class="flight_watch_container">
     <div id="form_and_time_container">
         <div id="time_container" class="text-center">
@@ -107,6 +111,8 @@
 </div>
 @include('partials.modals.flight_details_popup')
 @push('scripts')
+
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script type="text/javascript">
         $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
         var flight_with_icao = null;
@@ -298,6 +304,7 @@
                     $('.flighInfoHtmlContent select[data-control="select2"]').select2();
                     $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
                     $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                    initializeMultiSelect();
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
@@ -310,6 +317,19 @@
             var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
             var day = ('0' + currentDate.getDate()).slice(-2);
             return formattedDate = year + '-' + month + '-' + day;
+        }
+
+        function initializeMultiSelect()
+        {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
         }
 
         function formatDateString(inputDate) {
@@ -710,6 +730,100 @@
             } else {
                 console.log('Template not found.');
             }
+        });
+
+        $(document).ready(function() {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+
+        });
+    
+        $(document).ready(function() {
+            $(document).on('click', '#update_data_save', function(e) {
+                e.preventDefault();
+                console.log('here');
+                $('#loader').show();
+                // Gather the necessary data
+                let selectedEmployeeData = [];
+
+                // Loop through each select box to get selected employee IDs
+                $('select[name^="service_"]').each(function() {
+                    selectedEmployeeData.push({
+                        service_id: $(this).attr('name').match(/\d+/)[
+                        0], // Extract the service ID from the name attribute
+                        employee_id: $(this).val() // Get the selected employee
+                    });
+                });
+
+                // Get start times by looping through inputs with the same name (arrays)
+                let startSlaTimes = $('input[name="start_time_sla[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                let startPlannedTimes = $('input[name="start_time_pln[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                let startActualTimes = $('input[name="start_time_act[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                // Get release times
+                let releaseSlaDates = $('input[name="release_time_sla[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                let releasePlannedTimes = $('input[name="release_time_pln[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                let releaseActualTimes = $('input[name="release_time_act[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var flightId = $('#flight_id').val() ?? '';
+                var airlineId = $('#airline_id').val() ?? '';
+
+                // Perform the AJAX request
+                $.ajax({
+                    url: '/api/flight-watch/update_flight_staff_list',
+                    type: 'POST',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                        employee_data: JSON.stringify(selectedEmployeeData),
+                        'start_sla_date[]': startSlaTimes,
+                        'start_planned_time[]': startPlannedTimes,
+                        'start_actual_time[]': startActualTimes,
+                        'release_sla_date[]': releaseSlaDates,
+                        'release_planned_time[]': releasePlannedTimes,
+                        'release_actual_time[]': releaseActualTimes,
+                        flightId: flightId,
+                        airlineId: airlineId
+
+                    },
+                    traditional: true, // Send arrays properly
+                    success: function(response) {
+                        $('#loader').hide();
+                        //alert('Data saved successfully!');
+                        // setTimeout(function() {
+                        //     location.reload(); // Refresh the page
+                        // }, 3000);
+                    },
+                    error: function(response) {
+                        console.error('Error:', response); // Log the error response
+                        $('#loader').hide();
+                        // alert('An error occurred while saving the data.');
+                    }
+                });
+            });
+
         });
     </script>
 @endpush

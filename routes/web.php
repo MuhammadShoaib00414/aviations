@@ -124,6 +124,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
     Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index');
     Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
@@ -245,11 +246,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff Allocation Report
         Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
 
+        // By Staff
+        Route::get('/get-staff-data', [StaffReportController::class, 'getbyStaffReport']);
+
+        // Office Duty Report
+        Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
         // By Airline Report
         Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
 
         // By Flight Report
         Route::get('/get-flight-data', [StaffReportController::class, 'getFlightReport']);
+
+        // By Flight Date Report
+        Route::get('/get-flight-by-date', [StaffReportController::class, 'getFlightByDate']);
 
 
 
@@ -258,7 +268,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/leave-management/{id}', [LeaveController::class, 'update']);
 
         // staff turnover
-        Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
+        // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
+        Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index');
 
         // web.php
         Route::delete('/hr/leave-management/destroy/{id}', [LeaveController::class, 'destroy'])->name('leave.destroy');
@@ -311,7 +322,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
-        Route::post('/admin/airline/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
+        // Route::post('/admin/airline/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
+        
+        Route::post('/admin/delaycodes/add-group', [DelayCodeController::class, 'addGroup'])->name('airline.delaycodes.addGroup');
+
+        Route::post('/admin/airline/{airlineId}/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
+
         Route::post('/admin/airline/delaycodes/update/{id}', [DelayCodeController::class, 'update'])->name('airline.delaycodes.update');
         Route::get('/admin/airline/delaycodes/fetch-data', [DelayCodeController::class, 'fetchData'])->name('airline.delaycodes.fetchData');
         Route::post('/admin/airline/delaycodes/updateentries', [DelayCodeController::class, 'updateSelectedEntries'])->name('airline.delaycodes.updateSelectedEntries');
@@ -513,6 +529,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('leave-type', LeaveTypeController::class);
 
         Route::resource('staff-roster', RosterController::class);
+        Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
         Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
 

@@ -24,10 +24,111 @@
     </div>
     <div class="row">
 
-        <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-            <label class="w-75px">Airline</label>
-            <select class="input rounded h-25px">
-                <option value="" disabled="" selected="">Select</option>
+        <div class="col-lg-4 col-sm-6 mt-4 px-2 mx-3 d-flex">
+            <label class="w-75px" style="padding-right: 11px">Airline</label>
+            <select class="input w-275px rounded h-25px" fdprocessedid="bpbxcs">
+                <option value="2">
+                    4R | SEK | Star East Airlines
+                </option>
+                <option value="21">
+                    O8 | MTO | Marathon Airlines
+                </option>
+                <option value="32">
+                    KK | NGN | Leav Aviation
+                </option>
+                <option value="37">
+                    A3 | AEE | Aegean Airlines
+                </option>
+                <option value="38">
+                    EI | EIN | Aer Lingus
+                </option>
+                <option value="39">
+                    AH | DAH | Air Algerie
+                </option>
+                <option value="40">
+                    KC | KZR | Air Astana
+                </option>
+                <option value="41">
+                    AC | ACA | Air Canada
+                </option>
+                <option value="43">
+                    AI | AIC | Air India
+                </option>
+                <option value="44">
+                    YW | ANE | Air Nostrum
+                </option>
+                <option value="45">
+                    YP | APZ | Air Premia
+                </option>
+                <option value="47">
+                    AA | AAL | American Airlines
+                </option>
+                <option value="48">
+                    CJ | CFE | BA CityFlyer
+                </option>
+                <option value="49">
+                    BA | BAW | British Airways
+                </option>
+                <option value="51">
+                    MS | MSR | Egyptair
+                </option>
+                <option value="52">
+                    EY | ETD | Etihad Airways
+                </option>
+                <option value="53">
+                    ZQ | GER | German Airways
+                </option>
+                <option value="54">
+                    HG | HBN | Hibernian Airlines
+                </option>
+                <option value="55">
+                    IB | IBE | Iberia
+                </option>
+                <option value="56">
+                    I2 | IBS | IBERIA EXPRESS
+                </option>
+                <option value="57">
+                    LA | LAN | LATAM Airlines
+                </option>
+                <option value="58">
+                    NE | NMA | Nesma Airlines
+                </option>
+                <option value="59">
+                    WY | OMA | Oman Air
+                </option>
+                <option value="60">
+                    QR | QTR | Qatar Airways
+                </option>
+                <option value="61">
+                    SK | SAS | Scandinavian Airlines
+                </option>
+                <option value="62">
+                    QS | TVS | Smartwings
+                </option>
+                <option value="63">
+                    6D | TVQ | Smartwings Slovakia
+                </option>
+                <option value="65">
+                    TU | TAR | Tunisair
+                </option>
+                <option value="66">
+                    HY | UZB | Uzbekistan Airways
+                </option>
+                <option value="67">
+                    UK | VTI | Vistara
+                </option>
+                <option valgue="68">
+                    VY | VY | Vueling Airlines
+                </option>
+                <option value="72">
+                    UX | AEA | Air Europa
+                </option>
+                <option value="73">
+                    IV | GPX | GP Aviation
+                </option>
+                <option value="74">
+                    VN | HVN | Vietnam Airlines
+                </option>
             </select>
         </div>
         <div class="col-lg-2 col-sm-6 mt-4  d-flex">

@@ -70,9 +70,10 @@ class DelayCodeController extends Controller
         }
         return view('pages.apps.airlines.partials.airline.airline_delaycodes');
     }
-    public function store(Request $request)
+    public function store(Request $request, $airlineId)
     {
-        return DB::transaction(function () use ($request) {
+        // dd($request->all());
+        return DB::transaction(function () use ($request, $airlineId) {
             try {
                 $validatedData = $request->validate([
                     'numeric_code' => 'required|integer',
@@ -81,35 +82,18 @@ class DelayCodeController extends Controller
                     'description_local' => 'nullable|string',
                     'explanation' => 'nullable|string',
                     'explanation_local' => 'nullable|string',
-                    'airline' => 'required|exists:airline,id',
-                    'group' => 'nullable|string',
+                    // 'airline' => 'required|exists:airline,id', ye tab use hogai jab mein ye without airline delaycode add kr raha hounga
+                    'delay_code_group_id' => 'nullable|string',
                     'group_local' => 'nullable|string',
                     'new_group_local' => 'nullable|string',
                     'email_notification_group_id' => 'nullable|exists:email_notification_group,id',
                 ]);
-                $newGroupId = null;
-                if (!empty($validatedData['group'])) {
-                    if (is_numeric($validatedData['group'])) {
-                        $existingGroup = DelayCodeGroup::find($validatedData['group']);
-                        $newGroupId = $existingGroup ? $existingGroup->id : null;
-                    } else {
-                        $existingGroup = DelayCodeGroup::where('group_name', $validatedData['group'])->first();
+                $validatedData['airline'] = $airlineId; // Set the airline ID from the route parameter
 
-                        if ($existingGroup) {
-                            $newGroupId = $existingGroup->id;
-                        } else {
-                            $newGroup = DelayCodeGroup::create([
-                                'group_name' => $validatedData['group'],
-                            ]);
-                            $newGroupId = $newGroup->id;
-                        }
-                    }
-                }
-
-                $validatedData['group'] = $newGroupId;
+         
                 $delayCode = DelayCode::create($validatedData);
                 $delayCode->email_notification_group = $validatedData['email_notification_group_id'] ?? null;
-                $delayCode->delay_code_group_id     = $newGroupId ?? null;
+                $delayCode->delay_code_group_id     = $validatedData['delay_code_group_id'] ?? null;
                 $delayCode->save();
             } catch (\Exception $e) {
 
@@ -118,36 +102,74 @@ class DelayCodeController extends Controller
             }
         });
     }
+    public function addGroup(Request $request)
+    {
+        // dd($request->all());
+        $validatedData = $request->validate([
+            'new_group' => 'required|string',
+            'new_group_local' => 'nullable|string',
+        ]);
+
+        try {
+            $existingGroup = DelayCodeGroup::where('group_name', $validatedData['new_group'])->first();
+
+            if (!$existingGroup) {
+                $newGroup = DelayCodeGroup::create([
+                    'group_name' => $validatedData['new_group'],
+                    'group_local' => $validatedData['new_group_local'] ?? null,
+                ]);
+            } else {
+                return response()->json(['error' => 'Group already exists'], 400);
+            }
+
+            return response()->json(['group' => $newGroup], 200);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to add group'], 500);
+        }
+    }
+
     public function update(Request $request, $id)
     {
-
+        
+        // Validate incoming request data
         $request->validate([
-            'editnumeric_code' => 'nullable',
-            'editalpha_code' => 'nullable',
-            'editdescription' => 'nullable',
-            'editdescription_local' => 'nullable',
-            'editexplanation' => 'nullable',
-            'editexplanation_local' => 'nullable',
+            'editnumeric_code' => 'nullable|integer',
+            'editalpha_code' => 'nullable|string',
+            'editdescription' => 'nullable|string',
+            'editdescription_local' => 'nullable|string',
+            'editexplanation' => 'nullable|string',
+            'editexplanation_local' => 'nullable|string',
             'editairline' => 'required|exists:airline,id',
-            'editgroup' => 'nullable',
-            'editnew_group_local' => 'nullable',
+            'editgroup' => 'nullable|string',
+            'editnew_group_local' => 'nullable|string',
             'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
         ]);
+    
+        // Check if the group already exists or create a new one if it doesn't
         $existingGroup = null;
-        if (is_numeric($request->input('editgroup'))) {
-            $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
-        } 
-        else
-         {
-            $existingGroup = DelayCodeGroup::where('group_name', $request->input('editgroup'))->first();
-            if (!$existingGroup) {
-                $existingGroup = DelayCodeGroup::create([
-                    'group_name' => $request->input('editgroup'),
-                ]);
+        if (!empty($request->input('editgroup'))) {
+            if (is_numeric($request->input('editgroup'))) {
+                // If the group is an ID, fetch the group by its ID
+                $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
+            } else {
+                // If the group is a name, check if it exists by name or create a new group
+                $existingGroup = DelayCodeGroup::where('group_name', $request->input('editgroup'))->first();
+                if (!$existingGroup) {
+                    $existingGroup = DelayCodeGroup::create([
+                        'group_name' => $request->input('editgroup'),
+                        'group_local' => $request->input('editnew_group_local'),
+                    ]);
+                }
             }
-            $existingGroup->refresh();
         }
+    
+        // Find the delay code by ID and update its details
         $delayCode = DelayCode::find($id);
+        if (!$delayCode) {
+            return response()->json(['error' => 'Delay code not found'], 404);
+        }
+    
+        // Update the delay code with validated data
         $delayCode->update([
             'numeric_code' => $request->input('editnumeric_code'),
             'alpha_code' => $request->input('editalpha_code'),
@@ -156,15 +178,17 @@ class DelayCodeController extends Controller
             'explanation' => $request->input('editexplanation'),
             'explanation_local' => $request->input('editexplanation_local'),
             'airline' => $request->input('editairline'),
-            'delay_code_group_id' => $existingGroup->id,
-            'new_group_local' => $request->input('editnew_group_local'),
+            'delay_code_group_id' => $existingGroup ? $existingGroup->id : null,
             'email_notification_group' => $request->input('editemail_notification_group_id'),
         ]);
-
+    
+        // Return success response
         return response()->json([
-            'delay_code_group_id' => $existingGroup->id,
+            'message' => 'Delay code updated successfully',
+            'delay_code_group_id' => $existingGroup ? $existingGroup->id : null,
         ]);
     }
+    
 
 
     public function destroy(Request $request)
@@ -179,12 +203,19 @@ class DelayCodeController extends Controller
     }
     public function fetchData(Request $request)
     {
-
         $id = $request->input('id');
-        $delayCode = DelayCode::find($id);
-
+        
+        // Eager load related data (DelayCodeGroup and EmailNotificationGroup)
+        $delayCode = DelayCode::with(['delayCodeGroup', 'emailNotificationGroup'])->find($id);
+    
+        // Ensure the delay code exists before returning data
+        if (!$delayCode) {
+            return response()->json(['error' => 'Delay Code not found'], 404);
+        }
+    
         return response()->json($delayCode);
     }
+    
 
     public function updateSelectedEntries(Request $request)
     {
