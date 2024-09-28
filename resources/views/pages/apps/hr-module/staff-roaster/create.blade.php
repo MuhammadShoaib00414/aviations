@@ -1,5 +1,6 @@
 <form action="{{ route('admin.staff-roster.store') }}" method="POST">
     @csrf
+    <input type="hidden" name="airport_id" id="selectedAirportId" value="">
     <div class="data-table table-responsive align-middle">
         <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
             <thead class="text-center">
@@ -23,11 +24,7 @@
                         <div class="input-group w-200px">
                             <select name="employee_id[]" autocomplete="off" class="input rounded h-25px">
                                 <option>SELECT</option>
-                                @foreach ($employees as $employee)
-                                <option value="{{ $employee->id }}">
-                                    {{ $employee->user->airport->icao_code ?? 'N/A' }}-{{ $employee->first_name }}-{{ $employee->last_name }}
-                                </option>
-                                @endforeach
+                                <!-- Options will be populated via AJAX -->
                             </select>
                         </div>
                     </td>
@@ -93,7 +90,7 @@
 
                     <td>
                         <div class="input-group">
-                            <input required="" type="text" name="remarks[]" autocomplete="off"
+                            <input  type="text" name="remarks[]" autocomplete="off"
                                 class="input rounded w-200px h-25px" value="">
                         </div>
                     </td>

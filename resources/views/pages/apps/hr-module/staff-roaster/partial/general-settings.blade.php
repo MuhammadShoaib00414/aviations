@@ -2,9 +2,14 @@
 @php
     $i = 1;
     $airportid = \DB::table('rosters')
-        ->where('id', $selectedRoster->id)
+        ->where('id', $selectedRoster?->id)
+        ->where('airline_id', '!=', -1)
         ->first();
 @endphp
+
+ @if (isset($airportid))
+ 
+
 <div class="table-responsive">
     <table class="table tableStandard my-2">
         <thead>
@@ -21,15 +26,15 @@
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Max Hours</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->max_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->max_hours ?? 0 }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Min Hours</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_hours }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_hours ?? 0 }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Min Rest Time</td>
-                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_res_time }}</td>
+                <td style="padding: 3px 8px!important;text-align:start !important">{{ $airportid->min_res_time ?? 0  }}</td>
             </tr>
             <tr>
                 <td style="padding: 3px 8px!important;text-align:start !important">Airport License Check</td>
@@ -89,31 +94,32 @@
             @foreach ($groupedFlightRosters->where('roster_id', $selectedRoster->id)->groupBy('flight_id') as $flightId => $employeeRosters)
                 @php
 
-                    $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
+                    $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->where('flight_id', '!=', -1)->first();
 
                     $airportid = \DB::table('rosters')
-                        ->where('id', $roster_services->roster_id)
+                        ->where('id', $roster_services?->roster_id)
+                        ->where('airline_id', '!=', -1)
                         ->first();
 
-                    $airport_name = \App\Models\Admin\Airport::find($airportid->airport_id);
+                    $airport_name = \App\Models\Admin\Airport::find($airportid?->airport_id);
 
-                    $service = \DB::table('airline_sla_services')->find($roster_services->service_id);
+                    $service = \DB::table('airline_sla_services')->find($roster_services?->service_id);
                     $flight = \App\Models\Admin\Flight::find($flightId);
-                    $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
-                    $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
-                    $airline_pic = \DB::table('airline')->find($flight->airline_id);
+                    $departure_airport = \App\Models\Admin\Airport::find($flight?->departure_airport_id);
+                    $arrival_airport = \App\Models\Admin\Airport::find($flight?->arrival_airport_id);
+                    $airline_pic = \DB::table('airline')->find($flight?->airline_id);
 
                     $flightsArrivalTime =
                         $service && $service->arrival_service == 1
-                            ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
-                            : \Carbon\Carbon::parse($flight->scheduled_departure_time);
+                            ? \Carbon\Carbon::parse($flight?->scheduled_arrival_time)
+                            : \Carbon\Carbon::parse($flight?->scheduled_departure_time);
 
                     // Get the required, minimum, and actual staff counts
                     $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
 
 
-                    $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
-                    $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
+                    $departure_airport = \App\Models\Admin\Airport::find($flight?->departure_airport_id);
+                    $arrival_airport = \App\Models\Admin\Airport::find($flight?->arrival_airport_id);
 
 
                 @endphp
@@ -126,9 +132,9 @@
                     <td style="padding: 3px 8px!important;text-align:start !important">
 
 
-                        {{ $flight->flight_info ?? 'N/A' }} ( {{ $departure_airport->iata_code ?? 'N/A' }}
+                        {{ $flight?->flight_info ?? 'N/A' }} ( {{ $departure_airport?->iata_code ?? 'N/A' }}
                         -
-                        {{ $arrival_airport->iata_code ?? 'N/A' }}) PTD | {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
+                        {{ $arrival_airport?->iata_code ?? 'N/A' }}) PTD | {{ \Carbon\Carbon::parse($flight?->flight_datetime)->format('d-M-Y H:i') }}
                     </td>
                 </tr>
 
@@ -137,10 +143,11 @@
                     <td style="padding: 3px 8px!important;text-align:start !important">Staff Assigned</td>
                 </tr>
                 <tr>
-                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{ $service->abbr}}</td>
-                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{$airport_name->iata_code}}-Mahesh Gur</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{ $service?->abbr}}</td>
+                    <td style="padding: 3px 8px!important;text-align:start !important">1) {{$airport_name?->iata_code}}-Mahesh Gur</td>
                 </tr>
             @endforeach
         </tbody>
     </table>
 </div>
+@endif

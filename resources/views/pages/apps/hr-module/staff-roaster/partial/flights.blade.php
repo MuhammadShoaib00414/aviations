@@ -14,34 +14,35 @@
         @php
             $i = 1;
         @endphp
+      
         @foreach ($groupedFlightRosters->groupBy('flight_id') as $flightId => $employeeRosters)
-
+         
             @php
                 // Initialize counters
                 $totalStaffReq = 0;
                 $totalStaffMin = 0;
                 $totalStaffAct = 0;
 
-                $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->first();
+                $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->where('flight_id', '!=', -1)->first();
 
-                $airportid = \DB::table('rosters')->where('id', $roster_services->roster_id)->first();
+                $airportid = \DB::table('rosters')->where('id', $roster_services?->roster_id)->where('airline_id', '!=', -1)->first();
 
-                $airport_name = \App\Models\Admin\Airport::find($airportid->airport_id);
+                $airport_name = \App\Models\Admin\Airport::find($airportid?->airport_id);
 
 
-                $service = \DB::table('airline_sla_services')->find($roster_services->service_id);
+                $service = \DB::table('airline_sla_services')->find($roster_services?->service_id);
                 $flight = \App\Models\Admin\Flight::find($flightId);
-                $departure_airport = \App\Models\Admin\Airport::find($flight->departure_airport_id);
-                $arrival_airport = \App\Models\Admin\Airport::find($flight->arrival_airport_id);
-                $airline_pic = \DB::table('airline')->find($flight->airline_id);
+                $departure_airport = \App\Models\Admin\Airport::find($flight?->departure_airport_id);
+                $arrival_airport = \App\Models\Admin\Airport::find($flight?->arrival_airport_id);
+                $airline_pic = \DB::table('airline')->find($flight?->airline_id);
 
 
 
 
                 $flightsArrivalTime =
                     $service && $service->arrival_service == 1
-                        ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
-                        : \Carbon\Carbon::parse($flight->scheduled_departure_time);
+                        ? \Carbon\Carbon::parse($flight?->scheduled_arrival_time)
+                        : \Carbon\Carbon::parse($flight?->scheduled_departure_time);
 
                 // Get the required, minimum, and actual staff counts
                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
@@ -55,7 +56,7 @@
                     $totalStaffAct += $staffAct;
                 }
             @endphp
-
+            @if($flightId != -1)
             <tr>
                 <td>{{ $i++ }}</td>
                 <td>
@@ -102,13 +103,13 @@
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-125px fs-6 text-start">Service Type:</div>
                                 <div class="darkbluebg text-light py-1 rounded me-2 w-75">
-                                    {{ $service->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}
+                                    {{ $service?->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
                                 <div class="w-100px fs-6 text-start">STA/PTA:</div>
                                 <div class="darkbluebg text-light py-1 rounded me-2 ms-1 w-55px">
-                                    {{ $service->arrival_service == 1 ? 'STA' : 'STD' }}
+                                    {{ $service?->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
                                 <div class="text-warning fs-5">
                                     {{ $flightsArrivalTime->format('d M y H:i') }}
@@ -157,8 +158,8 @@
                                             ->where('id', $flightt->service_id)
                                             ->first();
 
-                                        $depReportTime = intval($service_sla_data->dep_report_time);
-                                        $depReleaseTime = intval($service_sla_data->dep_release_time);
+                                        $depReportTime = intval($service_sla_data?->dep_report_time);
+                                        $depReleaseTime = intval($service_sla_data?->dep_release_time);
                                         $depReportInterval = \Carbon\CarbonInterval::minutes($depReportTime);
                                         $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
                                         $endTime =
@@ -247,6 +248,7 @@
                     </div>
                 </td>
             </tr>
+            @endif
         @endforeach
 
 

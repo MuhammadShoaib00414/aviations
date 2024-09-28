@@ -180,7 +180,7 @@
                     <div class="row mt-4">
                         <div class="col-lg-2 col-sm-6">
                             <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Staff Setting
+                                Staff Settings
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 d-flex">
@@ -277,9 +277,38 @@
                 <div id="reportResult">
                     @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                 </div>
+                
+                <input type="hidden" name="airport_id" id="airport_id" value="">
+                <input type="hidden" name="airline_ids[]" id="airline_ids" value="">
+                <input type="hidden" name="fromDate" id="from_date" value="">
+                <input type="hidden" name="toDate" id="to_date" value="">
+                <input type="hidden" name="time_zone" id="time_zone" value="">
+
+               
+                <div class="row">
+                    <div class="col-md-12">
+                    <button type="button"   id="loadMoreBtn"  data-next-page="" class="submitButton"> Load More</button>
+                    </div>
+                </div>
+
+                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+
             </div>
         </div>
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
+
+            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                @foreach($handling_airlines as $handling_airline)
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                           role="tab" aria-selected="false" href="javascript:void(0);" data-airport-id="{{ $handling_airline->id }}"
+                           onclick="loadEmployees({{ $handling_airline->id }})">
+                            {{ $handling_airline->iata_code }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
@@ -723,6 +752,7 @@
                             @php
                                 $rosterStatus = DB::table('rosters')
                                     ->where('id', $selectedRoster->id)
+                                    ->where('type', '=', 1)
                                     ->first();
                             @endphp
                             @if ($rosterStatus && $rosterStatus->status == 0)
@@ -790,6 +820,20 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            
+
+        function initializeMultiSelect()
+        {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+        }
                 function initDateTimePicker() {
         $(".datetimepicker-input").datetimepicker({
             format:'Y-m-d H:i',
@@ -850,10 +894,21 @@
                         data: $('#generateReportForm').serialize(),
                         success: function(response) {
                             // Hide loader
+                            if(response.nextPageUrl){
+                            $('#loadMoreBtn').show();
+                            } else {
+                                $('#loadMoreBtn').hide();
+                            }
                             $('#loader').hide();
-
+                            $('#airport_id').val(response.airportId);
+                            $('#airline_ids').val(response.airline_ids);
+                            $('#from_date').val(response.fromDate);
+                            $('#to_date').val(response.toDate);
+                            $('#time_zone').val(response.time_zone);
+                            $('#loadMoreBtn').data('next-page', response.nextPageUrl);
                             if (response.html) {
                                 $('#reportResult').html(response.html);
+
                                 $('.multiselect').multiselect({
                                     columns: 1,
                                     texts: {
@@ -891,6 +946,59 @@
                     });
                 });
             });
+
+            
+            $(document).ready(function() {
+                // Initially hide the button if no next page is provided
+                let nextPageUrl = $('#loadMoreBtn').data('next-page');
+                if (!nextPageUrl) {
+                    $('#loadMoreBtn').hide(); // Hide the button if no next page is available
+                } else {
+                    $('#loadMoreBtn').show();
+                }
+                let currentPage = 1;
+                // Handle the Load More button click
+                $(document).on('click', '#loadMoreBtn', function() {
+                    currentPage++;
+                    let nextPageUrl = $(this).data('next-page');
+
+                    if (nextPageUrl) {
+                        $.ajax({
+                            url: nextPageUrl,
+                            method: 'POST',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                airport_id: $('#airport_id').val(), // Preserving validated airport_id
+                                airline_ids: $('#airline_ids').val().split(','), // Preserving validated airline_ids
+                                from_date: $('#from_date').val(), // Can be omitted on page > 1
+                                to_date: $('#to_date').val(), // Can be omitted on page > 1
+                                time_zone: $('#time_zone').val(),
+                                page: currentPage // Sending page for pagination
+                            },
+                            beforeSend: function() {
+                                $('#loadMoreBtn').text('Loading...').attr('disabled', true); // Disable button during loading
+                            },
+                            success: function(response) {
+                                // Append the new flights data to the existing flight container
+                                $('#flight-container').append(response.html);
+                                initializeMultiSelect();
+                                // Update the next page URL or hide the button if no more data
+                                if (response.nextPageUrl) {
+                                    $('#loadMoreBtn').data('next-page', response.nextPageUrl);
+                                    $('#loadMoreBtn').text('Load More').attr('disabled', false); // Re-enable the button
+                                } else {
+                                    $('#loadMoreBtn').hide(); // No more data, hide the button
+                                }
+
+                            },
+                            error: function() {
+                                alert('Something went wrong! Please try again.');
+                                $('#loadMoreBtn').text('Load More').attr('disabled', false); // Re-enable the button on error
+                            }
+                        });
+                    }
+                });
+            });
             document.getElementById('loadFlightsBtn').addEventListener('click', function() {
                 // Get the selected value from the dropdown
                 var selectedValue = document.getElementById('flightSelect').value;
@@ -916,13 +1024,10 @@
                                 key: selectedOption // The encrypted ID from the selected option
                             },
                             success: function(response) {
-                                // Show a success message
-                                alert(response.message);
-
-                                // Redirect to the new URL after 3 seconds
+                            
                                 setTimeout(function() {
                                     window.location.href =
-                                        '{{ url('staff-roster?staff-list=published') }}';
+                                        '{{ url('staff-roster') }}';
                                 }, 3000);
                             },
                             error: function(xhr) {
@@ -1049,5 +1154,36 @@
                 });
             });
         </script>
+
+            <script>
+                function loadEmployees(airportId) {
+                    // Set the selected airport ID in the hidden input
+                    $('#selectedAirportId').val(airportId);
+
+                    // Remove active class from all tabs
+                    $('.nav-link').removeClass('active');
+
+// Add active class to the clicked tab
+                    $('[data-airport-id="' + airportId + '"]').addClass('active');
+
+
+                    // Make an AJAX request to fetch employees based on the selected airport
+                    $.ajax({
+                        url: '{{ route("admin.getEmployeesByAirport") }}', // Replace with your route
+                        type: 'GET',
+                        data: { airport_id: airportId },
+                        success: function (response) {
+                            // Update the employees dropdown
+                            let employeeDropdown = $('select[name="employee_id[]"]');
+                            employeeDropdown.empty(); // Clear the dropdown
+                            employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                            $.each(response.employees, function (key, employee) {
+                                employeeDropdown.append('<option value="' + employee.id + '">' + employee.user.airport.iata_code + '-' + employee.first_name + '-' + employee.last_name + '</option>');
+                            });
+                        }
+                    });
+                }
+            </script>
     @endpush
 </x-fullscreen-layout>

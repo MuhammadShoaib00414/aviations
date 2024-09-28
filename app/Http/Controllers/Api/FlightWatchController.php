@@ -3484,7 +3484,7 @@ class FlightWatchController extends Controller
 
 
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-
+        
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
             ->where('active', '=', 'Y')
             ->orderBy('name', 'asc')
@@ -3614,7 +3614,7 @@ class FlightWatchController extends Controller
             return $flight;
         });
 
-        $employees = User::where('type', 'employee')->get();
+        $employees = User::get();
         $employeeDetails = \DB::table('hrm_employees')
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
@@ -4088,7 +4088,6 @@ class FlightWatchController extends Controller
 
     public function update_flight_staff_list(Request $request)
     {
-
         $flightSchedules = Flight::where('id', $request->flightId)->first();
 
         $flight = Flight::where('departure_airport_id', $flightSchedules->departure_airport_id)
@@ -4124,6 +4123,8 @@ class FlightWatchController extends Controller
 
         if ($checkRoster && $checkRosterdata) {
             foreach ($employeeData as $key => $data) {
+                $employeeIds = json_encode($data['employee_id']);
+                dd($employeeIds);
                 // dd($start_actual_time[1]);
                 // $start_actual_time[$key] = $start_actual_time[1];
                 // Format start SLA date
