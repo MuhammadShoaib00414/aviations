@@ -618,7 +618,6 @@ class RosterController extends Controller
             'sla_id.*' => 'nullable|string',
             'airport_id' => 'required|integer', // Validate the selected airport ID
         ]);
-
         $timeIns = [];
         $timeOuts = [];
 
@@ -643,6 +642,8 @@ class RosterController extends Controller
             'airline_id' => '-1', // Adjust this if needed
             'created_at' => now(),
             'updated_at' => now(),
+            'type'          =>  2,
+            'status'        =>  1,
             'airport_id' => $request->airport_id, // Save the selected airport ID
         ]);
 

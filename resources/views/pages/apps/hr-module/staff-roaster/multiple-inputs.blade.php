@@ -1,6 +1,6 @@
 <form action="{{ route('admin.staff-roster.store') }}" method="POST">
     @csrf
-    <input type="hidden" name="airport_id" id="selectedAirportId" value="">
+    <input type="hidden" name="airport_id" id="multipleAirportId" value="">
     <div id="dynamicRowsMultiple">
         <div class="row data-row">
             <div class="row">

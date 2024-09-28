@@ -92,7 +92,6 @@ class StaffReportController extends Controller
             }, 'position', 'department', 'user.airport'])
             ->get();
 
-
         return view('pages.apps.hr-module.Staff-Report.Staff-Reports',
             compact('hrm_employees', 'license_approvals', 'airports',
                 'airlines', 'sla_services', 'services','employeesWithLicensesToday',
@@ -415,6 +414,7 @@ class StaffReportController extends Controller
 
     public function getbyStaffReport(Request $request)
     {
+        return $request->all();
         $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])->get();
 
         // Get unique employee IDs from the roster service clients
@@ -453,7 +453,7 @@ class StaffReportController extends Controller
 
 //            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)->get();
 
-            $manualRosterType = 'Manual Roster'; // Assuming 'Manual Roster' is the type name
+            $manualRosterType = 1; // Assuming 'Manual Roster' is the type name
 
             // Get all employees who belong to a roster with type 'Manual Roster'
             $manualRosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
@@ -1015,6 +1015,44 @@ class StaffReportController extends Controller
         ]);
     }
 
-
+    public function staff_turnover_index(Request $request)
+    {
+       
+        $handling_airlines = Airport::where('handling_airport', 1)->get();
+    
+        
+        $staff_turnover = Employee::with(['user.airport', 'designation']);
+    
+       
+        if ($request->has('airport') && !empty($request->airport)) {
+            $staff_turnover->whereHas('user.airport', function($query) use ($request) {
+                $query->where('iata_code', $request->airport);
+            });
+        }
+    
+        
+        if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
+            $fromDate = Carbon::parse($request->from)->startOfDay();
+            $toDate = Carbon::parse($request->to)->endOfDay();
+            $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
+        }
+        
+        $staff_turnover = $staff_turnover->get();
+    
+        $grouped_data = $staff_turnover->groupBy(function ($item) {
+            return Carbon::parse($item->company_doj)->format('Y-m');
+        });
+    
+        $sorted_grouped_data = $grouped_data->sortKeysDesc();
+        
+        $totals = [];
+        foreach ($sorted_grouped_data as $monthYear => $employees) {
+            $total_joined = $employees->count();
+            $total_left = $employees->whereNotNull('company_dot')->count();
+            $totals[$monthYear] = $total_joined - $total_left;
+        }
+        
+        return view('pages.apps.hr-module.staff-turnover.index', compact('sorted_grouped_data', 'totals', 'handling_airlines'));
+    }
 
 }
