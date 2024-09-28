@@ -523,6 +523,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/hr/user/delete-image/{id}', [UserController::class, 'deleteAvatar'])->name('user.delete-avatar');
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
+        Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
