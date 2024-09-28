@@ -4095,11 +4095,17 @@ class FlightWatchController extends Controller
             ->first();
 
 
-        $checkRoster = Roster::where('airport_id', $flight->departure_airport_id)->orWhere('airport_id', $flight->arrival_airport_id)->first();
-
-        $checkRosterdata = RosterService::where('flight_id', $flightSchedules->id)->first();
-
-
+         $checkRoster = Roster::where(function($query) use ($flight) {
+                $query->where('airport_id', $flight->departure_airport_id)
+                      ->orWhere('airport_id', $flight->arrival_airport_id);
+            })
+            ->where('airline_id', '!=', -1)
+            ->where('type', 1)
+            ->first();
+      
+            $checkRosterdata = RosterService::where('flight_id', $flightSchedules->id)
+            ->where('flight_id', '!=', -1)
+            ->first();
         $employeeData = json_decode($request->input('employee_data'), true);
         // Now you can also work with start and release times
         $start_sla_date = $request->input('start_sla_date');
@@ -4119,12 +4125,12 @@ class FlightWatchController extends Controller
         //     'start_time_pln' => 'nullable|date_format:H:i',
         //     'start_time_act' => 'nullable|date_format:H:i',
         // ]);
-        // dd($checkRoster && $checkRosterdata);
+       
 
         if ($checkRoster && $checkRosterdata) {
             foreach ($employeeData as $key => $data) {
-                $employeeIds = json_encode($data['employee_id']);
-                dd($employeeIds);
+                // $employeeIds = json_encode($data['employee_id']);
+                // dd($employeeIds);
                 // dd($start_actual_time[1]);
                 // $start_actual_time[$key] = $start_actual_time[1];
                 // Format start SLA date
@@ -4158,38 +4164,71 @@ class FlightWatchController extends Controller
             //         RosterServiceClient::where('roster_id', $roster->roster_id)->update(['is_active' => 0]);
             //     }
             // }
-            
-                
+
+            foreach ($data['employee_id'] as $employee_id) {
                 RosterServiceClient::updateOrCreate(
                     [
                         'roster_service_id' => $service->id,
-                        'employee_id' => $data['employee_id'],
+                        'employee_id' => $employee_id,
                         'roster_id' => $checkRoster->id,
                     ],
                     [
                         'roster_id' => $checkRoster->id,
                         'roster_service_id' => $service->id,
-                        'employee_id' => $data['employee_id'],
+                        'employee_id' => $employee_id,
                         'date' => $date,
-                        
+            
                         'time_in' => $startSlaDate,
                         'time_out' => $releaseSlaDate,
                         'sla_time_in' => $startPlannedTime,
                         'sla_time_out' => $releasePlannedTime,
                         'actual_time_in' => $startActualTime,
                         'actual_time_out' => $releaseActualTime,
-
+            
                         'dep_service' => $service->dep_service,
                         'arr_service' => $service->arr_service,
                         'turn_around_service' => 0,
-                        'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0, //\Auth::user()->id,
+                        'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0,
                         'user_ip' => request()->ip(),
-                        'user_id' => $updateRoster->user_id ?? 0, //\Auth::user()->id,
-                        'is_active' => 1, //\Auth::user()->id,
-                        // 'created_at' => now(),
+                        'user_id' => $updateRoster->user_id ?? 0,
+                        'is_active' => 1,
                         'updated_at' => now(),
                     ]
                 );
+            }
+            
+            
+                
+                // RosterServiceClient::updateOrCreate(
+                //     [
+                //         'roster_service_id' => $service->id,
+                //         'employee_id' => $data['employee_id'],
+                //         'roster_id' => $checkRoster->id,
+                //     ],
+                //     [
+                //         'roster_id' => $checkRoster->id,
+                //         'roster_service_id' => $service->id,
+                //         'employee_id' => $data['employee_id'],
+                //         'date' => $date,
+                        
+                //         'time_in' => $startSlaDate,
+                //         'time_out' => $releaseSlaDate,
+                //         'sla_time_in' => $startPlannedTime,
+                //         'sla_time_out' => $releasePlannedTime,
+                //         'actual_time_in' => $startActualTime,
+                //         'actual_time_out' => $releaseActualTime,
+
+                //         'dep_service' => $service->dep_service,
+                //         'arr_service' => $service->arr_service,
+                //         'turn_around_service' => 0,
+                //         'last_modified_by_id' => $updateRoster->last_modified_by_id ?? 0, //\Auth::user()->id,
+                //         'user_ip' => request()->ip(),
+                //         'user_id' => $updateRoster->user_id ?? 0, //\Auth::user()->id,
+                //         'is_active' => 1, //\Auth::user()->id,
+                //         // 'created_at' => now(),
+                //         'updated_at' => now(),
+                //     ]
+                // );
             }
         } else {
             // \DB::beginTransaction();
@@ -4234,7 +4273,7 @@ class FlightWatchController extends Controller
                 'min_res_time' => $request->min_res_time ?? 0,
                 'airport_license' => $request->airport_license ?? 0,
                 'airline_license' => $request->airline_license ?? 0,
-                'type' => 'Manual Roster',
+                'type' => 1,
                 'status' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),

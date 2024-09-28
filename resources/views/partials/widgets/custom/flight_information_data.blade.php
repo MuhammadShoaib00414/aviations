@@ -4126,12 +4126,16 @@
                                             //     $timeOut = $formattedTimeOutdata ?? '';
                                             // }
 
-                                            $selected_employee_ids = [];
+                                            $employee_services = [];
                                             if ($rosterService) {
-                                                $selected_employee_ids = \DB::table('roster_service_employee')
-                                                    ->where('roster_service_id', $rosterService->id)
-                                                    ->pluck('employee_id')
-                                                    ->toArray();
+                                                $employee_services = \DB::table('roster_service_employee')
+                                                ->select('roster_service_id', \DB::raw('GROUP_CONCAT(employee_id) as employee_ids'))
+                                                ->where('roster_service_id', $rosterService->id)
+                                                ->groupBy('roster_service_id') // Group by roster_service_id for GROUP_CONCAT
+                                                ->pluck('employee_ids', 'roster_service_id') // Pluck employee_ids as the value and roster_service_id as the key
+                                                ->toArray();
+
+
                                             }
 
                                             $totalStaffReq = 0;
@@ -4159,19 +4163,26 @@
                                                 ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
                                                 ($service->turnaround_service == 1 && $flight->arrival_airport_id == $flights_number?->paired_id))
                                             @php
+                                            
                                                 // Count selected user IDs
                                                 $selectedUserCount = count(
-                                                    array_filter($selected_employee_ids, function ($id) use (
-                                                        $employeeDetails,
-                                                    ) {
-                                                        return $employeeDetails->has($id);
-                                                    }),
+                                                    array_filter($employee_services, function ($employee_ids) use ($employeeDetails) {
+                                                        // Convert the comma-separated employee_ids into an array
+                                                        $ids = explode(',', $employee_ids);
+                                                        
+                                                        // Return true if any of the employee IDs are present in $employeeDetails
+                                                        return !empty(array_filter($ids, function($id) use ($employeeDetails) {
+                                                            return $employeeDetails->has($id);  // Assuming $employeeDetails->has() is checking for the presence of the ID
+                                                        }));
+                                                    })
                                                 );
 
                                             @endphp
+                                         
                                             @if ($selectedUserCount > 0)
                                                 <div id="sla-info-container">
-                                                    @foreach ($selected_employee_ids as $index => $data)
+                                                    @foreach ($employee_services as $index => $data)
+                                                   
                                                         @php
                                                          if ($rosterService) {
                                                             $timeIntimeOut = \DB::table('roster_service_employee')
@@ -4281,16 +4292,17 @@
                                                                                                 ->first();
                                                                                                 $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
                                                                                                 $flight_details['arrival_airport_id'] == $user->airport_id;
+                                                                                                $selectedIds = explode(',', $data);
                                                                                         @endphp
-                                                                                         <!-- {{ $emp_id->id == $data ? 'selected' : '' }} -->
+                                                                                        
                                                                                            
                                                                                          @if($isEligible)
-                                                                                        <option
-                                                                                            value="{{ $emp_id->id }}" {{ in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}
-                                                                                           >
-                                                                                            {{ $employee->name }}
-
-                                                                                        </option>
+                                                                                        
+                                                                                        <option value="{{ $emp_id->id }}" 
+            {{ in_array($emp_id->id, $selectedIds) ? 'selected' : '' }} 
+        >
+            {{ $employee->name }}
+        </option>
                                                                                         @endif
                                                                                     @endforeach
                                                                                 </select> 
@@ -4552,7 +4564,7 @@
                                                                         <div class="input-group">
                                                                         <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
                                                                         required>
-                                                                                <option value="">Select
+                                                                                <option value="" disabled>Select
                                                                                     Staff</option>
                                                                                     @foreach ($employees as $employee)
                                                                                         @php
