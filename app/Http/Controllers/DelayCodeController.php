@@ -111,6 +111,7 @@ class DelayCodeController extends Controller
                 $delayCode->email_notification_group = $validatedData['email_notification_group_id'] ?? null;
                 $delayCode->delay_code_group_id     = $newGroupId ?? null;
                 $delayCode->save();
+                return redirect()->back()->with('success', 'Delay Code successfully created');
             } catch (\Exception $e) {
 
                 DB::rollBack();
@@ -136,7 +137,7 @@ class DelayCodeController extends Controller
         $existingGroup = null;
         if (is_numeric($request->input('editgroup'))) {
             $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
-        } 
+        }
         else
          {
             $existingGroup = DelayCodeGroup::where('group_name', $request->input('editgroup'))->first();
@@ -172,9 +173,10 @@ class DelayCodeController extends Controller
         $ids = $request->input('ids');
         if (!empty($ids)) {
             DelayCode::whereIn('id', $ids)->delete();
-            return response()->json(['message' => 'Delay codes deleted successfully']);
+            return redirect()->back()->with('success', 'Delay Code successfully deleted.');
         } else {
-            return response()->json(['message' => 'No delay codes selected for deletion'], 422);
+            return redirect()->back()->with('error', 'Delay Code not found!');
+
         }
     }
     public function fetchData(Request $request)

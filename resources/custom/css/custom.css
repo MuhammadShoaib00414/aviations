@@ -963,3 +963,15 @@ table.dataTable thead > tr > th.sorting {
 .bgLightBlue{
     background: #90cdff59 !important;
 }
+.removeIcon {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.5;
+    fill: none;
+    stroke: #f0a00b;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+.button:active .removeIcon {
+    fill: #f0a00b;
+    stroke: #c8e6c9;
+}
