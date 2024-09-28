@@ -681,15 +681,17 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
-    $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flight = App\Models\Admin\Flight::select('id')->where('is_processed', 0)
-                ->whereNotNull('airline_id')
-                ->whereNotNull('aircraft_id')
-                ->whereNotNull('arrival_airport_id')
-                ->whereIn('arrival_airport_id',$h_airports)
-                ->whereDate('scheduled_arrival_time', '>=', Carbon::now()->format('Y-m-d'))
-                ->orderBy('scheduled_arrival_time','ASC')
-                ->first();
+    // $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flight = App\Models\Admin\Flight::where('is_processed', 0)
+        ->whereNotNull('airline_id')
+        // ->whereNotNull('aircraft_id')
+        ->whereNotNull('departure_airport_id')
+        ->whereNotNull('arrival_airport_id')
+        // ->whereIn('arrival_airport_id', $h_airports)
+        ->where('flight_datetime', '>=', Carbon::now()) // Compare full datetime
+        ->orderBy('flight_datetime', 'ASC')
+        ->first();
+        
     if($flight && function_exists('getFlightDataByAircraftReg')) {
         getFlightDataByAircraftReg($flight->id);
     }
