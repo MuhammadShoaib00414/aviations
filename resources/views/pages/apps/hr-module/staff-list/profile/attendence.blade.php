@@ -25,7 +25,7 @@
                 // Fetching user and airport details
                 $user = \App\Models\User::where('id', $emp->user_id)->first();
                 $airport = \App\Models\HRM\Airport::where('id', $user->airport_id)->first();
-                $station = $airport ? $airport->iata_code : 'N/A';
+                $station = $airport ? $airport->iata_code : 'N/A';g
 
                 // Fetching roster service details
                 $roster_service_employee = \App\Models\HRM\RosterServiceClient::where('employee_id', $employee->id)

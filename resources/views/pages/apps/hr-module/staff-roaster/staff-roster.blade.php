@@ -293,6 +293,19 @@
             </div>
         </div>
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
+
+            <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                @foreach($handling_airlines as $handling_airline)
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                           role="tab" aria-selected="false" href="javascript:void(0);" data-airport-id="{{ $handling_airline->id }}"
+                           onclick="loadEmployees({{ $handling_airline->id }})">
+                            {{ $handling_airline->iata_code }}
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
@@ -1137,5 +1150,36 @@
                 });
             });
         </script>
+
+            <script>
+                function loadEmployees(airportId) {
+                    // Set the selected airport ID in the hidden input
+                    $('#selectedAirportId').val(airportId);
+
+                    // Remove active class from all tabs
+                    $('.nav-link').removeClass('active');
+
+// Add active class to the clicked tab
+                    $('[data-airport-id="' + airportId + '"]').addClass('active');
+
+
+                    // Make an AJAX request to fetch employees based on the selected airport
+                    $.ajax({
+                        url: '{{ route("admin.getEmployeesByAirport") }}', // Replace with your route
+                        type: 'GET',
+                        data: { airport_id: airportId },
+                        success: function (response) {
+                            // Update the employees dropdown
+                            let employeeDropdown = $('select[name="employee_id[]"]');
+                            employeeDropdown.empty(); // Clear the dropdown
+                            employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                            $.each(response.employees, function (key, employee) {
+                                employeeDropdown.append('<option value="' + employee.id + '">' + employee.user.airport.iata_code + '-' + employee.first_name + '-' + employee.last_name + '</option>');
+                            });
+                        }
+                    });
+                }
+            </script>
     @endpush
 </x-fullscreen-layout>

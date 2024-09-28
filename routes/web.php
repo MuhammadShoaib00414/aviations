@@ -245,11 +245,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff Allocation Report
         Route::get('/staff-allocation-report', [StaffReportController::class, 'getStaffAllocationReport']);
 
+        // By Staff
+        Route::get('/get-staff-data', [StaffReportController::class, 'getbyStaffReport']);
+
+        // Office Duty Report
+        Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
         // By Airline Report
         Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
 
         // By Flight Report
         Route::get('/get-flight-data', [StaffReportController::class, 'getFlightReport']);
+
+        // By Flight Date Report
+        Route::get('/get-flight-by-date', [StaffReportController::class, 'getFlightByDate']);
 
 
 
@@ -513,6 +522,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('leave-type', LeaveTypeController::class);
 
         Route::resource('staff-roster', RosterController::class);
+        Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
         Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
 
