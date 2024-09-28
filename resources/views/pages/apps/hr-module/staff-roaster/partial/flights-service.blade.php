@@ -34,6 +34,7 @@
     </style>
 
     @if (isset($departureCombinedData))
+
         <form id="saveReportForm" method="POST">
             @csrf
             <input type="hidden" name="airport_id" id="airport_id" value="{{ $airportId }}">

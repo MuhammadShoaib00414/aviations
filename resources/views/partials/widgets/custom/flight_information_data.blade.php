@@ -4245,9 +4245,9 @@
 
                                                                             
                                                                             @if($isArrival)
-                                                                                {{$service->id}}  {{$service->arr_staff_req  ?? 0 }}
+                                                                                 {{$service->arr_staff_req  ?? 0 }}
                                                                                 @else
-                                                                                {{$service->id}}  {{$service->dep_staff_req ?? 0}}
+                                                                                 {{$service->dep_staff_req ?? 0}}
                                                                                 @endif
                                                                                 <input class="assigned-sla-type"
                                                                                 name="t_8" type="hidden"
@@ -4259,7 +4259,7 @@
                                                                             <div class="input-group">
                                                                             <select name="service_{{ $service->id }}_users[]" multiple class="input rounded multiselect h-20px"
                                                                             required>
-                                                                                    <option value="">Select
+                                                                                    <option value="" disabled>Select
                                                                                         Staff</option>
                                                                                         @php
                                                                                         
@@ -4283,6 +4283,7 @@
                                                                                                 $flight_details['arrival_airport_id'] == $user->airport_id;
                                                                                         @endphp
                                                                                          <!-- {{ $emp_id->id == $data ? 'selected' : '' }} -->
+                                                                                           
                                                                                          @if($isEligible)
                                                                                         <option
                                                                                             value="{{ $emp_id->id }}" {{ in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}

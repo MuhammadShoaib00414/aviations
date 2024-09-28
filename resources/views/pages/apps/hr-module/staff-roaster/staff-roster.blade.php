@@ -284,9 +284,12 @@
                 <input type="hidden" name="toDate" id="to_date" value="">
                 <input type="hidden" name="time_zone" id="time_zone" value="">
 
-                <button id="loadMoreBtn" class="btn btn-primary" data-next-page="">
-                    Load More
-                </button>
+               
+                <div class="row">
+                    <div class="col-md-12">
+                    <button type="button"   id="loadMoreBtn"  data-next-page="" class="submitButton"> Load More</button>
+                    </div>
+                </div>
 
                 @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
 
@@ -749,6 +752,7 @@
                             @php
                                 $rosterStatus = DB::table('rosters')
                                     ->where('id', $selectedRoster->id)
+                                    ->where('type', '=', 1)
                                     ->first();
                             @endphp
                             @if ($rosterStatus && $rosterStatus->status == 0)

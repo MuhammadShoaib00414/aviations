@@ -147,7 +147,7 @@ class RosterController extends Controller
                 // dd($decryptedId);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 // $airlines = DB::table('airline')->get();
-                $draftPublishedAirline = Roster::get();
+                $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
                 // Staff roster
                 $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
                 $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
@@ -189,7 +189,8 @@ class RosterController extends Controller
                 // dd($selectedRoster);
                 $airports = DB::table('airports')->where('handling_airport', 1)->get();
                 $airlines = DB::table('airline')->get();
-                $draftPublishedAirline = Roster::get();
+                $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+
                 // Staff roster
                 $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
                 // $rosterID = DB::table('roster')->where('status', 1)->pluck('id');
@@ -227,7 +228,8 @@ class RosterController extends Controller
         // Existing code to fetch data
         $airports = DB::table('airports')->where('handling_airport', 1)->get();
         // $airlines = DB::table('airline')->get();
-        $draftPublishedAirline = Roster::get();
+        $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
+
         // Staff roster
         $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
@@ -484,7 +486,7 @@ class RosterController extends Controller
                 'min_res_time' => $request->min_res_time,
                 'airport_license' => $request->airport_license,
                 'airline_license' => $request->airline_license,
-                'type' => 'Manual Roster',
+                'type' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
