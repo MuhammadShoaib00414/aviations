@@ -680,17 +680,18 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
-    // $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flight = App\Models\Admin\Flight::where('is_processed', 0)
         ->whereNotNull('airline_id')
-        // ->whereNotNull('aircraft_id')
         ->whereNotNull('departure_airport_id')
         ->whereNotNull('arrival_airport_id')
-        // ->whereIn('arrival_airport_id', $h_airports)
-        ->where('flight_datetime', '>=', Carbon::now()) // Compare full datetime
+        ->whereDate('flight_datetime', Carbon::today()) // Compare full datetime
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports); // Ensure both are checked against handling airports
+        })
         ->orderBy('flight_datetime', 'ASC')
         ->first();
-        
     if($flight && function_exists('getFlightDataByAircraftReg')) {
         getFlightDataByAircraftReg($flight->id);
     }
