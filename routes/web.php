@@ -698,6 +698,7 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
+    
     $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flight = App\Models\Admin\Flight::where('is_processed', 0)
         ->whereNotNull('airline_id')
