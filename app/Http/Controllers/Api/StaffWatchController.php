@@ -175,6 +175,8 @@ class StaffWatchController extends Controller
                     'airline_sla_services.id as service_id',
                     'airline_sla_services.name',
                     'airline_sla_services.abbr',
+                    'airline_sla_services.dep_release_time',
+                    'airline_sla_services.dep_report_time',
                     DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                     DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                     'flights.flight_info',
@@ -182,7 +184,10 @@ class StaffWatchController extends Controller
                     'flights.id as flight_id',
                     'flights.scheduled_arrival_time',
                     'flights.scheduled_departure_time',
-                    'available_staff.staff_count'
+                    'available_staff.staff_count',
+            DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE) AS adjusted_arrival_time'),
+            DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE) AS adjusted_departure_time')
+  
                 )
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -203,7 +208,8 @@ class StaffWatchController extends Controller
                 )
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
-            ->whereBetween('flights.scheduled_arrival_time', [$startDate, $endDate])
+            ->where(DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE)'), '>=', $startDate)
+            ->where(DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE)'), '<=', $endDate)
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($roster_service_employee_date) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                 ->from('roster_services')
@@ -218,6 +224,8 @@ class StaffWatchController extends Controller
                 'airline_sla_services.id as service_id',
                 'airline_sla_services.name',
                 'airline_sla_services.abbr',
+                'airline_sla_services.dep_release_time',
+                'airline_sla_services.dep_report_time',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 'flights.flight_info',
@@ -225,7 +233,10 @@ class StaffWatchController extends Controller
                 'flights.id as flight_id',
                 'flights.scheduled_arrival_time',
                 'flights.scheduled_departure_time',
-                'available_staff.staff_count'
+                'available_staff.staff_count',
+            DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE) AS adjusted_arrival_time'),
+            DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE) AS adjusted_departure_time')
+  
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -246,8 +257,9 @@ class StaffWatchController extends Controller
             )
                 ->where('airline_sla.airport_id', $airportId_id)
                 ->where('flights.arrival_airport_id', $airportId_id)
-                ->whereBetween('flights.scheduled_arrival_time', [$startDate, $endDate])
-                ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($roster_service_employee_date){
+                ->where(DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE)'), '>=', $startDate)
+                ->where(DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE)'), '<=', $endDate)
+                    ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($roster_service_employee_date){
                     $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')
                     ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
@@ -260,8 +272,8 @@ class StaffWatchController extends Controller
 
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
-                $departureTime      = Carbon::parse($sla_flight->scheduled_departure_time);
-                $arrivalTime        = Carbon::parse($sla_flight->scheduled_arrival_time);
+                $departureTime      = Carbon::parse($sla_flight->adjusted_departure_time);
+                $arrivalTime        = Carbon::parse($sla_flight->adjusted_arrival_time);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                 $departure_count    = $sla_flight->dep_staff_req ?? 0;
                 $staff_count        = $sla_flight->staff_count ?? 0;

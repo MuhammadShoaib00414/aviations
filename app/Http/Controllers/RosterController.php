@@ -610,7 +610,7 @@ class RosterController extends Controller
                 if (!in_array($airline_id, $airline_ids)) {
                     $airline_ids[] = $airline_id;
                 }
-                $roster->update(['airline_id' => json_encode($airline_ids)]);
+                $roster->update(['airline_id' => json_encode($airline_ids), 'status'=>1]);
             }else{
                 $roster = Roster::create([
                     'airport_id'      => $airport_id,
