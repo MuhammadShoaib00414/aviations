@@ -127,12 +127,16 @@ class StaffWatchController extends Controller
                     $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('roster_id', $roster->id)->get();
                     if($roster_services) {
                         foreach ($roster_services as $roster_service) {
-
-                            $roster_service = $roster_service->rosterService;
-                            $service        = $roster_service->slaService;
-                            $roster_flight  = $roster_service->flight;
-                            $flight_start   = Carbon::parse($roster_flight->scheduled_departure_time);
-                            $flight_end     = Carbon::parse($roster_flight->scheduled_arrival_time);
+                            $roster_service_data = $roster_service;
+                            $roster_service      = $roster_service->rosterService;
+                            $service             = $roster_service->slaService;
+                            $roster_flight       = $roster_service->flight;
+                            $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_in);
+                            $flight_start        = $carbonDateIn->format('Y-m-d H:i:s');
+                            $flight_start        = Carbon::parse($flight_start);
+                            $carbonDateOut      = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_out);
+                            $flight_end         = $carbonDateOut->format('Y-m-d H:i:s');
+                            $flight_end         = Carbon::parse($flight_end);
 
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
@@ -168,8 +172,14 @@ class StaffWatchController extends Controller
                 ];
             }
         }
-
-        $roster_service_employee_date = $startDate->format('d-M-y');
+        $rosterDate = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
+        $rosterEndDate=$rosterDate->addDay();
+        $rosterEndDate = $rosterEndDate->format('d-M-y');
+        
+        $rosterDateStart = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
+        $rosterStartDate= $rosterDateStart->subDay();
+        $rosterStartDate = $rosterStartDate->format('d-M-y');
+        
         $departure_flights = DB::table('airline_sla_services')
                 ->select(
                     'airline_sla_services.id as service_id',
@@ -192,12 +202,11 @@ class StaffWatchController extends Controller
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
                 ->leftJoin(
-                    DB::raw(
-                        '
+                    DB::raw('
                     (SELECT roster_services.flight_id, roster_services.service_id, COUNT(*) as staff_count
                     FROM roster_services
                     JOIN roster_service_employee ON roster_service_employee.roster_service_id = roster_services.id
-                    WHERE roster_service_employee.date = "'.$roster_service_employee_date.'"
+                    WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '" 
                     GROUP BY roster_services.flight_id, roster_services.service_id
                     ) as available_staff'
                     ),
@@ -208,13 +217,12 @@ class StaffWatchController extends Controller
                 )
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
-            ->where(DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE)'), '>=', $startDate)
-            ->where(DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE)'), '<=', $endDate)
-            ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($roster_service_employee_date) {
+            ->whereBetween('flights.scheduled_arrival_time', [$startDate, $endDate])
+            ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                 ->from('roster_services')
                 ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
-                ->where('roster_service_employee.date', $roster_service_employee_date)
+                ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                 ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) <= available_staff.staff_count')
                 ->groupBy('roster_services.flight_id', 'roster_services.service_id');
             });
@@ -242,11 +250,11 @@ class StaffWatchController extends Controller
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->leftJoin(
                 DB::raw(
-                    '
+                '
                 (SELECT roster_services.flight_id, roster_services.service_id, COUNT(*) as staff_count
                 FROM roster_services
                 JOIN roster_service_employee ON roster_service_employee.roster_service_id = roster_services.id
-                WHERE roster_service_employee.date = "' . $roster_service_employee_date . '"
+                WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
                 GROUP BY roster_services.flight_id, roster_services.service_id
                 ) as available_staff'
                 ),
@@ -257,13 +265,12 @@ class StaffWatchController extends Controller
             )
                 ->where('airline_sla.airport_id', $airportId_id)
                 ->where('flights.arrival_airport_id', $airportId_id)
-                ->where(DB::raw('DATE_ADD(flights.scheduled_arrival_time, INTERVAL airline_sla_services.dep_release_time MINUTE)'), '>=', $startDate)
-                ->where(DB::raw('DATE_SUB(flights.scheduled_departure_time, INTERVAL airline_sla_services.dep_report_time MINUTE)'), '<=', $endDate)
-                    ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($roster_service_employee_date){
+                ->whereBetween('flights.scheduled_arrival_time', [$startDate, $endDate])
+                    ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate){
                     $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')
                     ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
-                    ->where('roster_service_employee.date', $roster_service_employee_date)
+                    ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
                 

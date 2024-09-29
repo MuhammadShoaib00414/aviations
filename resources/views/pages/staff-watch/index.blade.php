@@ -47,7 +47,7 @@
             .airline-option span.airline-option-icao {width: 27px;}
             span.airport-option-icao {width: 35px;}
             .modal-dialog {
-                min-width: max-content;
+                min-width: 600px;
             }
 
             .modal-dialog-centered {
