@@ -67,11 +67,11 @@
                             $('#loader').hide();
 
                             $("#addNewStaffModalMain").modal('hide');
-                                 var inputDate = $(".dateFilter").val();
-                var airlines    = jQuery('#airline').val();
-                var airport     = jQuery('#airport').val();
-                customMethod(inputDate, airlines, airport);
-                                toastr.success("", data.message, "");
+                                var inputDate = $(".dateFilter").val();
+                                var airlines    = jQuery('#airline').val();
+                                var airport     = jQuery('#airport').val();
+                                customMethod(inputDate, airlines, airport);
+                                toastr.success("Success", "Roster created successfully.", 'Success');
                         },
                         error: function (xhr) {
                             // Handle error

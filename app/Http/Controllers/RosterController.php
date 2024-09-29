@@ -673,8 +673,7 @@ class RosterController extends Controller
                 }
             }
             DB::commit();
-            session()->flash('success', 'Roster created successfully.');
-            return response()->json(['success' => true]);
+            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json([
