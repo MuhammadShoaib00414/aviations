@@ -340,7 +340,6 @@ class AirlineController extends Controller
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
         $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
 
-
         return view(
             'pages.apps.airlines.partials.list',
             [

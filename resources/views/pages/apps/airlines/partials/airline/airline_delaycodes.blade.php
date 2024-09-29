@@ -1,4 +1,3 @@
-<x-default-layout>
     @section('title')
         Delay Codes
     @endsection
@@ -947,4 +946,3 @@ $(document).ready(function() {
         </script>
         
     @endpush 
-</x-default-layout>
