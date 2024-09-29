@@ -4112,7 +4112,6 @@ if (!function_exists('decimalToTime')) {
             $flight     =   Flight::with('flightNumber','aircraft')
                 ->where('id',$flight_id)
                 ->first();
-
             $pairedFlight = "";
             $pairedFlightName = "";
             $type = "";
@@ -4145,7 +4144,8 @@ if (!function_exists('decimalToTime')) {
                             ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
                             ->first();
                 if (empty($existFlight)) {
-                        dd($flight);
+                    // dd($existFlight);
+                        $flight_info = str_replace(' ', '', $pairedFlight->flight_info);
                         $my_time            = Carbon::now('UTC');
                         $time               = $my_time->toDateTimeString();
                         $message_datetime   = $time;
@@ -4153,8 +4153,7 @@ if (!function_exists('decimalToTime')) {
                         $message_subject    = 'scrapper entry';
                         $message_source     = 'scrapper';
                         $message_received   = $time;
-                        $message_body   =   "CRF\n".$pairedFlight->flight_info;
-
+                        $message_body   =   "CRF\n".$flight_info;
                         $message_type = IMAPMsgs::getMsgType($message_body);
                         if (empty($message_type)) {
                             $message_type = Str::before($message_body, "\n");
@@ -4180,7 +4179,7 @@ if (!function_exists('decimalToTime')) {
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
-                dd("Else");
+                // 23328
                 if (!empty($flight->aircraft)) {
                     echo $flight->aircraft?->icao_code;
                     echo "<br>";
@@ -4233,7 +4232,7 @@ if (!function_exists('decimalToTime')) {
                             $arr_iata_code  =   $flight->arrivalAirport?->iata_code;
                             $result     = $data->where('date','>=', $date)->where('from',$arr_iata_code)->first();
                             if (isset($result) && count($result) > 0) {
-
+                                $fi = str_replace(' ', '', $result['flight_info']);
                                 $my_time            = Carbon::now('UTC');
                                 $time               = $my_time->toDateTimeString();
                                 $message_datetime   = $time;
@@ -4241,7 +4240,7 @@ if (!function_exists('decimalToTime')) {
                                 $message_subject    = 'scrapper entry';
                                 $message_source     = 'scrapper';
                                 $message_received   = $time;
-                                $message_body   =   "CRF\n".$result['flight_info'];
+                                $message_body   =   "CRF\n".$fi;
 
                                 $message_type = IMAPMsgs::getMsgType($message_body);
                                 if (empty($message_type)) {
@@ -7503,9 +7502,9 @@ if (!function_exists('decimalToTime')) {
                                     'arrival_airport_id'    => $arrival_airport_id ?? 0
                                 ];
 
-                                if($message->source == "scrapper"){
-                                    $update_data['is_processed']    =   1;
-                                }
+                                // if($message->source == "scrapper"){
+                                //     $update_data['is_processed']    =   1;
+                                // }
 
                                 if(!empty($datum['aircraft_reg'])) {
                                     $aircraft = registerAircraft(str_replace('-','',$datum['aircraft_reg']), $airline_id);

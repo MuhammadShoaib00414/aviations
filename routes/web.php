@@ -698,7 +698,18 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
-    /*$fn = App\Models\Admin\FlightNumber::where('id','941')->first();
+    /*$fs = App\Models\Admin\FlightSequences::where('flight_date','2024-10-01')->get();
+    foreach ($fs as $key => $f) {
+        $flight = App\Models\Admin\Flight::where('id',$f->flight_id)->first();
+        if (empty($flight)) {
+            // $f->delete();
+            dd($f);
+        }
+    }
+    die();*/
+
+    /*
+    $fn = App\Models\Admin\FlightNumber::where('id','950')->first();
     if (!empty($fn)) {
         $flights = App\Models\Admin\Flight::where('master_id',$fn->id)->get();
         foreach ($flights as $key => $flight) {
