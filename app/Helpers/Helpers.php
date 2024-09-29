@@ -4145,6 +4145,7 @@ if (!function_exists('decimalToTime')) {
                             ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
                             ->first();
                 if (empty($existFlight)) {
+                        dd($flight);
                         $my_time            = Carbon::now('UTC');
                         $time               = $my_time->toDateTimeString();
                         $message_datetime   = $time;
@@ -4179,6 +4180,7 @@ if (!function_exists('decimalToTime')) {
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
+                dd("Else");
                 if (!empty($flight->aircraft)) {
                     echo $flight->aircraft?->icao_code;
                     echo "<br>";

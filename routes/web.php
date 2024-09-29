@@ -698,7 +698,19 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
-    
+    /*$fn = App\Models\Admin\FlightNumber::where('id','941')->first();
+    if (!empty($fn)) {
+        $flights = App\Models\Admin\Flight::where('master_id',$fn->id)->get();
+        foreach ($flights as $key => $flight) {
+            $fs = App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->first();
+            if (!empty($fs)) {
+                $fs->delete();
+            }
+            $flight->forceDelete();
+        }
+        $fn->delete();
+    }
+    die();*/
     $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
     $flight = App\Models\Admin\Flight::where('is_processed', 0)
         ->whereNotNull('airline_id')
