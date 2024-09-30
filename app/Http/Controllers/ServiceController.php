@@ -171,6 +171,7 @@ class ServiceController extends Controller
             'abbr' => $request->abbr,
             'name' => $request->name,
             'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
+            
             'arrival_service' => $request->input('arrival_service'),
             'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
             'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,

@@ -6,9 +6,11 @@
 
     @section('breadcrumbs')
     @endsection
-
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    @push('styles')
+    {{-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> --}}
+    @endpush
 
     <div class="card p-5">
         <div id="serviceContent" data-edit-route="{{ route('admin.airline-service.edit', ['id' => ':serviceId']) }}"
@@ -337,96 +339,100 @@
 
         </div>
     </div>
-</x-default-layout>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
-<script>
-    $(".kt_datepicker_8").flatpickr({
-        enableTime: true,
-        noCalendar: true,
-        dateFormat: "H:i",
-        time_24hr: true,
-    });
+    @push("scripts")
+        {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script> --}}
 
-    $(document).ready(function () {
-        function getCurrentUTCTime() {
-            const now = new Date();
-            const hours = now.getUTCHours();
-            const minutes = now.getUTCMinutes();
-            const formattedHours = hours.toString().padStart(2, '0');
-            const formattedMinutes = minutes.toString().padStart(2, '0');
-            return `${formattedHours}:${formattedMinutes}`;
-        }
+        <script>
+            // $(".kt_datepicker_8").flatpickr({
+            //     enableTime: true,
+            //     noCalendar: true,
+            //     dateFormat: "H:i",
+            //     time_24hr: true,
+            // });
 
-        $('.getTimeButton').click(function () {
-            const utcTime = getCurrentUTCTime();
-            let parentDiv = $(this).parent();
-            parentDiv.find('.utcTimeInput').val(utcTime);
-        });
-
-        $("#btnsla").on("click", function () {
-            // Check specific fields for emptiness
-            var emptyFields = [];
-
-            if ($("#abbr").val() === '') {
-                emptyFields.push('Abbrivation');
-            }
-            if ($("#name").val() === '') {
-                emptyFields.push('Name');
-            }
-            if ($("input[name='include_all_stations']:checked").val() === undefined) {
-                emptyFields.push('Include All Stations');
-            }
-
-            if ($("input[name='arrival_service']:checked").val() === undefined && $("input[name='departure_service']:checked").val() === undefined && $("input[name='turnaround_service']:checked").val() === undefined) {
-                emptyFields.push('Arrival or Departure or Turnaround Service');
-            }
-
-            if (emptyFields.length > 0) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    html: 'Please fill in the following required fields:<br>' + emptyFields.join('<br>'),
-                    showConfirmButton: false,
-                    timer: 30000
-                });
-                return;
-            }
-
-            var formData = $("#createsla").serialize();
-
-            $.ajax({
-                type: "POST",
-                url: "{{ route('admin.services.store') }}",
-                data: formData,
-                success: function (response) {
-                    // Handle success
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: response.message,
-                        showConfirmButton: false,
-                        timer: 1500
-                    }).then(function () {
-                        window.location.href = response.redirect;
-                    });
-                },
-                error: function (error) {
-                    // Log the error to the console for debugging
-                    console.error("Error:", error);
-
-                    // Display a more detailed error message
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: 'An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''),
-                        showConfirmButton: false,
-                        timer: 5000
-                    });
+            $(document).ready(function () {
+                function getCurrentUTCTime() {
+                    const now = new Date();
+                    const hours = now.getUTCHours();
+                    const minutes = now.getUTCMinutes();
+                    const formattedHours = hours.toString().padStart(2, '0');
+                    const formattedMinutes = minutes.toString().padStart(2, '0');
+                    return `${formattedHours}:${formattedMinutes}`;
                 }
+
+                $('.getTimeButton').click(function () {
+                    const utcTime = getCurrentUTCTime();
+                    let parentDiv = $(this).parent();
+                    parentDiv.find('.utcTimeInput').val(utcTime);
+                });
+
+                $("#btnsla").on("click", function () {
+                    // Check specific fields for emptiness
+                    var emptyFields = [];
+
+                    if ($("#abbr").val() === '') {
+                        emptyFields.push('Abbrivation');
+                    }
+                    if ($("#name").val() === '') {
+                        emptyFields.push('Name');
+                    }
+                    if ($("input[name='include_all_stations']:checked").val() === undefined) {
+                        emptyFields.push('Include All Stations');
+                    }
+
+                    if ($("input[name='arrival_service']:checked").val() === undefined && $("input[name='departure_service']:checked").val() === undefined && $("input[name='turnaround_service']:checked").val() === undefined) {
+                        emptyFields.push('Arrival or Departure or Turnaround Service');
+                    }
+
+                    if (emptyFields.length > 0) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            html: 'Please fill in the following required fields:<br>' + emptyFields.join('<br>'),
+                            showConfirmButton: false,
+                            timer: 30000
+                        });
+                        return;
+                    }
+
+                    var formData = $("#createsla").serialize();
+
+                    $.ajax({
+                        type: "POST",
+                        url: "{{ route('admin.services.store') }}",
+                        data: formData,
+                        success: function (response) {
+                            // Handle success
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success',
+                                text: response.message,
+                                showConfirmButton: false,
+                                timer: 1500
+                            }).then(function () {
+                                window.location.href = response.redirect;
+                            });
+                        },
+                        error: function (error) {
+                            // Log the error to the console for debugging
+                            console.error("Error:", error);
+
+                            // Display a more detailed error message
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: 'An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''),
+                                showConfirmButton: false,
+                                timer: 5000
+                            });
+                        }
+                    });
+                });
             });
-        });
-    });
-</script>
+        </script>
+    @endpush
+</x-default-layout>
+
