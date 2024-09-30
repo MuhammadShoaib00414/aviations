@@ -160,11 +160,20 @@
                                                         @foreach ($employees as $employee)
                                                                     @php                    $userDetails = $employeeDetails->get($employee->id);
                                                                         $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                                        $onLeave = \DB::table('hrm_leaves')
+                                                                                        ->where('employee_id', $employee->id)
+                                                                                        ->where('status', 'approved')
+                                                                                        ->where(function($query) use ($fromDate, $toDate) {
+                                                                                            $query->whereBetween('start_date', [$fromDate, $toDate])
+                                                                                                ->orWhereBetween('end_date', [$fromDate, $toDate]);
+                                                                                        })
+                                                                                        ->exists();
                                                                     @endphp
-                                                                    @if ($userDetails)
-                                                                        <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
-                                                                            {{ $userDetails->first_name }} -
-                                                                            {{ $userDetails->last_name }}
+                                                                    @if ($userDetails && !$onLeave)
+                                                                        <option value="{{ $employee->id }}" 
+                                                                                {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }} 
+                                                                                {{ $onLeave ? 'disabled' : '' }}>
+                                                                            {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
                                                                         </option>
                                                                     @endif
                                                         @endforeach
@@ -381,6 +390,32 @@
                 }
             });
         });
+
+        
+
+    $(document).ready(function () {
+
+        // Handle disabled options
+        $('.multiselect option[disabled]').each(function() {
+            const $option = $(this);
+            console.log($option.val());
+            const labelText = $option.text();
+            
+            // Find the associated label and checkbox input
+            const $input = $('.multiselect').siblings('.multiselect-container').find('input[value="' + $option.val() + '"]');
+            const $label = $input.closest('label');
+
+            // Disable the input and change the label style
+            $input.prop('disabled', true);
+            $label.css({
+                'color': 'gray', // Change color to indicate disabled
+                'cursor': 'not-allowed'
+            });
+
+            // Optionally add a class for additional styling
+            $label.addClass('disabled-option');
+        });
+    });
     </script>
 @endpush
 <style>

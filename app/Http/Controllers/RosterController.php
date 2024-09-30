@@ -234,7 +234,7 @@ class RosterController extends Controller
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
 
         // Staff roster
-        $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+        $rosters = RosterServiceClient::where('roster_type_id' , 2)->with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
@@ -294,7 +294,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(20); // Pagination
+                ->paginate(15); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
