@@ -147,7 +147,7 @@
                                                 <div class="form-group">
                                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label']) }}
                                                     <select name="leave_type_id" id="leave_type_id"
-                                                            class="form-control select">
+                                                            class="input rounded select h-25px">
                                                         <option value="">
                                                             {{ __('Select Leave Type') }}</option>
                                                         @foreach ($leavetypes as $data)
@@ -161,7 +161,7 @@
                                             <div class=" col-lg-5 col-sm-5 pe-0">
                                                 <div class="form-group mb-0">
                                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label']) }}
-                                                    <input type="file" class="form-control" id="profile"
+                                                    <input type="file" class="input rounded h-25px" id="profile"
                                                            name="profile">
                                                 </div>
 
@@ -174,13 +174,13 @@
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     {{ Form::label('start_date', __('Start Date'), ['class' => 'col-form-label']) }}
-                                                    {{ Form::text('start_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
+                                                    {{ Form::text('start_date', null, ['class' => 'input rounded d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'start_date']) }}
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <div class="form-group">
                                                     {{ Form::label('end_date', __('End Date'), ['class' => 'col-form-label']) }}
-                                                    {{ Form::text('end_date', null, ['class' => 'form-control d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
+                                                    {{ Form::text('end_date', null, ['class' => 'input rounded d_week datepicker current_date', 'autocomplete' => 'off', 'id' => 'end_date']) }}
                                                 </div>
                                             </div>
                                         </div>
@@ -189,7 +189,7 @@
                                                 <div class="form-group">
                                                     {{ Form::label('total_days', __('Total Days'), ['class' => 'col-form-label']) }}
                                                     <input type="text" id="total_days" name="total_days"
-                                                           class="form-control total_days" readonly>
+                                                           class="input rounded total_days" readonly>
                                                 </div>
                                             </div>
 
@@ -197,7 +197,7 @@
                                             <div class="col-md-12">
                                                 <div class="form-group">
                                                     {{ Form::label('leave_reason', __('Leave Reason'), ['class' => 'col-form-label']) }}
-                                                    <textarea name="leave_reason" class="form-control" id="leave_reason" cols="30" rows="3"></textarea>
+                                                    <textarea name="leave_reason" class="input rounded" id="leave_reason" cols="30" rows="3"></textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -231,7 +231,7 @@
                                 <!-- Remark field -->
                                 <div class="form-group">
                                     <label for="deleteRemark">Enter Remark</label>
-                                    <textarea class="form-control" id="deleteRemark" name="remark" placeholder="Enter a reason for cancellation"></textarea>
+                                    <textarea class="input rounded" id="deleteRemark" name="remark" placeholder="Enter a reason for cancellation"></textarea>
                                 </div>
                                 <!-- Error message placeholder -->
                                 <div id="remarkError" class="text-danger" style="display: none; margin-top: 10px;"></div>
@@ -264,7 +264,7 @@
             </div>
             <div class="modal-body">
                 <div class="data-table table-responsive">
-                    <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                         <thead class="text-center">
                         <tr>
                             <th class="align-middle px-5">No</th>
@@ -272,7 +272,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Position</th>
                             <th class="align-middle px-5">Reason</th>
-                            <th class="align-middle px-5">Leave Type</th>
+                            <th class="align-middle px-5" nowrap="nowrap">Leave Type</th>
                             <th class="align-middle px-5">Notes</th>
                             <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
                             <th class="align-middle px-5">Status</th>
@@ -311,7 +311,7 @@
                             <th class="align-middle px-5">Station</th>
                             <th class="align-middle px-5">Position</th>
                             <th class="align-middle px-5">Reason</th>
-                            <th class="align-middle px-5">Leave Type</th>
+                            <th class="align-middle px-5 text-nowrap">Leave Type</th>
                             <th class="align-middle px-5">Notes</th>
                             <th class="align-middle px-5">Remarks</th>
                             <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -622,8 +622,8 @@
                                 '<td>' + detail.position + '</td>' +
                                 '<td>' + detail.message + '</td>' +
                                 '<td>' + detail.leaveType + '</td>' +
-                                '<td>' + detail.notes + '</td>' +
-                                '<td>'+ detail.remark +'</td>' +
+                                '<td class="text-nowrap">' + detail.notes + '</td>' +
+                                '<td class="text-nowrap">'+ detail.remark +'</td>' +
                                 '<td>' + detail.reviewed_at + '</td>' +
                                 '<td><div class="' + statusClass + '">' + detail
                                     .status + '</div></td>' +
@@ -701,10 +701,10 @@
                                     .position : '-') + '</td>' +
                                 '<td>' + (detail.message ? detail.message : '-') +
                                 '</td>' +
-                                '<td>' + detail.leaveType + '</td>' +
+                                '<td nowrap="nowrap">' + detail.leaveType + '</td>' +
                                 // '<td>' + detail.leaveType + '</td>' +
-                                '<td>' + detail.notes + '</td>' +
-                                '<td>' + detail.reviewed_at + '</td>' +
+                                '<td nowrap="nowrap">' + detail.notes + '</td>' +
+                                '<td nowrap="nowrap">' + detail.reviewed_at + '</td>' +
                                 '<td><div class="' + statusClass +
                                 ' text-light rounded w-75px">' + statusText +
                                 '</div></td>' +

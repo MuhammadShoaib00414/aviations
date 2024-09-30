@@ -187,7 +187,7 @@
                 @endphp
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    @if($roster->type == 'Manual Roster')
+                    @if($roster->type == 1)
                         <td>{{ $flight_info }} {{ $departureAirport->iata_code }} -
                             {{ $arrivalAirport->iata_code }}<br>
                             <div class="d-flex">
@@ -213,14 +213,14 @@
 
                             </div>
                         </td>
-                    @elseif ($roster->type == null)
+                    @elseif ($roster->type == 2)
                         <td>{{$condition_name}}</td>
                     @endif
 
                     <td>{{ $airline_icao_codes_str }}</td>
-                    @if($roster->type == 'Manual Roster')
+                    @if($roster->type == 1)
                         <td>{{ $slaService->abbr }}</td>
-                    @elseif($roster->type == null)
+                    @elseif($roster->type == 2)
                         <td>{{$service_abbr}}</td>
                     @endif
                     <td>{{ $condition_name ?? '-' }}</td>
@@ -239,12 +239,12 @@
                         <div class="btn-group btn-group-sm" role="group">
                             <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
-                                    @if($roster->type == 'Manual Roster')
+                                    @if($roster->type == 1)
                                         data-service-name="{{ $slaService->abbr }}"
                                     data-flight-info="{{ $flight->flight_info }}"
                                     data-departure-airport="{{ $departureAirport->iata_code }}"
                                     data-arrival-airport="{{ $arrivalAirport->iata_code }}"
-                                    @else
+                                    @elseif($roster->type == 2)
                                         data-condition-name="{{ $condition_name }}"
                                     data-services-name="{{ $service_abbr }}"
                                     @endif
@@ -422,7 +422,7 @@
         </div>
     </div>
 
-</x-default-layout>
+@push('scripts')
 <script type="text/javascript">
 
     $(document).ready(function() {
@@ -435,8 +435,7 @@
             fixedHeader: true,
             scrollX: true,   // Enable horizontal scrolling
             fixedColumns: {
-                leftColumns: 3,
-
+                leftColumns: 2,
             },
         });
     });
@@ -501,7 +500,7 @@
             $("#roster-id").val(rosterId);
 
             // Append data into modal title and planned time inputs
-            if (rosterType == 'Manual Roster') {
+            if (rosterType == 1) {
 
                 $("#inputTime .modal-title").html(`
             ${flightInfo} (${departureAirport}-${arrivalAirport})
@@ -565,3 +564,5 @@
         });
     });
 </script>
+@endpush
+</x-default-layout>

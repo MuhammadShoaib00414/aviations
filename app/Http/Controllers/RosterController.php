@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\Airport;
+use App\Models\Admin\Flight;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
@@ -16,6 +17,8 @@ use Carbon\CarbonInterval;
 use App\Models\HRM\Shift;
 use App\Models\HRM\Condition;
 use App\Models\HRM\Airline;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class RosterController extends Controller
 {
@@ -577,7 +580,108 @@ class RosterController extends Controller
             ], 500);
         }
     }
+    
 
+    public function assignEmployee(Request $request)
+    {
+        DB::beginTransaction();
+        try {
+            $validatedData = $request->validate([
+                'airport_id'   => 'required|integer',
+                'date'         => 'required|date',
+                'airline_id'   => 'required|integer',
+                'flight_id'    => 'required|integer',
+                'services'     => 'required|array',
+            ]);
+            $date                            = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+            $airport_id                      = $request->airport_id;
+            $airline_id                      = $request->airline_id;
+            $flight_id                       = $request->flight_id;
+            $services                        = $request->services;
+            $flight_scheduled_arrival_time   = $request->flight_scheduled_arrival_time;
+            $flight_scheduled_departure_time = $request->flight_scheduled_departure_time;
+
+            $roster = Roster::whereDate('from', $date)
+                                    ->whereDate('to', $date)
+                                    ->where('airport_id', $airport_id)
+                                    ->first();
+            if($roster){
+                $airline_ids = json_decode($roster['airline_id'], true);
+                if (!in_array($airline_id, $airline_ids)) {
+                    $airline_ids[] = $airline_id;
+                }
+                $roster->update(['airline_id' => json_encode($airline_ids), 'status'=>1]);
+            }else{
+                $roster = Roster::create([
+                    'airport_id'      => $airport_id,
+                    'airline_id'      => json_encode([$airline_id]),
+                    'from'            => $date,
+                    'to'              => $date,
+                    'airport_license' => 1,
+                    'airline_license' => 1,
+                    'status'          => 1,
+                    'type'            => 'Manual Roster',
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
+                ]);
+            }
+            foreach ($services as $key => $service) {
+                $employee_id       = $service['employee_id'];
+                $service_id        = $service['service_id'];
+                $departure_service = $service['departure_service'];
+                $arrival_service   = $service['arrival_service'];
+                $dep_report_time   = $service['dep_report_time'];
+                $dep_release_time  = $service['dep_release_time'];
+                if($employee_id ){
+                    
+                    $rosterService = RosterService::create([
+                        'roster_id' => $roster->id,
+                        'flight_id' => $flight_id,
+                        'service_id' => $service_id,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+
+                    $baseTime         = $arrival_service == 1 ? \Carbon\Carbon::parse($flight_scheduled_arrival_time) : \Carbon\Carbon::parse($flight_scheduled_departure_time);// Determine the base time (arrival or departure time)
+                    $reportTime       = intval($dep_report_time);// Calculate time_in (start time)
+                    $timeIn           = $baseTime->copy()->subMinutes($reportTime);// Calculate time_in (start time)
+                    $releaseTime      = intval($dep_release_time);// Calculate time_out (end time)
+                    $timeOut          = $releaseTime > 0 ? $baseTime->copy()->addMinutes($releaseTime) : $baseTime;// Calculate time_out (end time)
+                    $formattedDate    = $timeIn->format('j-M-y');// Format times
+                    $formattedTimeIn  = $timeIn->format('j-M-y H:i');// Format times
+                    $formattedTimeOut = $timeOut->format('j-M-y H:i');// Format times
+                    
+                    RosterServiceClient::create([
+                        'roster_id'           => $roster->id,
+                        'roster_service_id'   => $rosterService->id,
+                        'employee_id'         => $employee_id,
+                        'is_active'           => 1,
+                        'date'                => $formattedDate,
+                        'time_in'             => $formattedTimeIn,
+                        'time_out'            => $formattedTimeOut,
+                        'dep_service'         => $departure_service??0,
+                        'arr_service'         => $arrival_service??0,
+                        'turn_around_service' => 0,
+                        'last_modified_by_id' => Auth::user()->id,
+                        'user_ip'             => request()->ip(),
+                        'sla_time_in'         => $formattedTimeIn,
+                        'sla_time_out'        => $formattedTimeOut,
+                        'user_id'             => Auth::user()->id,
+                        'created_at'          => now(),
+                        'updated_at'           => now(),
+                    ]);
+                }
+            }
+            DB::commit();
+            return response()->json(['success' => true, 'message' => 'Roster created successfully. ']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
 
 
 
@@ -618,7 +722,6 @@ class RosterController extends Controller
             'sla_id.*' => 'nullable|string',
             'airport_id' => 'required|integer', // Validate the selected airport ID
         ]);
-
         $timeIns = [];
         $timeOuts = [];
 
@@ -643,6 +746,8 @@ class RosterController extends Controller
             'airline_id' => '-1', // Adjust this if needed
             'created_at' => now(),
             'updated_at' => now(),
+            'type'          =>  2,
+            'status'        =>  1,
             'airport_id' => $request->airport_id, // Save the selected airport ID
         ]);
 

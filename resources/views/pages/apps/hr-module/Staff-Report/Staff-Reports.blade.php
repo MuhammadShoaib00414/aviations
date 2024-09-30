@@ -1257,70 +1257,51 @@
         });
 
         // Export Roster Report
-        $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
+
+        $('a[href="#Export-Roster"]').on('shown.bs.tab', function (){
 
             if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
 
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
+
                     processing: true,
-                    serverSide: true,  // Enable server-side processing for large datasets
                     searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    fixedHeader: true,
-                    scrollX: true,   // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 1,
-
-                    },
 
                     ajax: {
                         url: '/export-report',
                         type: 'GET',
-
+                        dataSrc: '',
                         error: function (xhr, status, error) {
-                            console.error('Error fetching data:', error);
+                            console.error('Error fetching staff export data:', error);
                         }
                     },
-
-                    drawCallback: function(settings) {
-                        renderExportTable(settings.json); // Use DataTable's JSON data
-                    }
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "sector" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach($services as $service)
+                        { "data": "{{ $service->abbr }}_staff" },
+                        { "data": "{{ $service->abbr }}_time_in" },
+                        { "data": "{{ $service->abbr }}_time_out" },
+                        @endforeach
+                    ],
+                    columnDefs: [
+                        {
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }
+                    ]
                 });
+
             } else {
                 $('#staffExportRosterTable').DataTable().ajax.reload();
             }
         });
-
-        function renderExportTable(data) {
-            const tbody = $('#staffExportRosterTable tbody');
-            tbody.empty(); // Clear any existing rows
-
-            data.forEach(function (row) {
-                // Generate service columns
-                const servicesColumns = row.services.map(service => `
-            <td class="text-nowrap">${service.staff}</td>
-            <td class="text-nowrap">${service.time_in}</td>
-            <td class="text-nowrap">${service.time_out}</td>
-        `).join('');
-
-                // Create table row
-                let tableRow = `
-            <tr>
-                <td rowspan="2">${row.flight_number} (${row.sector})</td>
-                <td rowspan="2" class="text-nowrap"><a href="#">${row.std}</a></td>
-                <td rowspan="2" class="text-nowrap"><a href="#">${row.sta}</a></td>
-                ${servicesColumns}
-            </tr>
-            <tr></tr>
-        `;
-
-                // Append row to the table body
-                tbody.append(tableRow);
-            });
-        }
 
 
         // Staff Allocation Report
@@ -1329,26 +1310,34 @@
             if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
 
                 $('#staffAllocationTable').DataTable({
-                    serverSide: true,
+                    processing: true,
                     searching: true,
                     paging: true,
                     pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
 
-
-
-
-
-                    "ajax": {
+                    ajax: {
                         url: '/staff-allocation-report',
                         type: 'GET',
-                        // dataType: 'json',
-                        success: function (data) {
-                            renderTable(data);
-                        },
+                        dataSrc: '',
                         error: function (xhr, status, error) {
-                            console.error('Error fetching data:', error);
+                            console.error('Error fetching staff allocation data:', error);
                         }
-                    }
+                    },
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach($services as $service)
+                        { "data": "{{ $service->abbr }}" },
+                        @endforeach
+                    ],
+                    columnDefs: [
+                        {
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }
+                    ]
                 });
             } else {
                 // If already initialized, just reload the data
@@ -1356,31 +1345,7 @@
             }
         });
 
-        function renderTable(data) {
-            const tbody = $('#staffAllocationTable tbody');
-            tbody.empty(); // Clear any existing rows
 
-            data.forEach(function (row) {
-                const servicesColumns = row.services.map(service => `<td class="text-nowrap">${service}</td>`).join('');
-
-                let tableRow = `
-                <tr>
-                    <td rowspan="3">${row.flight_number} (${row.sector})</td>
-                    <td rowspan="3" class="text-nowrap"><a href="#">${row.std}</a></td>
-                    <td rowspan="3" class="text-nowrap"><a href="#">${row.sta}</a></td>
-                    ${servicesColumns}
-                </tr>
-                <tr>
-
-                </tr>
-
-                <tr>
-
-                </tr>`;
-
-                tbody.append(tableRow);
-            });
-        }
 
         // By Staff Report
         $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
