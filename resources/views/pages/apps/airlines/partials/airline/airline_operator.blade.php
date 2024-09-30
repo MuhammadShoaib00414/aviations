@@ -82,7 +82,9 @@
         <thead>
             <tr>
                 <th class="text-center text-nowrap align-middle py-3 px-5 w-1">No</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">logo</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 p-0" onclick="sortTableByLogo()">
+                    Logo
+                </th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Name</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
@@ -131,7 +133,8 @@
                     },
                     {
                         data: 'picture',
-                        class: ' p-0'
+                        class: ' p-0',
+                        orderable: true
                     },
                     {
                         data: 'name',
@@ -161,9 +164,26 @@
                     {
                         data: 'actions'
                     },
-                ]
+                ],
+                order: [
+                    [2, 'asc']
+                ], // Default sorting by Name (you can change this)
+                columnDefs: [{
+                    targets: 1, // Target the "Logo" column (picture)
+                    orderable: true,
+                    type: 'alt-text',
+                }]
             });
-
+            $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
+                return this.api()
+                    .column(colIndex, {
+                        order: 'applied'
+                    })
+                    .nodes()
+                    .map(function(td, i) {
+                        return $(td).find('img').attr('alt') || ''; // Extract alt text
+                    });
+            };
             $('#airlineOperatorSearch').on('keyup', function() {
                 Operatortables.search($('#airlineOperatorSearch').val()).draw();
             });
@@ -190,7 +210,9 @@
                     $.ajax({
                         url: '/admin/airlines/' + id,
                         type: 'POST',
-                        data: { '_method': 'DELETE' },
+                        data: {
+                            '_method': 'DELETE'
+                        },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },

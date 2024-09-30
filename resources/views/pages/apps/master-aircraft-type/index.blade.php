@@ -6,7 +6,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">Master Aircraft Type</a></li>
+                <li><a href="#" class="secondStep w-225px">Master Aircraft Type</a></li>
             </ul>
         </div>
     </div>
@@ -309,7 +309,7 @@
                         $("#actionBtn").text("Update");
 
                         $('#addMasterAircraftTypeModal').modal('show');
-                        
+
                     },
                     error: function(xhr, status, error) {
                         console.error('Error fetching aircraft type:', error);
