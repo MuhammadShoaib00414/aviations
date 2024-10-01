@@ -175,7 +175,7 @@
                 <div class="col mx-4 mt-4   ">
                     <div class=" d-flex align-items-center">
                         <input type="checkbox" class="h-15px w-17px mt-3">
-                        <label class="bg-transparent fs-3 mt-4">
+                        <label class="bg-transparent fs-3 mt-5">
                             Include SSR </label>
 
                     </div>
@@ -199,7 +199,7 @@
         </div>
     </div>
     <div class="row mt-2">
-        <div class="col searchCol">
+        <div class="col searchCol ps-12">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>

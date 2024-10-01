@@ -184,7 +184,7 @@
         </div>
         <div class="tab-pane fade show active" id="tabcreate" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col searchCol">
+                <div class="col searchCol ps-12">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>

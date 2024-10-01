@@ -249,7 +249,7 @@
     <div class="tab-content">
         <div class="tab-pane show  active" id="flights" role="tabpanel">
             <div class="row exportBtnsRow">
-                <div class="col searchCol">
+                <div class="col searchCol ps-12">
                     <div class="d-flex align-items-center position-relative mt-2 mb-0">
                         <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
