@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     {{-- <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
     <script src="assets/plugins/global/plugins.bundle.js"></script> --}}
-    <div class="row g-5 g-xl-10 ">
+    <div class="row g-5 g-xl-3 ">
 
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-5 mb-xl-10">
+        <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Table widget 14-->
             <div class="card h-md-100">
                 <!--begin::Header-->
@@ -92,7 +92,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-5 mb-xl-10">
+        <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
             <div class="card card-flush h-md-100 mb-5 mb-xl-10">
                 <!--begin::Header-->
@@ -210,7 +210,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-5 mb-xl-10">
+        <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Chart widget 24-->
             <div class="card card-flush overflow-hidden h-md-100">
                 <!--begin::Header-->
@@ -283,16 +283,16 @@
     </div>
     <!--end::Row-->
     <!--begin::Row-->
-    <div class="row g-5 g-xl-10 ">
+    <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-xl-4 mb-md-5 mb-xl-10">
+        <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Chart widget 36-->
             <div class="card card-flush overflow-hidden h-lg-100">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Punctuality By Station</span>
+                        <span class="card-label fw-bold text-dark me-0">OTP By Station</span>
                         <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
                     </h3>
                     <!--end::Title-->
@@ -300,11 +300,13 @@
                 <!--end::Header-->
                 <!--begin::Card body-->
                 <div class="card-body d-flex  p-0">
+
                     <div class="row">
                         <div class="col px-0">
                             <h4 class="ps-12">On-Time</h4>
                             <div id="kt_charts_widget_38_chart" class="h-150px w-200px">
                             </div>
+
                         </div>
                         <div class="col px-0">
                             <h4 class="ps-12">Within 30 min</h4>
@@ -332,7 +334,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-xl-8 mb-md-5 mb-xl-10">
+        <div class="col-xl-8 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
             <div class="card card-flush h-md-100 mb-5 mb-xl-10">
                 <!--begin::Header-->
@@ -480,16 +482,16 @@
     </div>
     <!--end::Row-->
     <!--begin::Row-->
-    <div class="row g-5 g-xl-10 ">
+    <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
-                        <span class="card-label fw-bold text-dark me-0">Punctuality By Airline</span>
+                        <span class="card-label fw-bold text-dark me-0">OTP By Airline - Arrival</span>
                         <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
                     </h3>
                     <!--end::Title-->
@@ -503,7 +505,7 @@
                         <!--begin::Wrapper-->
                         <div class="d-flex flex-column align-items-center me-3">
                             <!--begin::Logo-->
-                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/o8.png') }}">
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/12.png') }}">
                             <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
                                 186 Flights
                             </span>
@@ -606,7 +608,7 @@
                         <!--begin::Wrapper-->
                         <div class="d-flex flex-column align-items-center me-3">
                             <!--begin::Logo-->
-                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/bt.png') }}">
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/MS.png') }}">
                             <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
                                 186 Flights
                             </span>
@@ -709,7 +711,7 @@
                         <!--begin::Wrapper-->
                         <div class="d-flex flex-column align-items-center me-3">
                             <!--begin::Logo-->
-                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/xc.png') }}">
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/SK.png') }}">
                             <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
                                 186 Flights
                             </span>
@@ -811,7 +813,7 @@
                         <!--begin::Wrapper-->
                         <div class="d-flex flex-column align-items-center me-3">
                             <!--begin::Logo-->
-                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/xq.png') }}">
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/QTR.png') }}">
                             <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
                                 186 Flights
                             </span>
@@ -914,7 +916,536 @@
                         <!--begin::Wrapper-->
                         <div class="d-flex flex-column align-items-center me-3">
                             <!--begin::Logo-->
-                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/ay.png') }}">
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/MSR.png') }}">
+                            <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                186 Flights
+                            </span>
+                            <!--end::Logo-->
+                        </div>
+                        <!--end::Wrapper-->
+
+                        <!--begin::Statistics-->
+                        <div class="progressBars w-100">
+                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    On-Time
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 10 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 30 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Above 1 hr
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    87
+                                </span>
+                                <!--end::Value-->
+                            </div>
+
+                        </div>
+                        <!--end::Statistics-->
+                    </div>
+                    <!--end::Item-->
+                </div>
+                <!--end::Body-->
+            </div>
+            <!--end::Chart Widget 35-->
+        </div>
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
+            <!--begin::Chart Widget 35-->
+            <div class="card card-flush h-md-100 ">
+                <!--begin::Header-->
+                <div class="card-header pt-0">
+                    <!--begin::Title-->
+                    <h3 class="card-title align-items-start flex-column">
+                        <span class="card-label fw-bold text-dark me-0">OTP By Airline - Departure</span>
+                        <span class="text-gray-400 mt-1 fw-semibold fs-6">Total : 2756 Flights</span>
+                    </h3>
+                    <!--end::Title-->
+                </div>
+                <!--end::Header-->
+                <!--begin::Body-->
+                <div class="card-body px-5 pt-1 mb-3 arilinePunctualityCol mh-275px overflow-auto">
+
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column align-items-center me-3">
+                            <!--begin::Logo-->
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/12.png') }}">
+                            <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                186 Flights
+                            </span>
+                            <!--end::Logo-->
+                        </div>
+                        <!--end::Wrapper-->
+
+                        <!--begin::Statistics-->
+                        <div class="progressBars w-100">
+                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    On-Time
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 10 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 30 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Above 1 hr
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    87
+                                </span>
+                                <!--end::Value-->
+                            </div>
+
+                        </div>
+                        <!--end::Statistics-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+
+
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column align-items-center me-3">
+                            <!--begin::Logo-->
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/MS.png') }}">
+                            <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                186 Flights
+                            </span>
+                            <!--end::Logo-->
+                        </div>
+                        <!--end::Wrapper-->
+
+                        <!--begin::Statistics-->
+                        <div class="progressBars w-100">
+                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    On-Time
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 10 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 30 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Above 1 hr
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    87
+                                </span>
+                                <!--end::Value-->
+                            </div>
+
+                        </div>
+                        <!--end::Statistics-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+
+
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column align-items-center me-3">
+                            <!--begin::Logo-->
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/SK.png') }}">
+                            <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                186 Flights
+                            </span>
+                            <!--end::Logo-->
+                        </div>
+                        <!--end::Wrapper-->
+
+                        <!--begin::Statistics-->
+                        <div class="progressBars w-100">
+                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    On-Time
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 10 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 30 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Above 1 hr
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    87
+                                </span>
+                                <!--end::Value-->
+                            </div>
+
+                        </div>
+                        <!--end::Statistics-->
+                    </div>
+                    <!--end::Item-->
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+
+
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column align-items-center me-3">
+                            <!--begin::Logo-->
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/QTR.png') }}">
+                            <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
+                                186 Flights
+                            </span>
+                            <!--end::Logo-->
+                        </div>
+                        <!--end::Wrapper-->
+
+                        <!--begin::Statistics-->
+                        <div class="progressBars w-100">
+                            <div class="d-flex align-items-center w-100 justify-content-end float-end">
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    On-Time
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-success">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 10 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
+                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                            aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Within 30 min
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-orange">
+                                        <div class="progress-bar" role="progressbar"
+                                            style="width: 65%;background-color:rgb(255, 145, 0)" aria-valuenow="65"
+                                            aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    65
+                                </span>
+                                <!--end::Value-->
+                            </div>
+                            <div class="d-flex align-items-center w-100 float-end justify-content-end">
+                                <!--begin::Progress-->
+                                <span class="text-gray-500 fw-semibold pe-3 w-100px">
+                                    Above 1 hr
+                                </span>
+                                <div class="w-75px">
+                                    <div class="progress h-6px w-100 me-3 bg-light-danger">
+                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                            aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                                <!--end::Progress-->
+
+                                <!--begin::Value-->
+                                <span class="text-gray-500 fw-semibold ms-3">
+                                    87
+                                </span>
+                                <!--end::Value-->
+                            </div>
+
+                        </div>
+                        <!--end::Statistics-->
+                    </div>
+                    <!--end::Item-->
+
+                    <!--begin::Separator-->
+                    <div class="separator separator-dashed my-3"></div>
+                    <!--end::Separator-->
+
+
+                    <!--begin::Item-->
+                    <div class="d-flex flex-stack">
+                        <!--begin::Wrapper-->
+                        <div class="d-flex flex-column align-items-center me-3">
+                            <!--begin::Logo-->
+                            <img class="ops-airline-logo w-80px" src="{{ asset('storage/airline_img/MSR.png') }}">
                             <span class="text-gray-600 fw-semibold w-100px mt-2 ps-3">
                                 186 Flights
                             </span>
@@ -1013,7 +1544,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
@@ -1041,7 +1572,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10 ">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4 ">
             <!--begin::Chart Widget 35-->
             <div class="card card-flush h-md-100 ">
                 <!--begin::Header-->
@@ -1118,9 +1649,9 @@
 
     </div>
     <!--end::Row-->
-    <div class="row g-5 g-xl-10 ">
+    <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
@@ -1226,7 +1757,7 @@
             <!--end::Card widget 17-->
             <!--begin::Col-->
         </div>
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <div class="card card-flush h-md-100" style="background-color: #ebeff0">
                 <!--begin::Header-->
                 <div class="card-header flex-nowrap pt-0">
@@ -1319,7 +1850,7 @@
 
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::Table widget 14-->
             <div class="card card-flush h-md-100">
                 <!--begin::Header-->
@@ -1930,9 +2461,9 @@
         <!--end::Col-->
     </div>
     <!--end::Col-->
-    <div class="row g-5 g-xl-10 ">
+    <div class="row g-5 g-xl-3 ">
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::List widget 26-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
@@ -2128,7 +2659,7 @@
             <!--end::LIst widget 26-->
         </div>
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::List widget 26-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
@@ -2186,7 +2717,7 @@
         </div>
         <!--end::Col-->
         <!--begin::Col-->
-        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-5 mb-xl-10">
+        <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::Chart widget 24-->
             <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
@@ -2254,722 +2785,7 @@
         integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-//         "use strict";
 
-// // Class definition
-// var KTChartsWidget38 = function () {
-//     var chart = {
-//         self: null,
-//         rendered: false
-//     };
-
-//     // Private methods
-//     var initChart = function() {
-//         var element = document.getElementById("kt_charts_widget_38_chart");
-
-//         if (!element) {
-//             return;
-//         }
-
-//         var height = parseInt(KTUtil.css(element, 'height'));
-//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-//         var options = {
-//             series: [{
-//                 name: 'Above 1 hr',
-//                 data: [43, 35, 62, 25,]
-//             }],
-//             chart: {
-//                 fontFamily: 'inherit',
-//                 type: 'bar',
-//                 height: height,
-//                 toolbar: {
-//                     show: false
-//                 }
-//             },
-//             plotOptions: {
-//                 bar: {
-//                     horizontal: false,
-//                     columnWidth: ['28%'],
-//                     borderRadius: 5,
-//                     dataLabels: {
-//                         position: "top" // top, center, bottom
-//                     },
-//                     startingShape: 'flat'
-//                 },
-//             },
-//             legend: {
-//                 show: false
-//             },
-//             dataLabels: {
-//                 enabled: true,
-//                 offsetY: -28,
-//                 style: {
-//                     fontSize: '13px',
-//                     colors: [labelColor]
-//                 },
-//                     formatter: function(val) {
-//                         return val;// + "H";
-//                     }
-//             },
-//             stroke: {
-//                 show: true,
-//                 width: 2,
-//                 colors: ['transparent']
-//             },
-//             xaxis: {
-//                 categories: ['FRA', 'MUC', 'HAM', 'KHI'],
-//                 axisBorder: {
-//                     show: false,
-//                 },
-//                 axisTicks: {
-//                     show: false
-//                 },
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     }
-//                 },
-//                 crosshairs: {
-//                     fill: {
-//                         gradient: {
-//                             opacityFrom: 0,
-//                             opacityTo: 0
-//                         }
-//                     }
-//                 }
-//             },
-//             yaxis: {
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     },
-//                     formatter: function(val) {
-//                         return val;
-//                     }
-//                 }
-//             },
-//             fill: {
-//                 opacity: 1
-//             },
-//             states: {
-//                 normal: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 hover: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 active: {
-//                     allowMultipleDataPointsSelection: false,
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 }
-//             },
-//             tooltip: {
-//                 style: {
-//                     fontSize: '12px'
-//                 },
-//                 y: {
-//                     formatter: function (val) {
-//                         return  + val
-//                     }
-//                 }
-//             },
-//             colors: [KTUtil.getCssVariableValue('--bs-success'), KTUtil.getCssVariableValue('--bs-success-light')],
-//             grid: {
-//                 borderColor: borderColor,
-//                 strokeDashArray: 4,
-//                 yaxis: {
-//                     lines: {
-//                         show: true
-//                     }
-//                 }
-//             }
-//         };
-
-//         chart.self = new ApexCharts(element, options);
-
-//         // Set timeout to properly get the parent elements width
-//         setTimeout(function() {
-//             chart.self.render();
-//             chart.rendered = true;
-//         }, 200);
-//     }
-
-//     // Public methods
-//     return {
-//         init: function () {
-//             initChart();
-
-//             // Update chart on theme mode change
-//             KTThemeMode.on("kt.thememode.change", function() {
-//                 if (chart.rendered) {
-//                     chart.self.destroy();
-//                 }
-
-//                 initChart();
-//             });
-//         }
-//     }
-// }();
-
-// // Webpack support
-// if (typeof module !== 'undefined') {
-//     module.exports = KTChartsWidget38;
-// }
-
-// // On document ready
-// KTUtil.onDOMContentLoaded(function() {
-//     KTChartsWidget38.init();
-// });
-//         "use strict";
-
-// // Class definition
-// var KTChartsWidget38_1 = function () {
-//     var chart = {
-//         self: null,
-//         rendered: false
-//     };
-
-//     // Private methods
-//     var initChart = function() {
-//         var element = document.getElementById("kt_charts_widget_38_chart_1");
-
-//         if (!element) {
-//             return;
-//         }
-
-//         var height = parseInt(KTUtil.css(element, 'height'));
-//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-//         var options = {
-//             series: [{
-//                 name: 'Within 10 min',
-//                 data: [29, 68, 100, 80,]
-//             }],
-//             chart: {
-//                 fontFamily: 'inherit',
-//                 type: 'bar',
-//                 height: height,
-//                 toolbar: {
-//                     show: false
-//                 }
-//             },
-//             plotOptions: {
-//                 bar: {
-//                     horizontal: false,
-//                     columnWidth: ['28%'],
-//                     borderRadius: 5,
-//                     dataLabels: {
-//                         position: "top" // top, center, bottom
-//                     },
-//                     startingShape: 'flat'
-//                 },
-//             },
-//             legend: {
-//                 show: false
-//             },
-//             dataLabels: {
-//                 enabled: true,
-//                 offsetY: -28,
-//                 style: {
-//                     fontSize: '13px',
-//                     colors: [labelColor]
-//                 },
-//                     formatter: function(val) {
-//                         return val;// + "H";
-//                     }
-//             },
-//             stroke: {
-//                 show: true,
-//                 width: 2,
-//                 colors: ['transparent']
-//             },
-//             xaxis: {
-//                 categories: ['FRA', 'MUC', 'HAM', 'KHI'],
-//                 axisBorder: {
-//                     show: false,
-//                 },
-//                 axisTicks: {
-//                     show: false
-//                 },
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     }
-//                 },
-//                 crosshairs: {
-//                     fill: {
-//                         gradient: {
-//                             opacityFrom: 0,
-//                             opacityTo: 0
-//                         }
-//                     }
-//                 }
-//             },
-//             yaxis: {
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     },
-//                     formatter: function(val) {
-//                         return val;
-//                     }
-//                 }
-//             },
-//             fill: {
-//                 opacity: 1
-//             },
-//             states: {
-//                 normal: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 hover: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 active: {
-//                     allowMultipleDataPointsSelection: false,
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 }
-//             },
-//             tooltip: {
-//                 style: {
-//                     fontSize: '12px'
-//                 },
-//                 y: {
-//                     formatter: function (val) {
-//                         return  + val
-//                     }
-//                 }
-//             },
-//             colors: [KTUtil.getCssVariableValue('--bs-warning'), KTUtil.getCssVariableValue('--bs-warning-light')],
-//             grid: {
-//                 borderColor: borderColor,
-//                 strokeDashArray: 4,
-//                 yaxis: {
-//                     lines: {
-//                         show: true
-//                     }
-//                 }
-//             }
-//         };
-
-//         chart.self = new ApexCharts(element, options);
-
-//         // Set timeout to properly get the parent elements width
-//         setTimeout(function() {
-//             chart.self.render();
-//             chart.rendered = true;
-//         }, 200);
-//     }
-
-//     // Public methods
-//     return {
-//         init: function () {
-//             initChart();
-
-//             // Update chart on theme mode change
-//             KTThemeMode.on("kt.thememode.change", function() {
-//                 if (chart.rendered) {
-//                     chart.self.destroy();
-//                 }
-
-//                 initChart();
-//             });
-//         }
-//     }
-// }();
-
-// // Webpack support
-// if (typeof module !== 'undefined') {
-//     module.exports = KTChartsWidget38_1;
-// }
-
-// // On document ready
-// KTUtil.onDOMContentLoaded(function() {
-//     KTChartsWidget38_1.init();
-// });
-// "use strict";
-
-// // Class definition
-// var KTChartsWidget38_2 = function () {
-//     var chart = {
-//         self: null,
-//         rendered: false
-//     };
-
-//     // Private methods
-//     var initChart = function() {
-//         var element = document.getElementById("kt_charts_widget_38_chart_2");
-
-//         if (!element) {
-//             return;
-//         }
-
-//         var height = parseInt(KTUtil.css(element, 'height'));
-//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-//         var options = {
-//             series: [{
-//                 name: 'Within 30 min',
-//                 data: [26,43, 62, 52,]
-//             }],
-//             chart: {
-//                 fontFamily: 'inherit',
-//                 type: 'bar',
-//                 height: height,
-//                 toolbar: {
-//                     show: false
-//                 }
-//             },
-//             plotOptions: {
-//                 bar: {
-//                     horizontal: false,
-//                     columnWidth: ['28%'],
-//                     borderRadius: 5,
-//                     dataLabels: {
-//                         position: "top" // top, center, bottom
-//                     },
-//                     startingShape: 'flat'
-//                 },
-//             },
-//             legend: {
-//                 show: false
-//             },
-//             dataLabels: {
-//                 enabled: true,
-//                 offsetY: -28,
-//                 style: {
-//                     fontSize: '13px',
-//                     colors: [labelColor]
-//                 },
-//                     formatter: function(val) {
-//                         return val;// + "H";
-//                     }
-//             },
-//             stroke: {
-//                 show: true,
-//                 width: 2,
-//                 colors: ['transparent']
-//             },
-//             xaxis: {
-//                 categories: ['FRA', 'MUC', 'HAM', 'KHI'],
-//                 axisBorder: {
-//                     show: false,
-//                 },
-//                 axisTicks: {
-//                     show: false
-//                 },
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     }
-//                 },
-//                 crosshairs: {
-//                     fill: {
-//                         gradient: {
-//                             opacityFrom: 0,
-//                             opacityTo: 0
-//                         }
-//                     }
-//                 }
-//             },
-//             yaxis: {
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     },
-//                     formatter: function(val) {
-//                         return val;
-//                     }
-//                 }
-//             },
-//             fill: {
-//                 opacity: 1
-//             },
-//             states: {
-//                 normal: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 hover: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 active: {
-//                     allowMultipleDataPointsSelection: false,
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 }
-//             },
-//             tooltip: {
-//                 style: {
-//                     fontSize: '12px'
-//                 },
-//                 y: {
-//                     formatter: function (val) {
-//                         return  + val
-//                     }
-//                 }
-//             },
-//             colors: [KTUtil.getCssVariableValue('--bs-orange'), KTUtil.getCssVariableValue('--bs-orange-light')],
-//             grid: {
-//                 borderColor: borderColor,
-//                 strokeDashArray: 4,
-//                 yaxis: {
-//                     lines: {
-//                         show: true
-//                     }
-//                 }
-//             }
-//         };
-
-//         chart.self = new ApexCharts(element, options);
-
-//         // Set timeout to properly get the parent elements width
-//         setTimeout(function() {
-//             chart.self.render();
-//             chart.rendered = true;
-//         }, 200);
-//     }
-
-//     // Public methods
-//     return {
-//         init: function () {
-//             initChart();
-
-//             // Update chart on theme mode change
-//             KTThemeMode.on("kt.thememode.change", function() {
-//                 if (chart.rendered) {
-//                     chart.self.destroy();
-//                 }
-
-//                 initChart();
-//             });
-//         }
-//     }
-// }();
-
-// // Webpack support
-// if (typeof module !== 'undefined') {
-//     module.exports = KTChartsWidget38_2;
-// }
-
-// // On document ready
-// KTUtil.onDOMContentLoaded(function() {
-//     KTChartsWidget38_2.init();
-// });
-// "use strict";
-
-// // Class definition
-// var KTChartsWidget38_3 = function () {
-//     var chart = {
-//         self: null,
-//         rendered: false
-//     };
-
-//     // Private methods
-//     var initChart = function() {
-//         var element = document.getElementById("kt_charts_widget_38_chart_3");
-
-//         if (!element) {
-//             return;
-//         }
-
-//         var height = parseInt(KTUtil.css(element, 'height'));
-//         var labelColor = KTUtil.getCssVariableValue('--bs-gray-900');
-//         var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-
-//         var options = {
-//             series: [{
-//                 name: 'Above 1 hr',
-//                 data: [43, 35, 62, 25,]
-//             }],
-//             chart: {
-//                 fontFamily: 'inherit',
-//                 type: 'bar',
-//                 height: height,
-//                 toolbar: {
-//                     show: false
-//                 }
-//             },
-//             plotOptions: {
-//                 bar: {
-//                     horizontal: false,
-//                     columnWidth: ['28%'],
-//                     borderRadius: 5,
-//                     dataLabels: {
-//                         position: "top" // top, center, bottom
-//                     },
-//                     startingShape: 'flat'
-//                 },
-//             },
-//             legend: {
-//                 show: false
-//             },
-//             dataLabels: {
-//                 enabled: true,
-//                 offsetY: -28,
-//                 style: {
-//                     fontSize: '13px',
-//                     colors: [labelColor]
-//                 },
-//                     formatter: function(val) {
-//                         return val;// + "H";
-//                     }
-//             },
-//             stroke: {
-//                 show: true,
-//                 width: 2,
-//                 colors: ['transparent']
-//             },
-//             xaxis: {
-//                 categories: ['FRA', 'MUC', 'HAM', 'KHI'],
-//                 axisBorder: {
-//                     show: false,
-//                 },
-//                 axisTicks: {
-//                     show: false
-//                 },
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     }
-//                 },
-//                 crosshairs: {
-//                     fill: {
-//                         gradient: {
-//                             opacityFrom: 0,
-//                             opacityTo: 0
-//                         }
-//                     }
-//                 }
-//             },
-//             yaxis: {
-//                 labels: {
-//                     style: {
-//                         colors: KTUtil.getCssVariableValue('--bs-gray-500'),
-//                         fontSize: '13px'
-//                     },
-//                     formatter: function(val) {
-//                         return val;
-//                     }
-//                 }
-//             },
-//             fill: {
-//                 opacity: 1
-//             },
-//             states: {
-//                 normal: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 hover: {
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 },
-//                 active: {
-//                     allowMultipleDataPointsSelection: false,
-//                     filter: {
-//                         type: 'none',
-//                         value: 0
-//                     }
-//                 }
-//             },
-//             tooltip: {
-//                 style: {
-//                     fontSize: '12px'
-//                 },
-//                 y: {
-//                     formatter: function (val) {
-//                         return  + val
-//                     }
-//                 }
-//             },
-//             colors: [KTUtil.getCssVariableValue('--bs-danger'), KTUtil.getCssVariableValue('--bs-danger-light')],
-//             grid: {
-//                 borderColor: borderColor,
-//                 strokeDashArray: 4,
-//                 yaxis: {
-//                     lines: {
-//                         show: true
-//                     }
-//                 }
-//             }
-//         };
-
-//         chart.self = new ApexCharts(element, options);
-
-//         // Set timeout to properly get the parent elements width
-//         setTimeout(function() {
-//             chart.self.render();
-//             chart.rendered = true;
-//         }, 200);
-//     }
-
-//     // Public methods
-//     return {
-//         init: function () {
-//             initChart();
-
-//             // Update chart on theme mode change
-//             KTThemeMode.on("kt.thememode.change", function() {
-//                 if (chart.rendered) {
-//                     chart.self.destroy();
-//                 }
-
-//                 initChart();
-//             });
-//         }
-//     }
-// }();
-
-// // Webpack support
-// if (typeof module !== 'undefined') {
-//     module.exports = KTChartsWidget38_3;
-// }
-
-// // On document ready
-// KTUtil.onDOMContentLoaded(function() {
-//     KTChartsWidget38_3.init();
-// });
 
         var start = moment().subtract(18, "days");
         var end = moment();

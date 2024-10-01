@@ -2,17 +2,17 @@
     <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
         <label class="w-60px">Airport</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">Select Airport</option>
-            <option value="airline1">Airport 1</option>
-            <option value="airline2">Airport 2</option>
-            <option value="airline3">Airport 3</option>
+            <option value="airline1">FRA</option>
+            <option value="airline2">HAM</option>
+            <option value="airline3">DUS</option>
+            <option value="airline3">MUC</option>
+            <option value="airline3">STR</option>
         </select>
     </div>
     <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
         <label class="w-100px mt-4 fs-5">Report Type</label>
         <select class="input w-115px rounded h-25px">
-            <option value="" disabled="" selected="">Select Sector</option>
             <option value="airline1">Sector 1</option>
             <option value="airline2">Sector 2</option>
             <option value="airline3">Sector 3</option>

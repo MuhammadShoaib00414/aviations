@@ -439,7 +439,7 @@
         </div>
     </div>
 
-</x-default-layout>
+@push('scripts')
 <script type="text/javascript">
 
     $(document).ready(function() {
@@ -452,8 +452,7 @@
             fixedHeader: true,
             scrollX: true,   // Enable horizontal scrolling
             fixedColumns: {
-                leftColumns: 3,
-
+                leftColumns: 2,
             },
         });
     });
@@ -582,3 +581,5 @@
         });
     });
 </script>
+@endpush
+</x-default-layout>
