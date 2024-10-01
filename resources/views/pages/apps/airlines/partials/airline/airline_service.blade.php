@@ -8,10 +8,10 @@ $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
             <tr>
-                <th class="text-center align-middle py-3 px-5 w-1">No</th>
+                <th class="text-center align-middle py-3 px-5">No</th>
                 <th class="text-center align-middle py-3 px-5">logo</th>
                 <th class="text-center align-middle py-3 px-5">Name</th>
-                <th class="text-center align-middle py-3 px-5">Airport</th>
+                {{-- <th class="text-center align-middle py-3 px-5">Airport</th> --}}
                 <th class="text-center align-middle py-3 px-5">ICAO</th>
                 <th class="text-center align-middle py-3 px-5">IATA</th>
                 @forelse($services as $service)
@@ -46,7 +46,6 @@ $('#airline_service').on('click', function () {
             scrollX: true,
             fixedColumns: {
                 leftColumns: 3,
-                rightColumns: 1
             },
             ajax: {
                 url: "{{ route('admin.airline-service.index') }}",

@@ -24,7 +24,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         margin-bottom: 0px !important;
         padding-left: 0 !important;
         margin-right: 8px !important;
-        margin-left: 8px !important;
+        margin-left: 7px !important;
     }
 </style>
 @endpush

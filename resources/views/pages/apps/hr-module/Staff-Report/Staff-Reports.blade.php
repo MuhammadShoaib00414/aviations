@@ -70,6 +70,20 @@
              aria-labelledby="flightsTab-tab">
             <form id="rosterHoursReport">
                  <div class="row mt-4">
+{{--                     <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">--}}
+{{--                         <div class="w-60px mt-0">--}}
+{{--                             Airline--}}
+{{--                         </div>--}}
+{{--                         <div class="input-group">--}}
+{{--                             <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>--}}
+{{--                                 @foreach ($airlines as $airline)--}}
+{{--                                     <option value="{{ $airline->id }}">--}}
+{{--                                         {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}--}}
+{{--                                     </option>--}}
+{{--                                 @endforeach--}}
+{{--                             </select>--}}
+{{--                         </div>--}}
+{{--                     </div>--}}
                 <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
                     <label class="w-60px">Airline</label>
                     <select class="input w-115px rounded h-25px" id="airline_id">
@@ -240,7 +254,7 @@
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="rosterHoursReportTable"  class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -588,7 +602,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="byStaffTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
@@ -650,194 +664,8 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>1010</td>
-                                <td>Donald</td>
-                                <td>Liam</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
 
 
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Adaora</td>
-                                <td>Lens</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Ali</td>
-                                <td>Khan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Linda</td>
-                                <td>John</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jackie</td>
-                                <td>Chan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jennifer</td>
-                                <td>Jack</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Peter</td>
-                                <td>Krause</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td>F</td>
-                                <td>29:35
-                                </td>
-
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">31:05</td>
-                                <td class="text-nowrap">31:05</td>
-
-                                <td class="text-nowrap">00:00</td>
-                                <td class="text-nowrap">00:00</td>
-
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -931,7 +759,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="officeDutyTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -959,172 +787,9 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>1010</td>
-                                <td>Donald</td>
-                                <td>Liam</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Adaora</td>
-                                <td>Lens</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
 
 
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Ali</td>
-                                <td>Khan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
 
-
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Linda</td>
-                                <td>John</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jackie</td>
-                                <td>Chan</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Jennifer</td>
-                                <td>Jack</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td class="text-nowrap">1010</td>
-                                <td>Peter</td>
-                                <td>Krause</td>
-                                <td class="text-nowrap">
-                                    Passenger Handling - Turnaround Coordinator
-                                </td>
-                                <td class="text-nowrap">1010</td>
-                                <td class="text-nowrap">Company</td>
-                                <td class="text-nowrap">FRA</td>
-                                <td class="text-nowrap">OTHER DUTIES</td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 90:45
-                                </td>
-                                <td class="text-nowrap">90:45</td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-                                <td class="text-nowrap">01 Feb 24 07:41
-                                </td>
-
-
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1230,16 +895,7 @@
                             </tr>
                             </thead>
                             <tbody>
-{{--                            <tr>--}}
-{{--                                <td>2</td>--}}
-{{--                                <td> <img class="ops-airline-logo w-70px"--}}
-{{--                                          src="{{ asset('storage/airline_img/bt.png') }}"></td>--}}
-{{--                                <td>A</td>--}}
-{{--                                <td>744:44</td>--}}
-{{--                                <td class="text-nowrap">--}}
-{{--                                    692:20--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
+
                             </tbody>
                         </table>
                     </div>
@@ -1255,7 +911,7 @@
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                <input type="text" id="flightSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
@@ -1344,19 +1000,6 @@
                             </thead>
                             <tbody>
 
-{{--                            <tr>--}}
-{{--                                <td>1</td>--}}
-{{--                                <td>A3-831 (FRA-ATH)</td>--}}
-{{--                                <td>103:20</td>--}}
-{{--                                <td class="text-nowrap">--}}
-{{--                                    88:55--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
-
-
-
-
-
                             </tbody>
                         </table>
                     </div>
@@ -1373,7 +1016,7 @@
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                <input type="text" id="byFlightDateSearchField"  name="byFlightDateSearchField"
                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
@@ -1451,7 +1094,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="byFlightDateTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1467,93 +1110,6 @@
                             </thead>
                             <tbody>
 
-                            <tr>
-                                <td>1</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>103:20</td>
-                                <td class="text-nowrap">88:55</td>
-                            </tr>
-                            <tr>
-                                <td>2</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>744:44</td>
-                                <td class="text-nowrap">692:20</td>
-                            </tr>
-                            <tr>
-                                <td>3</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>338:45</td>
-                                <td class="text-nowrap">
-                                    313:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>4</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Turnaround</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>138:50</td>
-                                <td class="text-nowrap">
-                                    87:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>5</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>61:48</td>
-                                <td class="text-nowrap">
-                                    93:20
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>6</td>
-                                <td>EI-651 (FRA-DUB)</td>
-                                <td>Departure</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td>58:20</td>
-                                <td class="text-nowrap">
-                                    100:30
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>7</td>
-                                <td>EI-657 (FRA-DUB)</td>
-                                <td>Arrival</td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td class="text-nowrap">01 Feb 24 90:45</td>
-                                <td class="text-nowrap"></td>
-                                <td>991:80</td>
-                                <td class="text-nowrap">
-                                    62:39
-                                </td>
-                            </tr>
                             </tbody>
                         </table>
                     </div>
@@ -1572,7 +1128,26 @@
     </div>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+
+    @push('scripts')
+        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+        <script>
+            $(document).ready(function() {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select Airlines', // Custom placeholder
+                        search: 'Search for airlines...'
+                    },
+                    search: true, // Enable search
+                    selectAll: true // Enable "Select All" option
+                });
+            });
+        </script>
+    @endpush
+
 </x-default-layout>
+
 <script>
     $(document).ready(function () {
         // Roster Hours Report
@@ -1647,6 +1222,33 @@
                         </tr>
                     `);
                  });
+
+                    // Destroy any existing DataTable instance before reinitializing
+                    if (!$.fn.DataTable.isDataTable('#rosterHoursReportTable')) {
+                        // Re-initialize DataTable after appending rows
+                        $('#rosterHoursReportTable').DataTable({
+                            // Allow reinitialization
+                            processing: true,
+                            paging: true,
+                            searching: true,
+                            pageLength: 500,
+                            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                            fixedHeader: true,
+                            scrollX: true,   // Enable horizontal scrolling
+                            fixedColumns: {
+                                leftColumns: 4,
+
+                            },
+
+                        });
+
+                    }else{
+                        $('#rosterHoursReportTable').DataTable().clear().destroy();
+
+                    }
+
+
+
                 },
                 error: function(xhr, status, error) {
                     console.error("An error occurred: " + error);
@@ -1655,62 +1257,51 @@
         });
 
         // Export Roster Report
-        $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
+
+        $('a[href="#Export-Roster"]').on('shown.bs.tab', function (){
 
             if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
 
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
-                    serverSide: true,
-                    pageLength: 500,
+
+                    processing: true,
                     searching: true,
-                    ordering: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
 
                     ajax: {
                         url: '/export-report',
                         type: 'GET',
-
+                        dataSrc: '',
                         error: function (xhr, status, error) {
-                            console.error('Error fetching data:', error);
+                            console.error('Error fetching staff export data:', error);
                         }
                     },
-
-                    drawCallback: function(settings) {
-                        renderExportTable(settings.json); // Use DataTable's JSON data
-                    }
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "sector" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach($services as $service)
+                        { "data": "{{ $service->abbr }}_staff" },
+                        { "data": "{{ $service->abbr }}_time_in" },
+                        { "data": "{{ $service->abbr }}_time_out" },
+                        @endforeach
+                    ],
+                    columnDefs: [
+                        {
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }
+                    ]
                 });
+
             } else {
                 $('#staffExportRosterTable').DataTable().ajax.reload();
             }
         });
-
-        function renderExportTable(data) {
-            const tbody = $('#staffExportRosterTable tbody');
-            tbody.empty(); // Clear any existing rows
-
-            data.forEach(function (row) {
-                // Generate service columns
-                const servicesColumns = row.services.map(service => `
-            <td class="text-nowrap">${service.staff}</td>
-            <td class="text-nowrap">${service.time_in}</td>
-            <td class="text-nowrap">${service.time_out}</td>
-        `).join('');
-
-                // Create table row
-                let tableRow = `
-            <tr>
-                <td rowspan="2">${row.flight_number} (${row.sector})</td>
-                <td rowspan="2" class="text-nowrap"><a href="#">${row.std}</a></td>
-                <td rowspan="2" class="text-nowrap"><a href="#">${row.sta}</a></td>
-                ${servicesColumns}
-            </tr>
-            <tr></tr>
-        `;
-
-                // Append row to the table body
-                tbody.append(tableRow);
-            });
-        }
 
 
         // Staff Allocation Report
@@ -1719,23 +1310,34 @@
             if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
 
                 $('#staffAllocationTable').DataTable({
-                    serverSide: true,
-                    pageLength: 500,
+                    processing: true,
                     searching: true,
-                    ordering: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
 
-
-                    "ajax": {
+                    ajax: {
                         url: '/staff-allocation-report',
                         type: 'GET',
-                        // dataType: 'json',
-                        success: function (data) {
-                            renderTable(data);
-                        },
+                        dataSrc: '',
                         error: function (xhr, status, error) {
-                            console.error('Error fetching data:', error);
+                            console.error('Error fetching staff allocation data:', error);
                         }
-                    }
+                    },
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach($services as $service)
+                        { "data": "{{ $service->abbr }}" },
+                        @endforeach
+                    ],
+                    columnDefs: [
+                        {
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }
+                    ]
                 });
             } else {
                 // If already initialized, just reload the data
@@ -1743,38 +1345,114 @@
             }
         });
 
-        function renderTable(data) {
-            const tbody = $('#staffAllocationTable tbody');
-            tbody.empty(); // Clear any existing rows
 
-            data.forEach(function (row) {
-                const servicesColumns = row.services.map(service => `<td class="text-nowrap">${service}</td>`).join('');
 
-                let tableRow = `
-                <tr>
-                    <td rowspan="3">${row.flight_number} (${row.sector})</td>
-                    <td rowspan="3" class="text-nowrap"><a href="#">${row.std}</a></td>
-                    <td rowspan="3" class="text-nowrap"><a href="#">${row.sta}</a></td>
-                    ${servicesColumns}
-                </tr>
-                <tr>
+        // By Staff Report
+        $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#byStaffTable')) {
+                $('#byStaffTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
+                    ajax: {
+                        url: '/get-staff-data',
+                        type: 'GET',
 
-                </tr>
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching staff data:', error);
+                        }
+                    },
+                    "columns": [
+                        { "data": "no" },
+                        { "data": "staff_no" },
+                        { "data": "first_name" },
+                        { "data": "last_name" },
+                        { "data": "position" },
+                        { "data": "cost_center" },
+                        { "data": "company" },
+                        { "data": "base" },
+                        { "data": "pf" },
+                        { "data": "planned_hours_with_overlap" },
+                        { "data": "planned_hours_without_overlap" },
+                        { "data": "actual_hours_with_overlap" },
+                        { "data": "actual_hours_without_overlap" },
+                        { "data": "roster_hours_planned_with_overlap" },
+                        { "data": "roster_hours_planned_without_overlap" },
+                        { "data": "roster_hours_actual_with_overlap" },
+                        { "data": "roster_hours_actual_without_overlap" },
+                        { "data": "office_breaks" },
+                        { "data": "total_hours" }
+                    ]
+                });
+            } else {
+                $('#byStaffTable').DataTable().ajax.reload();
+            }
+        });
 
-                <tr>
-
-                </tr>`;
-
-                tbody.append(tableRow);
-            });
-        }
+        // By Office Duty Report
+        $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+            // Check if DataTable is already initialized
+            if (!$.fn.DataTable.isDataTable('#officeDutyTable')) {
+                $('#officeDutyTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
+                    ajax: {
+                        url: '/get-office-duty-data',
+                        type: 'GET',
+                        dataType: 'json',
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching office duty data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'no', title: 'No' },
+                        { data: 'staff_no', title: 'Staff No' },
+                        { data: 'first_name', title: 'First Name' },
+                        { data: 'last_name', title: 'Last Name' },
+                        { data: 'position', title: 'Position' },
+                        { data: 'cost_center', title: 'Cost Center' },
+                        { data: 'company', title: 'Company' },
+                        { data: 'base', title: 'Base' },
+                        { data: 'duty', title: 'Duty' },
+                        { data: 'planned_from', title: 'Planned From' },
+                        { data: 'planned_to', title: 'Planned To' },
+                        { data: 'planned_duration', title: 'PLN-Duration' },
+                        { data: 'actual_from', title: 'Actual From' },
+                        { data: 'actual_to', title: 'Actual To' },
+                        { data: 'actual_duration', title: 'ACT-Duration' },
+                        { data: 'remarks', title: 'Remarks' },
+                        { data: 'created_at', title: 'Created At' }
+                    ]
+                });
+            } else {
+                $('#officeDutyTable').DataTable().ajax.reload();
+            }
+        });
 
         // By Airline Report
         $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#airlineDataTable')) {
                 $('#airlineDataTable').DataTable({
-                    serverSide: true,
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: '/get-airline-data',
                         type: 'GET',
@@ -1802,8 +1480,12 @@
         $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#flightDataTable')) {
-                $('#flightDataTable').DataTable({
-                    serverSide: true,
+              var flighttable= $('#flightDataTable').DataTable({
+                  processing: true,
+                  searching: true,
+                  paging: true,
+                  pageLength: 500,
+                  lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: '/get-flight-data',  // AJAX route for fetching flight data
                         type: 'GET',
@@ -1819,9 +1501,63 @@
                         { data: 'actual_hours', title: 'Actual Hours' }
                     ]
                 });
+
+                $('#flightSearch').on('keyup', function () {
+
+                    flighttable.search(this.value).draw();  // Trigger the search
+                });
             } else {
                 $('#flightDataTable').DataTable().ajax.reload();
             }
+        });
+
+        // By Flight Date
+        $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function () {
+           var byFlightDate;
+
+            if ($.fn.DataTable.isDataTable('#byFlightDateTable')) {
+                $('#byFlightDateTable').DataTable().destroy(); // Destroy previous instance if it exists
+            }
+
+            byFlightDate= $('#byFlightDateTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                fixedHeader: true,
+                scrollX: true,   // Enable horizontal scrolling
+                fixedColumns: {
+                    leftColumns: 3,
+
+                },
+                ajax: {
+                    url: '/get-flight-by-date',  // URL to fetch flight data by date
+                    type: 'GET',
+
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching flight data:', error);
+                    }
+                },
+                columns: [
+                    { data: 'no', class: 'w-1 text-center' },
+                    { data: 'flight_number', class: 'text-nowrap' },
+                    { data: 'svc_type', class: 'text-nowrap' },
+                    { data: 'sta', class: 'text-nowrap' },
+                    { data: 'std', class: 'text-nowrap' },
+                    { data: 'ata', class: 'text-nowrap' },
+                    { data: 'atd', class: 'text-nowrap' },
+                    { data: 'planned_hours', class: 'text-nowrap' },
+                    { data: 'actual_hours', class: 'text-nowrap' }
+                ]
+            });
+
+            $('#byFlightDateSearchField').on('keyup', function() {
+                byFlightDate.search($('#byFlightDateSearchField').val()).draw();
+            });
+
+
+
         });
 
 

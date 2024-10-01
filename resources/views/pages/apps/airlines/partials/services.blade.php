@@ -290,42 +290,29 @@
 
             window.location.href = '/admin/airline/service/edit/' + rowId;
         });
-
-        $(document).on('click', '[id^="deleteBtn_"]', function () {
-            var rowId = $(this).data('service-id');
-
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'You won\'t be able to revert this!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#d33',
-                cancelButtonColor: '#3085d6',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
+        $(document).on('click', '[id^="Delete_"]', function() {
+                if (confirm('Are you sure you want to delete this Service?')) {
+                    var rowId = $(this).data('service-id');
                     $.ajax({
-                        type: 'DELETE',
                         url: '/admin/airline/service/delete/' + rowId,
+                        type: 'POST',
+                        data: { '_method': 'DELETE' },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
-                            Servicetables.ajax.reload();
-                            console.log(response.message);
-                            Swal.fire('Deleted!', response.message, 'success');
-
-                            $('#kt_table_airline_service').DataTable().ajax.reload();
+                        success: function(response) {
+                            // Operatortables.ajax.reload();
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1000);
                         },
-                        error: function (error) {
+                        error: function(xhr, status, error) {
                             console.error('Error deleting service:', error);
-                            Swal.fire('Error!', 'An error occurred while deleting the service.', 'error');
+                            toastr.error("Failed to delete service.");
                         }
                     });
                 }
             });
-        });
-
         $(".kt_datepicker_8").flatpickr({
             enableTime: true,
             noCalendar: true,

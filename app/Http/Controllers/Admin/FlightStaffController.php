@@ -16,11 +16,16 @@ class FlightStaffController extends Controller
         addCssFile('datetimepicker/jquery.datetimepicker.css');
         addCssFile('assets/js/custom/staff-timeline/timeline.css');
         addCssFile('assets/js/custom/staff-timeline/timeline-theme.css');
+        addCssFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css');
         addCssFile('assets/css/custom.mini.css');
 
         addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js');
         addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js');
         addJavascriptFile('datetimepicker/jquery.datetimepicker.full.min.js');
+
+
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.js');
+        addJavascriptFile('https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js');
 
         addJavascriptFile('https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js');
 

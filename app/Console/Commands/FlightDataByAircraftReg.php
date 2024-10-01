@@ -29,17 +29,20 @@ class FlightDataByAircraftReg extends Command
      */
     public function handle()
     {
-        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        $flight = Flight::select('id')->where('is_processed', 0)
-                    ->whereNotNull('airline_id')
-                    ->whereNotNull('aircraft_id')
-                    ->whereNotNull('arrival_airport_id')
-                    ->whereIn('arrival_airport_id',$h_airports)
-                    ->whereDate('scheduled_arrival_time', '>=', Carbon::now()->format('Y-m-d'))
-                    ->orderBy('scheduled_arrival_time','ASC')
-                    ->first();
+        $h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $flight     =   Flight::where('is_processed', 0)
+            ->whereNotNull('airline_id')
+            ->whereNotNull('departure_airport_id')
+            ->whereNotNull('arrival_airport_id')
+            ->whereDate('flight_datetime', Carbon::today())
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->orderBy('flight_datetime', 'ASC')
+            ->first();
         if($flight && function_exists('getFlightDataByAircraftReg')) {
-            Log::info("Starting create flight by aircraft reg#".$flight->id);
+            Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
             getFlightDataByAircraftReg($flight->id);
         }
 
