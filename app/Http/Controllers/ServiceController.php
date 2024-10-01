@@ -117,17 +117,17 @@ class ServiceController extends Controller
                     <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
                     <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
                         style="width: 148%;">Edit</button>
-                    <button type="button" class="deleteBtn rounded-end" id="deleteBtn_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
+                    <button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
                     </div>
                     </td>';
                 })
-                
-                
+
+
                 ->rawColumns(['id', 'turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_duration','dep_report_time','dep_release_time','actions'])
                 ->make();
         }
     }
-    
+
     public function create(){
         return view('pages.apps.airlines.partials.addService');
     }
@@ -171,6 +171,7 @@ class ServiceController extends Controller
             'abbr' => $request->abbr,
             'name' => $request->name,
             'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
+            
             'arrival_service' => $request->input('arrival_service'),
             'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
             'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,
@@ -178,7 +179,7 @@ class ServiceController extends Controller
             'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
             'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
             'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
-            
+
             'departure_service' => $request->input('departure_service'),
             'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
             'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
@@ -199,16 +200,16 @@ class ServiceController extends Controller
         try {
             if ($id) {
                 Service::where('id', $id)->update($data);
-                $message = 'Service updated successfully';
+                $message = 'Service successfully updated';
             } else {
                 Service::create($data);
-                $message = 'Service created successfully';
+                $message = 'Service successfully created';
             }
             DB::commit();
 
             return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
         } catch (\Exception $e) {
-          
+
             DB::rollback();
 
             return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
@@ -216,7 +217,7 @@ class ServiceController extends Controller
     }
 
     public function edit($id)
-    { 
+    {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
         $service = Service::find($id);
@@ -227,16 +228,16 @@ class ServiceController extends Controller
 
         return view('pages.apps.airlines.partials.editService', ['service' => $service]);
     }
-    
+
     public function delete($id)
     {
         $service = Service::find($id);
         if (!$service) {
-            return response()->json(['message' => 'service not found'], 404);
+            return redirect()->back()->with('error', 'Service not found!');
         }
 
         $service->delete();
 
-        return response()->json(['message' => 'Service deleted successfully']);
+        return redirect()->back()->with('success', 'Service successfully deleted.');
     }
 }

@@ -15,13 +15,13 @@
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">
                 Entitlements
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2 border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
+            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">
                 Leave Requests
             </a>
@@ -35,19 +35,21 @@
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
 
                 <li class="nav-item-inner" role="presentation">
-                    <a class="{{ $airportFilter == 0 ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="{{ $airportFilter == 0 ? 'active' : '' }} nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="true" href="{{ url('/hr/leave-management') }}">
                         All
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <ul class="nav">
 
                     @foreach ($airports as $airport)
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }} nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                        <li class="nav-item-inner ms-1" role="presentation">
+                            <a class="{{ $airport->id == $airportFilter ? 'active' : '' }} nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                                role="tab" aria-selected="true"
                                href="{{ url('/hr/leave-management', ['airport' => $airport->id]) }}">
                                 {{ $airport->iata_code }}
+                                <span class="underline"></span>
                             </a>
                         </li>
                     @endforeach
@@ -1270,59 +1272,67 @@
             </div>
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
-                    <a class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="active nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#pendingLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Pending
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#OverrideLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Review Override
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#In-LineLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         In-Line
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#ApprovedLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Approved
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#DeclinedLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Declined
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#CancelledLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Cancelled
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#VoidLeaves" data-bs-toggle="tab"
                        tabindex="-1">
                         Void
+                        <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner" role="presentation">
-                    <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-3 bg-body-secondary ms-1 text-dark rounded border-0"
+                    <a class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                        role="tab" aria-selected="false" href="#AllLeaves" data-bs-toggle="tab" tabindex="-1">
                         All
                     </a>
+                    <span class="underline"></span>
                 </li>
             </ul>
             <div class="tab-content">

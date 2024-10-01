@@ -25,7 +25,7 @@
                 // Fetching user and airport details
                 $user = \App\Models\User::where('id', $emp->user_id)->first();
                 $airport = \App\Models\HRM\Airport::where('id', $user->airport_id)->first();
-                $station = $airport ? $airport->iata_code : 'N/A';g
+                $station = $airport ? $airport->iata_code : 'N/A';
 
                 // Fetching roster service details
                 $roster_service_employee = \App\Models\HRM\RosterServiceClient::where('employee_id', $employee->id)
@@ -61,7 +61,7 @@
                                      ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')
                                      : '-';
                             @endphp
-                            {{ $slaService->abbr }}
+                            {{ $slaService->abbr ?? '-' }}
                         </td>
                         <td>{{ date('H:i', strtotime($roster->time_in)) }}</td>
                         <td>{{ $roster->actual_time_in ? date('H:i', strtotime($roster->actual_time_in)) : '-' }}</td>

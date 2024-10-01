@@ -46,6 +46,18 @@
             .airline-option span.airline-option-iata {width: 20px;}
             .airline-option span.airline-option-icao {width: 27px;}
             span.airport-option-icao {width: 35px;}
+            .modal-dialog {
+                min-width: 600px;
+            }
+
+            .modal-dialog-centered {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            }
+            .width-i{
+                width: inherit;
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -57,8 +69,37 @@
             </div>
         </div>
     </div>
+
+    <!-- Add new flight modal Begin -->
+    <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light modal-dialog-centered">
+                <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        <span id="heading">Add New</span>
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody">
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Add new flight modal End -->
     @push('scripts')
         <script>
+            function extractFlightID(inputString) {
+                const regex = /flight-(\d+)/;
+                const match = inputString.match(regex);
+                return match ? match[1] : null;
+            }
             $formSubmitted = false;
             $(function() {
                 $('.dmyDatepicker').datetimepicker({
@@ -112,6 +153,55 @@
                     }
                 })
             });
+
+            
+
+        $(function() {
+            $.contextMenu({
+                selector: '.context-menu-one',
+                callback: function(key, opt, e) {
+                    if(key === "new"){
+                        let flight_id    = extractFlightID(opt.$trigger[0].id)
+                        let date         = $('.dateFilter').val()
+                        let airport_id   = $('#airport').find(":selected").val()
+                        let airport_name = $('#airport').find(":selected").text();
+                        console.log(airport)
+                        $.ajax({
+                            url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                            method: 'GET',
+                            data: {
+                                'flight_id'    : flight_id,
+                                'airport_id'   : airport_id,
+                                'airport_name' : airport_name
+                            },
+                            success: function(data) {
+                                $("#addNewStaffFormBody").html(data);
+                                $("#addNewStaffModalMain").modal('show');
+                                $('select[data-control="select2"]').each(function() {
+                                    $(this).select2({
+                                        dropdownParent: $('.addNewStaffModalMain'),
+                                        closeOnSelect: $(this).data('close-on-select') === true,
+                                        placeholder: $(this).data('placeholder'),
+                                        allowClear: $(this).data('allow-clear') === true
+                                    });
+                                });
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                },
+                items: {
+                    "new": {name: "Add New", icon: "add"}
+                }
+            });
+
+            $('.context-menu-one').on('click', function(e){
+                console.log('clicked', this);
+            })
+        })
         </script>
     @endpush
 </x-fullscreen-layout>

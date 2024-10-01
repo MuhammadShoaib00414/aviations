@@ -1159,6 +1159,7 @@
                 function loadEmployees(airportId) {
                     // Set the selected airport ID in the hidden input
                     $('#selectedAirportId').val(airportId);
+                    $('#multipleAirportId').val(airportId);
 
                     // Remove active class from all tabs
                     $('.nav-link').removeClass('active');

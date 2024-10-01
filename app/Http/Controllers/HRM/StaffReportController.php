@@ -223,14 +223,14 @@ class StaffReportController extends Controller
     }
 
     // Export Roster Report
+
     public function getExportRosterReport()
     {
         $allServices = Service::all();
 
-//        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
         $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])
-            ->where('flight_id', '!=', -1) // Exclude entries with flight_id = -1
-            ->where('service_id', '!=', -1) // Exclude entries with service_id = -1
+            ->where('flight_id', '!=', -1)
+            ->where('service_id', '!=', -1)
             ->get();
 
         $data = $rosterServices->map(function ($rosterService) use ($allServices) {
@@ -243,8 +243,22 @@ class StaffReportController extends Controller
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
-            // Get services and attached employees
-            $services = $allServices->map(function ($service) use ($rosterService) {
+            // Create the base data for each flight
+            $result = [
+                'flight_number' => $flight->flight_info,
+                'sector' => $sector,
+                'std' => $std,
+                'sta' => $sta,
+            ];
+
+            // Add service data dynamically
+            foreach ($allServices as $service) {
+                $serviceData = [
+                    'staff' => '',
+                    'time_in' => '',
+                    'time_out' => ''
+                ];
+
                 $roster = Roster::where('id', $rosterService->roster_id)->first();
                 $airlineId = json_decode($roster->airline_id);
                 $airportId = $roster->airport_id;
@@ -265,25 +279,19 @@ class StaffReportController extends Controller
                         $requiredStaff = $slaService->arr_staff_req;
                     }
 
-                    // Get Time In and Time Out
                     $rosterserclient = RosterServiceClient::where('roster_id', $rosterService->roster_id)->first();
-                    $time_in    =   "";
-                    $time_out    =   "";
                     if (!empty($rosterserclient)) {
-                        $time_in = date('H:i', strtotime($rosterserclient->time_in));
-                        $time_out = date('H:i', strtotime($rosterserclient->time_out));
+                        $serviceData['time_in'] = date('H:i', strtotime($rosterserclient->time_in));
+                        $serviceData['time_out'] = date('H:i', strtotime($rosterserclient->time_out));
                     }
 
-                    // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
                         $emp = Employee::where('id', $employee->employee_id)->first();
-
                         return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
                     // Fill in "Unassigned" for the remaining slots if necessary
                     $assignedCount = count($employeeList);
-
                     if ($assignedCount < $requiredStaff) {
                         for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
                             $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
@@ -295,31 +303,22 @@ class StaffReportController extends Controller
                         }
                     }
 
-                    return [
-                        'staff' => implode('<br>', $employeeList),
-                        'time_in' => $time_in,
-                        'time_out' => $time_out
-                    ];
+                    $serviceData['staff'] = implode('<br>', $employeeList);
                 }
 
-                return [
-                    'staff' => '',
-                    'time_in' => '',
-                    'time_out' => ''
-                ]; // Return empty values if no matching SLA found
-            });
+                // Add service data to the result using dynamic keys
+                $result[$service->abbr . '_staff'] = $serviceData['staff'];
+                $result[$service->abbr . '_time_in'] = $serviceData['time_in'];
+                $result[$service->abbr . '_time_out'] = $serviceData['time_out'];
+            }
 
-            return [
-                'flight_number' => $flight->flight_info,
-                'sector' => $sector,
-                'std' => $std,
-                'sta' => $sta,
-                'services' => $services,
-            ];
+            return $result;
         });
 
         return response()->json($data);
     }
+
+
 
 
     // Staff Allocation Report
@@ -328,17 +327,18 @@ class StaffReportController extends Controller
         // Fetch all services to use for headers
         $allServices = Service::all();
 
-//        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])->get();
         $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])
             ->where('flight_id', '!=', -1) // Exclude entries with flight_id = -1
             ->where('service_id', '!=', -1) // Exclude entries with service_id = -1
             ->get();
-//        dd($rosterServices);
 
         $data = $rosterServices->map(function ($rosterService) use ($allServices) {
 
             // Get Flight Details
             $flight = $rosterService->flight;
+            if (!$flight) {
+                return null; // Skip if flight data is missing
+            }
 
             $flight_info = $flight->flight_info;
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
@@ -348,13 +348,23 @@ class StaffReportController extends Controller
             $std = date('d M y H:i', strtotime($flight->std));
             $sta = date('d M y H:i', strtotime($flight->sta));
 
+            // Prepare the data array
+            $result = [
+                'flight_number' => $flight_info,
+                'sector' => $sector,
+                'std' => $std,
+                'sta' => $sta,
+            ];
+
             // Get services and attached employees
-            $services = $allServices->map(function ($service) use ($rosterService) {
+            foreach ($allServices as $service) {
                 $roster = Roster::where('id', $rosterService->roster_id)->first();
-                // Check if the roster exists and decode the airline ID
                 if (!$roster) {
-                    return ''; // Skip this service if roster is not found
+                    // Skip this service if roster is not found
+                    $result[$service->abbr] = '';
+                    continue;
                 }
+
                 $airlineId = json_decode($roster->airline_id);
                 $airportId = $roster->airport_id;
 
@@ -375,12 +385,9 @@ class StaffReportController extends Controller
                         $requiredStaff = $slaService->arr_staff_req;
                     }
 
-
-
                     // Collect the assigned employees
                     $employeeList = $rosterService->rosterServiceEmployees->map(function ($employee, $index) {
-                         $emp = Employee::where('id', $employee->employee_id)->first();
-
+                        $emp = Employee::where('id', $employee->employee_id)->first();
                         return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
                     })->toArray();
 
@@ -392,23 +399,19 @@ class StaffReportController extends Controller
                         }
                     }
 
-                    return implode('<br>', $employeeList) ?: '';
+                    $result[$service->abbr] = implode('<br>', $employeeList);
+                } else {
+                    $result[$service->abbr] = ''; // No matching SLA found
                 }
+            }
 
-                return ''; // Return empty if no matching SLA found
-            });
-
-            return [
-                'flight_number' => $flight_info,
-                'sector' => $sector,
-                'std' => $std,
-                'sta' => $sta,
-                'services' => $services,
-            ];
+            return $result;
         })->filter()->values(); // Filter out null values
 
         return response()->json($data);
     }
+
+
 
     // by Staff Report
 
@@ -453,7 +456,7 @@ class StaffReportController extends Controller
 
 //            $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)->get();
 
-            $manualRosterType = 'Manual Roster'; // Assuming 'Manual Roster' is the type name
+            $manualRosterType = 1; // Assuming 'Manual Roster' is the type name
 
             // Get all employees who belong to a roster with type 'Manual Roster'
             $manualRosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
@@ -873,7 +876,7 @@ class StaffReportController extends Controller
 
     public function getFlightReport(Request $request)
     {
-        $rosters = Roster::with('rosterServices')->get();
+        $rosters = Roster::with('rosterServices')->where('status', 1)->get();
 
         $data = [];
         $index = 1;
@@ -935,8 +938,7 @@ class StaffReportController extends Controller
     // Get Flight Report by Date
     public function getFlightByDate(Request $request)
     {
-        $rosters = Roster::with('rosterServices')->get();
-
+        $rosters = Roster::with('rosterServices')->where('status', 1)->get();
 
         $data = [];
         $index = 1;
@@ -1016,5 +1018,44 @@ class StaffReportController extends Controller
     }
 
 
+    public function staff_turnover_index(Request $request)
+    {
+
+        $handling_airlines = Airport::where('handling_airport', 1)->get();
+
+
+        $staff_turnover = Employee::with(['user.airport', 'designation']);
+
+
+        if ($request->has('airport') && !empty($request->airport)) {
+            $staff_turnover->whereHas('user.airport', function($query) use ($request) {
+                $query->where('iata_code', $request->airport);
+            });
+        }
+
+
+        if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
+            $fromDate = Carbon::parse($request->from)->startOfDay();
+            $toDate = Carbon::parse($request->to)->endOfDay();
+            $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
+        }
+
+        $staff_turnover = $staff_turnover->get();
+
+        $grouped_data = $staff_turnover->groupBy(function ($item) {
+            return Carbon::parse($item->company_doj)->format('Y-m');
+        });
+
+        $sorted_grouped_data = $grouped_data->sortKeysDesc();
+
+        $totals = [];
+        foreach ($sorted_grouped_data as $monthYear => $employees) {
+            $total_joined = $employees->count();
+            $total_left = $employees->whereNotNull('company_dot')->count();
+            $totals[$monthYear] = $total_joined - $total_left;
+        }
+
+        return view('pages.apps.hr-module.staff-turnover.index', compact('sorted_grouped_data', 'totals', 'handling_airlines'));
+    }
 
 }
