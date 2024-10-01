@@ -134,7 +134,6 @@ class ServiceController extends Controller
 
     public function store(Request $request)
     {
-        DB::beginTransaction();
 
         $request->validate([
             'abbr' => 'required',
@@ -160,41 +159,43 @@ class ServiceController extends Controller
             'turn_staff_req' => 'nullable',
             'turn_staff_min' => 'nullable',
             'turn_report_time' => 'nullable',
-            'turn_report_time_check' => 'nullable',
+            'turn_report_type' => 'nullable',
             'turn_release_time' => 'nullable',
-            'turn_release_time_check' => 'nullable',
+            'turn_release_type' => 'nullable',
         ]);
+
+        DB::beginTransaction();
 
         $id = $request->input('id');
 
         $data = [
             'abbr' => $request->abbr,
             'name' => $request->name,
-            'include_all_stations' => $request->input('include_all_stations') ? 1 : 0,
+            'include_all_stations' => ($request->input('include_all_stations') == "yes") ? 1 : 0,
             
             'arrival_service' => $request->input('arrival_service'),
             'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
             'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,
             'arr_report_time' => $request->input('arrival_service') ? $request->input('arr_report_time') : null,
-            'arr_report_time_check' => $request->input('arrival_service') ? $request->input('arr_report_time_check') : null,
+            'arr_report_type' => $request->input('arrival_service') ? $request->input('arr_report_type') : null,
             'arr_release_time' => $request->input('arrival_service') ? $request->input('arr_release_time') : null,
-            'arr_release_time_check' => $request->input('arrival_service') ? $request->input('arr_release_time_check') : null,
+            'arr_release_type' => $request->input('arrival_service') ? $request->input('arr_release_type') : null,
 
             'departure_service' => $request->input('departure_service'),
             'dep_staff_req' => $request->input('departure_service') ? $request->input('dep_staff_req') : null,
             'dep_staff_min' => $request->input('departure_service') ? $request->input('dep_staff_min') : null,
             'dep_report_time' => $request->input('departure_service') ? $request->input('dep_report_time') : null,
-            'dep_report_time_check' => $request->input('departure_service') ? $request->input('dep_report_time_check') : null,
+            'dep_report_type' => $request->input('departure_service') ? $request->input('dep_report_type') : null,
             'dep_release_time' => $request->input('departure_service') ? $request->input('dep_release_time') : null,
-            'dep_release_time_check' => $request->input('departure_service') ? $request->input('dep_release_time_check') : null,
+            'dep_release_type' => $request->input('departure_service') ? $request->input('dep_release_type') : null,
 
             'turnaround_service' => $request->input('turnaround_service'),
             'turn_staff_req' => $request->input('turnaround_service') ? $request->input('turn_staff_req') : null,
             'turn_staff_min' => $request->input('turnaround_service') ? $request->input('turn_staff_min') : null,
             'turn_report_time' => $request->input('turnaround_service') ? $request->input('turn_report_time') : null,
-            'turn_report_time_check' => $request->input('turnaround_service') ? $request->input('turn_report_time_check') : null,
+            'turn_report_type' => $request->input('turnaround_service') ? $request->input('turn_report_type') : null,
             'turn_release_time' => $request->input('turnaround_service') ? $request->input('turn_release_time') : null,
-            'turn_release_time_check' => $request->input('turnaround_service') ? $request->input('turn_release_time_check') : null,
+            'turn_release_type' => $request->input('turnaround_service') ? $request->input('turn_release_type') : null,
         ];
 
         try {
