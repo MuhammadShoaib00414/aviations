@@ -3358,6 +3358,12 @@ if (!function_exists('decimalToTime')) {
                                 ->where('message_type', '!=', "LDM")
                                 ->where('message_type', '!=', "PNL")
                                 ->where('message_type', '!=', "PRL")
+                                ->where('message_type', '!=', "PSM")
+                                ->where('message_type', '!=', "CAL")
+                                ->where('message_type', '!=', "PAL")
+                                ->where('message_type', '!=', "PTM")
+                                ->where('message_type', '!=', "TPM")
+                                ->where('message_type', '!=', "LIR")
                                 ->whereNotNull('message_type')
                                 ->get();
                 foreach ($messages as $message) {
