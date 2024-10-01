@@ -10,9 +10,9 @@
         <input type="hidden" class="flight_id" value="{{$flight_id}}">
         @foreach ($flights as $flight)
         <div class="col-sm-6 mt-2 d-flex">
-            <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}</div>
-            <div class="input-group ms-3 align-items-style">
-                
+            <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-5">{{ $flight->abbr }}</div>
+            <div class="input-group ms-3 align-items-style"> 
+                <span class="sla-staff-required">Required:{{ ($flight->arr_staff_req ?? 0) + ($flight->dep_staff_req ?? 0) }}</span>
                 <select class="form-select fs-8 h-25px input rounded employee_id" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true">
                     <option selected value="">Select</option>
                     @foreach ($employees as $employee)
