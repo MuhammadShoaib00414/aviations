@@ -82,10 +82,9 @@
         <thead>
             <tr>
                 <th class="text-center text-nowrap align-middle py-3 px-5 w-1">No</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5 p-0" onclick="sortTableByLogo()">
-                    Logo
+                <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
+                    Airline
                 </th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">Name</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
@@ -114,10 +113,6 @@
                 reportName: "Export Handling Airlines Services",
                 fixedHeader: true,
                 scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
                     type: "GET",
@@ -133,21 +128,20 @@
                     },
                     {
                         data: 'picture',
-                        class: ' p-0',
+                        class: 'p-0',
+                        orderable: true,
+                    },
+                    {
+                        data: 'icao',
+                        orderable: true
+                    }, 
+                    {
+                        data: 'iata',
                         orderable: true
                     },
                     {
-                        data: 'name',
-                        class: 'text-start py-3'
-                    },
-                    {
-                        data: 'icao'
-                    },
-                    {
-                        data: 'iata'
-                    },
-                    {
-                        data: 'iata_form'
+                        data: 'iata_form',
+                        orderable: false
                     },
                     {
                         data: 'contact1'
@@ -163,27 +157,27 @@
                     },
                     {
                         data: 'actions'
-                    },
+                    }
                 ],
                 order: [
                     [2, 'asc']
-                ], // Default sorting by Name (you can change this)
+                ],
                 columnDefs: [{
-                    targets: 1, // Target the "Logo" column (picture)
+                    targets: 1, 
                     orderable: true,
                     type: 'alt-text',
-                }]
+                }],
             });
-            $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
-                return this.api()
-                    .column(colIndex, {
-                        order: 'applied'
-                    })
-                    .nodes()
-                    .map(function(td, i) {
-                        return $(td).find('img').attr('alt') || ''; // Extract alt text
-                    });
-            };
+            // $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
+            //     return this.api()
+            //         .column(colIndex, {
+            //             order: 'applied'
+            //         })
+            //         .nodes()
+            //         .map(function(td, i) {
+            //             return $(td).find('img').attr('alt') || ''; // Extract alt text
+            //         });
+            // };
             $('#airlineOperatorSearch').on('keyup', function() {
                 Operatortables.search($('#airlineOperatorSearch').val()).draw();
             });

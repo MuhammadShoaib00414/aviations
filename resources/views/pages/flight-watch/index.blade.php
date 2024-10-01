@@ -41,6 +41,14 @@
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
     span.airport-option-icao {width: 35px;}
+/* Change styles of the select when an option is selected */
+#timeline_range {
+   color:#1b5088
+}
+#timeline_range option{
+   color: black
+}
+
     </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

@@ -44,7 +44,7 @@
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
-                    <label class=" w-60px">Airline</label>
+                    <label class="mb-0 w-60px">Airline</label>
                     <select class="input rounded h-25px">
                         <option value="2">
                             4R | SEK | Star East Airlines
@@ -152,19 +152,20 @@
                 </div>
 
                 <div class="col mx-4 mt-4  ">
-                    <label class=" w-60px">Airport</label>
+                    <label class="mb-0 w-60px">Airport</label>
                     <select class="input  rounded h-25px">
-                        <option>
-                        </option>
+                        <option>EDDF | FRA</option>
+                        <option>EDDH | HAM</option>
+                        <option>EDDL | DUS</option>
                     </select>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Type</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Type</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option> Departure </option>
                             <option> Arrival </option>
                             <option> All </option>
@@ -173,11 +174,11 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Sector</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Sector</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option value="airline1">Sector 1</option>
                             <option value="airline2">Sector 2</option>
                             <option value="airline3">Sector 3</option>
@@ -186,11 +187,11 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Flight Number</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Flight Number</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option value="airline1">Flight Number 1</option>
                             <option value="airline2">Flight Number 2</option>
                             <option value="airline3">Flight Number 3</option>
@@ -199,26 +200,26 @@
                 </div>
             </div>
             <div class="row justify-content-center">
-                <div class="col mx-4 mt-4  pe-2">
+                <div class="col mx-4 mt-4 ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">From</label>
+                        <label class=" fs-7 my-0 ms-7">From</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <input class="datepicker  input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <input class="datepicker  input  rounded h-25px ms-2  ">
                     </div>
                 </div>
                 <div class="col mx-4 mt-4   ">
-                    <label class="">To </label>
+                    <label class="my-0">To </label>
                     <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Year</label>
+                        <label class=" fs-7 my-0 ms-7">Year</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option value="flight1">2023</option>
                             <option value="flight2">2022</option>
                             <option value="flight3">2021</option>
@@ -227,11 +228,11 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Month</label>
+                        <label class=" fs-7 my-0 ms-7">Month</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option value="flight1">Jan</option>
                         <option value="flight2">Feb</option>
                         <option value="flight3">Mar</option>
@@ -241,11 +242,11 @@
 
                 <div class="col mx-4 mt-4   ">
                     <div>
-                        <label class=" fs-7 ms-3 mt-0 mb-1 ms-7">Period</label>
+                        <label class=" fs-7 my-0 ms-7">Period</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
                             <option>Yearly</option>
                             <option>Monthly</option>
                             <option>Daily</option>

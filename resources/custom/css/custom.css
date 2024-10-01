@@ -960,6 +960,9 @@ table.dataTable thead > tr > th.sorting {
 .bgLightYellow{
     background: #fff9cf !important;
 }
+.bgLightGrey{
+    background: #f4f6fc !important;
+}
 .bgLightBlue{
     background: #90cdff59 !important;
 }
@@ -977,4 +980,7 @@ table.dataTable thead > tr > th.sorting {
 }
 .w-285px{
     width: 285px;
+}
+.w-17px{
+    width: 17px;
 }
