@@ -143,7 +143,7 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
-                                'content' => "<div class='row fw-flight-item' data-id='{$employee->id}' data-service_type='departure_service' data-airline_service_id='{$service->id}' onclick='openModal()' data-sla='{$service->abbr}' data-flight_id='{$roster_flight->id}'>
+                                'content' => "<div class='row fw-flight-item'>
                                         <div class='col-12 flightStandard dep'>
                                             <span class='staff_watch_box_left'>{$service->abbr}</span>
                                             <span class='staff_watch_box_center_empty'></span>
@@ -299,7 +299,7 @@ class StaffWatchController extends Controller
                         'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                         "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                         'className'     => $sla_flight->abbr,
-                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' data-bs-html='true' title='' data-id=0 data-service_type='{$service_type}' data-airline_service_id={$sla_flight->service_id} data-sla='{$sla_flight->abbr}' data-flight_id={$sla_flight->flight_id} >
+                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'   >
                                                 <div class='col-sm-12 flightStandard dep'>
                                                     <span class='staff_watch_box_left'>{$sla_flight->abbr}</span>
                                                     <span class='staff_watch_box_center_empty'></span>
@@ -343,7 +343,7 @@ class StaffWatchController extends Controller
                                 $query->where('airline_sla_services.dep_staff_req', '>=', 1)
                                     ->orWhere('airline_sla_services.arr_staff_req', '>=', 1);
                             })
-                            ->select('flights.scheduled_arrival_time','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time','airline_sla_services.dep_report_time')
+                            ->select('airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.scheduled_arrival_time','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time','airline_sla_services.dep_report_time')
                             ->get();
                             
         $employees = Employee::with('user')
