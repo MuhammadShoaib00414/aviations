@@ -161,18 +161,31 @@
                                                                     @php                    $userDetails = $employeeDetails->get($employee->id);
                                                                         $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
                                                                         $onLeave = \DB::table('hrm_leaves')
-                                                                                        ->where('employee_id', $employee->id)
+                                                                                        ->where('employee_id', $emp_id->id)
                                                                                         ->where('status', 'approved')
                                                                                         ->where(function($query) use ($fromDate, $toDate) {
                                                                                             $query->whereBetween('start_date', [$fromDate, $toDate])
                                                                                                 ->orWhereBetween('end_date', [$fromDate, $toDate]);
                                                                                         })
                                                                                         ->exists();
+                                                                        $employeeOffDays = \DB::table('employee_off_days')
+                                                                                                ->where('employee_id', $emp_id->id)
+                                                                                                ->value('off_days'); 
+                                                                        
+                                                                        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+                                                                        $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                        $daysInRange = [];
+                                                                        
+                                                                        foreach ($period as $date) {
+                                                                            $daysInRange[] = $date->format('l'); 
+                                                                        }
+                                                                        
+                                                                        $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange));               
                                                                     @endphp
-                                                                    @if ($userDetails && !$onLeave)
+                                                                    @if ($userDetails)
                                                                         <option value="{{ $employee->id }}" 
                                                                                 {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }} 
-                                                                                {{ $onLeave ? 'disabled' : '' }}>
+                                                                                {{ $onLeave || $hasOffDayInRange ? 'disabled' : '' }}>
                                                                             {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
                                                                         </option>
                                                                     @endif
