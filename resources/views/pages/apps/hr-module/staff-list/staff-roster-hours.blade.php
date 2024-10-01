@@ -246,10 +246,19 @@
                                         $rosterService = $rosEmployee->rosterService;
                                         $flight = $rosterService->flight;
                                         $slaService= $rosterService->slaService;
-//                                        dd($slaService);
 
-                                        $departureAirport = \App\Models\HRM\Airport::where('id', $flight->departure_airport_id)->first();
-                                        $arrivalAirport = \App\Models\HRM\Airport::where('id', $flight->arrival_airport_id)->first();
+
+                                        if($flight){
+                                             $departureAirport = \App\Models\HRM\Airport::where('id', $flight->departure_airport_id)->first();
+                                              $arrivalAirport = \App\Models\HRM\Airport::where('id', $flight->arrival_airport_id)->first();
+                                              $departureAirport = $departureAirport->iata_code;
+                                              $arrivalAirport = $arrivalAirport->iata_code;
+                                        }else{
+                                            $departureAirport = '';
+                                            $arrivalAirport = '';
+                                        }
+
+
 
                                     @endphp
                                     <tr>
@@ -257,31 +266,41 @@
                                            {{ $flight->flight_info ?? 'N/A' }}
                                         </td>
                                         <td class="text-nowrap">
-                                            {{ $departureAirport->iata_code ?? 'N/A' }} - {{ $arrivalAirport->iata_code ?? 'N/A' }}
+                                            {{ $departureAirport }} - {{ $arrivalAirport }}
                                         </td>
                                         <td class="text-nowrap">
-                                            @if($slaService->turnaround_service == 1)
+                                            @if($slaService)
+                                                @if($slaService->turnaround_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Turnaround
+                                                    </div>
+                                                @elseif($slaService->departure_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Departure
+                                                    </div>
+                                                @elseif($slaService->arrival_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Arrival
+                                                    </div>
+                                                @endif
+                                            @else
                                                 <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Turnaround
-                                                </div>
-                                            @elseif($slaService->departure_service == 1)
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Departure
-                                                </div>
-                                            @elseif($slaService->arrival_service == 1)
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Arrival
+                                                    N/A
                                                 </div>
                                             @endif
                                         </td>
 
                                         <td class="text-nowrap">
-                                            @if($slaService->turnaround_service == 1)
-                                               {{ $flight->std}}
-                                             @elseif($slaService->departure_service == 1)
-                                                {{ $flight->scheduled_departure_time}}
-                                             @elseif ($slaService->arrival_service == 1)
-                                                {{ $flight->scheduled_arrival_time}}
+                                            @if($slaService)
+                                                @if($slaService->turnaround_service == 1)
+                                                   {{ $flight->std}}
+                                                 @elseif($slaService->departure_service == 1)
+                                                    {{ $flight->scheduled_departure_time}}
+                                                 @elseif ($slaService->arrival_service == 1)
+                                                    {{ $flight->scheduled_arrival_time}}
+                                                @endif
+                                            @else
+                                                N/A
                                             @endif
                                         </td>
                                         <td class="text-nowrap">{{ $slaService->name ?? 'N/A' }} </td>

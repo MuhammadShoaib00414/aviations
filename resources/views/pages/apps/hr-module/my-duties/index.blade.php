@@ -106,29 +106,29 @@
                     $roster_id = $rosEmployee->roster_id;
                     $roster= \App\Models\HRM\Roster::where('id', $roster_id)->first();
 
-                    // Decode Airline ID JSON
-                    $airline_ids = json_decode($roster->airline_id, true);  // Decode as an array
-                    $airline_icao_codes = [];
-
-
-                    // Fetch ICAO code for each airline
-                    if ($airline_ids && is_array($airline_ids)) {
-                        foreach ($airline_ids as $airline_id) {
-                            $airline = \App\Models\HRM\Airline::find($airline_id);
-
-                            if ($airline) {
-                                $airline_icao_codes[] = $airline->icao;
-                            } else {
-                                $airline_icao_codes[] = '-';  // Default value if airline not found
-                            }
-                        }
-
-                    } else {
-                        $airline_icao_codes[] = '-';  // Default if no airline IDs found
-                    }
-
-
-                     $airline_icao_codes_str = implode(', ', $airline_icao_codes);
+//                    // Decode Airline ID JSON
+//                    $airline_ids = json_decode($roster->airline_id, true);  // Decode as an array
+//                    $airline_icao_codes = [];
+//
+//
+//                    // Fetch ICAO code for each airline
+//                    if ($airline_ids && is_array($airline_ids)) {
+//                        foreach ($airline_ids as $airline_id) {
+//                            $airline = \App\Models\HRM\Airline::find($airline_id);
+//
+//                            if ($airline) {
+//                                $airline_icao_codes[] = $airline->icao;
+//                            } else {
+//                                $airline_icao_codes[] = '-';  // Default value if airline not found
+//                            }
+//                        }
+//
+//                    } else {
+//                        $airline_icao_codes[] = '-';  // Default if no airline IDs found
+//                    }
+//
+//
+//                     $airline_icao_codes_str = implode(', ', $airline_icao_codes);
 
                     // Get Condition Data
                     $condition_id = $rosEmployee->condition_id;
@@ -152,11 +152,14 @@
 
                     $rosterService = $rosEmployee->rosterService;
 
-                    $flight = $rosterService->flight;
+
 
                     $slaService = $rosterService->slaService;
 
 
+
+
+                    $flight = $rosterService->flight;
 
                     if($flight){
                         $flight_info = $flight->flight_info;
@@ -164,11 +167,25 @@
                             $flight->departure_airport_id,)->first();
                         $arrivalAirport = \App\Models\HRM\Airport::where('id',
                             $flight->arrival_airport_id,)->first();
+
+                         // Show Airline which is assigned to the Flight
+                         $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                          $airline_icao_codes_str = $airline->icao;
                     }else{
                         $flight_info = 'N/A';
                         $departureAirport = 'N/A';
                         $arrivalAirport = 'N/A';
+                        $airline_icao_codes_str = '-';
                     }
+
+
+
+//                    if($airline){
+//
+//                    }else{
+//                        $airline_icao_codes_str = '-';
+//                    }
+
 
 
                    // Show Break Time
@@ -187,7 +204,7 @@
                 @endphp
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    @if($roster->type == 'Manual Roster')
+                    @if($roster->type == 1)
                         <td>{{ $flight_info }} {{ $departureAirport->iata_code }} -
                             {{ $arrivalAirport->iata_code }}<br>
                             <div class="d-flex">
@@ -213,14 +230,14 @@
 
                             </div>
                         </td>
-                    @elseif ($roster->type == null)
+                    @elseif ($roster->type == 2)
                         <td>{{$condition_name}}</td>
                     @endif
 
                     <td>{{ $airline_icao_codes_str }}</td>
-                    @if($roster->type == 'Manual Roster')
+                    @if($roster->type == 1)
                         <td>{{ $slaService->abbr }}</td>
-                    @elseif($roster->type == null)
+                    @elseif($roster->type == 2)
                         <td>{{$service_abbr}}</td>
                     @endif
                     <td>{{ $condition_name ?? '-' }}</td>
@@ -239,12 +256,12 @@
                         <div class="btn-group btn-group-sm" role="group">
                             <button class="editBtn inputBtn rounded" data-bs-toggle="modal"
                                     data-bs-target="#inputTime" data-roster-id="{{ $rosEmployee->id }}"
-                                    @if($roster->type == 'Manual Roster')
+                                    @if($roster->type == 1)
                                         data-service-name="{{ $slaService->abbr }}"
                                     data-flight-info="{{ $flight->flight_info }}"
                                     data-departure-airport="{{ $departureAirport->iata_code }}"
                                     data-arrival-airport="{{ $arrivalAirport->iata_code }}"
-                                    @else
+                                    @elseif($roster->type == 2)
                                         data-condition-name="{{ $condition_name }}"
                                     data-services-name="{{ $service_abbr }}"
                                     @endif
@@ -501,7 +518,7 @@
             $("#roster-id").val(rosterId);
 
             // Append data into modal title and planned time inputs
-            if (rosterType == 'Manual Roster') {
+            if (rosterType == 1) {
 
                 $("#inputTime .modal-title").html(`
             ${flightInfo} (${departureAirport}-${arrivalAirport})

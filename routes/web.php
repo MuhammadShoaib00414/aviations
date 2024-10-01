@@ -260,6 +260,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // By Flight Date Report
         Route::get('/get-flight-by-date', [StaffReportController::class, 'getFlightByDate']);
 
+        // Query Data Report
+        Route::get('/querySearchReport', [RosterController::class, 'searchQueryReport'])->name('search.roster');
+
+
 
 
 
@@ -700,7 +704,7 @@ Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
         ->where('flight_datetime', '>=', Carbon::now()) // Compare full datetime
         ->orderBy('flight_datetime', 'ASC')
         ->first();
-        
+
     if($flight && function_exists('getFlightDataByAircraftReg')) {
         getFlightDataByAircraftReg($flight->id);
     }
