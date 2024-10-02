@@ -35,7 +35,7 @@ class SlaController extends Controller
                 }
             });
 
-            $data = $query->where('status','Active')->get();
+            $data = $query->where('status','Active')->orderby('id','DESC')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->editColumn('configuration_type', function ($row) {
@@ -57,9 +57,9 @@ class SlaController extends Controller
                     }
                     return $configuration_type;
                 })
-                ->editColumn('include_all_stations', function ($row) {
-                    return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
-                })
+                // ->editColumn('include_all_stations', function ($row) {
+                //     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
+                // })
                 ->addColumn('type', function ($row) {
                     return $row->type;
                 })
@@ -70,16 +70,18 @@ class SlaController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->addColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
-
-                    if ($turn_report_time && $turn_release_time) {
-                        $tur_duration =  ($turn_report_time - $turn_release_time);
-                        return formatMinutes($tur_duration);
-                    } else {
-                        return "  ";
-                    }
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                    $tur_duration =  ($turn_report_time + $turn_release_time);
+                    return formatMinutes($tur_duration);
+                    // if ($turn_report_time && $turn_release_time) {
+                    //     $tur_duration =  ($turn_report_time - $turn_release_time);
+                    //     return formatMinutes($tur_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
                 })
+
                 ->addColumn('arr_report_time', function ($row) {
                     return $row->arr_report_time?formatMinutes($row->arr_report_time):null;
                 })
@@ -87,15 +89,16 @@ class SlaController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
-
-                    if ($arr_report_time && $arr_release_time) {
-                        $arr_duration =  ($arr_report_time - $arr_release_time);
-                        return formatMinutes($arr_duration);
-                    } else {
-                        return "  ";
-                    }
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                    $arr_duration =  ($arr_report_time + $arr_release_time);
+                    return formatMinutes($arr_duration);
+                    // if ($arr_report_time && $arr_release_time) {
+                    //     $arr_duration =  ($arr_report_time - $arr_release_time);
+                    //     return formatMinutes($arr_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
                 })
                 ->addColumn('dep_report_time', function ($row) {
                     return $row->dep_report_time?formatMinutes($row->dep_report_time):$row->dep_report_time;
@@ -104,8 +107,8 @@ class SlaController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    // $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
-                    // $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
 
                     // if ($dep_report_time && $dep_release_time) {
                     //     $dep_duration =  ($dep_report_time - $dep_release_time);
@@ -114,9 +117,9 @@ class SlaController extends Controller
                     //     return "  ";
                     // }
                     
-                    $dep_report_time = $row->dep_report_time;
-                    $dep_release_time = $row->dep_release_time;
-                    $dep_duration =  ($dep_report_time - $dep_release_time);
+                    // $dep_report_time = $row->dep_report_time;
+                    // $dep_release_time = $row->dep_release_time;
+                    $dep_duration =  ($dep_report_time + $dep_release_time);
                     return formatMinutes($dep_duration);
                 })
                 ->addColumn('actions', function ($row) {
@@ -267,34 +270,38 @@ class SlaController extends Controller
             
                         AirlineSlaService::create([
                             'airline_sla_id' => $sla->id,
-                            'effective_from' => $servicedata->effective_from ? $request->effective_from:Carbon::now()->format('Y-m-d'),
-                            'effective_to' => $servicedata->effective_to ? $request->effective_to:null,
+                            'effective_from' => $request->effective_from ? $request->effective_from:Carbon::now()->format('Y-m-d'),
+                            'effective_to' => $request->effective_to ? $request->effective_to:null,
                             'name' => $servicedata->name,
                             'abbr' => $servicedata->abbr,
-                            'enabled' => $servicedata->enabled,
-                            'position'  =>  $servicedata->position,
+                            'enabled' => $servicedata->enabled??null,
+                            'position'  =>  $servicedata->position??null,
+                            
                             'include_all_stations' => $servicedata->include_all_stations,
-                            'turnaround_service' => $servicedata->turnaround_service,
-                            'turn_staff_req' => $servicedata->turn_staff_req,
-                            'turn_staff_min' => $servicedata->turn_staff_min,
-                            'turn_report_time' => $servicedata->turn_report_time,
-                            'turn_report_time_check' => $servicedata->turn_report_time_check,
-                            'turn_release_time' => $servicedata->turn_release_time,
-                            'turn_release_time_check' => $servicedata->turn_release_time_check,
-                            'departure_service' => $servicedata->departure_service,
-                            'dep_staff_req' => $servicedata->dep_staff_req,
-                            'dep_staff_min' => $servicedata->dep_staff_min,
-                            'dep_report_time' => $servicedata->dep_report_time,
-                            'dep_report_time_check' => $servicedata->dep_report_time_check,
-                            'dep_release_time' => $servicedata->dep_release_time,
-                            'dep_release_time_check' => $servicedata->dep_release_time_check,
-                            'arrival_service' => $servicedata->arrival_service,
-                            'arr_staff_req' => $servicedata->arr_staff_req,
-                            'arr_staff_min' => $servicedata->arr_staff_min,
-                            'arr_report_time' => $servicedata->arr_report_time,
-                            'arr_report_time_check' => $servicedata->arr_report_time_check,
-                            'arr_release_time' => $servicedata->arr_release_time,
-                            'arr_release_time_check' => $servicedata->arr_release_time_check,
+                            
+                            'turnaround_service'        => $servicedata->turnaround_service??null,
+                            'turn_staff_req'            => $servicedata->turn_staff_req??null,
+                            'turn_staff_min'            => $servicedata->turn_staff_min??null,
+                            'turn_report_time'          => $servicedata->turn_report_time??null,
+                            'turn_report_type'          => $servicedata->turn_report_type??null,
+                            'turn_release_time'         => $servicedata->turn_release_time??null,
+                            'turn_release_type'         => $servicedata->turn_release_type??null,
+                            
+                            'departure_service' => $servicedata->departure_service??null,
+                            'dep_staff_req' => $servicedata->dep_staff_req??null,
+                            'dep_staff_min' => $servicedata->dep_staff_min??null,
+                            'dep_report_time' => $servicedata->dep_report_time??null,
+                            'dep_report_type' => $servicedata->dep_report_type??null,
+                            'dep_release_time' => $servicedata->dep_release_time??null,
+                            'dep_release_type' => $servicedata->dep_release_type??null,
+                            
+                            'arrival_service' => $servicedata->arrival_service??null,
+                            'arr_staff_req' => $servicedata->arr_staff_req??null,
+                            'arr_staff_min' => $servicedata->arr_staff_min??null,
+                            'arr_report_time' => $servicedata->arr_report_time??null,
+                            'arr_report_type' => $servicedata->arr_report_type??null,
+                            'arr_release_time' => $servicedata->arr_release_time??null,
+                            'arr_release_type' => $servicedata->arr_release_type??null,
             
                         ]);
                     }
@@ -401,12 +408,6 @@ class SlaController extends Controller
             'arr_staff_min' => 'nullable',
             'arr_report_time' => 'nullable',
             'arr_release_time' => 'nullable',
-            'turn_report_time_check' => 'nullable|boolean',
-            'turn_release_time_check' => 'nullable|boolean',
-            'dep_report_time_check' => 'nullable|boolean',
-            'dep_release_time_check' => 'nullable|boolean',
-            'arr_report_time_check' => 'nullable|boolean',
-            'arr_release_time_check' => 'nullable|boolean',
         ]);
 
 
@@ -428,25 +429,25 @@ class SlaController extends Controller
             'turn_staff_req' => $isTurnaroundServiceNo ? null : $request->input('turn_staff_req'),
             'turn_staff_min' => $isTurnaroundServiceNo ? null : $request->input('turn_staff_min'),
             'turn_report_time' => $isTurnaroundServiceNo ? null : $request->input('turn_report_time'),
-            'turn_report_time_check' => $isTurnaroundServiceNo ? null : $request->input('turn_report_time_check'),
+            'turn_report_type' => $isTurnaroundServiceNo ? null : $request->input('turn_report_type'),
             'turn_release_time' => $isTurnaroundServiceNo ? null : $request->input('turn_release_time'),
-            'turn_release_time_check' => $isTurnaroundServiceNo ? null : $request->input('turn_release_time_check'),
+            'turn_release_type' => $isTurnaroundServiceNo ? null : $request->input('turn_release_type'),
 
             'departure_service' => $request->input('departure_service'),
             'dep_staff_req' => $isDepartureServiceNo ? null : $request->input('dep_staff_req'),
             'dep_staff_min' => $isDepartureServiceNo ? null : $request->input('dep_staff_min'),
             'dep_report_time' => $isDepartureServiceNo ? null : $request->input('dep_report_time'),
-            'dep_report_time_check' => $isDepartureServiceNo ? null : $request->input('dep_report_time_check'),
+            'dep_report_type' => $isDepartureServiceNo ? null : $request->input('dep_report_type'),
             'dep_release_time' => $isDepartureServiceNo ? null : $request->input('dep_release_time'),
-            'dep_release_time_check' => $isDepartureServiceNo ? null : $request->input('dep_release_time_check'),
+            'dep_release_type' => $isDepartureServiceNo ? null : $request->input('dep_release_type'),
 
             'arrival_service' => $request->input('arrival_service'),
             'arr_staff_req' => $isArrivalServiceNo ? null : $request->input('arr_staff_req'),
             'arr_staff_min' => $isArrivalServiceNo ? null : $request->input('arr_staff_min'),
             'arr_report_time' => $isArrivalServiceNo ? null : $request->input('arr_report_time'),
-            'arr_report_time_check' => $isArrivalServiceNo ? null : $request->input('arr_report_time_check'),
+            'arr_report_type' => $isArrivalServiceNo ? null : $request->input('arr_report_type'),
             'arr_release_time' => $isArrivalServiceNo ? null : $request->input('arr_release_time'),
-            'arr_release_time_check' => $isArrivalServiceNo ? null : $request->input('arr_release_time_check'),
+            'arr_release_type' => $isArrivalServiceNo ? null : $request->input('arr_release_type'),
         ]);
 
 
