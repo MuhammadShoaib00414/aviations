@@ -4,28 +4,16 @@
     Staff Turnover
     @endsection
     <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            text-align: end;
-            margin-top: 0.15rem;
-            padding-right: 8px;
-            font-weight: 500;
-        }
-
         .input:focus~label,
         input:valid~label,
         select:valid~label,
         textarea:valid~label {
             display: inline-block !important;
             max-width: 100% !important;
-            text-align: end !important;
-            padding-right: 8px !important;
             font-weight: 500 !important;
-            color: black
+            color: black;
+            transform: translateY(0%) scale(0.8);
         }
-
         .mt-1-3 {
             margin-top: 0.35rem
         }
@@ -51,87 +39,107 @@
             </ul>
         </div>
     </div>
-    <form method="GET" action="{{ route('hr.staff_turnover_index') }}">
-        <div class="row mt-4">
-            <!-- Airport Filter -->
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <label class="w-60px">Airport</label>
-                <select name="airport" class="input w-115px rounded h-25px">
-                    <option value="">Select Airport</option> <!-- Default option -->
-                    @foreach($handling_airlines as $handling_airline)
-                    <option value="{{ $handling_airline->iata_code }}" {{ request('airport') == $handling_airline->iata_code ? 'selected' : '' }}>
-                        {{ $handling_airline->iata_code }}
-                    </option>
-                    @endforeach
-                </select>
+    <div class="card my-2">
+        <form method="GET" action="{{ route('hr.staff_turnover_index') }}">
+        <div class="card-body py-3 px-5">
+            <div class="row justify-content-center">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                <div class="col mx-4 mt-4  ">
+                    <label class="mb-0 w-60px fs-7">Airport</label>
+                    <select name="airport" class="input rounded h-25px">
+                        <option value="">Select Airport</option> <!-- Default option -->
+                        @foreach($handling_airlines as $handling_airline)
+                        <option value="{{ $handling_airline->iata_code }}" {{ request('airport') == $handling_airline->iata_code ? 'selected' : '' }}>
+                            {{ $handling_airline->iata_code }}
+                        </option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col mx-4 mt-4 d-flex align-items-center">
+                    <input class=" w-15px h-15px mt-5" type="checkbox">
+                    <label class="mt-6 fs-4 mb-0">Total Only</label>
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
             </div>
+            <div class="row justify-content-center">
+                <div class="col mx-4 mt-4 ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <input type="text" autocomplete="off" name="from" class="datepicker input ms-2 rounded h-25px" value="{{ request('from') }}">
+                    </div>
+                </div>
+                <div class="col mx-4 mt-4   ">
+                    <label class="my-0 ms-2">To </label>
+                    <input type="text" autocomplete="off" name="to" class="datepicker input rounded h-25px" value="{{ request('to') }}">
+                </div>
+                <div class="col mx-4 mt-4  ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">Year</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
+                            <option value="flight1">2023</option>
+                            <option value="flight2">2022</option>
+                            <option value="flight3">2021</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col mx-4 mt-4  ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
+                            <option value="flight1">Jan</option>
+                        <option value="flight2">Feb</option>
+                        <option value="flight3">Mar</option>
+                        </select>
+                    </div>
+                </div>
 
-            <!-- From Date Filter (with Datepicker) -->
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                <label class="w-60px">From</label>
-                <input type="text" autocomplete="off" name="from" class="datepicker input w-115px rounded h-25px" value="{{ request('from') }}">
-            </div>
+                <div class="col mx-4 mt-4   ">
+                    <div>
+                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                    </div>
+                    <div class="d-flex">
+                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                        <select class="input  rounded h-25px ms-2  ">
+                            <option>Yearly</option>
+                            <option>Monthly</option>
+                            <option>Daily</option>
+                        </select>
+                    </div>
+                </div>
 
-            <!-- To Date Filter (with Datepicker) -->
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <label class="w-60px">To</label>
-                <input type="text" autocomplete="off" name="to" class="datepicker input w-115px rounded h-25px" value="{{ request('to') }}">
-            </div>
-
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <label class="w-60px">Period</label>
-                <select class="input w-115px rounded h-25px">
-                    <option value="" disabled="" selected="">Select Period</option>
-                    <option value="airline1">Period 1</option>
-                    <option value="airline2">Period 2</option>
-                    <option value="airline3">Period 3</option>
-                </select>
-            </div>
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <input class=" w-15px h-15px mt-1" type="checkbox">
-                <label class="w-85px mt-4 fs-5">Total Only</label>
-            </div>
-            <!-- <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
-                <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                <label class="w-45px mt-4 fs-5">From</label>
-                <input class="datepicker input w-115px rounded h-25px">
-            </div> -->
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <label class="w-60px">Year</label>
-                <select class="input w-115px rounded h-25px">
-                    <option value="flight1">2023</option>
-                    <option value="flight2">2022</option>
-                    <option value="flight3">2021</option>
-                </select>
-            </div>
-            <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                <label class="w-45px mt-4 fs-5">Month</label>
-                <select class="input w-115px rounded h-25px">
-                    <option value="flight1">Jan</option>
-                    <option value="flight2">Feb</option>
-                    <option value="flight3">Mar</option>
-                </select>
-            </div>
-
-            <!-- Submit Button -->
-            <div class="col-lg-4 col-sm-6 mt-1 d-flex justify-content-end">
-                <button type="submit" class="submitButton btn btn-primary">
-                    Submit
-                </button>
-                <!-- Reset Button -->
-                <button type="button" class="btn btn-secondary ms-2" onclick="resetForm()">
-                    Reset
-                </button>
             </div>
         </div>
-
-
-
-
-
+        <div class="card-footer p-3">
+            <div class="row justify-content-end">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0 submitButton-red"  onclick="resetForm()">
+                        Reset
+                    </button>
+                </div>
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0">
+                        Generate
+                    </button>
+                </div>
+            </div>
+        </div>
     </form>
+    </div>
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">

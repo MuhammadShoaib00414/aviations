@@ -162,7 +162,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Type</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -175,7 +175,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Sector</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -188,7 +188,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-7">Flight Number</label>
+                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -203,7 +203,7 @@
             <div class="row justify-content-center">
                 <div class="col mx-4 mt-4 ">
                     <div>
-                        <label class=" fs-7 my-0 ms-7">From</label>
+                        <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -216,7 +216,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-7">Year</label>
+                        <label class=" fs-7 my-0 ms-lg-9">Year</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -229,7 +229,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-7">Month</label>
+                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -243,7 +243,7 @@
 
                 <div class="col mx-4 mt-4   ">
                     <div>
-                        <label class=" fs-7 my-0 ms-7">Period</label>
+                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">

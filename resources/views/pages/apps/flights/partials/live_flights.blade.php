@@ -1,9 +1,9 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="w-100 d-flex h-lg-30px">
+        <div class="w-100 d-flex h-lg-30px ms-lg-7">
             <div class="col-sm-1 w-125px ps-1 d-flex">
                 <input class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Live-selectAllCheckbox" flight-for="Live" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
-                <label style="margin-top: 1rem !important;font-size: 20px;margin: 0px;" for="selectLiveAllCheckbox">Select All</label>
+                <label style="font-size: 20px;margin: 0px;" for="selectLiveAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-2">
                 <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="Live">Cancel selected flights</button>
@@ -13,7 +13,7 @@
     </div>
 
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
+        <div class=" ms-7 col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>

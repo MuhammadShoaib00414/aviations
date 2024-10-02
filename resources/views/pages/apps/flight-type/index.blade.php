@@ -141,7 +141,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
-                            <button type="submit" class="submitButton">Submit</button>
+                            <button type="submit" class="submitButton">Add</button>
                         </div>
                     </div>
                 </form>
@@ -169,7 +169,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
-                            <button type="submit" class="submitButton">Submit</button>
+                            <button type="submit" class="submitButton w-100px">Save Changes</button>
                         </div>
                     </div>
                 </form>

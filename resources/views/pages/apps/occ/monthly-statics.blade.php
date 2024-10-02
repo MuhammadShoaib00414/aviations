@@ -161,7 +161,7 @@
                 </div>
                 <div class="col mx-4 mt-4 ">
                     <div>
-                        <label class=" fs-7 my-0 ms-7">From</label>
+                        <label class=" fs-7 my-0 ms-lg-9">From</label>
                     </div>
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
@@ -169,7 +169,7 @@
                     </div>
                 </div>
                 <div class="col mx-4 mt-4   ">
-                    <label class="my-0">To </label>
+                    <label class="my-0 ms-2" >To </label>
                     <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
                 <div class="col mx-4 mt-4   ">
