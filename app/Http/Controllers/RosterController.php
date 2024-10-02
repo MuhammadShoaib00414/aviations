@@ -249,7 +249,7 @@ class RosterController extends Controller
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
 
         // Staff roster
-        $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+        $rosters = RosterServiceClient::where('roster_type_id' , 2)->with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
@@ -274,7 +274,8 @@ class RosterController extends Controller
 
     public function generateReport(Request $request)
     {
-        // dd($request->all());
+
+      
         // $airportId = 337; // Airport ID
         // $airline_ids = '[
         //     "21", "32", "37", "38", "39", "40", "41", "43", "44", "45",
@@ -292,8 +293,14 @@ class RosterController extends Controller
             'from_date' => 'required|date',
             'to_date' => 'required|date|after_or_equal:from_date',
             'time_zone' => 'required|in:UTC',
+            'max_hours' => 'required',
+            'min_hours' => 'required',
+            'min_res_time' => 'required',
+
             // 'manual_roster' => 'required',
         ]);
+
+  
 
         $airportId = $validated['airport_id'];
         $airline_ids = $validated['airline_ids'];
@@ -309,7 +316,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(20); // Pagination
+                ->paginate(15); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
