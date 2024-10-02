@@ -532,7 +532,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
         Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
-
+        Route::get('/get-employee-off-days', [RosterController::class, 'getOffDays'])->name('get-employee-off-days');
 
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');

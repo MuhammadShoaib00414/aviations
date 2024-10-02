@@ -77,8 +77,7 @@
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded"
-                                        value="" >
+                                    <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded"  value="" >
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
@@ -169,8 +168,7 @@
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="turn_staff_req" autocomplete="off" class="input rounded"
-                                        value="" >
+                                    <input type="number" name="turn_staff_req" autocomplete="off" class="input rounded" value="" >
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
@@ -263,8 +261,7 @@
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="dep_staff_req" autocomplete="off" class="input rounded"
-                                        value="" >
+                                    <input type="number" name="dep_staff_req" autocomplete="off" class="input rounded" value="" >
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>

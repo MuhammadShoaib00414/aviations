@@ -30,9 +30,9 @@ class ServiceController extends Controller
                 ->editColumn('decode', function ($row) {
                     return $row->abbr ?: '  ';
                 })
-                ->editColumn('include_all_stations', function ($row) {
-                    return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
-                })
+                // ->editColumn('include_all_stations', function ($row) {
+                //     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
+                // })
 
                 ->editColumn('turn_staff_req', function ($row) {
                     return $row->turn_staff_req ?: '  ';
@@ -47,15 +47,16 @@ class ServiceController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->editColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
-
-                    if ($turn_report_time && $turn_release_time) {
-                        $tur_duration =  ($turn_report_time - $turn_release_time);
-                        return formatMinutes($tur_duration);
-                    } else {
-                        return "  ";
-                    }
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                    $tur_duration =  ($turn_report_time + $turn_release_time);
+                    return formatMinutes($tur_duration);
+                    // if ($turn_report_time && $turn_release_time) {
+                    //     $tur_duration =  ($turn_report_time - $turn_release_time);
+                    //     return formatMinutes($tur_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
                 })
 
                 ->editColumn('arr_staff_req', function ($row) {
@@ -71,15 +72,16 @@ class ServiceController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
-
-                    if ($arr_report_time && $arr_release_time) {
-                        $arr_duration =  ($arr_report_time - $arr_release_time);
-                        return formatMinutes($arr_duration);
-                    } else {
-                        return "  ";
-                    }
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                    $arr_duration =  ($arr_report_time + $arr_release_time);
+                    return formatMinutes($arr_duration);
+                    // if ($arr_report_time && $arr_release_time) {
+                    //     $arr_duration =  ($arr_report_time - $arr_release_time);
+                    //     return formatMinutes($arr_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
                 })
 
                 ->editColumn('dep_staff_req', function ($row) {
@@ -95,15 +97,16 @@ class ServiceController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
-
-                    if ($dep_report_time && $dep_release_time) {
-                        $dep_duration =  ($dep_report_time - $dep_release_time);
-                        return formatMinutes($dep_duration);
-                    } else {
-                        return "  ";
-                    }
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                    $dep_duration =  ($dep_report_time + $dep_release_time);
+                    return formatMinutes($dep_duration);
+                    // if ($dep_report_time && $dep_release_time) {
+                    //     $dep_duration =  ($dep_report_time - $dep_release_time);
+                    //     return formatMinutes($dep_duration);
+                    // } else {
+                    //     return "  ";
+                    // }
                 })
 
                 ->editColumn('effective_from', function ($row) {
@@ -172,7 +175,9 @@ class ServiceController extends Controller
             'abbr' => $request->abbr,
             'name' => $request->name,
             'include_all_stations' => ($request->input('include_all_stations') == "yes") ? 1 : 0,
-            
+            // 'effective_from' =>   !empty($request->effective_from)?$effective_from:null;
+            // 'effective_to' =>   !empty($request->effective_to)?$effective_to:null;
+
             'arrival_service' => $request->input('arrival_service'),
             'arr_staff_req' => $request->input('arrival_service') ? $request->input('arr_staff_req') : null,
             'arr_staff_min' => $request->input('arrival_service') ? $request->input('arr_staff_min') : null,

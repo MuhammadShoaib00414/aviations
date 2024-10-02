@@ -1164,7 +1164,6 @@
                     // Remove active class from all tabs
                     $('.nav-link').removeClass('active');
 
-// Add active class to the clicked tab
                     $('[data-airport-id="' + airportId + '"]').addClass('active');
 
 
