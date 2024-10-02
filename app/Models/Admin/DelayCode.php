@@ -3,7 +3,7 @@
 namespace App\Models\Admin;
 
 use App\Models\Admin\Airline;
-use App\Models\Admin\emailNotificationGroup;
+use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\DelayCodeGroup;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;

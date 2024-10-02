@@ -259,7 +259,8 @@ class RosterController extends Controller
 
     public function generateReport(Request $request)
     {
-        // dd($request->all());
+
+      
         // $airportId = 337; // Airport ID
         // $airline_ids = '[ 
         //     "21", "32", "37", "38", "39", "40", "41", "43", "44", "45",
@@ -277,8 +278,14 @@ class RosterController extends Controller
             'from_date' => 'required|date',
             'to_date' => 'required|date|after_or_equal:from_date',
             'time_zone' => 'required|in:UTC',
+            'max_hours' => 'required',
+            'min_hours' => 'required',
+            'min_res_time' => 'required',
+
             // 'manual_roster' => 'required',
         ]);
+
+  
 
         $airportId = $validated['airport_id'];
         $airline_ids = $validated['airline_ids'];

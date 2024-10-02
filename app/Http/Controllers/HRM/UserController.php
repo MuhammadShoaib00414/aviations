@@ -6,6 +6,7 @@ use File;
 use App\Models\NOC;
 use App\Models\Plan;
 use App\Models\User;
+use App\Models\EmployeeOffDay;
 use App\Models\Asset;
 use App\Models\Order;
 use App\Models\Invoice;
@@ -56,7 +57,7 @@ class UserController extends Controller
     public function create()
     {
         if (\Auth::user()->can('Create User')) {
-            $user  = \Auth::user();
+            $user = \Auth::user();
             $roles = Role::where('created_by', '=', $user->creatorId())->where('name', '!=', 'employee')->get()->pluck('name', 'id');
             return view('user.create', compact('roles'));
         } else {
@@ -74,7 +75,7 @@ class UserController extends Controller
                 $default_language = DB::table('settings')->select('value')->where('name', 'default_language')->first();
             }
 
-            $validator        = \Validator::make(
+            $validator = \Validator::make(
                 $request->all(),
                 [
                     'name' => 'required',
@@ -129,17 +130,17 @@ class UserController extends Controller
                 //create company default roles
                 Utility::MakeRole($user->id);
             } else {
-                $objUser    = \Auth::user()->creatorId();
+                $objUser = \Auth::user()->creatorId();
                 $objUser = User::find($objUser);
                 $total_user = $objUser->countUsers();
-                $plan       = Plan::find($objUser->plan);
+                $plan = Plan::find($objUser->plan);
                 $userpassword = $request->input('password');
 
                 if ($total_user < $plan->max_users || $plan->max_users == -1) {
 
                     $role_r = Role::findById($request->role);
                     $date = date("Y-m-d H:i:s");
-                    $user   = User::create(
+                    $user = User::create(
                         [
                             'name' => $request['name'],
                             'email' => $request['email'],
@@ -185,7 +186,7 @@ class UserController extends Controller
     public function edit($id)
     {
         if (\Auth::user()->can('Edit User')) {
-            $user  = User::find($id);
+            $user = User::find($id);
             $roles = Role::where('created_by', '=', $user->creatorId())->where('name', '!=', 'employee')->get()->pluck('name', 'id');
             return view('user.profile', compact('user', 'roles'));
         } else {
@@ -209,14 +210,14 @@ class UserController extends Controller
         }
 
         if (\Auth::user()->type == 'super admin') {
-            $user  = User::findOrFail($id);
+            $user = User::findOrFail($id);
             $input = $request->all();
             $user->fill($input)->save();
         } else {
             $user = User::findOrFail($id);
 
-            $role          = Role::findById($request->role);
-            $input         = $request->all();
+            $role = Role::findById($request->role);
+            $input = $request->all();
             $input['type'] = $role->name;
             $user->fill($input)->save();
 
@@ -254,7 +255,8 @@ class UserController extends Controller
     public function editprofile(Request $request)
     {
 
-        $employee = Employee::where('email',$request->email)->first();
+
+        $employee = Employee::where('email', $request->email)->first();
         $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
@@ -310,7 +312,7 @@ class UserController extends Controller
                     // 'email' => 'required|unique:users',
                     // 'password' => 'required',
                     'report_id' => 'required',
-                    'airports_id'=> 'required'
+                    'airports_id' => 'required'
                 ]
             );
             if ($validator->fails()) {
@@ -361,7 +363,7 @@ class UserController extends Controller
 
 
 
-             // Sync the selected airports with the employee
+            // Sync the selected airports with the employee
             // $employee->airports()->sync($selectedAirportIds);
 
             // Optionally, you might want to add validation or error handling here
@@ -372,7 +374,7 @@ class UserController extends Controller
                 'airport_id' => $request->airports_id,
             ]);
             return redirect($previousUrl)->with('success', 'Profile successfully updated.');
-        } elseif($employee && $request->user_profile == 'profile_detail') {
+        } elseif ($employee && $request->user_profile == 'profile_detail') {
 
             $employee->update([
                 'tax_code' => $request->tax_code,
@@ -396,7 +398,7 @@ class UserController extends Controller
             ]);
             return redirect($previousUrl)->with('success', 'Profile details successfully updated.');
 
-        }else if($employee && $request->user_profile == 'not_work_availability'){
+        } else if ($employee && $request->user_profile == 'not_work_availability') {
             // Validate incoming request data
             // $request->validate([
             //     'to_monday' => 'nullable|date_format:H:i',
@@ -483,8 +485,7 @@ class UserController extends Controller
             }
 
             if (!empty($customMessages)) {
-                foreach($customMessages as $index => $message)
-                {
+                foreach ($customMessages as $index => $message) {
                     return redirect()->back()->with('error', $customMessages[$index]);
                 }
                 // return redirect()->back()->withErrors($customMessages)->withInput();
@@ -512,7 +513,22 @@ class UserController extends Controller
                 }
             }
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
-        }else{
+        }else if($employee && $request->user_profile == 'day_off'){
+            $data = [
+                'off_days' => json_encode($request->days, JSON_UNESCAPED_UNICODE), // Encode days as JSON without extra slashes
+            ];
+            
+            // Debug the result to check if it's in the correct format
+            // dd($data);
+            // Use updateOrCreate to update existing record or create a new one
+            EmployeeOffDay::updateOrCreate(
+                ['employee_id' => $request->employee_id], // Condition to check if the record exists
+                $data // Data to update or insert
+            );
+        
+
+            return redirect($previousUrl)->with('success', 'Off Day successfully updated.');
+        } else {
             // If the employee record does not exist, you can handle this case accordingly
             return redirect()->back()->with('error', 'Employee not found.');
         }
@@ -524,10 +540,12 @@ class UserController extends Controller
         // return redirect($previousUrl)->with('success', 'Profile successfully updated.');
 
     }
+
+   
     public function editprofileuser(Request $request)
     {
         $userDetail = \Auth::user();
-        $user       = User::findOrFail($userDetail['id']);
+        $user = User::findOrFail($userDetail['id']);
 
         $validator = \Validator::make(
             $request->all(),
@@ -545,12 +563,12 @@ class UserController extends Controller
 
         if ($request->hasFile('profile')) {
             $filenameWithExt = $request->file('profile')->getClientOriginalName();
-            $filename        = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-            $extension       = $request->file('profile')->getClientOriginalExtension();
+            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            $extension = $request->file('profile')->getClientOriginalExtension();
             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
 
 
-            $dir        = 'uploads/avatar';
+            $dir = 'uploads/avatar';
 
             $image_path = $dir . $userDetail['avatar'];
 
@@ -564,8 +582,8 @@ class UserController extends Controller
             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
 
             $paths = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
-// dd($path);
-             $path = Utility::upload_file($request, 'profile', $fileNameToStore, $dir, []);
+            // dd($path);
+            $path = Utility::upload_file($request, 'profile', $fileNameToStore, $dir, []);
 
             if ($path['flag'] == 1) {
                 $url = $path['url'];
@@ -577,12 +595,12 @@ class UserController extends Controller
         if (!empty($request->profile)) {
             $user['avatar'] = $fileNameToStore;
         }
-        $user['name']  = $request['name'];
+        $user['name'] = $request['name'];
         $user['email'] = $request['email'];
         $user->save();
 
         if (\Auth::user()->type == 'employee') {
-            $employee        = Employee::where('user_id', $user->id)->first();
+            $employee = Employee::where('user_id', $user->id)->first();
             $employee->email = $request['email'];
             $employee->save();
         }
@@ -601,7 +619,7 @@ class UserController extends Controller
 
     public function LoginManage($id)
     {
-        $eId        = \Crypt::decrypt($id);
+        $eId = \Crypt::decrypt($id);
         $user = User::find($eId);
         if ($user->is_login_enable == 1) {
             $user->is_login_enable = 0;
@@ -616,7 +634,7 @@ class UserController extends Controller
 
     public function userPassword($id)
     {
-        $eId        = \Crypt::decrypt($id);
+        $eId = \Crypt::decrypt($id);
 
         $user = User::find($eId);
 
@@ -641,7 +659,7 @@ class UserController extends Controller
         }
 
 
-        $user                 = User::where('id', $id)->first();
+        $user = User::where('id', $id)->first();
         $user->forceFill([
             'password' => Hash::make($request->password),
             'is_login_enable' => 1,
@@ -664,13 +682,14 @@ class UserController extends Controller
                     'confirm_password' => 'required|same:new_password',
                 ]
             );
-            $objUser          = Auth::user();
-            $request_data     = $request->All();
+            $objUser = Auth::user();
+            $request_data = $request->All();
             $current_password = $objUser->password;
             if (Hash::check($request_data['current_password'], $current_password)) {
-                $user_id            = Auth::User()->id;
-                $obj_user           = User::find($user_id);
-                $obj_user->password = Hash::make($request_data['new_password']);;
+                $user_id = Auth::User()->id;
+                $obj_user = User::find($user_id);
+                $obj_user->password = Hash::make($request_data['new_password']);
+                ;
                 $obj_user->save();
 
                 return redirect()->route('profile', $objUser->id)->with('success', __('Password successfully updated.'));
@@ -695,9 +714,9 @@ class UserController extends Controller
     public function activePlan($user_id, $plan_id)
     {
         $admin_payment_setting = Utility::getAdminPaymentSetting();
-        $user       = User::find($user_id);
+        $user = User::find($user_id);
         $assignPlan = $user->assignPlan($plan_id);
-        $plan       = Plan::find($plan_id);
+        $plan = Plan::find($plan_id);
         if ($assignPlan['is_success'] == true && !empty($plan)) {
             $orderID = strtoupper(str_replace('.', '', uniqid('', true)));
             Order::create(
@@ -731,7 +750,7 @@ class UserController extends Controller
         return response()->json(['is_success' => true], 200);
     }
 
-    public function LoginWithCompany(Request $request, User $user,  $id)
+    public function LoginWithCompany(Request $request, User $user, $id)
     {
         $user = User::find($id);
         if ($user && auth()->check()) {
@@ -789,23 +808,23 @@ class UserController extends Controller
                 ->first();
 
             $users_data = [
-                'user_id'    => !empty($id) ? $id : 0,
-                'total_users'    => !empty($users->total_users) ? $users->total_users : 0,
-                'disable_users'  => !empty($users->disable_users) ? $users->disable_users : 0,
-                'active_users'   => !empty($users->active_users) ? $users->active_users : 0,
+                'user_id' => !empty($id) ? $id : 0,
+                'total_users' => !empty($users->total_users) ? $users->total_users : 0,
+                'disable_users' => !empty($users->disable_users) ? $users->disable_users : 0,
+                'active_users' => !empty($users->active_users) ? $users->active_users : 0,
             ];
 
             $response['users_data'] = $users_data;
 
             return [
                 'is_success' => true,
-                'response'   => $response,
+                'response' => $response,
             ];
         }
 
         return [
             'is_success' => false,
-            'error'      => 'User ID is invalid.',
+            'error' => 'User ID is invalid.',
         ];
     }
 
