@@ -21,8 +21,8 @@
             div.ms-options-wrap {
                 width: 155px !important;
             }
-            .ms-options-wrap.ms-has-selections {
-                width: 100%;
+            .ms-has-selections {
+                width: 100%; !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
