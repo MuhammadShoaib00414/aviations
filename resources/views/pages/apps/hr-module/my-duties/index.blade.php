@@ -85,7 +85,6 @@
                 <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>
-                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Condition</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
@@ -106,29 +105,6 @@
                     $roster_id = $rosEmployee->roster_id;
                     $roster= \App\Models\HRM\Roster::where('id', $roster_id)->first();
 
-//                    // Decode Airline ID JSON
-//                    $airline_ids = json_decode($roster->airline_id, true);  // Decode as an array
-//                    $airline_icao_codes = [];
-//
-//
-//                    // Fetch ICAO code for each airline
-//                    if ($airline_ids && is_array($airline_ids)) {
-//                        foreach ($airline_ids as $airline_id) {
-//                            $airline = \App\Models\HRM\Airline::find($airline_id);
-//
-//                            if ($airline) {
-//                                $airline_icao_codes[] = $airline->icao;
-//                            } else {
-//                                $airline_icao_codes[] = '-';  // Default value if airline not found
-//                            }
-//                        }
-//
-//                    } else {
-//                        $airline_icao_codes[] = '-';  // Default if no airline IDs found
-//                    }
-//
-//
-//                     $airline_icao_codes_str = implode(', ', $airline_icao_codes);
 
                     // Get Condition Data
                     $condition_id = $rosEmployee->condition_id;
@@ -177,16 +153,6 @@
                         $arrivalAirport = 'N/A';
                         $airline_icao_codes_str = '-';
                     }
-
-
-
-//                    if($airline){
-//
-//                    }else{
-//                        $airline_icao_codes_str = '-';
-//                    }
-
-
 
                    // Show Break Time
                     $breaks = \App\Models\HRM\StaffBreak::where('roster_service_employee_id', $rosEmployee->id)->get();
@@ -240,7 +206,6 @@
                     @elseif($roster->type == 2)
                         <td>{{$service_abbr}}</td>
                     @endif
-                    <td>{{ $condition_name ?? '-' }}</td>
                     <td>{{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}
                     </td>
                     <td>{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}
