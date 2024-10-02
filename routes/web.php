@@ -218,6 +218,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
+        Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
         Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
         Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
         Route::post('/hr/employee/json', [EmployeeController::class, 'json'])->name('employee.json');

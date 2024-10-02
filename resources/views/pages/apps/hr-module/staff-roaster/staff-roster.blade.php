@@ -186,14 +186,14 @@
                         <div class="col-lg-3 col-sm-6 d-flex">
                             <label class="w-150px mt-1">Max Hours</label>
                             <div class="input-group">
-                                <input required type="text" name="max_hours" autocomplete="off"
+                                <input required type="text" name="max_hours" autocomplete="off" value="4"
                                     class="input rounded w-200px h-25px" id="max_hours">
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 d-flex">
                             <label class="w-150px mt-1">Min Hours</label>
                             <div class="input-group">
-                                <input required type="text" name="min_hours" autocomplete="off"
+                                <input required type="text" name="min_hours" autocomplete="off" value="3"
                                     class="input rounded w-200px h-25px" id="min_hours">
                             </div>
                         </div>
@@ -201,7 +201,7 @@
                         <div class="col-lg-4 col-sm-6 d-flex">
                             <label class="w-200px mt-1">Min Rest Time</label>
                             <div class="input-group">
-                                <input required type="text" name="min_res_time" autocomplete="off"
+                                <input required type="text" name="min_res_time" autocomplete="off" value="10.5"
                                     class="input rounded w-200px h-25px" id="min_res_time">
                             </div>
                         </div>

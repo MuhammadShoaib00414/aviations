@@ -21,6 +21,9 @@
             div.ms-options-wrap {
                 width: 155px !important;
             }
+            .ms-has-selections {
+                width: 100%; !important;
+            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
@@ -4232,6 +4235,10 @@
                                                             $timeIn = $formattedTimeIndata ?? '';
                                                             $timeOut = $formattedTimeOutdata ?? '';
                                                         }   
+                                                         
+                                                        $start_date = $fromDate . " 00:00:00";
+                                                        $end_date = $toDate . " 23:59:59"; 
+
                                                         @endphp
                                                         <div
                                                             class="col-sm-12 no-padding sla-info sla-info-template">
@@ -4292,17 +4299,43 @@
                                                                                                 ->first();
                                                                                                 $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
                                                                                                 $flight_details['arrival_airport_id'] == $user->airport_id;
-                                                                                                $selectedIds = explode(',', $data);
+                                                                                                $selectedIds = explode(',', $data);           
+                                                                                        $onLeave = \DB::table('hrm_leaves')
+                                                                                            ->where('employee_id', $emp_id->id)
+                                                                                            ->where('status', 'approved')
+                                                                                            ->where(function ($query) use ($fromDate, $toDate) {
+                                                                                                $query->whereBetween('start_date', [$fromDate, $toDate])
+                                                                                                    ->orWhereBetween('end_date', [$fromDate, $toDate]);
+                                                                                            })
+                                                                                            ->exists();
+                                                                                        $employeeOffDays = \DB::table('employee_off_days')
+                                                                                            ->where('employee_id', $emp_id->id)
+                                                                                            ->value('off_days');
+
+                                                                                        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+                                                                                        $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                                        $daysInRange = [];
+
+                                                                                        foreach ($period as $date) {
+                                                                                            $daysInRange[] = $date->format('l');
+                                                                                        }
+
+                                                                                        $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange));   
                                                                                         @endphp
                                                                                         
                                                                                            
                                                                                          @if($isEligible)
                                                                                         
                                                                                         <option value="{{ $emp_id->id }}" 
-            {{ in_array($emp_id->id, $selectedIds) ? 'selected' : '' }} 
-        >
-            {{ $employee->name }}
-        </option>
+                                                                                            {{ in_array($emp_id->id, $selectedIds) ? 'selected' : '' }} 
+                                                                                        >
+                                                                                            {{ $employee->name }}
+                                                                                            @if($onLeave)
+                                                                                                - (On Leave)
+                                                                                            @elseif($hasOffDayInRange)
+                                                                                                - (Day Off)
+                                                                                            @endif
+                                                                                        </option>
                                                                                         @endif
                                                                                     @endforeach
                                                                                 </select> 
@@ -4582,7 +4615,28 @@
                                                                                                 )
                                                                                                 ->first();
                                                                                                 $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
-                                                                                                $flight_details['arrival_airport_id'] == $user->airport_id;
+                                                                                                $flight_details['arrival_airport_id'] == $user->airport_id;        
+                                                                                        $onLeave = \DB::table('hrm_leaves')
+                                                                                            ->where('employee_id', $emp_id->id)
+                                                                                            ->where('status', 'approved')
+                                                                                            ->where(function ($query) use ($fromDate, $toDate) {
+                                                                                                $query->whereBetween('start_date', [$fromDate, $toDate])
+                                                                                                    ->orWhereBetween('end_date', [$fromDate, $toDate]);
+                                                                                            })
+                                                                                            ->exists();
+                                                                                        $employeeOffDays = \DB::table('employee_off_days')
+                                                                                            ->where('employee_id', $emp_id->id)
+                                                                                            ->value('off_days');
+
+                                                                                        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+                                                                                        $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                                        $daysInRange = [];
+
+                                                                                        foreach ($period as $date) {
+                                                                                            $daysInRange[] = $date->format('l');
+                                                                                        }
+
+                                                                                        $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange)); 
                                                                                         @endphp
                                                                                        
                                                                                          @if($isEligible)
@@ -4590,7 +4644,11 @@
                                                                                             value="{{ $emp_id->id }}"
                                                                                            >
                                                                                             {{ $employee->name }}
-
+                                                                                            @if($onLeave)
+                                                                                            - (On Leave)
+                                                                                            @elseif($hasOffDayInRange)
+                                                                                                - (Day Off)
+                                                                                            @endif
                                                                                         </option>
                                                                                         @endif
                                                                                     @endforeach
