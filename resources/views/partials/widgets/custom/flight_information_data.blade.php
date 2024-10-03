@@ -4044,7 +4044,7 @@
                             @endforeach
 
 
-                            @if ($hasService)
+                            <!-- @if ($hasService) -->
                                 <div class="row flight-row">
                                     <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}"
                                         class="flight-id">
@@ -4300,14 +4300,27 @@
                                                                                                 $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
                                                                                                 $flight_details['arrival_airport_id'] == $user->airport_id;
                                                                                                 $selectedIds = explode(',', $data);           
-                                                                                        $onLeave = \DB::table('hrm_leaves')
-                                                                                            ->where('employee_id', $emp_id->id)
-                                                                                            ->where('status', 'approved')
-                                                                                            ->where(function ($query) use ($fromDate, $toDate) {
-                                                                                                $query->whereBetween('start_date', [$fromDate, $toDate])
-                                                                                                    ->orWhereBetween('end_date', [$fromDate, $toDate]);
-                                                                                            })
-                                                                                            ->exists();
+                                                                                      //  $onLeave = \DB::table('hrm_leaves')
+                                                                                        //    ->where('employee_id', $emp_id->id)
+                                                                                          //  ->where('status', 'approved')
+                                                                                            //->where(function ($query) use ($fromDate, $toDate) {
+                                                                                              //  $query->whereBetween('start_date', [$fromDate, $toDate])
+                                                                                                //    ->orWhereBetween('end_date', [$fromDate, $toDate]);
+                                                                                            //})
+                                                                                           // ->exists();
+
+                                                                                            $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime); // Parse flight datetime
+                                                            
+                                                                                            // Check if the employee is on leave during the flight datetime
+                                                                                            $onLeave = \DB::table('hrm_leaves')
+                                                                                                ->where('employee_id', $emp_id->id)
+                                                                                                ->where('status', 'approved')
+                                                                                                ->where(function ($query) use ($flightDateTime) {
+                                                                                                    $query->where('start_date', '<=', $flightDateTime)
+                                                                                                        ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
+                                                                                                })
+                                                                                                ->exists();
+
                                                                                         $employeeOffDays = \DB::table('employee_off_days')
                                                                                             ->where('employee_id', $emp_id->id)
                                                                                             ->value('off_days');
@@ -4616,14 +4629,26 @@
                                                                                                 ->first();
                                                                                                 $isEligible = $flight_details['departure_airport_id'] == $user->airport_id || 
                                                                                                 $flight_details['arrival_airport_id'] == $user->airport_id;        
-                                                                                        $onLeave = \DB::table('hrm_leaves')
-                                                                                            ->where('employee_id', $emp_id->id)
-                                                                                            ->where('status', 'approved')
-                                                                                            ->where(function ($query) use ($fromDate, $toDate) {
-                                                                                                $query->whereBetween('start_date', [$fromDate, $toDate])
-                                                                                                    ->orWhereBetween('end_date', [$fromDate, $toDate]);
-                                                                                            })
-                                                                                            ->exists();
+                                                                                       // $onLeave = \DB::table('hrm_leaves')
+                                                                                         //   ->where('employee_id', $emp_id->id)
+                                                                                           // ->where('status', 'approved')
+                                                                                            //->where(function ($query) use ($fromDate, $toDate) {
+                                                                                              //  $query->whereBetween('start_date', [$fromDate, $toDate])
+                                                                                                //    ->orWhereBetween('end_date', [$fromDate, $toDate]);
+                                                                                            //})
+                                                                                           // ->exists();
+
+                                                                                            $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime); // Parse flight datetime
+                                                            
+                                                                                            // Check if the employee is on leave during the flight datetime
+                                                                                            $onLeave = \DB::table('hrm_leaves')
+                                                                                                ->where('employee_id', $emp_id->id)
+                                                                                                ->where('status', 'approved')
+                                                                                                ->where(function ($query) use ($flightDateTime) {
+                                                                                                    $query->where('start_date', '<=', $flightDateTime)
+                                                                                                        ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
+                                                                                                })
+                                                                                                ->exists();
                                                                                         $employeeOffDays = \DB::table('employee_off_days')
                                                                                             ->where('employee_id', $emp_id->id)
                                                                                             ->value('off_days');
@@ -4874,7 +4899,7 @@
                                         @endif
                                     @endforeach
                                 </div>
-                            @endif
+                            <!-- @endif -->
                         @endforeach
 
 

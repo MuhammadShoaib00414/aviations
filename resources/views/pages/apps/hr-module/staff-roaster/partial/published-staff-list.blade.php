@@ -2,9 +2,39 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
+@push('styles')
+<style>
+    .tableStandard td {
+        padding: 3px 8px!important;
+    }
+</style>
+@endpush
+<ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
+            role="tab" aria-selected="false" href="#StaffListLoads" data-bs-toggle="tab" tabindex="-1">
+            Staff List
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+            aria-selected="false" href="#FlightsLoads" data-bs-toggle="tab" tabindex="-1">
+            Flights
+            <span class="underline"></span>
+        </a>
+    </li>
+    <li class="nav-item-inner ms-2" role="presentation">
+        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative" role="tab"
+            aria-selected="false" href="#SettingsLoads" data-bs-toggle="tab" tabindex="-1">
+            Settings
+            <span class="underline"></span>
+        </a>
+    </li>
+</ul>
 
 <div class="tab-content">
-    <div class="tab-pane fade  show active" id="StaffListLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
+    <div class="tab-pane fade  show active" id="StaffListLoads" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
             <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
                 <thead class="">
@@ -19,17 +49,17 @@
                     @php
                         $i = 1;
                     @endphp
+                   
                     @foreach ($groupedRosters as $employeeId => $employeeRosters)
                         @php
-                            $employee = \App\Models\HRM\Employee::with('user')->where('id', $employeeId)->first();
-                            
+                            $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
                         @endphp
                         <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>
+                            <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
+                            <td style="padding: 3px 8px!important;" class="w-100 ps-0">
                                 <div class="row">
                                     <div class="col-2">
-                                        <div class="darkbluebg text-light mb-1 rounded w-75px">
+                                        <div class="BlueBg text-light mb-1 rounded w-55px">
                                             @php
                                                 $roster = $employeeRosters->first()->roster;
                                                 $airport_name = \App\Models\Admin\Airport::find($roster->airport_id);
@@ -37,61 +67,67 @@
 
                                             {{ $airport_name->iata_code ?? 'N/A' }}
                                         </div>
-                                        @if (!empty($employee->user) && $employee->user->avatar)
+                                        @if (isset($employee) && $employee->user && $employee->user->avatar)
                                             <div class="staff-img d-flex align-items-start">
-                                                <img src="{{ $employee->user->avatar }}" height="75px"
+                                                <img src="{{ $employee?->user?->avatar }}" height="55px"
                                                     class="align-self-start rounded">
                                             </div>
                                         @else
                                             <div class="staff-img d-flex align-items-start">
-                                                <img src="/storage/uploads/avatar/avatar.png" height="75px"
+                                                <img src="/storage/uploads/avatar/avatar.png" height="55px"
                                                     class="align-self-start rounded">
                                             </div>
                                         @endif
                                     </div>
 
-                                    <div class="col-10 d-flex">
-                                        <div class="w-175px fs-5">
-                                            <p>{{ $employee->first_name }} - {{ $employee->last_name }}</p>
-                                            Max Weekly:
-                                            <div class="text-warning fw-bold">{{ $employee->max_hours / 4 }}:00</div>
-                                            Shifts:
-                                            <div class="text-warning fw-bold">3</div>
-                                        </div>
-                                        <div class="d-flex flex-column align-items-center w-100">
-                                            <div class="d-flex">
-                                                <div class="w-175px h-50px fs-5">
-                                                    Max Monthly:
-                                                    <div class="text-warning fw-bold">{{ $employee->max_hours }}:00
+                                    <div class="col-10">
+                                        <div class="row">
+                                            <div class="col-5 ps-2">
+                                                <div class="w-150px fs-5 text-start">
+                                                    <p class="mb-0">{{ $employee?->first_name }} - {{ $employee?->last_name }}</p>
+                                                    Max Weekly:
+                                                    <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}:00</div>
+                                                    Shifts:
+                                                    <span class="text-warning fw-bold">3</span>
+                                                </div>
+                                            </div>
+                                            <div class="col-7">
+                                                <div class="d-flex flex-column align-items-center w-100">
+                                                    <div class="d-flex">
+                                                        <div class="w-125px h-40px fs-5">
+                                                            Max Monthly:
+                                                            <div class="text-warning fw-bold">{{ $employee?->max_hours }}:00
+                                                            </div>
+                                                        </div>
+                                                        <div class="w-75px h-40px fs-5">
+                                                            Actual:
+                                                            <div class="text-warning fw-bold">00:00</div>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="w-125px h-50px fs-5">
-                                                    Actual:
-                                                    <div class="text-warning fw-bold">00:00</div>
-                                                </div>
-                                            </div>
-                                            <div class="d-flex align-items-center flex-column mt-3 w-200px">
-                                                @php
-                                                    $progressPercentage = min(10, ($employee->max_hours / 100) * 4);
-                                                @endphp
-                                                <div
-                                                    class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
-                                                    <span>Monthly Progress</span>
-                                                    <span>{{ $progressPercentage }}%</span>
-                                                </div>
-                                                <div class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
-                                                    <div class="bg-warning rounded h-8px" role="progressbar"
-                                                        style="width: {{ $progressPercentage }}%;"
-                                                        aria-valuenow="{{ $progressPercentage }}" aria-valuemin="0"
-                                                        aria-valuemax="100"></div>
-                                                </div>
-                                            </div>
+                                                    <div class="d-flex align-items-center flex-column mt-3 w-200px">
+                                                        @php
+                                                            $progressPercentage = min(10, ($employee?->max_hours / 100) * 4);
+                                                        @endphp
+                                                        <div
+                                                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
+                                                            <span>Monthly Progress</span>
+                                                            <span>{{ $progressPercentage }}%</span>
+                                                        </div>
+                                                        <div class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
+                                                            <div class="bg-warning rounded h-8px" role="progressbar"
+                                                                style="width: {{ $progressPercentage }}%;"
+                                                                aria-valuenow="{{ $progressPercentage }}" aria-valuemin="0"
+                                                                aria-valuemax="100"></div>
+                                                        </div>
+                                                    </div>
 
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </td>
-                            <td class="p-0">
+                            <td style="padding: 3px 0px!important;" class="p-0">
                                 <div class="data-table table-responsive align-middle">
 
                                     <table
@@ -278,6 +314,7 @@
                                                         $remainingHours,
                                                         $remainingMinutes,
                                                     );
+
                                                     usort($services, function ($a, $b) {
                                                         return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
                                                     });
@@ -321,35 +358,34 @@
                                                 {{-- var_dump( $totalTimeSpent[0]); --}}
 
                                                 <tr data-bs-toggle="collapse"
-                                                data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
-                                                aria-expanded="false"
-                                                aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
-                                                    <td>{{ $index }}</td>
-                                                    <td>
+                                                    data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
+                                                    aria-expanded="false"
+                                                    aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
+                                                    <td style="padding: 3px 8px!important;">{{ $index }}</td>
+                                                    <td style="padding: 3px 8px!important;">
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
                                                     </td>
-                                                    <td class="text-nowrap">{{ $formattedStartTime }}</td>
-                                                    <td class="text-nowrap">{{ $formattedEndTime }}</td>
-                                                    <td>{{ $totalDurationFormatted }}</td>
-                                                    <td>
+                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">{{ $formattedStartTime }}</td>
+                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">{{ $formattedEndTime }}</td>
+                                                    <td style="padding: 3px 8px!important;">{{ $totalDurationFormatted }}</td>
+                                                    <td style="padding: 3px 8px!important;">
                                                         {{-- {{ $remainingDurationFormatted }} --}}
                                                         {{ $remainingTimeFormatted }}
                                                     </td>
-                                                    <td>
+                                                    <td style="padding: 3px 8px!important;">
 
                                                         {{ sprintf('%02d:%02d', floor($totalTimeSpentMinutes / 60), $totalTimeSpentMinutes % 60) }}
 
 
                                                     </td>
-                                                    <td>{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
-                                                    <td>{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
-                                                    <td>{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
+                                                    <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->max_hours ?? '0' }}</td>
+                                                    <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->min_hours ?? '0' }}</td>
+                                                    <td style="padding: 3px 8px!important;">{{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
                                                 </tr>
-
 
                                                 <tr class="collapse"
                                                     id="collapse_{{ $date }}_{{ $employeeId }}">
-                                                    <td colspan="10">
+                                                    <td style="padding: 3px 8px!important;" colspan="10">
                                                         <div class="p-3">
                                                             <table
                                                                 class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
@@ -431,31 +467,33 @@
                                                                         @endphp
 
                                                                         <tr>
-                                                                            <td>{{ $loop->iteration }}</td>
-                                                                        <td>{{ $flight->flight_info ?? 'N/A' }}
+                                                                            <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $flight->flight_info ?? 'N/A' }}
                                                                             </td>
-                                                                            <td class="text-nowrap">
+                                                                            <td style="padding: 3px 8px!important;" class="text-nowrap">
                                                                                 {{ $departure_airport->iata_code ?? 'N/A' }}
                                                                                 -
                                                                                 {{ $arrival_airport->iata_code ?? 'N/A' }}
                                                                             </td>
-                                                                            <td style="display: ruby-text;">
-                                                                                {{ $flightsArrivalTime->format('d M y H:i') }}
-                                                                                @if ($service->arrival_service == 1)
+                                                                            <td style="padding: 3px 8px!important;" class="d-flex" >
+                                                                                <p class="mb-0 w-100px">
+                                                                                    {{ $flightsArrivalTime->format('d M y H:i') }}
+                                                                                    @if ($service->arrival_service == 1)
+                                                                                </p>
                                                                                     <div
-                                                                                        class="darkbluebg text-light py-1 rounded me-2 w-55px">
+                                                                                        class="lightBlueBtn w-30px h-15px">
                                                                                         STA</div>
                                                                                 @else
                                                                                     <div
-                                                                                        class="darkbluebg text-light py-1 rounded me-2 w-55px">
+                                                                                        class="lightBlueBtn w-30px h-15px">
                                                                                         STD </div>
                                                                                 @endif
 
                                                                             </td>
-                                                                            <td>{{ $service->abbr ?? 'N/A' }}</td>
-                                                                            <td>{{ $formattedStartTime }}</td>
-                                                                            <td>{{ $formattedEndTime }}</td>
-                                                                            <td>{{ $durationDifference }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $service->abbr ?? 'N/A' }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $formattedStartTime }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $formattedEndTime }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $durationDifference }}</td>
 
                                                                         </tr>
                                                                     @endforeach
@@ -474,167 +512,19 @@
                     @endforeach
                 </tbody>
             </table>
-
         </div>
     </div>
-    <div class="tab-pane fade" id="FlightsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
+    <div class="tab-pane fade  " id="FlightsLoads" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
-            @include('pages.apps.hr-module.staff-roaster.partial.flights')
+            @include('pages.apps.hr-module.staff-roaster.partial.published-flights')
         </div>
     </div>
-    <div class="tab-pane fade  " id="SettingsLoad" role="tabpanel" aria-labelledby="flightsTab-tab">
-        <div class="table-responsive">
-            <table class="table tableStandard my-2">
-                <thead>
-                    <tr>
-                        <td>
-                            <h3>General Settings</h3>
-                        </td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Staff Assignment</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>Max Hours</td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>Min Hours</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Min Rest Time</td>
-                        <td>10.5</td>
-                    </tr>
-                    <tr>
-                        <td>Airport License Check</td>
-                        <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16">
-                                <path
-                                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z">
-                                </path>
-                            </svg></td>
-                    </tr>
-                    <tr>
-                        <td>Airline License Check</td>
-                        <td><svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16">
-                                <path
-                                    d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z">
-                                </path>
-                            </svg></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="table-responsive">
-            <table class="table tableStandard my-2">
-                <thead>
-                    <tr>
-                        <td>
-                            <h3>Manual Staff Assignment</h3>
-                        </td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                1. Flight</div>
-                        </td>
-                        <td>A3-531 (FRA-SKG) | PTD: 28/Aug/24 08:55</td>
-                    </tr>
-                    <tr>
-                        <td>Services Assigned</td>
-                        <td>Staff Assigned</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT</td>
-                        <td>1) FRA-Mahesh Gur</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT-T</td>
-                        <td>1) FRA-Lingou Ratatouille</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                2. Flight</div>
-                        </td>
-                        <td>A3-531 (FRA-SKG) | PTD: 28/Aug/24 08:55</td>
-                    </tr>
-                    <tr>
-                        <td>Services Assigned</td>
-                        <td>Staff Assigned</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT</td>
-                        <td>1) FRA-Mahesh Gur</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT-T</td>
-                        <td>1) FRA-Lingou Ratatouille</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                3. Flight</div>
-                        </td>
-                        <td>A3-531 (FRA-SKG) | PTD: 28/Aug/24 08:55</td>
-                    </tr>
-                    <tr>
-                        <td>Services Assigned</td>
-                        <td>Staff Assigned</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT</td>
-                        <td>1) FRA-Mahesh Gur</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                4. Flight</div>
-                        </td>
-                        <td>A3-531 (FRA-SKG) | PTD: 28/Aug/24 08:55</td>
-                    </tr>
-                    <tr>
-                        <td>Services Assigned</td>
-                        <td>Staff Assigned</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT</td>
-                        <td>1) FRA-Mahesh Gur</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT-T</td>
-                        <td>1) FRA-Lingou Ratatouille</td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <div class="darkbluebg text-light py-1 rounded me-2 w-55px">
-                                5. Flight</div>
-                        </td>
-                        <td>A3-531 (FRA-SKG) | PTD: 28/Aug/24 08:55</td>
-                    </tr>
-                    <tr>
-                        <td>Services Assigned</td>
-                        <td>Staff Assigned</td>
-                    </tr>
-                    <tr>
-                        <td>1) TKGT-T</td>
-                        <td>1) FRA-Lingou Ratatouille</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+    <div class="tab-pane fade  " id="SettingsLoads" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @include('pages.apps.hr-module.staff-roaster.partial.published-general-settings')
     </div>
 </div>
 @push('scripts')
     <script>
-
         document.getElementById('loadFlightsBtn').addEventListener('click', function() {
             // Get the selected value from the dropdown
             var selectedValue = document.getElementById('flightSelect').value;

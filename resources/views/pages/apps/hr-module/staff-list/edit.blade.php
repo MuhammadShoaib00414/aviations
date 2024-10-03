@@ -165,9 +165,10 @@
                     <div class="tab-pane fade" id="daysOff">
                         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                         @csrf
-@php
-    $offDays = json_decode($day_off?->off_days, true) ?? []; // Decode JSON into an array, or use an empty array if null
-@endphp
+                        @php
+                        $offDays = $day_off?->off_days;
+
+                        @endphp
 
 
                         <div class="card-body">
