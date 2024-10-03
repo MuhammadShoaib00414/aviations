@@ -390,7 +390,7 @@
                                 $("#pairedFlightPopupModal").modal('hide');
                                 $("#pairedFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                my_method(flight_datetime)
+                                // my_method(flight_datetime)
                                 toastr.success("", data.message, "");
                                 $(".pairedFlightSubmitBtn").removeAttr('disabled');
                                 $(".pairedFlightSubmitBtn").text('Submit');
@@ -466,7 +466,7 @@
                                 $("#pairedFlightPopupModal").modal('hide');
                                 $("#pairedFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                my_method(flight_datetime)
+                                // my_method(flight_datetime)
                                 toastr.success("", data.message, "");
                             }
                             $(".unPairedFlightSubmitBtn").removeAttr('disabled');
@@ -574,7 +574,7 @@
                                 $("#mergeFlightPopupModal").modal('hide');
                                 $("#mergeFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                my_method(flight_datetime)
+                                // my_method(flight_datetime)
                                 toastr.success("", data.message, "");
                             }
                         },
@@ -1136,7 +1136,7 @@
                             jQuery('.flighInfoHtmlContent2').show();
 
                             customMethod(date)
-                            my_method(date)
+                            // my_method(date)
                             toastr.success("Success", data.message, MESSAGE_SUCCESS);
                         }
                     },
@@ -1281,7 +1281,7 @@
                             $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
 
                             customMethod(date)
-                            my_method(date)
+                            // my_method(date)
                             toastr.success("", data.message, MESSAGE_SUCCESS);
                         }
                     },
@@ -1319,7 +1319,7 @@
                             // var year = startDate.getFullYear().toString().substr(-2);
                             // var selected_date = day + ' ' + month + ' ' + year;
                             customMethod(selected_date)
-                            my_method(selected_date);
+                            // my_method(selected_date);
                             $("#addNewFlightModalMain").modal('hide');
                         }
                     });
@@ -1413,7 +1413,7 @@
                                 $("#addNewFlightModalMain").modal('hide');
                                 $("#manualCreatedFormMain")[0].reset();
                                 customMethod(flight_datetime)
-                                my_method(flight_datetime)
+                                // my_method(flight_datetime)
                                 toastr.success("", data.message, "");
                             }
                         },
@@ -1586,7 +1586,7 @@
                                 $("#editFlightPopupFormModal").modal('hide');
                                 $("#editFlightPopupForm")[0].reset();
                                 customMethod(flight_datetime)
-                                my_method(flight_datetime)
+                                // my_method(flight_datetime)
                                 toastr.success("", data.message, "");
                             }
                         },
