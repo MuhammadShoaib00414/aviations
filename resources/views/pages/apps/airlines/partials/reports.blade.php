@@ -335,7 +335,7 @@
             <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                 <thead>
                     <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-5 w-20px">No</th>
                         <th class="text-center align-middle text-nowrap px-5">Airline</th>
                         <th class="text-center align-middle text-nowrap px-5">ICAO</th>
                         <th class="text-center align-middle text-nowrap px-5">IATA</th>
@@ -358,13 +358,13 @@
                         <td class="text-center">AEE</td>
                         <td class="text-center">A3</td>
                         <td class="bgLightBlue text-end pe-3">885</td>
-                        <td class="bgLightYellow text-end pe-3">88</td>
-                        <td class="bgLightYellow text-end pe-3">84</td>
-                        <td class="bgLightYellow text-end pe-3">86</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
-                        <td class="bgLightYellow text-end pe-3">93</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">88</td>
+                        <td class="bgLightGrey text-end pe-3">84</td>
+                        <td class="bgLightGrey text-end pe-3">86</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">93</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -390,13 +390,13 @@
                         <td class="text-center">VLG</td>
                         <td class="text-center">VY</td>
                         <td class="bgLightBlue text-end pe-3">591</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">52</td>
-                        <td class="bgLightYellow text-end pe-3">61</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">62</td>
-                        <td class="bgLightYellow text-end pe-3">77</td>
-                        <td class="bgLightYellow text-end pe-3">77</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">52</td>
+                        <td class="bgLightGrey text-end pe-3">61</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">62</td>
+                        <td class="bgLightGrey text-end pe-3">77</td>
+                        <td class="bgLightGrey text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
@@ -422,13 +422,13 @@
                         <td class="text-center">AEE</td>
                         <td class="text-center">A3</td>
                         <td class="bgLightBlue text-end pe-3">885</td>
-                        <td class="bgLightYellow text-end pe-3">88</td>
-                        <td class="bgLightYellow text-end pe-3">84</td>
-                        <td class="bgLightYellow text-end pe-3">86</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
-                        <td class="bgLightYellow text-end pe-3">93</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
-                        <td class="bgLightYellow text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">88</td>
+                        <td class="bgLightGrey text-end pe-3">84</td>
+                        <td class="bgLightGrey text-end pe-3">86</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">93</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -454,13 +454,13 @@
                         <td class="text-center">VLG</td>
                         <td class="text-center">VY</td>
                         <td class="bgLightBlue text-end pe-3">591</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">52</td>
-                        <td class="bgLightYellow text-end pe-3">61</td>
-                        <td class="bgLightYellow text-end pe-3">60</td>
-                        <td class="bgLightYellow text-end pe-3">62</td>
-                        <td class="bgLightYellow text-end pe-3">77</td>
-                        <td class="bgLightYellow text-end pe-3">77</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">52</td>
+                        <td class="bgLightGrey text-end pe-3">61</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">62</td>
+                        <td class="bgLightGrey text-end pe-3">77</td>
+                        <td class="bgLightGrey text-end pe-3">77</td>
                     </tr>
                     <tr>
                         <td>4</td>
@@ -487,7 +487,7 @@
             <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                 <thead>
                     <tr>
-                        <th class="text-center align-middle text-nowrap px-5">No</th>
+                        <th class="text-center align-middle text-nowrap px-2 w-20px">No</th>
                         <th class="text-center align-middle text-nowrap px-5">Airline</th>
                         <th class="text-center align-middle text-nowrap px-5">ICAO</th>
                         <th class="text-center align-middle text-nowrap px-5">IATA</th>
@@ -506,11 +506,11 @@
                         </td>
                         <td class="text-center">AEE</td>
                         <td class="text-center">A3</td>
-                        <td class="text-end pe-3">885</td>
-                        <td class="text-end pe-3">88</td>
-                        <td class="text-end pe-3">84</td>
-                        <td class="text-end pe-3">86</td>
-                        <td class="text-end pe-3">90</td>
+                        <td class="bgLightBlue text-end pe-3">885</td>
+                        <td class="bgLightGrey text-end pe-3">88</td>
+                        <td class="bgLightGrey text-end pe-3">84</td>
+                        <td class="bgLightGrey text-end pe-3">86</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -519,11 +519,11 @@
                         </td>
                         <td class="text-center">BAW</td>
                         <td class="text-center">BA</td>
-                        <td class="text-end pe-3">2,054</td>
-                        <td class="text-end pe-3">116</td>
-                        <td class="text-end pe-3">131</td>
-                        <td class="text-end pe-3">175</td>
-                        <td class="text-end pe-3">283</td>
+                        <td class="bgLightBlue text-end pe-3">2,054</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
                     </tr>
                     <tr>
                         <td>3</td>
@@ -532,11 +532,11 @@
                         </td>
                         <td class="text-center">VLG</td>
                         <td class="text-center">VY</td>
-                        <td class="text-end pe-3">591</td>
-                        <td class="text-end pe-3">60</td>
-                        <td class="text-end pe-3">52</td>
-                        <td class="text-end pe-3">61</td>
-                        <td class="text-end pe-3">60</td>
+                        <td class="bgLightBlue text-end pe-3">591</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">52</td>
+                        <td class="bgLightGrey text-end pe-3">61</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
                     </tr>
                     <tr>
                         <td>4</td>
@@ -545,11 +545,11 @@
                         </td>
                         <td class="text-center">IBE</td>
                         <td class="text-center">IB</td>
-                        <td class="text-end pe-3">686</td>
-                        <td class="text-end pe-3">51</td>
-                        <td class="text-end pe-3">67</td>
-                        <td class="text-end pe-3">71</td>
-                        <td class="text-end pe-3">57</td>
+                        <td class="bgLightBlue text-end pe-3">686</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
                     </tr>
                     <tr>
                         <td>1</td>
@@ -558,11 +558,11 @@
                         </td>
                         <td class="text-center">AEE</td>
                         <td class="text-center">A3</td>
-                        <td class="text-end pe-3">885</td>
-                        <td class="text-end pe-3">88</td>
-                        <td class="text-end pe-3">84</td>
-                        <td class="text-end pe-3">86</td>
-                        <td class="text-end pe-3">90</td>
+                        <td class="bgLightBlue text-end pe-3">885</td>
+                        <td class="bgLightGrey text-end pe-3">88</td>
+                        <td class="bgLightGrey text-end pe-3">84</td>
+                        <td class="bgLightGrey text-end pe-3">86</td>
+                        <td class="bgLightGrey text-end pe-3">90</td>
                     </tr>
                     <tr>
                         <td>2</td>
@@ -571,11 +571,11 @@
                         </td>
                         <td class="text-center">BAW</td>
                         <td class="text-center">BA</td>
-                        <td class="text-end pe-3">2,054</td>
-                        <td class="text-end pe-3">116</td>
-                        <td class="text-end pe-3">131</td>
-                        <td class="text-end pe-3">175</td>
-                        <td class="text-end pe-3">283</td>
+                        <td class="bgLightBlue text-end pe-3">2,054</td>
+                        <td class="bgLightYellow text-end pe-3">116</td>
+                        <td class="bgLightYellow text-end pe-3">131</td>
+                        <td class="bgLightYellow text-end pe-3">175</td>
+                        <td class="bgLightYellow text-end pe-3">283</td>
                     </tr>
                     <tr>
                         <td>3</td>
@@ -584,11 +584,11 @@
                         </td>
                         <td class="text-center">VLG</td>
                         <td class="text-center">VY</td>
-                        <td class="text-end pe-3">591</td>
-                        <td class="text-end pe-3">60</td>
-                        <td class="text-end pe-3">52</td>
-                        <td class="text-end pe-3">61</td>
-                        <td class="text-end pe-3">60</td>
+                        <td class="bgLightBlue text-end pe-3">591</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
+                        <td class="bgLightGrey text-end pe-3">52</td>
+                        <td class="bgLightGrey text-end pe-3">61</td>
+                        <td class="bgLightGrey text-end pe-3">60</td>
                     </tr>
                     <tr>
                         <td>4</td>
@@ -597,11 +597,11 @@
                         </td>
                         <td class="text-center">IBE</td>
                         <td class="text-center">IB</td>
-                        <td class="text-end pe-3">686</td>
-                        <td class="text-end pe-3">51</td>
-                        <td class="text-end pe-3">67</td>
-                        <td class="text-end pe-3">71</td>
-                        <td class="text-end pe-3">57</td>
+                        <td class="bgLightBlue text-end pe-3">686</td>
+                        <td class="bgLightYellow text-end pe-3">51</td>
+                        <td class="bgLightYellow text-end pe-3">67</td>
+                        <td class="bgLightYellow text-end pe-3">71</td>
+                        <td class="bgLightYellow text-end pe-3">57</td>
                     </tr>
                 </tbody>
             </table>
