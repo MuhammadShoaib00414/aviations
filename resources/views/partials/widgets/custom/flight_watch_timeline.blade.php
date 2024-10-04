@@ -306,10 +306,28 @@
                     $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
                     $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
                     initializeMultiSelect();
+                    initDateTimePicker();
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
+            });
+        }
+
+        function initDateTimePicker() {
+            $(".datetimepicker-input").datetimepicker({
+                format:'Y-m-d H:i',
+                step: 5,
+                closeOnDateSelect: true,
+                onChangeDateTime: function(ct, $i) {
+                    var formattedDate = moment(ct).format("DD H:mm");
+                    if (formattedDate !== "Invalid date") {
+                        $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                    }
+                    $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                    $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                    $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                }
             });
         }
 

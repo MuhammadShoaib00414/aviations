@@ -218,6 +218,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
+        Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
         Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
         Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
         Route::post('/hr/employee/json', [EmployeeController::class, 'json'])->name('employee.json');
@@ -532,7 +533,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-employees-by-airport', [RosterController::class, 'getEmployeesByAirport'])->name('getEmployeesByAirport');
 
         Route::get('/staff-roster-list', [RosterController::class, 'StaffRosterList'])->name('staff-roster-list');
-
+        Route::get('/get-employee-off-days', [RosterController::class, 'getOffDays'])->name('get-employee-off-days');
 
         Route::post('/generate-report', [RosterController::class, 'generateReport'])->name('generateReport');
         Route::get('/staff-roster-profile', [RosterController::class, 'StaffRosterProfile'])->name('staff-roster-profile.StaffRosterProfile');

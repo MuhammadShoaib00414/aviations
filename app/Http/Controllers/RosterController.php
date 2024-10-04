@@ -234,7 +234,7 @@ class RosterController extends Controller
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
 
         // Staff roster
-        $rosters = RosterServiceClient::with(['roster', 'employee'])->get();
+        $rosters = RosterServiceClient::where('roster_type_id' , 2)->with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
@@ -259,7 +259,8 @@ class RosterController extends Controller
 
     public function generateReport(Request $request)
     {
-        // dd($request->all());
+
+      
         // $airportId = 337; // Airport ID
         // $airline_ids = '[ 
         //     "21", "32", "37", "38", "39", "40", "41", "43", "44", "45",
@@ -277,8 +278,14 @@ class RosterController extends Controller
             'from_date' => 'required|date',
             'to_date' => 'required|date|after_or_equal:from_date',
             'time_zone' => 'required|in:UTC',
+            'max_hours' => 'required',
+            'min_hours' => 'required',
+            'min_res_time' => 'required',
+
             // 'manual_roster' => 'required',
         ]);
+
+  
 
         $airportId = $validated['airport_id'];
         $airline_ids = $validated['airline_ids'];
@@ -294,7 +301,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(20); // Pagination
+                ->paginate(15); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
@@ -710,6 +717,7 @@ class RosterController extends Controller
 
     public function store(Request $request)
     {
+        // dd($request->all());
         $validatedData = $request->validate([
             'employee_id.*' => 'required',
             'condition_id.*' => 'required|integer',
@@ -717,54 +725,56 @@ class RosterController extends Controller
             'shift_id.*' => 'required',
             'time_in.*' => 'required|date_format:H:i',
             'time_out.*' => 'required|date_format:H:i',
-            'date.*' => 'required|date',
             'remarks.*' => 'nullable',
             'sla_id.*' => 'nullable|string',
-            'airport_id' => 'required|integer', // Validate the selected airport ID
+            'airport_id' => 'nullable|integer',
         ]);
+
         $timeIns = [];
         $timeOuts = [];
 
-        // Populate timeIns and timeOuts for min and max calculation
         foreach ($request->employee_id as $index => $employeeId) {
-            $date = $request->date[$index];
-            $timeIn = \Carbon\Carbon::parse($date . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
-            $timeOut = \Carbon\Carbon::parse($date . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+            $dateString = $request->dates[$index];
+            preg_match('/^\d{2}/', $dateString, $matches); 
+            $day = $matches[0];
+
+            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+
+            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
+            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
 
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
         }
 
-        // Now that arrays are populated, find the minimum and maximum times
         $minTimeIn = min($timeIns);
         $maxTimeOut = max($timeOuts);
 
-        // Create the roster entry
         $roster = Roster::create([
             'from' => $minTimeIn,
             'to' => $maxTimeOut,
-            'airline_id' => '-1', // Adjust this if needed
+            'airline_id' => '-1', 
             'created_at' => now(),
             'updated_at' => now(),
-            'type'          =>  2,
-            'status'        =>  1,
-            'airport_id' => $request->airport_id, // Save the selected airport ID
+            'airport_id' => $request->airport_id, 
         ]);
 
-        // Create the roster service entry
         $rosterService = RosterService::create([
             'roster_id' => $roster->id,
-            'flight_id' => '-1', // Adjust this if needed
-            'service_id' => '-1', // Adjust this if needed
+            'flight_id' => '-1', 
+            'service_id' => '-1', 
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
-        // Now create the RosterServiceClient entries
         foreach ($request->employee_id as $index => $employeeId) {
-            $date = $request->date[$index];
-            $timeIn = \Carbon\Carbon::parse($date . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
-            $timeOut = \Carbon\Carbon::parse($date . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+            $dateString = $request->dates[$index];
+            preg_match('/^\d{2}/', $dateString, $matches); 
+            $day = $matches[0];
+
+            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
+            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
             $sla = $request->has('sla_id') && isset($request->sla_id[$index]) ? $request->sla_id[$index] : null;
 
             $employee = \App\Models\Employee::find($employeeId);
@@ -777,7 +787,7 @@ class RosterController extends Controller
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
-                'date' => !empty($request->date[$index]) ? \Carbon\Carbon::parse($request->date[$index])->format('Y-m-d') : null,
+                'date' => $combinedDate->format('Y-m-d'), 
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
                 'entry_time' => now(),
@@ -785,8 +795,8 @@ class RosterController extends Controller
                 'roster_type_id' => 2,
                 'is_active' => 1,
                 'updated_at' => null,
-                'roster_id' => $roster->id, // Use the created roster's ID
-                'roster_service_id' => $rosterService->id, // Use the created roster service's ID
+                'roster_id' => $roster->id,
+                'roster_service_id' => $rosterService->id,
             ]);
         }
 
@@ -823,5 +833,57 @@ class RosterController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function getOffDays(Request $request)
+    {
+        $employeeId = $request->input('employee_id');
+
+        $offDays = DB::table('employee_off_days')
+            ->where('employee_id', $employeeId)
+            ->pluck('off_days');
+
+        $offDaysArray = [];
+        foreach ($offDays as $offDay) {
+            $offDaysArray = array_merge($offDaysArray, json_decode($offDay));
+        }
+
+        // Fetch leave days from the hrm_leaves table
+        $leaveDays = DB::table('hrm_leaves')
+            ->where('employee_id', $employeeId)
+            ->where('status', 'approved')
+            ->select('start_date', 'end_date')
+            ->get();
+
+        // Convert leave periods to individual leave days
+        $leaveDaysArray = [];
+        foreach ($leaveDays as $leave) {
+            $start = new \DateTime($leave->start_date);
+            $end = new \DateTime($leave->end_date);
+
+            while ($start <= $end) {
+                $leaveDaysArray[] = $start->format('Y-m-d');
+                $start->modify('+1 day');
+            }
+        }
+
+        // Fetch unavailable times from hrm_employee_not_availability table (using 'days' instead of 'day_of_week')
+        $notAvailableTimes = DB::table('hrm_employee_not_availability')
+            ->where('employee_id', $employeeId)
+            ->select('days', 'from', 'to')
+            ->get();
+
+        $notAvailableArray = [];
+        foreach ($notAvailableTimes as $time) {
+            $notAvailableArray[$time->days][] = [
+                'start' => $time->from,
+                'end' => $time->to
+            ];
+        }
+        return response()->json([
+            'off_days' => $offDaysArray,
+            'leave_days' => $leaveDaysArray,
+            'not_available_times' => $notAvailableArray,
+        ]);
     }
 }

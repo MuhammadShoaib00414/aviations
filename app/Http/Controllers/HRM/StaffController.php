@@ -52,6 +52,7 @@ use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\LicenseApproval;
 use App\Imports\StaffImport;
+use App\Models\EmployeeOffDay;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\StaffBreak;
 use Carbon\Carbon;
@@ -484,13 +485,15 @@ class StaffController extends Controller
             // dd($employeesReportingTo);
 
             $leavetypes = LeaveType::get();
+
+            $day_off = EmployeeOffDay::where('employee_id', $id)->first();
             return view('pages.apps.hr-module.staff-list.edit', compact('positionName',
                 'allLeave', 'employeesReportingTo', 'employeeassets', 'users', 'allAirports',
                 'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability',
                 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations',
                 'documents', 'leavetypes','pendingLeaves','pendingApprovalDeclineLeaves',
                 'reviewOverridenLeaves','inlineLeaves','approvedLeaves','declinedLeaves','voidLeaves',
-                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves'));
+                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves','day_off'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }

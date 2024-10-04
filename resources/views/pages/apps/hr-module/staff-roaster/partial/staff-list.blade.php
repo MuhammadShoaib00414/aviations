@@ -66,9 +66,9 @@
 
                                             {{ $airport_name->iata_code ?? 'N/A' }}
                                         </div>
-                                        @if ($employee->user && $employee->user->avatar)
+                                        @if (isset($employee) && $employee->user && $employee->user->avatar)
                                             <div class="staff-img d-flex align-items-start">
-                                                <img src="{{ $employee->user->avatar }}" height="55px"
+                                                <img src="{{ $employee?->user?->avatar }}" height="55px"
                                                     class="align-self-start rounded">
                                             </div>
                                         @else
@@ -83,9 +83,9 @@
                                         <div class="row">
                                             <div class="col-5 ps-2">
                                                 <div class="w-150px fs-5 text-start">
-                                                    <p class="mb-0 text-wrap">{{ $employee->first_name }} - {{ $employee->last_name }}</p>
+                                                    <p class="mb-0">{{ $employee?->first_name }} - {{ $employee?->last_name }}</p>
                                                     Max Weekly:
-                                                    <div class="text-warning fw-bold">{{ $employee->max_hours / 4 }}:00</div>
+                                                    <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}:00</div>
                                                     Shifts:
                                                     <span class="text-warning fw-bold">3</span>
                                                 </div>
@@ -95,7 +95,7 @@
                                                     <div class="d-flex">
                                                         <div class="w-125px h-40px fs-5">
                                                             Max Monthly:
-                                                            <div class="text-warning fw-bold">{{ $employee->max_hours }}:00
+                                                            <div class="text-warning fw-bold">{{ $employee?->max_hours }}:00
                                                             </div>
                                                         </div>
                                                         <div class="w-75px h-40px fs-5">
@@ -105,7 +105,7 @@
                                                     </div>
                                                     <div class="d-flex align-items-center flex-column mt-3 w-200px">
                                                         @php
-                                                            $progressPercentage = min(10, ($employee->max_hours / 100) * 4);
+                                                            $progressPercentage = min(10, ($employee?->max_hours / 100) * 4);
                                                         @endphp
                                                         <div
                                                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
