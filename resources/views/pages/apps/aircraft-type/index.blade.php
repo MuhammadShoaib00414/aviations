@@ -47,7 +47,7 @@
                 <button type="button" class="btn btn-primary btn-sm me-3" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2"></i>
-                    Export Report
+                             Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"

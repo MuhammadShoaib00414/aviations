@@ -14,7 +14,7 @@ class Crud {
             order: [],
             pageLength: 10,
             enableExport: false,
-            reportName: 'Export Report',
+            reportName: 'Export',
             methods: {
                 create: true,
                 read: true,

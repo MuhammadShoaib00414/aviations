@@ -878,7 +878,7 @@
                 </div>
 
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm me-3" id="bulk-change-btn">
                             <i class="ki-duotone ki-pencil fs-2">
                                 <span class="path1"></span>
@@ -892,7 +892,7 @@
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
 
                         <div id="kt_datatable_export_menu"
@@ -1040,14 +1040,14 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
 
                         <div id="kt_datatable_export_menu"

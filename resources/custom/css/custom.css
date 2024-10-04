@@ -441,14 +441,8 @@ td {
     background-color: green;
     border-color: green;
 }
-.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
-        .border-hover
-    ):not(.border-active):not(.btn-flush):not(.btn-icon).btn-sm,
-.btn-group-sm
-    > .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
-        .border-hover
-    ):not(.border-active):not(.btn-flush):not(.btn-icon) {
-    padding: calc(0.55rem + 1px) calc(1.25rem + 1px);
+.btn-group-sm > .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not( .border-hover ):not(.border-active):not(.btn-flush):not(.btn-icon), .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not( .border-hover ):not(.border-active):not(.btn-flush):not(.btn-icon).btn-sm {
+    padding: calc(0.5rem + 1px) calc(0.55rem + 1px);
 }
 #handlingairport a,
 #tabstaffloc a {
@@ -599,7 +593,7 @@ textarea:valid ~ label {
     font-family: inherit;
     display: inline-block;
     width: 6.5em;
-    height: 2.6em;
+    height: 35px;
     background-color: #2e4362 !important;
     line-height: 0.5em;
     margin: 5px;
@@ -957,14 +951,15 @@ table.dataTable thead > tr > th.sorting {
     border-radius: 0.2rem;
     font-size: 0.65rem !important;
 }
-.bgLightYellow{
-    background: #fff9cf !important;
-}
 .bgLightGrey{
     background: #f4f6fc !important;
 }
-.bgLightBlue{
-    background: #90cdff59 !important;
+.bgLightBlue {
+    background: #d7edff;
+    font-weight: bold !important;
+}
+.bgLightYellow {
+    background: #fff9cfa3 ;
 }
 .removeIcon {
     width: 23px;
@@ -983,4 +978,7 @@ table.dataTable thead > tr > th.sorting {
 }
 .w-17px{
     width: 17px;
+}
+table.dataTable td, table.dataTable th {
+    box-sizing: inherit !important;
 }
