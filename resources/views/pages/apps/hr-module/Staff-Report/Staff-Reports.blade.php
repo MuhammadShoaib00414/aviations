@@ -1284,7 +1284,6 @@
                     },
                     columns: [
                         { "data": "flight_number" },
-                        { "data": "sector" },
                         { "data": "std" },
                         { "data": "sta" },
                             @foreach($services as $service)

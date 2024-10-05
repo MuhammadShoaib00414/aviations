@@ -17,13 +17,15 @@
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">From</div>
                 <div class="input-group mt-2">
-                    <input  type="text" name="from_date" autocomplete="off" class="input rounded h-25px datepicker">
+                    <input  type="text" name="from_date"  autocomplete="off" class="input rounded h-25px datepicker"
+                            value=" {{ $fromDate ? $fromDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">To</div>
                 <div class="input-group mt-2">
-                    <input  type="text" name="to_date" autocomplete="off" class="input rounded h-25px datepicker">
+                    <input  type="text" name="to_date"  autocomplete="off" class="input rounded h-25px datepicker"
+                            value="{{  $toDate ? $toDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6">
@@ -100,6 +102,7 @@
             </thead>
             <tbody>
             @foreach ($rosterEmployees as $rosEmployee)
+
                 @php
                     //Get Roster Data
                     $roster_id = $rosEmployee->roster_id;
@@ -206,14 +209,11 @@
                     @elseif($roster->type == 2)
                         <td>{{$service_abbr}}</td>
                     @endif
-                    <td>{{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}
-                    </td>
-                    <td>{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}
-                    </td>
-                    <td>{{ $rosEmployee->time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}
-                    </td>
-                    <td>{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_out)) : '-' }}
-                    </td>
+                    <td>{{ $rosEmployee->time_in ? \Carbon\Carbon::parse($rosEmployee->time_in)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->actual_time_in ? \Carbon\Carbon::parse($rosEmployee->actual_time_in)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->time_out ? \Carbon\Carbon::parse($rosEmployee->time_out)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->actual_time_out ? \Carbon\Carbon::parse($rosEmployee->actual_time_out)->format('d-M-Y h:i') : '-' }}</td>
+
                     <td>{{ $break_from }}</td>
                     <td>{{ $break_to }}</td>
                     <td>{{ $rosEmployee->remark ?? '-' }}</td>
@@ -265,6 +265,10 @@
                     <meta name="csrf-token" content="{{ csrf_token() }}">
                     <div class="modal-body py-2">
                         <input type="hidden" name="roster_id" id="roster-id" value="">
+                        <input type="hidden" name="time_in" id="timein" value="">
+
+
+
                         <div class="row mt-3">
                             {{-- <div class="w-150px">
                                 <label class="serviceHeading">Start Time</label>
@@ -297,7 +301,7 @@
                                         <label class="w-100px">Start Time</label>
 
                                         <div class="input-group w-125px">
-                                            <input type="text" name="planned_start" class="input rounded"
+                                            <input type="text" name="planned_start" class="input rounded pln_start"
                                                    readonly>
                                         </div>
                                     </div>
@@ -425,16 +429,20 @@
     document.addEventListener('DOMContentLoaded', function () {
         // Initialize DateTimePicker with date range
         function initDateTimePicker(plannedStart, plannedEnd,fromElement,toElement ) {
+
             $(".datetimepicker-input").datetimepicker({
                 format: 'y-M-d H:i',
                 step: 5,
                 closeOnDateSelect: true,
                 minDate: plannedStart ? new Date(plannedStart) : false, // Set min date to planned start
-                maxDate: plannedEnd ? new Date(plannedEnd) : false // Set max date to planned end
+                maxDate: plannedEnd ? new Date(plannedEnd) : false, // Set max date to planned end
             });
 
 
+
         }
+
+
 
         // Handle Start Time Arrow Button Click
         document.getElementById('arrow-start').addEventListener('click', function () {
@@ -502,6 +510,34 @@
             // Set Planned Start and End times
             $("input[name='planned_start']").val(plannedStart);
             $("input[name='planned_end']").val(plannedEnd);
+            $("#timein").val(plannedStart);
+
+            function initDateTimePicker(fromElement, toElement) {
+                // Get the value of time_in and convert to a Date object
+                const timeIn = document.getElementById('timein').value;
+
+                const dateIn = timeIn ? new Date(timeIn) : null;
+
+                // Initialize the DateTimePicker for "From" and "To"
+                $(fromElement).datetimepicker({
+                    format: 'y-M-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    minDate: dateIn, // Set minimum date to time_in
+                    maxDate: dateIn // Set maximum date to time_in
+                });
+
+                $(toElement).datetimepicker({
+                    format: 'y-M-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    minDate: dateIn, // Set minimum date to time_in
+                    maxDate: dateIn // Set maximum date to time_in
+                });
+            }
+
+            // Initialize DateTimePicker for "From" and "To" fields
+            initDateTimePicker('#from', '#to');
 
         });
 
@@ -515,9 +551,8 @@
             var from = document.getElementById('from').value;
             var to = document.getElementById('to').value;
 
-
-            actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
-            actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+            // actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+            // actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
 
 
             var formData = {

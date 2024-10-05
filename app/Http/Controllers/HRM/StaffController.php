@@ -1553,8 +1553,13 @@ class StaffController extends Controller
         $user_id= Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
 
+        $fromDate = null;
+        $toDate = null;
+
+
         $query = RosterServiceClient::where('employee_id', $employee->id)
-            ->with(['rosterService.flight', 'rosterService.slaService']);
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', 1);
         // Check if dates are provided
         if ($request->has('from_date') && $request->has('to_date')) {
             $fromDate = date('Y-m-d', strtotime($request->input('from_date')));
@@ -1566,15 +1571,14 @@ class StaffController extends Controller
 
         $rosterEmployees = $query->get();
 
-//        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
-//            ->with(['rosterService.flight', 'rosterService.slaService'])
-//            ->get();
 
-        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees'));
+        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees',
+            'fromDate','toDate'));
     }
 
     public function storeMyDuties(Request $request)
     {
+
 
         $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
         $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;

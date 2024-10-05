@@ -231,10 +231,19 @@ class StaffReportController extends Controller
     {
         $allServices = Service::all();
 
-        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])
-            ->where('flight_id', '!=', -1)
-            ->where('service_id', '!=', -1)
-            ->get();
+//        $rosterServices = RosterService::with(['slaService', 'rosterServiceEmployees.employee', 'flight'])
+//            ->where('flight_id', '!=', -1)
+//            ->where('service_id', '!=', -1)
+//            ->get();
+
+        $rosterServices = RosterService::with(['flight',  'rosterServiceClients.employee'])
+           ->whereHas('rosterServiceClients', function ($query) {
+               $query->where('is_active', 1);
+           })
+           ->where('flight_id', '!=', -1) // Exclude entries with flight_id = -1
+           ->where('service_id', '!=', -1) // Exclude entries with service_id = -1
+
+           ->get();
 
         $data = $rosterServices->map(function ($rosterService) use ($allServices) {
             // Get Flight Details
@@ -248,8 +257,7 @@ class StaffReportController extends Controller
 
             // Create the base data for each flight
             $result = [
-                'flight_number' => $flight->flight_info,
-                'sector' => $sector,
+                'flight_number' => $flight->flight_info . ' (' . $sector . ')',
                 'std' => $std,
                 'sta' => $sta,
             ];
@@ -351,9 +359,12 @@ class StaffReportController extends Controller
 
 
 
+
+
         $data = $rosterServices->map(function ($groupedRosterServices) use ($allServices) {
             // Get the first roster service for flight details
             $firstRosterService = $groupedRosterServices->first();
+
             $flight = $firstRosterService->flight;
             if (!$flight) {
                 return null; // Skip if flight data is missing
@@ -421,18 +432,19 @@ class StaffReportController extends Controller
                                 ->filter(function ($employee) {
                                     return $employee->is_active == 1; // Filter only active employees
                                 })
-                                ->map(function ($employee, $index) {
+                                ->map(function ($employee) {
                                     $emp = Employee::find($employee->employee_id);
                                     if ($emp) {
-                                        return ($index + 1) . '.  ' . $emp->first_name . ' ' . $emp->last_name;
+                                        return $emp->first_name . ' ' . $emp->last_name;
                                     }
                                     return null; // Return null if the employee record is not found
                                 })
                                 ->filter() // Remove null values
                                 ->values() // Re-index collection to maintain proper numbering
+                                ->map(function ($employee, $index) {
+                                    return ($index + 1) . '. ' . $employee; // Add proper numbering after re-indexing
+                                })
                                 ->toArray();
-
-
 
                             // Fill in "Unassigned" for the remaining slots if necessary
                             $assignedCount = count($employeeList);
@@ -462,6 +474,128 @@ class StaffReportController extends Controller
 
         return response()->json($data);
     }
+
+//    public function getStaffAllocationReport()
+//    {
+//
+//        // Fetch all services to use for headers
+//        $allServices = Service::all();
+//
+//        // Fetch all roster services with active clients and associated relationships
+//        $rosterServices = RosterService::with(['flight', 'rosterServiceClients.employee'])
+//            ->whereHas('rosterServiceClients', function ($query) {
+//                $query->where('is_active', 1);
+//            })
+//            ->where('flight_id', '!=', -1) // Exclude entries with flight_id = -1
+//            ->where('service_id', '!=', -1) // Exclude entries with service_id = -1
+//            ->get();
+//
+//        $uniqueFlights = $rosterServices->pluck('flight_id')->unique();
+//
+//        $data = $uniqueFlights->map(function ($flightId) use ($rosterServices, $allServices) {
+//            // Get Flight Info or Sector or std or sta
+//            $flight = Flight::find($flightId);
+//            if (!$flight) {
+//                return null; // Skip if flight is not found
+//            }
+//
+//            $flightInfo = $flight->flight_info;
+//            $arrivalAirport = Airport::find($flight->arrival_airport_id);
+//            $departureAirport = Airport::find($flight->departure_airport_id);
+//
+//            $sector = $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code;
+//            $std = date('d M y H:i', strtotime($flight->std));
+//            $sta = date('d M y H:i', strtotime($flight->sta));
+//
+//            // Initialize employee data for services
+//            $serviceEmployees = [];
+//
+//            foreach ($allServices as $service) {
+//                // Get all roster services for this flight and service
+//                $serviceRosters = $rosterServices->where('flight_id', $flight->id);
+//
+//
+//
+//
+//                $roster = Roster::find($serviceRosters->first()->roster_id);
+//                if (!$roster) {
+//                    continue; // Skip if roster is not found
+//                }
+//                $airlineId = json_decode($roster->airline_id);
+//
+//                $airportId = $roster->airport_id;
+//                dd($service);
+//
+//
+//                // Get SLA records for the service
+//                $slaRecords = Sla::where('airline_id', $airlineId)
+//                    ->where('airport_id', $airportId) // Assuming `arrival_airport_id` as airport id, adjust as needed
+//                    ->where('service_id', $service->id)
+//                    ->get();
+//                dd($slaRecords);
+//
+//                if ($slaRecords->isEmpty()) {
+//                    continue; // Skip if no SLA records found
+//                }
+//
+//                $slaService = $slaRecords->first();
+//
+//                // Determine the required staff count based on departure or arrival
+//                $requiredStaff = 0;
+//                if ($slaService->departure_service == 1) {
+//                    $requiredStaff = $slaService->dep_staff_req;
+//                } elseif ($slaService->arrival_service == 1) {
+//                    $requiredStaff = $slaService->arr_staff_req;
+//                }
+//
+//                // Collect the assigned employees
+//                $uniqueEmployees = collect();
+//
+//                foreach ($serviceRosters as $rosterService) {
+//                    foreach ($rosterService->rosterServiceClients as $client) {
+//                        if ($client->is_active && !$uniqueEmployees->contains($client->employee_id)) {
+//                            $uniqueEmployees->push($client->employee_id);
+//                        }
+//                    }
+//                }
+//
+//                // Map employees to their names and ensure the correct number of staff are assigned
+//                $employeeList = $uniqueEmployees->map(function ($employeeId) {
+//                    $employee = Employee::find($employeeId);
+//                    return $employee ? $employee->first_name . ' ' . $employee->last_name : null;
+//                })->filter()->values(); // Filter out nulls and reset indices
+//
+//                // Fill in "Unassigned" for the remaining slots if necessary
+//                $assignedCount = count($employeeList);
+//
+//                if ($assignedCount < $requiredStaff) {
+//                    for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
+//                        $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
+//                    }
+//                } elseif ($assignedCount > $requiredStaff) {
+//                    // If assigned count is more than required staff, mark the extra employees
+//                    for ($i = $requiredStaff; $i < $assignedCount; $i++) {
+//                        $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+//                    }
+//                }
+//
+//                // Merge employees list for the service
+//                $serviceEmployees[$service->abbr] = $employeeList;
+//            }
+//
+//            return [
+//                'flight_number' => $flightInfo,
+//                'sector' => $sector,
+//                'std' => $std,
+//                'sta' => $sta,
+//                'service_employees' => $serviceEmployees,
+//            ];
+//        })->filter()->values(); // Filter out null values
+//
+//
+//        return $data;
+//    }
+
 
 
 
@@ -592,7 +726,7 @@ class StaffReportController extends Controller
 
 
             // Calculate Break Time
-            $rosterEmp= RosterServiceClient::where('employee_id', $employee->id)->get();
+            $rosterEmp= RosterServiceClient::where('employee_id', $employee->id)->where('is_active', 1)->get();
             $totalBreakHours = 0;
             $totalBreakMinutes = 0;
             foreach ($rosterEmp as $rosterEmployee) {
