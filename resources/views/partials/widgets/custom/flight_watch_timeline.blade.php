@@ -3,23 +3,15 @@
 {{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
 @endpush
 <div class="flight_watch_container">
-    <div id="form_and_time_container">
+    <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
             <span class="timeNow">Today: {{ date('D, d M y') }}</span>
             <h4 class="timeNow redTime">
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row align-items-center align-self-center">
-            <div class="col">
-                <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
-                    <option value="12">12 Hours</option>
-                    <option value="16">16 Hours</option>
-                    <option value="24" selected>24 Hours</option>
-                </select>
-            </div>
-        </div>
-        <div class="row justify-content-end my-3 rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+
+        <div class="row justify-content-end  rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
@@ -84,6 +76,15 @@
             </div>
         </div>
 
+    </div>
+    <div class="row align-items-center align-self-center">
+        <div class="col d-flex justify-content-center align-items-center">
+            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-100px px-2 border-0 border-top-0">
+                <option value="12">12 Hours View</option>
+                <option value="16">16 Hours View</option>
+                <option value="24" selected>24 Hours View</option>
+            </select>
+        </div>
     </div>
     <div id="fleetwatch_message_block" style="clear: both"></div>
     <div id="timeline-container">
@@ -1366,7 +1367,7 @@
             });
 
         });
-    
+
         $(document).ready(function() {
             $(document).on('click', '#update_data_save', function(e) {
                 e.preventDefault();

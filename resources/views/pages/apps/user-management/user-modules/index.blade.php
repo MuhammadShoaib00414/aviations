@@ -11,42 +11,57 @@
             </ul>
         </div>
     </div>
-    <div class="row">
-        <div class="col-lg-3 col-sm-6 mt-4 d-flex pe-2">
-            <label class="w-150px">First Name</label>
-            <input type="input" class=" input rounded h-25px" placeholder="">
-        </div>
-        <div class="col-lg-3 col-sm-6 mt-4 d-flex  pe-0">
-            <label class="w-150px">Last Name</label>
-            <input type="input" placeholder="" class="input rounded h-25px" id="input4">
-        </div>
-        <div class="col mt-4  d-flex">
-            <label class="w-125px">Department</label>
+    <div class="card my-2">
+        <div class="card-body py-3 px-5">
+            <div class="row justify-content-center">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                    <div class="col mx-4 mt-4   ">
+                        <label class="ms-2 mb-0">First name </label>
+                        <input class=" input  rounded h-25px" id="input4">
+                    </div>
 
-            <select class="input rounded h-25px">
+                    <div class="col mx-4 mt-4   ">
+                        <label class="ms-2 mb-0">Last Name </label>
+                        <input class=" input  rounded h-25px" id="input4">
+                    </div>
+                <div class="col mx-4 mt-4  ">
+                        <label class="ms-2 mb-0">Department</label>
+                    <select class="input rounded h-25px" >
+                        <option>Finance</option>
+                        <option>HR</option>
+                        <option>Management</option>
+                        <option>Operations</option>
+                    </select>
+                </div>
+                <div class="col mx-4 mt-4  ">
+                    <label class="ms-2 mb-0">Privilege</label>
 
-                <option value="" disabled="" selected="">Select</option>
-                <option>Finance</option>
-                <option>HR</option>
-                <option>Management</option>
-                <option>Operations</option>
-            </select>
+                    <select class="input rounded h-25px">
+                        <option value="" selected="">All</option>
+                    </select>
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
+            </div>
         </div>
-        <div class="col mt-4  d-flex">
-            <label class="w-75px">Privilege</label>
-
-            <select class="input rounded h-25px">
-                <option value="" selected="">All</option>
-            </select>
-        </div>
-        <div class="col-1 mt-1 d-flex justify-content-end">
-            <button type="submit" class="submitButton">
-                Submit
-            </button>
+        <div class="card-footer p-3">
+            <div class="row justify-content-end">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0 submitButton-red">
+                        Reset
+                    </button>
+                </div>
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0">
+                        Generate
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
     <div class="row mt-2">
-        <div class="col searchCol">
+        <div class="col searchCol ms-7">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
@@ -57,14 +72,14 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <div class="d-flex justify-content-end exportBtns pe-9">
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"

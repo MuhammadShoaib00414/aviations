@@ -33,13 +33,10 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select class="form-select input rounded h-25px fs-8" data-control="select2" data-close-on-select="false"
-                            data-placeholder="" data-allow-clear="true" id="airline_id" name="airline_id">
-                                <option value=""></option>
+                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
                                 @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}">
-                                        {{ $airline->icao }} |
-                                        {{ empty($airline->iata) ? ' ' : $airline->iata }} |<br> {{ $airline->name }}
+                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                        <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -2582,7 +2579,24 @@
             sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
         });
 
-
+        $('#airline_id').select2({
+                dropdownAutoWidth : true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    option.text.split('|')[2].trim() +
+                    '</div>'
+                );
+                return $option;
+            }
         $('#addRowBtn').click(function(e) {
             e.preventDefault();
             var newRow = $('#delayRows .row').first().clone().show();

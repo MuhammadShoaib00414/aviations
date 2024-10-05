@@ -1796,210 +1796,210 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
+                                                <tr class="bgLightYellow ">
                                                     <td><span
                                                             class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">CKIN</span>
                                                     </td>
                                                     <td>
                                                         <span
                                                             class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Required :
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                             1</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
-                                                    <td>1
+                                                <tr class="bgLightGrey">
+                                                    <td class="">1
                                                     </td>
                                                     <td>
                                                         DUS - Jane Moris
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightGrey">
                                                     <td rowspan="2">2
                                                     </td>
                                                     <td rowspan="2">
                                                         DUS - Ali Haq
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
 
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span><br>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
 
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span><br>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
 
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightGrey">
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span  class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightYellow ">
                                                     <td><span
                                                             class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">GATE</span>
                                                     </td>
                                                     <td>
                                                         <span
                                                             class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Required :
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                             0</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightYellow ">
                                                     <td><span
                                                             class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">ADMIN</span>
                                                     </td>
                                                     <td>
                                                         <span
                                                             class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Required :
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                             1</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightGrey">
                                                     <td>1
                                                     </td>
                                                     <td>
                                                         DUS - Jane Moris
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightGrey">
                                                     <td rowspan="2">2
                                                     </td>
                                                     <td rowspan="2">
                                                         DUS - Ali Haq
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
 
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span><br>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
 
                                                     </td>
                                                     <td>
-                                                        <span class="label fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span><br>
+                                                        <span class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
 
                                                     </td>
                                                 </tr>
-                                                <tr>
+                                                <tr class="bgLightGrey">
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">Aug 28,
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                                            06:30</span>
                                                     </td>
                                                     <td>
-                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-6">
-                                                            06:30</span><span
-                                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span  class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                            06:30</span>
                                                     </td>
                                                 </tr>
                                             </tbody>
