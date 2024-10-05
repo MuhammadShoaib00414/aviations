@@ -228,7 +228,7 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end">
+            <div class="row justify-content-end pe-lg-6">
                 <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset
@@ -244,7 +244,7 @@
     </div>
 
     <div class="row">
-        <div class="col ms-0 searchCol">
+        <div class="col ms-0 searchCol ps-lg-10">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
@@ -254,8 +254,8 @@
                     class="py-2 input rounded w-250px ps-15" placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="col-sm-5 mt-1 m-t-1 pe-lg-9">
+            <div class="d-flex justify-content-end exportBtns pe-4">
                     <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">

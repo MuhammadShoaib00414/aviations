@@ -198,7 +198,7 @@
                         </div>
                     </div>
                     <div class="card-footer p-3">
-                        <div class="row justify-content-end">
+                        <div class="row justify-content-end pe-6">
                             <div class="col-lg-1 col-sm-6 mt-1 px-1">
                                 <button type="submit" class="submitButton mx-0 submitButton-red">
                                     Reset
@@ -327,7 +327,7 @@
                 {{-- Export Roster Tab --}}
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
@@ -337,8 +337,8 @@
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -444,7 +444,7 @@
                 <div class="tab-pane fade" id="Staff-Allocation-Report" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
@@ -454,8 +454,8 @@
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -552,7 +552,7 @@
                 {{-- By Staff Tab --}}
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
@@ -562,8 +562,8 @@
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -710,7 +710,7 @@
                 {{-- Office Duties Tab --}}
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
@@ -720,8 +720,8 @@
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -836,7 +836,7 @@
                 {{-- By Airline Tab --}}
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
@@ -846,8 +846,8 @@
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -942,18 +942,18 @@
                 {{-- By Flight Tab --}}
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" id="flightSearch" name="datatables-search"
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
@@ -1047,18 +1047,18 @@
                 {{-- By Flight Date Tab --}}
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" id="byFlightDateSearchField" name="byFlightDateSearchField"
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns pe-9">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">

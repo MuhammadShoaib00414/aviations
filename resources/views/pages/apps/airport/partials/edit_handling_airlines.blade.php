@@ -52,7 +52,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
-        <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-down fs-2">
