@@ -79,7 +79,7 @@
     </div>
     <div class="row align-items-center align-self-center">
         <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-100px px-2 border-0 border-top-0">
+            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
