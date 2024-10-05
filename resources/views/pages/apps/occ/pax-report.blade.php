@@ -262,7 +262,7 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end">
+            <div class="row justify-content-end pe-lg-6">
                 <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset

@@ -125,7 +125,7 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end">
+            <div class="row justify-content-end pe-lg-6">
                 <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0 submitButton-red"  onclick="resetForm()">
                         Reset
@@ -141,7 +141,7 @@
     </form>
     </div>
     <div class="row mt-2">
-        <div class="col searchCol">
+        <div class="col searchCol ps-lg-10">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>

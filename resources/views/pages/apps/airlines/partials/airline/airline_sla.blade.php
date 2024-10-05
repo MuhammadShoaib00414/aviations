@@ -50,7 +50,7 @@
 
     </div>
     <div class="d-flex justify-content-end w-50">
-        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-green float-end w-100px pt-3 ps-3">SLA
+        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-green float-end w-100px pt-4 ps-3">SLA
             Settings</a>
     </div>
 </ul>
@@ -298,7 +298,7 @@
                                                 </svg>
                                             </a>
                                         </div>
-                                        
+
                                         <div class="optionss mt-2">
                                             <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                                 <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
@@ -1060,7 +1060,7 @@
                         $('#name').val(data.name);
                         $('input[name="include_all_stations"][value="' + data
                             .include_all_stations + '"]').prop('checked', true);
-                        
+
                         // if(data.arrival_service != 1){
                         //     $(".arrivalServiceContent").hide();
                         // } else {
@@ -1074,7 +1074,7 @@
                         $('input[name="arr_report_time"]').val((data.arr_report_time));
                         $('input[name="arr_report_type"][value="' + data
                             .arr_report_type + '"]').prop('checked', true);
-                        
+
                         $('input[name="arr_release_time"]').val((data.arr_release_time));
                         $('input[name="arr_release_type"][value="' + data
                             .arr_release_type + '"]').prop('checked', true);
