@@ -158,43 +158,47 @@
                                                     <select name="service_{{ $service->id }}_users[]" multiple
                                                         class="input rounded multiselect h-20px" required>
                                                         @foreach ($employees as $employee)
-                                                                    @php                    $userDetails = $employeeDetails->get($employee->id);
-                                                                        $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
-                                                                        $onLeave = \DB::table('hrm_leaves')
-                                                                            ->where('employee_id', $emp_id->id)
-                                                                            ->where('status', 'approved')
-                                                                            ->where(function ($query) use ($fromDate, $toDate) {
-                                                                                $query->whereBetween('start_date', [$fromDate, $toDate])
-                                                                                    ->orWhereBetween('end_date', [$fromDate, $toDate]);
-                                                                            })
-                                                                            ->exists();
-                                                                        $employeeOffDays = \DB::table('employee_off_days')
-                                                                            ->where('employee_id', $emp_id->id)
-                                                                            ->value('off_days');
+                                                        @php
+                                                            $userDetails = $employeeDetails->get($employee->id);
+                                                            $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+                                                            $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime); // Parse flight datetime
+                                                            
+                                                            // Check if the employee is on leave during the flight datetime
+                                                            $onLeave = \DB::table('hrm_leaves')
+                                                                ->where('employee_id', $emp_id->id)
+                                                                ->where('status', 'approved')
+                                                                ->where(function ($query) use ($flightDateTime) {
+                                                                    $query->where('start_date', '<=', $flightDateTime)
+                                                                        ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
+                                                                })
+                                                                ->exists();
 
-                                                                        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
-                                                                        $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
-                                                                        $daysInRange = [];
+                                                            // Get employee's off days
+                                                            $employeeOffDays = \DB::table('employee_off_days')
+                                                                ->where('employee_id', $emp_id->id)
+                                                                ->value('off_days');
 
-                                                                        foreach ($period as $date) {
-                                                                            $daysInRange[] = $date->format('l');
-                                                                        }
+                                                            $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+                                                            $flightDay = $flightDateTime->format('l'); // Get the day of the flight
+                                                            $hasOffDay = in_array($flightDay, $offDays); // Check if flight day is in employee's off days
+                                                        @endphp
 
-                                                                        $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange));               
-                                                                    @endphp
-                                                                    @if ($userDetails)
-                                                                        <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }} {{ $onLeave || $hasOffDayInRange ? 'disabled' : '' }}>
+                                                        @if ($userDetails)
+                                                            <option value="{{ $employee->id }}" 
+                                                                {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }} 
+                                                                {{ $onLeave || $hasOffDay ? 'disabled' : '' }}>
 
-                                                                            {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
+                                                                {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
 
-                                                                            @if($onLeave)
-                                                                                - (On Leave)
-                                                                            @elseif($hasOffDayInRange)
-                                                                                - (Day Off)
-                                                                            @endif
-                                                                        </option>
-                                                                    @endif
-                                                        @endforeach
+                                                                @if ($onLeave)
+                                                                    - (<strong>On Leave</strong>)
+                                                                @elseif ($hasOffDay)
+                                                                    - (<strong>Day Off</strong>)
+                                                                @endif
+                                                            </option>
+                                                        @endif
+                                                    @endforeach
+
                                                     </select>
                                                 </div>
                                             </div>

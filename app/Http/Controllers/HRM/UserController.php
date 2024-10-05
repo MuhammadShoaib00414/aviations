@@ -515,17 +515,13 @@ class UserController extends Controller
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
         }else if($employee && $request->user_profile == 'day_off'){
             $data = [
-                'off_days' => json_encode($request->days, JSON_UNESCAPED_UNICODE), // Encode days as JSON without extra slashes
+                'off_days' => $request->days, // No need to use json_encode here
             ];
             
-            // Debug the result to check if it's in the correct format
-            // dd($data);
-            // Use updateOrCreate to update existing record or create a new one
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
             );
-        
 
             return redirect($previousUrl)->with('success', 'Off Day successfully updated.');
         } else {

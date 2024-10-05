@@ -291,10 +291,11 @@
                     </div>
                 </div>
 
-                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                @include('pages.apps.hr-module.staff-roaster.partial.published-staff-list')
 
             </div>
         </div>
+        
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">

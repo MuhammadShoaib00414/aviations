@@ -5513,6 +5513,7 @@ class FlightWatchController extends Controller
 
         $fromDate = $rosterData->from??"";
         $toDate = $rosterData->to??"";
+       
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
